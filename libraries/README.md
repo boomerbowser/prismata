@@ -9,6 +9,11 @@ The first library is Prismata React (`@prismata/react`, repository
 a platform when that platform's record says `implemented`. A platform with no
 record is `not-started` for every component.
 
+Four more are planned, each a column in `parity.json` and an entry in
+`core/tokens/libraries.json`: React Native, SwiftUI, Jetpack Compose, and Rust.
+The Rust library is the desktop library for Windows and Linux. Its preliminary
+parity guide is [`rust/PARITY.md`](rust/PARITY.md).
+
 ## Requirements for a new library
 
 The full contract is [`CONTRACT.md`](CONTRACT.md). In outline, a library must:

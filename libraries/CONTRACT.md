@@ -6,7 +6,7 @@ Prismata is the base. A library implements Prismata for a platform; it does not 
 
 ## 1. Consume generated tokens. Never redeclare a value.
 
-The canonical source is `design-system/core/tokens/prismata.tokens.json`, a W3C DTCG file. Generated exports for TypeScript, Swift and Kotlin are emitted from it into `design-system/core/exports/`. A library imports those. A hard-coded `#7338EF`, `40px` or `1.95px` anywhere in a library is a defect, because it is a value that can no longer be changed centrally.
+The canonical source is `design-system/core/tokens/prismata.tokens.json`, a W3C DTCG file. Generated exports for TypeScript, Swift and Kotlin are emitted from it into `design-system/core/exports/`. A library imports those. There is no Rust export yet: the Rust library for Windows and Linux needs `exports/prismata-tokens.rs` generated the same way before it can meet this requirement ([`rust/PARITY.md`](rust/PARITY.md)). A hard-coded `#7338EF`, `40px` or `1.95px` anywhere in a library is a defect, because it is a value that can no longer be changed centrally.
 
 Derived values (elevation-scaled shadows, rgba composites, scaled motion durations) are computed, not stored. Reuse the resolver's arithmetic rather than reimplementing it, because two implementations of the same formula will diverge.
 
@@ -85,6 +85,7 @@ this contract exists to prevent that drift.
 | Web | Motion / GSAP spring, or `linear()` sampled from the core | `spring.stiffness`, `spring.damping`, `spring.mass` |
 | Apple | `.spring(response:dampingFraction:)` | `spring.platform.swiftUI` |
 | Android | `spring(dampingRatio:stiffness:)` | `spring.platform.compose` |
+| Windows and Linux (Rust) | No platform spring API: integrate the oscillator, as the web does | `spring.stiffness`, `spring.damping`, `spring.mass` |
 
 Three rules apply to it.
 
@@ -115,6 +116,7 @@ than the GLSL source.
 | Web | GLSL ES 3.00 on WebGL2 | As authored |
 | Apple | Metal Shading Language | Uniforms become one constant buffer, declared order preserved |
 | Android | AGSL via `RuntimeShader` | GLSL-derived; bodies transfer with signature changes only |
+| Windows and Linux (Rust) | WGSL on wgpu (Direct3D 12, Vulkan) | Uniforms become one uniform buffer, declared order preserved |
 
 Non-negotiable properties:
 

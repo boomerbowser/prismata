@@ -4,6 +4,17 @@ Notable changes to Prismata. The format follows [Keep a Changelog](https://keepa
 
 Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. The entries below 3.0.0 are kept as they were written, under the old names.
 
+## [Unreleased]
+
+### Added
+
+- **Rust is a planned platform:** the desktop library for Windows and Linux.
+  `@prismata/core/libraries` lists it beside React Native, SwiftUI and Jetpack
+  Compose. `libraries/parity.json` has a `rust` column, with every component
+  `not-started`, and `libraries/rust/PARITY.md` is its preliminary parity
+  guide. The library contract's token, spring and shader sections say how each
+  reaches it. It has no Rust token export yet.
+
 ## [3.1.0] - 2026-11-28
 
 ### Added

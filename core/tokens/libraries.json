@@ -44,6 +44,17 @@
       "registry": null,
       "repository": null,
       "documentation": null
+    },
+    {
+      "platform": "rust",
+      "name": null,
+      "framework": "Rust",
+      "status": "planned",
+      "stage": null,
+      "package": null,
+      "registry": null,
+      "repository": null,
+      "documentation": null
     }
   ]
 }
