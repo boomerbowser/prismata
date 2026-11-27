@@ -103,7 +103,7 @@ Share color roles, typography relationships, radii, elevation hierarchy, status 
 
 ### Surface recipes as values
 
-`core/tokens/surfaces.json` names the `prismata.css` selector that implements each surface. A SwiftUI or Compose library cannot wear a selector, so the recipe behind each one is also published as data: `tokens/surface-recipes.json`, exported as `@prismata/core/surface-recipes`. It has one record per surface, in vocabulary order. Each record gives the fill, blur, saturation, rim, shadow, radius and padding the stylesheet resolves for an element that wears only that selector. Each value is written as the stylesheet writes it: a token reference such as `var(--pr-resin-fill)`, a literal such as `999px`, or an expression such as `calc(var(--pr-radius) + 6px)`. Resolve the tokens from the platform export (`exports/prismata-tokens.swift`, `.kt` or `.ts`) and every platform reaches the same values.
+`core/tokens/surfaces.json` names the `prismata.css` selector that implements each surface. A SwiftUI, Compose or Rust library cannot wear a selector, so the recipe behind each one is also published as data: `tokens/surface-recipes.json`, exported as `@prismata/core/surface-recipes`. It has one record per surface, in vocabulary order. Each record gives the fill, blur, saturation, rim, shadow, radius and padding the stylesheet resolves for an element that wears only that selector. Each value is written as the stylesheet writes it: a token reference such as `var(--pr-resin-fill)`, a literal such as `999px`, or an expression such as `calc(var(--pr-radius) + 6px)`. Resolve the tokens from the platform export (`exports/prismata-tokens.swift`, `.kt` or `.ts`) and every platform reaches the same values.
 
 The platform guide in `libraries/CONTRACT.md` (§2) names the fallbacks a library must honour and works one record per material. Read a record in this order:
 
@@ -127,6 +127,7 @@ A component library implements Prismata for one platform, in its own repository,
 | React Native | Not yet named | Planned | Not yet published | Not yet |
 | SwiftUI | Not yet named | Planned | Not yet published | Not yet |
 | Jetpack Compose | Not yet named | Planned | Not yet published | Not yet |
+| Rust | Not yet named | Planned | Not yet published | Not yet |
 <!-- /generated:libraries -->
 
 ## Named material API and compatibility
