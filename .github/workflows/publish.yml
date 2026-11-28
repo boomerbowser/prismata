@@ -184,7 +184,7 @@ jobs:
       # the step is skipped and the hourly check still adopts the release.
       - name: Notify the sites that follow Prismata
         env:
-          GH_TOKEN: ${{ secrets.PRISMATA_FOLLOWERS_TOKEN || secrets.PRISMATA_FOLLOWERS_TOKEN }}
+          GH_TOKEN: ${{ secrets.PRISMATA_FOLLOWERS_TOKEN || secrets.CRYSTAL_FOLLOWERS_TOKEN }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
             echo "PRISMATA_FOLLOWERS_TOKEN is not set; the followers will adopt ${GITHUB_REF_NAME} on their hourly check."
