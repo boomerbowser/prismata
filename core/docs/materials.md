@@ -147,6 +147,65 @@ Support claims must be verified on actual target browsers/devices. A native impl
 
 Keep backdrop filters confined to a few bounded surfaces, avoid continuous blur animations, and avoid putting a scrolling text layer under numerous overlapping filters. A low-power mode can select the opaque recipe without changing geometry. Measure actual scroll/compositor behavior before setting device-specific budgets.
 
+## Atmosphere styles (3.1)
+
+Plastic's atmosphere is chosen with `data-prismata-atmosphere` on the Plastic
+element or any ancestor (`atmosphereStyle` in a platform library):
+
+| Style | Where the palette's light falls |
+|---|---|
+| `aurora` | The approved recipe and the default: a glow at upper left, the seed and the companion in opposite corners |
+| `horizon` | A glow along the top edge over two long diagonal sweeps |
+| `spotlight` | One centred glow over the seed rising from the bottom edge |
+| `mesh` | A colour in each corner |
+| `still` | No atmosphere: the opaque canvas alone |
+
+Every style is opaque and bounded by the atmosphere setting, so Plastic never
+reveals what is behind it and the contrast of everything above it is unchanged.
+The inactive window still removes the atmosphere whatever the style.
+
+## Fidelity tiers (3.1)
+
+A scope renders at one of three fidelities, chosen with
+`data-prismata-fidelity` (written by `core/assets/core/fidelity.js`, or by a
+platform library's provider). Load `@prismata/core/fidelity` after
+`@prismata/core/css`.
+
+| Tier | For | What changes |
+|---|---|---|
+| `baseline` | Everyone, by default | Nothing: the approved appearance |
+| `full` | Desktops with a hardware GPU, integrated included | Resin's rim lenses the backdrop with chromatic dispersion while its interior keeps the 20px blur (Chromium); a specular highlight follows the pointer over a control, on the rim in light mode and the pad in dark |
+| `lite` | Devices that cannot afford live backdrop blur | Frost and free-standing Resin are painted from a frozen copy of Plastic's atmosphere, as Mica samples the wallpaper once; controls drop their blur; Mirage uses its opaque scrim; shaders do not run |
+
+`resolveFidelity({ requested, rules, signals })` chooses the tier. `auto`
+selects `lite` on a software renderer, the data saver, 2GB of memory or less, or
+a phone with four cores or fewer, and `full` otherwise. Products add rules per
+platform, model, GPU, brand, memory and cores, first match wins:
+`{ when: { platform: 'Android', model: '/^Pixel 6/' }, tier: 'lite' }`.
+
+Reduced transparency, forced colours and the opaque effects setting resolve to
+`baseline` and render exactly as without a tier; `tests/fidelity/a11y.mjs`
+compares the pixels. Measured on the reference scene
+(`tools/bench-fidelity.mjs`): on an integrated GPU every tier holds 60fps; on a
+software renderer baseline runs at about 13fps and lite at 60fps.
+
+### On native platforms
+
+Native libraries take both features from `tokens/surface-recipes.json`, the
+same way they take every other surface:
+- Each record's `variants.atmosphere` and `variants.fidelity` hold what a style
+  or a tier changes, as declarations in the shape of a fallback branch.
+- The top-level `fidelity` record says what each tier asks of a platform beyond
+  those declarations.
+- **Lite:** the four `--pr-lite-*` measurements come from the platform's own
+  layout.
+- **Full:** the lens parameters (`fidelity.full.lens`) are the ones the web
+  runtime uses. A native library builds its lens from them with its own shader
+  (Metal, AGSL or WGSL) when the library itself is built. Until then, native
+  `full` renders baseline plus the specular highlight.
+
+This follows Meridian's ruling of 28 November 2026: recipes now, lenses later.
+
 ## Spacing and the layout shell
 
 This section defines two scales as tokens. They name what Prismata's own shell already does, so something other than the preview can reach the values. Neither is a new design decision.

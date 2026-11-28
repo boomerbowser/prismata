@@ -30,6 +30,14 @@
 
   const DURATION_CEILING = 5000;
 
+  /* Plastic's atmosphere recipes, chosen by data-prismata-atmosphere. Each is
+     opaque and bounded by the atmosphere setting; they differ in where the
+     palette's light falls. */
+  const ATMOSPHERE_STYLES = ['aurora', 'horizon', 'spotlight', 'mesh', 'still'];
+
+  const isPaletteEntry = (v) => !!v && typeof v === 'object'
+    && ['light', 'dark'].every((m) => v.modes && v.modes[m] && typeof v.modes[m].primary === 'string' && typeof v.modes[m].surface === 'string');
+
   const clamp = (value, [min, max]) => Math.max(min, Math.min(max, value));
 
   /* Merge an untrusted preference object onto defaults, keeping every value
@@ -46,10 +54,14 @@
     for (const [key, allowed] of Object.entries(CHOICES)) {
       if (allowed.includes(source[key])) state[key] = source[key];
     }
+    if (ATMOSPHERE_STYLES.includes(source.atmosphereStyle)) state.atmosphereStyle = source.atmosphereStyle;
     for (const key of FLAGS) {
       if (typeof source[key] === 'boolean') state[key] = source[key];
     }
-    if (source.palette && Object.prototype.hasOwnProperty.call(defaults.palettes || {}, source.palette)) {
+    if (typeof source.palette === 'string' && Object.prototype.hasOwnProperty.call(defaults.palettes || {}, source.palette)) {
+      state.palette = source.palette;
+    } else if (isPaletteEntry(source.palette)) {
+      /* A generated palette (core/palette.js) travels as the object itself. */
       state.palette = source.palette;
     } else if (typeof source.palette === 'string' && !defaults.palettes) {
       state.palette = source.palette;
@@ -73,5 +85,5 @@
     return Math.round(Math.min(DURATION_CEILING, duration / speed) * 100) / 100;
   }
 
-  return { normalisePreferences, resolveDuration, RANGES, CHOICES, DURATION_CEILING };
+  return { normalisePreferences, resolveDuration, RANGES, CHOICES, DURATION_CEILING, ATMOSPHERE_STYLES, isPaletteEntry };
 });

@@ -33,6 +33,8 @@ A library that cannot wear a CSS selector reads each surface's recipe from `core
 
 **What not to copy.** `shadowed` lists a fallback declaration the cascade overrides, so it never renders; do not reproduce it. `missing` names a material the surface claims that this selector does not paint, and `why` says where it comes from instead: a part of a larger surface, or a value taken from what it is worn on. Draw what `why` says, not a guess. Every gap has a reason, or the contract tests fail.
 
+**Variants (3.1).** `variants.atmosphere` and `variants.fidelity` hold what an atmosphere style (`data-prismata-atmosphere`) or a fidelity tier (`data-prismata-fidelity`) changes on the surface, in the shape of a fallback branch; a null entry changes nothing. Apply a variant over the base recipe, and its own `conditions` over that. The top-level `fidelity` record says what each tier needs from the platform. `lite` needs the Plastic ground's size and the surface's offset within it (`--pr-lite-w`, `-h`, `-x`, `-y`), measured when layout changes, never per frame. `full` needs the edge lens, built from `fidelity.full.lens` in the platform's own shader once the library is built; until then, render `full` as baseline plus the specular highlight. Accessibility settings always resolve to baseline (`materials.md`, "Fidelity tiers").
+
 **One worked example per material.**
 
 - **Plastic** (`plastic`). `fill: var(--pr-canvas)` and nothing else: no blur, rim, shadow or radius. It is the opaque foundation of a view, `#f9f6fe` in Prism light. Under `forcedColors` it becomes `Canvas` with `CanvasText`.

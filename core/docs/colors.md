@@ -29,37 +29,64 @@ The seed is not automatically a text color. The canonical [token JSON](../tokens
 | Layer | Examples | Rule |
 |---|---|---|
 | Expressive | `decorative`, `companion`, `glow`, atmosphere stops | Decorative fields and artwork; never assumed to be text-safe |
-| Semantic | `surface`, `text`, `primary`, `onPrimary`, `primarySoft`, `onPrimarySoft` | Use as matched foreground/background pairs |
+| Semantic | `surface`, `text`, `primary`, `onPrimary`, `primarySoft`, `onPrimarySoft`, `secondary`, `onSecondary`, `secondarySoft`, `onSecondarySoft` | Use as matched foreground/background pairs |
 | Functional | `success`, `attention`, `danger`, `info` ink/surface pairs | Independent of brand palette and mode-aware |
 | Component/material | Resin fill, Stone backing, edge, shadows, radii | Derived from the chosen palette and settings |
 
-### There is no secondary colour, and that is a decision
+### The secondary colour (3.1)
 
-Prismata defines one action pair per palette: `primary` with `onPrimary`, and
-`primarySoft` with `onPrimarySoft` for the container form. There is no
-`secondary`, and nothing in the token set, the exported theme or the component
-vocabulary names one.
+Each palette defines two action pairs:
+- `primary` with `onPrimary`, and `primarySoft` with `onPrimarySoft` for the
+  container form;
+- from Prismata 3.1, `secondary` with `onSecondary`, and `secondarySoft` with
+  `onSecondarySoft`.
 
-A palette has more than one hue: each carries a seed, a companion and a glow, and
-all three ship as `--pr-decorative`, `--pr-companion` and `--pr-glow`. None of
-them carries an ink. They sit in the Expressive layer above because they have
-never been given a tested foreground. The resolver consumes them in four places,
-all of them paint and none of them ground: the three atmosphere stops and the
-focus shadow.
+The resolver publishes them as `--pr-secondary`, `--pr-on-secondary`,
+`--pr-secondary-soft` and `--pr-on-secondary-soft`.
 
-The companion cannot be promoted by renaming it. As a solid reading fill it
-fails the 4.5 floor with both candidate inks in a third of the matrix: Prism
-dark 3.27 against white and 3.00 against the text ink, Amethyst dark 4.02 / 3.68,
-Harbor 4.16 / 3.07 in light and 4.16 / 3.32 in dark. The other eight
-palette-and-mode combinations clear it between 4.54 and 6.60, and eight of twelve
-is too few to define a role. A secondary action colour would need its own tuned
-tones and its own tested ink authored per palette per mode. That work has not
-been done, and promotion does not replace it.
+**Where it comes from.** The secondary pair is the palette's companion given
+tested tones. Promoting the companion as it stands was never possible: as a solid
+reading fill it failed the 4.5 floor in a third of the palette-and-mode
+combinations. Prism dark, for example, measured 3.27 against white and 3.00
+against the text ink. So the companion is not used directly:
+- Each pair is fitted to the palette's own approved canvas, surface and
+  surfaceAlt by the function the palette generator uses (`actionRoles` in
+  `core/palette`). `tools/derive-secondary.cjs` writes the result into the token
+  source.
+- The fill moves only as far as its ink needs; no ground moves.
+- Its chroma is capped at the primary's in the same mode. So the secondary keeps
+  the companion's hue but is never more saturated, and never louder, than the
+  primary. Without the cap, Prism dark's secondary was a full-chroma pink beside
+  a pastel violet primary. Generated palettes follow the same rule.
+- The same floors as the primary pair apply: 4.5:1 for each ink on its fill, and
+  3:1 for the fill against the surface.
+- A contract test holds every authored palette to the derivation.
+- That test also requires each secondary fill to sit at least 0.08 from the
+  primary in OKLab, so it is never a second primary under another name.
 
-For components, the consequence is that **no variant may be named after it**. A
-`.secondary` button existed until 22 September 2026 and was withdrawn for this
-reason: the system does not define the colour the variant was named after.
-Emphasis is carried by `.primary` being opt-in, by label weight, and by placement.
+**How to use it.** Secondary marks an action of the same kind as the primary and
+lower rank. Typical uses are "Save draft" beside "Publish", or a second
+destination in an empty state.
+- A view still has one primary action.
+- `.secondary` is not a way to colour a second equal action, or to brand a
+  control decoratively.
+- Emphasis is still opt-in. A plain `.pr-button` stays the neutral Resin control,
+  and most buttons should be that.
+
+**The soft forms sit close together in some palettes.** A soft container is low
+in chroma, so two hues near each other converge there. Cobalt light's
+`secondarySoft` is 0.014 from its `primarySoft` in OKLab. Distinguish secondary
+with its fill or with its label, never with the soft tone alone.
+
+**History.** A `.secondary` button existed until 22 September 2026 and was
+withdrawn because no palette defined the colour it was named after. Meridian
+restored it on 28 November 2026, once the tones above existed and were tested
+(see `proposals/2026-11-28-prismata-3-1-review.md`, ruling 3).
+
+**A hand-made palette object** passed to the resolver may lack the four roles.
+`.secondary` then has no fill to paint: the pad falls back to transparent and
+the label to the inherited ink, so the control reads like `.quiet`. Palettes from
+`generatePalette` always carry the four roles.
 
 ### The chart series scale, which is not that
 
@@ -68,7 +95,7 @@ therefore publishes a **series scale**: six categorical colours per palette per
 mode, as `--pr-chart-series-1` through `--pr-chart-series-6`, alongside
 `--pr-chart-axis` and `--pr-chart-grid`.
 
-The series scale is not a secondary colour. A series colour is for data marks
+The series scale is not the secondary colour. A series colour is for data marks
 only: a bar, a line, a segment, a cell. It is never ink, an action fill, a
 surface or a state. It has no tested foreground, because nothing is ever set on
 top of it. The companion lacks that property and cannot be given it by renaming.
@@ -136,7 +163,41 @@ Contrast calculations use sRGB relative luminance. Normal text pairs target at l
 
 Add a complete entry under `palettes` in the canonical JSON, including both modes. Use brand seeds for identity, then define readable semantic pairs, independent functional states and tested gradients. Run the token validation and inspect full tasks, not just swatches. Do not modify the immutable source copies in `reference/` to disguise a new palette as approved.
 
-The controls deliberately offer curated presets rather than an unrestricted color picker; arbitrary colors would need new paired-token generation and composite validation. The design still supports new company palettes through explicit token authoring.
+The playground's controls offer the curated presets. Arbitrary brand colours go through the generator below, which does the paired-token generation and composite validation an unrestricted picker would need.
+
+## Generated palettes (3.1)
+
+The six palettes above are authored. A product can also bring its own brand:
+`generatePalette({ seed, companion?, glow?, tint? })` from
+`@prismata/core/core/palette` returns a complete palette in the same shape, for
+both modes, and the resolver and every platform library accept it wherever a
+palette name is accepted.
+
+**Contrast is a property of the generator, not a review step.** Each role is
+chosen in OKLCH: hue and chroma carry the brand, and lightness is searched until
+the role's pair clears its floor. Text clears 7:1 on every ground and 4.5:1 on
+the Haze reading fill composited over black and white; muted text, action inks
+and chart inks clear 4.5:1; outlines, action fills and chart series clear 3:1
+against every ground. `checkPalette` reports every pair, and the generator throws
+rather than return a palette that fails one. The same checks pass for all six
+authored palettes, and the contract tests generate 400 palettes from random
+brands on every run.
+
+**When a brand cannot be legible, legibility wins.** A yellow light enough to
+stay yellow cannot carry an action against a light ground, so the action fill
+darkens towards olive while the brand's own yellow stays in `decorative` and
+the atmosphere, which carry no text. A grey brand has no hue, so its grounds are
+neutral whatever `tint` asks for.
+
+**A generated palette has a secondary action pair:** `secondary`, `onSecondary`,
+`secondarySoft` and `onSecondarySoft`, from the companion. The authored palettes
+carry one too, derived by the same function against their own grounds (see "The
+secondary colour").
+
+`tint` (0 to 1, default 0.35) sets how far the canvas and surfaces lean towards
+the brand: 0 is Prismata's neutral white and charcoal, 1 a clearly coloured
+paper. Status colours are never generated; they are the same under every
+palette, generated or authored.
 
 ## Status
 

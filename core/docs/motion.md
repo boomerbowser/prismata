@@ -369,6 +369,7 @@ GLSL, Metal or AGSL. The `.frag` files in this repository are one implementation
 | --- | --- | --- |
 | `u_time` | float | Seconds since the effect began, already divided by the user motion-speed factor. |
 | `u_resolution` | vec2 | Canvas size, for aspect-correct sampling. |
+| `u_radius` | float | The surface's own corner radius, in units of its short side: 0.5 is a pill. Every shader masks its paint to this shape, so the effect follows the surface's silhouette rather than painting a rectangle inside a stadium. |
 | `u_progress` | float | Spring displacement from the headless core, not a linear ramp. This is what ties the optical layer to the same physics as the geometry. |
 | `u_pressure` | float | Interaction intensity. 0 at rest; 1 at full press or drag. |
 | `u_contact` | vec2 | Normalised contact point, the origin of a disturbance. Defaults to the centre. |
