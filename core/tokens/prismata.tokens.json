@@ -70,6 +70,26 @@
             "$value": "#2b195a",
             "$description": "Ink on the soft container"
           },
+          "secondary": {
+            "$type": "color",
+            "$value": "#D125AB",
+            "$description": "Second action colour, from the companion"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "$value": "#FFFFFF",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "$value": "#FFD7F1",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "$value": "#62084F",
+            "$description": "Ink on the second soft container"
+          },
           "outline": {
             "$type": "color",
             "$value": "#624a9f",
@@ -136,6 +156,26 @@
             "$type": "color",
             "$value": "#ebe3fd",
             "$description": "Ink on the soft container"
+          },
+          "secondary": {
+            "$type": "color",
+            "$value": "#D08BB9",
+            "$description": "Second action colour, from the companion"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "$value": "#1B0815",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "$value": "#43293A",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "$value": "#F0CBE3",
+            "$description": "Ink on the second soft container"
           },
           "outline": {
             "$type": "color",
@@ -220,6 +260,26 @@
             "$value": "#440f3d",
             "$description": "Ink on the soft container"
           },
+          "secondary": {
+            "$type": "color",
+            "$value": "#7B55F2",
+            "$description": "Second action colour, from the companion"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "$value": "#FFFFFF",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "$value": "#E3E1FF",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "$value": "#39227A",
+            "$description": "Ink on the second soft container"
+          },
           "outline": {
             "$type": "color",
             "$value": "#813e7a",
@@ -286,6 +346,26 @@
             "$type": "color",
             "$value": "#f6dff0",
             "$description": "Ink on the soft container"
+          },
+          "secondary": {
+            "$type": "color",
+            "$value": "#A29BDF",
+            "$description": "Second action colour, from the companion"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "$value": "#0F0C1F",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "$value": "#322F48",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "$value": "#D5D3F7",
+            "$description": "Ink on the second soft container"
           },
           "outline": {
             "$type": "color",
@@ -370,6 +450,26 @@
             "$value": "#132458",
             "$description": "Ink on the soft container"
           },
+          "secondary": {
+            "$type": "color",
+            "$value": "#6C4DEA",
+            "$description": "Second action colour, from the companion"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "$value": "#FFFFFF",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "$value": "#E1E1FF",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "$value": "#36247B",
+            "$description": "Ink on the second soft container"
+          },
           "outline": {
             "$type": "color",
             "$value": "#44579c",
@@ -436,6 +536,26 @@
             "$type": "color",
             "$value": "#e1e8fc",
             "$description": "Ink on the soft container"
+          },
+          "secondary": {
+            "$type": "color",
+            "$value": "#9F9ED6",
+            "$description": "Second action colour, from the companion"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "$value": "#0E0D1D",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "$value": "#313045",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "$value": "#D4D4F2",
+            "$description": "Ink on the second soft container"
           },
           "outline": {
             "$type": "color",
@@ -520,6 +640,26 @@
             "$value": "#06303e",
             "$description": "Ink on the soft container"
           },
+          "secondary": {
+            "$type": "color",
+            "$value": "#4F5E9B",
+            "$description": "Second action colour, from the companion"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "$value": "#FFFFFF",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "$value": "#DCE4FC",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "$value": "#2B355B",
+            "$description": "Ink on the second soft container"
+          },
           "outline": {
             "$type": "color",
             "$value": "#34667c",
@@ -586,6 +726,26 @@
             "$type": "color",
             "$value": "#dbedf0",
             "$description": "Ink on the soft container"
+          },
+          "secondary": {
+            "$type": "color",
+            "$value": "#99A3C6",
+            "$description": "Second action colour, from the companion"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "$value": "#0C0F19",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "$value": "#2E323F",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "$value": "#D1D7E9",
+            "$description": "Ink on the second soft container"
           },
           "outline": {
             "$type": "color",
@@ -670,6 +830,26 @@
             "$value": "#30174d",
             "$description": "Ink on the soft container"
           },
+          "secondary": {
+            "$type": "color",
+            "$value": "#C13CA6",
+            "$description": "Second action colour, from the companion"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "$value": "#FFFFFF",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "$value": "#FFD6F3",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "$value": "#610951",
+            "$description": "Ink on the second soft container"
+          },
           "outline": {
             "$type": "color",
             "$value": "#69478f",
@@ -736,6 +916,26 @@
             "$type": "color",
             "$value": "#eee2f7",
             "$description": "Ink on the soft container"
+          },
+          "secondary": {
+            "$type": "color",
+            "$value": "#C98FB9",
+            "$description": "Second action colour, from the companion"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "$value": "#190915",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "$value": "#402B3A",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "$value": "#ECCDE2",
+            "$description": "Ink on the second soft container"
           },
           "outline": {
             "$type": "color",
@@ -820,6 +1020,26 @@
             "$value": "#2f436e",
             "$description": "Ink on the soft container"
           },
+          "secondary": {
+            "$type": "color",
+            "$value": "#7D6C9D",
+            "$description": "Second action colour, from the companion"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "$value": "#FFFFFF",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "$value": "#E7E1F4",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "$value": "#3C3150",
+            "$description": "Ink on the second soft container"
+          },
           "outline": {
             "$type": "color",
             "$value": "#787a84",
@@ -886,6 +1106,26 @@
             "$type": "color",
             "$value": "#dae3ff",
             "$description": "Ink on the soft container"
+          },
+          "secondary": {
+            "$type": "color",
+            "$value": "#AA9DC4",
+            "$description": "Second action colour, from the companion"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "$value": "#110D18",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "$value": "#35303E",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "$value": "#DAD4E8",
+            "$description": "Ink on the second soft container"
           },
           "outline": {
             "$type": "color",

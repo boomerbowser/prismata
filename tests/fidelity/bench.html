@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-prismata-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prismata fidelity bench</title>
+<!-- A realistic Prismata scene for measuring material cost: a Plastic window,
+     a Frost pane holding a long scrolling list of Haze bubbles, Resin buttons
+     on Haze cards, a Resin dock with Stone labels, and a Resin toolbar. The
+     runner (tools/bench-fidelity.mjs) scrolls the list and records frames.
+     ?tier=baseline|full|lite sets data-prismata-fidelity on <html>. -->
+<link rel="stylesheet" href="../../core/assets/prismata-theme.css">
+<link rel="stylesheet" href="../../core/assets/prismata.css">
+<link rel="stylesheet" href="../../core/assets/prismata-fidelity.css">
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { font: 15px/1.5 var(--pr-font); color: var(--pr-text); }
+  .window { position: fixed; inset: 0; display: grid; grid-template-columns: 300px 1fr; gap: 20px; padding: 20px; box-sizing: border-box; }
+  .art { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  .art span { position: absolute; border-radius: 40%; }
+  .side { display: grid; align-content: start; gap: 14px; padding: 18px; }
+  .main { display: grid; grid-template-rows: auto 1fr auto; gap: 16px; padding: 18px; min-height: 0; }
+  .list { overflow: auto; display: grid; align-content: start; gap: 12px; padding: 6px 8px; min-height: 0; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .bubble { max-width: 70%; }
+  .bubble.own { justify-self: end; }
+  .card { padding: 16px; display: grid; gap: 10px; }
+  .toolbar { display: flex; gap: 6px; padding: 6px; justify-self: start; }
+</style>
+<script src="../../core/assets/core/fidelity.js"></script>
+<script>
+  const tier = new URLSearchParams(location.search).get('tier');
+  if (tier && tier !== 'baseline') document.documentElement.setAttribute('data-prismata-fidelity', tier);
+</script>
+</head>
+<body>
+<div class="window pr-plastic">
+  <div class="art" aria-hidden="true">
+    <span style="width:520px;height:520px;left:-80px;top:120px;background:#7338EF;transform:rotate(-24deg)"></span>
+    <span style="width:420px;height:420px;right:6%;top:-120px;background:#52BDF3"></span>
+    <span style="width:600px;height:300px;right:-120px;bottom:-60px;background:#EF48C6;transform:rotate(18deg)"></span>
+  </div>
+  <aside class="side pr-frost">
+    <div class="pr-dock"><div class="pr-dock-inner pr-resin">
+      <button aria-pressed="true">Inbox</button><button>Sent</button><button>Drafts</button>
+    </div></div>
+    <div class="card pr-haze" id="cards"></div>
+    <div class="row" id="stones"></div>
+  </aside>
+  <main class="main pr-frost">
+    <div class="toolbar pr-resin" id="toolbar"></div>
+    <div class="list" id="list" tabindex="0" aria-label="Messages"></div>
+    <div class="row" id="actions"></div>
+  </main>
+</div>
+<script>
+  const words = 'Frost softens the artwork while Resin floats above with a sharper rim and the Haze fill keeps every line of text readable'.split(' ');
+  const say = (n, seed) => Array.from({ length: n }, (_, i) => words[(i * 7 + seed) % words.length]).join(' ');
+  const list = document.getElementById('list');
+  for (let i = 0; i < 160; i++) {
+    const b = document.createElement('div');
+    b.className = 'pr-bubble bubble' + (i % 3 === 0 ? ' own' : '');
+    b.textContent = say(8 + (i * 5) % 22, i);
+    list.append(b);
+  }
+  const cards = document.getElementById('cards');
+  for (let i = 0; i < 4; i++) {
+    const r = document.createElement('div'); r.className = 'row';
+    for (let j = 0; j < 3; j++) { const btn = document.createElement('button'); btn.className = 'pr-button' + (j === 0 && i === 0 ? ' primary' : ''); btn.textContent = ['Save', 'Share', 'Archive'][j]; r.append(btn); }
+    cards.append(r);
+  }
+  const stones = document.getElementById('stones');
+  for (let i = 0; i < 6; i++) { const s = document.createElement('span'); s.className = 'pr-stone'; s.style.cssText = 'position:relative;padding:6px 12px;border-radius:999px'; s.textContent = 'Label ' + (i + 1); stones.append(s); }
+  const toolbar = document.getElementById('toolbar');
+  for (const t of ['Bold', 'Italic', 'Link', 'Quote']) { const b = document.createElement('button'); b.textContent = t; toolbar.append(b); }
+  const actions = document.getElementById('actions');
+  for (const t of ['Reply', 'Forward', 'Delete', 'Snooze', 'Move', 'Label']) { const b = document.createElement('button'); b.className = 'pr-button'; b.textContent = t; actions.append(b); }
+  if (tier === 'full' || tier === 'lite') PrismataCore.fidelity.enhance(document.documentElement);
+</script>
+</body>
+</html>

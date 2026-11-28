@@ -154,18 +154,18 @@ meaning when a product re-themes. See [Color](colors.html#status).
 
 <!-- generated:contrast -->
 
-1,836 contrast cases are computed across all six palettes in both
+1,860 contrast cases are computed across all six palettes in both
 modes, including bounded composites: Resin and Haze control labels are checked with the
 optical sheen beneath the protective fill, against content composites and RGB-corner
 backdrops with the fixed Resin fill.
 
 | Measure | Result |
 |---|---|
-| Cases computed | 1,836 |
+| Cases computed | 1,860 |
 | Failures | 0 |
 | Lowest result of any kind | 3.07:1 |
-| Lowest normal-text result | 4.67:1 |
-| Checks run | 2026-10-03 |
+| Lowest normal-text result | 4.60:1 |
+| Checks run | 2026-11-28 |
 
 Normal text is held to 4.5:1. Essential non-text (focus rings, control boundaries,
 indicator lines) is held to the separate 3:1 threshold that applies to those elements.

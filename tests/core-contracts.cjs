@@ -470,17 +470,16 @@ check('the stylesheet honours the token values it is bound to', () => {
  * tints the whole surface. Seventy-two secondary buttons on the preview alone
  * depended on that list being complete.
  *
- * `.secondary` is withdrawn. It named a second action colour and Prismata has no
- * such role: the palettes publish one action pair, and the companion and glow
- * hues are expressive paint that `docs/colors.md` says is never assumed to be
- * text-safe. A withdrawn variant comes back when its class is deleted from one
- * file and survives in another.
+ * `.secondary` was withdrawn on 22 September 2026 and restored in 3.1, once every
+ * palette carried a tested secondary pair. It is held to what `.primary` is held
+ * to: one fill rule in its own colour, one ink rule with its tested ink, and
+ * nothing else painting a button in that colour without asking for it.
  *
  * A quiet button has no reading fill at all. The base control rule paints a
  * `::before` on every button and one line suppresses it, which does not show in
  * a diff of the rules that create the fill.
  */
-check('the button vocabulary is primary, quiet, danger — and not secondary', () => {
+check('the button vocabulary is primary, secondary, quiet and danger', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const css = fs.readFileSync(
@@ -492,12 +491,6 @@ check('the button vocabulary is primary, quiet, danger — and not secondary', (
     .map(([, selector, body]) => ({ selector: selector.trim(), body }))
     .filter(({ selector }) => /\.pr-button\b/.test(selector) && !selector.startsWith('@'));
 
-  /* Withdrawn, and the comments that explain the withdrawal were stripped above,
-     so a match here is a live rule rather than a mention of one. */
-  const secondary = rules.find(({ selector }) => /\.secondary\b/.test(selector));
-  assert.ok(!secondary,
-    `${secondary?.selector} still exists; .secondary names an action colour Prismata does not define`);
-
   const fill = rules.filter(({ selector, body }) => /\.pr-button\.primary::before/.test(selector)
     && /background\s*:\s*var\(--pr-primary\)/.test(body));
   assert.equal(fill.length, 1,
@@ -508,12 +501,26 @@ check('the button vocabulary is primary, quiet, danger — and not secondary', (
   assert.equal(ink.length, 1,
     `expected exactly one rule giving the primary button the tested ink for that fill, found ${ink.length}`);
 
-  /* Opt-in. A tint that applies to anything other than `.primary` brings back
-     the rule that enumerates its exceptions. */
+  const secondaryFill = rules.filter(({ selector, body }) => /\.pr-button\.secondary::before/.test(selector)
+    && /background\s*:\s*var\(--pr-secondary\)/.test(body));
+  assert.equal(secondaryFill.length, 1,
+    `expected exactly one rule painting the secondary button's fill in the secondary colour, found ${secondaryFill.length}`);
+  const secondaryInk = rules.filter(({ selector, body }) => /\.pr-button\.secondary$/.test(selector)
+    && /color\s*:\s*var\(--pr-on-secondary\)/.test(body));
+  assert.equal(secondaryInk.length, 1,
+    `expected exactly one rule giving the secondary button its tested ink, found ${secondaryInk.length}`);
+
+  /* Opt-in. A tint that applies to anything other than its own variant brings
+     back the rule that enumerates its exceptions. */
   for (const { selector, body } of rules) {
-    if (!/background\s*:\s*var\(--pr-primary\)/.test(body)) continue;
-    assert.ok(/\.pr-button\.primary\b/.test(selector),
-      `${selector} paints a button in the primary colour without asking for .primary`);
+    if (/background\s*:\s*var\(--pr-primary\)/.test(body)) {
+      assert.ok(/\.pr-button\.primary\b/.test(selector),
+        `${selector} paints a button in the primary colour without asking for .primary`);
+    }
+    if (/var\(--pr-(on-)?secondary\)/.test(body)) {
+      assert.ok(/\.pr-button\.secondary\b/.test(selector),
+        `${selector} paints a button in the secondary colour without asking for .secondary`);
+    }
   }
 
   const quiet = rules.find(({ selector, body }) => /\.pr-button\.quiet::before/.test(selector)
@@ -769,10 +776,14 @@ check('every surface publishes its recipe as token references, and the file is c
   }
 
   const defined = new Set();
-  for (const sheet of ['prismata-theme.css', 'prismata.css']) {
+  for (const sheet of ['prismata-theme.css', 'prismata.css', 'prismata-fidelity.css']) {
     const text = fs.readFileSync(path.join(__dirname, '../core/assets', sheet), 'utf8');
     for (const m of text.matchAll(/(--pr-[-\w]+)\s*:/g)) defined.add(m[1]);
   }
+  /* The lite tier's measurements (`--pr-lite-w`, `-h`, `-x`, `-y`) are set by the
+     fidelity runtime when layout changes, not by a stylesheet. */
+  const runtime = fs.readFileSync(path.join(__dirname, '../core/assets/core/fidelity.js'), 'utf8');
+  for (const m of runtime.matchAll(/setProperty\(\s*'(--pr-[-\w]+)'/g)) defined.add(m[1]);
   for (const r of recipes) {
     for (const token of r.tokens) assert.ok(defined.has(token), `${r.id} references ${token}, which no stylesheet defines`);
     for (const m of JSON.stringify(r).matchAll(/var\(\s*(--pr-[-\w]+)/g)) {
@@ -1256,6 +1267,221 @@ check('the selection pill: stylesheet, runtime and recipe agree', () => {
   assert.ok(recipe, 'motion-recipes.json has no selection-travel');
   assert.equal(recipe.overshoot, 'never');
   assert.equal(recipe.spring.dampingRatio, 1);
+});
+
+/* ------------------------------------------------------ fidelity tiers */
+
+const fs = require('node:fs');
+const path = require('node:path');
+const fidelity = require('../core/assets/core/fidelity.js');
+
+check('fidelity: baseline is the default and the approved look', () => {
+  assert.equal(fidelity.resolveFidelity().tier, 'baseline');
+  assert.equal(fidelity.resolveFidelity({ requested: 'shiny' }).tier, 'baseline');
+  /* A rule never pulls a product off baseline it asked for. */
+  assert.equal(fidelity.resolveFidelity({ requested: 'baseline', rules: [{ when: {}, tier: 'lite' }] }).tier, 'baseline');
+});
+
+check('fidelity: device rules match per platform, model and GPU, first match wins', () => {
+  const pixel = { platform: 'Android', model: 'Pixel 6 Pro', mobile: true, gpu: 'Mali-G78', cores: 8, deviceMemory: 8 };
+  const rules = [
+    { name: 'old Pixels', when: { platform: 'Android', model: '/^Pixel [3-6]/' }, tier: 'lite' },
+    { when: { platform: 'Android' }, tier: 'full' },
+  ];
+  assert.deepEqual(fidelity.resolveFidelity({ requested: 'full', rules, signals: pixel }), { tier: 'lite', reason: 'rule 0 (old Pixels)' });
+  assert.equal(fidelity.resolveFidelity({ requested: 'full', rules, signals: { ...pixel, model: 'Pixel 9' } }).tier, 'full');
+  assert.equal(fidelity.resolveFidelity({ requested: 'auto', rules: [{ when: { gpu: /Intel.*UHD/i }, tier: 'lite' }], signals: { gpu: 'ANGLE (Intel, Intel(R) UHD Graphics 620)' } }).tier, 'lite');
+  /* A signal the browser does not report never matches: a model rule cannot
+     catch Safari, which reports no model. */
+  assert.equal(fidelity.ruleMatches({ when: { model: '/Pixel/' } }, { platform: 'iOS' }), false);
+  /* An unknown key never matches, so a typo cannot widen a rule to everyone. */
+  assert.equal(fidelity.ruleMatches({ when: { modle: 'Pixel 6' } }, pixel), false);
+  assert.equal(fidelity.ruleMatches({ when: { maxDeviceMemory: 4 } }, { deviceMemory: 8 }), false);
+  assert.equal(fidelity.ruleMatches({ when: { platform: ['Windows', 'Linux'] } }, { platform: 'linux' }), true);
+});
+
+check('fidelity: auto sends a device that cannot afford live blur to lite', () => {
+  const auto = (signals) => fidelity.resolveFidelity({ requested: 'auto', signals }).tier;
+  assert.equal(auto({ gpu: 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0)), SwiftShader driver)' }), 'lite');
+  assert.equal(auto({ gpu: 'llvmpipe (LLVM 15.0.7, 256 bits)' }), 'lite');
+  assert.equal(auto({ saveData: true }), 'lite');
+  assert.equal(auto({ deviceMemory: 2 }), 'lite');
+  assert.equal(auto({ mobile: true, cores: 4 }), 'lite');
+  assert.equal(auto({ gpu: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro)', deviceMemory: 8, cores: 12 }), 'full');
+  assert.equal(auto({ gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics Direct3D11)' }), 'full');
+});
+
+check('fidelity: accessibility settings resolve every request to baseline', () => {
+  for (const requested of ['full', 'lite', 'auto']) {
+    assert.equal(fidelity.resolveFidelity({ requested, signals: { reducedTransparency: true } }).tier, 'baseline');
+    assert.equal(fidelity.resolveFidelity({ requested, signals: { forcedColors: true } }).tier, 'baseline');
+    assert.equal(fidelity.resolveFidelity({ requested, effects: 'opaque' }).tier, 'baseline');
+  }
+});
+
+check('fidelity: the stylesheet keeps every tier inside the layer it overrides', () => {
+  const sheet = fs.readFileSync(path.join(__dirname, '../core/assets/prismata-fidelity.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  /* No rule outside a layer: an unlayered tier rule would outrank every
+     accessibility rule in prismata.css whatever its specificity. */
+  let depth = 0; let i = 0; const top = [];
+  while (i < sheet.length) {
+    const open = sheet.indexOf('{', i);
+    if (open < 0) break;
+    if (depth === 0) top.push(sheet.slice(i, open).trim().split(/\s+/).slice(0, 2).join(' '));
+    let d = 1; let j = open + 1;
+    while (d) { if (sheet[j] === '{') d++; else if (sheet[j] === '}') d--; j++; }
+    i = j;
+  }
+  for (const head of top) assert.ok(/^@layer prismata\.(reset|component)$|^@property /.test(head), `unlayered or misplaced block: ${head}`);
+  /* Every tier selector is scoped by :where(), so it adds no specificity. */
+  for (const m of sheet.matchAll(/\[data-prismata-fidelity=(full|lite)\]/g)) {
+    assert.equal(sheet.slice(m.index - 7, m.index), ':where(', `an unscoped tier selector near ${sheet.slice(m.index, m.index + 60)}`);
+  }
+  /* Lite removes the live blur from every surface prismata.css blurs. */
+  for (const surface of ['.pr-frost', '.pr-resin', '.pr-dock', '.pr-table-scroll', '.pr-mirage', 'button', '.pr-choice', '.pr-group']) {
+    assert.ok(sheet.includes(surface), `prismata-fidelity.css does not handle ${surface}`);
+  }
+});
+
+check('fidelity: the Liquid Glass lens is edge lensing, clear at the centre', () => {
+  /* lensMap needs a canvas, so the profile is checked through the same
+     arithmetic: (1 - t)^2 across the band, zero beyond it. */
+  const weight = (inside, band) => { const t = Math.min(1, Math.max(0, inside / band)); return (1 - t) * (1 - t); };
+  assert.equal(weight(0, 16), 1);
+  assert.equal(weight(16, 16), 0);
+  assert.ok(weight(4, 16) > weight(8, 16) && weight(8, 16) > weight(12, 16));
+  const source = fs.readFileSync(path.join(__dirname, '../core/assets/core/fidelity.js'), 'utf8');
+  assert.ok(source.includes('(1 - t) * (1 - t)'), 'lensMap no longer uses the (1 - t)^2 rim profile');
+  assert.ok(/color-interpolation-filters', 'sRGB'/.test(source), 'the lens filter must interpolate in sRGB or the map is re-encoded');
+});
+
+check('the shader manifest declares every uniform the shaders read', () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../core/assets/shaders/manifest.json'), 'utf8'));
+  const dir = path.join(__dirname, '../core/assets/shaders');
+  for (const file of fs.readdirSync(dir).filter((f) => /\.(frag|glsl)$/.test(f))) {
+    for (const m of fs.readFileSync(path.join(dir, file), 'utf8').matchAll(/^\s*uniform\s+\w+\s+(u_\w+)/gm)) {
+      assert.ok(manifest.uniforms[m[1]], `${file} reads ${m[1]}, which the manifest's uniform contract does not declare`);
+    }
+  }
+});
+
+/* ---------------------------------------------------- generated palettes */
+
+const paletteGen = require('../core/assets/core/palette.js');
+const resolver = require('../core/assets/prismata.js');
+const flat = require('../core/tokens/prismata.json');
+
+check('palettes: any brand colour yields a palette that clears every floor', () => {
+  /* A seeded walk, so a failure reproduces. */
+  let x = 20261128; const rnd = () => ((x = (x * 1103515245 + 12345) % 2147483648) / 2147483648);
+  const hex = () => '#' + Math.floor(rnd() * 0xffffff).toString(16).padStart(6, '0');
+  for (let i = 0; i < 400; i++) {
+    const p = paletteGen.generatePalette({ seed: hex(), companion: i % 2 ? hex() : undefined, tint: rnd() });
+    assert.ok(p.checks.every((c) => c.pass));
+    for (const mode of ['light', 'dark']) {
+      for (const role of Object.keys(flat.palettes.prism.modes[mode])) assert.ok(p.modes[mode][role], `${mode} lacks ${role}`);
+      for (const role of ['secondary', 'onSecondary', 'secondarySoft', 'onSecondarySoft']) assert.ok(p.modes[mode][role], `${mode} lacks ${role}`);
+      const [sec, pri] = [p.modes[mode].secondary, p.modes[mode].primary].map((h) => paletteGen.rgbToOklch(h)[1]);
+      assert.ok(sec <= pri + 0.003, `${p.seed} ${mode}: secondary chroma ${sec.toFixed(3)} above primary ${pri.toFixed(3)}`);
+    }
+  }
+});
+
+check('palettes: the floors agree with the six authored palettes', () => {
+  for (const [name, p] of Object.entries(flat.palettes)) {
+    const failed = paletteGen.checkPalette(p).filter((c) => !c.pass);
+    assert.equal(failed.length, 0, `${name}: ${failed.map((c) => `${c.mode} ${c.role} ${c.ratio}`).join(', ')}`);
+  }
+});
+
+/* Ruling 3 of 28 November 2026: every authored palette carries a secondary
+   action pair, derived from its companion against its own grounds. The pair
+   must be in sync with the derivation, clear its floors (checked above), reach
+   the resolver, and read as a different colour from the primary: a secondary
+   that collapses onto the primary is a second primary under another name. */
+check('palettes: every authored palette carries a distinct, derived secondary pair', () => {
+  const { execFileSync } = require('node:child_process');
+  execFileSync(process.execPath, [require('node:path').join(__dirname, '../tools/derive-secondary.cjs'), '--check'], { stdio: 'pipe' });
+  const lab = (hex) => {
+    const [L, C, H] = paletteGen.rgbToOklch(hex);
+    return [L, C * Math.cos(H * Math.PI / 180), C * Math.sin(H * Math.PI / 180)];
+  };
+  const distance = (a, b) => Math.hypot(...lab(a).map((v, i) => v - lab(b)[i]));
+  for (const [name, p] of Object.entries(flat.palettes)) {
+    for (const mode of ['light', 'dark']) {
+      const m = p.modes[mode];
+      for (const role of ['secondary', 'onSecondary', 'secondarySoft', 'onSecondarySoft']) {
+        assert.match(m[role] || '', /^#[0-9a-f]{6}$/i, `${name} ${mode} lacks ${role}`);
+      }
+      /* Ranked below the primary: never more saturated (hex rounding allowed). */
+      assert.ok(paletteGen.rgbToOklch(m.secondary)[1] <= paletteGen.rgbToOklch(m.primary)[1] + 0.003,
+        `${name} ${mode}: secondary ${m.secondary} is more saturated than primary ${m.primary}`);
+      assert.ok(distance(m.secondary, m.primary) >= 0.08,
+        `${name} ${mode}: secondary ${m.secondary} is within ${distance(m.secondary, m.primary).toFixed(3)} of primary ${m.primary}`);
+      const t = resolver.resolve({ palette: name }, mode);
+      assert.equal(t['--pr-secondary'], m.secondary);
+      assert.equal(t['--pr-on-secondary-soft'], m.onSecondarySoft);
+      const audit = resolver.audit({ palette: name }, mode);
+      for (const label of ['Secondary label / action', 'Secondary container']) {
+        const row = audit.find((r) => r.label === label);
+        assert.ok(row && row.ratio >= row.minimum, `${name} ${mode}: ${label} ${row?.ratio}`);
+      }
+    }
+  }
+});
+
+/* Ruling 4 of 28 November 2026: the atmosphere styles and the tiers reach the
+   native platforms through the recipes. Every non-default atmosphere style
+   changes Plastic, lite takes the live blur off Frost, and the lens a native
+   port builds is the one the web runtime builds. */
+check('recipes: atmosphere styles and fidelity tiers are published as variants', () => {
+  const recipes = require('../core/tokens/surface-recipes.json');
+  const fidelity = require('../core/assets/core/fidelity.js');
+  const byId = Object.fromEntries(recipes.surfaces.map((s) => [s.id, s]));
+  for (const style of ['horizon', 'spotlight', 'mesh', 'still']) {
+    const v = byId.plastic.variants.atmosphere[style];
+    assert.ok(v && v.declarations['--pr-atmosphere-image'], `plastic has no ${style} atmosphere`);
+  }
+  const lite = byId.frost.variants.fidelity.lite.declarations;
+  assert.equal(lite['backdrop-filter'], 'none');
+  assert.match(lite['background-image'], /var\(--pr-atmosphere-image/);
+  for (const s of recipes.surfaces) {
+    for (const tier of ['lite', 'full']) {
+      const rt = s.variants?.fidelity[tier]?.conditions?.['@media (prefers-reduced-transparency:reduce)'];
+      if (rt) assert.equal(rt.declarations.background, 'var(--pr-surface)', `${s.id} ${tier} under reduced transparency`);
+    }
+  }
+  assert.deepEqual(recipes.fidelity.full.lens, JSON.parse(JSON.stringify(fidelity.LENS)));
+});
+
+check('palettes: a grey brand gets neutral grounds, and the brand colour is kept as decoration', () => {
+  const p = paletteGen.generatePalette({ seed: '#222222' });
+  assert.equal(p.modes.light.canvas, '#F7F7F7');
+  const strong = paletteGen.generatePalette({ seed: '#F5C84C' });
+  /* A yellow too light for white ink keeps its identity in decorative. */
+  assert.equal(strong.modes.light.decorative, '#F5C84C');
+});
+
+check('palettes: the resolver and preferences accept a generated palette in place of a name', () => {
+  const p = paletteGen.generatePalette({ seed: '#00C2A8', name: 'Lagoon' });
+  const t = resolver.resolve({ palette: p }, 'dark');
+  assert.equal(t['--pr-primary'], p.modes.dark.primary);
+  assert.equal(t['--pr-secondary'], p.modes.dark.secondary);
+  assert.equal(resolver.resolve({ palette: 'cobalt' }, 'light')['--pr-primary'], flat.palettes.cobalt.modes.light.primary);
+  /* Anything that is neither a name nor a complete entry is the default. */
+  assert.equal(resolver.resolve({ palette: { modes: {} } }, 'light')['--pr-primary'], flat.palettes.prism.modes.light.primary);
+  const n = preferences.normalisePreferences({ palette: p, atmosphereStyle: 'mesh' }, { ...flat.default, palettes: flat.palettes });
+  assert.equal(n.palette, p);
+  assert.equal(n.atmosphereStyle, 'mesh');
+  assert.equal(preferences.normalisePreferences({ atmosphereStyle: 'confetti' }, flat.default).atmosphereStyle, undefined);
+});
+
+check('atmosphere styles: every style is a Plastic recipe in the stylesheet, and still is flat', () => {
+  const css = fs.readFileSync(path.join(__dirname, '../core/assets/prismata.css'), 'utf8');
+  for (const style of preferences.ATMOSPHERE_STYLES.filter((s) => s !== 'aurora')) {
+    assert.ok(css.includes(`[data-prismata-atmosphere=${style}]) :is(.pr-plastic,.pr-foundation)`), `no Plastic rule for ${style}`);
+  }
+  assert.ok(/\[data-prismata-atmosphere=still\]\)\{--pr-atmosphere-image:none\}/.test(css));
 });
 
 /* -------------------------------------------------------------- report */

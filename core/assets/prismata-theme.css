@@ -13,6 +13,10 @@
   --pr-on-primary: #ffffff;
   --pr-primary-soft: #e6dbfc;
   --pr-on-primary-soft: #2b195a;
+  --pr-secondary: #D125AB;
+  --pr-on-secondary: #FFFFFF;
+  --pr-secondary-soft: #FFD7F1;
+  --pr-on-secondary-soft: #62084F;
   --pr-outline: #624a9f;
   --pr-decorative: #7338EF;
   --pr-companion: #EF48C6;
@@ -197,6 +201,10 @@
   --pr-on-primary: #ffffff;
   --pr-primary-soft: #e6dbfc;
   --pr-on-primary-soft: #2b195a;
+  --pr-secondary: #D125AB;
+  --pr-on-secondary: #FFFFFF;
+  --pr-secondary-soft: #FFD7F1;
+  --pr-on-secondary-soft: #62084F;
   --pr-outline: #624a9f;
   --pr-decorative: #7338EF;
   --pr-companion: #EF48C6;
@@ -381,6 +389,10 @@
   --pr-on-primary: #16102e;
   --pr-primary-soft: #331e65;
   --pr-on-primary-soft: #ebe3fd;
+  --pr-secondary: #D08BB9;
+  --pr-on-secondary: #1B0815;
+  --pr-secondary-soft: #43293A;
+  --pr-on-secondary-soft: #F0CBE3;
   --pr-outline: #bfa3f8;
   --pr-decorative: #7e48f0;
   --pr-companion: #EF48C6;

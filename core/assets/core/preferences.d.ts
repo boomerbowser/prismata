@@ -8,8 +8,20 @@
 
 export interface PrismataRange { min: number; max: number; }
 
+/** A palette from core/palette.js generatePalette, accepted wherever a
+ *  palette name is. See palette.d.ts for the full shape. */
+export interface PrismataPaletteEntry {
+  name: string;
+  modes: { light: Record<string, string>; dark: Record<string, string> };
+  [key: string]: unknown;
+}
+
+/** Plastic's atmosphere recipes (data-prismata-atmosphere). */
+export type PrismataAtmosphereStyle = 'aurora' | 'horizon' | 'spotlight' | 'mesh' | 'still';
+
 export interface PrismataPreferences {
-  palette: string;
+  palette: string | PrismataPaletteEntry;
+  atmosphereStyle?: PrismataAtmosphereStyle;
   mode: 'light' | 'dark';
   density: 'comfortable' | 'compact';
   font: string;
@@ -43,6 +55,8 @@ export function resolveDuration(base: number, motionSpeed: number, reduceMotion:
 export const RANGES: Record<'atmosphere' | 'translucency' | 'elevation' | 'radius' | 'motionSpeed', PrismataRange>;
 export const CHOICES: Record<'palette' | 'mode' | 'density' | 'font', readonly string[]>;
 export const DURATION_CEILING: number;
+export const ATMOSPHERE_STYLES: readonly PrismataAtmosphereStyle[];
+export function isPaletteEntry(value: unknown): value is PrismataPaletteEntry;
 
 declare const preferences: {
   normalisePreferences: typeof normalisePreferences;
@@ -50,5 +64,7 @@ declare const preferences: {
   RANGES: typeof RANGES;
   CHOICES: typeof CHOICES;
   DURATION_CEILING: typeof DURATION_CEILING;
+  ATMOSPHERE_STYLES: typeof ATMOSPHERE_STYLES;
+  isPaletteEntry: typeof isPaletteEntry;
 };
 export default preferences;

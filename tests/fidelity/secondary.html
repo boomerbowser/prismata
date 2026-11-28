@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prismata secondary action, every palette</title>
+<!-- The secondary action beside the primary and the neutral control, in all six
+     authored palettes and both modes, each scope themed by the resolver. The
+     last rows repeat Prism under the opaque effects setting and the lite tier.
+     Serve over HTTP from the workspace root; file:// blocks nothing here, but
+     the fidelity runtime measures layout. -->
+<link rel="stylesheet" href="../../core/assets/prismata-theme.css">
+<link rel="stylesheet" href="../../core/assets/prismata.css">
+<link rel="stylesheet" href="../../core/assets/prismata-fidelity.css">
+<style>
+  body { margin: 0; font: 15px/1.5 var(--pr-font); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cell { padding: 16px 20px; display: grid; gap: 12px; color: var(--pr-text); }
+  .cell h2 { margin: 0; font-size: 14px; font-weight: 700; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+</style>
+<script src="../../core/assets/tokens.js"></script>
+<script src="../../core/assets/prismata.js"></script>
+<script src="../../core/assets/core/fidelity.js"></script>
+</head>
+<body>
+<div class="grid" id="grid"></div>
+<script>
+  const grid = document.getElementById('grid');
+  const cell = (palette, mode, extra = {}) => {
+    const el = document.createElement('div');
+    el.className = 'cell pr-plastic';
+    el.setAttribute('data-prismata-mode', mode);
+    for (const [k, v] of Object.entries(extra)) el.setAttribute(k, v);
+    for (const [k, v] of Object.entries(Prismata.resolve({ palette }, mode))) el.style.setProperty(k, v);
+    const label = [palette, mode, ...Object.values(extra)].join(', ');
+    el.innerHTML = `<h2>${label}</h2><div class="row">
+      <button class="pr-button primary">Publish</button>
+      <button class="pr-button secondary">Save draft</button>
+      <button class="pr-button">Preview</button>
+      <button class="pr-button secondary" aria-pressed="true">Pinned</button></div>`;
+    grid.appendChild(el);
+    return el;
+  };
+  for (const palette of ['prism', 'fuchsia', 'cobalt', 'ion', 'amethyst', 'harbor']) {
+    for (const mode of ['light', 'dark']) cell(palette, mode);
+  }
+  cell('prism', 'light', { 'data-effects': 'opaque' });
+  cell('prism', 'dark', { 'data-effects': 'opaque' });
+  const lite = [cell('prism', 'light', { 'data-prismata-fidelity': 'lite' }), cell('prism', 'dark', { 'data-prismata-fidelity': 'lite' })];
+  for (const el of lite) PrismataCore.fidelity.enhance(el);
+</script>
+</body>
+</html>
