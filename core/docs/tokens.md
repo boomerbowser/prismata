@@ -24,7 +24,7 @@ component out of every theme, mode and palette change made at the semantic tier.
 
 Raw values. A component never references a primitive directly: a primitive is what a semantic token points at, so the meaning can be re-pointed without editing every use site.
 
-213 tokens.
+261 tokens.
 
 ### Primitive · palette
 
@@ -42,6 +42,10 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.prism.light.onPrimary` | color | `#ffffff` | Ink on the action colour |
 | `primitive.palette.prism.light.primarySoft` | color | `#e6dbfc` | Selected or authored container |
 | `primitive.palette.prism.light.onPrimarySoft` | color | `#2b195a` | Ink on the soft container |
+| `primitive.palette.prism.light.secondary` | color | `#D125AB` | Second action colour, from the companion |
+| `primitive.palette.prism.light.onSecondary` | color | `#FFFFFF` | Ink on the second action colour |
+| `primitive.palette.prism.light.secondarySoft` | color | `#FFD7F1` | Second soft container |
+| `primitive.palette.prism.light.onSecondarySoft` | color | `#62084F` | Ink on the second soft container |
 | `primitive.palette.prism.light.outline` | color | `#624a9f` | Functional boundary |
 | `primitive.palette.prism.light.decorative` | color | `#7338EF` | Atmosphere and decorative light |
 | `primitive.palette.prism.light.companion` | color | `#EF48C6` | Paired atmosphere colour |
@@ -55,6 +59,10 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.prism.dark.onPrimary` | color | `#16102e` | Ink on the action colour |
 | `primitive.palette.prism.dark.primarySoft` | color | `#331e65` | Selected or authored container |
 | `primitive.palette.prism.dark.onPrimarySoft` | color | `#ebe3fd` | Ink on the soft container |
+| `primitive.palette.prism.dark.secondary` | color | `#D08BB9` | Second action colour, from the companion |
+| `primitive.palette.prism.dark.onSecondary` | color | `#1B0815` | Ink on the second action colour |
+| `primitive.palette.prism.dark.secondarySoft` | color | `#43293A` | Second soft container |
+| `primitive.palette.prism.dark.onSecondarySoft` | color | `#F0CBE3` | Ink on the second soft container |
 | `primitive.palette.prism.dark.outline` | color | `#bfa3f8` | Functional boundary |
 | `primitive.palette.prism.dark.decorative` | color | `#7e48f0` | Atmosphere and decorative light |
 | `primitive.palette.prism.dark.companion` | color | `#EF48C6` | Paired atmosphere colour |
@@ -71,6 +79,10 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.fuchsia.light.onPrimary` | color | `#ffffff` | Ink on the action colour |
 | `primitive.palette.fuchsia.light.primarySoft` | color | `#f4d6ec` | Selected or authored container |
 | `primitive.palette.fuchsia.light.onPrimarySoft` | color | `#440f3d` | Ink on the soft container |
+| `primitive.palette.fuchsia.light.secondary` | color | `#7B55F2` | Second action colour, from the companion |
+| `primitive.palette.fuchsia.light.onSecondary` | color | `#FFFFFF` | Ink on the second action colour |
+| `primitive.palette.fuchsia.light.secondarySoft` | color | `#E3E1FF` | Second soft container |
+| `primitive.palette.fuchsia.light.onSecondarySoft` | color | `#39227A` | Ink on the second soft container |
 | `primitive.palette.fuchsia.light.outline` | color | `#813e7a` | Functional boundary |
 | `primitive.palette.fuchsia.light.decorative` | color | `#C01993` | Atmosphere and decorative light |
 | `primitive.palette.fuchsia.light.companion` | color | `#7C4DFF` | Paired atmosphere colour |
@@ -84,6 +96,10 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.fuchsia.dark.onPrimary` | color | `#1f0d23` | Ink on the action colour |
 | `primitive.palette.fuchsia.dark.primarySoft` | color | `#4e1344` | Selected or authored container |
 | `primitive.palette.fuchsia.dark.onPrimarySoft` | color | `#f6dff0` | Ink on the soft container |
+| `primitive.palette.fuchsia.dark.secondary` | color | `#A29BDF` | Second action colour, from the companion |
+| `primitive.palette.fuchsia.dark.onSecondary` | color | `#0F0C1F` | Ink on the second action colour |
+| `primitive.palette.fuchsia.dark.secondarySoft` | color | `#322F48` | Second soft container |
+| `primitive.palette.fuchsia.dark.onSecondarySoft` | color | `#D5D3F7` | Ink on the second soft container |
 | `primitive.palette.fuchsia.dark.outline` | color | `#e295cd` | Functional boundary |
 | `primitive.palette.fuchsia.dark.decorative` | color | `#c52b9c` | Atmosphere and decorative light |
 | `primitive.palette.fuchsia.dark.companion` | color | `#7C4DFF` | Paired atmosphere colour |
@@ -100,6 +116,10 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.cobalt.light.onPrimary` | color | `#ffffff` | Ink on the action colour |
 | `primitive.palette.cobalt.light.primarySoft` | color | `#d8e1fb` | Selected or authored container |
 | `primitive.palette.cobalt.light.onPrimarySoft` | color | `#132458` | Ink on the soft container |
+| `primitive.palette.cobalt.light.secondary` | color | `#6C4DEA` | Second action colour, from the companion |
+| `primitive.palette.cobalt.light.onSecondary` | color | `#FFFFFF` | Ink on the second action colour |
+| `primitive.palette.cobalt.light.secondarySoft` | color | `#E1E1FF` | Second soft container |
+| `primitive.palette.cobalt.light.onSecondarySoft` | color | `#36247B` | Ink on the second soft container |
 | `primitive.palette.cobalt.light.outline` | color | `#44579c` | Functional boundary |
 | `primitive.palette.cobalt.light.decorative` | color | `#2758E8` | Atmosphere and decorative light |
 | `primitive.palette.cobalt.light.companion` | color | `#6D47F2` | Paired atmosphere colour |
@@ -113,6 +133,10 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.cobalt.dark.onPrimary` | color | `#0d142d` | Ink on the action colour |
 | `primitive.palette.cobalt.dark.primarySoft` | color | `#182962` | Selected or authored container |
 | `primitive.palette.cobalt.dark.onPrimarySoft` | color | `#e1e8fc` | Ink on the soft container |
+| `primitive.palette.cobalt.dark.secondary` | color | `#9F9ED6` | Second action colour, from the companion |
+| `primitive.palette.cobalt.dark.onSecondary` | color | `#0E0D1D` | Ink on the second action colour |
+| `primitive.palette.cobalt.dark.secondarySoft` | color | `#313045` | Second soft container |
+| `primitive.palette.cobalt.dark.onSecondarySoft` | color | `#D4D4F2` | Ink on the second soft container |
 | `primitive.palette.cobalt.dark.outline` | color | `#9cb2f4` | Functional boundary |
 | `primitive.palette.cobalt.dark.decorative` | color | `#3865ea` | Atmosphere and decorative light |
 | `primitive.palette.cobalt.dark.companion` | color | `#6D47F2` | Paired atmosphere colour |
@@ -129,6 +153,10 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.ion.light.onPrimary` | color | `#ffffff` | Ink on the action colour |
 | `primitive.palette.ion.light.primarySoft` | color | `#d1e8ec` | Selected or authored container |
 | `primitive.palette.ion.light.onPrimarySoft` | color | `#06303e` | Ink on the soft container |
+| `primitive.palette.ion.light.secondary` | color | `#4F5E9B` | Second action colour, from the companion |
+| `primitive.palette.ion.light.onSecondary` | color | `#FFFFFF` | Ink on the second action colour |
+| `primitive.palette.ion.light.secondarySoft` | color | `#DCE4FC` | Second soft container |
+| `primitive.palette.ion.light.onSecondarySoft` | color | `#2B355B` | Ink on the second soft container |
 | `primitive.palette.ion.light.outline` | color | `#34667c` | Functional boundary |
 | `primitive.palette.ion.light.decorative` | color | `#007E97` | Atmosphere and decorative light |
 | `primitive.palette.ion.light.companion` | color | `#3D45E5` | Paired atmosphere colour |
@@ -142,6 +170,10 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.ion.dark.onPrimary` | color | `#081924` | Ink on the action colour |
 | `primitive.palette.ion.dark.primarySoft` | color | `#0a3646` | Selected or authored container |
 | `primitive.palette.ion.dark.onPrimarySoft` | color | `#dbedf0` | Ink on the soft container |
+| `primitive.palette.ion.dark.secondary` | color | `#99A3C6` | Second action colour, from the companion |
+| `primitive.palette.ion.dark.onSecondary` | color | `#0C0F19` | Ink on the second action colour |
+| `primitive.palette.ion.dark.secondarySoft` | color | `#2E323F` | Second soft container |
+| `primitive.palette.ion.dark.onSecondarySoft` | color | `#D1D7E9` | Ink on the second soft container |
 | `primitive.palette.ion.dark.outline` | color | `#8ac4cf` | Functional boundary |
 | `primitive.palette.ion.dark.decorative` | color | `#14889f` | Atmosphere and decorative light |
 | `primitive.palette.ion.dark.companion` | color | `#3D45E5` | Paired atmosphere colour |
@@ -158,6 +190,10 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.amethyst.light.onPrimary` | color | `#ffffff` | Ink on the action colour |
 | `primitive.palette.amethyst.light.primarySoft` | color | `#e9daf5` | Selected or authored container |
 | `primitive.palette.amethyst.light.onPrimarySoft` | color | `#30174d` | Ink on the soft container |
+| `primitive.palette.amethyst.light.secondary` | color | `#C13CA6` | Second action colour, from the companion |
+| `primitive.palette.amethyst.light.onSecondary` | color | `#FFFFFF` | Ink on the second action colour |
+| `primitive.palette.amethyst.light.secondarySoft` | color | `#FFD6F3` | Second soft container |
+| `primitive.palette.amethyst.light.onSecondarySoft` | color | `#610951` | Ink on the second soft container |
 | `primitive.palette.amethyst.light.outline` | color | `#69478f` | Functional boundary |
 | `primitive.palette.amethyst.light.decorative` | color | `#8430C6` | Atmosphere and decorative light |
 | `primitive.palette.amethyst.light.companion` | color | `#CE49B2` | Paired atmosphere colour |
@@ -171,6 +207,10 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.amethyst.dark.onPrimary` | color | `#180f29` | Ink on the action colour |
 | `primitive.palette.amethyst.dark.primarySoft` | color | `#391b56` | Selected or authored container |
 | `primitive.palette.amethyst.dark.onPrimarySoft` | color | `#eee2f7` | Ink on the soft container |
+| `primitive.palette.amethyst.dark.secondary` | color | `#C98FB9` | Second action colour, from the companion |
+| `primitive.palette.amethyst.dark.onSecondary` | color | `#190915` | Ink on the second action colour |
+| `primitive.palette.amethyst.dark.secondarySoft` | color | `#402B3A` | Second soft container |
+| `primitive.palette.amethyst.dark.onSecondarySoft` | color | `#ECCDE2` | Ink on the second soft container |
 | `primitive.palette.amethyst.dark.outline` | color | `#c6a0e5` | Functional boundary |
 | `primitive.palette.amethyst.dark.decorative` | color | `#8e41cb` | Atmosphere and decorative light |
 | `primitive.palette.amethyst.dark.companion` | color | `#CE49B2` | Paired atmosphere colour |
@@ -187,6 +227,10 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.harbor.light.onPrimary` | color | `#f9f8ff` | Ink on the action colour |
 | `primitive.palette.harbor.light.primarySoft` | color | `#b8cbff` | Selected or authored container |
 | `primitive.palette.harbor.light.onPrimarySoft` | color | `#2f436e` | Ink on the soft container |
+| `primitive.palette.harbor.light.secondary` | color | `#7D6C9D` | Second action colour, from the companion |
+| `primitive.palette.harbor.light.onSecondary` | color | `#FFFFFF` | Ink on the second action colour |
+| `primitive.palette.harbor.light.secondarySoft` | color | `#E7E1F4` | Second soft container |
+| `primitive.palette.harbor.light.onSecondarySoft` | color | `#3C3150` | Ink on the second soft container |
 | `primitive.palette.harbor.light.outline` | color | `#787a84` | Functional boundary |
 | `primitive.palette.harbor.light.decorative` | color | `#4669B2` | Atmosphere and decorative light |
 | `primitive.palette.harbor.light.companion` | color | `#8970B5` | Paired atmosphere colour |
@@ -200,6 +244,10 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.harbor.dark.onPrimary` | color | `#314060` | Ink on the action colour |
 | `primitive.palette.harbor.dark.primarySoft` | color | `#445274` | Selected or authored container |
 | `primitive.palette.harbor.dark.onPrimarySoft` | color | `#dae3ff` | Ink on the soft container |
+| `primitive.palette.harbor.dark.secondary` | color | `#AA9DC4` | Second action colour, from the companion |
+| `primitive.palette.harbor.dark.onSecondary` | color | `#110D18` | Ink on the second action colour |
+| `primitive.palette.harbor.dark.secondarySoft` | color | `#35303E` | Second soft container |
+| `primitive.palette.harbor.dark.onSecondarySoft` | color | `#DAD4E8` | Ink on the second soft container |
 | `primitive.palette.harbor.dark.outline` | color | `#73757f` | Functional boundary |
 | `primitive.palette.harbor.dark.decorative` | color | `#4669B2` | Atmosphere and decorative light |
 | `primitive.palette.harbor.dark.companion` | color | `#8970B5` | Paired atmosphere colour |

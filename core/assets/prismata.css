@@ -17,14 +17,19 @@
    a material property and stays. The drift of that glow across the foundation
    is ambient motion, which is deferred with the rest of the tier, so the
    gradient holds at its resting position. */
-:is(.pr-plastic,.pr-foundation){background-color:var(--pr-canvas);background-image:radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse at 96% 88%,var(--pr-atmosphere-two),transparent 63%);isolation:isolate}
+/* The atmosphere is a custom property so it inherits: the lite fidelity tier
+   (prismata-fidelity.css) paints Frost from this same image, frozen, instead of
+   blurring live. It is substituted here, so it carries this scope's palette.
+   --pr-atmosphere-base is set only where the base is not --pr-canvas: the
+   inactive window below. */
+:is(.pr-plastic,.pr-foundation){--pr-atmosphere-image:radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse at 96% 88%,var(--pr-atmosphere-two),transparent 63%);background-color:var(--pr-canvas);background-image:var(--pr-atmosphere-image);isolation:isolate}
 :is(.pr-haze,.pr-surface){background:var(--pr-surface);border:1px solid var(--pr-edge);border-radius:var(--pr-radius);box-shadow:var(--pr-shadow-content);color:var(--pr-text)}
 :is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass){position:relative;isolation:isolate;border:1px solid var(--pr-rim);background:var(--pr-frost-fill);box-shadow:var(--pr-shadow-panel);border-radius:calc(var(--pr-radius) + 6px);-webkit-backdrop-filter:blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation));backdrop-filter:blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation))}
 :is(.pr-frost,.pr-acrylic):before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;opacity:var(--pr-grain-opacity);background-image:url('grain.svg')}
 :is(.pr-resin,.pr-glass){background:var(--pr-resin-fill);border-radius:999px;box-shadow:var(--pr-shadow-float);-webkit-backdrop-filter:blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation));backdrop-filter:blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))}
 .pr-well{background:var(--pr-surface);border-radius:calc(var(--pr-radius) - 7px);color:var(--pr-text);border:1px solid var(--pr-edge)}
 .pr-button{min-height:48px;padding:15px 24px;border-radius:999px;border:1px solid transparent;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;line-height:1.3}
-/* The button vocabulary is four names, and each names a colour role Prismata
+/* The button vocabulary is five names, and each names a colour role Prismata
    defines.
 
    `.pr-button` is the action control: a Resin shell with the neutral Haze
@@ -33,10 +38,9 @@
    destructive boundary. Emphasis is opt-in, because a rule that enumerates
    the variants it must not tint paints every variant it forgets.
 
-   There is no `.secondary`. It named a second action colour, and Prismata has
-   no such role: the palettes publish one action pair, and the companion and
-   glow hues are expressive paint that is never assumed to be text-safe. See
-   `docs/colors.md`.
+   `.secondary` is tinted in the palette's secondary colour, the companion's
+   tested pair. It was withdrawn on 22 September 2026 and restored in 3.1 once
+   every palette carried that pair. See `docs/colors.md`.
 
    The bare `.pr-button` does not set `background:var(--pr-primary)` or
    `color:var(--pr-on-primary)` here. The component layer outranks this one,
@@ -70,7 +74,15 @@
 @media(forced-colors:active){:is(.pr-resin,.pr-glass).divider{background:CanvasText!important}}
 
 /* The host supplies activation state; this primitive never samples the desktop. */
-:is(.pr-plastic,.pr-foundation)[data-window-active="false"]{background-color:var(--pr-plastic-inactive);background-image:none}
+:is(.pr-plastic,.pr-foundation)[data-window-active="false"]{--pr-atmosphere-image:none;--pr-atmosphere-base:var(--pr-plastic-inactive);background-color:var(--pr-plastic-inactive);background-image:none}
+/* Atmosphere styles (3.1). Plastic stays opaque and its tint stays bounded by
+   the atmosphere setting; a style only decides where the palette's light falls.
+   aurora is the approved recipe above and the default. Chosen with
+   data-prismata-atmosphere on the Plastic element or any ancestor. */
+:where([data-prismata-atmosphere=horizon]) :is(.pr-plastic,.pr-foundation),:is(.pr-plastic,.pr-foundation):where([data-prismata-atmosphere=horizon]){--pr-atmosphere-image:radial-gradient(ellipse 80% 38% at 50% 0%,var(--pr-atmosphere-glow),transparent 72%),linear-gradient(168deg,var(--pr-atmosphere-one),transparent 52%),linear-gradient(348deg,var(--pr-atmosphere-two),transparent 58%)}
+:where([data-prismata-atmosphere=spotlight]) :is(.pr-plastic,.pr-foundation),:is(.pr-plastic,.pr-foundation):where([data-prismata-atmosphere=spotlight]){--pr-atmosphere-image:radial-gradient(ellipse 52% 46% at 50% 32%,var(--pr-atmosphere-glow),transparent 70%),radial-gradient(ellipse 96% 58% at 50% 112%,var(--pr-atmosphere-one),transparent 70%)}
+:where([data-prismata-atmosphere=mesh]) :is(.pr-plastic,.pr-foundation),:is(.pr-plastic,.pr-foundation):where([data-prismata-atmosphere=mesh]){--pr-atmosphere-image:radial-gradient(ellipse 62% 56% at 0% 0%,var(--pr-atmosphere-one),transparent 70%),radial-gradient(ellipse 62% 56% at 100% 0%,var(--pr-atmosphere-glow),transparent 70%),radial-gradient(ellipse 62% 56% at 0% 100%,var(--pr-atmosphere-two),transparent 70%),radial-gradient(ellipse 62% 56% at 100% 100%,var(--pr-atmosphere-one),transparent 70%)}
+:where([data-prismata-atmosphere=still]) :is(.pr-plastic,.pr-foundation),:is(.pr-plastic,.pr-foundation):where([data-prismata-atmosphere=still]){--pr-atmosphere-image:none}
 
 /* Content paint is feathered separately: text, controls and focus remain crisp. */
 :is(.pr-haze,.pr-surface),.pr-well,.pr-bubble,.pr-content-fill,.pr-dialog{
@@ -735,15 +747,38 @@ span.pr-field-shell::after {
  * The rim stays the Resin rim. The colour is in the fill, and the perimeter is
  * the same glass every other control has.
  *
- * The tint is opt-in, on `.primary`. A rule that enumerates the variants it must
- * not tint paints every variant it forgets, and there is no `.secondary`: the
- * palettes define one action pair and no second one.
+ * The tint is opt-in, on `.primary` and `.secondary`. A rule that enumerates the
+ * variants it must not tint paints every variant it forgets.
  */
 .pr-button.primary {
     color: var(--pr-on-primary)
 }
 .pr-button.primary::before {
     background: var(--pr-primary)
+}
+
+/* The secondary action's reading fill is the secondary colour.
+ *
+ * Restored in 3.1 by Meridian's ruling of 28 November 2026, after it was
+ * withdrawn on 22 September 2026 because no palette defined the colour it was
+ * named after. Every authored palette now carries a tested pair from its
+ * companion (`--pr-secondary` with `--pr-on-secondary`, derived against the
+ * palette's own grounds by `tools/derive-secondary.cjs`), and every generated
+ * palette always has. It is built the way the primary is: an opaque fill in the
+ * pair's own colour, the Resin rim unchanged.
+ *
+ * It is not a second primary. A view still has one primary action; secondary
+ * marks an action of the same kind and lower rank (colors.md).
+ *
+ * A palette object without the secondary roles leaves both declarations
+ * invalid at computed-value time: the pad falls back to transparent and the
+ * label to the inherited ink, so the button reads like `.quiet` rather than
+ * illegibly. */
+.pr-button.secondary {
+    color: var(--pr-on-secondary)
+}
+.pr-button.secondary::before {
+    background: var(--pr-secondary)
 }
 
 /* A quiet button has no Haze reading fill.

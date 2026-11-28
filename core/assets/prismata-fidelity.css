@@ -1,0 +1,178 @@
+/* Prismata fidelity tiers. Load after prismata.css.
+ *
+ * A scope opts in with data-prismata-fidelity="full" or "lite"; without the
+ * attribute nothing here applies and Prismata renders its approved baseline.
+ * core/assets/core/fidelity.js chooses the tier and writes the attribute, and
+ * core/docs/materials.md ("Fidelity tiers") is the specification.
+ *
+ * Every rule here keeps the material hierarchy, the geometry and the tested
+ * contrast pairs, and every accessibility setting outranks every tier: reduced
+ * transparency, the opaque effects setting and forced colours render exactly
+ * as they do in baseline (tests/fidelity/a11y.mjs compares the pixels).
+ *
+ * How that is arranged. Each rule sits in the same cascade layer as the core
+ * rule it replaces (the material primitives are in prismata.reset, the controls
+ * in prismata.component), and is written `:where([data-prismata-fidelity=…])
+ * <core selector>`, so it has exactly that rule's specificity and wins by
+ * coming later. The opaque effects rules carry one more attribute and so still
+ * win. A preference media rule in prismata.css has no more weight than a tier
+ * rule, so each layer ends by restating, for the properties a tier touches,
+ * what prismata.css sets under that preference. */
+
+@property --pr-light { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+/* ======================================================================
+   lite
+   ======================================================================
+ * Live backdrop blur is what a weak GPU cannot afford: on a software renderer
+ * the reference scene ran at 13fps with it and 60fps without it
+ * (tools/bench-fidelity.mjs). Lite removes every live backdrop filter and keeps
+ * what each one was for.
+ *
+ * Frost is painted from Plastic's own atmosphere, frozen, under its usual
+ * fill. What showed through Frost was the foundation's colour fields, already
+ * formless at 40px of diffusion, so the frozen image is the same picture
+ * without the per-frame blur. This is how Mica works: it samples the wallpaper
+ * once and never blurs live. Content that scrolls behind a Frost pane is hidden
+ * instead of diffused, as Mica hides the desktop.
+ *
+ * The frozen image is sized to the Plastic foundation and offset by the
+ * surface's position inside it (--pr-lite-w/-h/-x/-y), which fidelity.js
+ * measures when layout changes, never per frame. background-attachment: fixed
+ * would align it with no script, but makes Chromium repaint the pane on every
+ * scroll: 51fps against 60fps on the software renderer. Without the script the
+ * image is anchored at the surface's corner and sized to the viewport. */
+
+@layer prismata.reset {
+
+:where([data-prismata-fidelity=lite]) :is(.pr-frost,.pr-acrylic) {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  background-color: var(--pr-atmosphere-base, var(--pr-canvas));
+  background-image: linear-gradient(var(--pr-frost-fill), var(--pr-frost-fill)), var(--pr-atmosphere-image, none);
+  background-size: var(--pr-lite-w, 100vw) var(--pr-lite-h, 100vh);
+  background-position: calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px));
+}
+
+/* A surface tells the Resin above it whether something is already painted
+   behind it. On Frost or Haze there is, so the Resin fill composites over that
+   paint; on Plastic, or anywhere unmarked, a Resin plane paints the frozen
+   atmosphere itself so content behind it stays hidden. */
+:where([data-prismata-fidelity=lite]) :is(.pr-plastic,.pr-foundation) { --pr-lite-under: initial; }
+:where([data-prismata-fidelity=lite]) :is(.pr-frost,.pr-acrylic,.pr-haze,.pr-surface,.pr-well,.pr-bubble,.pr-content-fill,.pr-dialog) {
+  --pr-lite-under: linear-gradient(transparent, transparent);
+}
+
+/* Resin planes: the surfaces large enough to float over content. */
+:where([data-prismata-fidelity=lite]) :is(.pr-resin,.pr-glass),
+:where([data-prismata-fidelity=lite]) .pr-dock,
+:where([data-prismata-fidelity=lite]) .pr-table-scroll {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  background-color: transparent;
+  background-image:
+    linear-gradient(var(--pr-resin-fill), var(--pr-resin-fill)),
+    var(--pr-lite-under, var(--pr-atmosphere-image, none), linear-gradient(var(--pr-atmosphere-base, var(--pr-canvas)), var(--pr-atmosphere-base, var(--pr-canvas))));
+  background-size: var(--pr-lite-w, 100vw) var(--pr-lite-h, 100vh);
+  background-position: calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px));
+}
+
+/* Mirage takes its own opaque scrim, the recipe it already uses where a
+   browser cannot filter. A full-viewport blur is the single most expensive
+   thing Prismata draws. */
+:where([data-prismata-fidelity=lite]) .pr-dialog::backdrop,
+:where([data-prismata-fidelity=lite]) .pr-mirage {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  background: var(--pr-mirage-fallback-fill);
+}
+
+/* Accessibility outranks lite. resolveFidelity() returns baseline under
+   reduced transparency, forced colours and the opaque effects setting, so
+   these rules matter only between a preference changing and the tier being
+   resolved again. The opaque effects rules already win by specificity and
+   forced colours by !important; under reduced transparency the frozen paint
+   is taken off and prismata.css's surface returned for Frost and the Resin
+   planes, the values it gives them under that preference. */
+@media (prefers-reduced-transparency: reduce) {
+  :where([data-prismata-fidelity]) :is(.pr-frost,.pr-acrylic),
+  :where([data-prismata-fidelity]) :is(.pr-resin,.pr-glass):not(.pr-dock-inner),
+  :where([data-prismata-fidelity]) .pr-dock,
+  :where([data-prismata-fidelity]) .pr-table-scroll { background: var(--pr-surface); }
+  :where([data-prismata-fidelity]) .pr-dock-inner:is(.pr-resin,.pr-glass) { background: transparent; }
+}
+
+}
+
+@layer prismata.component {
+
+/* Resin controls sit on one of the surfaces above, which in lite is already a
+   smooth field, so a 20px blur of it changes almost nothing. They keep their
+   fill, rim, sheen, pad and shadow and drop only the filter. */
+:where([data-prismata-fidelity=lite]) :is(button,a.pr-button,.pr-control,.pr-field-shell,.pr-resin-haze,.pr-status),
+:where([data-prismata-fidelity=lite]) :is(.pr-choice,.pr-choice.outline),
+:where([data-prismata-fidelity=lite]) input:is([type=checkbox],[type=radio]),
+:where([data-prismata-fidelity=lite]) .pr-group {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+
+/* ======================================================================
+   full
+   ======================================================================
+ * Resin becomes Liquid Glass. fidelity.js marks each Resin surface that
+ * renders a backdrop filter with data-pr-lens and gives it --pr-lens, an SVG
+ * filter that blurs the interior by Resin's own radius, exactly as baseline
+ * does, and shows the band just inside the rim lensed instead: the backdrop
+ * displaced inward along the normal, barely softened, the three channels
+ * displaced by slightly different amounts so the steepest part of the curve
+ * disperses (the optical model in shaders/manifest.json). Only Chromium applies
+ * an SVG filter through backdrop-filter, so the attribute is never set
+ * elsewhere and other engines keep baseline Resin.
+ *
+ * On a control, a specular highlight follows the pointer while it is over the
+ * control, fading in over the hover-light duration (700ms) and out again. Light
+ * on glass shows at the rim, so it lights the band of Resin around the reading
+ * pad (the control's own background). In dark mode it also lifts the pad
+ * itself (a second layer on ::before), where a white pad would hide it in light
+ * mode. Resin planes take the lens and no highlight: their only free layer
+ * paints above their controls. Nothing is drawn at rest. fidelity.js marks a
+ * control for the highlight with data-pr-light in every engine, and for the
+ * lens with data-pr-lens in Chromium only.
+ *
+ * These rules are in prismata.component, a later layer than the Resin planes'
+ * own rules, so the opaque setting and reduced transparency are restated for
+ * them at the end of this layer. */
+
+:where([data-prismata-fidelity=full]) [data-pr-lens][data-pr-lens] {
+  /* The lens filter blurs the interior itself, so blur() is not repeated. */
+  backdrop-filter: var(--pr-lens) saturate(var(--pr-resin-saturation));
+}
+:where([data-prismata-fidelity=full]) :is(button,a.pr-button,.pr-control)[data-pr-light][data-pr-light] {
+  background-image: radial-gradient(circle at var(--pr-light-x, 50%) var(--pr-light-y, 0%), rgb(255 255 255 / calc(var(--pr-light) * var(--pr-rim-light, .85))), transparent 55%);
+}
+:where([data-prismata-fidelity=full]) :where([data-prismata-mode=dark]) :is(button,a.pr-button,.pr-control)[data-pr-light]::before,
+:where([data-prismata-fidelity=full])[data-prismata-mode=dark] :is(button,a.pr-button,.pr-control)[data-pr-light]::before {
+  background-image: radial-gradient(circle at var(--pr-light-x, 50%) var(--pr-light-y, 0%), rgb(255 255 255 / calc(var(--pr-light) * var(--pr-specular))), transparent 70%);
+}
+:where([data-prismata-fidelity=full]) :where([data-prismata-mode=dark]) [data-pr-light],
+:where([data-prismata-fidelity=full])[data-prismata-mode=dark] [data-pr-light] { --pr-specular: .22; --pr-rim-light: .5; }
+:where([data-prismata-fidelity=full]) [data-pr-light]:hover { --pr-light: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  :where([data-prismata-fidelity=full]) [data-pr-light] { transition: --pr-light 700ms cubic-bezier(.2, .8, .2, 1); }
+}
+
+/* Accessibility outranks full. fidelity.js does not lens under these settings,
+   and these rules cover a setting that changes after it ran. */
+[data-effects=opaque] [data-pr-lens][data-pr-lens][data-pr-lens] { -webkit-backdrop-filter: none; backdrop-filter: none; }
+[data-effects=opaque] [data-pr-light][data-pr-light][data-pr-light] { background-image: none; }
+[data-effects=opaque] :is(button,a.pr-button,.pr-control)[data-pr-light]::before { background-image: none; }
+@media (prefers-reduced-transparency: reduce) {
+  :where([data-prismata-fidelity]) [data-pr-lens][data-pr-lens] { backdrop-filter: none; }
+  :where([data-prismata-fidelity]) [data-pr-light][data-pr-light] { background-image: none; }
+  :where([data-prismata-fidelity]) :is(button,a.pr-button,.pr-control)[data-pr-light]::before { background-image: none; }
+}
+@media (forced-colors: active) {
+  :where([data-prismata-fidelity]) [data-pr-lens][data-pr-lens] { backdrop-filter: none !important; }
+  :where([data-prismata-fidelity]) [data-pr-light][data-pr-light] { background-image: none !important; }
+  :where([data-prismata-fidelity]) :is(button,a.pr-button,.pr-control)[data-pr-light]::before { background-image: none !important; }
+  :where([data-prismata-fidelity]) :is(.pr-frost,.pr-acrylic,.pr-resin,.pr-glass,.pr-dock,.pr-table-scroll) { background-image: none !important; }
+}
+
+}

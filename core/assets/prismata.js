@@ -25,12 +25,16 @@
   const rgba=(hex,alpha)=>`rgba(${rgb(hex).join(', ')}, ${Number(alpha.toFixed(3))})`;
   function luminance(hex){const c=rgb(hex).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return c[0]*.2126+c[1]*.7152+c[2]*.0722;}
   function contrast(a,b){const [lo,hi]=[luminance(a),luminance(b)].sort((a,b)=>a-b);return (hi+.05)/(lo+.05);}
+  const isPaletteEntry=v=>!!v&&typeof v==='object'&&['light','dark'].every(m=>v.modes&&v.modes[m]&&typeof v.modes[m].primary==='string'&&typeof v.modes[m].surface==='string');
   function normalize(value={}){
     const source=value&&typeof value==='object'?value:{}; const state={...data.default};
     for(const [key,range] of Object.entries({atmosphere:[15,90],translucency:[35,85],elevation:[60,150],radius:[14,28],motionSpeed:[.25,2]})){
       if(Number.isFinite(source[key])) state[key]=Math.max(range[0],Math.min(range[1],source[key]));
     }
-    if(Object.hasOwn(data.palettes,source.palette))state.palette=source.palette;
+    if(typeof source.palette==='string'&&Object.hasOwn(data.palettes,source.palette))state.palette=source.palette;
+    /* A generated palette (core/palette.js generatePalette) is accepted as an
+       object: every role it carries is resolved like an authored palette's. */
+    else if(isPaletteEntry(source.palette))state.palette=source.palette;
     if(['light','dark','system'].includes(source.mode))state.mode=source.mode;
     if(['comfortable','compact'].includes(source.density))state.density=source.density;
     if(['manrope','system'].includes(source.font))state.font=source.font;
@@ -39,7 +43,7 @@
     return state;
   }
   function resolve(value={},mode='light'){
-    const s=normalize(value);mode=mode==='dark'?'dark':'light';const p=data.palettes[s.palette].modes[mode];const e=s.elevation/100;const tint=s.translucency/100;const dark=mode==='dark';
+    const s=normalize(value);mode=mode==='dark'?'dark':'light';const p=(typeof s.palette==='object'?s.palette:data.palettes[s.palette]).modes[mode];const e=s.elevation/100;const tint=s.translucency/100;const dark=mode==='dark';
     const ms=duration=>(s.reduceMotion?0:Math.round(Math.min(data.motion.maxDuration,duration/s.motionSpeed)*100)/100)+'ms';
     const tokens={};for(const [key,val] of Object.entries(p))tokens['--pr-'+camelToKebab(key)]=val;
     /* Coloured glass casts a coloured shadow. The light a material refracts is the light
@@ -291,6 +295,9 @@
   function exportJSON(value={}){const state=normalize(value);return {system:'Prismata',version:data.version,materials:data.materials,motion:data.motion,configuration:state,resolved:{light:resolve(state,'light'),dark:resolve(state,'dark')},scope:'Theme configuration and resolved CSS variables. Requires component behavior and application-level accessibility verification.'};}
   function audit(value={},mode='light'){
     const t=resolve(value,mode);const pairs=[['Body / content','text','surface'],['Body / foundation','text','canvas'],['Supporting text / content','muted','surface'],['Primary label / action','on-primary','primary'],['Selected content','on-primary-soft','primary-soft'],['Input outline / content','outline','surface']];
+    /* The secondary pairs, when the palette has them: every authored palette does
+       from 3.1, every generated one always has. A hand-made palette object may not. */
+    if(t['--pr-secondary'])pairs.push(['Secondary label / action','on-secondary','secondary'],['Secondary container','on-secondary-soft','secondary-soft']);
     for(const name of ['success','attention','danger','info'])pairs.push([name[0].toUpperCase()+name.slice(1)+' status',name+'-ink',name+'-surface']);
     return pairs.map(([label,ink,bg])=>({label,foreground:t['--pr-'+ink],background:t['--pr-'+bg],ratio:contrast(t['--pr-'+ink],t['--pr-'+bg]),minimum:ink==='outline'?3:4.5}));
   }

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-prismata-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prismata fidelity showcase</title>
+<!-- Resin floating over detailed content, which is the only place an edge lens
+     is visible: over a flat field, a displaced flat field looks the same.
+     ?tier=baseline|full|lite, ?mode=light|dark. -->
+<link rel="stylesheet" href="../../core/assets/prismata-theme.css">
+<link rel="stylesheet" href="../../core/assets/prismata.css">
+<link rel="stylesheet" href="../../core/assets/prismata-fidelity.css">
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { font: 16px/1.6 var(--pr-font); color: var(--pr-text); }
+  .stage { position: fixed; inset: 0; overflow: auto; }
+  .feed { max-width: 760px; margin: 0 auto; padding: 32px 24px 160px; display: grid; gap: 20px; }
+  .art { height: 220px; border-radius: var(--pr-radius); position: relative; overflow: hidden; }
+  .art span { position: absolute; }
+  .feed h2 { margin: 8px 0 0; font-size: 26px; line-height: 1.2; }
+  .feed p { margin: 0; max-width: 66ch; }
+  .tabbar { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); width: auto; border-radius: 999px; }
+    .fab { position: fixed; right: 40px; top: 32px; padding: 12px 22px; }
+</style>
+<script src="../../core/assets/core/fidelity.js"></script>
+</head>
+<body>
+<div class="stage pr-plastic">
+  <div class="feed">
+    <div class="art" aria-hidden="true" style="background:linear-gradient(120deg,#2b195a,#7338EF 45%,#EF48C6)">
+      <span style="inset:30px auto auto 40px;width:180px;height:180px;border-radius:50%;background:#52BDF3"></span>
+      <span style="inset:auto 60px 20px auto;width:260px;height:90px;border-radius:45px;background:#fff8;transform:rotate(-12deg)"></span>
+      <span style="inset:40px 220px auto auto;width:6px;height:150px;background:#fff"></span>
+      <span style="inset:40px 200px auto auto;width:6px;height:150px;background:#171130"></span>
+    </div>
+    <h2>Light that bends at the edge</h2>
+    <p>Resin is the layer the hand reaches for. In the full tier its rim lenses whatever passes beneath it: lines bend as they cross the boundary and separate faintly into colour where the curve is steepest, while the middle of the control stays clear enough to read through.</p>
+    <p>Scroll this column under the tab bar. Text, rules and artwork stay crisp in the centre of each control and bow only inside the band at its rim.</p>
+    <div class="art" aria-hidden="true" style="background:repeating-linear-gradient(90deg,#171130 0 4px,#f9f6fe 4px 22px)"></div>
+    <p>Frost below it does not lens. At forty pixels of diffusion there is nothing sharp left to bend, so Frost carries colour and loses shape, which is the difference between the two materials.</p>
+    <div class="art" aria-hidden="true" style="background:conic-gradient(from 30deg,#52BDF3,#7338EF,#EF48C6,#f5c84c,#52BDF3)"></div>
+    <p>Every effect here runs only while something is happening: the lens is a property of the material, and the highlight appears while the pointer is over a control and fades when it leaves.</p>
+    <p>The lite tier draws the same controls without any live blur, and the baseline tier is the approved appearance, unchanged.</p>
+  </div>
+</div>
+<nav class="tabbar pr-dock" aria-label="Sections"><div class="pr-dock-inner">
+  <button aria-pressed="true">Feed</button><button>Search</button><button>Saved</button><button>Profile</button>
+</div></nav>
+<button class="pr-button fab">Compose</button>
+<script>
+  const q = new URLSearchParams(location.search);
+  const tier = q.get('tier'); const mode = q.get('mode');
+  if (mode) document.documentElement.setAttribute('data-prismata-mode', mode);
+  if (tier && tier !== 'baseline') {
+    document.documentElement.setAttribute('data-prismata-fidelity', tier);
+    PrismataCore.fidelity.enhance(document.documentElement);
+  }
+  if (q.get('scroll')) document.querySelector('.stage').scrollTop = Number(q.get('scroll'));
+</script>
+</body>
+</html>
