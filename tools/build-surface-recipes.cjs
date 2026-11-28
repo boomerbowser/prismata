@@ -19,7 +19,10 @@
  *     argument, `:where` counts nothing), as the browser does.
  *   - A rule applies to a surface when its subject compound is a subset of the
  *     surface's compound and its ancestors are the surface's own, optionally
- *     behind `[data-effects=opaque]`. A rule that adds a state or a variant the
+ *     behind `[data-effects=opaque]`, an atmosphere style
+ *     (`[data-prismata-atmosphere=…]`) or a fidelity tier
+ *     (`[data-prismata-fidelity=…]`). The last two are variants, published
+ *     under `variants`; the tiers' rules come from prismata-fidelity.css. A rule that adds a state or a variant the
  *     surface selector does not name (`:hover`, `.primary`, `span.`) does not
  *     apply, because the element being described does not wear it.
  *   - Declarations are ordered by importance, layer (in the order line 8 of the
@@ -42,6 +45,9 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const SURFACES = path.join(ROOT, 'core/tokens/surfaces.json');
 const STYLESHEET = path.join(ROOT, 'core/assets/prismata.css');
+/* The fidelity tiers' rules (3.1). Read after prismata.css, in the order a page
+   loads them, and only ever reaching a surface behind a tier scope. */
+const FIDELITY_STYLESHEET = path.join(ROOT, 'core/assets/prismata-fidelity.css');
 const OUTPUT = path.join(ROOT, 'core/tokens/surface-recipes.json');
 
 /* ------------------------------------------------------------- tokenising */
@@ -376,6 +382,18 @@ function anatomy(alternative) {
 
 const OPAQUE = '[data-effects=opaque]';
 
+/* Ancestor switches that select a variant of a recipe rather than a fallback:
+   `[data-prismata-atmosphere=…]` picks Plastic's atmosphere style and
+   `[data-prismata-fidelity=…]` a fidelity tier. The bare `[data-prismata-fidelity]`
+   means any tier, so it is folded into each of them. */
+const SCOPE_ATTR = /^\[data-prismata-(atmosphere|fidelity)(?:=([-\w]+))?\]$/;
+const ATMOSPHERES = require('../core/assets/core/preferences.js').ATMOSPHERE_STYLES.filter((a) => a !== 'aurora');
+const TIERS = ['lite', 'full'];
+const scopeSelector = (scope) => {
+  const [kind, value] = scope.split(':');
+  return `[data-prismata-${kind}=${value}]`;
+};
+
 /* How a rule alternative reaches a target: null if it does not, else the
    pseudo-element it paints (or '' for the element) and whether it sits behind
    the opaque switch. */
@@ -398,28 +416,42 @@ function reach(rule, target) {
     }
   }
 
+  /* Ancestor compounds that are switches rather than structure: the opaque
+     setting and the scopes. Each is peeled off the front of the prefix until
+     what remains is the target's own ancestry. */
   let opaque = false;
+  const scopes = [];
   let prefix = rule.prefix;
-  if (prefixKey(prefix) !== prefixKey(target.prefix) || (prefix.length && rule.joiner !== target.joiner)) {
-    const head = prefix[0];
-    const isOpaqueHead = head && head.simples.some((s) => s.text === OPAQUE)
-      && head.simples.every((s) => s.text === OPAQUE || s.text === ':root' || s.text === 'html');
-    if (!isOpaqueHead) return null;
+  const switchText = (t) => t === OPAQUE || SCOPE_ATTR.test(t);
+  const isSwitchHead = (c) => c && c.simples.some((x) => switchText(x.text))
+    && c.simples.every((x) => switchText(x.text) || x.text === ':root' || x.text === 'html');
+  const matches = () => prefixKey(prefix) === prefixKey(target.prefix) && !(prefix.length && rule.joiner !== target.joiner);
+  while (!matches()) {
+    if (!isSwitchHead(prefix[0])) return null;
+    for (const x of prefix[0].simples) {
+      if (x.text === OPAQUE) opaque = true;
+      const m = SCOPE_ATTR.exec(x.text);
+      if (m) scopes.push(`${m[1]}:${m[2] || '*'}`);
+    }
     prefix = prefix.slice(1);
-    if (prefixKey(prefix) !== prefixKey(target.prefix)) return null;
-    if (prefix.length && rule.joiner !== target.joiner) return null;
     if (!prefix.length && rule.joiner !== ' ' && target.prefix.length === 0) return null;
-    opaque = true;
   }
+  const scope = scopes.length ? scopes.join('+') : null;
 
   if (target.pseudoElement) {
     if (rule.pseudoElement !== target.pseudoElement) return null;
-    return { layer: '', opaque };
+    return { layer: '', opaque, scope };
   }
-  return { layer: rule.pseudoElement || '', opaque };
+  return { layer: rule.pseudoElement || '', opaque, scope };
 }
 
-function bucketOf(opaque, conditions) {
+function bucketOf(opaque, conditions, scope = null) {
+  /* A scoped rule is a variant, never a fallback: alone it is `variant:<scope>`,
+     and with the opaque switch or a condition it is `scoped:<scope>|<condition>`. */
+  if (scope) {
+    const rest = [...(opaque ? [OPAQUE] : []), ...conditions];
+    return rest.length ? `scoped:${scope}|${rest.join(' and ')}` : `variant:${scope}`;
+  }
   if (opaque && !conditions.length) return 'opaque';
   if (!opaque && conditions.length === 1) {
     const c = conditions[0];
@@ -452,12 +484,17 @@ function candidatesFor(targetText, parsed) {
         for (const alt of expandComplex(parseComplex(complexText))) {
           const r = reach(anatomy(alt), target);
           if (!r) continue;
-          const key = `${r.layer}\u0000${r.opaque}`;
+          const key = `${r.layer}\u0000${r.opaque}\u0000${r.scope}`;
           if (!best.has(key) || compareTuple(spec, best.get(key).spec) > 0) best.set(key, { ...r, spec });
         }
       }
       for (const hit of best.values()) {
-        const bucket = bucketOf(hit.opaque, rule.conditions);
+        /* Any tier (`fidelity:*`) applies under each named tier. */
+        const scopes = hit.scope && hit.scope.includes('fidelity:*')
+          ? TIERS.map((t) => hit.scope.replace('fidelity:*', `fidelity:${t}`))
+          : [hit.scope];
+        for (const scope of scopes) {
+        const bucket = bucketOf(hit.opaque, rule.conditions, scope);
         rule.declarations.forEach((d, declIndex) => {
           const rank = layerRank(rule.layer);
           found.push({
@@ -474,6 +511,7 @@ function candidatesFor(targetText, parsed) {
             ],
           });
         });
+        }
       }
     });
     return { text: targetText === '' ? '' : serialise(target), candidates: found };
@@ -510,12 +548,19 @@ function resolve(candidates) {
   }
   const branches = {};
   const shadowed = [];
+  /* A scoped condition (`scoped:fidelity:lite|@media …`) resolves against the
+     base and its own variant, since both apply wherever it does. */
+  const under = (bucket) => {
+    const m = /^scoped:([^|]+)\|/.exec(bucket);
+    return m ? ['base', `variant:${m[1]}`, bucket] : ['base', bucket];
+  };
   for (const bucket of buckets) {
     const branch = {};
+    const applies = under(bucket);
     for (const layer of layers) {
       const inBranch = candidates.filter((c) => c.layer === layer && c.bucket === bucket);
       if (!inBranch.length) continue;
-      const w = winners(candidates.filter((c) => c.layer === layer && (c.bucket === 'base' || c.bucket === bucket)));
+      const w = winners(candidates.filter((c) => c.layer === layer && applies.includes(c.bucket)));
       const overrides = new Map();
       for (const property of new Set(inBranch.map((c) => c.property))) {
         const win = w.get(property);
@@ -651,6 +696,27 @@ function normalise(resolved) {
     .map((b) => [b.slice('condition:'.length), branchShape(resolved.branches[b])])
     .filter(([, v]) => v));
 
+  /* Variants (3.1): what an atmosphere style or a fidelity tier changes, in the
+     shape of a fallback branch, with the conditions that apply only under it
+     and anything it makes that loses in the cascade. */
+  const isVariant = (b) => b.startsWith('variant:') || b.startsWith('scoped:');
+  const variant = (scope) => {
+    const shape = branchShape(resolved.branches[`variant:${scope}`]) || {};
+    const scoped = Object.fromEntries(Object.keys(resolved.branches)
+      .filter((b) => b.startsWith(`scoped:${scope}|`))
+      .sort()
+      .map((b) => [b.slice(`scoped:${scope}|`.length), branchShape(resolved.branches[b])])
+      .filter(([, v]) => v));
+    if (Object.keys(scoped).length) shape.conditions = scoped;
+    const lost = resolved.shadowed.filter((x) => x.branch === `variant:${scope}` || x.branch.startsWith(`scoped:${scope}|`));
+    if (lost.length) shape.shadowed = lost.map(({ branch, ...rest }) => ({ ...rest, ...(branch.startsWith('scoped:') ? { condition: branch.split('|')[1] } : {}) }));
+    return Object.keys(shape).length ? shape : null;
+  };
+  const variants = {
+    atmosphere: Object.fromEntries(ATMOSPHERES.map((a) => [a, variant(`atmosphere:${a}`)])),
+    fidelity: Object.fromEntries(TIERS.map((t) => [t, variant(`fidelity:${t}`)])),
+  };
+
   return {
     fill,
     blur,
@@ -665,7 +731,9 @@ function normalise(resolved) {
     layers,
     fallbacks,
     conditions,
+    variants,
     shadowed: resolved.shadowed
+      .filter((x) => !isVariant(x.branch))
       .sort((a, b) => (`${a.branch}${a.layer}${a.property}` < `${b.branch}${b.layer}${b.property}` ? -1 : 1)),
     diagnostics: diagnostics.sort(),
   };
@@ -716,7 +784,7 @@ function recipeFor(selector, materials, parsed) {
 
 function buildSurfaceRecipes() {
   const { surfaces } = JSON.parse(fs.readFileSync(SURFACES, 'utf8'));
-  const parsed = parseStylesheet(fs.readFileSync(STYLESHEET, 'utf8'));
+  const parsed = parseStylesheet(fs.readFileSync(STYLESHEET, 'utf8') + '\n' + fs.readFileSync(FIDELITY_STYLESHEET, 'utf8'));
 
   const records = surfaces.map((s) => {
     const head = { id: s.id, name: s.name, materials: s.materials };
@@ -749,9 +817,17 @@ function buildSurfaceRecipes() {
       'Each surface in surfaces.json has one record. Its recipe is what the stylesheet resolves for an element wearing only the surface selector, written as the stylesheet writes it: token references such as `var(--pr-resin-fill)`, literals such as `999px`, and expressions such as `calc(var(--pr-radius) + 6px)`. A platform resolves the tokens from its own export (core/exports/prismata-tokens.ts, .swift, .kt), so every platform reaches the same values.',
       'Fields: `fill` is the element\'s own background (the winner of `background` and `background-color`). `blur` and `saturation` are the arguments of `blur()` and `saturate()` in its `backdrop-filter`. `rim` is the border the browser draws: the `border` shorthand, with its colour replaced by a `border-color` that cascades after it (noted under `diagnostics`), or `border-color` alone when there is no shorthand. `shadow` is `box-shadow`, `radius` is `border-radius`, `padding` is the `padding` shorthand. `haze` is the feathered paint layer: a pseudo-element that draws a fill through a blur filter, which is how Prismata paints Haze and Stone so the foreground stays crisp. When `haze` is present the element\'s own `fill` is usually `transparent`, and the visible reading fill is `haze.fill`. `feather` is the blur of the feathered paint, on the element or on that layer. `extras` holds every other declaration on the element. `layers` holds every pseudo-element the recipe paints, keyed by its name.',
       '`fallbacks` holds the four adaptations: `opaque` under `[data-effects=opaque]`, `reducedTransparency` under `@media (prefers-reduced-transparency:reduce)`, `forcedColors` under `@media (forced-colors:active)`, and `noBackdropFilter` under `@supports not (backdrop-filter...)`. Each lists only the declarations that change and win, as `declarations` for the element and `layers` for pseudo-elements. A null branch changes nothing. `conditions` holds other conditional branches the same way, keyed by the condition. `shadowed` lists declarations a branch makes that lose to the base recipe in the cascade and therefore never render. `missing` names what the surface\'s materials oblige the recipe to carry and the stylesheet does not supply for this selector, and `why` says why it cannot (the selector is a part of the surface, or takes the value from what it is worn on).',
+      '`variants` (3.1) holds what an ancestor switch changes, in the same shape as a fallback branch: `atmosphere` keyed by style under `[data-prismata-atmosphere=…]` (`aurora`, the default, is the base recipe), and `fidelity` keyed by tier under `[data-prismata-fidelity=…]` (`baseline` is the base recipe). A variant also carries `conditions` that hold only under it, such as a tier restating an accessibility fallback, and `shadowed` for what it makes that loses. A null variant changes nothing for that surface. Rules from core/assets/prismata-fidelity.css are read after prismata.css, as a page loads them. The top-level `fidelity` record says what each tier asks of a platform beyond these declarations.',
       'Rules that add a state or a variant the surface selector does not name (`:hover`, `.primary`, `span.pr-field-shell`, descendants such as `.pr-dock button`) are not part of a recipe, because the element described does not wear them. `tokens` lists every `--pr-*` custom property the record references. A selector that expands to elements the stylesheet paints differently, such as the checkbox and the radio, carries `alternatives`: one recipe per element, keyed by the element selector, in place of the top-level fields.',
     ].join(' '),
     layerOrder: parsed.layerOrder,
+    fidelity: {
+      lite: 'No live backdrop blur. Frost and free-standing Resin paint a frozen copy of Plastic\'s atmosphere (`--pr-atmosphere-image` over `--pr-atmosphere-base`) under their own fill. `--pr-lite-w`, `--pr-lite-h`, `--pr-lite-x` and `--pr-lite-y` are the Plastic ground\'s size and the surface\'s offset within it, measured when layout changes and never per frame: a platform supplies them from its own layout, the way Mica samples the wallpaper once. Mirage takes its opaque scrim, and shaders do not run.',
+      full: {
+        description: 'Baseline\'s declarations, plus two effects applied at runtime to Resin surfaces and controls, which no selector here can carry: an edge lens through the backdrop, and a specular highlight that follows the pointer (on the rim in light mode, on the reading pad in dark). The web builds the lens as an SVG filter in Chromium; Safari and Firefox keep baseline Resin and the highlight. Native libraries build the lens from `lens` with their own shader (Metal, AGSL, WGSL), when each library is built.',
+        lens: require('../core/assets/core/fidelity.js').LENS,
+      },
+    },
     surfaces: records,
   };
   return JSON.stringify(document, null, 2) + '\n';

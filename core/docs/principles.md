@@ -8,6 +8,20 @@ Prismata 2.0 is Meridian Digital's reusable design system, built out from the ap
 
 Prismata names six materials: Plastic, Frost, Resin, Haze, Stone, Mirage. Haze fills reading surfaces; Stone protects labels within controls; Mirage separates modal decisions. The first three establish the main spatial hierarchy.
 
+## Prismorphism
+
+**Prismorphism is the name of Prismata's aesthetic: translucent material given volume.** Meridian adopted the name on November 28, 2026.
+
+- **From glassmorphism**, it takes optics: diffusion, refraction and dispersion.
+- **From neumorphism**, it takes the sense of a lit, moulded object: paired shadows, inset contours and a defined rim.
+- **It holds the two to the governing hierarchy above.** Optics belong to Frost and Resin; Plastic emits light and does not refract. Every surface keeps its place from back to front.
+
+"Prism" is glass that bends and splits light. "-morphism" places the style beside skeuomorphism, neumorphism and glassmorphism.
+
+The name describes relationships, not a filter to apply. A surface that blurs what is behind it without a rim, a shadow pair or a place in the hierarchy is glassmorphism, not Prismorphism. The same is true of a soft extruded shape with no material behind it: that is neumorphism.
+
+Fidelity tiers (see `materials.md`) change how much of the optics a device renders. They never change the hierarchy, so `lite`, `baseline` and `full` are all Prismorphism.
+
 ## Shared identity, product freedom
 
 | Shared across products | A product may vary |

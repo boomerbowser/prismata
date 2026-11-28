@@ -4,6 +4,45 @@ Notable changes to Prismata. The format follows [Keep a Changelog](https://keepa
 
 Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. The entries below 3.0.0 are kept as they were written, under the old names.
 
+## [Unreleased]
+
+### Added
+
+- **Generated palettes.** `@prismata/core/core/palette` generates a complete,
+  contrast-checked palette for both modes from any brand colour, with a tested
+  secondary action pair. The resolver and the preference normaliser accept it
+  in place of a palette name. `checkPalette` reports every floor for authored
+  and generated palettes alike.
+- **Atmosphere styles.** `data-prismata-atmosphere`: `aurora` (default),
+  `horizon`, `spotlight`, `mesh`, `still`. Plastic's atmosphere is now the
+  inheritable `--pr-atmosphere-image`; baseline rendering is unchanged.
+- **Fidelity tiers.** `@prismata/core/fidelity` (stylesheet) and
+  `@prismata/core/core/fidelity` (resolution, device rules and the runtime):
+  `baseline`, `full` (Liquid Glass rim lensing, tracked specular) and `lite`
+  (no live backdrop blur). Accessibility settings always render baseline.
+- **`u_radius`** is declared in the shader manifest's uniform contract; every
+  shader already read it.
+- **A secondary action colour in every palette.** All six authored palettes carry
+  `secondary`, `onSecondary`, `secondarySoft` and `onSecondarySoft` per mode
+  (`--pr-secondary` and partners). They are the companion's tones, fitted to
+  each palette's own grounds by the generator's `actionRoles`
+  (`tools/derive-secondary.cjs`), and clear the same floors as the primary pair.
+  No existing token value changed.
+- **`.pr-button.secondary`** is restored: an opaque reading fill in
+  `--pr-secondary` with `--pr-on-secondary`, for an action of lower rank beside
+  the one primary. Withdrawn on 22 September 2026, it returns by Meridian's
+  ruling of 28 November 2026 now that the colour is defined and tested.
+- **Prismorphism** is the name of Prismata's aesthetic, in `principles.md`.
+- **Variants in the surface recipes.** `surface-recipes.json` publishes each
+  surface's atmosphere styles and fidelity tiers under `variants`, and a
+  top-level `fidelity` record with the lens parameters (`LENS` in
+  `core/fidelity`) for native ports. Base recipes and fallbacks are unchanged.
+
+### Changed
+
+- **`colors.md`**: "There is no secondary colour" is replaced by "The secondary
+  colour", which keeps the withdrawal as history.
+
 ## [3.0.0] - 2026-11-26
 
 Crystal is now Prismata, published under its own npm scope. Nothing about how

@@ -32,6 +32,10 @@ const MODE_ROLES = {
   onPrimary: 'Ink on the action colour',
   primarySoft: 'Selected or authored container',
   onPrimarySoft: 'Ink on the soft container',
+  secondary: 'Second action colour, from the companion',
+  onSecondary: 'Ink on the second action colour',
+  secondarySoft: 'Second soft container',
+  onSecondarySoft: 'Ink on the second soft container',
   outline: 'Functional boundary',
   decorative: 'Atmosphere and decorative light',
   companion: 'Paired atmosphere colour',
@@ -81,8 +85,8 @@ const MATERIAL_ROLES = {
    preference.
 
    A series colour is for data marks and nothing else. It is never ink, never an
-   action fill, and never a secondary colour; Prismata has none, and
-   `docs/colors.md` says why. */
+   action fill, and never the secondary action colour, which is the companion's
+   tested pair (`docs/colors.md`). */
 
 const OKLAB_M1 = [
   [0.4122214708, 0.5363325363, 0.0514459929],

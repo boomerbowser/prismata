@@ -26,6 +26,7 @@
     "./tokens": "./tokens/prismata.tokens.json",
     "./css": "./assets/prismata.css",
     "./theme": "./assets/prismata-theme.css",
+    "./fidelity": "./assets/prismata-fidelity.css",
     "./core": {
       "types": "./assets/core/state.d.ts",
       "default": "./assets/core/state.js"
@@ -43,6 +44,14 @@
     "./core/modality": {
       "types": "./assets/core/modality.d.ts",
       "default": "./assets/core/modality.js"
+    },
+    "./core/fidelity": {
+      "types": "./assets/core/fidelity.d.ts",
+      "default": "./assets/core/fidelity.js"
+    },
+    "./core/palette": {
+      "types": "./assets/core/palette.d.ts",
+      "default": "./assets/core/palette.js"
     },
     "./motion-recipes": "./tokens/motion-recipes.json",
     "./engines": "./engines.js",
@@ -67,6 +76,7 @@
     "assets/prismata.d.ts",
     "assets/prismata.css",
     "assets/prismata-theme.css",
+    "assets/prismata-fidelity.css",
     "assets/motion.js",
     "assets/motion.css",
     "assets/tokens.js",

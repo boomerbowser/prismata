@@ -18,6 +18,10 @@
       "unit": "device pixels",
       "description": "Canvas size, for aspect-correct sampling."
     },
+    "u_radius": {
+      "type": "float",
+      "description": "The surface's own corner radius, in units of its short side: 0.5 is a pill. Every shader masks its paint to this shape, so the effect follows the surface's silhouette rather than painting a rectangle inside a stadium."
+    },
     "u_progress": {
       "type": "float",
       "range": [
