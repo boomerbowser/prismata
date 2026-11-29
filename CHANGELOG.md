@@ -8,6 +8,10 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ### Added
 
+- **Prismata React's documentation site** is live at
+  https://prismata-react.vercel.app. The library registry records it as
+  React's `documentation`, so the adoption table and the preview's Platforms
+  page link to it.
 - **Rust is a planned platform:** the desktop library for Windows and Linux.
   `@prismata/core/libraries` lists it beside React Native, SwiftUI and Jetpack
   Compose. `libraries/parity.json` has a `rust` column, with every component
