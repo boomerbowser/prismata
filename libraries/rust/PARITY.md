@@ -150,6 +150,11 @@ An HTML specimen is not evidence about this renderer.
    licences would pass their terms to every application built on the
    library, and its third licence is paid. The choice comes back as a
    recommendation with screen-reader evidence.
+
+   The library depends on published toolkit releases. A fork is allowed only
+   while its change is on its way upstream, as a pull request the toolkit's
+   maintainers are reviewing, and the library returns to the release once it
+   lands (the user's ruling on Q-5, 29 November 2026).
 2. **The name and package.** Decided on 29 November 2026: Prismata for Rust,
    crate `prismata`. The crate was unclaimed on crates.io that day and
    nothing is reserved. The team claims it when it creates the repository;
