@@ -144,8 +144,18 @@ An HTML specimen is not evidence about this renderer.
    shell (Tauri, for example) would mean running Prismata React in a browser
    engine, which is a different decision. It would not be a Rust component
    library.
-2. **The name and package.** `libraries.json` has `name: null` until it is
-   chosen, as the other planned libraries do.
+
+   The candidates are Xilem/Masonry, iced, egui and GPUI. Slint is out, by
+   the user's ruling of 29 November 2026: its GPL-3.0 and royalty-free
+   licences would pass their terms to every application built on the
+   library, and its third licence is paid. The choice comes back as a
+   recommendation with screen-reader evidence.
+2. **The name and package.** Decided on 29 November 2026: Prismata for Rust,
+   crate `prismata`. The crate was unclaimed on crates.io that day and
+   nothing is reserved. The team claims it when it creates the repository;
+   if it is taken by then, the name goes back to the user. `libraries.json`
+   keeps `name: null` and `package: null` until the crate is claimed, so no
+   page names a package that does not exist.
 3. **A Rust token export in core.** `exports/prismata-tokens.rs`, generated
    beside the Swift and Kotlin exports.
 4. **`u_radius` in the shader manifest.** Closed in 3.1.0: the manifest now
