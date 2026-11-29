@@ -10,7 +10,7 @@
       "package": "@prismata/react",
       "registry": "https://www.npmjs.com/package/@prismata/react",
       "repository": "https://github.com/boomerbowser/prismata-react",
-      "documentation": null
+      "documentation": "https://prismata-react.vercel.app"
     },
     {
       "platform": "react-native",

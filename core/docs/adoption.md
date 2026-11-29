@@ -123,7 +123,7 @@ A component library implements Prismata for one platform, in its own repository,
 
 | Platform | Library | Status | Package | Documentation |
 |---|---|---|---|---|
-| React | Prismata React | Built (alpha) | [`@prismata/react`](https://www.npmjs.com/package/@prismata/react) | [Repository](https://github.com/boomerbowser/prismata-react); no website yet |
+| React | Prismata React | Built (alpha) | [`@prismata/react`](https://www.npmjs.com/package/@prismata/react) | [Documentation](https://prismata-react.vercel.app) |
 | React Native | Not yet named | Planned | Not yet published | Not yet |
 | SwiftUI | Not yet named | Planned | Not yet published | Not yet |
 | Jetpack Compose | Not yet named | Planned | Not yet published | Not yet |
