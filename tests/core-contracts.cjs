@@ -336,6 +336,26 @@ check('the feather alphas lift in dark mode and hold in light', () => {
     `expected both modes to be checked, saw ${[...seen].join(', ') || 'none'}`);
 });
 
+/* `overscroll-behavior: contain` is honoured on an axis an element cannot
+   scroll in, so on a scroller in the page's flow it stops the page moving
+   under a swipe or a wheel turn. Found on both documentation sites, where a
+   phone could not scroll past a table. Only a surface that floats over the
+   page may contain both axes. */
+check('only a surface over the page contains its scroll on both axes', () => {
+  const css = require('node:fs').readFileSync(
+    require('node:path').join(__dirname, '../core/assets/prismata.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const OVERLAYS = /^\.pr-(dialog|dialog-body|scroll-contain)$/;
+  const offenders = [];
+  for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (!/overscroll-behavior\s*:\s*contain/.test(m[2])) continue;
+    for (const selector of m[1].split(',').map((x) => x.trim())) {
+      if (!OVERLAYS.test(selector)) offenders.push(selector);
+    }
+  }
+  assert.deepEqual(offenders, [], 'these contain both axes and would trap the page: ' + offenders.join(', '));
+  assert.match(css, /\.pr-table-scroll\{overscroll-behavior-x:contain\}/, 'the table scroller no longer contains its inline axis');
+});
+
 /* A consumer that loads `prismata.css` and not the generated theme still gets a
    focus ring, out of the `var(--pr-focus-ring, …)` fallback. The fallback must
    have the same geometry as the exported theme, or it is a second recipe. It

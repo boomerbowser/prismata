@@ -8,6 +8,10 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ### Added
 
+- **`.pr-scroll-contain`** holds a scroll inside a surface that floats over the
+  page, such as a menu or a drawer. It is what the scroll classes did
+  unconditionally before; a product that relied on that for an overlay adds
+  the class.
 - **Prismata React's documentation site** is live at
   https://prismata-react.vercel.app. The library registry records it as
   React's `documentation`, so the adoption table and the preview's Platforms
@@ -18,6 +22,19 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
   `not-started`, and `libraries/rust/PARITY.md` is its preliminary parity
   guide. The library contract's token, spring and shader sections say how each
   reaches it. It has no Rust token export yet.
+
+### Fixed
+
+- **A scroller no longer stops the page from scrolling.** `.pr-scroll`,
+  `.pr-scroll-frost`, `.pr-scroll-resin` and `.pr-table-scroll` set
+  `overscroll-behavior: contain`, and a browser honours that on an axis the
+  element has nothing to scroll in. A swipe or a wheel turn that started over a
+  table, a code block in prose or a side panel that fitted its space did not
+  move the page. On a phone, where a table fills the screen, the page appeared
+  to be stuck. Containment now follows where a surface sits. A scroller in the
+  page's flow chains to the page. `.pr-table-scroll`, `.pr-scroll-x`, a code
+  block in `.pr-prose` and the editor toolbar contain the inline axis alone. A
+  dialog still contains both axes.
 
 ## [3.1.0] - 2026-11-28
 

@@ -131,9 +131,18 @@ dialog.pr-dialog{position:fixed}
  * `.pr-scroll` is the shared behaviour both build on, and can be applied to any
  * scroll container on its own:
  *
- *   - `overscroll-behavior: contain` stops scroll chaining. On a phone, swiping
- *     a table that has reached its end otherwise scrolls the page underneath,
- *     which reads as the table refusing to move.
+ *   - It never traps the page. `overscroll-behavior: contain` holds a scroll
+ *     inside the element it is set on, and a browser honours it on an axis the
+ *     element has nothing to scroll in. A table that only scrolls sideways, or
+ *     a side panel short enough to fit, then swallows every vertical swipe and
+ *     wheel turn that starts over it, and the page under it stops moving. So
+ *     containment is set by where a surface sits, never by its being
+ *     scrollable. A scroller in the page's flow chains to the page. A
+ *     horizontal-only scroller (`.pr-table-scroll`, `.pr-scroll-x`) contains
+ *     the inline axis alone, so a sideways swipe stays in the table and a
+ *     vertical one reaches the page. A dialog contains both, because the page
+ *     behind a modal surface must not move. `.pr-scroll-contain` gives the
+ *     same to any other surface that floats over the page.
  *   - `scrollbar-gutter: stable` keeps content from shifting in the inline
  *     direction when a vertical scrollbar appears, which otherwise makes a
  *     growing list jitter. It is not applied to horizontal-only scrollers,
@@ -152,13 +161,15 @@ dialog.pr-dialog{position:fixed}
  * carry the material in full. */
 /* A dialog's own code block scrolls too, and a scrollable descendant owes the
    contract itself. `scrollbar-color` and `scrollbar-width` inherit, so it
-   already looks right. `overscroll-behavior` does not inherit, so it is set
-   here. */
+   already looks right. It chains to the dialog's body, which is contained. */
 .pr-scroll,.pr-scroll-frost,.pr-scroll-resin,.pr-table-scroll,.pr-dialog,.pr-dialog pre{
-  overscroll-behavior:contain;
   touch-action:pan-x pan-y;
   scrollbar-width:thin;
 }
+/* Containment, by where the surface sits. The longhand is used for the
+   horizontal scrollers so the block axis keeps its initial `auto`. */
+.pr-dialog,.pr-scroll-contain{overscroll-behavior:contain}
+.pr-table-scroll{overscroll-behavior-x:contain}
 /* The gutter belongs to vertical scrolling only. `scrollbar-gutter` reserves
    space on the inline edge, where a vertical scrollbar appears; it does nothing
    for a horizontal one. `.pr-table-scroll` scrolls horizontally and is therefore
@@ -178,7 +189,7 @@ dialog.pr-dialog{position:fixed}
    the declaration `.pr-table-scroll` gets by being excluded from the rule above,
    made available to anything that uses one of the three classes directly. It
    comes after them, so it wins on order alone without raising specificity. */
-.pr-scroll-x{overflow-x:auto;overflow-y:hidden;scrollbar-gutter:auto}
+.pr-scroll-x{overflow-x:auto;overflow-y:hidden;scrollbar-gutter:auto;overscroll-behavior-x:contain}
 
 /* A dialog is a reading surface, so it takes the Frost scrollbar; the table
    scroller is a Resin plane and takes the Resin one. */
@@ -2550,7 +2561,7 @@ dialog.pr-dialog:has(> .pr-dialog-body):not([open]) {
     border-radius: var(--pr-radius);
     background: var(--pr-surface-alt);
     overflow-x: auto;
-    overscroll-behavior: contain;
+    overscroll-behavior-x: contain;
 }
 :is(.pr-prose,.pr-editor) :where(code, kbd, samp) {
     padding-inline: 0.2em;
@@ -2710,7 +2721,7 @@ dialog.pr-dialog:has(> .pr-dialog-body):not([open]) {
 .pr-editor-toolbar {
     flex-wrap: nowrap;
     overflow-x: auto;
-    overscroll-behavior: contain;
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
 }
 .pr-editor-toolbar:not(.above) {
