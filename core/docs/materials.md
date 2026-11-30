@@ -254,7 +254,7 @@ A scrollbar belongs to the material it scrolls. There are two scrollbars, and th
 
 `.pr-scroll` carries the behaviour both build on, and can be applied on its own to any scroll container:
 
-- `overscroll-behavior: contain` stops scroll chaining, so a swipe that reaches the end of a scroller does not carry on into the page underneath. The effect shows on a phone and does not show with a mouse.
+- It never traps the page. `overscroll-behavior: contain` holds a scroll inside the element it is set on, and a browser honours it even on an axis the element has nothing to scroll in. A table that only scrolls sideways, or a side panel short enough to fit, would then swallow every vertical swipe and wheel turn that starts over it. So containment follows where a surface sits, not whether it scrolls. A scroller in the page's flow chains to the page. A horizontal-only scroller (`.pr-table-scroll`, `.pr-scroll-x`) contains the inline axis alone. A dialog contains both axes, because the page behind a modal surface must not move. Add `.pr-scroll-contain` to any other surface that floats over the page, such as a menu or a drawer.
 - `scrollbar-gutter: stable` keeps content from shifting when a vertical scrollbar appears. It is not applied to horizontal-only scrollers, where the gutter would reserve space for a scrollbar that never appears. A dialog takes `stable both-edges` so centred content stays centred.
 - `touch-action: pan-x pan-y` leaves the browser's own gesture handling in place, so momentum and rubber-banding still feel native.
 

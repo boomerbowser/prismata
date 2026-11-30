@@ -4666,7 +4666,7 @@
         "isolation": "isolate",
         "max-width": "100%",
         "overflow": "auto",
-        "overscroll-behavior": "contain",
+        "overscroll-behavior-x": "contain",
         "position": "relative",
         "scrollbar-color": "var(--pr-scrollbar-resin-thumb) var(--pr-scrollbar-track)",
         "scrollbar-width": "thin",
