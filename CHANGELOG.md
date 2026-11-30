@@ -4,7 +4,7 @@ Notable changes to Prismata. The format follows [Keep a Changelog](https://keepa
 
 Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. The entries below 3.0.0 are kept as they were written, under the old names.
 
-## [Unreleased]
+## [3.2.0] - 2026-11-30
 
 ### Added
 
