@@ -4,6 +4,27 @@ Notable changes to Prismata. The format follows [Keep a Changelog](https://keepa
 
 Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. The entries below 3.0.0 are kept as they were written, under the old names.
 
+## [3.2.1] - 2026-12-01
+
+### Fixed
+
+- **The library states its own version.** The token source carried the
+  version as a literal, and it stayed at 2.0.0 from September: through 3.2.0,
+  `Prismata.version`, the header of every exported theme, the `version` in an
+  exported JSON theme and the banner of every generated token file said 2.0.0.
+  The token build now stamps the version from `core/package.json`, the one
+  place a release is numbered, and a contract test holds the two together.
+- **`Prismata.exportCSS` accepts a generated palette.** It looked the
+  palette's name up among the six authored palettes and threw on a palette
+  from `generatePalette`, which `normalize` and `resolve` have accepted since
+  3.1.0.
+- **The icon gallery loads from an installed package.** `icons.md` addressed
+  its manifest as `../core/assets/…` and `icons.js` the sprite as
+  `../assets/icons.svg`, both relative to this repository's layout, not the
+  package's. The manifest is `../assets/icons/manifest.json`, like every
+  other link in the specification, and the sprite is found beside the
+  manifest's folder.
+
 ## [3.2.0] - 2026-11-30
 
 ### Added

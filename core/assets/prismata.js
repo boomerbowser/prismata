@@ -286,7 +286,9 @@
   function exportCSS(value={}){
     const s=normalize(value);const rules=(mode,selector)=>`${selector} {\n  color-scheme: ${mode};\n${Object.entries(resolve(s,mode)).map(([k,v])=>`  ${k}: ${v};`).join('\n')}\n}`;
     const defaultMode=s.mode==='dark'?'dark':'light';
-    return `/* Prismata ${data.version} · ${data.palettes[s.palette].name}\n   Generated from explicit semantic tokens. Pair with assets/prismata.css.\n   Set data-prismata-mode="light" or "dark" on <html> to override.\n   This token export is not an accessibility certification. */\n`+
+    /* A generated palette is an entry of its own, not a name among the authored six. */
+    const palette=typeof s.palette==='object'?s.palette:data.palettes[s.palette];
+    return `/* Prismata ${data.version} · ${palette.name}\n   Generated from explicit semantic tokens. Pair with assets/prismata.css.\n   Set data-prismata-mode="light" or "dark" on <html> to override.\n   This token export is not an accessibility certification. */\n`+
       rules(defaultMode,':root')+'\n'+rules('light',':root[data-prismata-mode="light"]')+'\n'+rules('dark',':root[data-prismata-mode="dark"]')+
       (s.mode==='system'?'\n@media (prefers-color-scheme: dark) {\n'+rules('dark',':root:not([data-prismata-mode="light"])')+'\n}':'')+
       (s.reduceMotion?'\n*, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } button:hover, button:active { transform: none !important; }\n':'')+

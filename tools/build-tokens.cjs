@@ -775,6 +775,19 @@ if (process.argv.includes('--migrate')) {
   console.log(`Wrote DTCG source: ${Object.keys(tokens.primitive.palette).length} palettes.`);
 } else {
   const tokens = JSON.parse(fs.readFileSync(DTCG, 'utf8'));
+  /* The version the tokens state is the package's. It was a literal in the
+     token source, and nothing moved it: through 3.2.0 every generated file,
+     `Prismata.version` and the header of every exported theme said 2.0.0. The
+     package is the one place a release is numbered, so the source is stamped
+     from it here and everything generated follows. */
+  const released = JSON.parse(fs.readFileSync(path.join(ROOT, 'core/package.json'), 'utf8')).version;
+  if (tokens.$meta.version !== released) {
+    const source = fs.readFileSync(DTCG, 'utf8');
+    const stamped = source.replace(/("\$meta":\s*\{[^}]*?"version":\s*")[^"]*(")/, `$1${released}$2`);
+    if (stamped === source) throw new Error('Could not stamp $meta.version in the token source.');
+    fs.writeFileSync(DTCG, stamped);
+    tokens.$meta.version = released;
+  }
   const rebuilt = buildFlat(tokens);
   const current = JSON.parse(fs.readFileSync(FLAT, 'utf8'));
 

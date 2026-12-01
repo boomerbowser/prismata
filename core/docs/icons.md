@@ -20,7 +20,7 @@ Icons beside text are decorative and hidden from assistive technology. An icon-o
 
 ## Gallery
 
-<div id="icon-gallery" data-manifest="../core/assets/icons/manifest.json">
+<div id="icon-gallery" data-manifest="../assets/icons/manifest.json">
   <p class="stage-note">Enable JavaScript to search the icon set. The complete list is in <code>assets/icons/manifest.json</code>.</p>
 </div>
 
