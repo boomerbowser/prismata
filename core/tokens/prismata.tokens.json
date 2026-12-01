@@ -3,7 +3,7 @@
   "$description": "Prismata design tokens, W3C DTCG format. Three tiers: primitive holds raw values, semantic names roles and aliases primitives, component binds semantics to control surfaces. Derived values (elevation-scaled shadows, rgba composites, scaled motion) are computed by the resolver, not stored here.",
   "$meta": {
     "system": "Prismata",
-    "version": "2.0.0",
+    "version": "3.2.1",
     "basis": "prismata-03-balanced; Meridian Digital design system",
     "generatedFrom": "tokens/prismata.json"
   },

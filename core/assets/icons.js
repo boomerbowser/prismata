@@ -62,7 +62,7 @@
         const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
         /* Original symbols live in the sprite; vendored icons are their own files. */
         use.setAttribute('href', icon.source === 'prismata'
-          ? `../assets/icons.svg#${icon.id}`
+          ? `${base}../icons.svg#${icon.id}`
           : `${base}${icon.id}.svg#icon`);
         art.append(use);
 

@@ -1504,6 +1504,48 @@ check('atmosphere styles: every style is a Plastic recipe in the stylesheet, and
   assert.ok(/\[data-prismata-atmosphere=still\]\)\{--pr-atmosphere-image:none\}/.test(css));
 });
 
+/* The version the library states is the version that was released.
+ *
+ * It was a literal in the token source, and stayed at 2.0.0 through 3.2.0:
+ * `Prismata.version`, every exported theme's header and every generated token
+ * banner said so. Nothing compared it with the package, so nothing noticed.
+ */
+check('the library states the version of the package it ships in', () => {
+  const released = require('../core/package.json').version;
+  const source = require('../core/tokens/prismata.tokens.json');
+  const flat = require('../core/tokens/prismata.json');
+  const prismata = require('../core/assets/prismata.js');
+  assert.equal(source.$meta.version, released, 'the token source states another version; run the token build');
+  assert.equal(flat.version, released, 'the generated tokens state another version; run the token build');
+  assert.equal(prismata.version, released, 'Prismata.version is not the package version');
+  assert.ok(prismata.exportCSS().startsWith(`/* Prismata ${released} `), 'an exported theme names another version');
+  assert.equal(prismata.exportJSON().version, released, 'an exported JSON theme names another version');
+});
+
+/* A generated palette is accepted wherever a palette name is, exports
+   included. `exportCSS` looked its name up among the authored palettes and
+   threw. */
+check('a generated palette can be exported', () => {
+  const prismata = require('../core/assets/prismata.js');
+  const palette = paletteGen.generatePalette({ seed: '#0B7A53', name: 'Fern' });
+  const css = prismata.exportCSS({ palette });
+  assert.ok(css.includes('· Fern\n'), 'the export does not name the generated palette');
+  assert.ok(css.includes(`--pr-primary: ${palette.modes.light.primary};`), 'the export does not carry the generated primary');
+  assert.equal(prismata.exportJSON({ palette }).configuration.palette.name, 'Fern');
+});
+
+/* The icon gallery is addressed from inside the package: its manifest like
+   every other library-relative link in the specification, and the sprite from
+   beside the manifest's folder, wherever the package was put. */
+check('the icon gallery addresses its files relative to the package', () => {
+  const page = fs.readFileSync(path.join(__dirname, '../core/docs/icons.md'), 'utf8');
+  const manifest = /data-manifest="([^"]+)"/.exec(page);
+  assert.ok(manifest, 'icons.md has no gallery manifest');
+  assert.ok(fs.existsSync(path.join(__dirname, '../core/docs', manifest[1])), `icons.md addresses ${manifest[1]}, which is not in the package`);
+  const script = fs.readFileSync(path.join(__dirname, '../core/assets/icons.js'), 'utf8');
+  assert.ok(!/['"`]\.\.\/assets\/icons\.svg/.test(script), 'icons.js addresses the sprite relative to the page');
+});
+
 /* -------------------------------------------------------------- report */
 
 const failures = results.filter((r) => r.status === 'fail');
