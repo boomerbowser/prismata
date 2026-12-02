@@ -11,8 +11,11 @@ record is `not-started` for every component.
 
 Four more are planned, each a column in `parity.json` and an entry in
 `core/tokens/libraries.json`: React Native, SwiftUI, Jetpack Compose, and Rust.
-The Rust library is the desktop library for Windows and Linux. Its preliminary
-parity guide is [`rust/PARITY.md`](rust/PARITY.md).
+The Rust library is Prismata Rust. By Meridian's ruling of 2 December 2026 it
+targets phones, tablets, desktops and televisions (Windows, Linux, macOS, iOS,
+iPadOS, tvOS, Android and Android TV), and overlaps the SwiftUI, Compose and
+React Native libraries on purpose. Its preliminary parity guide is
+[`rust/PARITY.md`](rust/PARITY.md).
 
 ## Requirements for a new library
 
