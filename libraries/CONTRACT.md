@@ -85,7 +85,7 @@ this contract exists to prevent that drift.
 | Web | Motion / GSAP spring, or `linear()` sampled from the core | `spring.stiffness`, `spring.damping`, `spring.mass` |
 | Apple | `.spring(response:dampingFraction:)` | `spring.platform.swiftUI` |
 | Android | `spring(dampingRatio:stiffness:)` | `spring.platform.compose` |
-| Windows and Linux (Rust) | No platform spring API: integrate the oscillator, as the web does | `spring.stiffness`, `spring.damping`, `spring.mass` |
+| Rust, on every system it targets | The library integrates the oscillator itself, as the web does, and maps onto no platform spring API | `spring.stiffness`, `spring.damping`, `spring.mass` |
 
 Three rules apply to it.
 
@@ -116,7 +116,7 @@ than the GLSL source.
 | Web | GLSL ES 3.00 on WebGL2 | As authored |
 | Apple | Metal Shading Language | Uniforms become one constant buffer, declared order preserved |
 | Android | AGSL via `RuntimeShader` | GLSL-derived; bodies transfer with signature changes only |
-| Windows and Linux (Rust) | WGSL on wgpu (Direct3D 12, Vulkan) | Uniforms become one uniform buffer, declared order preserved |
+| Rust, on every system it targets | WGSL on wgpu | Uniforms become one uniform buffer, declared order preserved |
 
 Non-negotiable properties:
 

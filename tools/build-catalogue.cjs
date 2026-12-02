@@ -39,8 +39,9 @@ const STYLESHEET = path.join(ROOT, 'core/assets/prismata.css');
    is checkable. */
 const BENCHMARKS = ['mantine', 'mui', 'antd'];
 
-/* Platforms Prismata intends to ship libraries for. `rust` is the desktop
-   library for Windows and Linux; libraries/rust/PARITY.md is its guide. */
+/* Platforms Prismata intends to ship libraries for. `rust` is Prismata Rust,
+   for phones, tablets, desktops and televisions; libraries/rust/PARITY.md is
+   its guide. */
 const PLATFORMS = ['web', 'react-native', 'swiftui', 'compose', 'rust'];
 const STATUS_VALUES = ['not-started', 'in-progress', 'implemented', 'not-applicable'];
 
