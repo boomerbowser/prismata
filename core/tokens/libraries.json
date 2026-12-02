@@ -47,7 +47,7 @@
     },
     {
       "platform": "rust",
-      "name": null,
+      "name": "Prismata Rust",
       "framework": "Rust",
       "status": "planned",
       "stage": null,

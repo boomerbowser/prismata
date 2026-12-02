@@ -17,6 +17,9 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
   replaces and what is still open. The library contract's spring and shader
   rows name Rust on every system it targets. Nothing in the tokens, recipes or
   catalogue changes.
+- **The library registry names Prismata Rust.** `@prismata/core/libraries` and
+  the generated table in the adoption chapter carry the name. Its package,
+  registry and repository stay empty until the crate is claimed.
 
 ## [3.2.1] - 2026-12-01
 
