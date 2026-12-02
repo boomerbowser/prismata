@@ -127,7 +127,7 @@ A component library implements Prismata for one platform, in its own repository,
 | React Native | Not yet named | Planned | Not yet published | Not yet |
 | SwiftUI | Not yet named | Planned | Not yet published | Not yet |
 | Jetpack Compose | Not yet named | Planned | Not yet published | Not yet |
-| Rust | Not yet named | Planned | Not yet published | Not yet |
+| Rust | Prismata Rust | Planned | Not yet published | Not yet |
 <!-- /generated:libraries -->
 
 ## Named material API and compatibility
