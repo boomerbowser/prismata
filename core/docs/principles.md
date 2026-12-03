@@ -1,6 +1,6 @@
 # Prismata: a shared visual language
 
-Prismata 2.0 is Meridian Digital's reusable design system, built out from the approved `prismata-03-balanced` design. It retains the material hierarchy and recognizable silhouettes while allowing stronger product color identities. The original proposal and application that design came from are not modified by this system.
+Prismata is Meridian Digital's reusable design system, built out from the approved `prismata-03-balanced` design. It retains the material hierarchy and recognizable silhouettes while allowing stronger product color identities. The original proposal and application that design came from are not modified by this system.
 
 ## Governing hierarchy
 
