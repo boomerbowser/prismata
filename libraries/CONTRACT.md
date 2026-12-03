@@ -144,14 +144,14 @@ Non-negotiable properties:
 
 ## 8. Ambient motion is deferred.
 
-Prismata 2.0 ships no ambient motion, and a library must not invent any. Materials are
+Prismata ships no ambient motion, and a library must not invent any. Materials are
 still at rest when nothing is happening to them. A surface that moves on its own is not
 Prismata until a later version says how.
 
 Ambient motion was specified, built and measured, and then withdrawn at Meridian's
 direction. `proposals/crystal-2.0-requests.md` R17 through R21 carry the specification,
 the measurements and the reasons. Nothing in this release depends on that work, and a
-platform implementing Prismata 2.0 has nothing to implement here.
+platform implementing Prismata has nothing to implement here.
 
 Two findings from that work will apply again:
 

@@ -22,7 +22,7 @@
 # Everything after that is this workflow, from a tag, with no credential.
 #
 # That first version is therefore the one with no provenance attestation:
-# 2.0.0 under the old name, @prismata/core, and 3.0.0 under @prismata/core. npm can
+# 2.0.0 under the old name, @crystal-ui/core, and 3.0.0 under @prismata/core. npm can
 # only generate provenance inside a CI provider it recognises, and step 2
 # cannot run in CI because step 3 has not happened yet. Requiring provenance in
 # the manifest makes step 2 fail after building the tarball, with
