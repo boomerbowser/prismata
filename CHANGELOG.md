@@ -4,6 +4,19 @@ Notable changes to Prismata. The format follows [Keep a Changelog](https://keepa
 
 Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. The entries below 3.0.0 are kept as they were written, under the old names.
 
+## [3.2.2] - 2026-12-03
+
+### Fixed
+
+- **The specification no longer calls itself Prismata 2.0.** `docs/principles.md`
+  opened with "Prismata 2.0 is Meridian Digital's reusable design system", and
+  the library contract in the specification bundle said "Prismata 2.0 ships no
+  ambient motion" and "a platform implementing Prismata 2.0". Both were written
+  for 2.0 and read as a statement of the current version. The opening comment
+  of `prismata.css` said "Prismata 1.0" for the same reason. Each now says
+  Prismata, with no number. No token value, class, material or recipe changes;
+  the generated files differ only in the version they state.
+
 ## [3.2.1] - 2026-12-01
 
 ### Fixed

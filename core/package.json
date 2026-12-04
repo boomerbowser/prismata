@@ -1,6 +1,6 @@
 {
   "name": "@prismata/core",
-  "version": "3.2.1",
+  "version": "3.2.2",
   "description": "Prismata, Meridian's design system: design tokens, material stylesheets, a token resolver, a headless state core, motion recipes, icons and the specification.",
   "keywords": [
     "design-system",
