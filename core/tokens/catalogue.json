@@ -1,6 +1,6 @@
 {
   "$description": "Prismata component catalogue, combined. Generated from core/tokens/catalogue/.",
-  "version": "3.2.1",
+  "version": "3.2.2",
   "surfaces": [
     {
       "id": "plastic",

@@ -1,4 +1,4 @@
-// Prismata 3.2.1 design tokens.
+// Prismata 3.2.2 design tokens.
 // Generated from core/tokens/prismata.tokens.json. Do not edit by hand.
 
 public enum PrismataToken {
