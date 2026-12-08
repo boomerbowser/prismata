@@ -20,7 +20,7 @@ branch as a pull request. Every tool that looks for a sibling folder is changed 
 it through one function that reports what it read, so the two later restructures change
 no script again.
 
-**Tech stack:** git (worktrees, bundles), zsh, Node 22 (`node --test`), pnpm, npm, Cargo,
+**Tech stack:** git (worktrees, bundles), zsh, Node 24 (`node --test`), pnpm, npm, Cargo,
 Python venv, Sketch 2026.3.1 through `sketchtool`.
 
 **Spec:** `2026-12-08-organisation-and-distribution-design.md` (design 1), sections 5, 7
@@ -94,8 +94,8 @@ Reversible: every step has an inverse, listed at the end of the phase.
 
 ### Task A-1: Record the starting state
 
-**Files:** creates `$WS/archive/2026-12-08-before-the-move.txt` (the folder `archive/` is
-created here).
+**Files:** creates `$WS/archive/2026-12-08-before-the-move.txt` and the folder
+`$WS/archive/2026-12-08-before-the-move/` (`archive/` itself is created here).
 
 - [ ] **Step 1: Every repository and working copy is clean.** For each of
   `prismata-design-system`, `prismata-react`, `prismata-rust`, `prismata-preview` and the
@@ -118,6 +118,11 @@ created here).
   at a folder that no longer exists (A-4 rebuilds it).
 - [ ] **Step 4: Nothing in the folders being archived is open in Sketch.**
   `lsof -a -c Sketch +D sketch 2>/dev/null | grep -v baseline`. Expected: nothing.
+- [ ] **Step 5: Copy the files that have no history,** so A-5 can be undone. Into
+  `archive/2026-12-08-before-the-move/`, with `cp -Rp`: `.claude/` (the workspace skill
+  and `launch.json`); the `README.md`, `HANDOFF.md` and `docs/` of `prismata-compose` and
+  `prismata-react-native`; core's `AGENTS.md`, `DESIGN.md` and `PRODUCT.md`; and the
+  memory folder. The Meridian skills and the baseline have their own local histories.
 
 ### Task A-2: The six extra working copies
 
@@ -352,8 +357,10 @@ holds no `@prismata/core` package. Otherwise it returns the first of `<root>/../
   folder that no longer exists); it becomes `<corePackage>/tokens/catalogue.json`.
   `sync-slice-r` reads `<coreCheckout>/proposals/2026-10-02-media-text-and-recipe-parity/rulings-lib.mjs`.
 - [ ] **Step 6: Wire the test in.** `package.json` gains
-  `"test:scripts": "node --test scripts/"`, and `verify` runs it after `typecheck`.
-- [ ] **Step 7: Verify.** `pnpm run verify` passes. `node scripts/audit-recipes.mjs`
+  `"test:scripts": "node --test scripts/core-checkout.test.mjs"`, and `verify` runs it
+  after `typecheck`.
+- [ ] **Step 7: Verify.** `pnpm run verify` passes (token lint, types, stories, both
+  test runners and the build; none needs the site served). `node scripts/audit-recipes.mjs`
   prints `core: $WS/core/core (local checkout)`; `pnpm run tokens` prints
   `(installed package)`.
 - [ ] **Step 8: Commit, push the branch, open the pull request.** Stage the files by
@@ -371,10 +378,10 @@ naming all three when none does.
 
 - [ ] **Step 9: Test first, then the module, then the two call sites,** as steps 1 to 5.
   Three cases: the variable wins; the first existing candidate is returned; none throws.
-- [ ] **Step 10: Verify.** `npm test` passes. Commit, push, open the pull request. Then
-  switch core's checkout back to `proposals/organisation-and-distribution`. Until the
-  pull request merges, the two tools need `PLAYWRIGHT_FROM=$WS/web/package.json` on any
-  other branch.
+- [ ] **Step 10: Verify.** `npm test` passes. Commit, push, open the pull request. Core's
+  checkout stays on `chore/local-layout` until A-7 is done. That branch comes from `main`,
+  so this plan and the other 8 December proposal files are off the disk while it is
+  checked out; they return in A-8.
 
 **Files (Rust):**
 - Modify: `spikes/S-06/vectors/gen-vectors.mjs:27`,
@@ -391,6 +398,9 @@ naming all three when none does.
 
 ### Task A-7: Proof
 
+Run with `core`, `web` and `rust` each on its `chore/local-layout` branch and
+`sites/design-system` on `main`.
+
 - [ ] **Step 1: The path search.** Three patterns, each of a form only a local path takes:
 
 ```bash
@@ -403,9 +413,9 @@ grep -rIlE "$P3" $WS ~/.claude/skills/meridian-* --include='*.mjs' --include='*.
   --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=archive --exclude-dir=target --exclude-dir=exports --exclude-dir=dist
 ```
 
-  Expected: only dated records (Global constraints), `web/.github/workflows/verify.yml`
-  (CI's own layout) and, until their pull requests merge, nothing else. Every file the
-  search prints is listed in the record with the reason it stays.
+  Expected: dated records (Global constraints) and `web/.github/workflows/verify.yml`
+  (CI's own layout), and no other file. Every file the search prints is listed in the
+  record with the reason it stays. A file outside those two kinds fails the proof.
 - [ ] **Step 2: Each tool says what it read.** Collect the `core: …` lines from A-5 step
   3 and A-6 steps 7 and 10 into the record. Each names a folder under `$WS`.
 - [ ] **Step 3: The checks of A-1 step 3 again,** plus the design system site's. Expected:
@@ -418,8 +428,12 @@ grep -rIlE "$P3" $WS ~/.claude/skills/meridian-* --include='*.mjs' --include='*.
 
 - [ ] **Step 1:** Design 1 gets a dated note under 5.4: the count of files, and the
   correction that one of Meridian's apps does read the baseline folder (P-6).
-- [ ] **Step 2:** Commit this plan's checked boxes and the note on
-  `proposals/organisation-and-distribution`, and push (pull request #19).
+- [ ] **Step 2:** Switch core back to `proposals/organisation-and-distribution`. Commit
+  this plan's checked boxes and the note there, and push (pull request #19).
+  **Where each checkout rests after Phase A:** core on
+  `proposals/organisation-and-distribution` until #19 merges, where its two unfixed
+  tools need `PLAYWRIGHT_FROM=$WS/web/package.json`; `web` and `rust` on
+  `chore/local-layout` until their pull requests merge, then `main`.
 - [ ] **Step 3:** The memory note `prismata-4-reorganisation` and its index line.
 
 ### Undoing Phase A
@@ -428,8 +442,9 @@ Each `mv` in A-3 step 1 reversed, then `git -C prismata-design-system worktree r
 and `git -C prismata-react worktree repair`; the four working copies moved back with
 `git worktree move`; the two removed ones re-created with
 `git worktree add ../prismata-design-system-fidelity feature/fidelity-tiers` and
-`git worktree add ../prismata-react-shadows fix/feathered-shadows`; the local file edits
-reverted from the skills repository's and the baseline's local history. The three pull
+`git worktree add ../prismata-react-shadows fix/feathered-shadows`; the Meridian skills
+and the baseline's tools reverted from their local histories; every other local file
+copied back from `archive/2026-12-08-before-the-move/` (A-1 step 5). The three pull
 requests are closed unmerged.
 
 ---
@@ -441,10 +456,13 @@ marked `[P-n]` are written for the recommended answer and change if another is c
 
 ### Task B-1: Before anything
 
-- [ ] **Step 1:** Phase A's proof (A-7) is complete.
-- [ ] **Step 2:** Record Meridian's answers verbatim in
-  `2026-12-08-organisation-and-distribution.md` and, for P-2 to P-5, in the baseline's
-  `REVIEW.md`.
+- [ ] **Step 1:** Phase A's proof (A-7) is complete, and **pull request #19 is merged**
+  (Meridian's). `next` is made from `main`, so without that merge it would hold neither
+  the B-rulings proposal the handoff cites nor this plan. `gh pr view 19 --json state`
+  prints `MERGED`; anything else stops Phase B here.
+- [ ] **Step 2:** Record Meridian's answers verbatim in the baseline's `REVIEW.md` (P-2
+  to P-5) and in `2026-12-08-organisation-and-distribution.md`. The second is committed
+  with the move, in B-4 step 8.
 - [ ] **Step 3:** `lsof -a -c Sketch +D sketch/baseline 2>/dev/null`. Expected: nothing.
 - [ ] **Step 4 [P-6]:** In the app that reads the baseline, run its own check of that
   reading once and keep the result for B-6.
@@ -517,9 +535,19 @@ git -C core diff --cached --name-only -z | (cd core && xargs -0 du -k | sort -n 
 ```
 
   Expected: the second command prints only the three known untracked entries; the third
-  prints nothing; the largest file is under 50 MB (the largest document was 8.6 MB). The
-  same scan is run for the names of Meridian's unreleased apps, with the names given in
-  the session and not written here. Anything found stops the task and goes to Meridian.
+  prints nothing; the largest file is under 50 MB (the largest document was 8.6 MB).
+  `grep -I` skips the Sketch documents, which are archives, so each is read from inside:
+
+```bash
+for f in core/baseline/Prismata\ Baseline/*.sketch; do
+  printf '%s  %s\n' "$(unzip -p "$f" | LC_ALL=C grep -a -c -E '/Users/|@gmail|@icloud')" "$f"
+done
+```
+
+  Expected: `0` for all ten (it was on 8 December, before the move). Both scans are also
+  run for this Mac's account name and the names of Meridian's unreleased apps, with
+  those words given in the session and not written here. Anything found stops the task
+  and goes to Meridian.
 - [ ] **Step 7: Core's checks.** `npm test`, `npm run validate:docs`,
   `npm run verify:package`. Then `(cd core/core && npm pack --dry-run) | grep -c baseline`.
   Expected: the checks pass and the count is 0 (the baseline is published as nothing).
@@ -529,9 +557,10 @@ git -C core diff --cached --name-only -z | (cd core && xargs -0 du -k | sort -n 
 - [ ] **Step 9: The standing rule, written into the local `AGENTS.md`:** core's checkout
   stays on `next` (on `baseline/into-core` until the pull request merges). On any branch
   without the baseline, git takes its tracked files off the disk and leaves only the
-  ignored pictures. A 3.2.x fix is made in its own working copy,
-  `git -C core worktree add ../core-3.2 main`, removed when the fix is merged. A merge
-  to `main` is followed by a pull request from `main` into `next`.
+  ignored pictures. New proposals and records are 4.0 work and go to `next`. A 3.2.x fix
+  is made in its own working copy, `git -C core worktree add ../core-3.2 main`, removed
+  when the fix is merged. A merge to `main` is followed by a pull request from `main`
+  into `next`.
 - [ ] **Step 10 [P-3 A]:** Record the repository's size (`git -C core count-objects -vH`)
   in the pull request. The documents are committed again only when Meridian approves a
   build, and the storage question reopens at 500 MB.
@@ -585,4 +614,11 @@ A stronger reviewer model read the session before the plan was written and chang
 shape in seven places: where the baseline is on disk once `main` and `next` differ;
 `AGENTS.md` being a local file; no personal paths in this file; the build stamps hashing
 the builder; local folder names no longer matching repository names; a search not being
-proof; and Phase B being a move. Its second read is recorded below when it is done.
+proof; and Phase B being a move.
+
+Its second read, of the written plan, found four more, corrected here: the ten Sketch
+documents had not been searched, because the search skipped archives (they are searched
+now, and clean); `next` would not have held the proposals (pull request #19 merged is now
+a condition of Phase B); the proof's expected result did not match the branches the
+checkouts would be on; and Phase A's undo was untrue for files with no history (they are
+copied first). It also caught an unchecked Node version and a test command.

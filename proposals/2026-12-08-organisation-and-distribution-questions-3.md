@@ -27,9 +27,10 @@ that reading. If the reading is wrong, the plan is wrong with it.
 `boomerbowser/prismata` is public (the design system site's repository is private).
 Moving the baseline in, as ruled (B-14, and your answer 1C), publishes: the ten Sketch
 documents; `REVIEW.md`, which holds every ruling with your words; the question batches;
-the build plans; the handoff; the record; the tools and the builder. I searched the
-folder: it holds no e-mail address and no name of an unreleased app. It holds three
-personal paths (P-5). Pull request #19 has already made today's proposal files readable
+the build plans; the handoff; the record; the tools and the builder; and the Manrope font
+file with its licence (core already publishes that font). I searched every text file and
+the inside of all ten Sketch documents: no e-mail address, no name of an unreleased app,
+and nothing personal in the documents. Three text files hold a personal path (P-5). Pull request #19 has already made today's proposal files readable
 on GitHub, as you chose in Q-1.
 
 - **A (recommended):** Publish all of it, as ruled. Core's proposals, with your words in
@@ -46,8 +47,8 @@ on GitHub, as you chose in Q-1.
 
 They are 49 MB together (1.7 to 8.6 MB each). Git cannot store a changed Sketch document
 as a small difference, so each commit of a rebuilt set adds up to 49 MB for good. GitHub
-asks that a repository stay under 1 GB and refuses any file over 100 MB. This is hard to
-change once pushed.
+recommends that a repository stay under 1 GB (its pages give more than one figure) and
+refuses any file over 100 MB. This is hard to change once pushed.
 
 - **A (recommended):** Directly in git, and committed only when you approve a build, not
   at every rebuild. I report the repository's size each time and ask this again at
@@ -69,7 +70,8 @@ The baseline is published as nothing, so it could sit on either.
 - **A (recommended):** `next` only. A ruling's change to the record and the values
   generated from it can then land as one change. The cost: on this Mac, core's folder
   must stay on `next`, because switching it to `main` takes the baseline off the disk
-  until it is switched back. A 3.2.x fix is made in a second working copy.
+  until it is switched back. A 3.2.x fix is made in a second working copy, and new
+  proposals and records go to `next`.
 - **B:** `main`, and `next` inherits it. The baseline is always on disk. Every change to
   the record then needs two merges from you (into `main`, then `main` into `next`)
   before 4.0 work can use it.
@@ -116,8 +118,10 @@ this file because it goes to a public repository.)
 
 ## P-8. What may start?
 
-- **A (recommended):** Phase A now. Phase B as soon as P-2 to P-6 are answered; if they
-  are answered in the same message, it follows Phase A's proof without another stop.
+- **A (recommended):** Phase A now. Phase B as soon as P-2 to P-6 are answered and you
+  have merged pull request #19 (the `next` branch is made from `main`, and needs the
+  proposals in it); if both are so when Phase A's proof is done, it follows without
+  another stop.
 - **B:** Phase A only. I ask again before Phase B.
 - **C:** Nothing yet (say what to change under Z).
 - **Z:** in your own words.
