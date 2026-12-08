@@ -254,6 +254,14 @@ The plan lists every file, changes each that needs it, and proves it by a search
 no old local path outside `archive/`. Meridian's own apps are unaffected: they install
 `@prismata/core` from npm.
 
+**Corrected on 8 December 2026, while the plan was written.** "Meridian's own apps are
+unaffected" was wrong for one app: two of its design tools read the baseline folder at
+`sketch/baseline/`, and one of its notes names it. The local folder renames do not touch
+it; the baseline's move into core does. The plan's question P-6 asks what to do. Two more
+things the plan found: core's `AGENTS.md` is a local file that git ignores, so the
+"authority documents" pull request holds the README only; and core's repository is public,
+so the baseline's move publishes it (P-2).
+
 ---
 
 ## 6. Versions
@@ -354,7 +362,8 @@ Designs 2 to 6 do not wait for steps 2 to 9. They wait only for this design's ap
 
 ## 11. Left to the plan's author
 
-- Whether the Sketch documents are stored in git directly or through large-file storage.
+- ~~Whether the Sketch documents are stored in git directly or through large-file storage.~~
+  Not the plan author's after all: it is permanent once pushed, so it is asked (P-3).
 - The sorted list of files in 5.4 and the order they are changed in.
 - How each generator in `generators/` is written, within B-1's record.
 - How the Vercel projects are repointed.
