@@ -66,7 +66,7 @@ What "recommended" was for each, as it was put:
 | Q-4 | A | The Maven group id is decided at the first Kotlin pre-release. |
 | Q-5 | A | The Web family's repository is named `prismata-web`. |
 | Q-6 | A | `main` stays on 3.2.x for fixes. All 4.0 work is on one `next` branch, published as pre-releases. Core 3.3 to 3.5 are not made; their work lands in the pre-releases. |
-| Q-7 | (no option was marked recommended) | Read as approval of design 1 with the six answers put in: every question the design depended on is answered, and nothing was asked to change. Stated to Meridian as a reading in the reply that followed, so it can be corrected. The plan still comes to Meridian before anything is moved. |
+| Q-7 | (no option was marked recommended) | Read as approval of design 1 with the six answers put in: every question the design depended on is answered, and nothing was asked to change. Stated to Meridian as a reading when the plan was delivered, and put back to them as question P-1 of `2026-12-08-organisation-and-distribution-questions-3.md`, so it can be corrected. The plan still comes to Meridian before anything is moved. |
 
 **The baseline's approval, said a second time.** "we are specifically telling you that the
 baseline is approved" confirms answer 1C (R-58) in Meridian's own words, outside any
