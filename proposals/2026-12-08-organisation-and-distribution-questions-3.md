@@ -125,3 +125,45 @@ this file because it goes to a public repository.)
 - **B:** Phase A only. I ask again before Phase B.
 - **C:** Nothing yet (say what to change under Z).
 - **Z:** in your own words.
+
+---
+
+## Asked 9 December 2026, after Meridian's answers
+
+Meridian answered `1A, 2A, 3A, 4: the next branch should be for merging and adoption
+only, with main holding the most current copy at all times, 5A, 6A, 7A, 8A`. Phase A is
+done. Two questions before Phase B.
+
+## P-9. What does the answer to P-4 cover?
+
+P-4 asked which branch holds the baseline. Your words put the baseline on `main`, always
+current, and make `next` a branch for merging and adoption only. Read on their letter,
+that settles the baseline. They may also change Q-6 A from 8 December ("`main` stays on
+3.2.x for fixes. All 4.0 work is on one `next` branch"). Phase B is the same under both
+readings below; the later plans (core's restructure, the first 4.0 pre-release) differ.
+
+- **A (recommended):** The baseline only. The baseline lives on `main` and `main` always
+  holds its current copy. 4.0 code work (adopting the baseline into tokens, CSS and
+  packages) is merged into `next` and released from there as pre-releases, as Q-6 A said;
+  `main` keeps 3.2.x fixes, the baseline and the records, and is merged into `next`
+  whenever it changes.
+- **B:** All of Prismata. Everything, 4.0 work included, lands on `main` first; `next` only
+  gathers what is merged for adoption and pre-release. 3.2.x fixes then need their own
+  branch (for example `release/3.2`), because `main` would no longer be 3.2. This
+  replaces Q-6 A.
+- **Z:** in your own words.
+
+## P-10. May the revised Phase B start?
+
+Under either reading, Phase B changes in three ways from what P-8 A approved:
+the move is a pull request against **`main`** (your default branch) instead of `next`;
+no `next` branch is created now (it is made when 4.0 work starts); and core's folder on
+this Mac stays on `main`, with no second working copy for 3.2.x fixes. Everything else
+is as written: the builder's font path fixed, all ten documents rebuilt and checked
+(about 22 minutes plus 5), the history bundled, the scans for personal paths, and the app
+that reads the baseline updated and shown to you uncommitted.
+
+- **A (recommended):** Yes. It starts as soon as you have merged pull request #19 (P-8 A).
+- **B:** Show me the pull request's description and the scan results before it is pushed.
+- **C:** Not yet.
+- **Z:** in your own words.

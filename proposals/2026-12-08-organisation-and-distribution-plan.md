@@ -6,7 +6,9 @@
 
 **Status:** written 8 December 2026. **9 December: Meridian answered the eight questions**
 (`1A, 2A, 3A, 4: …, 5A, 6A, 7A, 8A`, recorded verbatim in
-`2026-12-08-organisation-and-distribution.md`). Phase A is approved and under way. Phase
+`2026-12-08-organisation-and-distribution.md`). **Phase A done 9 December** (record:
+`archive/2026-12-08-before-the-move.txt` in the workspace; pull requests core #20, React
+#29, Rust #16). Phase
 B's steps written for P-4 A (the `next` branch) are superseded: Meridian answered P-4 in
 their own words, its reading is asked back, and Phase B is shown again before it starts.
 Questions: `2026-12-08-organisation-and-distribution-questions-3.md`.
@@ -99,17 +101,17 @@ Reversible: every step has an inverse, listed at the end of the phase.
 **Files:** creates `$WS/archive/2026-12-08-before-the-move.txt` and the folder
 `$WS/archive/2026-12-08-before-the-move/` (`archive/` itself is created here).
 
-- [ ] **Step 1: Every repository and working copy is clean.** For each of
+- [x] **Step 1: Every repository and working copy is clean.** For each of
   `prismata-design-system`, `prismata-react`, `prismata-rust`, `prismata-preview` and the
   six working copies, run `git -C <folder> status --short`.
   Expected: empty, except core (`?? .impeccable/`, `?? DESIGN.md`, `?? PRODUCT.md`) and
   `prismata-design-system-fidelity` (`?? .impeccable/`). Anything else stops the task.
-- [ ] **Step 2: Write the record.** Into the file above: `ls -1A $WS`; for each
+- [x] **Step 2: Write the record.** Into the file above: `ls -1A $WS`; for each
   repository `git worktree list`, and for each working copy its branch and
   `git rev-parse HEAD`; `shasum -a 256 sketch/baseline/record/seed.json` (expected to
   begin `ce1364ac`); `node sketch/baseline/tools/build-stamp.mjs` (expected: "all 10
   documents are from the current builder and record").
-- [ ] **Step 3: Run each repository's checks once, before anything moves,** so a failure
+- [x] **Step 3: Run each repository's checks once, before anything moves,** so a failure
   after the move can be told from one that was already there. Record pass or fail and
   the time each took:
   core `npm test`, `npm run validate:docs`, `npm run verify:package`;
@@ -118,9 +120,9 @@ Reversible: every step has an inverse, listed at the end of the phase.
   the baseline `node sketch/baseline/tools/check.mjs` (about 3.5 minutes).
   The design system site's checks cannot run yet: its Python environment already points
   at a folder that no longer exists (A-4 rebuilds it).
-- [ ] **Step 4: Nothing in the folders being archived is open in Sketch.**
+- [x] **Step 4: Nothing in the folders being archived is open in Sketch.**
   `lsof -a -c Sketch +D sketch 2>/dev/null | grep -v baseline`. Expected: nothing.
-- [ ] **Step 5: Copy the files that have no history,** so A-5 can be undone. Into
+- [x] **Step 5: Copy the files that have no history,** so A-5 can be undone. Into
   `archive/2026-12-08-before-the-move/`, with `cp -Rp`: `.claude/` (the workspace skill
   and `launch.json`); the `README.md`, `HANDOFF.md` and `docs/` of `prismata-compose` and
   `prismata-react-native`; core's `AGENTS.md`, `DESIGN.md` and `PRODUCT.md`; and the
@@ -132,7 +134,7 @@ Reversible: every step has an inverse, listed at the end of the phase.
 `archive/prismata-design-system-styling`, `archive/prismata-react-styling`,
 `archive/prismata-react-platforms`, each still a working copy of its repository.
 
-- [ ] **Step 1: Prove the two merged branches add nothing `main` lacks.**
+- [x] **Step 1: Prove the two merged branches add nothing `main` lacks.**
 
 ```bash
 git -C prismata-design-system merge-tree --write-tree main feature/fidelity-tiers
@@ -143,7 +145,7 @@ git -C prismata-react rev-parse 'main^{tree}'
 
   Expected: each pair prints the same tree id (it did on 8 December). A pair that
   differs means that working copy goes to `archive/` in step 3 instead of being removed.
-- [ ] **Step 2: Remove the two merged working copies.** The branches stay, locally and
+- [x] **Step 2: Remove the two merged working copies.** The branches stay, locally and
   on GitHub.
 
 ```bash
@@ -153,7 +155,7 @@ git -C prismata-react worktree remove ../prismata-react-shadows
 ```
 
   `.impeccable/` there is a tool's cache (`config.json`, `hook.cache.json`).
-- [ ] **Step 3: Move the four unmerged working copies.**
+- [x] **Step 3: Move the four unmerged working copies.**
 
 ```bash
 git -C prismata-design-system worktree move ../prismata-design-system-scale   ../archive/prismata-design-system-scale
@@ -162,13 +164,13 @@ git -C prismata-react worktree move ../prismata-react-styling   ../archive/prism
 git -C prismata-react worktree move ../prismata-react-platforms ../archive/prismata-react-platforms
 ```
 
-- [ ] **Step 4: Verify.** For each of the four: `git -C archive/<name> rev-parse HEAD`
+- [x] **Step 4: Verify.** For each of the four: `git -C archive/<name> rev-parse HEAD`
   equals the commit recorded in A-1 (`ec941bd`, `2546d49`, `7ca92eb`, `14eb4ea`), and
   `git -C archive/<name> status --short` is empty.
 
 ### Task A-3: Rename the folders
 
-- [ ] **Step 1: Move.**
+- [x] **Step 1: Move.**
 
 ```bash
 mv prismata-design-system core
@@ -187,14 +189,14 @@ mv sketch/ResinPanel.sketchplugin sketch/comparison sketch/prismata-resin-panel.
   outside this folder that reads it keep working if Phase B waits.
   No empty `web/vue`, `web/angular` or `web/web-components` folder is made: each appears
   with its library's plan.
-- [ ] **Step 2: Reconnect the archived working copies to their moved repositories.**
+- [x] **Step 2: Reconnect the archived working copies to their moved repositories.**
 
 ```bash
 git -C core worktree repair
 git -C web  worktree repair
 ```
 
-- [ ] **Step 3: Verify.** `git -C core worktree list` shows `core`,
+- [x] **Step 3: Verify.** `git -C core worktree list` shows `core`,
   `archive/prismata-design-system-scale`, `archive/prismata-design-system-styling`;
   `git -C web worktree list` shows `web`, `archive/prismata-react-styling`,
   `archive/prismata-react-platforms`. Repeat A-2 step 4. `ls -1A $WS` shows exactly:
@@ -203,7 +205,7 @@ git -C web  worktree repair
 
 ### Task A-4: Rebuild what a move invalidates
 
-- [ ] **Step 1: The design system site's Python environment** (its launchers hold an
+- [x] **Step 1: The design system site's Python environment** (its launchers hold an
   absolute path, and already pointed at a folder from before the rename to Prismata).
   From `sites/design-system`, as its README line 53 says:
 
@@ -214,14 +216,14 @@ python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
 
   Verify: `.venv/bin/python -c "import markdown, bs4"` prints nothing, and
   `PATH="$PWD/.venv/bin:$PATH" npm test` passes.
-- [ ] **Step 2: Core's `.venv`.** On 8 December it listed no packages. Run
+- [x] **Step 2: Core's `.venv`.** On 8 December it listed no packages. Run
   `grep -rn "\.venv" core/package.json core/tools core/.github`. If a check uses it,
   rebuild it the same way from the requirements file that check names; if nothing uses
   it, leave it and say so in the record.
-- [ ] **Step 3: Rust.** Cargo's build folder holds absolute paths, so
+- [x] **Step 3: Rust.** Cargo's build folder holds absolute paths, so
   `source ~/.cargo/env && cargo xtask ci` from `rust/` rebuilds everything once.
   Expected: the same result as A-1 step 3.
-- [ ] **Step 4: Node modules** use relative links and need no reinstall. Only if a check
+- [x] **Step 4: Node modules** use relative links and need no reinstall. Only if a check
   in A-7 fails on a module it cannot find: `pnpm install --frozen-lockfile` where there
   is a `pnpm-lock.yaml`, `npm ci` where there is a `package-lock.json`.
 
@@ -265,25 +267,25 @@ None of these is in a repository that is pushed anywhere.
   holds `core/package.json` or `packages/npm/package.json` named `@prismata/core`;
   otherwise they stop and name both places tried. Each prints `core: <path>`.
 
-- [ ] **Step 1: The workspace skill.** Make the `lib.mjs` change above, then replace the
+- [x] **Step 1: The workspace skill.** Make the `lib.mjs` change above, then replace the
   old folder names in the six other files. Verify:
   `node .claude/skills/prismata-sister-library/tools/status.mjs swiftui` names
   `$WS/swiftui` and `$WS/core`, and the same for `compose` and `native`.
-- [ ] **Step 2: The state tool and the Meridian skills.** Make the changes above.
+- [x] **Step 2: The state tool and the Meridian skills.** Make the changes above.
   Verify: `node ~/.claude/skills/meridian-prismata-alignment/tools/prismata-state.mjs`
   prints core's local version, "Sketch baseline" read from `sketch/baseline`, and a head
   for `web` and `rust`, with no "not found" and no "no folder" beyond what it printed
   before the move. Then `node ~/.claude/skills/meridian-skill-upkeep/tools/check.mjs`,
   and commit in `~/.claude/skills` (local repository, never pushed).
-- [ ] **Step 3: The baseline's three tools and living documents.** Verify, from
+- [x] **Step 3: The baseline's three tools and living documents.** Verify, from
   `sketch/baseline`: `node tools/seed-record.mjs` prints `core: $WS/core` and leaves
   `record/seed.json` with the hash recorded in A-1; `node tools/build-stamp.mjs` still
   reports all ten documents current. Commit in the baseline's local history.
-- [ ] **Step 4: `.claude/launch.json`.** The three paths become
+- [x] **Step 4: `.claude/launch.json`.** The three paths become
   `web/node_modules/.bin/vite` and `archive/docs-site-redesign/prototype` (twice).
-- [ ] **Step 5: The planning folders' documents.** Folder names and relative links only.
+- [x] **Step 5: The planning folders' documents.** Folder names and relative links only.
   "Prismata React Native" as a name is not changed here (later plan 4).
-- [ ] **Step 6: The authority documents.** In `core/AGENTS.md`, the first paragraph
+- [x] **Step 6: The authority documents.** In `core/AGENTS.md`, the first paragraph
   under "Visual authority" becomes:
 
   > The Sketch baseline and its record are the acceptance standard for Prismata (approved
@@ -307,10 +309,10 @@ None of these is in a repository that is pushed anywhere.
   Meridian's P-4 answer: "on the `next` branch" and "`main` takes 3.2.x fixes only" are
   taken out, because under either reading of that answer they may be untrue. Shown to
   Meridian with the Phase A report.
-- [ ] **Step 7: `archive/README.md`.** One row per archived folder, copied from design
+- [x] **Step 7: `archive/README.md`.** One row per archived folder, copied from design
   1's table 5.3, each with its state and "awaiting Meridian's ruling", and a table of old
   folder names against new ones so dated records can still be followed.
-- [ ] **Step 8: Memory notes.** Old folder names become the new ones.
+- [x] **Step 8: Memory notes.** Old folder names become the new ones.
 
 ### Task A-6: Tracked files that name an old path
 
@@ -343,31 +345,31 @@ holds no `@prismata/core` package. Otherwise it returns the first of `<root>/../
 `<root>/../../core`, `<root>/../prismata-design-system` that holds
 `packages/npm/package.json` or `core/package.json` whose `name` is `@prismata/core`.
 
-- [ ] **Step 1: Write the failing test** (`node:test`, each case in a temporary folder):
+- [x] **Step 1: Write the failing test** (`node:test`, each case in a temporary folder):
   `PRISMATA_CORE_REPO` set to a valid folder returns it; set to a missing folder throws
   with the path in the message; no variable and the layout `ws/core/core/package.json`
   with `root = ws/web` returns `ws/core`; `root = ws/web/react` returns `ws/core`; a
   `ws/core` whose package is not named `@prismata/core` returns `null`; `corePackage`
   returns `packages/npm` when both it and `core/` exist.
-- [ ] **Step 2: Run it.** `node --test scripts/core-checkout.test.mjs`. Expected: fails,
+- [x] **Step 2: Run it.** `node --test scripts/core-checkout.test.mjs`. Expected: fails,
   module not found.
-- [ ] **Step 3: Write `core-checkout.mjs`** to the interface above.
-- [ ] **Step 4: Run it.** Expected: six tests pass.
-- [ ] **Step 5: Use it in the five scripts.** Each keeps its own order of preference
+- [x] **Step 3: Write `core-checkout.mjs`** to the interface above.
+- [x] **Step 4: Run it.** Expected: six tests pass.
+- [x] **Step 5: Use it in the five scripts.** Each keeps its own order of preference
   (`build-tokens` and `build-manifest` take the installed package first; `audit-recipes`
   and `measure-surfaces` take the local core first), and each prints one line to stderr:
   `core: <folder> (local checkout)` or `core: <folder> (installed package)`.
   `build-manifest`'s second candidate was already wrong (`design-system/tokens/`, a
   folder that no longer exists); it becomes `<corePackage>/tokens/catalogue.json`.
   `sync-slice-r` reads `<coreCheckout>/proposals/2026-10-02-media-text-and-recipe-parity/rulings-lib.mjs`.
-- [ ] **Step 6: Wire the test in.** `package.json` gains
+- [x] **Step 6: Wire the test in.** `package.json` gains
   `"test:scripts": "node --test scripts/core-checkout.test.mjs"`, and `verify` runs it
   after `typecheck`.
-- [ ] **Step 7: Verify.** `pnpm run verify` passes (token lint, types, stories, both
+- [x] **Step 7: Verify.** `pnpm run verify` passes (token lint, types, stories, both
   test runners and the build; none needs the site served). `node scripts/audit-recipes.mjs`
   prints `core: $WS/core/core (local checkout)`; `pnpm run tokens` prints
   `(installed package)`.
-- [ ] **Step 8: Commit, push the branch, open the pull request.** Stage the files by
+- [x] **Step 8: Commit, push the branch, open the pull request.** Stage the files by
   name.
 
 **Files (core):**
@@ -380,9 +382,9 @@ otherwise the first that exists of `<root>/../web/package.json`,
 `<root>/../web/react/package.json`, `<root>/../prismata-react/package.json`, and throws
 naming all three when none does.
 
-- [ ] **Step 9: Test first, then the module, then the two call sites,** as steps 1 to 5.
+- [x] **Step 9: Test first, then the module, then the two call sites,** as steps 1 to 5.
   Three cases: the variable wins; the first existing candidate is returned; none throws.
-- [ ] **Step 10: Verify.** `npm test` passes. Commit, push, open the pull request. Core's
+- [x] **Step 10: Verify.** `npm test` passes. Commit, push, open the pull request. Core's
   checkout stays on `chore/local-layout` until A-7 is done. That branch comes from `main`,
   so this plan and the other 8 December proposal files are off the disk while it is
   checked out; they return in A-8.
@@ -394,18 +396,18 @@ naming all three when none does.
   `docs/export-needs.md`, `docs/implementation-plan.md`
 - Not changed: `docs/m0-walkthrough.md`, `docs/handoff-entries.md` (dated records)
 
-- [ ] **Step 11: The two spike scripts' default** becomes the first that exists of
+- [x] **Step 11: The two spike scripts' default** becomes the first that exists of
   `../../../../core` and `../../../../prismata-design-system`; the path argument still
   wins. They are finished spikes, so they get no test, and they still expect `core/`
   inside core's repository (later plan 1 revisits them).
-- [ ] **Step 12: Verify.** `cargo xtask ci` passes. Commit, push, open the pull request.
+- [x] **Step 12: Verify.** `cargo xtask ci` passes. Commit, push, open the pull request.
 
 ### Task A-7: Proof
 
 Run with `core`, `web` and `rust` each on its `chore/local-layout` branch and
 `sites/design-system` on `main`.
 
-- [ ] **Step 1: The path search.** Three patterns, each of a form only a local path takes:
+- [x] **Step 1: The path search.** Three patterns, each of a form only a local path takes:
 
 ```bash
 P1='Development/(prismata|crystal)/(prismata-|crystal-|docs-site-redesign|FIDELITY|sketch/(ResinPanel|comparison|prismata-resin))'
@@ -420,25 +422,25 @@ grep -rIlE "$P3" $WS ~/.claude/skills/meridian-* --include='*.mjs' --include='*.
   Expected: dated records (Global constraints) and `web/.github/workflows/verify.yml`
   (CI's own layout), and no other file. Every file the search prints is listed in the
   record with the reason it stays. A file outside those two kinds fails the proof.
-- [ ] **Step 2: Each tool says what it read.** Collect the `core: …` lines from A-5 step
+- [x] **Step 2: Each tool says what it read.** Collect the `core: …` lines from A-5 step
   3 and A-6 steps 7 and 10 into the record. Each names a folder under `$WS`.
-- [ ] **Step 3: The checks of A-1 step 3 again,** plus the design system site's. Expected:
+- [x] **Step 3: The checks of A-1 step 3 again,** plus the design system site's. Expected:
   the same results, and the site's passing for the first time since the rename.
-- [ ] **Step 4: The baseline.** `node sketch/baseline/tools/build-stamp.mjs` and
+- [x] **Step 4: The baseline.** `node sketch/baseline/tools/build-stamp.mjs` and
   `node sketch/baseline/tools/check.mjs` as in A-1; `seed.json`'s hash unchanged.
-- [ ] **Step 5: Append the results** to `archive/2026-12-08-before-the-move.txt`.
+- [x] **Step 5: Append the results** to `archive/2026-12-08-before-the-move.txt`.
 
 ### Task A-8: Records
 
-- [ ] **Step 1:** Design 1 gets a dated note under 5.4: the count of files, and the
+- [x] **Step 1:** Design 1 gets a dated note under 5.4: the count of files, and the
   correction that one of Meridian's apps does read the baseline folder (P-6).
-- [ ] **Step 2:** Switch core back to `proposals/organisation-and-distribution`. Commit
+- [x] **Step 2:** Switch core back to `proposals/organisation-and-distribution`. Commit
   this plan's checked boxes and the note there, and push (pull request #19).
   **Where each checkout rests after Phase A:** core on
   `proposals/organisation-and-distribution` until #19 merges, where its two unfixed
   tools need `PLAYWRIGHT_FROM=$WS/web/package.json`; `web` and `rust` on
   `chore/local-layout` until their pull requests merge, then `main`.
-- [ ] **Step 3:** The memory note `prismata-4-reorganisation` and its index line.
+- [x] **Step 3:** The memory note `prismata-4-reorganisation` and its index line.
 
 ### Undoing Phase A
 

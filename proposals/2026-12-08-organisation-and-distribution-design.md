@@ -235,6 +235,16 @@ later, one row at a time.
 
 ### 5.4 What a move breaks
 
+> **9 December, after Phase A.** The move changed 71 files outside the dated records:
+> 25 in the three repositories' pull requests (core #20: 5, React #29: 9, Rust #16: 11),
+> and 46 local files (the workspace skill and launch file 9, the Meridian skills 5, the
+> baseline's tools and handoff 8, the planning folders 10, core's local authority
+> documents 3, memory 11). The search
+> also found four files the plan had not listed (two of Rust's tools, a Rust spike test,
+> core's `PRODUCT.md`). As corrected above, one of Meridian's apps reads the baseline
+> folder; it is untouched until Phase B (P-6 A). Rust's build cache had to be rebuilt,
+> because compiled tests carry their folder.
+
 Today's folder names are written into files. A search on 8 December found **164 files**
 that mention one, outside the archive candidates, plus 22 memory notes. Some mentions are
 web addresses or package names that do not change; the plan sorts them.
