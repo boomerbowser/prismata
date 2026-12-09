@@ -9,7 +9,7 @@
     "build:catalogue": "node tools/build-catalogue.cjs",
     "build:icons": "node tools/build-icons.cjs",
     "build:licences": "node tools/sync-licences.cjs",
-    "test": "node tools/build-library.mjs && node tests/core-contracts.cjs && node tools/validate-tokens.cjs && node tools/validate-motion.cjs && node tools/validate-docs.cjs && node tools/verify-package.cjs",
+    "test": "node tools/build-library.mjs && node tests/core-contracts.cjs && node tools/validate-tokens.cjs && node tools/validate-motion.cjs && node tools/validate-docs.cjs && node tools/verify-package.cjs && node --test tests/playwright-from.test.mjs",
     "validate:docs": "node tools/validate-docs.cjs",
     "verify:package": "node tools/verify-package.cjs"
   },

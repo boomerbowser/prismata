@@ -13,10 +13,12 @@
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { playwrightFrom } from '../../tools/playwright-from.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
-const from = process.env.PLAYWRIGHT_FROM ?? path.resolve(root, '../prismata-react/package.json');
+const from = playwrightFrom(root);
+console.error(`playwright: ${from}`);
 const { chromium } = createRequire(from)('playwright');
 
 const settings = {
