@@ -1,0 +1,11 @@
+{
+  "name": "Prismata Baseline Builder",
+  "identifier": "digital.meridian.prismata.baseline",
+  "version": "0.1.0",
+  "compatibleVersion": "2026",
+  "description": "Builds Prismata's Sketch baseline from record/seed.json. Run with sketchtool; see the prismata-sketch-baseline skill.",
+  "commands": [
+    { "name": "Build baseline", "identifier": "build", "script": "build.js", "handler": "onRun" }
+  ],
+  "menu": { "items": ["build"] }
+}

@@ -98,3 +98,18 @@ created in Phase B, the move as a pull request against `next`, core's checkout k
 `next`). Those steps are superseded and wait for Meridian's reading of P-4; the move
 under either reading becomes a pull request against `main`, which was not what P-8 A
 approved, so Phase B is shown to Meridian again before it starts.
+
+## Meridian's answers to P-9 and P-10 (9 December 2026)
+
+The questions are at the end of `2026-12-08-organisation-and-distribution-questions-3.md`.
+Verbatim:
+
+> 9: next is always the pre-release branch, and main is the main release branch. When 4.0 is ready for adoption as the new standard for Prismata and all of it's component libraries, then it becomes the new main release version and whatever version is being worked on after 4.0 goes in the next branch. 10A and merge pr#19
+
+| # | Answer | What it settles |
+|---|---|---|
+| P-9 | in Meridian's own words | `main` is the release branch; `next` is always the pre-release branch. 4.0 is made on `next`; when it is ready to be the standard for Prismata and every library it becomes `main`, and the version after it is then made on `next`. This keeps Q-6 A. With the P-4 answer ("main holding the most current copy at all times"), the baseline lives on `main`. |
+| P-10 | A | The revised move starts once #19 is merged: a pull request against `main`, no `next` branch made for it, core's checkout on this Mac kept on `main`. |
+| — | "merge pr#19" | Pull request #19 merged on Meridian's word, 9 December (`dde1ead`), its required check passing. |
+
+These answers cover what was put and nothing wider.

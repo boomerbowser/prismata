@@ -1,0 +1,43 @@
+{
+ "what": "Neumorphic motion study, press row: the ring’s top minus its bottom in L*, as a change from the 0ms (flat) frame. Below zero is a dip, above is a bulge. Light and dark must agree in direction.",
+ "how": "tools/read-study-depth.mjs, on the exported study boards",
+ "date": "2026-12-05",
+ "rows": [
+  {
+   "frame": "0ms",
+   "light": 0,
+   "dark": 0,
+   "agree": true,
+   "litColourLight": "",
+   "litColourDark": "",
+   "darkLitSideColoured": true
+  },
+  {
+   "frame": "107ms",
+   "light": -10.37,
+   "dark": -16.46,
+   "agree": true,
+   "litColourLight": 16.1,
+   "litColourDark": 55.5,
+   "darkLitSideColoured": true
+  },
+  {
+   "frame": "213ms",
+   "light": 13.23,
+   "dark": 17.03,
+   "agree": true,
+   "litColourLight": 8.1,
+   "litColourDark": 58.4,
+   "darkLitSideColoured": true
+  },
+  {
+   "frame": "320ms",
+   "light": -0.77,
+   "dark": 1.38,
+   "agree": true,
+   "litColourLight": "",
+   "litColourDark": "",
+   "darkLitSideColoured": true
+  }
+ ]
+}
