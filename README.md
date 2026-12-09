@@ -48,7 +48,8 @@ published package.
 
 ## Working in this repository
 
-Read [AGENTS.md](AGENTS.md) before making visual changes. The approved visual
-baseline is the acceptance standard. Some sections of the specification chapters
+Read [AGENTS.md](AGENTS.md) before making visual changes. The Sketch baseline in
+[`baseline/`](baseline/) and its record are the acceptance standard (approved 8 December
+2026). The approved browser screenshots are history: they record the 3.2 look. Some sections of the specification chapters
 are generated from the token sources, so edit the source and rebuild. A visual
 change needs before and after captures in both light and dark mode.

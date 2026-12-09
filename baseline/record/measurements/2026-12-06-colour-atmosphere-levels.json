@@ -1,0 +1,2317 @@
+{
+ "what": "colour atmosphere below 100, every palette at the guide’s levels (R-54 step 2)",
+ "date": "2026-12-06",
+ "tool": "tools/measure-atmosphere-levels.mjs",
+ "file": "Prismata Baseline/02 Guides.sketch",
+ "rule": "R-52, R-54",
+ "summary": {
+  "lowestText": {
+   "palette": "cobalt",
+   "mode": "dark",
+   "level": 100,
+   "text": 9.89,
+   "muted": 6.77,
+   "atHundred": {
+    "text": 9.89,
+    "muted": 6.77
+   }
+  },
+  "lowestMuted": {
+   "palette": "harbor",
+   "mode": "light",
+   "level": 100,
+   "text": 12.33,
+   "muted": 6.37,
+   "atHundred": {
+    "text": 12.33,
+    "muted": 6.37
+   }
+  },
+  "lowestPressedShareDark15": {
+   "palette": "cobalt",
+   "mode": "dark",
+   "level": 15,
+   "board": "guide",
+   "shadeVsGround": -2.67,
+   "hoverChroma": 0.04926,
+   "hoverRing": 30.28,
+   "pressedRing": -18.96,
+   "hoverShare": 1.05,
+   "pressedShare": 0.86
+  },
+  "highestShade": {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 15,
+   "board": "guide",
+   "shadeVsGround": -2.12,
+   "hoverChroma": 0.09578,
+   "hoverRing": 29.54,
+   "pressedRing": -17.92,
+   "hoverShare": 1.1,
+   "pressedShare": 0.89
+  },
+  "lowestRim": {
+   "palette": "fuchsia",
+   "mode": "dark",
+   "level": 100,
+   "rim": 3.3
+  },
+  "hueKept": {
+   "min": 0.48
+  }
+ },
+ "fails": [],
+ "text": [
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 100,
+   "text": 12.22,
+   "muted": 6.64,
+   "atHundred": {
+    "text": 12.22,
+    "muted": 6.64
+   }
+  },
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 75,
+   "text": 13.17,
+   "muted": 7.15,
+   "atHundred": {
+    "text": 12.22,
+    "muted": 6.64
+   }
+  },
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 50,
+   "text": 14.18,
+   "muted": 7.7,
+   "atHundred": {
+    "text": 12.22,
+    "muted": 6.64
+   }
+  },
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 30,
+   "text": 15.03,
+   "muted": 8.16,
+   "atHundred": {
+    "text": 12.22,
+    "muted": 6.64
+   }
+  },
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 15,
+   "text": 15.69,
+   "muted": 8.52,
+   "atHundred": {
+    "text": 12.22,
+    "muted": 6.64
+   }
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 100,
+   "text": 10.56,
+   "muted": 7.09,
+   "atHundred": {
+    "text": 10.56,
+    "muted": 7.09
+   }
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 75,
+   "text": 12.21,
+   "muted": 8.2,
+   "atHundred": {
+    "text": 10.56,
+    "muted": 7.09
+   }
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 50,
+   "text": 14.01,
+   "muted": 9.41,
+   "atHundred": {
+    "text": 10.56,
+    "muted": 7.09
+   }
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 30,
+   "text": 15.45,
+   "muted": 10.38,
+   "atHundred": {
+    "text": 10.56,
+    "muted": 7.09
+   }
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 15,
+   "text": 16.46,
+   "muted": 11.06,
+   "atHundred": {
+    "text": 10.56,
+    "muted": 7.09
+   }
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "light",
+   "level": 100,
+   "text": 11.57,
+   "muted": 6.39,
+   "atHundred": {
+    "text": 11.57,
+    "muted": 6.39
+   }
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "light",
+   "level": 50,
+   "text": 13.77,
+   "muted": 7.6,
+   "atHundred": {
+    "text": 11.57,
+    "muted": 6.39
+   }
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "light",
+   "level": 15,
+   "text": 15.51,
+   "muted": 8.56,
+   "atHundred": {
+    "text": 11.57,
+    "muted": 6.39
+   }
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "dark",
+   "level": 100,
+   "text": 10.98,
+   "muted": 7.32,
+   "atHundred": {
+    "text": 10.98,
+    "muted": 7.32
+   }
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "dark",
+   "level": 50,
+   "text": 14.22,
+   "muted": 9.48,
+   "atHundred": {
+    "text": 10.98,
+    "muted": 7.32
+   }
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "dark",
+   "level": 15,
+   "text": 16.47,
+   "muted": 10.99,
+   "atHundred": {
+    "text": 10.98,
+    "muted": 7.32
+   }
+  },
+  {
+   "palette": "ember",
+   "mode": "light",
+   "level": 100,
+   "text": 12.35,
+   "muted": 6.72,
+   "atHundred": {
+    "text": 12.35,
+    "muted": 6.72
+   }
+  },
+  {
+   "palette": "ember",
+   "mode": "light",
+   "level": 50,
+   "text": 14.2,
+   "muted": 7.73,
+   "atHundred": {
+    "text": 12.35,
+    "muted": 6.72
+   }
+  },
+  {
+   "palette": "ember",
+   "mode": "light",
+   "level": 15,
+   "text": 15.64,
+   "muted": 8.51,
+   "atHundred": {
+    "text": 12.35,
+    "muted": 6.72
+   }
+  },
+  {
+   "palette": "ember",
+   "mode": "dark",
+   "level": 100,
+   "text": 10.38,
+   "muted": 6.95,
+   "atHundred": {
+    "text": 10.38,
+    "muted": 6.95
+   }
+  },
+  {
+   "palette": "ember",
+   "mode": "dark",
+   "level": 50,
+   "text": 13.83,
+   "muted": 9.26,
+   "atHundred": {
+    "text": 10.38,
+    "muted": 6.95
+   }
+  },
+  {
+   "palette": "ember",
+   "mode": "dark",
+   "level": 15,
+   "text": 16.31,
+   "muted": 10.93,
+   "atHundred": {
+    "text": 10.38,
+    "muted": 6.95
+   }
+  },
+  {
+   "palette": "ion",
+   "mode": "light",
+   "level": 100,
+   "text": 12.49,
+   "muted": 6.57,
+   "atHundred": {
+    "text": 12.49,
+    "muted": 6.57
+   }
+  },
+  {
+   "palette": "ion",
+   "mode": "light",
+   "level": 50,
+   "text": 14.22,
+   "muted": 7.48,
+   "atHundred": {
+    "text": 12.49,
+    "muted": 6.57
+   }
+  },
+  {
+   "palette": "ion",
+   "mode": "light",
+   "level": 15,
+   "text": 15.55,
+   "muted": 8.17,
+   "atHundred": {
+    "text": 12.49,
+    "muted": 6.57
+   }
+  },
+  {
+   "palette": "ion",
+   "mode": "dark",
+   "level": 100,
+   "text": 10.26,
+   "muted": 7.08,
+   "atHundred": {
+    "text": 10.26,
+    "muted": 7.08
+   }
+  },
+  {
+   "palette": "ion",
+   "mode": "dark",
+   "level": 50,
+   "text": 13.75,
+   "muted": 9.48,
+   "atHundred": {
+    "text": 10.26,
+    "muted": 7.08
+   }
+  },
+  {
+   "palette": "ion",
+   "mode": "dark",
+   "level": 15,
+   "text": 16.29,
+   "muted": 11.24,
+   "atHundred": {
+    "text": 10.26,
+    "muted": 7.08
+   }
+  },
+  {
+   "palette": "harbor",
+   "mode": "light",
+   "level": 100,
+   "text": 12.33,
+   "muted": 6.37,
+   "atHundred": {
+    "text": 12.33,
+    "muted": 6.37
+   }
+  },
+  {
+   "palette": "harbor",
+   "mode": "light",
+   "level": 50,
+   "text": 14.09,
+   "muted": 7.28,
+   "atHundred": {
+    "text": 12.33,
+    "muted": 6.37
+   }
+  },
+  {
+   "palette": "harbor",
+   "mode": "light",
+   "level": 15,
+   "text": 15.45,
+   "muted": 7.98,
+   "atHundred": {
+    "text": 12.33,
+    "muted": 6.37
+   }
+  },
+  {
+   "palette": "harbor",
+   "mode": "dark",
+   "level": 100,
+   "text": 9.96,
+   "muted": 6.87,
+   "atHundred": {
+    "text": 9.96,
+    "muted": 6.87
+   }
+  },
+  {
+   "palette": "harbor",
+   "mode": "dark",
+   "level": 50,
+   "text": 13.53,
+   "muted": 9.32,
+   "atHundred": {
+    "text": 9.96,
+    "muted": 6.87
+   }
+  },
+  {
+   "palette": "harbor",
+   "mode": "dark",
+   "level": 15,
+   "text": 16.21,
+   "muted": 11.18,
+   "atHundred": {
+    "text": 9.96,
+    "muted": 6.87
+   }
+  },
+  {
+   "palette": "cobalt",
+   "mode": "light",
+   "level": 100,
+   "text": 12.27,
+   "muted": 6.49,
+   "atHundred": {
+    "text": 12.27,
+    "muted": 6.49
+   }
+  },
+  {
+   "palette": "cobalt",
+   "mode": "light",
+   "level": 50,
+   "text": 14.06,
+   "muted": 7.43,
+   "atHundred": {
+    "text": 12.27,
+    "muted": 6.49
+   }
+  },
+  {
+   "palette": "cobalt",
+   "mode": "light",
+   "level": 15,
+   "text": 15.44,
+   "muted": 8.16,
+   "atHundred": {
+    "text": 12.27,
+    "muted": 6.49
+   }
+  },
+  {
+   "palette": "cobalt",
+   "mode": "dark",
+   "level": 100,
+   "text": 9.89,
+   "muted": 6.77,
+   "atHundred": {
+    "text": 9.89,
+    "muted": 6.77
+   }
+  },
+  {
+   "palette": "cobalt",
+   "mode": "dark",
+   "level": 50,
+   "text": 13.48,
+   "muted": 9.23,
+   "atHundred": {
+    "text": 9.89,
+    "muted": 6.77
+   }
+  },
+  {
+   "palette": "cobalt",
+   "mode": "dark",
+   "level": 15,
+   "text": 16.18,
+   "muted": 11.07,
+   "atHundred": {
+    "text": 9.89,
+    "muted": 6.77
+   }
+  },
+  {
+   "palette": "graphite",
+   "mode": "light",
+   "level": 100,
+   "text": 12.32,
+   "muted": 6.54,
+   "atHundred": {
+    "text": 12.32,
+    "muted": 6.54
+   }
+  },
+  {
+   "palette": "graphite",
+   "mode": "light",
+   "level": 50,
+   "text": 14.12,
+   "muted": 7.5,
+   "atHundred": {
+    "text": 12.32,
+    "muted": 6.54
+   }
+  },
+  {
+   "palette": "graphite",
+   "mode": "light",
+   "level": 15,
+   "text": 15.47,
+   "muted": 8.22,
+   "atHundred": {
+    "text": 12.32,
+    "muted": 6.54
+   }
+  },
+  {
+   "palette": "graphite",
+   "mode": "dark",
+   "level": 100,
+   "text": 10.13,
+   "muted": 6.86,
+   "atHundred": {
+    "text": 10.13,
+    "muted": 6.86
+   }
+  },
+  {
+   "palette": "graphite",
+   "mode": "dark",
+   "level": 50,
+   "text": 13.7,
+   "muted": 9.27,
+   "atHundred": {
+    "text": 10.13,
+    "muted": 6.86
+   }
+  },
+  {
+   "palette": "graphite",
+   "mode": "dark",
+   "level": 15,
+   "text": 16.32,
+   "muted": 11.05,
+   "atHundred": {
+    "text": 10.13,
+    "muted": 6.86
+   }
+  },
+  {
+   "palette": "fog",
+   "mode": "light",
+   "level": 100,
+   "text": 12.56,
+   "muted": 6.61,
+   "atHundred": {
+    "text": 12.56,
+    "muted": 6.61
+   }
+  },
+  {
+   "palette": "fog",
+   "mode": "light",
+   "level": 50,
+   "text": 14.26,
+   "muted": 7.5,
+   "atHundred": {
+    "text": 12.56,
+    "muted": 6.61
+   }
+  },
+  {
+   "palette": "fog",
+   "mode": "light",
+   "level": 15,
+   "text": 15.56,
+   "muted": 8.19,
+   "atHundred": {
+    "text": 12.56,
+    "muted": 6.61
+   }
+  },
+  {
+   "palette": "fog",
+   "mode": "dark",
+   "level": 100,
+   "text": 10.05,
+   "muted": 6.88,
+   "atHundred": {
+    "text": 10.05,
+    "muted": 6.88
+   }
+  },
+  {
+   "palette": "fog",
+   "mode": "dark",
+   "level": 50,
+   "text": 13.61,
+   "muted": 9.31,
+   "atHundred": {
+    "text": 10.05,
+    "muted": 6.88
+   }
+  },
+  {
+   "palette": "fog",
+   "mode": "dark",
+   "level": 15,
+   "text": 16.25,
+   "muted": 11.12,
+   "atHundred": {
+    "text": 10.05,
+    "muted": 6.88
+   }
+  }
+ ],
+ "hue": [
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 100,
+   "role": "decorative",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 100,
+   "role": "control-light",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 75,
+   "role": "decorative",
+   "kept": 0.75,
+   "want": 0.75
+  },
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 75,
+   "role": "control-light",
+   "kept": 0.75,
+   "want": 0.75
+  },
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 50,
+   "role": "decorative",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 50,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 30,
+   "role": "decorative",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 30,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 15,
+   "role": "decorative",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 15,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 100,
+   "role": "decorative",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 100,
+   "role": "control-light",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 75,
+   "role": "decorative",
+   "kept": 0.75,
+   "want": 0.75
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 75,
+   "role": "control-light",
+   "kept": 0.75,
+   "want": 0.75
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 50,
+   "role": "decorative",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 50,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 30,
+   "role": "decorative",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 30,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 15,
+   "role": "decorative",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 15,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "light",
+   "level": 100,
+   "role": "decorative",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "light",
+   "level": 100,
+   "role": "control-light",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "light",
+   "level": 50,
+   "role": "decorative",
+   "kept": 0.51,
+   "want": 0.5
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "light",
+   "level": 50,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "light",
+   "level": 15,
+   "role": "decorative",
+   "kept": 0.51,
+   "want": 0.5
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "light",
+   "level": 15,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "dark",
+   "level": 100,
+   "role": "decorative",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "dark",
+   "level": 100,
+   "role": "control-light",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "dark",
+   "level": 50,
+   "role": "decorative",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "dark",
+   "level": 50,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "dark",
+   "level": 15,
+   "role": "decorative",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "dark",
+   "level": 15,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "ember",
+   "mode": "light",
+   "level": 100,
+   "role": "decorative",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "ember",
+   "mode": "light",
+   "level": 100,
+   "role": "control-light",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "ember",
+   "mode": "light",
+   "level": 50,
+   "role": "decorative",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "ember",
+   "mode": "light",
+   "level": 50,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "ember",
+   "mode": "light",
+   "level": 15,
+   "role": "decorative",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "ember",
+   "mode": "light",
+   "level": 15,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "ember",
+   "mode": "dark",
+   "level": 100,
+   "role": "decorative",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "ember",
+   "mode": "dark",
+   "level": 100,
+   "role": "control-light",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "ember",
+   "mode": "dark",
+   "level": 50,
+   "role": "decorative",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "ember",
+   "mode": "dark",
+   "level": 50,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "ember",
+   "mode": "dark",
+   "level": 15,
+   "role": "decorative",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "ember",
+   "mode": "dark",
+   "level": 15,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "ion",
+   "mode": "light",
+   "level": 100,
+   "role": "decorative",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "ion",
+   "mode": "light",
+   "level": 100,
+   "role": "control-light",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "ion",
+   "mode": "light",
+   "level": 50,
+   "role": "decorative",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "ion",
+   "mode": "light",
+   "level": 50,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "ion",
+   "mode": "light",
+   "level": 15,
+   "role": "decorative",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "ion",
+   "mode": "light",
+   "level": 15,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "ion",
+   "mode": "dark",
+   "level": 100,
+   "role": "decorative",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "ion",
+   "mode": "dark",
+   "level": 100,
+   "role": "control-light",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "ion",
+   "mode": "dark",
+   "level": 50,
+   "role": "decorative",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "ion",
+   "mode": "dark",
+   "level": 50,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "ion",
+   "mode": "dark",
+   "level": 15,
+   "role": "decorative",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "ion",
+   "mode": "dark",
+   "level": 15,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "harbor",
+   "mode": "light",
+   "level": 100,
+   "role": "decorative",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "harbor",
+   "mode": "light",
+   "level": 100,
+   "role": "control-light",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "harbor",
+   "mode": "light",
+   "level": 50,
+   "role": "decorative",
+   "kept": 0.51,
+   "want": 0.5
+  },
+  {
+   "palette": "harbor",
+   "mode": "light",
+   "level": 50,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "harbor",
+   "mode": "light",
+   "level": 15,
+   "role": "decorative",
+   "kept": 0.51,
+   "want": 0.5
+  },
+  {
+   "palette": "harbor",
+   "mode": "light",
+   "level": 15,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "harbor",
+   "mode": "dark",
+   "level": 100,
+   "role": "decorative",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "harbor",
+   "mode": "dark",
+   "level": 100,
+   "role": "control-light",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "harbor",
+   "mode": "dark",
+   "level": 50,
+   "role": "decorative",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "harbor",
+   "mode": "dark",
+   "level": 50,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "harbor",
+   "mode": "dark",
+   "level": 15,
+   "role": "decorative",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "harbor",
+   "mode": "dark",
+   "level": 15,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "cobalt",
+   "mode": "light",
+   "level": 100,
+   "role": "decorative",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "cobalt",
+   "mode": "light",
+   "level": 100,
+   "role": "control-light",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "cobalt",
+   "mode": "light",
+   "level": 50,
+   "role": "decorative",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "cobalt",
+   "mode": "light",
+   "level": 50,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "cobalt",
+   "mode": "light",
+   "level": 15,
+   "role": "decorative",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "cobalt",
+   "mode": "light",
+   "level": 15,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "cobalt",
+   "mode": "dark",
+   "level": 100,
+   "role": "decorative",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "cobalt",
+   "mode": "dark",
+   "level": 100,
+   "role": "control-light",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "cobalt",
+   "mode": "dark",
+   "level": 50,
+   "role": "decorative",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "cobalt",
+   "mode": "dark",
+   "level": 50,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "cobalt",
+   "mode": "dark",
+   "level": 15,
+   "role": "decorative",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "cobalt",
+   "mode": "dark",
+   "level": 15,
+   "role": "control-light",
+   "kept": 0.5,
+   "want": 0.5
+  },
+  {
+   "palette": "graphite",
+   "mode": "light",
+   "level": 100,
+   "role": "decorative",
+   "kept": null,
+   "want": 1
+  },
+  {
+   "palette": "graphite",
+   "mode": "light",
+   "level": 100,
+   "role": "control-light",
+   "kept": null,
+   "want": 1
+  },
+  {
+   "palette": "graphite",
+   "mode": "light",
+   "level": 50,
+   "role": "decorative",
+   "kept": null,
+   "want": 0.5
+  },
+  {
+   "palette": "graphite",
+   "mode": "light",
+   "level": 50,
+   "role": "control-light",
+   "kept": null,
+   "want": 0.5
+  },
+  {
+   "palette": "graphite",
+   "mode": "light",
+   "level": 15,
+   "role": "decorative",
+   "kept": null,
+   "want": 0.5
+  },
+  {
+   "palette": "graphite",
+   "mode": "light",
+   "level": 15,
+   "role": "control-light",
+   "kept": null,
+   "want": 0.5
+  },
+  {
+   "palette": "graphite",
+   "mode": "dark",
+   "level": 100,
+   "role": "decorative",
+   "kept": null,
+   "want": 1
+  },
+  {
+   "palette": "graphite",
+   "mode": "dark",
+   "level": 100,
+   "role": "control-light",
+   "kept": null,
+   "want": 1
+  },
+  {
+   "palette": "graphite",
+   "mode": "dark",
+   "level": 50,
+   "role": "decorative",
+   "kept": null,
+   "want": 0.5
+  },
+  {
+   "palette": "graphite",
+   "mode": "dark",
+   "level": 50,
+   "role": "control-light",
+   "kept": null,
+   "want": 0.5
+  },
+  {
+   "palette": "graphite",
+   "mode": "dark",
+   "level": 15,
+   "role": "decorative",
+   "kept": null,
+   "want": 0.5
+  },
+  {
+   "palette": "graphite",
+   "mode": "dark",
+   "level": 15,
+   "role": "control-light",
+   "kept": null,
+   "want": 0.5
+  },
+  {
+   "palette": "fog",
+   "mode": "light",
+   "level": 100,
+   "role": "decorative",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "fog",
+   "mode": "light",
+   "level": 100,
+   "role": "control-light",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "fog",
+   "mode": "light",
+   "level": 50,
+   "role": "decorative",
+   "kept": 0.48,
+   "want": 0.5
+  },
+  {
+   "palette": "fog",
+   "mode": "light",
+   "level": 50,
+   "role": "control-light",
+   "kept": 0.48,
+   "want": 0.5
+  },
+  {
+   "palette": "fog",
+   "mode": "light",
+   "level": 15,
+   "role": "decorative",
+   "kept": 0.48,
+   "want": 0.5
+  },
+  {
+   "palette": "fog",
+   "mode": "light",
+   "level": 15,
+   "role": "control-light",
+   "kept": 0.48,
+   "want": 0.5
+  },
+  {
+   "palette": "fog",
+   "mode": "dark",
+   "level": 100,
+   "role": "decorative",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "fog",
+   "mode": "dark",
+   "level": 100,
+   "role": "control-light",
+   "kept": 1,
+   "want": 1
+  },
+  {
+   "palette": "fog",
+   "mode": "dark",
+   "level": 50,
+   "role": "decorative",
+   "kept": 0.48,
+   "want": 0.5
+  },
+  {
+   "palette": "fog",
+   "mode": "dark",
+   "level": 50,
+   "role": "control-light",
+   "kept": 0.48,
+   "want": 0.5
+  },
+  {
+   "palette": "fog",
+   "mode": "dark",
+   "level": 15,
+   "role": "decorative",
+   "kept": 0.48,
+   "want": 0.5
+  },
+  {
+   "palette": "fog",
+   "mode": "dark",
+   "level": 15,
+   "role": "control-light",
+   "kept": 0.48,
+   "want": 0.5
+  }
+ ],
+ "depth": [
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 100,
+   "board": "guide",
+   "shadeVsGround": -11.13,
+   "hoverChroma": 0.023469999999999998,
+   "hoverRing": 34.28,
+   "pressedRing": -8.95,
+   "hoverShare": 1,
+   "pressedShare": 1
+  },
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 50,
+   "board": "guide",
+   "shadeVsGround": -11.55,
+   "hoverChroma": 0.01256,
+   "hoverRing": 32.29,
+   "pressedRing": -9.06,
+   "hoverShare": 0.94,
+   "pressedShare": 1.01
+  },
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 15,
+   "board": "guide",
+   "shadeVsGround": -12.08,
+   "hoverChroma": 0.01105,
+   "hoverRing": 31.71,
+   "pressedRing": -9.57,
+   "hoverShare": 0.93,
+   "pressedShare": 1.07
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 100,
+   "board": "guide",
+   "shadeVsGround": -4.85,
+   "hoverChroma": 0.19000999999999998,
+   "hoverRing": 26.77,
+   "pressedRing": -20.14,
+   "hoverShare": 1,
+   "pressedShare": 1
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 50,
+   "board": "guide",
+   "shadeVsGround": -2.9,
+   "hoverChroma": 0.0974,
+   "hoverRing": 28.8,
+   "pressedRing": -19.07,
+   "hoverShare": 1.08,
+   "pressedShare": 0.95
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 15,
+   "board": "guide",
+   "shadeVsGround": -2.12,
+   "hoverChroma": 0.09578,
+   "hoverRing": 29.54,
+   "pressedRing": -17.92,
+   "hoverShare": 1.1,
+   "pressedShare": 0.89
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "light",
+   "level": 100,
+   "board": "guide",
+   "shadeVsGround": -11.45,
+   "hoverChroma": 0.028329999999999998,
+   "hoverRing": 35.39,
+   "pressedRing": -9.41,
+   "hoverShare": 1,
+   "pressedShare": 1
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "light",
+   "level": 50,
+   "board": "guide",
+   "shadeVsGround": -11.69,
+   "hoverChroma": 0.013800000000000002,
+   "hoverRing": 32.48,
+   "pressedRing": -9.59,
+   "hoverShare": 0.92,
+   "pressedShare": 1.02
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "light",
+   "level": 15,
+   "board": "guide",
+   "shadeVsGround": -12.26,
+   "hoverChroma": 0.01184,
+   "hoverRing": 32.26,
+   "pressedRing": -9.89,
+   "hoverShare": 0.91,
+   "pressedShare": 1.05
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "dark",
+   "level": 100,
+   "board": "guide",
+   "shadeVsGround": -5.02,
+   "hoverChroma": 0.19786,
+   "hoverRing": 27.8,
+   "pressedRing": -19.44,
+   "hoverShare": 1,
+   "pressedShare": 1
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "dark",
+   "level": 50,
+   "board": "guide",
+   "shadeVsGround": -3.32,
+   "hoverChroma": 0.09768,
+   "hoverRing": 29.14,
+   "pressedRing": -18.59,
+   "hoverShare": 1.05,
+   "pressedShare": 0.96
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "dark",
+   "level": 15,
+   "board": "guide",
+   "shadeVsGround": -2.27,
+   "hoverChroma": 0.09629,
+   "hoverRing": 29.7,
+   "pressedRing": -17.57,
+   "hoverShare": 1.07,
+   "pressedShare": 0.9
+  },
+  {
+   "palette": "ember",
+   "mode": "light",
+   "level": 100,
+   "board": "guide",
+   "shadeVsGround": -11.01,
+   "hoverChroma": 0.01704,
+   "hoverRing": 33.57,
+   "pressedRing": -8.35,
+   "hoverShare": 1,
+   "pressedShare": 1
+  },
+  {
+   "palette": "ember",
+   "mode": "light",
+   "level": 50,
+   "board": "guide",
+   "shadeVsGround": -11.68,
+   "hoverChroma": 0.009519999999999999,
+   "hoverRing": 32.28,
+   "pressedRing": -9.42,
+   "hoverShare": 0.96,
+   "pressedShare": 1.13
+  },
+  {
+   "palette": "ember",
+   "mode": "light",
+   "level": 15,
+   "board": "guide",
+   "shadeVsGround": -12.21,
+   "hoverChroma": 0.008320000000000001,
+   "hoverRing": 32.05,
+   "pressedRing": -9.61,
+   "hoverShare": 0.95,
+   "pressedShare": 1.15
+  },
+  {
+   "palette": "ember",
+   "mode": "dark",
+   "level": 100,
+   "board": "guide",
+   "shadeVsGround": -5.45,
+   "hoverChroma": 0.12783,
+   "hoverRing": 28.02,
+   "pressedRing": -20.71,
+   "hoverShare": 1,
+   "pressedShare": 1
+  },
+  {
+   "palette": "ember",
+   "mode": "dark",
+   "level": 50,
+   "board": "guide",
+   "shadeVsGround": -3.27,
+   "hoverChroma": 0.06512000000000001,
+   "hoverRing": 29.7,
+   "pressedRing": -18.92,
+   "hoverShare": 1.06,
+   "pressedShare": 0.91
+  },
+  {
+   "palette": "ember",
+   "mode": "dark",
+   "level": 15,
+   "board": "guide",
+   "shadeVsGround": -2.32,
+   "hoverChroma": 0.06401000000000001,
+   "hoverRing": 30.02,
+   "pressedRing": -18.18,
+   "hoverShare": 1.07,
+   "pressedShare": 0.88
+  },
+  {
+   "palette": "ion",
+   "mode": "light",
+   "level": 100,
+   "board": "guide",
+   "shadeVsGround": -11.09,
+   "hoverChroma": 0.01669,
+   "hoverRing": 32.63,
+   "pressedRing": -8.41,
+   "hoverShare": 1,
+   "pressedShare": 1
+  },
+  {
+   "palette": "ion",
+   "mode": "light",
+   "level": 50,
+   "board": "guide",
+   "shadeVsGround": -11.53,
+   "hoverChroma": 0.00903,
+   "hoverRing": 31.99,
+   "pressedRing": -8.84,
+   "hoverShare": 0.98,
+   "pressedShare": 1.05
+  },
+  {
+   "palette": "ion",
+   "mode": "light",
+   "level": 15,
+   "board": "guide",
+   "shadeVsGround": -12.04,
+   "hoverChroma": 0.00822,
+   "hoverRing": 31.28,
+   "pressedRing": -9.56,
+   "hoverShare": 0.96,
+   "pressedShare": 1.14
+  },
+  {
+   "palette": "ion",
+   "mode": "dark",
+   "level": 100,
+   "board": "guide",
+   "shadeVsGround": -5.83,
+   "hoverChroma": 0.12323999999999999,
+   "hoverRing": 29.44,
+   "pressedRing": -21.06,
+   "hoverShare": 1,
+   "pressedShare": 1
+  },
+  {
+   "palette": "ion",
+   "mode": "dark",
+   "level": 50,
+   "board": "guide",
+   "shadeVsGround": -3.58,
+   "hoverChroma": 0.0619,
+   "hoverRing": 29.95,
+   "pressedRing": -19.59,
+   "hoverShare": 1.02,
+   "pressedShare": 0.93
+  },
+  {
+   "palette": "ion",
+   "mode": "dark",
+   "level": 15,
+   "board": "guide",
+   "shadeVsGround": -2.49,
+   "hoverChroma": 0.061130000000000004,
+   "hoverRing": 30.25,
+   "pressedRing": -18.81,
+   "hoverShare": 1.03,
+   "pressedShare": 0.89
+  },
+  {
+   "palette": "harbor",
+   "mode": "light",
+   "level": 100,
+   "board": "guide",
+   "shadeVsGround": -11.01,
+   "hoverChroma": 0.01668,
+   "hoverRing": 32.74,
+   "pressedRing": -8.81,
+   "hoverShare": 1,
+   "pressedShare": 1
+  },
+  {
+   "palette": "harbor",
+   "mode": "light",
+   "level": 50,
+   "board": "guide",
+   "shadeVsGround": -11.64,
+   "hoverChroma": 0.00903,
+   "hoverRing": 31.77,
+   "pressedRing": -9.52,
+   "hoverShare": 0.97,
+   "pressedShare": 1.08
+  },
+  {
+   "palette": "harbor",
+   "mode": "light",
+   "level": 15,
+   "board": "guide",
+   "shadeVsGround": -12.23,
+   "hoverChroma": 0.00809,
+   "hoverRing": 31.2,
+   "pressedRing": -9.73,
+   "hoverShare": 0.95,
+   "pressedShare": 1.1
+  },
+  {
+   "palette": "harbor",
+   "mode": "dark",
+   "level": 100,
+   "board": "guide",
+   "shadeVsGround": -6.34,
+   "hoverChroma": 0.09265000000000001,
+   "hoverRing": 29.6,
+   "pressedRing": -21.65,
+   "hoverShare": 1,
+   "pressedShare": 1
+  },
+  {
+   "palette": "harbor",
+   "mode": "dark",
+   "level": 50,
+   "board": "guide",
+   "shadeVsGround": -4.02,
+   "hoverChroma": 0.046439999999999995,
+   "hoverRing": 29.86,
+   "pressedRing": -19.97,
+   "hoverShare": 1.01,
+   "pressedShare": 0.92
+  },
+  {
+   "palette": "harbor",
+   "mode": "dark",
+   "level": 15,
+   "board": "guide",
+   "shadeVsGround": -2.76,
+   "hoverChroma": 0.04525,
+   "hoverRing": 30.54,
+   "pressedRing": -18.78,
+   "hoverShare": 1.03,
+   "pressedShare": 0.87
+  },
+  {
+   "palette": "cobalt",
+   "mode": "light",
+   "level": 100,
+   "board": "guide",
+   "shadeVsGround": -11.2,
+   "hoverChroma": 0.01804,
+   "hoverRing": 32.55,
+   "pressedRing": -9.21,
+   "hoverShare": 1,
+   "pressedShare": 1
+  },
+  {
+   "palette": "cobalt",
+   "mode": "light",
+   "level": 50,
+   "board": "guide",
+   "shadeVsGround": -11.58,
+   "hoverChroma": 0.00956,
+   "hoverRing": 32.17,
+   "pressedRing": -9.18,
+   "hoverShare": 0.99,
+   "pressedShare": 1
+  },
+  {
+   "palette": "cobalt",
+   "mode": "light",
+   "level": 15,
+   "board": "guide",
+   "shadeVsGround": -12.06,
+   "hoverChroma": 0.00825,
+   "hoverRing": 31.48,
+   "pressedRing": -9.88,
+   "hoverShare": 0.97,
+   "pressedShare": 1.07
+  },
+  {
+   "palette": "cobalt",
+   "mode": "dark",
+   "level": 100,
+   "board": "guide",
+   "shadeVsGround": -6.13,
+   "hoverChroma": 0.09698000000000001,
+   "hoverRing": 28.79,
+   "pressedRing": -22.08,
+   "hoverShare": 1,
+   "pressedShare": 1
+  },
+  {
+   "palette": "cobalt",
+   "mode": "dark",
+   "level": 50,
+   "board": "guide",
+   "shadeVsGround": -3.89,
+   "hoverChroma": 0.05008,
+   "hoverRing": 29.76,
+   "pressedRing": -19.89,
+   "hoverShare": 1.03,
+   "pressedShare": 0.9
+  },
+  {
+   "palette": "cobalt",
+   "mode": "dark",
+   "level": 15,
+   "board": "guide",
+   "shadeVsGround": -2.67,
+   "hoverChroma": 0.04926,
+   "hoverRing": 30.28,
+   "pressedRing": -18.96,
+   "hoverShare": 1.05,
+   "pressedShare": 0.86
+  },
+  {
+   "palette": "graphite",
+   "mode": "light",
+   "level": 100,
+   "board": "guide",
+   "shadeVsGround": -10.76,
+   "hoverChroma": 0.0018700000000000001,
+   "hoverRing": 34.4,
+   "pressedRing": -8.11,
+   "hoverShare": 1,
+   "pressedShare": 1
+  },
+  {
+   "palette": "graphite",
+   "mode": "light",
+   "level": 50,
+   "board": "guide",
+   "shadeVsGround": -11.9,
+   "hoverChroma": 0.00114,
+   "hoverRing": 33.66,
+   "pressedRing": -9.29,
+   "hoverShare": 0.98,
+   "pressedShare": 1.15
+  },
+  {
+   "palette": "graphite",
+   "mode": "light",
+   "level": 15,
+   "board": "guide",
+   "shadeVsGround": -12.71,
+   "hoverChroma": 0.00076,
+   "hoverRing": 33.27,
+   "pressedRing": -9.69,
+   "hoverShare": 0.97,
+   "pressedShare": 1.19
+  },
+  {
+   "palette": "graphite",
+   "mode": "dark",
+   "level": 100,
+   "board": "guide",
+   "shadeVsGround": -7.56,
+   "hoverChroma": 0,
+   "hoverRing": 38.24,
+   "pressedRing": -30.82,
+   "hoverShare": 1,
+   "pressedShare": 1
+  },
+  {
+   "palette": "graphite",
+   "mode": "dark",
+   "level": 50,
+   "board": "guide",
+   "shadeVsGround": -4.26,
+   "hoverChroma": 0,
+   "hoverRing": 38.94,
+   "pressedRing": -29.63,
+   "hoverShare": 1.02,
+   "pressedShare": 0.96
+  },
+  {
+   "palette": "graphite",
+   "mode": "dark",
+   "level": 15,
+   "board": "guide",
+   "shadeVsGround": -2.4,
+   "hoverChroma": 0,
+   "hoverRing": 40.04,
+   "pressedRing": -28.21,
+   "hoverShare": 1.05,
+   "pressedShare": 0.92
+  },
+  {
+   "palette": "fog",
+   "mode": "light",
+   "level": 100,
+   "board": "guide",
+   "shadeVsGround": -11.12,
+   "hoverChroma": 0.0019299999999999999,
+   "hoverRing": 32.2,
+   "pressedRing": -8.88,
+   "hoverShare": 1,
+   "pressedShare": 1
+  },
+  {
+   "palette": "fog",
+   "mode": "light",
+   "level": 50,
+   "board": "guide",
+   "shadeVsGround": -11.64,
+   "hoverChroma": 0.00139,
+   "hoverRing": 31.69,
+   "pressedRing": -9.25,
+   "hoverShare": 0.98,
+   "pressedShare": 1.04
+  },
+  {
+   "palette": "fog",
+   "mode": "light",
+   "level": 15,
+   "board": "guide",
+   "shadeVsGround": -12.09,
+   "hoverChroma": 0.00157,
+   "hoverRing": 31.18,
+   "pressedRing": -9.8,
+   "hoverShare": 0.97,
+   "pressedShare": 1.1
+  },
+  {
+   "palette": "fog",
+   "mode": "dark",
+   "level": 100,
+   "board": "guide",
+   "shadeVsGround": -5.64,
+   "hoverChroma": 0.0121,
+   "hoverRing": 33.83,
+   "pressedRing": -27.29,
+   "hoverShare": 1,
+   "pressedShare": 1
+  },
+  {
+   "palette": "fog",
+   "mode": "dark",
+   "level": 50,
+   "board": "guide",
+   "shadeVsGround": -3.65,
+   "hoverChroma": 0.00556,
+   "hoverRing": 34.66,
+   "pressedRing": -26.24,
+   "hoverShare": 1.02,
+   "pressedShare": 0.96
+  },
+  {
+   "palette": "fog",
+   "mode": "dark",
+   "level": 15,
+   "board": "guide",
+   "shadeVsGround": -2.59,
+   "hoverChroma": 0.00549,
+   "hoverRing": 35.52,
+   "pressedRing": -25.15,
+   "hoverShare": 1.05,
+   "pressedShare": 0.92
+  },
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 15,
+   "board": "strip",
+   "shadeVsGround": -12.08,
+   "hoverChroma": 0.01105,
+   "hoverRing": 31.71,
+   "pressedRing": -9.57,
+   "hoverShare": 0.93,
+   "pressedShare": 1.07
+  },
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 30,
+   "board": "strip",
+   "shadeVsGround": -11.94,
+   "hoverChroma": 0.01174,
+   "hoverRing": 31.9,
+   "pressedRing": -9.51,
+   "hoverShare": 0.93,
+   "pressedShare": 1.06
+  },
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 50,
+   "board": "strip",
+   "shadeVsGround": -11.55,
+   "hoverChroma": 0.01256,
+   "hoverRing": 32.29,
+   "pressedRing": -9.06,
+   "hoverShare": 0.94,
+   "pressedShare": 1.01
+  },
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 75,
+   "board": "strip",
+   "shadeVsGround": -11.33,
+   "hoverChroma": 0.01775,
+   "hoverRing": 32.95,
+   "pressedRing": -9.26,
+   "hoverShare": 0.96,
+   "pressedShare": 1.03
+  },
+  {
+   "palette": "prism",
+   "mode": "light",
+   "level": 100,
+   "board": "strip",
+   "shadeVsGround": -11.13,
+   "hoverChroma": 0.023469999999999998,
+   "hoverRing": 34.28,
+   "pressedRing": -8.95,
+   "hoverShare": 1,
+   "pressedShare": 1
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 15,
+   "board": "strip",
+   "shadeVsGround": -2.12,
+   "hoverChroma": 0.09578,
+   "hoverRing": 29.54,
+   "pressedRing": -17.92,
+   "hoverShare": 1.1,
+   "pressedShare": 0.89
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 30,
+   "board": "strip",
+   "shadeVsGround": -2.5,
+   "hoverChroma": 0.09645999999999999,
+   "hoverRing": 29.48,
+   "pressedRing": -18.12,
+   "hoverShare": 1.1,
+   "pressedShare": 0.9
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 50,
+   "board": "strip",
+   "shadeVsGround": -2.9,
+   "hoverChroma": 0.0974,
+   "hoverRing": 28.8,
+   "pressedRing": -19.07,
+   "hoverShare": 1.08,
+   "pressedShare": 0.95
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 75,
+   "board": "strip",
+   "shadeVsGround": -3.97,
+   "hoverChroma": 0.14366,
+   "hoverRing": 27.69,
+   "pressedRing": -20,
+   "hoverShare": 1.03,
+   "pressedShare": 0.99
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 100,
+   "board": "strip",
+   "shadeVsGround": -4.85,
+   "hoverChroma": 0.19000999999999998,
+   "hoverRing": 26.77,
+   "pressedRing": -20.14,
+   "hoverShare": 1,
+   "pressedShare": 1
+  }
+ ],
+ "rim": [
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 100,
+   "rim": 3.49
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 50,
+   "rim": 3.56
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "level": 15,
+   "rim": 3.54
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "dark",
+   "level": 100,
+   "rim": 3.3
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "dark",
+   "level": 50,
+   "rim": 3.52
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "dark",
+   "level": 15,
+   "rim": 3.52
+  },
+  {
+   "palette": "ember",
+   "mode": "dark",
+   "level": 100,
+   "rim": 3.5
+  },
+  {
+   "palette": "ember",
+   "mode": "dark",
+   "level": 50,
+   "rim": 3.57
+  },
+  {
+   "palette": "ember",
+   "mode": "dark",
+   "level": 15,
+   "rim": 3.55
+  },
+  {
+   "palette": "ion",
+   "mode": "dark",
+   "level": 100,
+   "rim": 3.76
+  },
+  {
+   "palette": "ion",
+   "mode": "dark",
+   "level": 50,
+   "rim": 3.71
+  },
+  {
+   "palette": "ion",
+   "mode": "dark",
+   "level": 15,
+   "rim": 3.68
+  },
+  {
+   "palette": "harbor",
+   "mode": "dark",
+   "level": 100,
+   "rim": 3.69
+  },
+  {
+   "palette": "harbor",
+   "mode": "dark",
+   "level": 50,
+   "rim": 3.71
+  },
+  {
+   "palette": "harbor",
+   "mode": "dark",
+   "level": 15,
+   "rim": 3.69
+  },
+  {
+   "palette": "cobalt",
+   "mode": "dark",
+   "level": 100,
+   "rim": 3.69
+  },
+  {
+   "palette": "cobalt",
+   "mode": "dark",
+   "level": 50,
+   "rim": 3.67
+  },
+  {
+   "palette": "cobalt",
+   "mode": "dark",
+   "level": 15,
+   "rim": 3.66
+  },
+  {
+   "palette": "graphite",
+   "mode": "dark",
+   "level": 100,
+   "rim": 3.94
+  },
+  {
+   "palette": "graphite",
+   "mode": "dark",
+   "level": 50,
+   "rim": 3.88
+  },
+  {
+   "palette": "graphite",
+   "mode": "dark",
+   "level": 15,
+   "rim": 3.85
+  },
+  {
+   "palette": "fog",
+   "mode": "dark",
+   "level": 100,
+   "rim": 3.7
+  },
+  {
+   "palette": "fog",
+   "mode": "dark",
+   "level": 50,
+   "rim": 3.68
+  },
+  {
+   "palette": "fog",
+   "mode": "dark",
+   "level": 15,
+   "rim": 3.65
+  }
+ ]
+}

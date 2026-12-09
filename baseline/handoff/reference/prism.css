@@ -1,0 +1,100 @@
+/* Prismata baseline: button states, palette "prism". Generated from record/seed.json
+   (core 3.2.2) by tools/export-css-reference.mjs. Reference values: build them
+   through core's token pipeline; do not paste this file into core. */
+
+/* prism light */
+:root[data-prismata-mode="light"] {
+  --pr-button-default-shadow:
+      inset 0px 2px 1px rgb(255 255 255 / 0.85),
+      inset 0px -1px 1px rgb(255 255 255 / 0.85),
+      0px 5px 9px rgb(83 35 120 / 0.15),
+      0px 16px 30px rgb(83 35 120 / 0.18);
+  --pr-button-default-offset: 0px;
+  --pr-button-default-light-opacity: 1;
+  --pr-button-hover-shadow:
+      0px 5px 9px rgb(83 35 120 / 0.15),
+      0px 16px 30px rgb(83 35 120 / 0.18),
+      inset 0px 2px 1px rgb(255 255 255 / 1),
+      inset 0px -1px 1px rgb(255 255 255 / 1),
+      -3px -4px 12px rgb(255 255 255 / 0.8),
+      inset 0px 4px 10px rgb(255 255 255 / 0.7),
+      inset 0px -4px 10px rgb(83 35 120 / 0.3),
+      inset 3px 2px 7px rgb(168 57 222 / 0.24),
+      inset -3px -3px 7px rgb(136 75 246 / 0.28);
+  --pr-button-hover-offset: -1px;
+  --pr-button-hover-light-opacity: 1;
+  --pr-button-hover-convex: linear-gradient(180deg, rgb(255 255 255 / 0.34) 0%, rgb(83 35 120 / 0.16) 100%);
+  /* the bulge, above the pad and under the label */
+  --pr-button-hover-face: linear-gradient(180deg, rgb(255 255 255 / 0.26) 0%, rgb(255 255 255 / 0) 42%, rgb(83 35 120 / 0.2) 100%);
+  --pr-button-hover-face-shadow:
+      inset 0px 5px 12px rgb(255 255 255 / 0.5),
+      inset 0px -5px 12px rgb(83 35 120 / 0.24);
+  --pr-button-pressed-shadow:
+      0px 1px 1.98px rgb(83 35 120 / 0.15),
+      inset 0px -1px 1px rgb(255 255 255 / 0.85),
+      inset 0px 4px 8px rgb(83 35 120 / 0.3),
+      inset 2px 2px 5px rgb(136 75 246 / 0.38),
+      inset -2px -1px 5px rgb(168 57 222 / 0.32);
+  --pr-button-pressed-offset: 2px;
+  --pr-button-pressed-light-opacity: 0.4;
+  --pr-button-pressed-pad-squeeze: 1px;
+  --pr-button-loading-shadow:
+      0px 5px 9px rgb(83 35 120 / 0.15),
+      0px 16px 30px rgb(83 35 120 / 0.18),
+      inset 0px 2px 1px rgb(255 255 255 / 0.85),
+      inset 0px -1px 1px rgb(255 255 255 / 0.85),
+      inset 0px 3px 6px rgb(83 35 120 / 0.24);
+  --pr-button-loading-offset: 0px;
+  --pr-button-loading-light-opacity: 0.5;
+}
+
+/* prism dark
+   derived colours: rgb(5 4 9) = color-mix(in srgb, var(--pr-canvas) 30%, black)
+                    rgb(28 17 50) = color-mix(in srgb, var(--pr-decorative) 20%, black)
+                    rgb(8 6 15) = color-mix(in srgb, var(--pr-canvas) 50%, black) */
+:root[data-prismata-mode="dark"] {
+  --pr-button-default-shadow:
+      inset 0px 2px 1px rgb(170 127 251 / 0.3),
+      inset 0px -1px 1px rgb(175 65 228 / 0.22),
+      0px 5px 9px rgb(5 4 9 / 0.55),
+      0px 16px 30px rgb(5 4 9 / 0.6);
+  --pr-button-default-offset: 0px;
+  --pr-button-default-light-opacity: 1;
+  --pr-button-hover-shadow:
+      0px 5px 9px rgb(5 4 9 / 0.55),
+      0px 16px 30px rgb(5 4 9 / 0.6),
+      inset 0px 2px 1px rgb(170 127 251 / 0.36),
+      inset 0px -1px 1px rgb(175 65 228 / 0.264),
+      -3px -4px 12px rgb(184 165 249 / 0.14),
+      inset 0px 4px 10px rgb(141 84 250 / 0.6),
+      inset 3px 2px 7px rgb(175 65 228 / 0.6),
+      inset 0px -4px 10px rgb(5 4 9 / 0.85),
+      inset -3px -3px 7px rgb(28 17 50 / 0.5);
+  --pr-button-hover-offset: -1px;
+  --pr-button-hover-light-opacity: 1;
+  --pr-button-hover-convex: linear-gradient(180deg, rgb(141 84 250 / 0.22) 0%, rgb(5 4 9 / 0.5) 100%);
+  /* the bulge, above the pad and under the label */
+  --pr-button-hover-face: linear-gradient(180deg, rgb(141 84 250 / 0.34) 0%, rgb(141 84 250 / 0) 42%, rgb(28 17 50 / 0.55) 100%);
+  --pr-button-hover-face-shadow:
+      inset 0px 5px 12px rgb(141 84 250 / 0.5),
+      inset 4px 3px 9px rgb(175 65 228 / 0.3),
+      inset 0px -5px 12px rgb(5 4 9 / 0.65);
+  --pr-button-pressed-shadow:
+      0px 1px 1.98px rgb(5 4 9 / 0.55),
+      inset 0px -1px 1px rgb(175 65 228 / 0.22),
+      inset 0px 4px 8px rgb(28 17 50 / 0.7),
+      inset 2px 2px 5px rgb(5 4 9 / 0.35),
+      inset -2px -2px 6px rgb(175 65 228 / 0.6),
+      inset 0px -3px 6px rgb(141 84 250 / 0.4);
+  --pr-button-pressed-offset: 2px;
+  --pr-button-pressed-light-opacity: 0.4;
+  --pr-button-pressed-pad-squeeze: 1px;
+  --pr-button-loading-shadow:
+      0px 5px 9px rgb(5 4 9 / 0.55),
+      0px 16px 30px rgb(5 4 9 / 0.6),
+      inset 0px 2px 1px rgb(170 127 251 / 0.3),
+      inset 0px -1px 1px rgb(175 65 228 / 0.22),
+      inset 0px 3px 6px rgb(8 6 15 / 0.7);
+  --pr-button-loading-offset: 0px;
+  --pr-button-loading-light-opacity: 0.5;
+}

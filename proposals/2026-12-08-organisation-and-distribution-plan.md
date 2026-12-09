@@ -469,6 +469,22 @@ marked `[P-n]` are written for the recommended answer and change if another is c
 > revised Phase B goes back to Meridian with the reading of P-4 before it starts. The
 > condition that pull request #19 is merged stays (P-8 A).
 
+> **Revised 9 December after P-9 and P-10 A** (recorded in
+> `2026-12-08-organisation-and-distribution.md`). What changes from the steps below:
+> - B-1 step 1: #19 merged (done, `dde1ead`); the reason is that the move's branch is cut
+>   from `main`, which then holds the proposals the handoff cites.
+> - B-4 step 1: `git -C core switch -c baseline/into-core origin/main`. No `next` branch
+>   is created; it is made when 4.0 work starts (P-9: `next` is always the pre-release
+>   branch).
+> - B-4 step 8: the pull request is against `main`.
+> - B-4 step 9: core's checkout stays on `main` (on `baseline/into-core` until the pull
+>   request merges). No `core-3.2` working copy is needed for the baseline's sake.
+>   Records and proposals go to `main`. When 4.0 work starts on `next`, `main` is merged
+>   into `next` whenever it changes.
+> - Review focus 5 falls away: the baseline is on `main`.
+> - B-4 also adds the P-9 and P-10 answers to the record file, the README change, and
+>   the baseline's `.gitignore` comment (it said the history is kept until the move).
+
 ### Task B-1: Before anything
 
 - [ ] **Step 1:** Phase A's proof (A-7) is complete, and **pull request #19 is merged**

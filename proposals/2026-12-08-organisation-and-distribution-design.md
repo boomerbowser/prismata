@@ -295,6 +295,12 @@ so the baseline's move publishes it (P-2).
   > current copy at all times". On its letter the baseline lives on `main`. Whether it also
   > changes this paragraph (where 4.0 work is made) is asked back to Meridian; until they
   > answer, this paragraph stands for everything but the baseline.
+  >
+  > **Answered the same day (P-9):** "next is always the pre-release branch, and main is
+  > the main release branch. When 4.0 is ready for adoption as the new standard for
+  > Prismata and all of it's component libraries, then it becomes the new main release
+  > version and whatever version is being worked on after 4.0 goes in the next branch."
+  > This paragraph stands; the baseline lives on `main`.
 - **After 4.0.0.** A change to a drawn value that alters an existing component's default
   look is a major release. A new component, setting or platform entry is a minor. A library
   states the core range it reproduces, and its own major changes only when its own API
