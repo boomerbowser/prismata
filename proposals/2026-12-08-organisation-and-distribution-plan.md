@@ -6,7 +6,7 @@
 
 **Status:** written 8 December 2026. **9 December: Meridian answered the eight questions**
 (`1A, 2A, 3A, 4: …, 5A, 6A, 7A, 8A`, recorded verbatim in
-`2026-12-08-organisation-and-distribution.md`). **Phase A done 9 December** (record:
+`2026-12-08-organisation-and-distribution.md`). **Phase B done 9 December** (the baseline in `baseline/`, pull request #21 against `main`; Meridian's app repointed, uncommitted). **Phase A done 9 December** (record:
 `archive/2026-12-08-before-the-move.txt` in the workspace; pull requests core #20, React
 #29, Rust #16). Phase
 B's steps written for P-4 A (the `next` branch) are superseded: Meridian answered P-4 in
@@ -487,15 +487,15 @@ marked `[P-n]` are written for the recommended answer and change if another is c
 
 ### Task B-1: Before anything
 
-- [ ] **Step 1:** Phase A's proof (A-7) is complete, and **pull request #19 is merged**
+- [x] **Step 1:** Phase A's proof (A-7) is complete, and **pull request #19 is merged**
   (Meridian's). `next` is made from `main`, so without that merge it would hold neither
   the B-rulings proposal the handoff cites nor this plan. `gh pr view 19 --json state`
   prints `MERGED`; anything else stops Phase B here.
-- [ ] **Step 2:** Record Meridian's answers verbatim in the baseline's `REVIEW.md` (P-2
+- [x] **Step 2:** Record Meridian's answers verbatim in the baseline's `REVIEW.md` (P-2
   to P-5) and in `2026-12-08-organisation-and-distribution.md`. The second is committed
   with the move, in B-4 step 8.
-- [ ] **Step 3:** `lsof -a -c Sketch +D sketch/baseline 2>/dev/null`. Expected: nothing.
-- [ ] **Step 4 [P-6]:** In the app that reads the baseline, run its own check of that
+- [x] **Step 3:** `lsof -a -c Sketch +D sketch/baseline 2>/dev/null`. Expected: nothing.
+- [x] **Step 4 [P-6]:** In the app that reads the baseline, run its own check of that
   reading once and keep the result for B-6.
 
 ### Task B-2: The builder's personal path `[P-5 A]`
@@ -503,22 +503,22 @@ marked `[P-n]` are written for the recommended answer and change if another is c
 **Files:** modify `sketch/baseline/PrismataBaseline.sketchplugin/Contents/Sketch/build.js:38`,
 `sketch/baseline/.gitignore`.
 
-- [ ] **Step 1:** Line 38 becomes
+- [x] **Step 1:** Line 38 becomes
   `const FONT_FILE = NSHomeDirectory() + '/Library/Fonts/Manrope-Prismata.ttf';`.
   It is the builder's only personal path; the builder already finds its own folder from
   where it is run.
-- [ ] **Step 2:** `node tools/build-stamp.mjs`. Expected: all ten documents reported
+- [x] **Step 2:** `node tools/build-stamp.mjs`. Expected: all ten documents reported
   "built by an earlier builder". That is the stamp working.
-- [ ] **Step 3:** `zsh tools/build-folder.sh` (all ten; 22 minutes on 8 December).
-- [ ] **Step 4:** `node tools/build-stamp.mjs` reports all ten current;
+- [x] **Step 3:** `zsh tools/build-folder.sh` (all ten; 22 minutes on 8 December).
+- [x] **Step 4:** `node tools/build-stamp.mjs` reports all ten current;
   `node tools/check.mjs` passes; `seed.json`'s hash is unchanged.
-- [ ] **Step 5:** `build-log.json` (the last build's log, which records where the
+- [x] **Step 5:** `build-log.json` (the last build's log, which records where the
   document was saved) is added to `.gitignore` and taken out of the index with
   `git rm --cached build-log.json`. Commit in the baseline's local history.
 
 ### Task B-3: Keep the local history
 
-- [ ] **Step 1:**
+- [x] **Step 1:**
 
 ```bash
 git -C sketch/baseline bundle create "$WS/archive/baseline-local-history-2026-12-08.bundle" --all
@@ -526,7 +526,7 @@ git bundle verify "$WS/archive/baseline-local-history-2026-12-08.bundle"
 ```
 
   Expected: "is okay".
-- [ ] **Step 2:** `mv sketch/baseline/.git ~/.Trash/baseline-local-git-2026-12-08`. A
+- [x] **Step 2:** `mv sketch/baseline/.git ~/.Trash/baseline-local-git-2026-12-08`. A
   repository inside core's folder would be recorded as a link, not as files.
 
 ### Task B-4: Move, check, commit `[P-2 A, P-3 A, P-4 A]`
@@ -534,7 +534,7 @@ git bundle verify "$WS/archive/baseline-local-history-2026-12-08.bundle"
 **Files:** `core/baseline/` (the whole folder, apart from what its `.gitignore` names:
 `exports/`, `.impeccable/`, `.DS_Store`, `build-log.json`); modify `core/README.md:51-54`.
 
-- [ ] **Step 1: The `next` branch** (Q-6 A), from `main` as it stands, and a branch for
+- [x] **Step 1: The `next` branch** (Q-6 A), from `main` as it stands, and a branch for
   this change:
 
 ```bash
@@ -544,19 +544,19 @@ git -C core push -u origin next
 git -C core switch -c baseline/into-core
 ```
 
-- [ ] **Step 2: Move.** `mv sketch/baseline core/baseline`, then
+- [x] **Step 2: Move.** `mv sketch/baseline core/baseline`, then
   `mv sketch/.DS_Store ~/.Trash/ 2>/dev/null; rmdir sketch`. This is a move, not a copy:
   there is one baseline. The 2.4 GB of exported pictures move with it and stay ignored.
-- [ ] **Step 3: The tools still find core.** From `core/baseline`:
+- [x] **Step 3: The tools still find core.** From `core/baseline`:
   `node tools/seed-record.mjs` prints `core: $WS/core` and leaves `seed.json` unchanged;
   `node tools/build-stamp.mjs` reports all ten current.
-- [ ] **Step 4: The baseline's living documents** say `baseline/` in core where they
+- [x] **Step 4: The baseline's living documents** say `baseline/` in core where they
   said `sketch/baseline/` (the files listed in A-5).
-- [ ] **Step 5: `README.md:51-54`.** "The approved visual baseline is the acceptance
+- [x] **Step 5: `README.md:51-54`.** "The approved visual baseline is the acceptance
   standard." becomes "The Sketch baseline in [`baseline/`](baseline/) and its record are
   the acceptance standard (approved 8 December 2026). The approved browser screenshots
   are history: they record the 3.2 look." The rest of the paragraph stays.
-- [ ] **Step 6: Stage by name, then scan exactly what is staged.**
+- [x] **Step 6: Stage by name, then scan exactly what is staged.**
 
 ```bash
 git -C core add baseline README.md
@@ -579,43 +579,43 @@ done
   run for this Mac's account name and the names of Meridian's unreleased apps, with
   those words given in the session and not written here. Anything found stops the task
   and goes to Meridian.
-- [ ] **Step 7: Core's checks.** `npm test`, `npm run validate:docs`,
+- [x] **Step 7: Core's checks.** `npm test`, `npm run validate:docs`,
   `npm run verify:package`. Then `(cd core/core && npm pack --dry-run) | grep -c baseline`.
   Expected: the checks pass and the count is 0 (the baseline is published as nothing).
-- [ ] **Step 8: Commit, push, open the pull request against `next`.** The description
+- [x] **Step 8: Commit, push, open the pull request against `next`.** The description
   says what the folder is, that the exported pictures are not in it, and how to read it
   (`handoff/README.md`). Merging is Meridian's.
-- [ ] **Step 9: The standing rule, written into the local `AGENTS.md`:** core's checkout
+- [x] **Step 9: The standing rule, written into the local `AGENTS.md`:** core's checkout
   stays on `next` (on `baseline/into-core` until the pull request merges). On any branch
   without the baseline, git takes its tracked files off the disk and leaves only the
   ignored pictures. New proposals and records are 4.0 work and go to `next`. A 3.2.x fix
   is made in its own working copy, `git -C core worktree add ../core-3.2 main`, removed
   when the fix is merged. A merge to `main` is followed by a pull request from `main`
   into `next`.
-- [ ] **Step 10 [P-3 A]:** Record the repository's size (`git -C core count-objects -vH`)
+- [x] **Step 10 [P-3 A]:** Record the repository's size (`git -C core count-objects -vH`)
   in the pull request. The documents are committed again only when Meridian approves a
   build, and the storage question reopens at 500 MB.
 
 ### Task B-5: What reads the baseline's old place
 
-- [ ] **Step 1:** The state tool already looks in `core/baseline` first (A-5). The
+- [x] **Step 1:** The state tool already looks in `core/baseline` first (A-5). The
   Meridian skills' `SKILL.md` path lines and scenarios change from `sketch/baseline` to
   `core/baseline`; check and commit in `~/.claude/skills`.
-- [ ] **Step 2:** `core/AGENTS.md`: the sentence about `../sketch/baseline/` goes.
-- [ ] **Step 3 [P-6 A]:** In the app that reads the baseline: the one path line in each
+- [x] **Step 2:** `core/AGENTS.md`: the sentence about `../sketch/baseline/` goes.
+- [x] **Step 3 [P-6 A]:** In the app that reads the baseline: the one path line in each
   of its two design tools, the comment above one of them, and the one mention in its
   design notes. Left uncommitted, with the diff shown to Meridian.
-- [ ] **Step 4:** Memory notes and `MEMORY.md`.
+- [x] **Step 4:** Memory notes and `MEMORY.md`.
 
 ### Task B-6: Proof
 
-- [ ] **Step 1:** A-7 step 1's search with `sketch/baseline` added to `P1`. Expected:
+- [x] **Step 1:** A-7 step 1's search with `sketch/baseline` added to `P1`. Expected:
   dated records only.
-- [ ] **Step 2:** The state tool prints "baseline/ in core (B-14): present" and reads the
+- [x] **Step 2:** The state tool prints "baseline/ in core (B-14): present" and reads the
   record from `core/baseline`.
-- [ ] **Step 3:** `node core/baseline/tools/build-stamp.mjs` and `check.mjs` pass.
-- [ ] **Step 4 [P-6 A]:** The app's check from B-1 step 4 gives the same result.
-- [ ] **Step 5:** Design 1's status line, this plan's boxes, and the memory note.
+- [x] **Step 3:** `node core/baseline/tools/build-stamp.mjs` and `check.mjs` pass.
+- [x] **Step 4 [P-6 A]:** The app's check from B-1 step 4 gives the same result.
+- [x] **Step 5:** Design 1's status line, this plan's boxes, and the memory note.
 
 ### Undoing Phase B
 
