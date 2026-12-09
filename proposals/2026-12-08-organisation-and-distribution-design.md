@@ -279,6 +279,12 @@ so the baseline's move publishes it (P-2).
   fixes only until 4.0.0. All 4.0 work is on one `next` branch in each repository. Core 3.3
   to 3.5 are not made. The baseline look is not offered in 3.x: answer 8A replaces B-15's
   opt-in stage.
+
+  > **9 December.** Asked which branch holds the baseline (plan 1, P-4), Meridian answered:
+  > "the next branch should be for merging and adoption only, with main holding the most
+  > current copy at all times". On its letter the baseline lives on `main`. Whether it also
+  > changes this paragraph (where 4.0 work is made) is asked back to Meridian; until they
+  > answer, this paragraph stands for everything but the baseline.
 - **After 4.0.0.** A change to a drawn value that alters an existing component's default
   look is a major release. A new component, setting or platform entry is a minor. A library
   states the core range it reproduces, and its own major changes only when its own API
