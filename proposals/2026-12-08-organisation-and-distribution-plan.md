@@ -4,10 +4,12 @@
 > this plan out task by task in one session (P-7 asks Meridian to confirm that). Steps use
 > checkbox (`- [ ]`) syntax for tracking.
 
-**Status:** written 8 December 2026, **not approved, nothing done**. No folder is moved,
-no branch created and no file changed until Meridian approves. The two phases can be
-approved apart. Eight questions go with it:
-`2026-12-08-organisation-and-distribution-questions-3.md`.
+**Status:** written 8 December 2026. **9 December: Meridian answered the eight questions**
+(`1A, 2A, 3A, 4: …, 5A, 6A, 7A, 8A`, recorded verbatim in
+`2026-12-08-organisation-and-distribution.md`). Phase A is approved and under way. Phase
+B's steps written for P-4 A (the `next` branch) are superseded: Meridian answered P-4 in
+their own words, its reading is asked back, and Phase B is shown again before it starts.
+Questions: `2026-12-08-organisation-and-distribution-questions-3.md`.
 
 **Goal:** the parent `prismata/` folder shows design 1's layout with every tool still
 working, and the approved Sketch baseline lives in core's repository.
@@ -286,14 +288,13 @@ None of these is in a repository that is pushed anywhere.
 
   > The Sketch baseline and its record are the acceptance standard for Prismata (approved
   > by Meridian on 8 December 2026, R-58). It is in `../sketch/baseline/` until it moves
-  > into this repository, then in `baseline/` on the `next` branch. Read its
+  > into this repository, then in `baseline/`. Read its
   > `handoff/README.md` first. The record and `REVIEW.md` decide; the ten Sketch
   > documents show it.
   >
   > The approved browser screenshots (`approved-crystal` in prismata-preview) are
-  > history: they record the 3.2 look. `main` takes 3.2.x fixes only. A fix restores
-  > 3.2's documented behaviour and is compared with those screenshots; it never brings
-  > the baseline's look into 3.x.
+  > history: they record the 3.2 look. A 3.2.x fix restores 3.2's documented behaviour
+  > and is compared with those screenshots; it never brings the baseline's look into 3.x.
 
   The third paragraph (the further positive examples) gains the opening words "For
   3.2.x fixes:". In lines 67 and 68, "the approved baseline" becomes "the Sketch
@@ -302,7 +303,10 @@ None of these is in a repository that is pushed anywhere.
   its record are Prismata's acceptance standard. This document describes the 3.2 look,
   drawn from the approved screenshots, which are now history. Where it differs from the
   baseline, the baseline is right." `PRODUCT.md:129-131` points at that note.
-  This wording is Claude's; approving the plan approves it.
+  This wording is Claude's; approving the plan approved it. **Changed 9 December** after
+  Meridian's P-4 answer: "on the `next` branch" and "`main` takes 3.2.x fixes only" are
+  taken out, because under either reading of that answer they may be untrue. Shown to
+  Meridian with the Phase A report.
 - [ ] **Step 7: `archive/README.md`.** One row per archived folder, copied from design
   1's table 5.3, each with its state and "awaiting Meridian's ruling", and a table of old
   folder names against new ones so dated records can still be followed.
@@ -453,6 +457,15 @@ requests are closed unmerged.
 
 Public and permanent once pushed. Starts only after Meridian answers P-2 to P-6. Steps
 marked `[P-n]` are written for the recommended answer and change if another is chosen.
+
+> **Superseded in part, 9 December.** Meridian answered P-4 in their own words: "the next
+> branch should be for merging and adoption only, with main holding the most current copy
+> at all times". The steps written for P-4 A no longer hold: B-1 step 1's reason, B-4
+> step 1 (creating `next`), step 8 (a pull request against `next`), step 9 (core's
+> checkout kept on `next`, new records to `next`), and Review focus 5. Under any reading
+> the move becomes a pull request against `main`, which P-8 A did not approve, so the
+> revised Phase B goes back to Meridian with the reading of P-4 before it starts. The
+> condition that pull request #19 is merged stays (P-8 A).
 
 ### Task B-1: Before anything
 

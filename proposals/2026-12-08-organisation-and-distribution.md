@@ -66,7 +66,7 @@ What "recommended" was for each, as it was put:
 | Q-4 | A | The Maven group id is decided at the first Kotlin pre-release. |
 | Q-5 | A | The Web family's repository is named `prismata-web`. |
 | Q-6 | A | `main` stays on 3.2.x for fixes. All 4.0 work is on one `next` branch, published as pre-releases. Core 3.3 to 3.5 are not made; their work lands in the pre-releases. |
-| Q-7 | (no option was marked recommended) | Read as approval of design 1 with the six answers put in: every question the design depended on is answered, and nothing was asked to change. Stated to Meridian as a reading when the plan was delivered, and put back to them as question P-1 of `2026-12-08-organisation-and-distribution-questions-3.md`, so it can be corrected. The plan still comes to Meridian before anything is moved. |
+| Q-7 | (no option was marked recommended; confirmed as approval by P-1 A on 9 December) | Read as approval of design 1 with the six answers put in: every question the design depended on is answered, and nothing was asked to change. Stated to Meridian as a reading when the plan was delivered, and put back to them as question P-1 of `2026-12-08-organisation-and-distribution-questions-3.md`, so it can be corrected. The plan still comes to Meridian before anything is moved. |
 
 **The baseline's approval, said a second time.** "we are specifically telling you that the
 baseline is approved" confirms answer 1C (R-58) in Meridian's own words, outside any
@@ -75,3 +75,26 @@ lettered option. Recorded in the baseline's `REVIEW.md` under R-58.
 Brief and side note recorded as given. What each line is read to mean, and what it changes in what is already
 ruled (B-1 to B-15, the baseline handoff's sequence, PD-1 and PD-8), is put to Meridian
 in the questions file before anything is built on it.
+
+## Meridian's answers to plan 1's eight questions (9 December 2026)
+
+The questions are in `2026-12-08-organisation-and-distribution-questions-3.md`. Verbatim:
+
+> 1A, 2A, 3A, 4: the next branch should be for merging and adoption only, with main holding the most current copy at all times, 5A, 6A, 7A, 8A
+
+| # | Answer | What was put |
+|---|---|---|
+| P-1 | A | Design 1 is approved as written, with the six answers in it. This confirms the reading of Q-7 above. |
+| P-2 | A | The whole baseline goes into core's public repository, as ruled (B-14, answer 1C). |
+| P-3 | A | The ten Sketch documents are stored directly in git, committed only when Meridian approves a build; the repository's size is reported each time and the question is asked again at 500 MB. |
+| P-4 | in Meridian's own words (no letter) | "the next branch should be for merging and adoption only, with main holding the most current copy at all times". The question was which branch holds the baseline; option A was `next` only, option B was `main`. Read on its letter: the baseline is on `main`, which holds its most current copy at all times, and `next` is not where it is kept. Whether the words also change Q-6 A ("All 4.0 work is on one `next` branch") is not settled by this answer; it is asked back before Phase B, with each reading as an option. |
+| P-5 | A | The builder finds the font from the home folder; all ten documents are rebuilt and checked; the build log stays out of git. |
+| P-6 | A | Claude changes the path in the three files of the app that reads the baseline, commits nothing there, and shows Meridian the difference. |
+| P-7 | A | Claude carries the plan out in this session, task by task, with no other agents. |
+| P-8 | A | Phase A now. Phase B once P-2 to P-6 are answered and Meridian has merged pull request #19. |
+
+What follows from P-4 for the plan: Phase B was written for option A (a `next` branch
+created in Phase B, the move as a pull request against `next`, core's checkout kept on
+`next`). Those steps are superseded and wait for Meridian's reading of P-4; the move
+under either reading becomes a pull request against `main`, which was not what P-8 A
+approved, so Phase B is shown to Meridian again before it starts.
