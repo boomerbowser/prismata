@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { playwrightFrom } from './playwright-from.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
@@ -26,7 +27,8 @@ const arg = (name, fallback) => {
 const tiers = arg('tiers', 'baseline,full,lite').split(',');
 const gpu = arg('gpu', 'metal');
 const runs = Number(arg('runs', '3'));
-const from = process.env.PLAYWRIGHT_FROM ?? path.resolve(root, '../prismata-react/package.json');
+const from = playwrightFrom(root);
+console.error(`playwright: ${from}`);
 const { chromium } = createRequire(from)('playwright');
 
 const args = gpu === 'metal'
