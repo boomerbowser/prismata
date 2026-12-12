@@ -1,0 +1,62 @@
+{
+ "01 Foundations": {
+  "builder": "208bc221feb4fbc60cee93706b5c1dde4d0a33a91204f8fa86f3616c83e3c33c",
+  "record": "ce1364ac1436a11dc843bf48840ccdea9bfd14aa5292c61b51e8b5080e9843c1",
+  "document": "a7f9e73a34bb64cd4743c9b82906843202669a8b776e6bb583b9f9116af90db7",
+  "built": "2026-12-09T05:55:01.022Z"
+ },
+ "02 Guides": {
+  "builder": "208bc221feb4fbc60cee93706b5c1dde4d0a33a91204f8fa86f3616c83e3c33c",
+  "record": "ce1364ac1436a11dc843bf48840ccdea9bfd14aa5292c61b51e8b5080e9843c1",
+  "document": "d3ed6b3f79f83e67a82502f8a7f53ed630477e6e93f2e1219a7c8228e10ede3d",
+  "built": "2026-12-09T05:55:58.689Z"
+ },
+ "03 Motion": {
+  "builder": "208bc221feb4fbc60cee93706b5c1dde4d0a33a91204f8fa86f3616c83e3c33c",
+  "record": "ce1364ac1436a11dc843bf48840ccdea9bfd14aa5292c61b51e8b5080e9843c1",
+  "document": "0d0769e35c83fb7cd203fae1e8b4c5e13102de343d0538fe436a985fae27ea7f",
+  "built": "2026-12-09T05:57:08.958Z"
+ },
+ "04 Actions and inputs": {
+  "builder": "208bc221feb4fbc60cee93706b5c1dde4d0a33a91204f8fa86f3616c83e3c33c",
+  "record": "ce1364ac1436a11dc843bf48840ccdea9bfd14aa5292c61b51e8b5080e9843c1",
+  "document": "a6ce4fa4b2d77f9b2ab99537503dc08dc7107be07b82364e73e094ed81893081",
+  "built": "2026-12-09T05:59:32.096Z"
+ },
+ "05 Navigation, overlays and feedback": {
+  "builder": "208bc221feb4fbc60cee93706b5c1dde4d0a33a91204f8fa86f3616c83e3c33c",
+  "record": "ce1364ac1436a11dc843bf48840ccdea9bfd14aa5292c61b51e8b5080e9843c1",
+  "document": "399ac52f1ddb96f08e98060b2f617bbf0fe6476a272b14b8d661f644e4ebecd9",
+  "built": "2026-12-09T06:01:02.942Z"
+ },
+ "06 Data display and typography": {
+  "builder": "208bc221feb4fbc60cee93706b5c1dde4d0a33a91204f8fa86f3616c83e3c33c",
+  "record": "ce1364ac1436a11dc843bf48840ccdea9bfd14aa5292c61b51e8b5080e9843c1",
+  "document": "c5c52a1ebd50982c81ff01b3dc2036c6b7f80dd0143edb4a4eaed1d6bce44b9e",
+  "built": "2026-12-09T06:02:47.764Z"
+ },
+ "07 Layout and utility": {
+  "builder": "208bc221feb4fbc60cee93706b5c1dde4d0a33a91204f8fa86f3616c83e3c33c",
+  "record": "ce1364ac1436a11dc843bf48840ccdea9bfd14aa5292c61b51e8b5080e9843c1",
+  "document": "4b3725654ab462547c9b9614edbc997904b52fcc3d40c0dee43e851841b7e202",
+  "built": "2026-12-09T06:03:48.044Z"
+ },
+ "08 Charts": {
+  "builder": "208bc221feb4fbc60cee93706b5c1dde4d0a33a91204f8fa86f3616c83e3c33c",
+  "record": "ce1364ac1436a11dc843bf48840ccdea9bfd14aa5292c61b51e8b5080e9843c1",
+  "document": "443ce6a6abb10f07732d69393a78449736f277ca980f47089ef105f27eea976d",
+  "built": "2026-12-09T06:05:45.188Z"
+ },
+ "09 Media and commerce": {
+  "builder": "208bc221feb4fbc60cee93706b5c1dde4d0a33a91204f8fa86f3616c83e3c33c",
+  "record": "ce1364ac1436a11dc843bf48840ccdea9bfd14aa5292c61b51e8b5080e9843c1",
+  "document": "109afaba048fced10a363ef56ec95880f796e6b8e192bd197dfd176ce9303806",
+  "built": "2026-12-09T06:07:26.554Z"
+ },
+ "10 Blocks and screens": {
+  "builder": "208bc221feb4fbc60cee93706b5c1dde4d0a33a91204f8fa86f3616c83e3c33c",
+  "record": "ce1364ac1436a11dc843bf48840ccdea9bfd14aa5292c61b51e8b5080e9843c1",
+  "document": "d5fc0f48bf572bf529a6cfd329a1a9380f473009723a1ffca6670939e04ebfa7",
+  "built": "2026-12-09T06:09:44.114Z"
+ }
+}

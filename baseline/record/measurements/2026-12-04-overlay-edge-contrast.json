@@ -1,0 +1,296 @@
+{
+ "source": "exports/v36",
+ "measured": "WCAG contrast of relative luminance, dialog edge (6pt inside) against 4pt (near) and 24pt (far) outside, and the rim line (strongest of the first 2pt inside) against 4pt outside, per side",
+ "results": [
+  {
+   "option": "Aura",
+   "mode": "light",
+   "minRim": 1.24,
+   "minNear": 1.15,
+   "minFar": 1.01,
+   "sides": {
+    "top": {
+     "near": 1.55,
+     "far": 1.01,
+     "rim": 1.58
+    },
+    "left": {
+     "near": 1.15,
+     "far": 1.03,
+     "rim": 1.24
+    },
+    "right": {
+     "near": 1.21,
+     "far": 1.04,
+     "rim": 1.29
+    },
+    "bottom": {
+     "near": 1.27,
+     "far": 1.48,
+     "rim": 2.03
+    }
+   }
+  },
+  {
+   "option": "Aura",
+   "mode": "dark",
+   "minRim": 3.17,
+   "minNear": 1.01,
+   "minFar": 1.03,
+   "sides": {
+    "top": {
+     "near": 1.52,
+     "far": 1.07,
+     "rim": 6.93
+    },
+    "left": {
+     "near": 1.07,
+     "far": 1.16,
+     "rim": 9.29
+    },
+    "right": {
+     "near": 1.04,
+     "far": 1.03,
+     "rim": 4.64
+    },
+    "bottom": {
+     "near": 1.01,
+     "far": 1.38,
+     "rim": 3.17
+    }
+   }
+  },
+  {
+   "option": "Glimmer",
+   "mode": "light",
+   "minRim": 1.67,
+   "minNear": 1.23,
+   "minFar": 1.03,
+   "sides": {
+    "top": {
+     "near": 1.29,
+     "far": 1.03,
+     "rim": 1.72
+    },
+    "left": {
+     "near": 1.23,
+     "far": 1.05,
+     "rim": 1.67
+    },
+    "right": {
+     "near": 1.28,
+     "far": 1.11,
+     "rim": 1.7
+    },
+    "bottom": {
+     "near": 1.24,
+     "far": 1.6,
+     "rim": 3.11
+    }
+   }
+  },
+  {
+   "option": "Glimmer",
+   "mode": "dark",
+   "minRim": 3.18,
+   "minNear": 1.02,
+   "minFar": 1.05,
+   "sides": {
+    "top": {
+     "near": 1.1,
+     "far": 1.13,
+     "rim": 9.24
+    },
+    "left": {
+     "near": 1.09,
+     "far": 1.18,
+     "rim": 9.31
+    },
+    "right": {
+     "near": 1.02,
+     "far": 1.05,
+     "rim": 4.57
+    },
+    "bottom": {
+     "near": 1.11,
+     "far": 1.63,
+     "rim": 3.18
+    }
+   }
+  },
+  {
+   "option": "Oasis",
+   "mode": "light",
+   "minRim": 1.22,
+   "minNear": 1.16,
+   "minFar": 1,
+   "sides": {
+    "top": {
+     "near": 1.37,
+     "far": 1,
+     "rim": 1.39
+    },
+    "left": {
+     "near": 1.16,
+     "far": 1.02,
+     "rim": 1.22
+    },
+    "right": {
+     "near": 1.2,
+     "far": 1.03,
+     "rim": 1.25
+    },
+    "bottom": {
+     "near": 1.27,
+     "far": 1.37,
+     "rim": 1.8
+    }
+   }
+  },
+  {
+   "option": "Oasis",
+   "mode": "dark",
+   "minRim": 3.19,
+   "minNear": 1.04,
+   "minFar": 1.03,
+   "sides": {
+    "top": {
+     "near": 1.39,
+     "far": 1.06,
+     "rim": 7.66
+    },
+    "left": {
+     "near": 1.07,
+     "far": 1.15,
+     "rim": 9.29
+    },
+    "right": {
+     "near": 1.04,
+     "far": 1.03,
+     "rim": 4.66
+    },
+    "bottom": {
+     "near": 1.04,
+     "far": 1.3,
+     "rim": 3.19
+    }
+   }
+  },
+  {
+   "option": "Reverie",
+   "mode": "light",
+   "minRim": 1.14,
+   "minNear": 1.09,
+   "minFar": 1.01,
+   "sides": {
+    "top": {
+     "near": 1.09,
+     "far": 1.05,
+     "rim": 1.14
+    },
+    "left": {
+     "near": 1.18,
+     "far": 1.01,
+     "rim": 1.28
+    },
+    "right": {
+     "near": 1.18,
+     "far": 1.01,
+     "rim": 1.25
+    },
+    "bottom": {
+     "near": 1.27,
+     "far": 1.15,
+     "rim": 1.65
+    }
+   }
+  },
+  {
+   "option": "Reverie",
+   "mode": "dark",
+   "minRim": 3.12,
+   "minNear": 1.02,
+   "minFar": 1.01,
+   "sides": {
+    "top": {
+     "near": 1.02,
+     "far": 1.01,
+     "rim": 9.96
+    },
+    "left": {
+     "near": 1.06,
+     "far": 1.14,
+     "rim": 9.01
+    },
+    "right": {
+     "near": 1.03,
+     "far": 1.04,
+     "rim": 4.63
+    },
+    "bottom": {
+     "near": 1.07,
+     "far": 1.05,
+     "rim": 3.12
+    }
+   }
+  },
+  {
+   "option": "Sky",
+   "mode": "light",
+   "minRim": 1.37,
+   "minNear": 1.2,
+   "minFar": 1.03,
+   "sides": {
+    "top": {
+     "near": 1.23,
+     "far": 1.05,
+     "rim": 1.44
+    },
+    "left": {
+     "near": 1.22,
+     "far": 1.04,
+     "rim": 1.46
+    },
+    "right": {
+     "near": 1.2,
+     "far": 1.03,
+     "rim": 1.37
+    },
+    "bottom": {
+     "near": 1.28,
+     "far": 1.2,
+     "rim": 1.71
+    }
+   }
+  },
+  {
+   "option": "Sky",
+   "mode": "dark",
+   "minRim": 3.16,
+   "minNear": 1.04,
+   "minFar": 1.04,
+   "sides": {
+    "top": {
+     "near": 1.13,
+     "far": 1.05,
+     "rim": 8.86
+    },
+    "left": {
+     "near": 1.07,
+     "far": 1.12,
+     "rim": 8.68
+    },
+    "right": {
+     "near": 1.04,
+     "far": 1.04,
+     "rim": 4.6
+    },
+    "bottom": {
+     "near": 1.08,
+     "far": 1.16,
+     "rim": 3.16
+    }
+   }
+  }
+ ]
+}
