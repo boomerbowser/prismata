@@ -1,0 +1,5563 @@
+{
+ "about": "Meridian's refinements to the baseline, layered by tools/seed-record.mjs over the values core's resolver gives. Hand-edited: each entry carries Meridian's words, the date, and the core value it replaces, so core can follow once Meridian approves the baseline. Status 'for review' = drawn and sent, not yet approved.",
+ "entries": [
+  {
+   "id": "R-1",
+   "date": "2026-12-03",
+   "meridian": "Resin and Frost should be easily distinguishable from each other. Drop the amount of blur Resin uses and increase the refraction of both materials",
+   "status": "confirmed",
+   "applies": "every palette and mode",
+   "set": {
+    "materials.resin.diffusion": {
+     "value": 6,
+     "core": "--pr-resin-blur (20)",
+     "why": "clear Resin: content shows through, bent at the rim"
+    },
+    "materials.resin.glass": {
+     "value": {
+      "distortion": 0.75,
+      "depth": 0.75,
+      "chromaticAberration": 0,
+      "specular": false
+     },
+     "core": "none (CSS cannot refract); was provisional B-4 (a) refraction off",
+     "why": "strong lensing; 1.0 mirrors the background at the corners"
+    },
+    "materials.frost.glass": {
+     "value": {
+      "distortion": 0.5,
+      "depth": 0.5,
+      "chromaticAberration": 0,
+      "specular": false
+     },
+     "core": "none (CSS backdrop-filter blur)",
+     "why": "Frost refracts softly: colour pulled to the edges under the heavy frost"
+    }
+   },
+   "confirmed": {
+    "date": "2026-12-03",
+    "meridian": "Keep Resin at σ 6 and Frost at 0.5."
+   }
+  },
+  {
+   "id": "R-2",
+   "date": "2026-12-03",
+   "meridian": "Alright, drop the refraction of Resin",
+   "status": "confirmed",
+   "applies": "every palette and mode",
+   "supersedes": "R-1 materials.resin.glass distortion and depth",
+   "set": {
+    "materials.resin.glass": {
+     "value": {
+      "distortion": 0.3,
+      "depth": 0.3
+     },
+     "core": "none (CSS cannot refract)",
+     "why": "read as lower, not off: Resin lenses less than Frost (0.5)"
+    }
+   },
+   "confirmed": {
+    "date": "2026-12-03",
+    "meridian": "Yes, keep 0.3"
+   }
+  },
+  {
+   "id": "B-4a",
+   "date": "2026-12-03",
+   "meridian": "Provisional (B-4 (a)), not yet ruled: Glass brightness that matches the web look",
+   "status": "confirmed (B-4, 2026-12-04)",
+   "applies": "every palette",
+   "set": {
+    "materials.resin.glass.brightness": {
+     "value": {
+      "light": 1.06,
+      "dark": 0.96
+     },
+     "core": "none",
+     "why": "Glass darkens a 20% white tint; brightness restores it"
+    },
+    "materials.frost.glass.brightness": {
+     "value": {
+      "light": 1.06,
+      "dark": 0.96
+     },
+     "core": "none",
+     "why": "same Glass correction as Resin"
+    }
+   },
+   "ruled": {
+    "date": "2026-12-04",
+    "meridian": "Accept all",
+    "note": "B-4 recommendation: brightness 1.06 light / 0.96 dark is the baseline value; specular off; refraction as R-1/R-2"
+   }
+  },
+  {
+   "id": "R-3",
+   "date": "2026-12-03",
+   "scope": "record",
+   "meridian": "there doesn't seem to be much of a difference between the default, hover, and pressed states (consider a prismatic twist on Neumorphism's perceived physicality, i.e. the changing of shadows to make a component appear to be physically pressed)",
+   "status": "confirmed",
+   "applies": "every palette; light and dark have their own layer lists",
+   "set": {
+    "control.states.hover": {
+     "value": {
+      "translateY": -1,
+      "elevation": {
+       "base": "float",
+       "outer": {},
+       "inner": {
+        "alphaScale": 1.2
+       },
+       "add": {
+        "light": [
+         {
+          "role": "rim",
+          "x": -3,
+          "y": -4,
+          "blur": 12,
+          "alpha": 0.8
+         },
+         {
+          "role": "rim",
+          "inner": true,
+          "x": 0,
+          "y": 4,
+          "blur": 10,
+          "alpha": 0.7
+         },
+         {
+          "role": "shadow-contact",
+          "inner": true,
+          "x": 0,
+          "y": -4,
+          "blur": 10,
+          "alpha": 0.3
+         },
+         {
+          "role": "companion",
+          "inner": true,
+          "x": 3,
+          "y": 2,
+          "blur": 7,
+          "alpha": 0.24
+         },
+         {
+          "role": "decorative",
+          "inner": true,
+          "x": -3,
+          "y": -3,
+          "blur": 7,
+          "alpha": 0.28
+         }
+        ],
+        "dark": [
+         {
+          "role": "primary",
+          "x": -3,
+          "y": -4,
+          "blur": 12,
+          "alpha": 0.14
+         },
+         {
+          "role": "decorative",
+          "inner": true,
+          "x": 0,
+          "y": 4,
+          "blur": 10,
+          "alpha": 0.6
+         },
+         {
+          "role": "companion",
+          "inner": true,
+          "x": 3,
+          "y": 2,
+          "blur": 7,
+          "alpha": 0.6
+         },
+         {
+          "role": "canvas",
+          "toward": "black",
+          "amount": 0.7,
+          "inner": true,
+          "x": 0,
+          "y": -4,
+          "blur": 10,
+          "alpha": 0.85
+         },
+         {
+          "role": "decorative",
+          "toward": "black",
+          "amount": 0.8,
+          "inner": true,
+          "x": -3,
+          "y": -3,
+          "blur": 7,
+          "alpha": 0.5
+         }
+        ]
+       }
+      },
+      "convex": {
+       "angle": 180,
+       "light": {
+        "from": {
+         "role": "rim",
+         "alpha": 0.34
+        },
+        "to": {
+         "role": "shadow-contact",
+         "alpha": 0.16
+        }
+       },
+       "dark": {
+        "from": {
+         "role": "decorative",
+         "alpha": 0.22
+        },
+        "to": {
+         "role": "canvas",
+         "toward": "black",
+         "amount": 0.7,
+         "alpha": 0.5
+        }
+       }
+      },
+      "face": {
+       "angle": 180,
+       "light": {
+        "stops": [
+         {
+          "at": 0,
+          "role": "rim",
+          "alpha": 0.26
+         },
+         {
+          "at": 0.42,
+          "role": "rim",
+          "alpha": 0
+         },
+         {
+          "at": 1,
+          "role": "shadow-contact",
+          "alpha": 0.2
+         }
+        ],
+        "inner": [
+         {
+          "role": "rim",
+          "inner": true,
+          "x": 0,
+          "y": 5,
+          "blur": 12,
+          "alpha": 0.5
+         },
+         {
+          "role": "shadow-contact",
+          "inner": true,
+          "x": 0,
+          "y": -5,
+          "blur": 12,
+          "alpha": 0.24
+         }
+        ]
+       },
+       "dark": {
+        "stops": [
+         {
+          "at": 0,
+          "role": "decorative",
+          "alpha": 0.34
+         },
+         {
+          "at": 0.42,
+          "role": "decorative",
+          "alpha": 0
+         },
+         {
+          "at": 1,
+          "role": "decorative",
+          "toward": "black",
+          "amount": 0.8,
+          "alpha": 0.55
+         }
+        ],
+        "inner": [
+         {
+          "role": "decorative",
+          "inner": true,
+          "x": 0,
+          "y": 5,
+          "blur": 12,
+          "alpha": 0.5
+         },
+         {
+          "role": "companion",
+          "inner": true,
+          "x": 4,
+          "y": 3,
+          "blur": 9,
+          "alpha": 0.3
+         },
+         {
+          "role": "canvas",
+          "toward": "black",
+          "amount": 0.7,
+          "inner": true,
+          "x": 0,
+          "y": -5,
+          "blur": 12,
+          "alpha": 0.65
+         }
+        ]
+       }
+      }
+     },
+     "core": "motion.js hover: sheen moves to 40%; shadows unchanged",
+     "why": "convex: the float elevation unchanged; the face bulges, now across the pad too (a Face layer between pad and label). Light: lit top in rim white, shaded bottom in shadow-contact, prismatic tints. Dark: the prism is carried by light (lavender primary on top, companion lifted toward white top-left) and the shade by a deep ink (canvas half-way to black), because every palette colour is lighter than a dark surface"
+    },
+    "control.states.pressed": {
+     "value": {
+      "translateY": 2,
+      "lightOpacity": 0.4,
+      "elevation": {
+       "base": "float",
+       "outer": {
+        "keep": [
+         0
+        ],
+        "yScale": 0.2,
+        "blurScale": 0.22
+       },
+       "inner": {
+        "keep": [
+         1
+        ]
+       },
+       "add": {
+        "light": [
+         {
+          "role": "shadow-contact",
+          "inner": true,
+          "x": 0,
+          "y": 4,
+          "blur": 8,
+          "alpha": 0.3
+         },
+         {
+          "role": "decorative",
+          "inner": true,
+          "x": 2,
+          "y": 2,
+          "blur": 5,
+          "alpha": 0.38
+         },
+         {
+          "role": "companion",
+          "inner": true,
+          "x": -2,
+          "y": -1,
+          "blur": 5,
+          "alpha": 0.32
+         }
+        ],
+        "dark": [
+         {
+          "role": "decorative",
+          "toward": "black",
+          "amount": 0.8,
+          "inner": true,
+          "x": 0,
+          "y": 4,
+          "blur": 8,
+          "alpha": 0.7
+         },
+         {
+          "role": "canvas",
+          "toward": "black",
+          "amount": 0.7,
+          "inner": true,
+          "x": 2,
+          "y": 2,
+          "blur": 5,
+          "alpha": 0.35
+         },
+         {
+          "role": "companion",
+          "inner": true,
+          "x": -2,
+          "y": -2,
+          "blur": 6,
+          "alpha": 0.6
+         },
+         {
+          "role": "decorative",
+          "inner": true,
+          "x": 0,
+          "y": -3,
+          "blur": 6,
+          "alpha": 0.4
+         }
+        ]
+       }
+      },
+      "padSqueeze": 1
+     },
+     "core": "prismata.css button:active translateY(1px); shadows unchanged",
+     "why": "pushed into the surface: only a contact shadow outside, a recessed shade and a thin prismatic band inside, sheen dimmed; the Haze pad squeezed 1pt (larger inset), as if compressed. Dark (2026-12-03, second pass): a deep-ink recess at the top and top-left, prismatic light (companion lifted toward white, primary) catching the lower wall"
+    }
+   },
+   "refined": {
+    "date": "2026-12-03",
+    "meridian": "push them a little further but don't go overboard. You have a great sense of what we're asking, improve on it instead of changing it."
+   },
+   "pressedConfirmed": {
+    "date": "2026-12-03",
+    "meridian": "The pressed states for the button are perfect and exactly what we had in mind"
+   },
+   "hoverRevised": {
+    "date": "2026-12-03",
+    "meridian": "tone down the elevation shadows and try something neumorphic in the convex sense"
+   },
+   "darkReinvented": {
+    "date": "2026-12-03",
+    "meridian": "Bulge in a more pronounced manner with a slightly larger radius, and completely reinvent how you apply colored neumorphic shadowing on dark mode because the hover and pressed states don't have the same affect as light mode at all"
+   },
+   "darkConfirmed": {
+    "date": "2026-12-03",
+    "meridian": "Yes, same effect",
+    "question": "Do dark hover and pressed now have the same effect as light?"
+   },
+   "hoverConfirmed": {
+    "date": "2026-12-03",
+    "meridian": "Nevermind on the \"larger radius\" comments, your edits on teh hover bulge before that point were perfect",
+    "note": "the \"larger radius\" comment is withdrawn"
+   }
+  },
+  {
+   "id": "E-1",
+   "date": "2026-12-03",
+   "scope": "record",
+   "status": "overlays confirmed (R-4); combinations ruled (R-5)",
+   "meridian": "if we want more overlay options than simply Mirage (think of splitting Mirage into a set of backdrop/overlay materials based on Prismata's materials)",
+   "applies": "drawn for Meridian to choose from; nothing here is part of the baseline until chosen",
+   "set": {
+    "explorations.overlays": {
+     "value": [
+      {
+       "name": "Mirage",
+       "note": "today's overlay: diffusion 28, saturation 1.65, brightness .88, mirage-fill",
+       "base": "mirage"
+      },
+      {
+       "name": "Frost backdrop",
+       "note": "Frost's own Glass (σ 40, refraction .5), fill and grain: the app frosts over",
+       "base": "frost",
+       "fill": "frost-fill",
+       "grain": true
+      },
+      {
+       "name": "Resin backdrop",
+       "note": "Resin's own Glass (σ 6, refraction .3) and fill, dimmed by half of mirage-fill: the app stays visible, bent",
+       "base": "resin",
+       "fill": "resin-fill",
+       "dim": 0.5
+      },
+      {
+       "name": "Haze veil",
+       "note": "Haze's fill with no blur, at 85%: the app fades behind a reading veil",
+       "base": "haze",
+       "fill": "haze-fill",
+       "opacity": 0.85
+      },
+      {
+       "name": "Stone wash",
+       "note": "Stone's fill with no blur: a flat tint (lightens in light mode, darkens in dark)",
+       "base": "stone",
+       "fill": "stone-fill"
+      },
+      {
+       "name": "Plastic curtain",
+       "note": "the Plastic atmosphere at 88%: the app recedes into the palette's colour",
+       "base": "plastic",
+       "opacity": 0.88
+      }
+     ],
+     "core": "only Mirage exists",
+     "why": "options for splitting Mirage into material-based backdrops"
+    },
+    "explorations.combinations": {
+     "value": {
+      "materials": [
+       "Plastic",
+       "Frost",
+       "Resin",
+       "Haze",
+       "Stone"
+      ],
+      "today": [
+       [
+        "Frost",
+        "Plastic"
+       ],
+       [
+        "Resin",
+        "Plastic"
+       ],
+       [
+        "Resin",
+        "Frost"
+       ],
+       [
+        "Haze",
+        "Resin"
+       ],
+       [
+        "Stone",
+        "Resin"
+       ]
+      ],
+      "todayNote": "upper on lower, from \"Plastic > Frost > Resin, Haze & Stone on Resin\""
+     },
+     "core": "the hierarchy allows only today's set",
+     "why": "every upper-on-lower pair, so Meridian can choose which to allow"
+    }
+   }
+  },
+  {
+   "id": "R-4",
+   "date": "2026-12-03",
+   "scope": "record",
+   "status": "confirmed",
+   "meridian": "We like all of the suggested overlays.",
+   "set": {
+    "overlays": {
+     "value": {
+      "family": [
+       "Mirage",
+       "Frost backdrop",
+       "Resin backdrop",
+       "Haze veil",
+       "Stone wash",
+       "Plastic curtain"
+      ],
+      "source": "explorations.overlays (E-1)"
+     },
+     "core": "only Mirage (--pr-mirage-*)",
+     "why": "Mirage split into a family of material-based backdrops"
+    }
+   }
+  },
+  {
+   "id": "R-5",
+   "date": "2026-12-03",
+   "scope": "record",
+   "status": "confirmed",
+   "meridian": "We like Frost on Resin, gives a nested look that can be a good visual alternative to the constant Resin on Frost look that we use to help give elevation and contrast and pairs nicely with our Haze on Resin presentation surfaces. Haze on Frost or Plastic might work but only if the Neumorphic shadowing is still distinctly present",
+   "set": {
+    "hierarchy": {
+     "value": {
+      "allowed": [
+       [
+        "Frost",
+        "Plastic"
+       ],
+       [
+        "Resin",
+        "Plastic"
+       ],
+       [
+        "Resin",
+        "Frost"
+       ],
+       [
+        "Haze",
+        "Resin"
+       ],
+       [
+        "Stone",
+        "Resin"
+       ],
+       [
+        "Frost",
+        "Resin"
+       ]
+      ],
+      "conditional": [
+       {
+        "pair": [
+         "Haze",
+         "Frost"
+        ],
+        "requires": "hazeRaised"
+       },
+       {
+        "pair": [
+         "Haze",
+         "Plastic"
+        ],
+        "requires": "hazeRaised"
+       }
+      ],
+      "note": "upper on lower. Frost on Resin added (nesting); Haze on Frost and Haze on Plastic only as raised Haze, whose neumorphic shadowing must stay distinct"
+     },
+     "core": "Plastic > Frost > Resin, Haze & Stone on Resin",
+     "why": "Meridian's ruling"
+    },
+    "hazeRaised": {
+     "value": {
+      "base": "content",
+      "outer": {
+       "yScale": 1.25,
+       "blurScale": 1.15,
+       "alphaScale": {
+        "light": 1.9,
+        "dark": 1.15
+       }
+      },
+      "add": [
+       {
+        "role": "rim",
+        "x": 0,
+        "y": -4,
+        "blur": 10,
+        "alpha": {
+         "light": 0.9,
+         "dark": 0.26
+        }
+       },
+       {
+        "role": "decorative",
+        "x": -5,
+        "y": 10,
+        "blur": 18,
+        "alpha": {
+         "light": 0.16,
+         "dark": 0.26
+        }
+       },
+       {
+        "role": "companion",
+        "x": 5,
+        "y": 10,
+        "blur": 18,
+        "alpha": {
+         "light": 0.16,
+         "dark": 0.26
+        }
+       },
+       {
+        "role": "rim",
+        "inner": true,
+        "x": 0,
+        "y": 1,
+        "blur": 1,
+        "alpha": {
+         "light": 0.9,
+         "dark": 0.3
+        }
+       }
+      ]
+     },
+     "core": "none: Haze sits only on Resin, with the content shadow",
+     "why": "neumorphic: a rim-coloured highlight above, a stronger contact shadow below, a faint prism split, a lit top edge"
+    }
+   },
+   "confirmed": {
+    "date": "2026-12-03",
+    "meridian": "Yes, allow it"
+   }
+  },
+  {
+   "id": "R-6",
+   "date": "2026-12-03",
+   "scope": "record",
+   "status": "confirmed, departures from core kept (2026-12-04)",
+   "meridian": "You have our go-ahead to design the button's loading state.",
+   "set": {
+    "control.states.loading": {
+     "value": {
+      "undesigned": false,
+      "translateY": 0,
+      "lightOpacity": 0.5,
+      "elevation": {
+       "base": "float",
+       "outer": {},
+       "inner": {},
+       "add": {
+        "light": [
+         {
+          "role": "shadow-contact",
+          "inner": true,
+          "x": 0,
+          "y": 3,
+          "blur": 6,
+          "alpha": 0.24
+         }
+        ],
+        "dark": [
+         {
+          "role": "canvas",
+          "toward": "black",
+          "amount": 0.5,
+          "inner": true,
+          "x": 0,
+          "y": 3,
+          "blur": 6,
+          "alpha": 0.7
+         }
+        ]
+       }
+      },
+      "progress": {
+       "size": 16,
+       "stroke": 2,
+       "gap": 9,
+       "position": "leading",
+       "track": {
+        "role": "edge"
+       },
+       "arc": [
+        [
+         0,
+         "decorative",
+         0
+        ],
+        [
+         0.55,
+         "decorative",
+         1
+        ],
+        [
+         1,
+         "companion",
+         1
+        ]
+       ],
+       "frames": [
+        0,
+        90,
+        180,
+        270
+       ],
+       "inkOn": {
+        "primary": "on-primary",
+        "secondary": "on-secondary"
+       },
+       "inkNote": "on tinted pads (primary, secondary) the ring takes the label's ink: a comet of that ink on a track of it at 28%; elsewhere the prismatic decorative-to-companion comet on an edge track",
+       "inkTrackAlpha": 0.28
+      },
+      "sweep": {
+       "width": 0.4,
+       "positions": [
+        0.1,
+        0.37,
+        0.63,
+        0.9
+       ],
+       "rest": 0.5,
+       "stops": [
+        [
+         0,
+         "decorative",
+         0
+        ],
+        [
+         0.3,
+         "decorative",
+         0.22
+        ],
+        [
+         0.5,
+         "glow",
+         0.3
+        ],
+        [
+         0.7,
+         "companion",
+         0.22
+        ],
+        [
+         1,
+         "companion",
+         0
+        ]
+       ]
+      },
+      "motion": {
+       "ring": "one turn per 900ms, linear",
+       "sweep": "crosses the pad every 1600ms, ease-in-out, repeating",
+       "reducedMotion": "ring and sweep hold still (the ring shows its static arc); nothing else changes"
+      },
+      "a11y": "aria-busy=true; stays enabled-looking and keeps its label, so it does not read as disabled; activation is ignored while loading",
+      "note": "components.md listed loading as specification only; Prismata React has no loading state"
+     },
+     "core": "none (undesigned)",
+     "why": "held: a shallow concave under unchanged float elevation, a prismatic progress ring before the label, and a soft prismatic sweep across the pad"
+    }
+   },
+   "note": "2026-12-03: the dark dip moved to the deep ink with the dark reinvention of R-3.",
+   "sweepKept": {
+    "date": "2026-12-03",
+    "meridian": "Keep the sweep",
+    "question": "Loading: keep the prismatic sweep, or should only the ring move?"
+   },
+   "liked": {
+    "date": "2026-12-03",
+    "meridian": "We like your proposed loading state, the shallow dip and dimmed sheen could be slightly more pronounced but otherwise are great. Elaborate on what you mean by timings"
+   },
+   "timingsKept": {
+    "date": "2026-12-03",
+    "meridian": "Keep them",
+    "question": "Are the ring's 900ms turn and the sweep's 1600ms crossing right as they are?"
+   },
+   "dipSheenApproved": {
+    "date": "2026-12-03",
+    "meridian": "Side note, the deeper dip and dimmer sheen are approved"
+   },
+   "departuresKept": {
+    "date": "2026-12-04",
+    "meridian": "We love your proposed loading state, and think that components growing to contain indicators is a beautiful extension of Prismata's design language. Keep your proposed loading state, and keep in mind that Prismata will be realigned with your baseline.",
+    "departures": [
+     "ring 900ms and sweep 1600ms, not core motion.flow 1200ms for every continuous indicator",
+     "reduced motion shows a partial arc, not core's whole track"
+    ]
+   }
+  },
+  {
+   "id": "R-7",
+   "date": "2026-12-03",
+   "scope": "record",
+   "status": "confirmed (2026-12-04)",
+   "meridian": "Yes, design it (in answer to: Should I design how the button enters and leaves loading next?)",
+   "set": {
+    "control.states.loading": {
+     "value": {
+      "transitions": {
+       "enter": {
+        "from": "pressed",
+        "frames": [
+         0,
+         80,
+         160,
+         240,
+         340
+        ],
+        "tracks": [
+         {
+          "part": "width",
+          "delay": 0,
+          "duration": "spatial",
+          "easing": "enter"
+         },
+         {
+          "part": "shape",
+          "delay": 0,
+          "duration": "state",
+          "easing": "settle"
+         },
+         {
+          "part": "ring",
+          "delay": 120,
+          "duration": "press",
+          "easing": "enter"
+         },
+         {
+          "part": "sweep",
+          "delay": 120,
+          "duration": "state",
+          "easing": "enter"
+         }
+        ]
+       },
+       "exit": {
+        "to": "default",
+        "frames": [
+         0,
+         80,
+         160,
+         240,
+         380
+        ],
+        "tracks": [
+         {
+          "part": "ring",
+          "delay": 0,
+          "duration": "exit",
+          "easing": "exit"
+         },
+         {
+          "part": "sweep",
+          "delay": 0,
+          "duration": "exit",
+          "easing": "exit"
+         },
+         {
+          "part": "width",
+          "delay": 80,
+          "duration": "spatial",
+          "easing": "settle"
+         },
+         {
+          "part": "shape",
+          "delay": 80,
+          "duration": "state",
+          "easing": "settle"
+         }
+        ]
+       },
+       "parts": {
+        "width": "the space for the ring and its gap (25pt) opens or closes; the label slides by half of it, the button stays centred",
+        "shape": "the dip, the sheen and the offset move between the two states (pressed or default, and loading)",
+        "ring": "the ring fades in or out; it turns from the moment the work starts",
+        "sweep": "the glint fades in or out"
+       },
+       "delay": "none: loading shows when the work starts (core: a loader starts when the work starts; visual clocks never delay the action)",
+       "minimum": "none: loading ends when the work resolves (core: no inference from animation completion); the 160ms exit fade softens a quick one",
+       "reducedMotion": "every part takes its end value at once (core: present the final semantic state immediately)"
+      }
+     },
+     "core": "core has no loading transition for a button; durations and easings are core motion tokens (press 120, state 213.33, spatial 293.33, exit 160; enter, settle, exit easings)",
+     "why": "enter from pressed: the press settles into the held dip while the button widens, then the ring and glint fade in where the space opened; exit: the ring and glint leave first (exit timing), then the button narrows and rises back to default"
+    }
+   },
+   "confirmed": {
+    "date": "2026-12-04",
+    "meridian": "We love your proposed loading state, and think that components growing to contain indicators is a beautiful extension of Prismata's design language. Keep your proposed loading state, and keep in mind that Prismata will be realigned with your baseline."
+   }
+  },
+  {
+   "id": "R-8",
+   "date": "2026-12-04",
+   "scope": "record",
+   "status": "confirmed (2026-12-04)",
+   "meridian": "Remove the loading glint entirely and give it to Skeletons where it belongs",
+   "set": {
+    "control.states.loading": {
+     "value": {
+      "sweep": null,
+      "motion": {
+       "ring": "one turn per 900ms, linear",
+       "reducedMotion": "the ring holds still and shows its static arc; nothing else changes"
+      },
+      "transitions": {
+       "enter": {
+        "from": "pressed",
+        "frames": [
+         0,
+         80,
+         160,
+         240,
+         340
+        ],
+        "tracks": [
+         {
+          "part": "width",
+          "delay": 0,
+          "duration": "spatial",
+          "easing": "enter"
+         },
+         {
+          "part": "shape",
+          "delay": 0,
+          "duration": "state",
+          "easing": "settle"
+         },
+         {
+          "part": "ring",
+          "delay": 120,
+          "duration": "press",
+          "easing": "enter"
+         }
+        ]
+       },
+       "exit": {
+        "to": "default",
+        "frames": [
+         0,
+         80,
+         160,
+         240,
+         380
+        ],
+        "tracks": [
+         {
+          "part": "ring",
+          "delay": 0,
+          "duration": "exit",
+          "easing": "exit"
+         },
+         {
+          "part": "width",
+          "delay": 80,
+          "duration": "spatial",
+          "easing": "settle"
+         },
+         {
+          "part": "shape",
+          "delay": 80,
+          "duration": "state",
+          "easing": "settle"
+         }
+        ]
+       },
+       "parts": {
+        "width": "the space for the ring and its gap (25pt) opens or closes; the label slides by half of it, the button stays centred",
+        "shape": "the dip, the sheen and the offset move between the two states (pressed or default, and loading)",
+        "ring": "the ring fades in or out; it turns from the moment the work starts"
+       },
+       "delay": "none: loading shows when the work starts (core: a loader starts when the work starts; visual clocks never delay the action)",
+       "minimum": "none: loading ends when the work resolves (core: no inference from animation completion); the 160ms exit fade softens a quick one",
+       "reducedMotion": "every part takes its end value at once (core: present the final semantic state immediately)"
+      }
+     },
+     "core": "R-6 and R-7 as confirmed, with the glint",
+     "why": "the ring alone reports the pending work; the glint moves to skeletons"
+    },
+    "skeleton": {
+     "value": {
+      "fill": "surface-alt",
+      "glint": {
+       "width": 0.4,
+       "stops": [
+        [
+         0,
+         "decorative",
+         0
+        ],
+        [
+         0.3,
+         "decorative",
+         0.22
+        ],
+        [
+         0.5,
+         "glow",
+         0.3
+        ],
+        [
+         0.7,
+         "companion",
+         0.22
+        ],
+        [
+         1,
+         "companion",
+         0
+        ]
+       ],
+       "span": "one band crosses the whole skeleton group, not each shape, so the shapes light in turn as one light passes",
+       "travel": "enters beyond the group's leading edge and leaves beyond its trailing edge, so the restart is never seen",
+       "frames": [
+        150,
+        450,
+        750,
+        1050
+       ],
+       "centre": "the band's centre, as a fraction of the group's width, runs linearly from -width/2 to 1 + width/2 over the period"
+      },
+      "motion": {
+       "recipe": "skeleton-sweep",
+       "period": 1200,
+       "easing": "linear",
+       "reducedMotion": "no glint: the static fill (core)",
+       "resolve": "skeleton-resolve (core, unchanged)"
+      },
+      "a11y": "aria-hidden; a live region announces what is loading (core)"
+     },
+     "core": "skeleton-sweep: a luminance sweep on the alternate surface (--pr-surface-alt), 1200ms linear; reduced motion: static fill",
+     "why": "the prismatic glint becomes the skeleton's sweep, on core's own skeleton-sweep timing, which already meets core's rules for loops"
+    }
+   },
+   "confirmed": {
+    "date": "2026-12-04",
+    "meridian": "The Skeleton's glint is right as-drawn"
+   }
+  },
+  {
+   "id": "R-9",
+   "date": "2026-12-04",
+   "scope": "record",
+   "status": "confirmed",
+   "meridian": "Haze and Stone should never be on Frost without a Resin surface framing the Haze element. Drawing Haze and Stone directly on top of Frost ONLY works when you're replacing a Resin surface frame with a Frost surface pane",
+   "framing": {
+    "date": "2026-12-04",
+    "meridian": "If the chips are meant to be interactive, then frame them with Resin. If they are non-interactive, frame them in Frost or Plastic (ideally Plastic unless the non-interactive element is directly atop a pre-existing Plastic surface)"
+   },
+   "set": {
+    "hierarchy": {
+     "value": {
+      "conditional": [
+       {
+        "pair": [
+         "Haze",
+         "Frost"
+        ],
+        "requires": "hazeRaised",
+        "andWhere": "frostAsFrame",
+        "draw": "Haze raised",
+        "label": "raised, as frame"
+       },
+       {
+        "pair": [
+         "Haze",
+         "Plastic"
+        ],
+        "requires": "hazeRaised",
+        "draw": "Haze raised",
+        "label": "raised only"
+       },
+       {
+        "pair": [
+         "Stone",
+         "Frost"
+        ],
+        "where": "frostAsFrame",
+        "draw": "Stone",
+        "label": "Frost as frame"
+       },
+       {
+        "pair": [
+         "Plastic",
+         "Frost"
+        ],
+        "where": "frameForStatic",
+        "draw": "Plastic",
+        "label": "static frame"
+       }
+      ],
+      "frostAsFrame": "Haze and Stone sit directly on Frost only where the Frost pane takes the place of a Resin frame (for example a Frost pane directly on Plastic). A Frost pane nested on Resin is not a frame: what sits on it gets its own frame.",
+      "framing": {
+       "interactive": "Resin",
+       "static": "Plastic, or Frost when the element sits directly on Plastic",
+       "rule": "Haze or Stone on a Frost that is not a frame gets its own frame: Resin if it is interactive; Plastic if it is not (Frost if it sits directly on Plastic)."
+      },
+      "note": "upper on lower. Frost on Resin added (nesting). Haze and Stone sit on Resin; directly on Frost only where the Frost is the frame (R-9); Haze then as raised Haze. Haze on Plastic only as raised Haze. Plastic on Frost only as the frame of a static Haze or Stone element."
+     },
+     "core": "Plastic → Frost → Resin; Haze and Stone on Resin",
+     "why": "Resin frames reading and label material; Frost does so only when it stands where the Resin frame would be"
+    }
+   }
+  },
+  {
+   "id": "R-10",
+   "date": "2026-12-04",
+   "scope": "record",
+   "status": "confirmed",
+   "meridian": "Following our previous message, the chip on the React docs homepage (being a non-interactive element) should be a Haze content fill over a Frost frame (we've seen what they look like framed in Plastic, and we find it visually unappealing. Ban Haze and Stone on Plastic in favor of Haze and Stone on Frost for non-interactive elements).",
+   "set": {
+    "hierarchy": {
+     "value": {
+      "conditional": [
+       {
+        "pair": [
+         "Haze",
+         "Frost"
+        ],
+        "requires": "hazeRaised",
+        "andWhere": "frostAsFrame",
+        "draw": "Haze raised",
+        "label": "raised, as frame"
+       },
+       {
+        "pair": [
+         "Stone",
+         "Frost"
+        ],
+        "where": "frostAsFrame",
+        "draw": "Stone",
+        "label": "Frost as frame"
+       }
+      ],
+      "banned": [
+       [
+        "Haze",
+        "Plastic"
+       ],
+       [
+        "Stone",
+        "Plastic"
+       ]
+      ],
+      "framing": {
+       "interactive": "Resin",
+       "static": "Frost",
+       "rule": "Haze or Stone with nothing it may sit on gets its own frame: Resin if it is interactive, Frost if it is not. Never Plastic: Haze and Stone never sit on Plastic."
+      },
+      "note": "upper on lower. Frost on Resin added (nesting, R-5). Haze and Stone sit on Resin; directly on Frost only where the Frost is the frame (R-9); Haze then as raised Haze. Haze and Stone never on Plastic (R-10). A frame of its own: Resin if interactive, Frost if static (R-9, R-10)."
+     },
+     "core": "R-5 allowed raised Haze on Plastic; R-9 framed static elements in Plastic",
+     "why": "Plastic-framed static elements were visually unappealing; Frost frames them instead"
+    }
+   },
+   "drawnConfirmed": {
+    "date": "2026-12-04",
+    "meridian": "Yes, as drawn",
+    "question": "Is the docs hero chip right as drawn?"
+   }
+  },
+  {
+   "id": "R-11",
+   "date": "2026-12-04",
+   "scope": "record",
+   "status": "confirmed",
+   "meridian": "Move to 1200ms",
+   "question": "Keep the loading ring at 900ms, or move it to core's 1200ms?",
+   "set": {
+    "control.states.loading": {
+     "value": {
+      "motion": {
+       "ring": "one turn per 1200ms (motion.flow), linear",
+       "period": 1200,
+       "reducedMotion": "the ring holds still and shows its static arc; nothing else changes"
+      }
+     },
+     "core": "activity-turn: 1200ms (motion.flow), linear",
+     "why": "with the glint gone (R-8), the ring takes core's one period for continuous indicators, so it keeps the beat of a skeleton in the same view"
+    }
+   }
+  },
+  {
+   "id": "R-12",
+   "date": "2026-12-04",
+   "scope": "record",
+   "status": "confirmed",
+   "meridian": "Partial arc, every loader",
+   "question": "Under reduced motion, should the loading ring stop on its partial arc for every loader, on its partial arc for the button only, or show the whole track for every loader (core's rule)?",
+   "example": "exports/review/loading-still-frame-prism-{light,dark}.png",
+   "set": {
+    "motion.reduced": {
+     "value": {
+      "activity-turn": {
+       "still": "partial arc",
+       "frame": "the ring holds still with its arc at the rest rotation (control.states.loading.progress.frames[0]); nothing turns",
+       "appliesTo": "every loader that turns: the button's loading ring, the Loader, and indeterminate progress rings"
+      }
+     },
+     "core": "activity-turn reduced: \"Static: the whole track visible and nothing turning. Never a partial arc, which reports a measurement nobody took.\"",
+     "why": "Meridian chose the partial arc for every loader over core's whole track, drawn side by side on the Motion Studies page"
+    }
+   }
+  },
+  {
+   "id": "R-13",
+   "date": "2026-12-04",
+   "scope": "record",
+   "status": "confirmed",
+   "meridian": "Partial segment",
+   "question": "Under reduced motion, where should the indeterminate bar stop?",
+   "example": "exports/review/bar-still-frame-prism-{light,dark}.png",
+   "set": {
+    "motion.reduced": {
+     "value": {
+      "activity-travel": {
+       "still": "partial segment",
+       "frame": "the bar holds still with a segment of record.progressBar.stillSegment (40% of the track, centred), touching neither end; nothing travels",
+       "appliesTo": "every indeterminate bar"
+      }
+     },
+     "core": "activity-travel reduced: \"Static: the whole track visible. A segment frozen part of the way along reports a measurement nobody took.\"",
+     "why": "Meridian chose the partial segment, as drawn, so bars stop the way loader rings do (R-12)"
+    },
+    "progressBar.stillSegment": {
+     "value": {
+      "status": "ruled as drawn (R-13)"
+     },
+     "core": "none (core's keyframes have no still segment)",
+     "why": "the segment Meridian ruled on: 40% of the track, centred"
+    }
+   }
+  },
+  {
+   "id": "R-14",
+   "date": "2026-12-04",
+   "scope": "record",
+   "status": "confirmed",
+   "meridian": "Default, per-use change",
+   "question": "Who should pick a product's overlay: the product once for everything, the product as a default that one use may change, or Prismata per component kind?",
+   "example": "exports/review/overlays/overlay-picking-prism-{light,dark}.png",
+   "set": {
+    "overlays.picking": {
+     "value": {
+      "option": "default-and-use",
+      "rule": "The product picks a default overlay from the family. A single use (one dialog, drawer, region or other overlay) may pick another. Prismata does not fix an overlay per component kind.",
+      "spelling": "for the team's plan (a property, a class, a token)"
+     },
+     "core": "none: core gives every overlay Mirage (.pr-dialog::backdrop, .pr-mirage) and has no way to choose",
+     "why": "Meridian chose the product default with a per-use change over one overlay product-wide or one per component kind"
+    },
+    "overlayPicking.status": {
+     "value": "ruled: default-and-use (R-14); the default drawn (Mirage) and the other options' cells remain proposals",
+     "core": "none",
+     "why": "what was ruled is who picks, not which overlay is the default"
+    }
+   }
+  },
+  {
+   "id": "R-15",
+   "date": "2026-12-04",
+   "scope": "record",
+   "status": "superseded by R-16 (2026-12-04)",
+   "meridian": "Yes, Mirage",
+   "question": "Should Mirage be Prismata's default until a product picks one?",
+   "set": {
+    "overlays.picking": {
+     "value": {
+      "default": "Mirage",
+      "defaultRule": "Until a product picks its own default, every overlay is Mirage, as today"
+     },
+     "core": "Mirage on every overlay (.pr-dialog::backdrop, .pr-mirage)",
+     "why": "existing products keep today's look until they choose"
+    },
+    "overlayPicking.defaultOverlay": {
+     "value": {
+      "status": "ruled (R-15): Prismata's default until a product picks its own"
+     },
+     "core": "Mirage",
+     "why": "Meridian confirmed Mirage as the default"
+    }
+   },
+   "note": "Meridian’s answer by button (13:56) in a parallel copy of this conversation, which wrote this entry and exported exports/v28. Meridian then answered the same question in full here; that answer is R-16 and supersedes this one."
+  },
+  {
+   "id": "R-16",
+   "date": "2026-12-04",
+   "scope": "record",
+   "status": "superseded by R-17 (2026-12-04)",
+   "meridian": "Yes, but swap Mirage for the Resin backdrop and rename what was once Mirage to something more appropriate to it's visual presentation (and make sure it aligns with the names you come up with for the other overlay options)",
+   "question": "Should Mirage be Prismata's default until a product picks one?",
+   "set": {
+    "overlays.picking": {
+     "value": {
+      "default": "resin",
+      "defaultRule": "Until a product picks its own default, every overlay is the Resin scrim (formerly Resin backdrop)"
+     },
+     "core": "Mirage on every overlay (.pr-dialog::backdrop, .pr-mirage)",
+     "why": "Meridian swapped Mirage for the Resin backdrop as Prismata's default"
+    },
+    "overlays.names": {
+     "value": {
+      "mirage": "Ink scrim",
+      "frost": "Frost scrim",
+      "resin": "Resin scrim",
+      "haze": "Haze scrim",
+      "stone": "Stone scrim",
+      "plastic": "Plastic scrim"
+     },
+     "core": "Mirage (--pr-mirage-*, .pr-mirage); the other five are not in core yet",
+     "why": "one pattern for the family: what it is made of, then scrim (core's catalogue name for the layer behind an overlay). Mirage, which darkens the app and deepens its colours into blurred fields, becomes Ink. Names chosen by us on Meridian's instruction, for Meridian to confirm.",
+     "status": "named, for confirmation"
+    },
+    "overlayPicking.defaultOverlay": {
+     "value": {
+      "name": "Resin scrim",
+      "status": "ruled (R-16): Prismata's default until a product picks its own"
+     },
+     "core": "Mirage",
+     "why": "R-16"
+    },
+    "overlayPicking.status": {
+     "value": "ruled: default-and-use (R-14) and the default, the Resin scrim (R-16); the other cells remain proposals",
+     "core": "none",
+     "why": "R-16 ruled which overlay is the default"
+    }
+   },
+   "note": "We read Meridian’s words as renaming Mirage and the five overlays; Meridian then explained (R-17) that Mirage stays as the name of the overlay material, its default becomes the Resin backdrop, the darkened overlay is scrapped, and the five are renamed after Mirage. R-16’s default (Resin) stands; its names do not."
+  },
+  {
+   "id": "R-17",
+   "date": "2026-12-04",
+   "scope": "record",
+   "status": "confirmed",
+   "meridian": "What we meant was make the Resin backdrop the default overlay for Mirage, we wanted to keep the darkened overlay but we now think that it should be scrapped entirely. The other five overlay options should be renamed to something aligned with the word Mirage and presented as new overlay options to turn what was one default overlay material into a set of configurable overlay materials",
+   "question": "Do the six scrim names stand, or should only Mirage be renamed?",
+   "set": {
+    "overlays.mirage": {
+     "value": {
+      "is": "Mirage is Prismata’s overlay material: a set of five configurable overlays, each built from one of the other materials. Its default is the Resin option.",
+      "default": "resin"
+     },
+     "core": "Mirage is one overlay with its own recipe (--pr-mirage-blur, -saturation, -brightness, mirage-fill), which darkens the scene",
+     "why": "Meridian turned one default overlay material into a set of configurable overlay materials"
+    },
+    "overlays.scrapped": {
+     "value": {
+      "mirage": "The darkened overlay (core’s Mirage recipe: diffusion, saturation, brightness and mirage-fill over the whole scene) is scrapped entirely. mirage-fill stays as a token: the Resin option dims by half of it."
+     },
+     "core": "the darkened Mirage is core’s only overlay",
+     "why": "Meridian: it should be scrapped entirely"
+    },
+    "overlays.names": {
+     "value": {
+      "mirage": null,
+      "frost": "Frost Mirage",
+      "resin": "Resin Mirage",
+      "haze": "Haze Mirage",
+      "stone": "Stone Mirage",
+      "plastic": "Plastic Mirage"
+     },
+     "core": "Mirage (one overlay)",
+     "why": "each option is named for its material, then Mirage, the overlay material it is an option of. Names chosen by us on Meridian’s instruction, for Meridian to confirm.",
+     "status": "named, for confirmation"
+    },
+    "overlays.picking": {
+     "value": {
+      "default": "resin",
+      "defaultRule": "Until a product picks its own default, every overlay is Resin Mirage (formerly Resin backdrop)"
+     },
+     "core": "the darkened Mirage on every overlay (.pr-dialog::backdrop, .pr-mirage)",
+     "why": "Meridian: make the Resin backdrop the default overlay for Mirage"
+    },
+    "overlayPicking.defaultOverlay": {
+     "value": {
+      "status": "ruled (R-17): Mirage’s default until a product picks its own"
+     },
+     "core": "the darkened Mirage",
+     "why": "R-17"
+    },
+    "overlayPicking.status": {
+     "value": "ruled: default-and-use (R-14) and the default, Resin Mirage (R-17); the other cells remain proposals",
+     "core": "none",
+     "why": "R-17"
+    }
+   },
+   "note": "Its option names (Resin, Frost, Haze, Stone and Plastic Mirage) are replaced by R-18; the rest of R-17 stands."
+  },
+  {
+   "id": "R-18",
+   "date": "2026-12-04",
+   "scope": "record",
+   "status": "confirmed",
+   "meridian": "Mirage-themed words",
+   "question": "Do the five Mirage option names stand (Resin, Frost, Haze, Stone and Plastic Mirage), or should each be a word of its own in Mirage’s spirit?",
+   "set": {
+    "overlays.names": {
+     "value": {
+      "resin": "Glimmer",
+      "frost": "Morgana",
+      "haze": "Oasis",
+      "stone": "Dune",
+      "plastic": "Sky"
+     },
+     "core": "none: core has one Mirage",
+     "why": "Meridian chose a word of its own for each option, in Mirage’s spirit. Our words: Glimmer (Resin: the scene glimmers through, bent), Morgana (Frost: Fata Morgana distorts a scene beyond recognition), Oasis (Haze: a reading veil where the eye rests), Dune (Stone: a flat sand-like tint), Sky (Plastic: a desert mirage is an image of the sky). Checked clear of core’s vocabulary; Horizon (a Plastic atmosphere in core) and Shimmer (core’s word for an animated loading sheen) were avoided.",
+     "status": "named, for confirmation"
+    }
+   },
+   "note": "Morgana and Dune are replaced by R-19; Glimmer, Oasis and Sky stand as proposed."
+  },
+  {
+   "id": "R-19",
+   "date": "2026-12-04",
+   "scope": "record",
+   "status": "confirmed",
+   "meridian": "Change Morgana & Dune",
+   "question": "Do Glimmer, Morgana, Oasis, Dune and Sky stand?",
+   "set": {
+    "overlays.names": {
+     "value": {
+      "frost": "Reverie",
+      "stone": "Aura"
+     },
+     "core": "none: core has one Mirage",
+     "why": "Meridian asked for Morgana and Dune to change. Our words, like Glimmer, Oasis and Sky, name how a mirage looks rather than a place or a person: Reverie (Frost: the scene dissolves into a dream, frosted past recognition) and Aura (Stone: an even tint of colour, lighter in light mode and darker in dark). Checked clear of core’s vocabulary.",
+     "status": "named, for confirmation"
+    }
+   }
+  },
+  {
+   "id": "R-20",
+   "date": "2026-12-04",
+   "scope": "record",
+   "status": "confirmed",
+   "meridian": "We approve of Reverie and Aura, please proceed",
+   "question": "Do Reverie (Frost) and Aura (Stone) stand?",
+   "set": {
+    "overlays.names": {
+     "value": {},
+     "core": "none: core has one Mirage",
+     "why": "Meridian approved Reverie and Aura; Glimmer, Oasis and Sky stood when Meridian changed only Morgana and Dune (R-19). The five Mirage option names are confirmed.",
+     "status": "confirmed"
+    }
+   }
+  },
+  {
+   "id": "R-21",
+   "date": "2026-12-04",
+   "scope": "record",
+   "status": "confirmed",
+   "meridian": "All of your recommendations with the exception that we will be choosing option B for question 7",
+   "question": "questions/2026-12-04-open-questions.md §1: Reverie behind a Frost panel (answer 1A)",
+   "set": {
+    "overlays.picking": {
+     "value": {
+      "frostPanelsOnReverie": {
+       "allowed": false,
+       "fallback": "resin",
+       "rule": "A Frost panel (drawer, tour, onboarding block, search block) never sits on the option built from Frost. Where a product picks that option, its Frost panels fall back to the default option."
+      }
+     },
+     "core": "none: core has one Mirage",
+     "why": "Frost on Frost: the panel’s edge would nearly disappear into the frosted scene. Meridian chose 1A."
+    }
+   }
+  },
+  {
+   "id": "R-22",
+   "date": "2026-12-04",
+   "scope": "record",
+   "status": "confirmed: measure, then propose",
+   "meridian": "All of your recommendations with the exception that we will be choosing option B for question 7",
+   "question": "questions/2026-12-04-open-questions.md §2: separating an overlay from the app (answer 2A)",
+   "set": {
+    "overlays.separation": {
+     "value": {
+      "rule": "measure first",
+      "method": "contrast of the dialog’s edge against each Mirage option, light and dark; a minimum is proposed for Meridian to rule on",
+      "proposal": {
+       "minimum": "3:1 on the rim line (WCAG 1.4.11 non-text contrast), both modes",
+       "status": "proposal, to be drawn before it is ruled (questions/2026-12-04-second-batch.md §1)",
+       "how": "dark: the rim strengthened slightly (2.69–2.83 today); light: a darker line just outside the rim over every option (1.14–1.67 today). The scene is never dimmed to reach it. Departs from Resin’s rim in core (one light rim line)."
+      },
+      "measured": {
+       "file": "record/measurements/2026-12-04-overlay-edge-contrast.json",
+       "tool": "tools/measure-overlay-contrast.cjs",
+       "export": "exports/v35",
+       "unit": "lowest WCAG luminance contrast over the four sides, against the scene 4pt outside the dialog",
+       "rim": {
+        "light": {
+         "Glimmer": 1.67,
+         "Reverie": 1.14,
+         "Oasis": 1.22,
+         "Aura": 1.24,
+         "Sky": 1.37
+        },
+        "dark": {
+         "Glimmer": 2.83,
+         "Reverie": 2.69,
+         "Oasis": 2.79,
+         "Aura": 2.75,
+         "Sky": 2.72
+        }
+       },
+       "body": {
+        "light": {
+         "Glimmer": 1.23,
+         "Reverie": 1.09,
+         "Oasis": 1.16,
+         "Aura": 1.15,
+         "Sky": 1.2
+        },
+        "dark": {
+         "Glimmer": 1.02,
+         "Reverie": 1.02,
+         "Oasis": 1.04,
+         "Aura": 1.01,
+         "Sky": 1.04
+        }
+       },
+       "scrappedMirage": {
+        "rim": {
+         "light": 2.98,
+         "dark": 2.66
+        },
+        "body": {
+         "light": 1.44,
+         "dark": 1.02
+        },
+        "file": "record/measurements/2026-12-04-overlay-edge-contrast-v29-scrapped-reference.json"
+       }
+      }
+     },
+     "core": "none: core states no contrast rule for an overlay’s edge",
+     "why": "With the darkened Mirage scrapped, only Glimmer dims; the dialog’s own edge and shadow separate it over the other options. Meridian chose 2A."
+    }
+   }
+  },
+  {
+   "id": "R-23",
+   "date": "2026-12-04",
+   "scope": "record",
+   "status": "confirmed; drawn and approved as drawn (4A, 4 December)",
+   "meridian": "All of your recommendations with the exception that we will be choosing option B for question 7",
+   "question": "questions/2026-12-04-open-questions.md §3: the name labels on the overlay boards (answer 3A)",
+   "set": {
+    "hierarchy.boardLabels": {
+     "value": {
+      "frame": "Frost",
+      "content": "Stone",
+      "rule": "Board labels follow R-9 and R-10: a label is static, so it gets a Frost frame with the Stone plate inside, on every board."
+     },
+     "core": "none",
+     "why": "A bare Stone plate over Sky is Stone on Plastic, which R-10 bans. Meridian chose 3A."
+    }
+   }
+  },
+  {
+   "id": "R-24",
+   "date": "2026-12-04",
+   "scope": "record",
+   "status": "confirmed (2A, 4 December)",
+   "meridian": "All of your recommendations with the exception that we will be choosing option B for question 7",
+   "question": "questions/2026-12-04-open-questions.md §4: raised Haze in dark mode (answer 4A)",
+   "set": {
+    "hazeRaised": {
+     "value": {
+      "add": {
+       "light": [
+        {
+         "role": "rim",
+         "x": 0,
+         "y": -4,
+         "blur": 10,
+         "alpha": 0.9
+        },
+        {
+         "role": "decorative",
+         "x": -5,
+         "y": 10,
+         "blur": 18,
+         "alpha": 0.16
+        },
+        {
+         "role": "companion",
+         "x": 5,
+         "y": 10,
+         "blur": 18,
+         "alpha": 0.16
+        },
+        {
+         "role": "rim",
+         "inner": true,
+         "x": 0,
+         "y": 1,
+         "blur": 1,
+         "alpha": 0.9
+        }
+       ],
+       "dark": [
+        {
+         "role": "rim",
+         "x": 0,
+         "y": -4,
+         "blur": 10,
+         "alpha": 0.26
+        },
+        {
+         "role": "decorative",
+         "x": -5,
+         "y": -6,
+         "blur": 16,
+         "alpha": 0.2
+        },
+        {
+         "role": "companion",
+         "x": 5,
+         "y": -6,
+         "blur": 16,
+         "alpha": 0.16
+        },
+        {
+         "role": "canvas",
+         "toward": "black",
+         "amount": 0.7,
+         "x": 0,
+         "y": 10,
+         "blur": 20,
+         "alpha": 0.8
+        },
+        {
+         "role": "decorative",
+         "toward": "white",
+         "amount": 0.25,
+         "inner": true,
+         "x": 0,
+         "y": 1,
+         "blur": 1,
+         "alpha": 0.4
+        },
+        {
+         "role": "canvas",
+         "toward": "black",
+         "amount": 0.7,
+         "inner": true,
+         "x": 0,
+         "y": -2,
+         "blur": 4,
+         "alpha": 0.35
+        }
+       ]
+      },
+      "outer": {
+       "yScale": 1.25,
+       "blurScale": 1.15,
+       "alphaScale": {
+        "light": 1.9,
+        "dark": 0.5
+       }
+      }
+     },
+     "core": "none: Haze sits only on Resin, with the content shadow",
+     "why": "Redrawn under the dark-mode rule (handoff 02 §4). Light is unchanged. Dark keeps core’s content shadow at half strength (its plum colour is lighter than a dark surface, so at full strength it still lightened the shade), and the near-black shade below carries the depth. Dark: the prismatic pair moves to the lit side (above, left and right), the shade below is canvas 70% toward black, the inner top edge is decorative lifted toward white, and a near-black inner shade sits on the lower edge. Before, the pair below used palette colour as shade, which lightened the surface.",
+     "status": "confirmed (2A, 4 December)"
+    }
+   }
+  },
+  {
+   "id": "R-25",
+   "date": "2026-12-04",
+   "scope": "record",
+   "status": "confirmed (5A, 4 December): static elements may mix raised and dipped",
+   "meridian": "Keep in mind that the dipped shadows are necessary for interact-able elements as well, and consider using a mixture of raised and dipped shadows for non-interactive elements (for example, with the docs Hero chip, the smaller badge, tag, or chip that said \"Alpha\" could have dipped shadows, but this is just an idea and we might disapprove once we’ve seen it)",
+   "question": "none: Meridian’s direction, given while R-21 to R-24 were being drawn",
+   "set": {
+    "explorations.dipped": {
+     "value": {
+      "applies": "the docs hero chip’s Alpha tag",
+      "source": "control.states.pressed (R-3): its inner layers; in light mode, plus a deeper top shade and a lit lower lip",
+      "recipe": {
+       "light": [
+        {
+         "role": "shadow-contact",
+         "inner": true,
+         "x": 0,
+         "y": 4,
+         "blur": 8,
+         "alpha": 0.3
+        },
+        {
+         "role": "decorative",
+         "inner": true,
+         "x": 2,
+         "y": 2,
+         "blur": 5,
+         "alpha": 0.38
+        },
+        {
+         "role": "companion",
+         "inner": true,
+         "x": -2,
+         "y": -1,
+         "blur": 5,
+         "alpha": 0.32
+        },
+        {
+         "role": "decorative",
+         "toward": "black",
+         "amount": 0.45,
+         "inner": true,
+         "x": 0,
+         "y": 3,
+         "blur": 5,
+         "alpha": 0.55
+        },
+        {
+         "role": "rim",
+         "inner": true,
+         "x": 0,
+         "y": -2,
+         "blur": 3,
+         "alpha": 0.7
+        }
+       ],
+       "dark": [
+        {
+         "role": "decorative",
+         "toward": "black",
+         "amount": 0.8,
+         "inner": true,
+         "x": 0,
+         "y": 4,
+         "blur": 8,
+         "alpha": 0.7
+        },
+        {
+         "role": "canvas",
+         "toward": "black",
+         "amount": 0.7,
+         "inner": true,
+         "x": 2,
+         "y": 2,
+         "blur": 5,
+         "alpha": 0.35
+        },
+        {
+         "role": "companion",
+         "inner": true,
+         "x": -2,
+         "y": -2,
+         "blur": 6,
+         "alpha": 0.6
+        },
+        {
+         "role": "decorative",
+         "inner": true,
+         "x": 0,
+         "y": -3,
+         "blur": 6,
+         "alpha": 0.4
+        }
+       ]
+      }
+     },
+     "core": "none",
+     "why": "A static element may mix raised and dipped shadows: the chip is raised (Haze in a Frost frame), its Alpha tag dipped into it. The tag borrows the button’s pressed (concave) recipe, so dipped reads the same on every element. Drawn beside the current chip for Meridian to keep or drop. On a solid primary fill the pressed recipe alone barely shows in light mode, so light adds a deeper shade at the top (decorative 45% toward black) and a lit lower lip (rim)."
+    }
+   }
+  },
+  {
+   "id": "R-26",
+   "date": "2026-12-04",
+   "scope": "record",
+   "status": "confirmed",
+   "meridian": "1 B, 2 A and also keep raised and dipped Haze and Stone in light mode, 3 A, 4 A, 5 A, 6 A, 7 A, 8 A, 9 A, and add an elevation guide",
+   "question": "questions/2026-12-04-second-batch.md §1: the overlay contrast minimum (answer 1B)",
+   "set": {
+    "overlays.separation": {
+     "value": {
+      "rule": "3:1 on the dialog’s rim against the overlay, in dark mode only; light mode keeps today’s edge",
+      "minimum": {
+       "dark": 3
+      },
+      "darkRim": {
+       "role": "rim",
+       "alpha": 0.28
+      },
+      "proposal": null
+     },
+     "core": "none: core states no contrast rule for an overlay’s edge; core’s dark rim is white at 17%",
+     "why": "Meridian chose 1B. Measured, the dark rim reached 2.69–2.83 against the five options. The rim of a dialog over an overlay is raised to white at 28% in dark mode, the least that reaches 3:1 over every option with a margin. Resin’s rim elsewhere is unchanged."
+    }
+   },
+   "note": "Proven on Prism, dialogs only, margin 0.12 (3.12–3.19 in v36). Other palettes and Frost panels over overlays are measured when batch 3 of the full build draws them."
+  },
+  {
+   "id": "R-27",
+   "date": "2026-12-04",
+   "scope": "record",
+   "status": "confirmed (1A, 5 December), light and dark",
+   "meridian": "1 B, 2 A and also keep raised and dipped Haze and Stone in light mode, 3 A, 4 A, 5 A, 6 A, 7 A, 8 A, 9 A, and add an elevation guide",
+   "question": "questions/2026-12-04-second-batch.md §2 (answer 2A, with an addition)",
+   "set": {
+    "materialForms": {
+     "value": {
+      "raised": {
+       "spec": "hazeRaised",
+       "materials": [
+        "Haze",
+        "Stone"
+       ]
+      },
+      "dipped": {
+       "recipe": "explorations.dipped",
+       "materials": [
+        "Haze",
+        "Stone"
+       ]
+      },
+      "reading": "Haze and Stone each come raised and dipped. Light mode keeps both forms (Meridian’s words); dark is drawn too, under the dark-mode rule, as our extension for review."
+     },
+     "core": "none: Haze and Stone are flat in core (Haze with the content shadow); core’s hazeInResin elevation insets Haze slightly in a Resin shell",
+     "why": "Raised uses raised Haze’s recipe (R-5, R-24) on either material. Dipped uses the dipped recipe of R-25 (the button’s pressed inner layers; in light mode with a deeper top shade and a lit lower lip), with no outer shadow: the material sits into the surface."
+    }
+   }
+  },
+  {
+   "id": "R-28",
+   "date": "2026-12-04",
+   "scope": "record",
+   "status": "confirmed (3A, 4A with B’s tint, 5A, 7A, 9A, 10A, 5 December); dragging, open and expanded overrides as drawn",
+   "meridian": "7 A",
+   "question": "questions/2026-12-04-second-batch.md §7: how the 1,008 states are drawn (answer 7A)",
+   "set": {
+    "stateFamilies": {
+     "value": {
+      "families": {
+       "rest": "Raised, as drawn: the element at rest",
+       "convex": "Hover and its kin: the face bulges; floating elevation unchanged",
+       "dipped": "Pressed and its kin: bends into the surface (R-3, 9A)",
+       "held": "Loading and its kin: held in a shallow dip, never looks disabled (R-6)",
+       "quiet": "Disabled and its kin: the material stays, contrast and light drop",
+       "signal": "A semantic ink pair on the material: success, attention, danger, info",
+       "focus": "Core’s focus ring, unchanged (on :focus-visible only)",
+       "lift": "Picked up to move (core’s drag-pickup lifts the item)",
+       "content": "Changes only content or layout; the material is as at rest"
+      },
+      "byName": {
+       "rest": [
+        "default",
+        "plain",
+        "labelled",
+        "at-rest",
+        "idle",
+        "unchecked",
+        "unselected",
+        "off",
+        "closed",
+        "collapsed",
+        "field-idle",
+        "loaded",
+        "read",
+        "toggled-off",
+        "mounted",
+        "visible",
+        "shown",
+        "persistent",
+        "interactive"
+       ],
+       "convex": [
+        "hover",
+        "hover-preview",
+        "hover-row",
+        "highlighted",
+        "drag-over",
+        "drop-target",
+        "on-target"
+       ],
+       "dipped": [
+        "pressed",
+        "active",
+        "toggled",
+        "checked",
+        "checked-item",
+        "on",
+        "selected",
+        "selected-row",
+        "current",
+        "start-selected",
+        "in-range",
+        "selection-active",
+        "captions-on",
+        "playing",
+        "pinned",
+        "editing",
+        "field-focused",
+        "open",
+        "expanded",
+        "menu-open",
+        "settings-open",
+        "selection-toolbar-open",
+        "indeterminate",
+        "partial"
+       ],
+       "held": [
+        "loading",
+        "busy",
+        "submitting",
+        "saving",
+        "uploading",
+        "validating",
+        "updating",
+        "applying",
+        "pending",
+        "requesting",
+        "reconnecting",
+        "resolving",
+        "buffering",
+        "searching",
+        "filtering",
+        "adding",
+        "accepting",
+        "selecting"
+       ],
+       "quiet": [
+        "disabled",
+        "disabled-item",
+        "read-only",
+        "unavailable",
+        "out-of-month",
+        "expired",
+        "denied",
+        "locked",
+        "muted",
+        "skipped",
+        "dismissed",
+        "removed",
+        "inactive",
+        "out-of-stock",
+        "cancelled",
+        "ended",
+        "paused",
+        "hidden",
+        "unmounted",
+        "exited",
+        "off-target",
+        "zero",
+        "empty-selection"
+       ],
+       "signal": [
+        "error",
+        "invalid",
+        "failed",
+        "rejected",
+        "rejecting",
+        "invalid-target",
+        "danger",
+        "success",
+        "succeeded",
+        "attention",
+        "warning",
+        "info",
+        "positive",
+        "negative",
+        "unauthorised",
+        "not-found",
+        "duplicate",
+        "at-limit",
+        "required",
+        "complete",
+        "applied",
+        "saved",
+        "copied",
+        "shipped",
+        "low",
+        "backorder",
+        "in-stock",
+        "up",
+        "down",
+        "flat",
+        "neutral",
+        "unread",
+        "recommended",
+        "live",
+        "dirty",
+        "today"
+       ],
+       "focus": [
+        "focus",
+        "focus-visible",
+        "focused",
+        "focusable"
+       ],
+       "lift": [
+        "dragging"
+       ],
+       "content": [
+        "narrow",
+        "wrapped",
+        "vertical",
+        "at-start",
+        "scrolling",
+        "at-end",
+        "scrolled",
+        "condensed",
+        "reflowing",
+        "all-visible",
+        "overflowing",
+        "visited",
+        "external",
+        "upcoming",
+        "empty",
+        "inline",
+        "extended",
+        "filled",
+        "at-min",
+        "at-max",
+        "revealed",
+        "removable",
+        "touch-keyboard-open",
+        "sorted",
+        "filtered",
+        "image",
+        "initials",
+        "icon",
+        "count",
+        "dot",
+        "overflow",
+        "selection",
+        "single-slide",
+        "block",
+        "with-copy",
+        "incoming",
+        "own",
+        "grouped",
+        "overlaid",
+        "dismissible",
+        "stacked",
+        "determinate",
+        "no-results",
+        "truncated",
+        "clamped",
+        "underlined",
+        "struck-through",
+        "attributed",
+        "entered",
+        "ltr",
+        "rtl",
+        "light",
+        "dark",
+        "system",
+        "full",
+        "reduced",
+        "forced-colors",
+        "played",
+        "server",
+        "client",
+        "picture-in-picture",
+        "full-screen",
+        "zoomed",
+        "focus-mode",
+        "transitioning",
+        "changing",
+        "pushing",
+        "popping",
+        "opening",
+        "closing",
+        "entering",
+        "leaving",
+        "exiting",
+        "listening",
+        "resizing",
+        "repositioned",
+        "triggered"
+       ]
+      },
+      "overrides": {
+       "slider": {
+        "dragging": "dipped"
+       },
+       "range-slider": {
+        "dragging": "dipped"
+       },
+       "angle-slider": {
+        "dragging": "dipped"
+       },
+       "knob": {
+        "dragging": "dipped"
+       },
+       "color-area": {
+        "dragging": "dipped"
+       },
+       "color-slider": {
+        "dragging": "dipped"
+       },
+       "color-wheel": {
+        "dragging": "dipped"
+       },
+       "image-compare": {
+        "dragging": "dipped"
+       },
+       "resizable": {
+        "dragging": "dipped"
+       },
+       "drawer": {
+        "dragging": "content",
+        "open": "rest"
+       },
+       "command-palette": {
+        "open": "rest"
+       },
+       "popconfirm": {
+        "open": "rest"
+       },
+       "dialog": {
+        "open": "rest"
+       },
+       "menu": {
+        "open": "rest"
+       },
+       "context-menu": {
+        "open": "rest"
+       },
+       "popover": {
+        "open": "rest"
+       },
+       "hover-card": {
+        "open": "rest"
+       },
+       "lightbox": {
+        "open": "rest"
+       },
+       "cart-drawer": {
+        "open": "rest"
+       },
+       "submenu": {
+        "open": "rest"
+       },
+       "gallery": {
+        "open": "rest"
+       },
+       "search-block": {
+        "open": "rest"
+       },
+       "app-shell": {
+        "expanded": "content"
+       },
+       "nav-rail": {
+        "expanded": "content"
+       },
+       "truncate": {
+        "expanded": "content"
+       },
+       "review": {
+        "expanded": "content"
+       },
+       "spoiler": {
+        "expanded": "content"
+       },
+       "collapse": {
+        "expanded": "content"
+       },
+       "animate-on-scroll": {
+        "pending": "content"
+       },
+       "wishlist-button": {
+        "saved": "dipped"
+       },
+       "filter-panel": {
+        "applied": "content"
+       },
+       "action-bar": {
+        "hidden": "content"
+       }
+      },
+      "contested": [
+       "selected",
+       "selected-row",
+       "current",
+       "checked",
+       "checked-item",
+       "on",
+       "toggled",
+       "open",
+       "expanded",
+       "menu-open",
+       "focus",
+       "focus-visible",
+       "dragging",
+       "field-focused"
+      ],
+      "signalInk": {
+       "complete": "success",
+       "copied": "success",
+       "succeeded": "success",
+       "success": "success",
+       "positive": "success",
+       "up": "success",
+       "in-stock": "success",
+       "applied": "success",
+       "shipped": "success",
+       "saved": "success",
+       "error": "danger",
+       "invalid": "danger",
+       "failed": "danger",
+       "rejected": "danger",
+       "rejecting": "danger",
+       "negative": "danger",
+       "down": "danger",
+       "unauthorised": "danger",
+       "invalid-target": "danger",
+       "danger": "danger",
+       "at-limit": "attention",
+       "duplicate": "attention",
+       "required": "attention",
+       "attention": "attention",
+       "warning": "attention",
+       "low": "attention",
+       "backorder": "attention",
+       "dirty": "attention",
+       "info": "info",
+       "today": "info",
+       "unread": "info",
+       "live": "info",
+       "recommended": "info",
+       "not-found": "info",
+       "neutral": "none",
+       "flat": "none"
+      },
+      "signalInkNote": "Our proposal: which semantic ink pair each signal state takes. none: no ink (the material as at rest, the value in muted). up and down follow the usual reading (up good, down bad); a product where down is good inverts them per use. Inks go by name; where a name means something else in one component, an override moves it (wishlist-button saved is a toggle that is on: dipped; filter-panel applied means filters are in effect: content)."
+     },
+     "core": "none: core lists each component’s states without saying what each does to the material",
+     "why": "Each state core names maps to one family, by its name, with per-component overrides where a name means something else in one component. Batch 1 of the full build. Two families were added to the plan’s seven: focus (core’s ring, unchanged) and lift (core’s drag-pickup lifts the item, which collides with “states never lift”). The states in `contested` go to Meridian before they spread. Lift is core’s drag-pickup, “visual lift for a selected movable item”: kept for drag-handle, playlist-block and floating-window. A thumb, knob, colour picker, compare divider or resize divider being dragged is held under the finger, so dipped. A drawer being swiped only moves (content). Our proposal. An overlay that is open is simply showing (rest); its trigger dips while it is open. Layout or text that expands changes only content. States that are motion (opening, closing, entering, leaving, pushing, resizing and the like) are carried by their motion recipes and change only content; held is for waiting on work. Lift: core names drag-pickup on the drag handle; playlist rows and the floating window are our proposal.",
+     "status": "confirmed"
+    }
+   }
+  },
+  {
+   "id": "R-29",
+   "date": "2026-12-05",
+   "scope": "record",
+   "status": "ruled (R-39, sixth batch 18A): the values drawn for dark Content are approved",
+   "meridian": "2 A, with the exception that the dark mode Content elevation level (elevation.content) appears to be slightly dipped instead of slightly raised like it is in light mode and needs to be realigned with it’s aforementioned light mode counterpart.",
+   "question": "questions/2026-12-04-third-batch.md §2",
+   "set": {
+    "contentElevation": {
+     "value": {
+      "keepCoreAs": "contentCore",
+      "dark": [
+       {
+        "role": "canvas",
+        "toward": "black",
+        "amount": 0.7,
+        "x": 0,
+        "y": 2.5,
+        "blur": 3.75,
+        "alpha": 0.55
+       },
+       {
+        "role": "canvas",
+        "toward": "black",
+        "amount": 0.7,
+        "x": 0,
+        "y": 8.75,
+        "blur": 18.75,
+        "alpha": 0.6
+       },
+       {
+        "role": "decorative",
+        "toward": "white",
+        "amount": 0.25,
+        "inner": true,
+        "x": 0,
+        "y": 1,
+        "blur": 1,
+        "alpha": 0.3
+       }
+      ]
+     },
+     "core": "elevation.content dark: core’s plum (palette shade colour) at 50% and 55%, the same geometry as light",
+     "why": "Core’s dark content shade is a palette colour lighter than the dark surface, so it glows around the plate and reads as slightly sunk, against light mode where it reads raised. Under the dark-mode rule: the same two outer layers as light (same offsets and blur) in canvas 70% toward black, and the lit top edge in decorative lifted toward white. Light is unchanged. Core’s values stay as elevation.contentCore, which raised Haze (R-24, approved) keeps as its base, so R-24 does not change."
+    },
+    "hazeRaised": {
+     "value": {
+      "base": "contentCore"
+     },
+     "core": "n/a",
+     "why": "R-29: raised Haze keeps core’s content as its base so the approved R-24 redraw is unchanged."
+    }
+   },
+   "ruled": {
+    "by": "R-39",
+    "date": "2026-12-06",
+    "statusAsWritten": "directed (2A, 5 December): realign dark Content with light; values our proposal, for review",
+    "note": "status brought up to date on 8 December 2026 (HO-1); the entry’s words and values are unchanged"
+   }
+  },
+  {
+   "id": "R-30",
+   "date": "2026-12-05",
+   "status": "ruled (R-39, sixth batch 18A): the one signal set is approved as drawn",
+   "meridian": "10 A with the exception of bolder colors that are easier to attribute to the common four states of information in software (success in green, failure and errors in red, warnings in yellow, and informative content in blue) and distinctly separate from Prismata’s core palettes, which themselves are still the first generation product sans the introduction of secondary colors and desperately need to be entirely regenerated to provide proper variety between the palette color scheme choices themselves with those individual palette color schemes needing internal chromatic consistency.",
+   "question": "questions/2026-12-04-third-batch.md §10",
+   "note": "One set for every palette, separate from the palettes. Success green, danger red, attention yellow, info blue (core’s info was slate). Every ink is at least 5:1 on its surface (light 5.0–6.2, dark 6.2–7.0). The palette regeneration Meridian names here is a separate piece of work.",
+   "set": {
+    "colours.success-ink": {
+     "value": {
+      "light": {
+       "rgb": [
+        4,
+        110,
+        56
+       ],
+       "alpha": 1,
+       "sketch": "#046E38FF"
+      },
+      "dark": {
+       "rgb": [
+        128,
+        240,
+        168
+       ],
+       "alpha": 1,
+       "sketch": "#80F0A8FF"
+      }
+     },
+     "core": "core’s success-ink (one value for every palette)",
+     "why": "R-30"
+    },
+    "colours.success-surface": {
+     "value": {
+      "light": {
+       "rgb": [
+        188,
+        240,
+        208
+       ],
+       "alpha": 1,
+       "sketch": "#BCF0D0FF"
+      },
+      "dark": {
+       "rgb": [
+        8,
+        78,
+        42
+       ],
+       "alpha": 1,
+       "sketch": "#084E2AFF"
+      }
+     },
+     "core": "core’s success-surface (one value for every palette)",
+     "why": "R-30"
+    },
+    "colours.attention-ink": {
+     "value": {
+      "light": {
+       "rgb": [
+        110,
+        72,
+        0
+       ],
+       "alpha": 1,
+       "sketch": "#6E4800FF"
+      },
+      "dark": {
+       "rgb": [
+        255,
+        214,
+        92
+       ],
+       "alpha": 1,
+       "sketch": "#FFD65CFF"
+      }
+     },
+     "core": "core’s attention-ink (one value for every palette)",
+     "why": "R-30"
+    },
+    "colours.attention-surface": {
+     "value": {
+      "light": {
+       "rgb": [
+        255,
+        222,
+        110
+       ],
+       "alpha": 1,
+       "sketch": "#FFDE6EFF"
+      },
+      "dark": {
+       "rgb": [
+        92,
+        66,
+        0
+       ],
+       "alpha": 1,
+       "sketch": "#5C4200FF"
+      }
+     },
+     "core": "core’s attention-surface (one value for every palette)",
+     "why": "R-30"
+    },
+    "colours.danger-ink": {
+     "value": {
+      "light": {
+       "rgb": [
+        176,
+        18,
+        38
+       ],
+       "alpha": 1,
+       "sketch": "#B01226FF"
+      },
+      "dark": {
+       "rgb": [
+        255,
+        160,
+        160
+       ],
+       "alpha": 1,
+       "sketch": "#FFA0A0FF"
+      }
+     },
+     "core": "core’s danger-ink (one value for every palette)",
+     "why": "R-30"
+    },
+    "colours.danger-surface": {
+     "value": {
+      "light": {
+       "rgb": [
+        255,
+        208,
+        208
+       ],
+       "alpha": 1,
+       "sketch": "#FFD0D0FF"
+      },
+      "dark": {
+       "rgb": [
+        110,
+        14,
+        28
+       ],
+       "alpha": 1,
+       "sketch": "#6E0E1CFF"
+      }
+     },
+     "core": "core’s danger-surface (one value for every palette)",
+     "why": "R-30"
+    },
+    "colours.info-ink": {
+     "value": {
+      "light": {
+       "rgb": [
+        8,
+        82,
+        186
+       ],
+       "alpha": 1,
+       "sketch": "#0852BAFF"
+      },
+      "dark": {
+       "rgb": [
+        150,
+        196,
+        255
+       ],
+       "alpha": 1,
+       "sketch": "#96C4FFFF"
+      }
+     },
+     "core": "core’s info-ink (one value for every palette)",
+     "why": "R-30"
+    },
+    "colours.info-surface": {
+     "value": {
+      "light": {
+       "rgb": [
+        200,
+        222,
+        255
+       ],
+       "alpha": 1,
+       "sketch": "#C8DEFFFF"
+      },
+      "dark": {
+       "rgb": [
+        12,
+        52,
+        118
+       ],
+       "alpha": 1,
+       "sketch": "#0C3476FF"
+      }
+     },
+     "core": "core’s info-surface (one value for every palette)",
+     "why": "R-30"
+    }
+   },
+   "ruled": {
+    "by": "R-39",
+    "date": "2026-12-06",
+    "statusAsWritten": "directed (10A, 5 December): bolder signal colours; values our proposal, for review",
+    "note": "status brought up to date on 8 December 2026 (HO-1); the entry’s words and values are unchanged"
+   }
+  },
+  {
+   "id": "R-31",
+   "date": "2026-12-05",
+   "scope": "record",
+   "status": "confirmed (4A with B’s tint)",
+   "meridian": "4 A with the primary tint of B.",
+   "question": "questions/2026-12-04-third-batch.md §4",
+   "set": {
+    "selectedTint": {
+     "value": {
+      "role": "primary-soft",
+      "alpha": {
+       "light": 0.85,
+       "dark": 0.6
+      },
+      "on": "the face, over the dipped shell; for a well (checkbox, radio, switch) over the well",
+      "states": [
+       "selected",
+       "selected-row",
+       "current",
+       "checked",
+       "checked-item",
+       "on",
+       "toggled"
+      ]
+     },
+     "core": "none",
+     "why": "Selected and its kin are dipped for as long as they last, with a soft primary tint so a selected item reads differently from one being pressed. Tint strength is our proposal. Strength raised on the actions board (5 December): at 55%/45% the tint barely showed on a small icon button."
+    }
+   }
+  },
+  {
+   "id": "R-32",
+   "date": "2026-12-05",
+   "scope": "record",
+   "status": "confirmed (6, 5 December)",
+   "meridian": "6 The \"states never lift\" rule is silly and breaks the visual language of numerous components, please do away with that rule entirely.",
+   "question": "questions/2026-12-04-third-batch.md §6",
+   "set": {
+    "stateRules": {
+     "value": {
+      "statesMayLift": true,
+      "retired": "states never lift",
+      "note": "States may change elevation where a component’s language needs it (lift for an item picked up to move, as drawn). The confirmed button keeps its approved states."
+     },
+     "core": "core allows lift (drag-pickup; hover lift on fine pointers)",
+     "why": "Our rule, retired."
+    }
+   }
+  },
+  {
+   "id": "B2-1",
+   "date": "2026-12-05",
+   "scope": "record",
+   "status": "ruled: batch 2’s calls were put as the fourth batch and answered in the sixth and seventh (R-39, R-40, R-48); built",
+   "meridian": "13 A (start batch 2 on these answers)",
+   "question": "to be asked in the batch 2 review",
+   "set": {
+    "stateProposals": {
+     "value": {
+      "overrides": {
+       "dropzone": {
+        "accepting": "convex"
+       },
+       "upload": {
+        "selecting": "dipped"
+       },
+       "combobox": {
+        "filtering": "content"
+       },
+       "transfer": {
+        "filtering": "content"
+       },
+       "mentions": {
+        "filtering": "content"
+       },
+       "rating": {
+        "partial": "content",
+        "read-only": "content"
+       },
+       "pin-input": {
+        "partial": "content",
+        "complete": "content"
+       },
+       "cascader": {
+        "partial": "content",
+        "complete": "content"
+       },
+       "date-range-picker": {
+        "complete": "content"
+       },
+       "file-input": {
+        "selected": "content"
+       },
+       "helper-text": {
+        "hidden": "content"
+       },
+       "text-input": {
+        "read-only": "content"
+       },
+       "textarea": {
+        "read-only": "content"
+       },
+       "rich-text-surface": {
+        "read-only": "content",
+        "selection-active": "content",
+        "selection-toolbar-open": "content"
+       }
+      },
+      "why": {
+       "accepting": "Core: “primary-soft while accepting”. A file dragged over the zone is a hover, as upload-zone’s drag-over is (convex), not work being waited on.",
+       "selecting": "The file picker it opened is showing: the trigger dips while what it opened is showing (5A).",
+       "filtering": "The list narrows as you type; nothing is waited on (held is for work the part was asked to do, 9A).",
+       "partial": "A part-filled rating, part-typed code or part-chosen path changes only content.",
+       "complete": "A finished entry is not a confirmed success: success ink would claim a check nobody made. Overrides allowed under 10A (“where a name means something else in one component, an override moves it”).",
+       "selected": "A chosen file shows as a row; it is not a toggle, so it takes neither the dip nor the tint.",
+       "hidden": "Not shown, as the action bar’s hidden (R-28).",
+       "read-only": "A read-only field takes no input, so by elevation carrying priority its well is not dipped: drawn flat, the value at full ink. Quiet would drop it to 55% and make it hard to read.",
+       "selection-active": "Highlighted text is content; the Frost selection toolbar is an overlay showing, so at rest."
+      },
+      "tintAlso": [
+       "indeterminate",
+       "start-selected"
+      ],
+      "tintAlsoWhy": "R-31 lists selected, current, checked, on, toggled. An indeterminate checkbox is partly checked and a range’s start is a selected day, so we draw both with the tint. In-range days are dipped without it, so the ends stand out.",
+      "wellsAlso": [
+       "slider track",
+       "range-slider track",
+       "colour-slider track",
+       "angle-slider ring",
+       "knob value track",
+       "colour area",
+       "colour wheel",
+       "dropzone and upload-zone well"
+      ],
+      "wellsAlsoWhy": "9A rules field wells and the checkbox, radio and switch wells. Tracks, dial grooves, colour fields and drop wells also take input, so we draw them as dipped wells too; what you grab (a thumb, a knob body) stays raised Resin and dips while dragged.",
+      "core": "Core says “primary fill when checked” (checkbox), “primary fill when selected” (chip), “the primary pill behind the selected segment” (segmented control) and “primary fill on the selection” (date picker). We draw R-31’s dipped face with the primary-soft tint instead, and the mark in primary.",
+      "tintExempt": [
+       "color-swatch",
+       "color-swatch-picker"
+      ],
+      "tintExemptWhy": "A swatch shows a colour; a tint over it would change the colour it shows. Selected swatches dip and take core’s selection ring (“selection is a ring, never a check mark”), without the tint.",
+      "markInk": "on-primary-soft",
+      "markInkWhy": "A check mark, radio dot, star or label on the tint uses the palette’s ink for primary-soft. Measured on the tint as drawn (over the dipped well, the Resin and the ground) it reads at least 9.4:1 in every one of the eight palettes and both modes (lowest: Graphite light, 9.49); check.mjs holds it to 4.5:1, since labels use it too.",
+      "framing": {
+       "fieldset": "A Frost panel on the ground, not core’s optional Haze panel: fields are Resin, and Resin may not sit on Haze (the hierarchy’s allowed pairs).",
+       "chips": "Tags in tags-input, multi-select and token-field sit on the Resin shell beside the typing well, not inside it: Haze may not sit on Haze.",
+       "pickers": "Month, year and clock cells sit on a Resin band inside the Frost panel, so a selected cell can dip (Haze directly on Frost must be raised, R-9).",
+       "richText": "The toolbar’s controls are glyphs on the Resin shell’s band, not Resin pills on the Haze well (Resin may not sit on Haze).",
+       "lists": "Options in a Frost popover are text on the Frost; the highlighted one is raised Haze (Haze on a Frost frame, R-9)."
+      }
+     },
+     "core": "none",
+     "why": "Batch 2 drew the inputs on these calls; each goes to Meridian in the batch 2 review."
+    },
+    "inputGeometry": {
+     "value": {
+      "source": "core 3.2.2 catalogue geometry lines (prose), read as numbers",
+      "checkbox": {
+       "box": 26,
+       "radius": 9
+      },
+      "switch": {
+       "w": 44,
+       "h": 28
+      },
+      "slider": {
+       "track": 8,
+       "thumb": 26
+      },
+      "chip": {
+       "h": 32
+      },
+      "dropzone": {
+       "minH": 120
+      },
+      "field": {
+       "minH": 44
+      },
+      "rating": {
+       "symbol": 24
+      },
+      "target": 44
+     },
+     "core": "catalogue geometry",
+     "why": "Sizes core states in prose, kept as numbers so the check can see them."
+    }
+   },
+   "ruled": {
+    "by": "R-39, R-40, R-48",
+    "date": "2026-12-06",
+    "statusAsWritten": "proposal: Claude’s calls in batch 2 (inputs), for Meridian’s review at the end of the batch",
+    "note": "status brought up to date on 8 December 2026 (HO-1); the entry’s words and values are unchanged"
+   }
+  },
+  {
+   "id": "R-33",
+   "date": "2026-12-05",
+   "scope": "record",
+   "status": "confirmed (A: pass 5, 5 December); built on Meridian’s go-ahead the same day",
+   "meridian": "A: pass 5",
+   "meridianGoAhead": "Write and then implement it, as we have no further notes for you in that regard",
+   "question": "proposals/palettes-2/questions/2026-12-05-pass-5-question.md; rulings in proposals/palettes-2/REVIEW.md",
+   "set": {
+    "paletteSet": {
+     "value": {
+      "names": [
+       "Prism",
+       "Fuchsia",
+       "Ember",
+       "Ion",
+       "Harbor",
+       "Cobalt",
+       "Graphite",
+       "Fog"
+      ],
+      "file": "record/palettes.json",
+      "design": "proposals/palettes-2/PROPOSAL.md (pass 5)",
+      "plan": "plan/2026-12-05-palettes-2-rollout-plan.md",
+      "left": [
+       "Amethyst (its slot is Ember)"
+      ],
+      "added": [
+       "Graphite",
+       "Fog"
+      ],
+      "reach": "the Sketch baseline only; core, the libraries and the docs follow in their realignment (handoff 05)",
+      "departures": [
+       "Harbor’s retained values and \"The six palettes above are authored\" (colors.md): all eight are regenerated by one rule",
+       "core is written for six palettes (colors.md, accessibility.md, materials.md, components.md, README, palette.js): eight changes each count and the gates that compute them",
+       "the secondary’s chroma cap (colors.md): over it in Prism dark (0.140 against 0.119)",
+       "the secondary derived by actionRoles (tools/derive-secondary.cjs): now derived from the kindred hue",
+       "\"Prism, Fuchsia and Amethyst emphasize violet/magenta … Cobalt and Ion provide blue/cyan alternatives\" (colors.md): Ember is a copper, Ion a green",
+       "\"The fill moves only as far as its ink needs; no ground moves\" (colors.md): every ground is rebuilt, and the dark second fill sits deeper than its label needs",
+       "the resolver’s Harbor special cases (prismata.js content-muted, content-own-text): dropped",
+       "the palette generator’s defaults (palette.js generatePalette)",
+       "the generator’s 0.04 minimum chroma for action fills (palette.js actionPair): Graphite’s buttons are true greys",
+       "chart series start 30° on from the seed hue (tokens.md): Ion’s start from 114°, so the six hue palettes share one chart set",
+       "the approved visual baseline screenshots (AGENTS.md): every palette’s look changes",
+       "palette names and descriptions in tokens/prismata.json: Amethyst becomes Ember; Graphite and Fog are new"
+      ]
+     },
+     "core": "six palettes: Prism, Fuchsia, Amethyst, Ion, Harbor, Cobalt (core 3.2.2 tokens)",
+     "why": "Meridian found the six palettes read almost alike and asked for them to be regenerated; pass 5 is the design chosen after five passes."
+    }
+   }
+  },
+  {
+   "id": "B3-1",
+   "date": "2026-12-05",
+   "scope": "record",
+   "status": "ruled (R-37): batch 3’s calls are approved as drawn, with the stepper’s complete changed by R-35; built",
+   "meridian": "Great, once you've done that please proceed with either writing, finishing, or implementing the greater Prismata baseline build plan, depending on wherever you're already at with that task.",
+   "question": "to be asked in the batch 3 review (the fifth batch)",
+   "set": {
+    "batch3": {
+     "value": {
+      "overrides": {
+       "breadcrumbs": {
+        "current": "content"
+       },
+       "stepper": {
+        "complete": "content"
+       },
+       "affix": {
+        "pinned": "rest"
+       },
+       "menu": {
+        "checked-item": "content"
+       },
+       "progress": {
+        "indeterminate": "held"
+       },
+       "ring-progress": {
+        "indeterminate": "held"
+       },
+       "semi-circle-progress": {
+        "indeterminate": "held"
+       },
+       "tour": {
+        "hidden": "content",
+        "active": "rest"
+       },
+       "tooltip": {
+        "hidden": "content"
+       },
+       "scrim": {
+        "hidden": "content"
+       },
+       "portal": {
+        "unmounted": "content"
+       },
+       "loader": {
+        "hidden": "content"
+       },
+       "loading-overlay": {
+        "hidden": "content"
+       },
+       "banner": {
+        "hidden": "content",
+        "dismissed": "content"
+       },
+       "notification": {
+        "dismissed": "content"
+       }
+      },
+      "why": {
+       "breadcrumbs.current": "The current page is the trail’s last crumb: plain text, not a link, with nothing to dip. Core: “current-page semantics stay explicit”.",
+       "stepper.complete": "A finished step shows its check mark; green on every finished step would claim more than “done” (as B2-1 moved complete elsewhere). An error step keeps the danger pair.",
+       "affix.pinned": "Pinned means it now floats over the content (core: “Resin once pinned, to separate it from the content it floats over”): raised, not pressed in.",
+       "menu.checked-item": "A ticked menu row shows its check mark in the room core reserves for it; a dipped row cannot sit on the Frost panel (R-9), as B2-1 drew popover lists.",
+       "indeterminate": "On a progress bar or ring, indeterminate means work in flight with the amount unknown: the held family, not a part-checked box.",
+       "tour.active": "The step panel is raised to your attention; nothing is pressed in.",
+       "notShown": "hidden, unmounted and dismissed mean the element is not on screen, as R-28 ruled for the action bar’s hidden. Quiet (55%) would draw something that is not there."
+      },
+      "tintFor": {
+       "table-of-contents": [
+        "active"
+       ]
+      },
+      "tintForWhy": "In a table of contents, active is the heading in view: the current entry, which R-31 tints.",
+      "notShown": [
+       "hidden",
+       "unmounted",
+       "dismissed"
+      ],
+      "mirageOn": {
+       "dialog": [
+        "opening",
+        "open",
+        "closing"
+       ],
+       "drawer": [
+        "open",
+        "dragging"
+       ],
+       "command-palette": [
+        "open",
+        "searching",
+        "empty",
+        "loading"
+       ],
+       "scrim": [
+        "visible"
+       ],
+       "loading-overlay": [
+        "visible"
+       ],
+       "tour": [
+        "active",
+        "focus-visible"
+       ],
+       "gallery": [
+        "open"
+       ],
+       "lightbox": [
+        "open",
+        "focus-visible"
+       ],
+       "onboarding-block": [
+        "at-rest",
+        "active",
+        "complete",
+        "skipped"
+       ],
+       "cart-drawer": [
+        "open",
+        "updating",
+        "empty"
+       ],
+       "product-gallery": [
+        "zoomed"
+       ],
+       "search-block": [
+        "open",
+        "loading",
+        "empty",
+        "focus-visible"
+       ]
+      },
+      "mirageOnWhy": "The states in which each of these draws the product’s Mirage option (the default, R-17). Checked: exactly one Mirage layer in these cells, none in any other. Gallery and lightbox (batch 5) are the record’s own words: the gallery’s viewer sits on a Mirage scrim, the lightbox’s item sits above one. The onboarding block is the record’s own words (a Frost panel over a Mirage scrim); the cart drawer and the search block (batch 6) keep the Mirage their drawer and command-palette parts bring when open; the product gallery’s zoomed state is the record’s own words (a Mirage scrim when enlarged) (Claude’s call 50, for your word at batch 8).",
+      "motion": {
+       "board": "Navigation, Overlays and Feedback motion",
+       "nominal": {
+        "tab-in": {
+         "w": 480,
+         "h": 240,
+         "scale": 0.4
+        },
+        "page-in": {
+         "w": 800,
+         "h": 500,
+         "scale": 0.25
+        },
+        "page-out": {
+         "w": 800,
+         "h": 500,
+         "scale": 0.25
+        },
+        "view-push-in": {
+         "w": 800,
+         "h": 500,
+         "scale": 0.25
+        },
+        "view-push-out": {
+         "w": 800,
+         "h": 500,
+         "scale": 0.25
+        },
+        "drawer-in": {
+         "w": 320,
+         "h": 500,
+         "scale": 0.25
+        },
+        "drawer-out": {
+         "w": 320,
+         "h": 500,
+         "scale": 0.25
+        }
+       },
+       "nominalNote": "Perspective depends on the element’s size, so the seven recipes that use it are worked out at a nominal real size and drawn scaled down. These sizes are layout, not core’s.",
+       "reference": "record/measurements/2026-12-05-projection-reference.json",
+       "subjects": {
+        "breadcrumb": [
+         72,
+         32
+        ],
+        "menu-in": [
+         170,
+         110
+        ],
+        "menu-out": [
+         170,
+         110
+        ],
+        "popover-in": [
+         200,
+         110
+        ],
+        "popover-out": [
+         200,
+         110
+        ],
+        "tooltip-in": [
+         196,
+         36
+        ],
+        "tooltip-out": [
+         196,
+         36
+        ],
+        "toast-in": [
+         240,
+         56
+        ],
+        "toast-out": [
+         240,
+         56
+        ],
+        "success": [
+         150,
+         40
+        ],
+        "attention": [
+         210,
+         40
+        ],
+        "progress-change": [
+         220,
+         8
+        ],
+        "skeleton-resolve": [
+         230,
+         84
+        ],
+        "empty-in": [
+         210,
+         100
+        ],
+        "activity-turn": [
+         32,
+         32
+        ],
+        "activity-travel": [
+         220,
+         8
+        ]
+       },
+       "subjectsNote": "The size each other recipe’s subject is drawn at (layout).",
+       "continuous": {
+        "activity-turn": [
+         0,
+         0.25,
+         0.5,
+         0.75
+        ],
+        "activity-travel": [
+         0,
+         0.25,
+         0.5,
+         0.75
+        ]
+       },
+       "continuousNote": "Core gives these two a start and an end that look the same (a full turn; a pass across the track). They are drawn at quarter times, by straight interpolation between core’s two keyframes. Their reduced-motion stills are R-12 and R-13.",
+       "materials": "Menu, popover, tooltip and toast are drawn as Frost panels, as the catalogue says (R15e). Core’s motion recipes name Resin as their material. The catalogue is followed; the difference is core’s to settle.",
+       "opacity": "A frame’s opacity is its keyframe’s. These are frames of a movement, not states, so the rule that nothing is dimmed below the disabled 55% does not apply to them."
+      },
+      "transitions": [
+       "opening",
+       "closing",
+       "entering",
+       "leaving",
+       "repositioned",
+       "resizing"
+      ],
+      "transitionsNote": "A state that is a movement is drawn as its settled form; its frames are on Motion Studies where core gives a recipe.",
+      "framing": {
+       "navEntry": "A navigation entry has no material at rest (core). Hover and current are a Resin pill: convex on hover, dipped with the R-31 tint when current. Core gives both the surface-alt fill and marks selection by label weight alone; the weight is kept.",
+       "strips": "Dock, tabs and bottom navigation: the selected destination dips with the R-31 tint; core gives it the primary pill (the same departure as the fourth batch’s question 6).",
+       "stepper": "Resin markers joined by a 2pt connector on the ground; no Haze track (Resin may not sit on Haze, and Haze may not sit on Plastic).",
+       "hazeLists": "Tree view and table of contents: their Haze sits in a Resin panel of its own (interactive, R-9 and R-10).",
+       "commandPalette": "A Resin dialog over the product’s Mirage option, holding a dipped search well and Haze result rows; core’s separate Resin field shell on a Haze surface is not drawn (Resin may not sit on Haze).",
+       "dialog": "A Resin dialog (R-26) over the product’s Mirage option, holding a Haze reading surface; its actions sit on the Resin beside the Haze, not on it.",
+       "popovers": "Menu, context menu, submenu, popover, hover card, popconfirm, toast and notification: a Frost panel whose reading fill is raised Haze (Haze on a Frost frame, R-9); rows are text on the Frost and the highlighted row is raised Haze; controls sit on the Frost.",
+       "static": "Alert, empty state and result: static, so a Frost frame holding raised Haze (R-9, R-10); the semantic pair is on the symbol well only, as core says. Banner: the same, full width, with its dismiss control on the Frost.",
+       "tracks": "Progress tracks are dipped grooves in core’s colours, like the slider’s (core: “matching the slider track”); it rests on the fourth batch’s question 8.",
+       "mirage": "Dialog, drawer, command palette, scrim, loading overlay and tour use the record’s default Mirage option. A Frost panel never sits on Reverie (R-21)."
+      },
+      "geometry": {
+       "source": "core tokens/prismata.json component.* and each catalogue entry’s geometry line; sizes core does not give are marked layout",
+       "target": 44,
+       "dockDestination": 52,
+       "indicator": 20,
+       "underlineOffset": 4,
+       "treeIndent": 20,
+       "hazeInset": 8,
+       "overlayArrow": {
+        "size": 14,
+        "radius": 3
+       },
+       "overlayMaxWidth": 480,
+       "tooltipRadius": 18,
+       "tooltipMaxWidth": 352,
+       "toastStack": 12,
+       "progressTrack": 8,
+       "connector": 2,
+       "resultsInset": 8,
+       "dialogPad": 12,
+       "layout": {
+        "stepMarker": 32,
+        "ring": 56,
+        "ringStroke": 6,
+        "entryWidth": 176
+       }
+      },
+      "core": "core: nav entries and strips mark selection with the surface-alt fill or the primary pill; the dialog is a Haze surface over core’s darkened Mirage; alerts and banners are Haze on the surrounding surface"
+     },
+     "core": "states and materials as each catalogue entry names them (core 3.2.2)",
+     "why": "Batch 3’s calls where a state’s name means something else in the component, or where core’s material line meets the nesting rules (R-9, R-10) or Mirage as a set (R-17, R-21)."
+    }
+   },
+   "ruled": {
+    "by": "R-37, R-35",
+    "date": "2026-12-05",
+    "statusAsWritten": "proposal: Claude’s calls in batch 3 (navigation, overlays, feedback), for Meridian’s review at the end of the batch",
+    "note": "status brought up to date on 8 December 2026 (HO-1); the entry’s words and values are unchanged"
+   }
+  },
+  {
+   "id": "NM-1",
+   "date": "2026-12-05",
+   "scope": "record",
+   "status": "ruled: the study’s direction is confirmed (M-5), its tracks and rules are ruled (NM-2) and the movements are the ruled motion (R-42, R-45), drawn at batch 8. The study board itself is not in the folder",
+   "meridian": "We would like you to reimagine the animations with the neumorphic component of Prismorphism in-mind. We love the current Material Design-inspired elements with our glassmorphic materials, but we feel the neumorphic component is largely lost.",
+   "question": "put to Meridian in the fifth batch",
+   "set": {
+    "neumorphicMotion": {
+     "value": {
+      "status": "proposal: a study for Meridian’s review. Not a ruling, and not rolled out to any recipe.",
+      "board": "Neumorphic motion study",
+      "principle": "A movement changes the material’s shape and depth as well as its place. Core’s transforms, clips, opacity and timings stay as they are; a recipe gains material tracks that run beside them.",
+      "gap": "Today every frame of a recipe draws the same material: press is the pressed button at four sizes, an arriving menu is the resting panel at three sizes. The neumorphic part is in the state a movement ends in, never in the movement.",
+      "tracks": {
+       "bend": "The face moves between flat, the recorded bulge (control.states.hover, R-3) and the recorded dip (control.states.pressed, R-3). An amount below 100% mixes that state’s shading with rest by opacity, the way the loading frames of R-7 do.",
+       "depth": "An arriving element steps up through the recorded elevation levels (the Elevation guide: dipped, flat, content, panel, float) to the level it rests at. Proposed for arrivals and departures only: a state change leaves floating elevation alone, as confirmed on 3 December.",
+       "groove": "A loader’s track is the recorded dip (R-25). What travels in it keeps core’s flat fill, so it stays as bright as it is today.",
+       "tint": "The selected tint (R-31) comes in with the dip."
+      },
+      "amountRule": "A state change reaches its state’s recorded value when core’s movement is at its largest (press dips fully, a selected chip dips fully). A swing that changes no state (the release in press, an arriving menu’s overshoot, an attention cue) bulges in proportion to core’s deepest movement, the press: this keyframe’s distance from scale(1,1), divided by 0.0549. A proposal.",
+      "deepest": 0.0549,
+      "reduced": {
+       "bend": "The end state is applied at once, as core says for these recipes (\"apply the semantic state immediately\").",
+       "depth": "The element appears at its resting level at once.",
+       "groove": "The still frames of R-12 and R-13, in the same groove."
+      },
+      "elevationQuestion": "The principle of 3 December keeps floating elevation unaffected by states; R-32 lets states lift. Whether depth may animate at all is Meridian’s to rule. The study draws menu-in both ways.",
+      "face": "The bulge on a panel and a label is the button’s recorded hover face (control.states.hover.face) on another shape. Using it there is a proposal.",
+      "recipes": [
+       {
+        "id": "press",
+        "subject": "button",
+        "today": "The pressed button at every frame.",
+        "rows": [
+         {
+          "name": "material",
+          "frames": [
+           {
+            "kf": 0,
+            "bend": "rest",
+            "amount": 0
+           },
+           {
+            "kf": 1,
+            "bend": "dipped",
+            "amount": 1
+           },
+           {
+            "kf": 2,
+            "bend": "convex",
+            "amount": 0.37,
+            "why": "the release swings past rest: 0.0201 ÷ 0.0549"
+           },
+           {
+            "kf": 3,
+            "bend": "rest",
+            "amount": 0
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "selection",
+        "subject": "chip",
+        "today": "The selected chip at every frame.",
+        "rows": [
+         {
+          "name": "material",
+          "frames": [
+           {
+            "kf": 0,
+            "bend": "rest",
+            "amount": 0,
+            "tint": 0
+           },
+           {
+            "between": [
+             0,
+             1
+            ],
+            "t": 0.5,
+            "bend": "dipped",
+            "amount": 0.5,
+            "tint": 0.5
+           },
+           {
+            "kf": 1,
+            "bend": "dipped",
+            "amount": 1,
+            "tint": 1
+           },
+           {
+            "kf": 2,
+            "bend": "dipped",
+            "amount": 1,
+            "tint": 1
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "menu-in",
+        "subject": "panel",
+        "today": "The resting panel at every frame.",
+        "rows": [
+         {
+          "name": "material",
+          "frames": [
+           {
+            "kf": 0,
+            "bend": "rest",
+            "amount": 0
+           },
+           {
+            "between": [
+             0,
+             1
+            ],
+            "t": 0.5,
+            "bend": "convex",
+            "amount": 0.18
+           },
+           {
+            "kf": 1,
+            "bend": "convex",
+            "amount": 0.36,
+            "why": "the overshoot: 0.02 ÷ 0.0549"
+           },
+           {
+            "kf": 2,
+            "bend": "rest",
+            "amount": 0
+           }
+          ]
+         },
+         {
+          "name": "material and depth",
+          "frames": [
+           {
+            "kf": 0,
+            "bend": "rest",
+            "amount": 0,
+            "depth": "flat"
+           },
+           {
+            "between": [
+             0,
+             1
+            ],
+            "t": 0.5,
+            "bend": "convex",
+            "amount": 0.18,
+            "depth": "content"
+           },
+           {
+            "kf": 1,
+            "bend": "convex",
+            "amount": 0.36,
+            "depth": "float"
+           },
+           {
+            "kf": 2,
+            "bend": "rest",
+            "amount": 0,
+            "depth": "panel"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tab-in",
+        "subject": "quad",
+        "today": "The resting panel, tilted.",
+        "rows": [
+         {
+          "name": "material and depth",
+          "why": "Core’s own translateZ becomes depth: behind the page is dipped, in front of it is lifted.",
+          "frames": [
+           {
+            "kf": 0,
+            "bend": "dipped",
+            "amount": 1,
+            "depth": "dipped"
+           },
+           {
+            "kf": 1,
+            "bend": "convex",
+            "amount": 0.44,
+            "depth": "float",
+            "why": "8px forward against 18px back"
+           },
+           {
+            "kf": 2,
+            "bend": "rest",
+            "amount": 0,
+            "depth": "panel"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "attention",
+        "subject": "label",
+        "today": "The resting label, squashed and faded.",
+        "rows": [
+         {
+          "name": "material",
+          "frames": [
+           {
+            "kf": 0,
+            "bend": "rest",
+            "amount": 0
+           },
+           {
+            "kf": 1,
+            "bend": "convex",
+            "amount": 0.73,
+            "why": "the cue’s swell: 0.04 ÷ 0.0549"
+           },
+           {
+            "kf": 2,
+            "bend": "rest",
+            "amount": 0
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "activity-travel",
+        "subject": "bar",
+        "today": "A flat segment on a flat track.",
+        "rows": [
+         {
+          "name": "material",
+          "why": "The same at every frame: the groove is the material; only the segment’s place changes.",
+          "frames": [
+           {
+            "loop": 0,
+            "bend": "rest",
+            "amount": 0,
+            "groove": true
+           },
+           {
+            "loop": 1,
+            "bend": "rest",
+            "amount": 0,
+            "groove": true
+           },
+           {
+            "loop": 2,
+            "bend": "rest",
+            "amount": 0,
+            "groove": true
+           },
+           {
+            "loop": 3,
+            "bend": "rest",
+            "amount": 0,
+            "groove": true
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "core": "core’s motion recipes move, scale, tilt, clip and fade; none changes the material’s shading or elevation during a movement (core 3.2.2, motion-recipes.json)",
+     "why": "Meridian asked for the animations to be reimagined with the neumorphic part of the design in mind. The study adds material tracks beside core’s movement, each moving only between values the record already holds."
+    }
+   },
+   "ruled": {
+    "by": "M-5, NM-2, R-42, R-45",
+    "date": "2026-12-06",
+    "statusAsWritten": "proposal: a study of the neumorphic part in motion, for Meridian’s review; not a ruling",
+    "note": "status brought up to date on 8 December 2026 (HO-1); the entry’s words and values are unchanged"
+   }
+  },
+  {
+   "id": "DK-1",
+   "date": "2026-12-05",
+   "scope": "record",
+   "status": "ruled (R-34, fifth batch 8A and 9A): the resting edge in dark is the one drawn in the study; built",
+   "meridian": "This is much closer but specifically with Dark mode across all of Prismata's baseline: make sure you're paying close attention-to-detail on the colored shadowing and lighting that creates and shapes the neumorphic effects of Prismata's neumorphic edge on dark mode",
+   "question": "put to Meridian in the fifth batch",
+   "set": {
+    "darkEdge": {
+     "value": {
+      "status": "proposal: a study for Meridian’s review. Not a ruling; no board outside the study uses it.",
+      "board": "Dark edge study",
+      "finding": "Read from the file (tools/audit-dark.mjs): at rest in dark mode, every floating shell and panel carries core’s two outer shadows in the palette’s shade colour, which is lighter than the dark ground, so they glow beneath the shape where light mode shades. Their edge light is core’s white at 17%, with no palette colour. The coloured light and near-black shade of the dark rule are only in hover, pressed, the dipped forms and R-29’s content level.",
+      "pattern": "The three moves R-29 made for the content level, applied to the panel and float levels: the same layers, offsets and blurs as core’s.",
+      "levels": [
+       "panel",
+       "float"
+      ],
+      "shade": {
+       "role": "canvas",
+       "toward": "black",
+       "amount": 0.7,
+       "alphas": [
+        0.55,
+        0.6
+       ],
+       "from": "R-29"
+      },
+      "lit": {
+       "role": "decorative",
+       "toward": "white",
+       "amount": 0.25,
+       "alpha": 0.3,
+       "from": "R-29: the upper edge line"
+      },
+      "lower": {
+       "role": "companion",
+       "alpha": 0.22,
+       "from": "ours: float’s lower edge line takes the palette’s second light, as dark hover and pressed do"
+      },
+      "palettes": [
+       "prism",
+       "ember",
+       "graphite",
+       "fog"
+      ],
+      "touches": "If ruled in, it changes the resting look of every Resin and Frost surface in dark mode, and the base that hover, pressed and loading build on. The button’s dark hover and pressed recipes (confirmed 3 December) are layers added over that base and are not themselves changed; the study draws them on both bases."
+     },
+     "core": "elevation.panel and elevation.float, dark: outer shadows in the palette’s shade colour at 50% and 55%; edge lines white at 17% (core 3.2.2 tokens)",
+     "why": "Meridian asked for close attention to the coloured shadowing and lighting that shape the neumorphic edge in dark mode, across the baseline. The audit found that at rest the dark edge is drawn with a glow below and white light, against the dark rule confirmed on 3 December."
+    }
+   },
+   "ruled": {
+    "by": "R-34",
+    "date": "2026-12-05",
+    "statusAsWritten": "proposal: the resting edge in dark mode, for Meridian’s review; not a ruling",
+    "note": "status brought up to date on 8 December 2026 (HO-1); the entry’s words and values are unchanged"
+   }
+  },
+  {
+   "id": "R-34",
+   "date": "2026-12-05",
+   "scope": "record",
+   "status": "ruled: Meridian, fifth batch 8A and 9A. The values are the ones drawn in the Dark edge study.",
+   "meridian": "8A, with the added reminder that this baseline is meant to alter Prismata’s core and thus will naturally overwrite and overrule previous requirements. · 9A, keep in mind that color atmosphere is an adjustable metric that developers will be able to configure per-app across all of Prismata’s component libraries and we’re developing the baseline with the highest color atmosphere in mind. You’ve done perfectly for our new 100% color atmosphere.",
+   "question": "fifth batch, questions 8 and 9",
+   "set": {
+    "darkEdge": {
+     "value": {
+      "status": "ruled (R-34): the resting edge in dark mode, every palette. The study board stays as the record of what changed: its upper row is core’s levels.",
+      "ruled": "R-34",
+      "keepCoreAs": {
+       "float": "floatCore",
+       "panel": "panelCore"
+      },
+      "appliesTo": "the panel and float levels in dark mode, every palette",
+      "rows": [
+       "core",
+       "baseline"
+      ],
+      "colourAtmosphere": "Meridian, 9A: colour atmosphere will be a metric developers set per app across every library. The baseline is drawn at the highest (100%). How the lit edge and the rest scale below 100% is not designed yet.",
+      "touches": "It changes the resting look of every Resin and Frost surface in dark mode, and the base that hover, pressed and loading build on. The button’s dark hover and pressed recipes (confirmed 3 December) are layers added over that base and are not themselves changed."
+     },
+     "core": "elevation.panel and elevation.float, dark: outer shadows in the palette’s shade colour (shadow-contact) at 50% and 55%; edge lines white at 17% (core 3.2.2 tokens). Kept in the record as elevation.panelCore and elevation.floatCore.",
+     "why": "Meridian chose 8A (adopt the proposed resting edge for dark mode, everywhere) and 9A (the lit edge as drawn, 30%). A named departure from core’s dark values; Meridian: the baseline is meant to alter core."
+    }
+   }
+  },
+  {
+   "id": "R-35",
+   "date": "2026-12-05",
+   "scope": "record",
+   "status": "ruled for the stepper: Meridian, fifth batch 11A. How it is drawn (the recorded bulge, at rest) is our reading, for review.",
+   "meridian": "11A, but for the steppers (keep this philosophy in mind for other components that convey information in ways similar to the Stepper) the upcoming should stay content, current should stay dipped, error should stay signal and disabled should stay quiet but completed should be raised as it is conveying the finished state of something amongst other elements in the component that convey almost all other available states for said information and needs to be distinguished as such. Think of it in the way that hover is bringing a component or an element of a component up to the user, but for passive content instead of in the way of interaction.",
+   "question": "fifth batch, question 11",
+   "set": {
+    "batch3.overrides.stepper": {
+     "value": {
+      "complete": "raised"
+     },
+     "core": "core names the stepper’s complete state and gives it no material of its own",
+     "why": "Meridian: completed is raised, as it conveys the finished state among steps that convey the other states. B3-1 had drawn it as content."
+    },
+    "stateFamilies.families.raised": {
+     "value": "Passive content brought up to the reader: the face bulges as hover’s does, at rest and with no pointer (R-35, the stepper’s complete)",
+     "core": "not a core notion",
+     "why": "Meridian: “Think of it in the way that hover is bringing a component or an element of a component up to the user, but for passive content instead of in the way of interaction.” Our reading: the recorded hover bulge (control.states.hover), drawn at rest."
+    },
+    "stateFamilies.raisedNote": {
+     "value": "Ruled for the stepper only. Meridian asked for the philosophy to be kept in mind for components that convey information as the stepper does (a set of items that between them show most states of one piece of information). Candidates are listed for Meridian as they are drawn; none is changed without their word. Batch 2’s complete moves (pin-input, date-range-picker, cascader: fourth batch, question 3) are a different case and still open.",
+     "core": "n/a",
+     "why": "Never widen a ruling into a rule."
+    }
+   }
+  },
+  {
+   "id": "R-36",
+   "date": "2026-12-05",
+   "scope": "record",
+   "status": "ruled: Meridian, fifth batch 17 “A and B”: a state that is a movement is drawn both as the form it settles into and part-way through.",
+   "meridian": "17A and B",
+   "question": "fifth batch, question 17",
+   "set": {
+    "batch3.partWay": {
+     "value": {
+      "rule": "A movement state is drawn twice: the settled form (as before), and beneath it a frame half-way through the stretch of core’s recipe in which it appears (arrivals: from the first keyframe to the second) or disappears (departures: from the second-to-last keyframe to the last). The frame is taken at a fraction of the keyframes, not at a time, so a change of timing does not move it.",
+      "fraction": 0.5,
+      "recipes": {
+       "toast/entering": "toast-in",
+       "toast/leaving": "toast-out",
+       "hover-card/opening": "popover-in",
+       "hover-card/closing": "popover-out"
+      },
+      "none": {
+       "dialog/opening": "Core gives the dialog no recipe of its own.",
+       "dialog/closing": "Core gives the dialog no recipe of its own.",
+       "popover/repositioned": "Core gives repositioning no recipe.",
+       "floating-window/resizing": "Core’s resize-settle belongs to Manipulation; it is drawn with batch 4’s motion."
+      },
+      "extra": {
+       "toast": 96,
+       "hover-card": 140
+      }
+     },
+     "core": "core names these states and gives their look no line of its own",
+     "why": "Meridian answered “A and B” to drawing them settled or part-way."
+    }
+   }
+  },
+  {
+   "id": "M-5",
+   "date": "2026-12-05",
+   "scope": "record",
+   "status": "direction from Meridian (fifth batch 1B to 6A). The study’s direction, the swing rule and depth for arrivals are confirmed; the movements themselves are to be redesigned longer and more pronounced. Nothing is rolled out until Meridian has seen the new timings and approved the plan.",
+   "meridian": "1B: The movements should be longer and more pronounced. There was a smoothness that we insisted on with earlier versions of Prismata that appeared to be translated as speed, and now most of the animations are far passed “snappy” into “too quick to register” and it’s very unpleasant. There should be a balance between smoothness, snappiness, material expression, and the conveyed intention of the animation itself. · 2A · 3A · 4A · 5A: leave room in your instruction for any added recipes caused by our answer to 1B · 6A",
+   "question": "fifth batch, questions 1 to 6",
+   "set": {
+    "neumorphicMotion.answers": {
+     "value": {
+      "reading": "Corrected by 1B: the movements themselves change too. They should be longer and more pronounced; the smoothness Meridian asked for in earlier versions was turned into speed, and most animations are now too quick to register.",
+      "balance": [
+       "smoothness",
+       "snappiness",
+       "material expression",
+       "the conveyed intention of the animation itself"
+      ],
+      "direction": "confirmed (2A): the four material tracks.",
+      "swing": "confirmed (3A): a swing that changes no state bulges in proportion to the movement. Kept as a ratio to the press’s deepest movement, so it follows if the press changes.",
+      "depth": "confirmed (4A): depth moves for arrivals and departures only.",
+      "rollout": "confirmed (5A): every recipe gains the tracks, the 39 drawn ones included; the count of recipes is left open, since 1B may add some.",
+      "preview": "confirmed (6A): a moving preview, a companion to the Sketch board.",
+      "open": "The new durations, distances and curves: a proposal to be drawn and shown moving before any recipe is changed."
+     },
+     "core": "core’s 60 recipes and motion tokens (press 120ms, state 213ms, spatial 293ms, exit 160ms)",
+     "why": "Meridian’s answers to the fifth batch."
+    }
+   }
+  },
+  {
+   "id": "R-37",
+   "date": "2026-12-05",
+   "scope": "record",
+   "status": "ruled: Meridian, fifth batch 11A to 15A and 18A. Batch 3’s own calls (B3-1) are approved as drawn, with the stepper’s complete changed by R-35. The cells still follow the fourth batch’s open answers (16A).",
+   "meridian": "11A (with the stepper change) · 12A · 13A · 14A · 15A · 16A · 18A",
+   "question": "fifth batch, questions 11 to 16 and 18",
+   "set": {
+    "batch3.callsRuled": {
+     "value": {
+      "by": "Meridian, fifth batch 11A to 15A and 18A (5 December)",
+      "restsOn": "the fourth batch’s questions 1, 3, 6, 8, 9, 10 and 14, still open: whatever Meridian answers there applies here too (16A)"
+     },
+     "core": "see each call’s own line in the fifth batch",
+     "why": "The seventeen moved states and the three pages’ calls were approved; they are no longer marked as proposals."
+    }
+   }
+  },
+  {
+   "id": "DK-2",
+   "date": "2026-12-05",
+   "scope": "record",
+   "status": "ruled (R-38, sixth batch 6A and 7A): applies to every raised Haze and Stone in dark; built",
+   "meridian": "10A",
+   "question": "fifth batch, question 10",
+   "set": {
+    "darkRaised": {
+     "value": {
+      "status": "proposal (DK-2): raised Haze and raised Stone in dark mode. Drawn beside today’s; not applied.",
+      "board": "Dark raised study",
+      "palettes": [
+       "prism",
+       "ember",
+       "graphite",
+       "fog"
+      ],
+      "rows": [
+       "today",
+       "proposed"
+      ],
+      "finding": "Raised Haze and raised Stone (R-5, R-24, R-27) in dark mode: the light along the top edge is plain white at 26%, and the two base shadows beneath are the palette’s shade colour at 25% and 27.5%, lighter than the dark ground. The main shade (near-black at 80%) and the two palette lights already follow the dark rule.",
+      "base": "content",
+      "inner": {
+       "keep": []
+      },
+      "rim": {
+       "role": "decorative",
+       "toward": "white",
+       "amount": 0.25,
+       "from": "the dark rule’s lit colour, as R-29 and R-34 use it; the alpha stays 26%"
+      },
+      "pressedContact": "The pressed state’s contact shadow is the float level’s first shadow, scaled down. R-34 changed that level, so the contact shadow is now near-black wherever a shell is pressed or open. The Dark edge study’s pressed cells show it beside core’s."
+     },
+     "core": "none: raised Haze is the baseline’s (R-5, R-24). Its dark base shadows are core’s content level at half strength; the rim light is core’s rim colour.",
+     "why": "Meridian chose 10A: bring both in line with the dark rule, each drawn beside today’s and shown before it goes in."
+    }
+   },
+   "ruled": {
+    "by": "R-38",
+    "date": "2026-12-06",
+    "statusAsWritten": "proposal, drawn for Meridian’s review beside today’s on the Dark Mode Study page (fifth batch 10A: “draw each beside today’s and show before it goes in”). No other board uses it.",
+    "note": "status brought up to date on 8 December 2026 (HO-1); the entry’s words and values are unchanged"
+   }
+  },
+  {
+   "id": "SP-1",
+   "date": "2026-12-05",
+   "scope": "record",
+   "status": "ruled (R-41, R-46): floors by density, built as measured; the field rim is R-50",
+   "meridian": "Please don’t be afraid of adding some light padding between and inside of elements. (This issue isn’t everywhere, but where it is present it is very noticeable to the human eye and creates visual inconsistency outside of what Prismata allows) Components, elements, and the sub-elements inside of them (like text, icons, and indicators) have a habit of being right up against each other in ways that harm contrast, make them stuck inside corners of components, elements, sections, and sometimes even pages (as we saw with earlier versions of Prismata and even Crystal). Prismata should have a comprehensive spacing guide and list of spacing requirements that prevent this from ever happening (even with configuration from individual developers once Prismata’s component libraries are fully built).",
+   "question": "Meridian’s note with the fifth batch’s answers",
+   "set": {
+    "spacingProposal": {
+     "value": {
+      "status": "proposal (SP-1): spacing floors, a guide and a check. Measured from the file by tools/audit-spacing.mjs; nothing is re-spaced yet.",
+      "board": "Spacing guide",
+      "scale": "Every floor is a step of core’s spacing scale (4, 8, 12, 16, 24, 32, 48), except the 2pt for a mark in its own well.",
+      "floors": {
+       "textEdge": 12,
+       "textLine": 8,
+       "edge": 8,
+       "corner": 4,
+       "gap": 8,
+       "nest": 8,
+       "beside": 8,
+       "mark": 2
+      },
+      "compact": {
+       "under": 44,
+       "floors": {
+        "textEdge": 8,
+        "textLine": 4,
+        "edge": 4,
+        "corner": 4,
+        "gap": 4,
+        "nest": 4,
+        "beside": 4,
+        "mark": 2
+       },
+       "rule": "A control shorter than the 44pt touch target (a chip, a small button, a switch) takes each floor one step down the scale, and never under 4pt."
+      },
+      "rules": [
+       {
+        "id": "S-1",
+        "key": "textEdge",
+        "title": "Text and the side edges",
+        "rule": "Text starts and ends at least 12pt from the side edges of the surface it sits on."
+       },
+       {
+        "id": "S-2",
+        "key": "textLine",
+        "title": "Text and the top and bottom",
+        "rule": "The capital letters sit at least 8pt from the top and bottom edges of their surface."
+       },
+       {
+        "id": "S-3",
+        "key": "edge",
+        "title": "Icons and indicators",
+        "rule": "An icon or an indicator sits at least 8pt from every edge of its surface."
+       },
+       {
+        "id": "S-4",
+        "key": "corner",
+        "title": "Nothing in a corner",
+        "rule": "No text, icon or indicator comes within 4pt of a surface’s corner curve: the rounder the corner, the further in its content starts."
+       },
+       {
+        "id": "S-5",
+        "key": "gap",
+        "title": "Neighbours",
+        "rule": "An icon, an indicator and a label that sit side by side are at least 8pt apart."
+       },
+       {
+        "id": "S-6",
+        "key": "nest",
+        "title": "A surface inside a surface",
+        "rule": "A row, a well or a reading fill is inset at least 8pt from every edge of the surface that holds it."
+       },
+       {
+        "id": "S-7",
+        "key": "beside",
+        "title": "Surfaces side by side",
+        "rule": "Two rows, wells or fills inside one surface are at least 8pt apart."
+       },
+       {
+        "id": "S-8",
+        "key": "mark",
+        "title": "A mark in its own well",
+        "rule": "A thumb, a tick or a ring made to fill its well keeps at least 2pt from the well’s edge."
+       }
+      ],
+      "requirements": [
+       {
+        "id": "S-9",
+        "rule": "The floors are minimums. A component may give more room; never less."
+       },
+       {
+        "id": "S-10",
+        "rule": "A developer’s settings (density, size, padding) can add room. A library raises any value under a floor to the floor, and says so in a development build."
+       },
+       {
+        "id": "S-11",
+        "rule": "The floors hold at every density and every size of a component. When text is enlarged for accessibility, the floors grow with it."
+       },
+       {
+        "id": "S-12",
+        "rule": "Content keeps core’s gutter from the edge of a page or a section (18pt, 26pt or 44pt by width), and never sits against it."
+       },
+       {
+        "id": "S-13",
+        "rule": "Each library ships a check that measures these as the baseline’s does (tools/audit-spacing.mjs), and its build fails under a floor."
+       }
+      ],
+      "examples": [
+       {
+        "component": "Date picker",
+        "what": "the month heading, in the panel’s corner",
+        "key": "corner",
+        "today": -0.1,
+        "also": "the date-range, month and year pickers and the digital clock"
+       },
+       {
+        "component": "Command palette",
+        "what": "the search well against the panel’s edge",
+        "key": "nest",
+        "today": 0,
+        "also": ""
+       },
+       {
+        "component": "Text input",
+        "what": "the well inside its shell",
+        "key": "nest",
+        "today": 6,
+        "also": "every field and select: 199 cells"
+       },
+       {
+        "component": "Tree view",
+        "what": "rows against each other",
+        "key": "beside",
+        "today": 4,
+        "also": "transfer, tags input, multi-select"
+       },
+       {
+        "component": "Toast",
+        "what": "the reading fill beside its button",
+        "key": "beside",
+        "today": 6,
+        "also": "alert; calendar days; bottom navigation"
+       },
+       {
+        "component": "Switch",
+        "what": "the thumb in its track",
+        "key": "mark",
+        "today": 1,
+        "also": ""
+       }
+      ],
+      "measured": "record/measurements/2026-12-05-spacing.json",
+      "alternative": "Surfaces at 6pt instead of 8pt (S-6, S-7): keeps today’s field wells and calendar days as they are, and still moves the 4pt and 0pt cases."
+     },
+     "core": "core gives a spacing scale and component sizes (a 44pt target, a 32pt chip, a 44 by 28 switch); it gives no minimum distances between an element and its surface",
+     "why": "Meridian asked for a comprehensive spacing guide and a list of requirements that hold even under a developer’s configuration."
+    }
+   },
+   "ruled": {
+    "by": "R-41, R-46, R-50",
+    "date": "2026-12-06",
+    "statusAsWritten": "proposal, drawn for Meridian’s review on the Spacing Guide page. No component is re-spaced until the floors are ruled.",
+    "note": "status brought up to date on 8 December 2026 (HO-1); the entry’s words and values are unchanged"
+   }
+  },
+  {
+   "id": "M-6",
+   "date": "2026-12-05",
+   "scope": "record",
+   "status": "ruled (R-42, R-45): option C; the ruled motion boards were drawn at batch 8. The timing study board is not in the folder",
+   "meridian": "1B: The movements should be longer and more pronounced. There was a smoothness that we insisted on with earlier versions of Prismata that appeared to be translated as speed, and now most of the animations are far passed “snappy” into “too quick to register” and it’s very unpleasant. There should be a balance between smoothness, snappiness, material expression, and the conveyed intention of the animation itself.",
+   "question": "fifth batch, question 1",
+   "set": {
+    "motionProposal": {
+     "value": {
+      "status": "proposal (M-6): longer, more pronounced movements. Not rolled out to any recipe.",
+      "board": "Motion timing study",
+      "finding": "Core’s small timings (press 120ms, state 213ms, spatial 293ms, exit 160ms) are its first values (90, 160, 220 and 120ms) slowed by a quarter (core docs/motion.md: “Small interaction tokens keep the earlier 25% speed reduction”). The recipes for controls run 300 to 700ms and move 2 to 5.5% of the control’s size: a press is at its deepest 107ms in and gone by 213ms.",
+      "rules": [
+       {
+        "id": "T-1",
+        "title": "Starts at once",
+        "rule": "The movement begins with the touch or click, and the action itself never waits for it."
+       },
+       {
+        "id": "T-2",
+        "title": "Long enough to see",
+        "rule": "No stretch between two keyframes is shorter than 160ms, so the deepest point of a press comes 160ms in, not 107ms.",
+        "floorMs": 160
+       },
+       {
+        "id": "T-3",
+        "title": "Deep enough to see",
+        "rule": "A squash or bulge on a control reaches at least 4% of its size, a press at least 8%, and none grows past 12% unless it is already deeper today.",
+        "floor": 0.04,
+        "pressFloor": 0.08,
+        "ceiling": 0.12
+       },
+       {
+        "id": "T-4",
+        "title": "Leaving is quicker than arriving",
+        "rule": "A departure takes between two thirds and four fifths of its arrival.",
+        "from": 0.6667,
+        "to": 0.8
+       },
+       {
+        "id": "T-5",
+        "title": "Length follows intention",
+        "rule": "A touch is answered soonest, an arrival takes longer and a material composition the longest. A passive swell such as hover may be slow, because nothing waits on it."
+       }
+      ],
+      "classes": {
+       "touch": {
+        "name": "Answers to a touch",
+        "length": 1.5,
+        "amount": 1.6,
+        "why": "the ones that are over before they register"
+       },
+       "passive": {
+        "name": "Passive swells",
+        "length": 1.25,
+        "amount": 1.6,
+        "ids": [
+         "hover",
+         "field-focus",
+         "field-valid",
+         "hint-in",
+         "attention"
+        ],
+        "why": "already 500 to 700ms; they need depth more than length"
+       },
+       "arrival": {
+        "name": "Arrivals",
+        "length": 1.25,
+        "amount": 1.6,
+        "why": "longer and deeper, but a menu must not feel late"
+       },
+       "departure": {
+        "name": "Departures",
+        "length": 1.25,
+        "amount": 1.3,
+        "why": "kept quicker than their arrivals (T-4)"
+       },
+       "held": {
+        "name": "Compositions and loops",
+        "length": 1,
+        "amount": 1,
+        "why": "already 1.2 to 1.9 seconds"
+       }
+      },
+      "amountApplies": "The amount deepens squash and bulge (keeping the volume: one side grows as the other shrinks), tilts and the overshoot past the resting place. It does not change a travel that is a real distance (a switch thumb’s track, a drawer’s width) or a clip reveal.",
+      "awaitingRedesign": {
+       "ids": [
+        "icon-turn",
+        "page-in",
+        "page-out",
+        "media-in",
+        "carousel-next",
+        "carousel-previous",
+        "drag-pickup",
+        "frost-unfold",
+        "haze-tide",
+        "stone-contour",
+        "mark-in"
+       ],
+       "why": "These eleven use a scale the 4 December ruling counts against (every scale counts, D-43). They are lengthened here, but their movement waits for that redesign."
+      },
+      "options": {
+       "A": {
+        "name": "By intention",
+        "by": "classes"
+       },
+       "B": {
+        "name": "A little",
+        "length": 1.25,
+        "amount": 1.3
+       },
+       "C": {
+        "name": "A lot",
+        "length": 2,
+        "amount": 2
+       }
+      },
+      "tokens": {
+       "press": [
+        120,
+        180
+       ],
+       "state": [
+        213.33,
+        320
+       ],
+       "spatial": [
+        293.33,
+        440
+       ],
+       "exit": [
+        160,
+        240
+       ]
+      },
+      "samples": [
+       "press",
+       "hover",
+       "selection",
+       "switch-on",
+       "menu-in",
+       "menu-out",
+       "toast-in",
+       "toast-out",
+       "drawer-in"
+      ],
+      "ptPerMs": 0.4
+     },
+     "core": "core 3.2.2: tokens.js motion and the 60 recipes’ durations and keyframes",
+     "why": "Meridian, 1B: the movements should be longer and more pronounced; a balance of smoothness, snappiness, material expression and the animation’s intention."
+    }
+   },
+   "ruled": {
+    "by": "R-42, R-45",
+    "date": "2026-12-06",
+    "statusAsWritten": "proposal, drawn for Meridian’s review on the Motion timing study board and shown moving in the preview (fifth batch 1B, 6A). No recipe is changed until Meridian has chosen the timings and approved the plan.",
+    "note": "status brought up to date on 8 December 2026 (HO-1); the entry’s words and values are unchanged"
+   }
+  },
+  {
+   "id": "R-38",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "ruled: Meridian, sixth batch 6A and 7A. DK-2 applies to every raised Haze and Stone in dark; the pressed contact shadow stays as built with R-34.",
+   "meridian": "6A · 7A",
+   "question": "sixth batch (questions/2026-12-05-sixth-batch.md), questions 6 and 7",
+   "set": {
+    "darkRaised": {
+     "value": {
+      "status": "ruled (R-38): raised Haze and raised Stone in dark, everywhere. The study board stays as the record of what changed: its upper row is how they were before.",
+      "ruled": "R-38",
+      "pressedContact": "Kept as built (7A): the pressed contact shadow is near-black, made from R-34’s float level."
+     },
+     "core": "hazeRaised in dark: a white top light and base shadows in the palette’s shade colour",
+     "why": "Meridian, sixth batch 6A: adopt it everywhere."
+    }
+   }
+  },
+  {
+   "id": "R-39",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "ruled: Meridian, sixth batch 18A and 23A. The third batch’s values are approved (R-29 dark Content, R-30 one signal set, R-31 the tint); the tint in dark is raised to 100%.",
+   "meridian": "18A · 23A",
+   "question": "sixth batch (questions/2026-12-05-sixth-batch.md), questions 18 and 23 (fourth batch 1 and 14)",
+   "set": {
+    "selectedTint.alpha": {
+     "value": {
+      "light": 0.85,
+      "dark": 1
+     },
+     "core": "core fills a selected control with its primary colour (R-31 departs from it)",
+     "why": "Meridian, 23A: the dark tint was faint in every palette (0.056 to 0.068 against 0.11 to 0.14 in light)."
+    },
+    "thirdBatchValues": {
+     "value": {
+      "status": "approved (R-39, 18A)",
+      "items": [
+       "R-29: dark Content slightly raised",
+       "R-30: one signal set for every palette, each ink at least 5:1",
+       "R-31: the tint, 85% in light; dark raised to 100% by 23A"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "R-40",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "ruled: Meridian, sixth batch 19A to 22A (the fourth batch’s questions 3, 6, 8 and 9). Batch 4 may start.",
+   "meridian": "19A · 20A · 21A · 22A",
+   "question": "sixth batch (questions/2026-12-05-sixth-batch.md), questions 19 to 22",
+   "set": {
+    "batch2Ruled": {
+     "value": {
+      "fifteenStatesMoved": "approved, all fifteen (19A)",
+      "tintOverPrimaryFill": "R-31’s tint everywhere, over core’s primary fill (20A): a departure from core for the checked checkbox, selected chip, selected segment and selected day",
+      "restingWellReach": "as drawn (21A): tracks, colour fields, the knob’s groove and the drop zone",
+      "nesting": "all four approved (22A): fieldset on Frost, tags beside the well, month and year cells on a Resin band, the toolbar on the shell’s band",
+      "stillOpen": "fourth batch 2, 4, 5, 7, 10, 11, 13: put again in the seventh batch"
+     }
+    }
+   }
+  },
+  {
+   "id": "R-41",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "ruled: Meridian, sixth batch 3 and 4A. Floors by density: compact keeps the floors as drawn; comfortable (core’s default, and what the baseline is drawn at) doubles them. The five requirements hold. Pages are re-spaced when their batch is next redrawn (5B).",
+   "meridian": "3: Keep the current spacing floor for Comfortable as the standard for Compact. For Comfortable, double the current spacing floor across the board. · 4A · 5B",
+   "question": "sixth batch (questions/2026-12-05-sixth-batch.md), questions 3 to 5",
+   "set": {
+    "spacingProposal": {
+     "value": {
+      "status": "ruled (R-41): spacing floors for both densities, with five requirements. The baseline is drawn at comfortable. Pages are re-spaced when their batch is next redrawn (5B); tools/audit-spacing.mjs measures them.",
+      "ruled": "R-41",
+      "reading": "“Comfortable” and “Compact” are core’s two densities (core/assets/core/preferences.js); comfortable is the default. Our reading, stated in REVIEW.md for correction.",
+      "floors": {
+       "textEdge": 24,
+       "textLine": 16,
+       "edge": 16,
+       "corner": 8,
+       "gap": 16,
+       "nest": 16,
+       "beside": 16,
+       "mark": 4
+      },
+      "compact": {
+       "under": 44,
+       "floors": {
+        "textEdge": 16,
+        "textLine": 8,
+        "edge": 8,
+        "corner": 8,
+        "gap": 8,
+        "nest": 8,
+        "beside": 8,
+        "mark": 4
+       },
+       "rule": "Small controls (shorter than the 44pt touch target: a chip, a small button, a switch) take the smaller value written with each rule."
+      },
+      "densities": {
+       "comfortable": {
+        "floors": {
+         "textEdge": 24,
+         "textLine": 16,
+         "edge": 16,
+         "corner": 8,
+         "gap": 16,
+         "nest": 16,
+         "beside": 16,
+         "mark": 4
+        },
+        "small": {
+         "textEdge": 16,
+         "textLine": 8,
+         "edge": 8,
+         "corner": 8,
+         "gap": 8,
+         "nest": 8,
+         "beside": 8,
+         "mark": 4
+        }
+       },
+       "compact": {
+        "floors": {
+         "textEdge": 12,
+         "textLine": 8,
+         "edge": 8,
+         "corner": 4,
+         "gap": 8,
+         "nest": 8,
+         "beside": 8,
+         "mark": 2
+        },
+        "small": {
+         "textEdge": 8,
+         "textLine": 4,
+         "edge": 4,
+         "corner": 4,
+         "gap": 4,
+         "nest": 4,
+         "beside": 4,
+         "mark": 2
+        }
+       }
+      },
+      "scale": "Every floor is a step of core’s spacing scale (4, 8, 12, 16, 24, 32, 48), and the compact density’s are half of these (its 2pt mark in a well is the one value off the scale).",
+      "rules": [
+       {
+        "id": "S-1",
+        "key": "textEdge",
+        "title": "Text and the side edges",
+        "rule": "Text starts and ends at least 24pt from the side edges of the surface it sits on."
+       },
+       {
+        "id": "S-2",
+        "key": "textLine",
+        "title": "Text and the top and bottom",
+        "rule": "The capital letters sit at least 16pt from the top and bottom edges of their surface."
+       },
+       {
+        "id": "S-3",
+        "key": "edge",
+        "title": "Icons and indicators",
+        "rule": "An icon or an indicator sits at least 16pt from every edge of its surface."
+       },
+       {
+        "id": "S-4",
+        "key": "corner",
+        "title": "Nothing in a corner",
+        "rule": "No text, icon or indicator comes within 8pt of a surface’s corner curve: the rounder the corner, the further in its content starts."
+       },
+       {
+        "id": "S-5",
+        "key": "gap",
+        "title": "Neighbours",
+        "rule": "An icon, an indicator and a label that sit side by side are at least 16pt apart."
+       },
+       {
+        "id": "S-6",
+        "key": "nest",
+        "title": "A surface inside a surface",
+        "rule": "A row, a well or a reading fill is inset at least 16pt from every edge of the surface that holds it."
+       },
+       {
+        "id": "S-7",
+        "key": "beside",
+        "title": "Surfaces side by side",
+        "rule": "Two rows, wells or fills inside one surface are at least 16pt apart."
+       },
+       {
+        "id": "S-8",
+        "key": "mark",
+        "title": "A mark in its own well",
+        "rule": "A thumb, a tick or a ring made to fill its well keeps at least 4pt from the well’s edge."
+       }
+      ],
+      "requirements": [
+       {
+        "id": "S-9",
+        "rule": "The floors are minimums. A component may give more room; never less."
+       },
+       {
+        "id": "S-10",
+        "rule": "A developer’s settings (density, size, padding) can add room. A library raises any value under a floor to the floor, and says so in a development build."
+       },
+       {
+        "id": "S-11",
+        "rule": "Each density has its own floors: comfortable (the default) these, compact half of them. They hold at every size of a component, and when text is enlarged for accessibility they grow with it."
+       },
+       {
+        "id": "S-12",
+        "rule": "Content keeps core’s gutter from the edge of a page or a section (18pt, 26pt or 44pt by width), and never sits against it."
+       },
+       {
+        "id": "S-13",
+        "rule": "Each library ships a check that measures these as the baseline’s does (tools/audit-spacing.mjs), and its build fails under a floor."
+       }
+      ],
+      "measuredAtRuling": {
+       "file": "v46",
+       "measures": 3083,
+       "underAsProposed": 451,
+       "underComfortable": 1484,
+       "byMeasure": "record/measurements/2026-12-06-spacing-comfortable.json"
+      }
+     },
+     "core": "core has no spacing floors; its density preference is comfortable or compact",
+     "why": "Meridian, sixth batch 3."
+    }
+   }
+  },
+  {
+   "id": "R-42",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "ruled: Meridian, sixth batch 1C and 2A. Every movement twice as long and twice as deep, as option C was computed and shown (compositions and loops keep their length); the motion plan is approved. What the check enforces where C breaks T-3 and T-4 is asked in the seventh batch.",
+   "meridian": "1C · 2A",
+   "question": "sixth batch (questions/2026-12-05-sixth-batch.md), questions 1 and 2",
+   "set": {
+    "motionProposal": {
+     "value": {
+      "status": "ruled (R-42): option C. Not yet rolled out to any recipe: the plan’s steps 1 to 3 do that.",
+      "chosen": "C",
+      "ruled": "R-42",
+      "plan": "plan/2026-12-05-neumorphic-motion-plan.md, approved 6 December (2A)",
+      "breaks": {
+       "T-4": "seven departures: hint-out, view-push-out, tooltip-out and accordion-out as long as their arrival; check-off at 0.88 of it; menu-out and popover-out at 0.61 of it",
+       "T-3": "copy-confirm reaches 12.7%, past the 12% ceiling (6.3% today)",
+       "note": "asked in the seventh batch, question 6"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "R-43",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "ruled and directed: Meridian, sixth batch 8A, 9A to 17A.",
+   "meridian": "8A · 9A · 10A · 11A · 12A · 13A · 14A · 15A · 16A · 17A",
+   "question": "sixth batch (questions/2026-12-05-sixth-batch.md), questions 8 to 17",
+   "set": {
+    "sixthBatchDirections": {
+     "value": {
+      "passiveRaise": "8A: our reading of “raised” is right; timeline, checklist, onboarding tour and progress steps get the completed-raised in their batches, shown for Meridian’s word",
+      "darkProposals": "9A, 10A, 11A, 13A, 14A: drawn beside today’s (Dark proposals study); 12A: the warm resting well’s glow is kept",
+      "scope": "15A: “all of dark mode” is the baseline; core, the libraries and the docs follow at the realignment",
+      "olderPictures": "16A: the 55 older review pictures are deleted",
+      "atmosphere": "17A: colour atmosphere below 100% is designed after batch 8, before the realignment"
+     }
+    }
+   }
+  },
+  {
+   "id": "DK-3",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "ruled (R-44, seventh batch 1A to 5A): the five changes are in the base parts; built",
+   "meridian": "9A · 10A · 11A · 13A · 14A",
+   "question": "sixth batch, questions 9 to 14; picked in the seventh batch",
+   "set": {
+    "darkProposals": {
+     "value": {
+      "status": "proposal (DK-3): drawn beside today’s on the Dark Mode Study page; not applied.",
+      "board": "Dark proposals study",
+      "q9": {
+       "title": "Hover and selected in Graphite and Fog",
+       "palettes": [
+        "graphite",
+        "fog",
+        "prism"
+       ],
+       "boost": 1.6,
+       "what": "the shell’s and face’s light and shade layers at 1.6 times their strength, so a bulge and a dip are told apart by more than the direction of the light; drawn with the tint at 100% (23A)"
+      },
+      "q10": {
+       "title": "Room for shade on quiet and danger buttons",
+       "palettes": [
+        "ion",
+        "cobalt",
+        "prism"
+       ],
+       "lift": {
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "alpha": 0.07
+       },
+       "what": "a white wash at 7% over the resting face, so a hover’s shade has somewhere darker to go"
+      },
+      "q14": {
+       "title": "A danger button keeps its red on hover",
+       "palettes": [
+        "ion",
+        "cobalt",
+        "prism"
+       ],
+       "rim": "danger-ink",
+       "what": "the red boundary drawn over the hover’s inner lights, 1pt inside the shell"
+      },
+      "q11": {
+       "title": "Resin’s inner rim lights in the palette’s light",
+       "palettes": [
+        "prism",
+        "ember",
+        "ion",
+        "graphite"
+       ],
+       "lit": {
+        "role": "decorative",
+        "toward": "white",
+        "amount": 0.25
+       },
+       "what": "the two white inner lights take the palette’s light (the colour DK-2 gives raised Haze), at the same strength"
+      },
+      "q13": {
+       "title": "A stronger skeleton, its sweep checked in every palette",
+       "palettes": [
+        "prism",
+        "fuchsia",
+        "ember",
+        "ion",
+        "harbor",
+        "cobalt",
+        "graphite",
+        "fog"
+       ],
+       "bone": {
+        "role": "text",
+        "amount": 0.12
+       },
+       "sweep": [
+        [
+         0,
+         "decorative",
+         0
+        ],
+        [
+         0.3,
+         "decorative",
+         0.22
+        ],
+        [
+         0.5,
+         "glow",
+         0.3
+        ],
+        [
+         0.7,
+         "decorative",
+         0.22
+        ],
+        [
+         1,
+         "decorative",
+         0
+        ]
+       ],
+       "what": "the bone mixed 12% toward the text colour; the sweep in the palette’s light and glow only (its companion colour, olive in Ion, made it read brown)"
+      }
+     }
+    }
+   },
+   "ruled": {
+    "by": "R-44",
+    "date": "2026-12-06",
+    "statusAsWritten": "proposal: five dark-mode changes drawn beside today’s (sixth batch 9A, 10A, 11A, 13A, 14A), for Meridian’s pick in the seventh batch. Only the study boards draw them.",
+    "note": "status brought up to date on 8 December 2026 (HO-1); the entry’s words and values are unchanged"
+   }
+  },
+  {
+   "id": "R-44",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "ruled: Meridian, seventh batch 1A to 5A. The Dark proposals study's five changes go into the base parts, each within the limits its answer names. The study stays as the record of what changed (its upper row is how it was before).",
+   "meridian": "All recommended",
+   "question": "seventh batch (questions/2026-12-06-seventh-batch.md), questions 1 to 5",
+   "set": {
+    "darkProposals.status": {
+     "value": "ruled (R-44, seventh batch 1A to 5A): built into the base parts. The study board keeps before above the ruled look."
+    },
+    "darkProposals.ruled": {
+     "value": {
+      "id": "R-44",
+      "q9": {
+       "answer": "1A",
+       "mode": "dark",
+       "palettes": [
+        "graphite",
+        "fog"
+       ],
+       "boost": 1.6,
+       "families": [
+        "convex",
+        "dipped",
+        "selected"
+       ],
+       "buttonStates": [
+        "hover",
+        "pressed"
+       ],
+       "what": "the shell's and face's light and shade layers at 1.6 times their strength, in Graphite and Fog only"
+      },
+      "q10": {
+       "answer": "2A",
+       "mode": "dark",
+       "variants": [
+        "quiet",
+        "danger"
+       ],
+       "lift": {
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "alpha": 0.07
+       },
+       "what": "a white wash at 7% over the face of quiet and danger buttons, every palette"
+      },
+      "q14": {
+       "answer": "3A",
+       "mode": "dark",
+       "variant": "danger",
+       "state": "hover",
+       "rim": "danger-ink",
+       "what": "the red boundary drawn over the hover's inner lights, every palette; light is unchanged",
+       "departure": "core lets the hover's coloured inner lights cover the danger boundary"
+      },
+      "q11": {
+       "answer": "4A",
+       "mode": "dark",
+       "lit": {
+        "role": "decorative",
+        "toward": "white",
+        "amount": 0.25
+       },
+       "what": "Resin's two inner lights take the palette's light, every palette; Graphite's light is grey by design"
+      },
+      "q13": {
+       "answer": "5A",
+       "mode": "dark",
+       "bone": {
+        "role": "text",
+        "amount": 0.12
+       },
+       "sweep": [
+        [
+         0,
+         "decorative",
+         0
+        ],
+        [
+         0.3,
+         "decorative",
+         0.22
+        ],
+        [
+         0.5,
+         "glow",
+         0.3
+        ],
+        [
+         0.7,
+         "decorative",
+         0.22
+        ],
+        [
+         1,
+         "decorative",
+         0
+        ]
+       ],
+       "what": "the bone 12% toward the text colour; the sweep in the palette's light and glow only"
+      }
+     },
+     "core": "core draws none of these: dark buttons, Resin and skeletons as core states them",
+     "why": "Meridian, seventh batch 1A to 5A."
+    }
+   }
+  },
+  {
+   "id": "R-45",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "ruled: Meridian, seventh batch 6A to 9A. Option C with 6A's rule for departures and the 12% ceiling; compositions and loops keep their length; no stop; the added recipes are drawn and shown at batch 8.",
+   "meridian": "All recommended",
+   "question": "seventh batch (questions/2026-12-06-seventh-batch.md), questions 6 to 9",
+   "set": {
+    "motionProposal.ruled": {
+     "value": {
+      "id": "R-45",
+      "option": "C",
+      "T-4": {
+       "answer": "6A",
+       "from": 0.6666666666666666,
+       "to": 1,
+       "rule": "a departure is never longer than its arrival, nor quicker than two thirds of it",
+       "round": "up, to the whole millisecond, so it is never quicker"
+      },
+      "T-3": {
+       "answer": "6A",
+       "rule": "no squash past the 12% ceiling unless core's own is already deeper: copy-confirm stops at 12%"
+      },
+      "held": {
+       "answer": "7A",
+       "rule": "compositions and loops keep their length"
+      },
+      "stop": {
+       "answer": "8A",
+       "rule": "no stop: every motion board is redrawn at ×2 with today's row beside it, seen at batch 8; the moving preview follows"
+      },
+      "added": {
+       "answer": "9A",
+       "rule": "added recipes are checked like core's and shown at batch 8, where any can be dropped",
+       "ids": [
+        "release",
+        "hover-out",
+        "raise-complete",
+        "dialog-in",
+        "dialog-out",
+        "popover-reposition",
+        "window-resize"
+       ]
+      }
+     },
+     "core": "core's 60 recipes at their own durations and depths",
+     "why": "Meridian, seventh batch 6A to 9A."
+    }
+   }
+  },
+  {
+   "id": "R-46",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "ruled: Meridian, seventh batch 10A and 11A. The reading of R-41 is right; built as measured. A compact sheet on the Spacing Guide.",
+   "meridian": "All recommended",
+   "question": "seventh batch (questions/2026-12-06-seventh-batch.md), questions 10 and 11",
+   "set": {
+    "spacingProposal.applied": {
+     "value": {
+      "id": "R-46",
+      "reading": "10A: comfortable doubles the floors; compact keeps them; small controls take the smaller value written with each rule; a component's own parts take the floors too (fields grow from 56 to 76pt)",
+      "compactSheet": {
+       "answer": "11A",
+       "parts": [
+        "button",
+        "field",
+        "chip",
+        "row",
+        "navigation entry",
+        "card"
+       ],
+       "where": "Spacing Guide, both densities side by side; component pages stay at comfortable"
+      },
+      "respacing": "batches 4 to 7 are drawn to the comfortable floors; batches 1 to 3 are re-spaced at batch 8 (5B)"
+     },
+     "why": "Meridian, seventh batch 10A and 11A."
+    }
+   }
+  },
+  {
+   "id": "R-47",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "ruled: Meridian, seventh batch 12A (the object of the 5B deletion rule). v1 to v45 were moved to the Trash on 6 December.",
+   "meridian": "All recommended",
+   "question": "seventh batch (questions/2026-12-06-seventh-batch.md), question 12",
+   "set": {
+    "exportsRule": {
+     "value": {
+      "id": "R-47",
+      "rule": "keep the latest two exports; each older one is deleted once the next has been reviewed (5B, 12A)",
+      "done": "v1 to v45 (5.0 GB) moved to ~/.Trash/prismata-exports-v1-v45-12A-2026-12-06, for Meridian to empty",
+      "lost": "the v29, v36 and v44 overlay-contrast measurements keep their numbers; their source pictures went with the exports"
+     }
+    }
+   }
+  },
+  {
+   "id": "R-48",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "ruled: Meridian, seventh batch 13A to 19A (the fourth batch's open questions).",
+   "meridian": "All recommended",
+   "question": "seventh batch (questions/2026-12-06-seventh-batch.md), questions 13 to 19",
+   "set": {
+    "batch2Ruled.seventh": {
+     "value": {
+      "actions": "13A: the Actions page approved as drawn",
+      "readOnly": "14A: a flat well with the value at full ink (as drawn)",
+      "tintBeyond": "15A: the tint beyond R-31's list as drawn (indeterminate checkbox, range start day)",
+      "swatches": "16A: dip and core's selection ring, no tint (as drawn)",
+      "openDrawn": "17A: open controls drawn with what they opened (as drawn)",
+      "partWay": "18A: part-way frames on Controls and Forms motion when it is redrawn at ×2",
+      "pressed": {
+       "answer": "19A",
+       "ids": [
+        "button-group",
+        "copy-button",
+        "rating",
+        "file-input"
+       ],
+       "rule": "a dipped pressed state, added to core's states at the realignment",
+       "departure": "core names no pressed state for these four"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "R-49",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "ruled: Meridian, seventh batch 20A to 23A. Batches 4 to 8 run straight through with one review at batch 8.",
+   "meridian": "All recommended",
+   "question": "seventh batch (questions/2026-12-06-seventh-batch.md), questions 20 to 23",
+   "set": {
+    "buildProcess": {
+     "value": {
+      "id": "R-49",
+      "batches": "20A: straight through, including the D-43 recipes; every call no ruling settles is listed as Claude's call with its precedent (plan/2026-12-06-batches-4-to-8-ledger.md); the dark close look every batch; one review at batch 8, where Meridian approves or names changes, built without a new batch",
+      "passiveRaise": "21A: timeline, the checklist, the onboarding tour and progress steps drawn in their batch beside today's; word at batch 8",
+      "after": "22A: colour atmosphere (17A) and the move into core (B-14) each start a new phase after approval",
+      "more": "23A: nothing more"
+     }
+    }
+   }
+  },
+  {
+   "id": "R-50",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "ruled: Meridian, the batch 8 review. The rim of the Text fields and Selects components is 4pt narrower; the text's distance from the innermost rim is unchanged.",
+   "meridian": "Drop the spacing of specifically the rim of text input and select components (while leaving the spacing between text and the innermost rim unchanged) by 4pt (do not touch Files and Forms, Sliders and Dials, Pickers, and Choices) and then it's perfect",
+   "question": "batch 8 review (REVIEW.md, 2026-12-06, v48)",
+   "set": {
+    "spacingProposal.fieldRim": {
+     "value": {
+      "id": "R-50",
+      "drop": 4,
+      "groups": [
+       "Text fields",
+       "Selects"
+      ],
+      "ids": [
+       "text-input",
+       "textarea",
+       "number-input",
+       "password-input",
+       "search-input",
+       "mask-input",
+       "json-input",
+       "pin-input",
+       "tags-input",
+       "token-field",
+       "color-input",
+       "date-input",
+       "time-input",
+       "rich-text-surface",
+       "mentions",
+       "select",
+       "native-select",
+       "combobox",
+       "autocomplete",
+       "multi-select",
+       "cascader",
+       "transfer",
+       "address-form",
+       "coupon-input",
+       "sort-select"
+      ],
+      "commerce": {
+       "meridian": "Yes",
+       "question": "Should the commerce address, coupon and sort fields get the 12pt rim too?",
+       "ids": [
+        "address-form",
+        "coupon-input",
+        "sort-select"
+       ],
+       "note": "they draw their own shells; the coupon's Apply button sits in the rim beside the well, 12pt inside too"
+      },
+      "parts": [
+       "Field"
+      ],
+      "partsWhy": "the states sheet's Field cell is drawn as batch 2's text input (ledger call 69) and follows it",
+      "rule": "the shell's inner surfaces (the well, tags, a transfer's rows) sit the nest floor less 4pt inside it (12pt comfortable, 4pt compact); text keeps its distance from the well (textEdge); the well keeps its height, so the field is 8pt shorter",
+      "untouched": "Files and forms, Sliders and dials, Pickers (the date-time picker included, though it is drawn as a field) and Choices keep the full nest floor; so do popovers"
+     },
+     "why": "Meridian, batch 8 review."
+    }
+   }
+  },
+  {
+   "id": "R-51",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "ruled: Meridian, the batch 8 review's open questions, all recommended. With R-50 built, batch 8 is approved on Meridian's words (\"and then it's perfect\").",
+   "meridian": "All recommended for the open questions",
+   "question": "batch 8 review (REVIEW.md, 2026-12-06): the dark depth reading, 21A, MA-1, the 65 older pictures, the two Trash folders",
+   "set": {
+    "batch8Ruled": {
+     "value": {
+      "id": "R-51",
+      "depth": "1a: dark depth kept as drawn; the 27 readings tools/read-depth-palettes.mjs flags (19 more than twice as strong in dark, 8 where light reads about 0, none reversed) are the ruled baseline: a platform reproduces them, it does not correct them (exports/review/depth-reading-palettes.txt)",
+      "passiveRaise": "2a: the timeline, the checked prose list, the completed onboarding block and the completed checkout steps are raised for passive completion, as drawn (21A); R-35's stepper is no longer the only one",
+      "motionAdded": "3a: every MA-1 recipe kept (a release of its own, a hover leaving, a passive raise, dialog open and close, a popover repositioned, a floating window resizing); new to core",
+      "olderPictures": "4a: the 65 pictures listed in exports/review/NOT-FROM-THE-CURRENT-FILE.txt are kept",
+      "trash": "5a: ~/.Trash/prismata-exports-v1-v45-12A-2026-12-06 and ~/.Trash/prismata-export-v46-12A-2026-12-06 stay in the Trash, for Meridian to empty",
+      "calls": "the ledger's calls 1 to 77 stand as drawn, their departures from core included (call 50, the Mirage additions, among them)",
+      "approval": "batch 8 approved: \"…and then it's perfect\" (R-50, built and checked) and \"All recommended for the open questions\"; 22A: the colour atmosphere (17A) and the move into core (B-14) each start a new phase"
+     },
+     "why": "Meridian, batch 8 review."
+    }
+   }
+  },
+  {
+   "id": "MD-43",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "the eleven D-43 recipes redesigned so every scale keeps its volume (every scale counts, 4 December): Claude's call under 20A, shown at batch 8 where any can be changed or dropped",
+   "meridian": "20A (seventh batch): straight through, including the D-43 recipes",
+   "question": "seventh batch, question 20",
+   "set": {
+    "motionRedesign": {
+     "value": {
+      "why": "Every scale counts (D-43): a uniform scale, scaleY alone or a grow changes the volume. Each is redrawn with the volume kept (scale(a, 1/a)), or with the scale removed where a tilt, a travel or depth already carries the movement.",
+      "recipes": {
+       "icon-turn": {
+        "keyframes": [
+         {
+          "transform": "rotate(-16deg) scale(.96,1.0417)",
+          "offset": 0
+         },
+         {
+          "transform": "rotate(8deg) scale(1.04,.9615)",
+          "offset": 0.5
+         },
+         {
+          "transform": "rotate(0) scale(1,1)",
+          "offset": 1
+         }
+        ],
+        "how": "the turn kept; the grow becomes a squash along it"
+       },
+       "page-in": {
+        "keyframes": [
+         {
+          "transform": "perspective(1100px) translateY(90px) rotateX(5deg)",
+          "offset": 0
+         },
+         {
+          "transform": "perspective(1100px) translateY(-4px) rotateX(-.4deg)",
+          "offset": 0.5
+         },
+         {
+          "transform": "perspective(1100px) translateY(0) rotateX(0)",
+          "offset": 1
+         }
+        ],
+        "how": "the scale removed; the rise and tilt carry it"
+       },
+       "page-out": {
+        "keyframes": [
+         {
+          "transform": "perspective(900px) translateY(0) rotateX(0)",
+          "opacity": 1
+         },
+         {
+          "transform": "perspective(900px) translateY(-75px) rotateX(-5deg)",
+          "opacity": 0
+         }
+        ],
+        "how": "the scale removed; the rise, tilt and fade carry it"
+       },
+       "media-in": {
+        "keyframes": [
+         {
+          "transform": "perspective(900px) rotateY(-8deg)",
+          "offset": 0
+         },
+         {
+          "transform": "perspective(900px) rotateY(1deg)",
+          "offset": 0.5
+         },
+         {
+          "transform": "perspective(900px) rotateY(0)",
+          "offset": 1
+         }
+        ],
+        "how": "the scale removed; the turn carries it"
+       },
+       "carousel-next": {
+        "keyframes": [
+         {
+          "transform": "perspective(900px) rotateY(22deg) translateX(80px)",
+          "offset": 0
+         },
+         {
+          "transform": "perspective(900px) rotateY(-2deg) translateX(-6px)",
+          "offset": 0.5
+         },
+         {
+          "transform": "perspective(900px) rotateY(0) translateX(0)",
+          "offset": 1
+         }
+        ],
+        "how": "the scale removed"
+       },
+       "carousel-previous": {
+        "keyframes": [
+         {
+          "transform": "perspective(900px) rotateY(-22deg) translateX(-80px)",
+          "offset": 0
+         },
+         {
+          "transform": "perspective(900px) rotateY(2deg) translateX(6px)",
+          "offset": 0.5
+         },
+         {
+          "transform": "perspective(900px) rotateY(0) translateX(0)",
+          "offset": 1
+         }
+        ],
+        "how": "the scale removed"
+       },
+       "drag-pickup": {
+        "keyframes": [
+         {
+          "transform": "rotate(0) scale(1,1)",
+          "offset": 0
+         },
+         {
+          "transform": "rotate(-2deg) scale(1.02,.9804)",
+          "offset": 0.5
+         },
+         {
+          "transform": "rotate(0) scale(1,1)",
+          "offset": 1
+         }
+        ],
+        "how": "the grow becomes a squash; the lift itself is the depth track (to the float level)"
+       },
+       "frost-unfold": {
+        "keyframes": [
+         {
+          "transform": "perspective(1200px) rotateY(-65deg) translateZ(-90px)",
+          "offset": 0
+         },
+         {
+          "transform": "perspective(1200px) rotateY(8deg) translateZ(110px)",
+          "offset": 0.5
+         },
+         {
+          "transform": "perspective(1200px) rotateY(0) translateZ(0)",
+          "offset": 1
+         }
+        ],
+        "how": "the scale removed; the depth travel carries it"
+       },
+       "haze-tide": {
+        "keyframes": [
+         {
+          "transform": "scale(.986,1.0142)",
+          "opacity": 0.82,
+          "offset": 0
+         },
+         {
+          "transform": "scale(1.011,.9891)",
+          "opacity": 1,
+          "offset": 0.55
+         },
+         {
+          "transform": "scale(.986,1.0142)",
+          "opacity": 0.82,
+          "offset": 1
+         }
+        ],
+        "how": "the breathing becomes a squash that keeps its volume"
+       },
+       "stone-contour": {
+        "keyframes": [
+         {
+          "transform": "scale(1,1)",
+          "offset": 0
+         },
+         {
+          "transform": "scale(1.013,.9872)",
+          "offset": 0.5
+         },
+         {
+          "transform": "scale(1,1)",
+          "offset": 1
+         }
+        ],
+        "how": "the grow becomes a squash"
+       },
+       "mark-in": {
+        "keyframes": [
+         {
+          "clipPath": "inset(100% 0 0 0)",
+          "opacity": 0,
+          "offset": 0
+         },
+         {
+          "clipPath": "inset(0 0 0 0)",
+          "opacity": 1,
+          "offset": 1
+         }
+        ],
+        "how": "the grow from the baseline becomes a reveal from the baseline: nothing is scaled"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "MA-1",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "the recipes core lacks (seventh batch 9A): Claude's call under 20A, shown at batch 8 where any can be changed or dropped",
+   "meridian": "9A (seventh batch)",
+   "question": "seventh batch, question 9",
+   "set": {
+    "motionAdded": {
+     "value": {
+      "why": "Longer movements need recipes core does not have (motion plan, step 6). Written at core's scale; the ruled option (×2, R-45) applies to them as to core's.",
+      "recipes": [
+       {
+        "id": "release",
+        "category": "Controls",
+        "label": "Release of a held press",
+        "duration": 260,
+        "material": "resin",
+        "class": "touch",
+        "keyframes": [
+         {
+          "transform": "scale(1.0549,.9479)",
+          "offset": 0
+         },
+         {
+          "transform": "scale(.9803,1.0201)",
+          "offset": 0.5
+         },
+         {
+          "transform": "scale(1,1)",
+          "offset": 1
+         }
+        ],
+        "use": "A press held down stays dipped; this is its letting go. Press and release stay one recipe where the press is not held.",
+        "tracks": {
+         "bend": "dip to flat"
+        }
+       },
+       {
+        "id": "hover-out",
+        "category": "Controls",
+        "label": "Hover leaving",
+        "duration": 560,
+        "material": "resin",
+        "class": "departure",
+        "arrival": "hover",
+        "keyframes": [
+         {
+          "transform": "scale(1,1)",
+          "offset": 0
+         },
+         {
+          "transform": "scale(.99,1.0101)",
+          "offset": 0.5
+         },
+         {
+          "transform": "scale(1,1)",
+          "offset": 1
+         }
+        ],
+        "use": "The swell settles as slowly as it rose.",
+        "tracks": {
+         "bend": "bulge to flat"
+        }
+       },
+       {
+        "id": "raise-complete",
+        "category": "Feedback",
+        "label": "A completed step rises",
+        "duration": 480,
+        "material": "haze",
+        "class": "passive",
+        "keyframes": [
+         {
+          "transform": "scale(1,1)",
+          "offset": 0
+         },
+         {
+          "transform": "scale(1.02,.9804)",
+          "offset": 0.5
+         },
+         {
+          "transform": "scale(1,1)",
+          "offset": 1
+         }
+        ],
+        "use": "A step, event or item that is done takes its raised face (R-35, 21A).",
+        "tracks": {
+         "bend": "flat to bulge",
+         "depth": "content to raised"
+        }
+       },
+       {
+        "id": "dialog-in",
+        "category": "Overlays",
+        "label": "Dialog arrival",
+        "duration": 720,
+        "material": "resin",
+        "class": "arrival",
+        "keyframes": [
+         {
+          "transform": "translateY(16px) scale(.97,1.0309)",
+          "opacity": 0,
+          "offset": 0
+         },
+         {
+          "transform": "translateY(-2px) scale(1.01,.9901)",
+          "opacity": 1,
+          "offset": 0.6
+         },
+         {
+          "transform": "translateY(0) scale(1,1)",
+          "opacity": 1,
+          "offset": 1
+         }
+        ],
+        "use": "A dialog opening over its Mirage scrim; focus moves in first.",
+        "tracks": {
+         "depth": "flat to float"
+        }
+       },
+       {
+        "id": "dialog-out",
+        "category": "Overlays",
+        "label": "Dialog departure",
+        "duration": 480,
+        "material": "resin",
+        "class": "departure",
+        "arrival": "dialog-in",
+        "keyframes": [
+         {
+          "transform": "translateY(0) scale(1,1)",
+          "opacity": 1,
+          "offset": 0
+         },
+         {
+          "transform": "translateY(8px) scale(.98,1.0204)",
+          "opacity": 0,
+          "offset": 1
+         }
+        ],
+        "use": "A dialog closing; focus returns to what opened it.",
+        "tracks": {
+         "depth": "float to flat"
+        }
+       },
+       {
+        "id": "popover-reposition",
+        "category": "Overlays",
+        "label": "Popover repositioned",
+        "duration": 520,
+        "material": "resin",
+        "class": "arrival",
+        "keyframes": [
+         {
+          "transform": "translateY(-12px)",
+          "opacity": 1,
+          "offset": 0
+         },
+         {
+          "transform": "translateY(2px)",
+          "opacity": 1,
+          "offset": 0.6
+         },
+         {
+          "transform": "translateY(0)",
+          "opacity": 1,
+          "offset": 1
+         }
+        ],
+        "use": "An open popover moving to stay beside its anchor."
+       },
+       {
+        "id": "window-resize",
+        "category": "Manipulation",
+        "label": "Floating window resizing",
+        "duration": 600,
+        "material": "frost",
+        "class": "touch",
+        "keyframes": [
+         {
+          "transform": "scale(.98,1.0204)",
+          "offset": 0
+         },
+         {
+          "transform": "scale(1.008,.9921)",
+          "offset": 0.6
+         },
+         {
+          "transform": "scale(1,1)",
+          "offset": 1
+         }
+        ],
+        "use": "A floating window settling to its new size after a drag."
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "NM-2",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "ruled: the four material tracks, the 3A rule and the 4A rule (motion plan step 1, approved by the sixth batch 2A). Their reach to every recipe, as written here, is Claude's call under 20A, shown at batch 8.",
+   "meridian": "2A (sixth batch): approve the plan; 2A, 3A, 4A (fifth batch)",
+   "question": "sixth batch, question 2; fifth batch, questions 2 to 4",
+   "set": {
+    "neumorphicMotion.ruled": {
+     "value": {
+      "id": "NM-2",
+      "tracks": [
+       "bend",
+       "depth",
+       "groove",
+       "tint"
+      ],
+      "swing": "3A, kept as a ratio: a keyframe that changes no state bulges by its distance from rest divided by the ruled press's deepest distance, at most fully",
+      "depth": "4A: depth moves on arrivals and departures only. An arrival climbs flat, then content, overshoots to float where it overshoots, and settles at its resting level (Frost: panel; Resin: float; Haze and Stone: content); a departure goes back down to flat.",
+      "states": {
+       "press": {
+        "squash": "dipped",
+        "end": "rest"
+       },
+       "release": {
+        "start": "dipped",
+        "end": "rest"
+       },
+       "drag-settle": {
+        "squash": "dipped",
+        "end": "rest"
+       },
+       "hover": {
+        "end": "convex"
+       },
+       "hover-out": {
+        "start": "convex",
+        "end": "rest"
+       },
+       "raise-complete": {
+        "end": "convex"
+       },
+       "selection": {
+        "start": "rest",
+        "peak": "dipped",
+        "end": "dipped",
+        "tint": true
+       },
+       "selection-travel": {
+        "all": "dipped",
+        "tint": true
+       }
+      },
+      "groove": "a loader's track is the dipped recipe; what travels in it keeps its flat fill (already drawn so)",
+      "restLevel": {
+       "frost": "panel",
+       "resin": "float",
+       "haze": "content",
+       "stone": "content",
+       "plastic": "flat"
+      },
+      "drawnAs": {
+       "menu-in": "frost",
+       "menu-out": "frost",
+       "popover-in": "frost",
+       "popover-out": "frost",
+       "popover-reposition": "frost",
+       "tooltip-in": "frost",
+       "tooltip-out": "frost",
+       "toast-in": "frost",
+       "toast-out": "frost"
+      },
+      "study": "the six recipes the study drew (press, selection, menu-in, tab-in, attention, activity-travel) keep its frames at each keyframe",
+      "faceless": [
+       "switch-on",
+       "switch-off",
+       "check",
+       "check-off",
+       "slider-step",
+       "icon-turn",
+       "hint-in",
+       "hint-out",
+       "field-focus",
+       "field-invalid",
+       "field-valid",
+       "breadcrumb",
+       "progress-change",
+       "activity-turn",
+       "activity-travel",
+       "skeleton-sweep",
+       "highlight",
+       "mark-in",
+       "selection-travel"
+      ],
+      "facelessWhy": "Subjects with no surface face to bend (a thumb, a mark, a glyph, a line of text, a bar, a field whose state is its ring): their state is carried by the mark, and only depth and tint apply."
+     }
+    }
+   }
+  },
+  {
+   "id": "CA-1",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "ruled (R-52) and built (R-54); the proposal was retired on 7 December (R-55) and its folder no longer exists",
+   "meridian": "Colour atmosphere",
+   "question": "sixth batch 17A, seventh batch 22A; pass 1 questions (proposals/colour-atmosphere/questions/2026-12-06-pass-1-questions.md)",
+   "set": {
+    "colourAtmosphereProposal": {
+     "value": {
+      "status": "proposal (CA-1): not applied; the baseline stays drawn at 100%.",
+      "folder": "proposals/colour-atmosphere",
+      "hundred": "the approved drawing; its Plastic glows are core's at 90",
+      "kinds": {
+       "backdrop": [
+        "atmosphere-one",
+        "atmosphere-two",
+        "atmosphere-glow"
+       ],
+       "light": [
+        "decorative",
+        "companion",
+        "glow",
+        "control-color",
+        "control-light"
+       ],
+       "shade": [
+        "shadow-contact",
+        "elevation layers"
+       ],
+       "fixed": "text, inks, primary, primary-soft (R-31), signals, focus, outline, edge, charts, material fills"
+      },
+      "options": {
+       "A": "backdrop alpha × t",
+       "B": "backdrop, light and coloured inner lights alpha × t",
+       "C": "backdrop alpha × t; light and shade OKLab chroma × t",
+       "D": "backdrop alpha × t; light and shade OKLab chroma × max(t, 0.5)"
+      },
+      "recommended": "D (floor 0.5, Claude's call)",
+      "found": "the dialog rim over Mirage, dark mode, measures 2.73 to 3.04 today against R-26's 3:1 (5 December, v44: 3.14 to 3.24); cause not traced; pass 1 question 6"
+     }
+    }
+   },
+   "ruled": {
+    "by": "R-52, R-54",
+    "date": "2026-12-06",
+    "statusAsWritten": "proposal (CA-1): colour atmosphere below 100%, pass 1, drawn in proposals/colour-atmosphere/ (its own Sketch document); not applied. Awaiting Meridian's pick in the pass 1 questions.",
+    "note": "status brought up to date on 8 December 2026 (HO-1); the entry’s words and values are unchanged"
+   }
+  },
+  {
+   "id": "R-52",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "ruled: Meridian, colour atmosphere pass 1, all recommended. Not applied yet: the R-26 rim is traced and a fix drawn for Meridian to pick first (6A), then the colour-atmosphere plan comes to Meridian before anything is built.",
+   "meridian": "1D, 2A, 3A, 4A, 5A, 6A",
+   "question": "proposals/colour-atmosphere/questions/2026-12-06-pass-1-questions.md, questions 1 to 6",
+   "set": {
+    "colourAtmosphereRuled": {
+     "value": {
+      "id": "R-52",
+      "option": "1D: drain to half. Plastic glows (backdrop) alpha × t, as core; the light and shade on the controls keep alpha and OKLab lightness, OKLab chroma × max(t, floor)",
+      "floor": "2A: half the palette’s hue (0.5)",
+      "scale": "3A: the approved drawing is 100, the top of the setting and its default; core’s 90 is renamed 100 (a departure from core’s numbers, named in the plan)",
+      "minimum": "4A: 15, as core",
+      "fixed": "5A: the selected tint (primary-soft, R-31), primary, text, inks, signals and focus stay fixed at every level",
+      "rim": "6A: trace why the dark dialog rim over Mirage fell under R-26’s 3:1 and draw the fix beside today’s, for Meridian’s pick, before the colour-atmosphere plan",
+      "departures": [
+       "core’s 90 becomes 100",
+       "light and shade on the controls lose hue below 50% (core fades Plastic only)"
+      ]
+     },
+     "why": "Meridian, colour atmosphere pass 1 (CA-1)."
+    }
+   }
+  },
+  {
+   "id": "DR-1",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "ruled (R-53) and built; the proposal was retired on 7 December (R-56) and its folder no longer exists",
+   "meridian": "6A (R-52)",
+   "question": "proposals/dialog-rim/questions/2026-12-06-questions.md",
+   "set": {
+    "dialogRimProposal": {
+     "value": {
+      "status": "proposal (DR-1): not applied; R-26’s rim stays white at 28%.",
+      "folder": "proposals/dialog-rim",
+      "cause": "R-44 (4A): Resin’s lower inner light (x -1, y -1, 28%) in the palette’s light instead of white runs under R-26’s bottom rim. Fell between exports/v47 (Prism dark 3.33 to 3.71) and v48 (2.73 to 3.04); putting that one light back to white restores v47’s figures.",
+      "today": "lowest 2.58 (Fuchsia over Reverie); every palette but Graphite under 3:1 at the record’s points",
+      "options": {
+       "A": "R-26’s darkRim.alpha 0.28 to 0.40 (recommended): lowest 3.27 / whole edge 3.24 over 8 palettes and 4 at 15%",
+       "B": "Resin’s lower inner light white on a dialog over an overlay: lowest 3.24 / 3.19; departs from R-44 there"
+      },
+      "check": "no check covers R-26; question 2 proposes one reading the whole edge"
+     }
+    }
+   },
+   "ruled": {
+    "by": "R-53",
+    "date": "2026-12-06",
+    "statusAsWritten": "proposal (DR-1): the dialog rim over Mirage in dark mode, traced and two fixes drawn in proposals/dialog-rim/ (its own Sketch document); not applied. Awaiting Meridian’s pick.",
+    "note": "status brought up to date on 8 December 2026 (HO-1); the entry’s words and values are unchanged"
+   }
+  },
+  {
+   "id": "R-53",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "ruled: Meridian, DR-1 questions 1A and 2A. R-26’s dark rim on a dialog over an overlay is white at 40%; a check reads the rim along the whole edge.",
+   "meridian": "1A, 2A",
+   "question": "proposals/dialog-rim/questions/2026-12-06-questions.md, questions 1 and 2",
+   "set": {
+    "overlays.separation.darkRim": {
+     "value": {
+      "role": "rim",
+      "alpha": 0.4
+     },
+     "core": "none: core’s dark rim is white at 17%; R-26 made it 28% on a dialog over an overlay",
+     "why": "Meridian, 1A: R-44 (4A) gave Resin’s lower inner light the palette’s colour, which lowered the bottom rim under 3:1 (Fuchsia 2.58). 40% is the first value drawn that holds 3:1 with a margin in every palette and at 15% (lowest 3.27 at the record’s points, 3.24 along the whole edge; proposals/dialog-rim). R-44 and R-34 unchanged."
+    },
+    "overlays.separation.check": {
+     "value": {
+      "rule": "2A: the dark rim of every dialog over an overlay is at least 3:1 at every 4pt along its four straight edges (corners left out), against the overlay 4pt outside",
+      "tool": "tools/check-dialog-rim.mjs, run by tools/check.mjs"
+     },
+     "why": "Meridian, 2A. No check covered R-26, so R-44 lowered it unseen."
+    }
+   }
+  },
+  {
+   "id": "R-54",
+   "date": "2026-12-06",
+   "scope": "record",
+   "status": "ruled: Meridian approved the colour-atmosphere plan as written (proposals/colour-atmosphere/PLAN.md). The rule R-52 set, in the record; the baseline stays drawn at 100.",
+   "meridian": "1A",
+   "question": "proposals/colour-atmosphere/PLAN.md, the question",
+   "set": {
+    "colourAtmosphere": {
+     "value": {
+      "rule": "R-52 (1D, 2A, 3A, 4A, 5A), planned in R-54",
+      "setting": {
+       "min": 15,
+       "max": 100,
+       "default": 100,
+       "unit": "percent",
+       "drawnAt": 100,
+       "core": {
+        "min": 15,
+        "max": 90,
+        "default": 90,
+        "fromLevel": "core value = level × 0.9"
+       }
+      },
+      "floor": 0.5,
+      "kinds": {
+       "backdrop": [
+        "atmosphere-one",
+        "atmosphere-two",
+        "atmosphere-glow"
+       ],
+       "light": [
+        "decorative",
+        "companion",
+        "glow",
+        "control-color",
+        "control-light"
+       ],
+       "shade": [
+        "shadow-contact",
+        "every layer of every elevation level but focus"
+       ],
+       "fixed": [
+        "canvas",
+        "surface",
+        "surface-alt",
+        "text",
+        "muted",
+        "primary",
+        "on-primary",
+        "primary-soft",
+        "on-primary-soft",
+        "secondary",
+        "on-secondary",
+        "secondary-soft",
+        "on-secondary-soft",
+        "outline",
+        "edge",
+        "rim",
+        "control-edge",
+        "plastic-inactive",
+        "frost-fill",
+        "resin-fill",
+        "haze-fill",
+        "haze-own-fill",
+        "stone-fill",
+        "label-fill",
+        "mirage-fill",
+        "mirage-fallback-fill",
+        "focus-core",
+        "focus-feather-1",
+        "focus-feather-2",
+        "focus-feather-3",
+        "focus-feather-4",
+        "focus-shadow",
+        "scrollbar-frost-thumb",
+        "scrollbar-resin-thumb",
+        "scrollbar-track",
+        "chart-grid",
+        "chart-axis",
+        "chart-series-1",
+        "chart-series-2",
+        "chart-series-3",
+        "chart-series-4",
+        "chart-series-5",
+        "chart-series-6",
+        "success-ink",
+        "success-surface",
+        "attention-ink",
+        "attention-surface",
+        "danger-ink",
+        "danger-surface",
+        "info-ink",
+        "info-surface",
+        "content-muted"
+       ],
+       "fixedElevation": [
+        "focus"
+       ]
+      },
+      "formula": {
+       "t": "level / 100",
+       "backdrop": "alpha × t; colour unchanged (as core)",
+       "light": "alpha and OKLab L unchanged; OKLab a and b × max(t, floor)",
+       "shade": "as light",
+       "fixed": "unchanged at every level, and so is the focus elevation (the focus ring’s halo: 5A keeps focus fixed)",
+       "builderLayers": "layers the builder makes from a light role (hover and pressed inner lights, Resin’s dark inner lights, the dark lit edge) take the derived role, so they follow it; white layers (sheen, R-53’s rim) are unchanged"
+      },
+      "tool": "tools/atmosphere.mjs (the formula; the builder, the checks and the proposal read it)",
+      "guide": {
+       "document": "02 Guides",
+       "page": "Colour atmosphere",
+       "levels": [
+        100,
+        50,
+        15
+       ],
+       "strip": {
+        "palette": "prism",
+        "levels": [
+         15,
+         30,
+         50,
+         75,
+         100
+        ]
+       }
+      },
+      "departures": [
+       "core’s 90 is named 100 (3A)",
+       "below 50 the light and shade on the controls lose hue down to half (1D, 2A); core fades Plastic only"
+      ],
+      "checks": {
+       "depthKeptAt15": 0.85
+      }
+     },
+     "core": "core 3.2.2: --pr-atmosphere 15% to 90% (default 90%) scales Plastic’s glows only",
+     "why": "Meridian, R-52 and R-54: the baseline is drawn at the highest colour atmosphere (9A); this is the rule for every lower level, which developers set per app."
+    }
+   }
+  },
+  {
+   "id": "R-55",
+   "date": "2026-12-07",
+   "scope": "record",
+   "status": "ruled: the colour-atmosphere proposal (CA-1) is retired, ruled (R-52) and built (R-54). Its folder went to the Trash; the rule is the record's colourAtmosphere, tools/atmosphere.mjs, and the Colour atmosphere page in 02 Guides.",
+   "meridian": "Since we've already ruled on and approved it, the proposal should no longer exist and it's proposed changes should already be present in the latest batch. If and when that's the case, alert the session that created you that you have completed your tasks.",
+   "question": "none: Meridian's own direction, 7 December",
+   "set": {
+    "colourAtmosphereProposal": {
+     "value": {
+      "status": "retired 7 December 2026 (R-55): ruled (R-52) and built (R-54); the proposal no longer exists",
+      "folder": "retired: moved to ~/.Trash/prismata-proposal-colour-atmosphere-R55-2026-12-07",
+      "ruledAs": "colourAtmosphere (R-54)"
+     },
+     "why": "Meridian, 7 December: a ruled and approved proposal should no longer exist."
+    }
+   }
+  },
+  {
+   "id": "R-56",
+   "date": "2026-12-07",
+   "scope": "record",
+   "status": "ruled: the three other ruled and built proposals are retired as R-55 retired colour-atmosphere: dialog-rim (R-53), palettes-2 (R-33) and motion-timing (R-42, R-45). Their folders went to the Trash. What the baseline read from them is in the record, the tools and the handoff.",
+   "meridian": "Also, 2A",
+   "question": "REVIEW.md, 7 December: \"The three other ruled and built proposals are still in proposals/\", answer A (retire all three the same way; palettes-2's options.json data moves into the record first)",
+   "set": {
+    "dialogRimProposal": {
+     "value": {
+      "status": "retired 7 December 2026 (R-56): ruled (R-53) and built; the proposal no longer exists",
+      "folder": "retired: moved to ~/.Trash/prismata-proposal-dialog-rim-R56-2026-12-07",
+      "ruledAs": "overlays.separation.darkRim and overlays.separation.check (R-53)",
+      "questions": "questions/2026-12-06-dialog-rim-questions.md"
+     },
+     "why": "Meridian, 7 December (R-55): a ruled and approved proposal should no longer exist; 2A extends it to this one. The builder’s proposal:dialog-rim path and dialogPlate’s variant argument are removed."
+    },
+    "paletteSet": {
+     "value": {
+      "design": "handoff/07-palettes.md (pass 5 of the palettes-2 proposal, carried over)",
+      "chosen": "record/palettes-chosen.json (the chosen design, value for value as drawn; tools/check.mjs holds the record to it)",
+      "method": "tools/palette-design.mjs (--verify proves it still makes the chosen design)",
+      "questions": "questions/2026-12-05-palettes-2-pass-2-questions.md to …-pass-5-question.md; Meridian’s words on every pass in REVIEW.md, 7 December",
+      "proposal": "retired 7 December 2026 (R-56): moved to ~/.Trash/prismata-proposal-palettes-2-R56-2026-12-07"
+     },
+     "why": "Meridian, 2A: the data the check and the import read moves into the record first. The proposal’s review file held four of Meridian’s answers that were nowhere else; they are in REVIEW.md now."
+    },
+    "motionProposal": {
+     "value": {
+      "status": "ruled (R-42, R-45) and built: the ruled motion boards (67 recipes) were drawn at batch 8. The key keeps its name because the builder, the checks and the moving preview read it.",
+      "preview": "artifact/motion-preview/index.html, written by tools/motion-preview.mjs; it was proposals/motion-timing/index.html until that folder was retired (R-56), moved to ~/.Trash/prismata-proposal-motion-timing-R56-2026-12-07"
+     },
+     "why": "Meridian, 2A. The folder held only the preview tool’s output; the tool now writes beside the baseline, and its output is byte for byte what the folder held."
+    }
+   }
+  },
+  {
+   "id": "HO-1",
+   "date": "2026-12-08",
+   "scope": "record",
+   "status": "housekeeping before the hand-off to the design team (Claude’s call under Meridian’s request): statuses that still read as open are brought up to date; no value changes",
+   "meridian": "Rebuild the other seven documents, delete their previous builds, and make sure the new baseline is ready to be handed off to our design team.",
+   "question": "none: a request, 8 December",
+   "set": {
+    "neumorphicMotion.status": {
+     "value": "ruled: direction confirmed (M-5), tracks and rules ruled (NM-2), rolled out to the ruled motion (R-42, R-45) at batch 8.",
+     "why": "the status still read \"not rolled out to any recipe\""
+    }
+   }
+  },
+  {
+   "id": "R-57",
+   "date": "2026-12-08",
+   "scope": "record",
+   "status": "ruled: Meridian, the hand-off questions. 1C: the last single file, quick-build.sketch and the exports v47 and v48 go to the Trash with the previous builds. 2A: the design team receives the folder and its README, with handoff/ as reference. 3A: a fresh full export, v49, at 1x, run on its own. 4A: the baseline as a whole is not approved yet (B-3); the design team looks first. 5B: the rim pixel check stays as R-53 ruled it. No drawn value changes.",
+   "meridian": "1C, 2A, 3A, 4A, 5B",
+   "question": "the hand-off questions (REVIEW.md, 2026-12-08)",
+   "set": {}
+  },
+  {
+   "id": "R-58",
+   "date": "2026-12-08",
+   "scope": "record",
+   "status": "ruled: Meridian, answer 1C to the organisation and distribution questions. The baseline as a whole is approved (B-3) and may move into core (B-14). This replaces R-57 answer 4A. The move and the documents that change with the approval are steps of the organisation and distribution design; not done yet. No drawn value changes.",
+   "meridian": "1C, 2A, 3A, 4A, 5A, 6A, 7A, 8A, 9A, 10A, 11A",
+   "question": "Is the brief's first line the approval of the baseline? (REVIEW.md, 2026-12-08, R-58)",
+   "set": {}
+  }
+ ]
+}

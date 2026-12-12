@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Projection reference</title>
+<p>Open in a browser; <code>window.projectionReference(recipes, nominal)</code> returns each perspective keyframe's corners from the browser's own DOMMatrix. Used once to make record/measurements/2026-12-05-projection-reference.json.</p>
+<script>
+window.projectionReference = function (recipes, nominal) {
+  const out = {};
+  for (const R of recipes) {
+    const N = nominal[R.id]; if (!N) continue;
+    out[R.id] = R.keyframes.map((kf) => {
+      const css = (kf.transform || 'none').replace(/translateX\((-?[\d.]+)%\)/g, (_, v) => 'translateX(' + (v / 100 * N.w) + 'px)').replace(/translateY\((-?[\d.]+)%\)/g, (_, v) => 'translateY(' + (v / 100 * N.h) + 'px)');
+      const m = new DOMMatrix(css);
+      return [[-N.w / 2, -N.h / 2], [N.w / 2, -N.h / 2], [N.w / 2, N.h / 2], [-N.w / 2, N.h / 2]].map(([x, y]) => { const p = m.transformPoint(new DOMPoint(x, y, 0, 1)); return [p.x / p.w, p.y / p.w]; });
+    });
+  }
+  return out;
+};
+</script>
