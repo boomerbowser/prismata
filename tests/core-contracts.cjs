@@ -604,7 +604,7 @@ const charts = (() => {
 
 check('every palette and mode carries the full series scale', () => {
   const want = charts.tokens.component.chart.seriesCount;
-  assert.equal(charts.every.length, 12, 'six palettes in two modes');
+  assert.equal(charts.every.length, 16, 'eight palettes in two modes');
   for (const { id, mode, series } of charts.every) {
     assert.equal(series.length, want, `${id} ${mode} has ${series.length} series colours`);
     assert.ok(series.every((hex) => /^#[0-9A-F]{6}$/.test(hex ?? '')),
@@ -649,7 +649,7 @@ check('no two series colours in a scale are closer than a visible step', () => {
    `component.chart.seriesHueOffset` centres the ring of hues on the palette
    rather than starting it there, so that no slot lands on the seed hue at the
    lightness these are drawn at, which is where the primary already is. The
-   closest any of the seventy-two comes to its palette's primary today is 0.050.
+   closest any of the ninety-six comes to its palette's primary today is 0.050.
 
    The threshold here is deliberately far below that. The offset decides how
    near a series may come to the action colour, and a palette added later may
@@ -1407,37 +1407,24 @@ check('palettes: any brand colour yields a palette that clears every floor', () 
   }
 });
 
-check('palettes: the floors agree with the six authored palettes', () => {
+check('palettes: the floors agree with the eight authored palettes', () => {
   for (const [name, p] of Object.entries(flat.palettes)) {
     const failed = paletteGen.checkPalette(p).filter((c) => !c.pass);
     assert.equal(failed.length, 0, `${name}: ${failed.map((c) => `${c.mode} ${c.role} ${c.ratio}`).join(', ')}`);
   }
 });
 
-/* Ruling 3 of 28 November 2026: every authored palette carries a secondary
-   action pair, derived from its companion against its own grounds. The pair
-   must be in sync with the derivation, clear its floors (checked above), reach
-   the resolver, and read as a different colour from the primary: a secondary
-   that collapses onto the primary is a second primary under another name. */
-check('palettes: every authored palette carries a distinct, derived secondary pair', () => {
-  const { execFileSync } = require('node:child_process');
-  execFileSync(process.execPath, [require('node:path').join(__dirname, '../tools/derive-secondary.cjs'), '--check'], { stdio: 'pipe' });
-  const lab = (hex) => {
-    const [L, C, H] = paletteGen.rgbToOklch(hex);
-    return [L, C * Math.cos(H * Math.PI / 180), C * Math.sin(H * Math.PI / 180)];
-  };
-  const distance = (a, b) => Math.hypot(...lab(a).map((v, i) => v - lab(b)[i]));
+/* Every authored palette carries a second action pair. Its colours are the Sketch
+   baseline's (R-33), and `tools/check-record.mjs` holds core to them. The older limits on it,
+   never more saturated than the primary and 0.08 away from it, are not the baseline's
+   (R-59). The cap still holds for a palette generated from a brand colour, above. */
+check('palettes: every authored palette carries a second action pair that reaches the resolver', () => {
   for (const [name, p] of Object.entries(flat.palettes)) {
     for (const mode of ['light', 'dark']) {
       const m = p.modes[mode];
       for (const role of ['secondary', 'onSecondary', 'secondarySoft', 'onSecondarySoft']) {
         assert.match(m[role] || '', /^#[0-9a-f]{6}$/i, `${name} ${mode} lacks ${role}`);
       }
-      /* Ranked below the primary: never more saturated (hex rounding allowed). */
-      assert.ok(paletteGen.rgbToOklch(m.secondary)[1] <= paletteGen.rgbToOklch(m.primary)[1] + 0.003,
-        `${name} ${mode}: secondary ${m.secondary} is more saturated than primary ${m.primary}`);
-      assert.ok(distance(m.secondary, m.primary) >= 0.08,
-        `${name} ${mode}: secondary ${m.secondary} is within ${distance(m.secondary, m.primary).toFixed(3)} of primary ${m.primary}`);
       const t = resolver.resolve({ palette: name }, mode);
       assert.equal(t['--pr-secondary'], m.secondary);
       assert.equal(t['--pr-on-secondary-soft'], m.onSecondarySoft);

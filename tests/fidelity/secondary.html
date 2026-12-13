@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prismata secondary action, every palette</title>
-<!-- The secondary action beside the primary and the neutral control, in all six
+<!-- The secondary action beside the primary and the neutral control, in all eight
      authored palettes and both modes, each scope themed by the resolver. The
      last rows repeat Prism under the opaque effects setting and the lite tier.
      Serve over HTTP from the workspace root; file:// blocks nothing here, but
@@ -42,7 +42,7 @@
     grid.appendChild(el);
     return el;
   };
-  for (const palette of ['prism', 'fuchsia', 'cobalt', 'ion', 'amethyst', 'harbor']) {
+  for (const palette of ['prism', 'fuchsia', 'ember', 'ion', 'harbor', 'cobalt', 'graphite', 'fog']) {
     for (const mode of ['light', 'dark']) cell(palette, mode);
   }
   cell('prism', 'light', { 'data-effects': 'opaque' });

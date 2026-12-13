@@ -2703,3 +2703,23 @@ What this settles for this folder:
 - **P-10 A.** The move starts once pull request #19 is merged: a pull request against
   `main`, no `next` branch made for it, core's folder on this Mac kept on `main`. Pull
   request #19 was merged on Meridian's word the same day (`dde1ead`).
+
+## 2026-12-13 — The baseline outranks core's older rules (R-59)
+
+Stage 1 of the realignment was put to Meridian with six questions (P-15 to P-20, in core's
+`proposals/2026-12-13-realignment-questions.md`). Two of them (P-17 and P-18) recommended
+changing baseline colours to pass older contrast checks in core. Meridian answered, verbatim:
+
+> All recommended, so long as you're not trying to impose rules established by older versions of Prismata on the newer baseline in the Sketch documents. Keep in mind that the new baseline is updating and thus altering many requirements across the entire design system
+
+**R-59, as applied in the realignment.** The reading was asked back as P-21, because "all
+recommended" by its letter would have made the two colour changes. Meridian confirmed it the
+same day: "Yes, 21A 22A". Where a core rule, test or document from 3.2.2 or
+earlier disagrees with the approved Sketch baseline, the rule, test or document changes. The
+baseline does not.
+
+What it settles at once: the two colour changes are not made. Resin's scrollbar thumb stays at
+80%, and Graphite's `on-primary-soft` in dark stays `#DEDEDE`. Both pairs are in this baseline's
+own contrast table (`tools/palette-design.mjs`) and pass there. They missed only in core's older
+sweep, which measures the thumb on `surfaceAlt` (2.95 to 2.96 in light Harbor, Ion and Fog) and
+the text over pure yellow and white (4.14 to 4.44). No document is rebuilt.

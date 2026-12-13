@@ -6,10 +6,36 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
-The work for 4.0.0, on the `next` branch.
+The work for 4.0.0, on the `next` branch. Core's values now follow the approved Sketch
+baseline. Its glass brightness and refraction, the Mirage overlays, states, motion and
+spacing are still to come.
+
+### Added
+
+- **Ember, Graphite and Fog**, three new palettes (R-33).
+- **Resting shadows as data**: `elevation` in the token file, for each level and mode.
+
+### Removed
+
+- **Amethyst** (R-33). A stored choice of it falls back to the default, Prism.
 
 ### Changed
 
+- **Every colour of every palette.** The eight palettes are drawn by one rule (R-33). The
+  second button is a kindred colour, so in some palettes it sits close to the first.
+- **The status colours** are bolder: green, yellow, red, and blue for information, the same in
+  every palette (R-30).
+- **Resin's blur is 6px**; it was 20px. Frost's is unchanged, so the two are easy to tell apart
+  (R-1).
+- **Dark mode's resting edges.** Shadows are darker than the ground, and the edge lines carry
+  the palette (R-29, R-34). Light mode's shadows keep their form.
+- **The contrast check also holds the Sketch baseline's own 40 pairs** per palette and mode.
+  Seven older cases, out of 3,120, are named exceptions (R-59): the Resin scrollbar thumb on
+  `surfaceAlt` in light Harbor, Ion and Fog (2.95 to 2.96 of 3), and Graphite's authored text
+  in dark mode over pure white and pure yellow (4.14 to 4.44 of 4.5). The baseline measures
+  both colours on the ground they are drawn on, where they pass.
+- **Token values are edited in `baseline/record/values.json`**, and every token file is
+  generated from it.
 - **The package's folder in this repository is `packages/npm/`.** It was `core/`. Nothing
   a consumer imports changes. `repository.directory` in the manifest, and the comments and
   documents in the package that name a file of this repository, give the new path.

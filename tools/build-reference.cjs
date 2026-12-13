@@ -44,10 +44,10 @@ function tokensPage() {
   const lines = [
     '# Tokens',
     '',
-    'Every value Prismata ships, generated from `packages/npm/tokens/prismata.tokens.json`, the W3C',
-    'Design Tokens (DTCG) source of truth. This page is written by',
+    'Every value Prismata ships, from `packages/npm/tokens/prismata.tokens.json`, a W3C Design',
+    'Tokens (DTCG) file. It is generated from `baseline/record/values.json` in Prismata\'s',
+    'repository, the one place a value is edited. This page is written by',
     '`tools/build-reference.cjs`, and the next build overwrites any edit made here by hand.',
-    'Edit the token file and run `npm run build`.',
     '',
     '## How the three tiers work',
     '',
@@ -331,7 +331,7 @@ function contrastFigures() {
   const checks = read('validation/token-checks.json');
   const text = checks.results.filter(r => r.minimum === 4.5).map(r => r.ratio);
   return [
-    `${checks.checks.toLocaleString()} contrast cases are computed across all six palettes in both`,
+    `${checks.checks.toLocaleString()} contrast cases are computed across all eight palettes in both`,
     'modes, including bounded composites: Resin and Haze control labels are checked with the',
     'optical sheen beneath the protective fill, against content composites and RGB-corner',
     'backdrops with the fixed Resin fill.',
@@ -340,12 +340,20 @@ function contrastFigures() {
     '|---|---|',
     `| Cases computed | ${checks.checks.toLocaleString()} |`,
     `| Failures | ${checks.failures.length} |`,
+    `| Under their floor, as the Sketch baseline draws them | ${checks.asDrawn.length} |`,
     `| Lowest result of any kind | ${checks.minimum.toFixed(2)}:1 |`,
     `| Lowest normal-text result | ${Math.min(...text).toFixed(2)}:1 |`,
     `| Checks run | ${String(checks.date).slice(0, 10)} |`,
     '',
     'Normal text is held to 4.5:1. Essential non-text (focus rings, control boundaries,',
     'indicator lines) is held to the separate 3:1 threshold that applies to those elements.',
+    '',
+    `${checks.asDrawn.length} cases are exceptions, by ruling (R-59). The Sketch baseline measures these colours on the`,
+    'ground they are drawn on, where they pass, and these cases use a harsher one:',
+    '',
+    '| Palette | Case | Ground | Result | Floor |',
+    '|---|---|---|---|---|',
+    ...checks.asDrawn.map((x) => `| ${x.palette}, ${x.mode} | ${x.label} | \`${x.background || x.backdrop}\` | ${x.ratio.toFixed(2)}:1 | ${x.minimum}:1 |`),
   ].join('\n');
 }
 

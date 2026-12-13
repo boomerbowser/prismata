@@ -60,6 +60,17 @@
     const tinted=mixInto(base,p.companion,SHADOW_TINT);
     const ink=alpha=>`rgba(${tinted[0]}, ${tinted[1]}, ${tinted[2]}, ${alpha})`;
     const shadow=ink(dark?'.55':'.18');const contact=ink(dark?'.50':'.15');const highlight=dark?'rgba(255,255,255,.17)':'rgba(255,255,255,.85)';
+    /* The resting shadows are data (`elevation` in the token file). The elevation
+       setting scales the shadows beneath a surface; its edge lines stay put. */
+    const layerInk=({role,toward,amount,alpha})=>{
+      if(role==='contact')return contact;if(role==='cast')return shadow;if(role==='highlight')return highlight;
+      const [r,g,b]=toward?mixInto(rgb(p[role]),toward==='black'?'#000000':'#ffffff',amount):rgb(p[role]);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    };
+    const px=n=>n===0?'0':n+'px';
+    const resting=level=>data.elevation[level][mode].map(l=>l.inner
+      ?`inset 0 ${px(l.y)} ${px(l.blur)} ${layerInk(l.ink)}`
+      :`0 ${px(l.y*e)} ${px(l.blur*e)} ${layerInk(l.ink)}`).join(', ');
     Object.assign(tokens,{
       '--pr-font':s.font==='manrope'?'Manrope, system-ui, sans-serif':'system-ui, sans-serif',
       '--pr-radius':s.radius+'px','--pr-space':s.density==='compact'?'14px':'20px',
@@ -113,8 +124,8 @@
       '--pr-chart-link-opacity':String(data.component.chart.linkOpacity),
       '--pr-chart-gauge-sweep':data.component.chart.gaugeSweep+'deg',
       '--pr-progress-ring-stroke':data.component.progress.ringStroke+'px',
-      '--pr-content-muted':s.palette==='harbor'?p.text:p.muted,
-      '--pr-content-own-text':s.palette==='harbor'?p.text:p.onPrimarySoft,
+      '--pr-content-muted':p.muted,
+      '--pr-content-own-text':p.onPrimarySoft,
       '--pr-stone-feather':s.reduced?'0px':data.material.stoneFeather+'px',
       /* Scrollbars.
          The thumb is ink, not material. A thumb painted in the material's own
@@ -251,22 +262,9 @@
          replacing them a substitution (D-9). */
       '--pr-shadow-contact':contact,
       '--pr-shadow-cast':shadow,
-      '--pr-shadow-content':`0 ${2*e}px ${3*e}px ${contact}, 0 ${7*e}px ${15*e}px ${shadow}`,
-      '--pr-shadow-panel':`inset 0 1px 0 ${highlight}, 0 ${3*e}px ${5*e}px ${contact}, 0 ${14*e}px ${28*e}px ${shadow}`,
-      /* Resin's float, matching the approved baseline. The preview loads its
-         own hand-written literal from `controls.css`, `inset 0 2px 1px, inset
-         0 -1px 1px, 0 5px 9px #080b2412, 0 16px 30px #080b2420`, so that
-         literal is what the approved baseline shows, and this token is what
-         every platform library gets. The two must agree, or a library
-         following the token cannot reproduce the approved appearance.
-         The rims are the approved ones: 2px of light along the top where it
-         catches, and a light edge returning underneath. A dark lower inset
-         reads as an inner shadow instead of glass. The elevation is this
-         token's: tinted with the palette like every other Prismata shadow, and
-         scaled by the elevation control. The coefficients are the approved
-         distances divided by the default 125% elevation, so the default renders
-         what was approved and the slider moves it. */
-      '--pr-shadow-float':`inset 0 2px 1px ${highlight}, inset 0 -1px 1px ${highlight}, 0 ${4*e}px ${7.2*e}px ${contact}, 0 ${12.8*e}px ${24*e}px ${shadow}`,
+      '--pr-shadow-content':resting('content'),
+      '--pr-shadow-panel':resting('panel'),
+      '--pr-shadow-float':resting('float'),
       '--pr-press':ms(data.motion.press),'--pr-state':ms(data.motion.state),'--pr-spatial':ms(data.motion.spatial),
       '--pr-exit':ms(data.motion.exit),'--pr-motion-enabled':s.reduceMotion?'0':'1',
       '--pr-travel-panel':data.motion.distance.panel+'px','--pr-travel-floating':data.motion.distance.floating+'px','--pr-travel-content':data.motion.distance.content+'px','--pr-travel-exit':data.motion.distance.exit+'px',

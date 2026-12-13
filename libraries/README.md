@@ -19,7 +19,7 @@ parity guide is [`rust/PARITY.md`](rust/PARITY.md).
 The full contract is [`CONTRACT.md`](CONTRACT.md). In outline, a library must:
 
 - Consume Prismata's published tokens and redeclare no value. The canonical source
-  is `packages/npm/tokens/prismata.tokens.json`. The catalogue names every component's
+  is `packages/npm/tokens/prismata.tokens.json`, generated from the Sketch baseline's record. The catalogue names every component's
   surface from `packages/npm/tokens/surfaces.json`, and a library implements each surface
   once.
 - Implement the material hierarchy Plastic → Frost → Resin, plus Haze, Stone and

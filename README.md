@@ -74,6 +74,12 @@ published package.
 
 Read [AGENTS.md](AGENTS.md) before making visual changes. The Sketch baseline in
 [`baseline/`](baseline/) and its record are the acceptance standard (approved 8 December
-2026). The approved browser screenshots are history: they record the 3.2 look. Some sections of the specification chapters
-are generated from the token sources, so edit the source and rebuild. A visual
+2026). The approved browser screenshots are history: they record the 3.2 look. 
+A token's value is edited in one place, [`baseline/record/values.json`](baseline/record/values.json),
+in points and milliseconds. `npm run build` writes every token file, export and generated
+section from it. A change from 3.2.2 also needs an entry, with its ruling, in
+`baseline/record/changes-from-3.2.2.json`, and `tools/check-record.mjs` holds the result to
+the Sketch baseline's record.
+
+Some sections of the specification chapters are generated too, so edit the source and rebuild. A visual
 change needs before and after captures in both light and dark mode.

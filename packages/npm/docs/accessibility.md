@@ -147,28 +147,42 @@ Every state that is communicated with colour is also communicated another way:
 | Validated | Status green | A check mark |
 | Current page | A primary dot | The dot is a mark rather than a tint, and the label takes weight; `aria-current="page"` |
 
-Status colours are independent of the six brand palettes, so none of these signals changes
+Status colours are independent of the eight brand palettes, so none of these signals changes
 meaning when a product re-themes. See [Color](colors.html#status).
 
 ## Contrast
 
 <!-- generated:contrast -->
 
-1,860 contrast cases are computed across all six palettes in both
+3,120 contrast cases are computed across all eight palettes in both
 modes, including bounded composites: Resin and Haze control labels are checked with the
 optical sheen beneath the protective fill, against content composites and RGB-corner
 backdrops with the fixed Resin fill.
 
 | Measure | Result |
 |---|---|
-| Cases computed | 1,860 |
+| Cases computed | 3,120 |
 | Failures | 0 |
-| Lowest result of any kind | 3.07:1 |
-| Lowest normal-text result | 4.60:1 |
-| Checks run | 2026-11-28 |
+| Under their floor, as the Sketch baseline draws them | 7 |
+| Lowest result of any kind | 2.95:1 |
+| Lowest normal-text result | 4.14:1 |
+| Checks run | 2026-12-13 |
 
 Normal text is held to 4.5:1. Essential non-text (focus rings, control boundaries,
 indicator lines) is held to the separate 3:1 threshold that applies to those elements.
+
+7 cases are exceptions, by ruling (R-59). The Sketch baseline measures these colours on the
+ground they are drawn on, where they pass, and these cases use a harsher one:
+
+| Palette | Case | Ground | Result | Floor |
+|---|---|---|---|---|
+| ion, light | Resin scrollbar thumb | `#EAF3E2` | 2.95:1 | 3:1 |
+| harbor, light | Resin scrollbar thumb | `#E0F5EE` | 2.95:1 | 3:1 |
+| graphite, dark | Authored content over RGB corner | `#ffffff` | 4.14:1 | 4.5:1 |
+| graphite, dark | Authored content over RGB corner | `#ffffff` | 4.27:1 | 4.5:1 |
+| graphite, dark | Authored content over RGB corner | `#ffff00` | 4.32:1 | 4.5:1 |
+| graphite, dark | Authored content over RGB corner | `#ffff00` | 4.44:1 | 4.5:1 |
+| fog, light | Resin scrollbar thumb | `#E6F2F3` | 2.96:1 | 3:1 |
 <!-- /generated:contrast -->
 
 **The field shell's rim is decorative, by ruling.** `.pr-field-shell` draws its edge in the
