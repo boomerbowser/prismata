@@ -2720,4 +2720,4 @@ What it settles at once: the two colour changes are not made. Resin's scrollbar 
 80%, and Graphite's `on-primary-soft` in dark stays `#DEDEDE`. Both pairs are in this baseline's
 own contrast table (`tools/palette-design.mjs`) and pass there. They missed only in core's older
 sweep, which measures the thumb on `surfaceAlt` (2.95 to 2.96 in light Harbor, Ion and Fog) and
-the text over pure yellow and white (4.14 to 4.27). No document is rebuilt.
+the text over pure yellow and white (4.14 to 4.44). No document is rebuilt.
