@@ -44,5 +44,5 @@ Icon identifiers are public contract, so an icon leaves the set only in a major 
 
 One grid: `0 0 24 24` view box, 1.8px strokes, round caps and round joins, and `currentColor` so every icon inherits a tested foreground colour.
 
-This site's own interface uses 13 of them, inlined as a sprite in `core/assets/icons.svg`; the full set is one file per icon under `core/assets/icons/`.
+This site's own interface uses 13 of them, inlined as a sprite in `packages/npm/assets/icons.svg`; the full set is one file per icon under `packages/npm/assets/icons/`.
 <!-- /generated:icon-counts -->

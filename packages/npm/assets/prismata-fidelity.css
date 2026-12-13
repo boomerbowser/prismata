@@ -2,8 +2,8 @@
  *
  * A scope opts in with data-prismata-fidelity="full" or "lite"; without the
  * attribute nothing here applies and Prismata renders its approved baseline.
- * core/assets/core/fidelity.js chooses the tier and writes the attribute, and
- * core/docs/materials.md ("Fidelity tiers") is the specification.
+ * packages/npm/assets/core/fidelity.js chooses the tier and writes the attribute, and
+ * packages/npm/docs/materials.md ("Fidelity tiers") is the specification.
  *
  * Every rule here keeps the material hierarchy, the geometry and the tested
  * contrast pairs, and every accessibility setting outranks every tier: reduced

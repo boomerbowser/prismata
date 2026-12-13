@@ -54,7 +54,7 @@ file into `parity.json`. Each status says which build it came from.
 Neither desktop has a platform spring API to map onto. The Rust library
 integrates the damped oscillator from `stiffness`, `damping` and `mass`, as the
 web does. Do not fit a new parameterisation. Validate the port against
-`core/assets/core/spring.js` by sampling both at the same times. Settling time
+`packages/npm/assets/core/spring.js` by sampling both at the same times. Settling time
 must match `tools/validate-motion.cjs` within the same 15%.
 
 If a later toolkit exposes a spring of its own, add a `platform.rust` block to

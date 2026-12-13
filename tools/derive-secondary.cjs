@@ -7,7 +7,7 @@
  *
  * Each palette's companion becomes `secondary`, `onSecondary`,
  * `secondarySoft` and `onSecondarySoft` per mode, fitted by the same function
- * the generator uses (`actionRoles` in core/assets/core/palette.js) against the
+ * the generator uses (`actionRoles` in packages/npm/assets/core/palette.js) against the
  * palette's own approved canvas, surface and surfaceAlt, with its chroma
  * capped at the primary's, so it is never more saturated than the primary. Rank
  * itself comes from placement and the one-primary rule, not from colour. No
@@ -24,9 +24,9 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const palette = require('../core/assets/core/palette.js');
+const palette = require('../packages/npm/assets/core/palette.js');
 
-const DTCG = path.join(__dirname, '../core/tokens/prismata.tokens.json');
+const DTCG = path.join(__dirname, '../packages/npm/tokens/prismata.tokens.json');
 const ROLES = {
   secondary: 'Second action colour, from the companion',
   onSecondary: 'Ink on the second action colour',

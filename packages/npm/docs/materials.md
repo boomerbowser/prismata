@@ -167,7 +167,7 @@ The inactive window still removes the atmosphere whatever the style.
 ## Fidelity tiers (3.1)
 
 A scope renders at one of three fidelities, chosen with
-`data-prismata-fidelity` (written by `core/assets/core/fidelity.js`, or by a
+`data-prismata-fidelity` (written by `packages/npm/assets/core/fidelity.js`, or by a
 platform library's provider). Load `@prismata/core/fidelity` after
 `@prismata/core/css`.
 

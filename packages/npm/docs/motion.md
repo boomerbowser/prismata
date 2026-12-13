@@ -228,8 +228,8 @@ including that reduced motion still applies the state instantly.
 
 <!-- generated:recipes -->
 
-All 60 recipes in 9 categories, generated from `core/tokens/motion-recipes.json`. Damping ratio and
-overshoot are derived from each recipe's spring by `core/assets/core/spring.js`, so a
+All 60 recipes in 9 categories, generated from `packages/npm/tokens/motion-recipes.json`. Damping ratio and
+overshoot are derived from each recipe's spring by `packages/npm/assets/core/spring.js`, so a
 retuned spring cannot leave a stale number in this table.
 
 A damping ratio below 1 overshoots and settles back; exactly 1 is the fastest approach
@@ -357,7 +357,7 @@ correct is a material question; see the signature policy below.
 
 <!-- generated:shaders -->
 
-Generated from `core/assets/shaders/manifest.json` (version 2.0.0).
+Generated from `packages/npm/assets/shaders/manifest.json` (version 2.0.0).
 
 **The contract is the uniform set, not the GLSL.** A platform that honours these
 uniforms has implemented Prismata's shader layer correctly, whether it does so in
