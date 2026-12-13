@@ -10,7 +10,7 @@ a platform when that platform's record says `implemented`. A platform with no
 record is `not-started` for every component.
 
 Four more are planned, each a column in `parity.json` and an entry in
-`core/tokens/libraries.json`: React Native, SwiftUI, Jetpack Compose, and Rust.
+`packages/npm/tokens/libraries.json`: React Native, SwiftUI, Jetpack Compose, and Rust.
 The Rust library is the desktop library for Windows and Linux. Its preliminary
 parity guide is [`rust/PARITY.md`](rust/PARITY.md).
 
@@ -19,14 +19,14 @@ parity guide is [`rust/PARITY.md`](rust/PARITY.md).
 The full contract is [`CONTRACT.md`](CONTRACT.md). In outline, a library must:
 
 - Consume Prismata's published tokens and redeclare no value. The canonical source
-  is `core/tokens/prismata.tokens.json`. The catalogue names every component's
-  surface from `core/tokens/surfaces.json`, and a library implements each surface
+  is `packages/npm/tokens/prismata.tokens.json`. The catalogue names every component's
+  surface from `packages/npm/tokens/surfaces.json`, and a library implements each surface
   once.
 - Implement the material hierarchy Plastic → Frost → Resin, plus Haze, Stone and
   Mirage, with techniques that suit the platform. A CSS approximation is not a
   native optical specification.
 - Preserve the documented focus, selection, geometry, motion and reduced-effects
-  contracts. They are in the specification chapters in `core/docs/`.
+  contracts. They are in the specification chapters in `packages/npm/docs/`.
 - Ship its own accessibility and visual-regression evidence. Prismata's
   verification covers the design system package and says nothing about a library
   built on it.

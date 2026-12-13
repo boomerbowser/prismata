@@ -1,5 +1,5 @@
 {
-  "$description": "Per-platform implementation status for every component Prismata specifies. Generated from core/tokens/catalogue/ with status merged from libraries/status/<platform>.json. A component present in one library is expected in the others, with the same states, semantics, surfaces and token bindings.",
+  "$description": "Per-platform implementation status for every component Prismata specifies. Generated from packages/npm/tokens/catalogue/ with status merged from libraries/status/<platform>.json. A component present in one library is expected in the others, with the same states, semantics, surfaces and token bindings.",
   "generated": "tools/build-catalogue.cjs",
   "benchmarks": [
     "mantine",

@@ -19,7 +19,7 @@
  *
  * What this does:
  *
- *   1. Adds `surface` to every entry, drawn from `core/tokens/surfaces.json`.
+ *   1. Adds `surface` to every entry, drawn from `packages/npm/tokens/surfaces.json`.
  *      The first surface is the entry's own outermost material; further ones
  *      are the compositions inside it, outer to inner. `build-catalogue.cjs`
  *      validates every one against the vocabulary and refuses a vocabulary
@@ -41,9 +41,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const DIR = path.resolve(__dirname, '../core/tokens/catalogue');
-const SURFACES = require('../core/tokens/surfaces.json').surfaces.map((s) => s.id);
-const RECIPES = new Set(require('../core/tokens/motion-recipes.json').recipes.map((r) => r.id));
+const DIR = path.resolve(__dirname, '../packages/npm/tokens/catalogue');
+const SURFACES = require('../packages/npm/tokens/surfaces.json').surfaces.map((s) => s.id);
+const RECIPES = new Set(require('../packages/npm/tokens/motion-recipes.json').recipes.map((r) => r.id));
 const WRITE = process.argv.includes('--write');
 
 /* ------------------------------------------------------------------ surfaces

@@ -5,8 +5,8 @@
  * the code.
  */
 const assert = require('node:assert/strict');
-const state = require('../core/assets/core/state.js');
-const preferences = require('../core/assets/core/preferences.js');
+const state = require('../packages/npm/assets/core/state.js');
+const preferences = require('../packages/npm/assets/core/preferences.js');
 
 const results = [];
 function check(name, fn) {
@@ -133,7 +133,7 @@ check('a missing or invalid speed falls back to 1x', () => {
 
 /* ------------------------------------------------------------- springs */
 
-const spring = require('../core/assets/core/spring.js');
+const spring = require('../packages/npm/assets/core/spring.js');
 
 check('a critically damped spring does not overshoot', () => {
   const critical = { stiffness: 180, damping: 2 * Math.sqrt(180), mass: 1 };
@@ -207,7 +207,7 @@ check('the platform mapping round-trips the damping ratio', () => {
    This is a source check because a branch that did not apply leaves nothing in
    the computed style for a runtime check to look at. */
 check('every webkit scrollbar rule sits behind the legacy guard', () => {
-  const source = require('node:fs').readFileSync(require('node:path').join(__dirname, '../core/assets/prismata.css'), 'utf8');
+  const source = require('node:fs').readFileSync(require('node:path').join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
   /* Comments name the pseudo-element in order to explain it. Blanked rather than
      deleted so the offsets below still point at the real line. */
   const css = source.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, ' '));
@@ -233,7 +233,7 @@ check('every webkit scrollbar rule sits behind the legacy guard', () => {
    its content is reachable by keyboard, and it must get Prismata's ring rather
    than the browser's default. */
 check('the focus halo reaches anything focusable, not only native controls', () => {
-  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '../core/assets/prismata.css'), 'utf8');
+  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
   for (const rule of css.match(/[^{}]*:focus-visible[^{}]*\{[^}]*\}/g) ?? []) {
     if (!/outline:[^;]*var\(--pr-focus-core/.test(rule)) continue;
     assert.match(rule, /\[tabindex\]:focus-visible/,
@@ -267,7 +267,7 @@ const FOCUS = {
 
 function focusBlocks() {
   const css = require('node:fs').readFileSync(
-    require('node:path').join(__dirname, '../core/assets/prismata-theme.css'), 'utf8');
+    require('node:path').join(__dirname, '../packages/npm/assets/prismata-theme.css'), 'utf8');
   /* The theme writes a light block and a dark one. Split on the ring so each
      block's feathers are read beside the ring that references them. Otherwise
      both resolve to the first definition in the file and the dark-mode alphas
@@ -343,7 +343,7 @@ check('the feather alphas lift in dark mode and hold in light', () => {
    page may contain both axes. */
 check('only a surface over the page contains its scroll on both axes', () => {
   const css = require('node:fs').readFileSync(
-    require('node:path').join(__dirname, '../core/assets/prismata.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    require('node:path').join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   const OVERLAYS = /^\.pr-(dialog|dialog-body|scroll-contain)$/;
   const offenders = [];
   for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
@@ -363,7 +363,7 @@ check('only a surface over the page contains its scroll on both axes', () => {
    into the resolver and not the stylesheet. */
 check('the stylesheet fallback is the same recipe as the exported theme', () => {
   const css = require('node:fs').readFileSync(
-    require('node:path').join(__dirname, '../core/assets/prismata.css'), 'utf8');
+    require('node:path').join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
   const m = /box-shadow:\s*var\(--pr-focus-ring,([\s\S]*?)\)\}/.exec(css);
   assert.ok(m, 'no --pr-focus-ring fallback in prismata.css');
   const geometry = [...m[1].matchAll(/0\s+(\d+px|0)\s+(\d+px)(?:\s+(\d+px))?/g)]
@@ -433,9 +433,9 @@ check('the stylesheet honours the token values it is bound to', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const tokens = JSON.parse(fs.readFileSync(
-    path.join(__dirname, '../core/tokens/prismata.tokens.json'), 'utf8'));
+    path.join(__dirname, '../packages/npm/tokens/prismata.tokens.json'), 'utf8'));
   const css = fs.readFileSync(
-    path.join(__dirname, '../core/assets/prismata.css'), 'utf8')
+    path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8')
     .replace(/\/\*[\s\S]*?\*\//g, '');
 
   const value = (dotted) => dotted.split('.').reduce((node, key) => {
@@ -503,7 +503,7 @@ check('the button vocabulary is primary, secondary, quiet and danger', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const css = fs.readFileSync(
-    path.join(__dirname, '../core/assets/prismata.css'), 'utf8')
+    path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8')
     .replace(/\/\*[\s\S]*?\*\//g, '');
 
   /* Every rule whose selector names `.pr-button`, in document order. */
@@ -563,7 +563,7 @@ check('the button vocabulary is primary, secondary, quiet and danger', () => {
    prettier, must pass them before it ships. */
 
 const charts = (() => {
-  const tokens = require('../core/tokens/prismata.json');
+  const tokens = require('../packages/npm/tokens/prismata.json');
   const channels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
   const linear = (v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : (((v / 255) + 0.055) / 1.055) ** 2.4);
   const luminance = (hex) => {
@@ -673,7 +673,7 @@ check('no series colour is the action colour', () => {
    becomes `--pr-chart-series1`, which resolves to nothing in every chart in
    every consumer and throws no error. */
 check('the series scale is published as --pr-chart-series-N, and ends', () => {
-  const prismata = require('../core/assets/prismata.js');
+  const prismata = require('../packages/npm/assets/prismata.js');
   for (const { id, mode, series } of charts.every) {
     const resolved = prismata.resolve({ palette: id }, mode);
     series.forEach((hex, i) => {
@@ -743,12 +743,12 @@ check('the intensity ramp moves one way', () => {
    with no rule in the stylesheet can be read by only one renderer (D-9, R-15
    and D-11 were each this defect), and a catalogue entry naming a surface
    outside the vocabulary names a material Prismata never defined. */
-const surfaces = require('../core/tokens/surfaces.json').surfaces;
-const catalogue = require('node:fs').readdirSync(require('node:path').join(__dirname, '../core/tokens/catalogue'))
+const surfaces = require('../packages/npm/tokens/surfaces.json').surfaces;
+const catalogue = require('node:fs').readdirSync(require('node:path').join(__dirname, '../packages/npm/tokens/catalogue'))
   .filter((f) => f.endsWith('.json')).sort()
-  .flatMap((f) => require(require('node:path').join(__dirname, '../core/tokens/catalogue', f)).components);
+  .flatMap((f) => require(require('node:path').join(__dirname, '../packages/npm/tokens/catalogue', f)).components);
 const stylesheet = require('node:fs').readFileSync(
-  require('node:path').join(__dirname, '../core/assets/prismata.css'), 'utf8');
+  require('node:path').join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
 const stylesheetCode = stylesheet.replace(/\/\*[\s\S]*?\*\//g, '');
 
 check('every surface in the vocabulary has a recipe in prismata.css', () => {
@@ -779,9 +779,9 @@ check('every surface publishes its recipe as token references, and the file is c
   const fs = require('node:fs');
   const path = require('node:path');
   const { buildSurfaceRecipes } = require('../tools/build-surface-recipes.cjs');
-  const file = path.join(__dirname, '../core/tokens/surface-recipes.json');
+  const file = path.join(__dirname, '../packages/npm/tokens/surface-recipes.json');
   const onDisk = fs.readFileSync(file, 'utf8');
-  assert.equal(onDisk, buildSurfaceRecipes(), 'core/tokens/surface-recipes.json is stale: run node tools/build-surface-recipes.cjs');
+  assert.equal(onDisk, buildSurfaceRecipes(), 'packages/npm/tokens/surface-recipes.json is stale: run node tools/build-surface-recipes.cjs');
   const recipes = JSON.parse(onDisk).surfaces;
   /* Every surface resolves fully, or its record says why it cannot (C-S1). */
   const { unexplainedGaps } = require('../tools/build-surface-recipes.cjs');
@@ -797,12 +797,12 @@ check('every surface publishes its recipe as token references, and the file is c
 
   const defined = new Set();
   for (const sheet of ['prismata-theme.css', 'prismata.css', 'prismata-fidelity.css']) {
-    const text = fs.readFileSync(path.join(__dirname, '../core/assets', sheet), 'utf8');
+    const text = fs.readFileSync(path.join(__dirname, '../packages/npm/assets', sheet), 'utf8');
     for (const m of text.matchAll(/(--pr-[-\w]+)\s*:/g)) defined.add(m[1]);
   }
   /* The lite tier's measurements (`--pr-lite-w`, `-h`, `-x`, `-y`) are set by the
      fidelity runtime when layout changes, not by a stylesheet. */
-  const runtime = fs.readFileSync(path.join(__dirname, '../core/assets/core/fidelity.js'), 'utf8');
+  const runtime = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/core/fidelity.js'), 'utf8');
   for (const m of runtime.matchAll(/setProperty\(\s*'(--pr-[-\w]+)'/g)) defined.add(m[1]);
   for (const r of recipes) {
     for (const token of r.tokens) assert.ok(defined.has(token), `${r.id} references ${token}, which no stylesheet defines`);
@@ -880,8 +880,8 @@ check('every surface publishes its recipe as token references, and the file is c
 });
 
 check('every motion id the catalogue claims is a recipe or a material preset', () => {
-  const recipes = new Set(require('../core/tokens/motion-recipes.json').recipes.map((r) => r.id));
-  const presets = new Set(require('../core/assets/core/presets.js').PRESETS);
+  const recipes = new Set(require('../packages/npm/tokens/motion-recipes.json').recipes.map((r) => r.id));
+  const presets = new Set(require('../packages/npm/assets/core/presets.js').PRESETS);
   for (const c of catalogue) {
     for (const id of c.motion || []) {
       assert.ok(recipes.has(id) || presets.has(id), `${c.id} claims "${id}", which is neither`);
@@ -893,7 +893,7 @@ check('every motion id the catalogue claims is a recipe or a material preset', (
    wrote by hand; published here, each must resolve to the recipe the library
    drew, and keep a route in every mode the base surface has one for. */
 check('the material variants resolve to their recipes in every mode', () => {
-  const recipes = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '../core/tokens/surface-recipes.json'), 'utf8')).surfaces;
+  const recipes = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '../packages/npm/tokens/surface-recipes.json'), 'utf8')).surfaces;
   const of = (id, sel) => {
     const r = recipes.find((x) => x.id === id);
     assert.ok(r.also && r.also[sel], `${id}: no recipe for ${sel}`);
@@ -996,7 +996,7 @@ check('the material variants resolve to their recipes in every mode', () => {
 /* The library registry names every platform the parity record does, once, and
    a built library names its package. */
 check('the library registry covers the parity platforms', () => {
-  const { libraries } = require('../core/tokens/libraries.json');
+  const { libraries } = require('../packages/npm/tokens/libraries.json');
   const { platforms } = require('../libraries/parity.json');
   assert.deepEqual(libraries.map((l) => l.platform), platforms, 'libraries.json platforms differ from parity.json');
   for (const l of libraries) {
@@ -1046,7 +1046,7 @@ check('every focus ring waits for keyboard modality, and the modality is read fr
       assert.ok(part.trim().startsWith(GATE), `a focus ring drawn whatever the modality: ${part.trim().slice(0, 120)}`);
     }
   }
-  const modality = require('../core/assets/core/modality.js');
+  const modality = require('../packages/npm/assets/core/modality.js');
   const key = (k, extra = {}) => modality.modalityForKey({ key: k, metaKey: false, ctrlKey: false, altKey: false, target: null, ...extra });
   const field = { nodeType: 1, tagName: 'INPUT', isContentEditable: false, getAttribute: () => 'text' };
   assert.equal(key('Tab'), 'keyboard', 'Tab moves focus');
@@ -1134,12 +1134,12 @@ check('a navigation entry marks its current location with a flat dot inside its 
    part: the token in the theme, the literal only as the fallback. */
 check('the switch and the choice box read their published tokens', () => {
   const theme = require('node:fs').readFileSync(
-    require('node:path').join(__dirname, '../core/assets/prismata-theme.css'), 'utf8');
+    require('node:path').join(__dirname, '../packages/npm/assets/prismata-theme.css'), 'utf8');
   for (const name of ['--pr-switch-track-width', '--pr-switch-track-height', '--pr-choice-box-size', '--pr-choice-box-radius', '--pr-action-disabled-opacity']) {
     assert.ok(theme.includes(name + ':'), `${name} is not exported by the theme`);
     assert.ok(stylesheetCode.includes(`var(${name}`), `${name} is exported and nothing reads it`);
   }
-  const tokens = require('../core/tokens/prismata.tokens.json').component;
+  const tokens = require('../packages/npm/tokens/prismata.tokens.json').component;
   assert.match(theme, new RegExp(`--pr-switch-track-width:\\s*${tokens.switch.trackWidth.$value}`));
   assert.match(theme, new RegExp(`--pr-choice-box-size:\\s*${tokens.choice.boxSize.$value}`));
 });
@@ -1151,7 +1151,7 @@ check('the switch and the choice box read their published tokens', () => {
 check('the rulings of 29 September 2026 hold in the stylesheet', () => {
   const fs = require('node:fs');
   const path = require('node:path');
-  const motionCss = fs.readFileSync(path.join(__dirname, '../core/assets/motion.css'), 'utf8');
+  const motionCss = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/motion.css'), 'utf8');
   /* D-21: the reset hover that never rendered stays deleted. */
   assert.ok(!/\.pr-button:hover\s*\{[^}]*brightness/.test(stylesheetCode),
     'the reset layer brightens a hovered .pr-button again, which prismata.component erases (D-21)');
@@ -1275,8 +1275,8 @@ check('forced colours reset every control surface\'s backdrop-filter, importantl
    itself; this keeps the names from drifting apart. */
 check('the selection pill: stylesheet, runtime and recipe agree', () => {
   const fs = require('node:fs'), path = require('node:path');
-  const motion = fs.readFileSync(path.join(__dirname, '../core/assets/motion.js'), 'utf8');
-  const recipes = JSON.parse(fs.readFileSync(path.join(__dirname, '../core/tokens/motion-recipes.json'), 'utf8')).recipes;
+  const motion = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/motion.js'), 'utf8');
+  const recipes = JSON.parse(fs.readFileSync(path.join(__dirname, '../packages/npm/tokens/motion-recipes.json'), 'utf8')).recipes;
   for (const name of ['x', 'y', 'width', 'height', 'radius']) {
     assert.ok(stylesheetCode.includes(`var(--pr-pill-${name}`), `prismata.css does not read --pr-pill-${name}`);
   }
@@ -1293,7 +1293,7 @@ check('the selection pill: stylesheet, runtime and recipe agree', () => {
 
 const fs = require('node:fs');
 const path = require('node:path');
-const fidelity = require('../core/assets/core/fidelity.js');
+const fidelity = require('../packages/npm/assets/core/fidelity.js');
 
 check('fidelity: baseline is the default and the approved look', () => {
   assert.equal(fidelity.resolveFidelity().tier, 'baseline');
@@ -1340,7 +1340,7 @@ check('fidelity: accessibility settings resolve every request to baseline', () =
 });
 
 check('fidelity: the stylesheet keeps every tier inside the layer it overrides', () => {
-  const sheet = fs.readFileSync(path.join(__dirname, '../core/assets/prismata-fidelity.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const sheet = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata-fidelity.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   /* No rule outside a layer: an unlayered tier rule would outrank every
      accessibility rule in prismata.css whatever its specificity. */
   let depth = 0; let i = 0; const top = [];
@@ -1370,14 +1370,14 @@ check('fidelity: the Liquid Glass lens is edge lensing, clear at the centre', ()
   assert.equal(weight(0, 16), 1);
   assert.equal(weight(16, 16), 0);
   assert.ok(weight(4, 16) > weight(8, 16) && weight(8, 16) > weight(12, 16));
-  const source = fs.readFileSync(path.join(__dirname, '../core/assets/core/fidelity.js'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/core/fidelity.js'), 'utf8');
   assert.ok(source.includes('(1 - t) * (1 - t)'), 'lensMap no longer uses the (1 - t)^2 rim profile');
   assert.ok(/color-interpolation-filters', 'sRGB'/.test(source), 'the lens filter must interpolate in sRGB or the map is re-encoded');
 });
 
 check('the shader manifest declares every uniform the shaders read', () => {
-  const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../core/assets/shaders/manifest.json'), 'utf8'));
-  const dir = path.join(__dirname, '../core/assets/shaders');
+  const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../packages/npm/assets/shaders/manifest.json'), 'utf8'));
+  const dir = path.join(__dirname, '../packages/npm/assets/shaders');
   for (const file of fs.readdirSync(dir).filter((f) => /\.(frag|glsl)$/.test(f))) {
     for (const m of fs.readFileSync(path.join(dir, file), 'utf8').matchAll(/^\s*uniform\s+\w+\s+(u_\w+)/gm)) {
       assert.ok(manifest.uniforms[m[1]], `${file} reads ${m[1]}, which the manifest's uniform contract does not declare`);
@@ -1387,9 +1387,9 @@ check('the shader manifest declares every uniform the shaders read', () => {
 
 /* ---------------------------------------------------- generated palettes */
 
-const paletteGen = require('../core/assets/core/palette.js');
-const resolver = require('../core/assets/prismata.js');
-const flat = require('../core/tokens/prismata.json');
+const paletteGen = require('../packages/npm/assets/core/palette.js');
+const resolver = require('../packages/npm/assets/prismata.js');
+const flat = require('../packages/npm/tokens/prismata.json');
 
 check('palettes: any brand colour yields a palette that clears every floor', () => {
   /* A seeded walk, so a failure reproduces. */
@@ -1455,8 +1455,8 @@ check('palettes: every authored palette carries a distinct, derived secondary pa
    changes Plastic, lite takes the live blur off Frost, and the lens a native
    port builds is the one the web runtime builds. */
 check('recipes: atmosphere styles and fidelity tiers are published as variants', () => {
-  const recipes = require('../core/tokens/surface-recipes.json');
-  const fidelity = require('../core/assets/core/fidelity.js');
+  const recipes = require('../packages/npm/tokens/surface-recipes.json');
+  const fidelity = require('../packages/npm/assets/core/fidelity.js');
   const byId = Object.fromEntries(recipes.surfaces.map((s) => [s.id, s]));
   for (const style of ['horizon', 'spotlight', 'mesh', 'still']) {
     const v = byId.plastic.variants.atmosphere[style];
@@ -1497,7 +1497,7 @@ check('palettes: the resolver and preferences accept a generated palette in plac
 });
 
 check('atmosphere styles: every style is a Plastic recipe in the stylesheet, and still is flat', () => {
-  const css = fs.readFileSync(path.join(__dirname, '../core/assets/prismata.css'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
   for (const style of preferences.ATMOSPHERE_STYLES.filter((s) => s !== 'aurora')) {
     assert.ok(css.includes(`[data-prismata-atmosphere=${style}]) :is(.pr-plastic,.pr-foundation)`), `no Plastic rule for ${style}`);
   }
@@ -1511,10 +1511,10 @@ check('atmosphere styles: every style is a Plastic recipe in the stylesheet, and
  * banner said so. Nothing compared it with the package, so nothing noticed.
  */
 check('the library states the version of the package it ships in', () => {
-  const released = require('../core/package.json').version;
-  const source = require('../core/tokens/prismata.tokens.json');
-  const flat = require('../core/tokens/prismata.json');
-  const prismata = require('../core/assets/prismata.js');
+  const released = require('../packages/npm/package.json').version;
+  const source = require('../packages/npm/tokens/prismata.tokens.json');
+  const flat = require('../packages/npm/tokens/prismata.json');
+  const prismata = require('../packages/npm/assets/prismata.js');
   assert.equal(source.$meta.version, released, 'the token source states another version; run the token build');
   assert.equal(flat.version, released, 'the generated tokens state another version; run the token build');
   assert.equal(prismata.version, released, 'Prismata.version is not the package version');
@@ -1526,7 +1526,7 @@ check('the library states the version of the package it ships in', () => {
    included. `exportCSS` looked its name up among the authored palettes and
    threw. */
 check('a generated palette can be exported', () => {
-  const prismata = require('../core/assets/prismata.js');
+  const prismata = require('../packages/npm/assets/prismata.js');
   const palette = paletteGen.generatePalette({ seed: '#0B7A53', name: 'Fern' });
   const css = prismata.exportCSS({ palette });
   assert.ok(css.includes('· Fern\n'), 'the export does not name the generated palette');
@@ -1538,11 +1538,11 @@ check('a generated palette can be exported', () => {
    every other library-relative link in the specification, and the sprite from
    beside the manifest's folder, wherever the package was put. */
 check('the icon gallery addresses its files relative to the package', () => {
-  const page = fs.readFileSync(path.join(__dirname, '../core/docs/icons.md'), 'utf8');
+  const page = fs.readFileSync(path.join(__dirname, '../packages/npm/docs/icons.md'), 'utf8');
   const manifest = /data-manifest="([^"]+)"/.exec(page);
   assert.ok(manifest, 'icons.md has no gallery manifest');
-  assert.ok(fs.existsSync(path.join(__dirname, '../core/docs', manifest[1])), `icons.md addresses ${manifest[1]}, which is not in the package`);
-  const script = fs.readFileSync(path.join(__dirname, '../core/assets/icons.js'), 'utf8');
+  assert.ok(fs.existsSync(path.join(__dirname, '../packages/npm/docs', manifest[1])), `icons.md addresses ${manifest[1]}, which is not in the package`);
+  const script = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/icons.js'), 'utf8');
   assert.ok(!/['"`]\.\.\/assets\/icons\.svg/.test(script), 'icons.js addresses the sprite relative to the page');
 });
 

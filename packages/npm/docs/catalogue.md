@@ -4,7 +4,7 @@ Prismata specifies 284 components across 14 categories. Parity is measured again
 
 Prismata specifies appearance: anatomy, states, material, geometry and the semantics a correct implementation must expose. It does not ship focus management, menu keyboard behaviour, date arithmetic or a rich-text engine. Products bring their own accessible primitives and style them with Prismata. Every entry says which parts Prismata supplies and which parts the product owns.
 
-This chapter is generated from `core/tokens/catalogue/`. The same source generates the parity manifest in `libraries/parity.json`, so a component cannot appear in one and not the other.
+This chapter is generated from `packages/npm/tokens/catalogue/`. The same source generates the parity manifest in `libraries/parity.json`, so a component cannot appear in one and not the other.
 
 ## Coverage
 
@@ -28,7 +28,7 @@ This chapter is generated from `core/tokens/catalogue/`. The same source generat
 
 ## Surfaces
 
-Every component is made of one or more of these surfaces. Its Surface row names them, outer to inner. The vocabulary is `core/tokens/surfaces.json`. Each surface is implemented by the `prismata.css` recipe shown, and the build refuses a component that names a surface with no recipe. A library implements each surface once, and every component made of that surface uses the implementation.
+Every component is made of one or more of these surfaces. Its Surface row names them, outer to inner. The vocabulary is `packages/npm/tokens/surfaces.json`. Each surface is implemented by the `prismata.css` recipe shown, and the build refuses a component that names a surface with no recipe. A library implements each surface once, and every component made of that surface uses the implementation.
 
 | Surface | Materials | Recipe | Components | Use |
 | --- | --- | --- | --- | --- |

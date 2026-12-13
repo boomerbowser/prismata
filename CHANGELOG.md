@@ -4,6 +4,16 @@ Notable changes to Prismata. The format follows [Keep a Changelog](https://keepa
 
 Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. The entries below 3.0.0 are kept as they were written, under the old names.
 
+## [Unreleased]
+
+The work for 4.0.0, on the `next` branch.
+
+### Changed
+
+- **The package's folder in this repository is `packages/npm/`.** It was `core/`. Nothing
+  a consumer imports changes. `repository.directory` in the manifest, and the comments and
+  documents in the package that name a file of this repository, give the new path.
+
 ## [3.2.2] - 2026-12-03
 
 ### Fixed

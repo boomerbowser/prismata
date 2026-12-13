@@ -34,10 +34,10 @@ const { resolve, join, relative } = require('node:path');
 const { createRequire } = require('node:module');
 const { tmpdir } = require('node:os');
 
-/* The package is `core/`. There are two manifests: `core/package.json` is
+/* The package is `packages/npm/`. There are two manifests: `packages/npm/package.json` is
    @prismata/core and is published, and the one beside `tools/` is private
    machinery that runs the build and is never installed. */
-const root = resolve(__dirname, '..', 'core');
+const root = resolve(__dirname, '..', 'packages/npm');
 const manifest = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
 
 /* Named patterns rather than one regex, so a failure says which rule it broke
