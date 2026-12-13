@@ -1,0 +1,69 @@
+# Realignment: questions for Meridian (13 December 2026)
+
+For [the plan](2026-12-13-realignment-plan.md). Answer like `15A 16C 17Z: …`. A skipped
+question stays open.
+
+## P-15. Is stage 1 approved?
+
+The baseline is too much for one plan, so it is split into eight stages: values, materials and
+Mirage, states, motion, spacing and atmosphere, documents, web conformance, and reading the
+record out of Sketch. Only stage 1 is planned in detail. It ends in two pull requests for you
+to merge.
+
+- **A (recommended).** Approve the split and carry out stage 1. Each later stage comes to you
+  on its own.
+- B. Plan all eight stages in detail before any is built.
+- C. Approve the split, but hold stage 1.
+- Z. In your own words.
+
+## P-16. When is the first 4.0.0-alpha?
+
+You approved (P-13 A) that the first alpha already carries the baseline. The baseline is now
+five stages of changes to core, so that alpha is further away than it sounded. The handoff also
+says not to ship partial looks.
+
+- **A (recommended).** After stage 6, when core carries the whole look and its documents. React
+  and the website are then matched against that alpha.
+- B. After stage 1, marked as partial: new colours with old states and motion.
+- C. After stage 3: colours, materials and states, with the old motion and spacing.
+- Z. In your own words.
+
+## P-17. Resin's scrollbar thumb is too faint in three palettes
+
+In light mode the thumb measures 2.95 on Harbor and Ion and 2.96 on Fog. Core's floor for a
+control is 3. It is the main colour at 80% strength in every palette.
+
+- **A (recommended).** 84% in every palette. The lowest becomes 3.15. Hard to see by eye.
+- B. 84% in those three only, so the thumb's strength varies by palette.
+- C. Leave it, and record an exception to the floor.
+- Z. In your own words.
+
+## P-18. Graphite's text on selected Haze, in dark mode
+
+The text is `#DEDEDE` on a `#404040` fill at 80%. Over a pure yellow or white backdrop it
+measures 4.14 to 4.27, and the floor is 4.5. The other seven palettes pass, at 5.18 or more.
+
+- **A (recommended).** Lighten the text to `#EAEAEA` (4.63). The fill stays as drawn.
+- B. Darken the fill to `#373737` (4.60). Selected items look a little deeper.
+- C. Leave it, and record an exception to the floor.
+- Z. In your own words.
+
+A to either P-17 or P-18 changes the record, so all ten Sketch documents are rebuilt once.
+
+## P-19. Palettes made from a customer's own brand colour
+
+Core can build a palette from any brand colour. It uses the old rule: a second colour far round
+the colour wheel, where your eight now use a neighbouring one.
+
+- **A (recommended).** Leave it as it is for now, and design the new rule in Sketch as its own
+  piece before 4.0.0.
+- B. Leave it as it is for good. Brand palettes keep their own rule.
+- C. Change it in stage 1, without a design step.
+- Z. In your own words.
+
+## P-20. Who carries out stage 1?
+
+- **A (recommended).** I do, in this session, with no other agents, as with the last plan.
+- B. I do, and one fresh agent reviews the whole change before you see it.
+- C. A fresh agent for each task, with a review after each. Slowest and most costly.
+- Z. In your own words.
