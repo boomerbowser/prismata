@@ -1229,7 +1229,7 @@ span.pr-status>span {
 /* ---------------------------------------------------------------------------
    Component recipes for the catalogue, 28 September 2026.
 
-   `core/tokens/surfaces.json` names the closed set of material compositions a
+   `packages/npm/tokens/surfaces.json` names the closed set of material compositions a
    component may be made of, and every catalogue entry says which it is. Most
    of the vocabulary was already here. Four compositions were not, and the R-19
    sweep named them: a navigation link, a nav rail item, a drag handle, and the

@@ -12,10 +12,13 @@ npm install @prismata/core
 
 | Folder | Contents |
 |---|---|
-| [`core/`](core/) | The published package. It holds the DTCG token source and every generated form of it, the resolver, the headless core, the stylesheets and the exported theme, 1022 icons, the shader sources, Manrope, the TypeScript, Swift and Kotlin exports, the third-party licences, and the eleven specification chapters in [`core/docs/`](core/docs/). |
+| [`packages/npm/`](packages/npm/) | The npm package, `@prismata/core`. It holds the DTCG token source and every generated form of it, the resolver, the headless core, the stylesheets and the exported theme, 1022 icons, the shader sources, Manrope, the TypeScript, Swift and Kotlin exports, the third-party licences, and the eleven specification chapters in [`packages/npm/docs/`](packages/npm/docs/). |
 | [`libraries/`](libraries/) | The contract for platform component libraries, the parity manifest, and each platform's status record. |
 | [`tools/`](tools/), [`tests/`](tests/), [`validation/`](validation/) | The build, the checks, and the records the checks write. Node only. |
 | [`proposals/`](proposals/) | Design proposals and the issue trackers. |
+
+On `main`, which holds the 3.2.x releases, the npm package is in `core/`. Everything
+else is in the same place on both branches.
 
 A component library implements Prismata for one platform and takes its tokens and
 material definitions from this package. The requirements are in
@@ -30,6 +33,27 @@ evidence are in a separate repository,
 installs this package from npm and renders the specification that ships inside
 it, so everything the site shows is something a consumer of the package also
 receives.
+
+## Branches
+
+| Branch | Holds |
+|---|---|
+| `main` | The released version, 3.2.x |
+| `next` | The pre-release of 4.0. It becomes `main` when 4.0 is adopted |
+
+A fix to 3.2.x is made from `main` and merged there. Then it is carried to `next`:
+
+```sh
+git switch -c carry/main-into-next origin/next
+git -c merge.directoryRenames=true merge origin/main
+npm ci
+npm test
+```
+
+The setting puts files that are new on `main` under `core/` into `packages/npm/`. GitHub's
+merge button does not read it, so the merge is made on a branch first. Commit what
+`npm test` regenerates, then open a pull request from that branch into `next`. If a
+generated file conflicts, run `npm run build` again and do not merge it by hand.
 
 ## Build and check
 

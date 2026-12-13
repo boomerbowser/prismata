@@ -12,10 +12,10 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const SOURCE = path.join(ROOT, 'node_modules/lucide-static/icons');
-const OUT = path.join(ROOT, 'core/assets/icons');
+const OUT = path.join(ROOT, 'packages/npm/assets/icons');
 const MANIFEST = path.join(OUT, 'manifest.json');
-const SPRITE = path.join(ROOT, 'core/assets/icons.svg');
-const LICENSE_OUT = path.join(ROOT, 'core/licenses/lucide-LICENSE.txt');
+const SPRITE = path.join(ROOT, 'packages/npm/assets/icons.svg');
+const LICENSE_OUT = path.join(ROOT, 'packages/npm/licenses/lucide-LICENSE.txt');
 
 const TARGET = 1000;
 
@@ -152,7 +152,7 @@ fs.writeFileSync(MANIFEST, JSON.stringify({
   required: REQUIRED,
   sources: {
     prismata: { count: entries.filter((e) => e.source === 'prismata').length, license: 'Original work' },
-    lucide: { count: entries.filter((e) => e.source === 'lucide').length, license: 'ISC', notice: 'core/licenses/lucide-LICENSE.txt' },
+    lucide: { count: entries.filter((e) => e.source === 'lucide').length, license: 'ISC', notice: 'packages/npm/licenses/lucide-LICENSE.txt' },
   },
   icons: entries,
 }, null, 2) + '\n');

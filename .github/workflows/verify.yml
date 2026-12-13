@@ -11,7 +11,7 @@ name: Verify
 
 on:
   push:
-    branches: [main, 'prismata-*']
+    branches: [main, next, 'prismata-*']
   pull_request:
   # Re-runnable without an empty commit. A workflow that only a push can trigger
   # cannot be used to check whether a secret was set correctly.
@@ -34,7 +34,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
 
       # Builds everything the library generates (tokens, catalogue, the
-      # exported theme and the reference sections in core/docs/), then runs the
+      # exported theme and the reference sections in packages/npm/docs/), then runs the
       # core contracts, the token validator (contrast included), the motion
       # validator, the documentation drift gate and the package boundary.
       #
@@ -57,7 +57,7 @@ jobs:
       #
       # Two files are the exception, and only for their dates.
       # `validation/token-checks.json` records in its `date` when the evidence
-      # was produced, and `core/docs/accessibility.md`'s "Checks run" row quotes
+      # was produced, and `packages/npm/docs/accessibility.md`'s "Checks run" row quotes
       # that date, so both change with the calendar rather than with the source.
       # Compared exactly, they failed this job at midnight on 23 September 2026
       # on a commit that touched neither. Both are excluded from the exact
@@ -67,12 +67,12 @@ jobs:
         run: |
           git diff --exit-code -- ':(top)' \
             ':(exclude,top)validation/token-checks.json' \
-            ':(exclude,top)core/docs/accessibility.md' || {
+            ':(exclude,top)packages/npm/docs/accessibility.md' || {
             echo "::error::A build changed a committed file. Run the build and commit the result."
             exit 1
           }
           drift=$(git diff -U0 -- ':(top)validation/token-checks.json' \
-            ':(top)core/docs/accessibility.md' \
+            ':(top)packages/npm/docs/accessibility.md' \
             | grep -E '^[+-]' | grep -vE '^(\+\+\+|---)' \
             | grep -v '"date"' | grep -v 'Checks run' || true)
           if [ -n "$drift" ]; then

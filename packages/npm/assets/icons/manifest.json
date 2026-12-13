@@ -28,7 +28,7 @@
     "lucide": {
       "count": 1009,
       "license": "ISC",
-      "notice": "core/licenses/lucide-LICENSE.txt"
+      "notice": "packages/npm/licenses/lucide-LICENSE.txt"
     }
   },
   "icons": [

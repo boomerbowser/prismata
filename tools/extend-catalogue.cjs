@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Add the components the React benchmarks ship that Prismata had not specified.
  *
- * The catalogue in core/tokens/catalogue/ is the source; libraries/parity.json is
+ * The catalogue in packages/npm/tokens/catalogue/ is the source; libraries/parity.json is
  * generated from it by build-catalogue.cjs, and `npm test` regenerates it, so an
  * edit made to parity.json directly is thrown away (an earlier version of this
  * tool lost all 55 additions that way). This one writes to the source.
@@ -16,7 +16,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const DIR = path.resolve(__dirname, '../core/tokens/catalogue');
+const DIR = path.resolve(__dirname, '../packages/npm/tokens/catalogue');
 const WRITE = process.argv.includes('--write');
 
 const R = 'Resin', H = 'Haze', F = 'Frost', S = 'Stone';
