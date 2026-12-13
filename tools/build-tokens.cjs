@@ -660,6 +660,11 @@ function buildFlat(tokens) {
     dark: p.material.plasticInactive.dark.$value,
   };
 
+  flat.elevation = {};
+  for (const [level, modes] of Object.entries(p.elevation)) {
+    if (!level.startsWith('$')) flat.elevation[level] = { light: modes.light.$value, dark: modes.dark.$value };
+  }
+
   flat.motion = {};
   for (const key of ['press', 'state', 'spatial', 'exit']) flat.motion[key] = unms(p.duration[key].$value);
   flat.motion.easing = {};
