@@ -53,3 +53,9 @@ plan comes back to you before anything is built.
 > 23: Mirage is an overlay option. There is no "Mirage option" aside from accessible variants of the Mirage overlay option. 24A. 25A. 26B. 27B. Keep in mind we'd prefer as few compromises as possible
 
 P-28 was not answered, so the design is not approved yet.
+
+## Meridian's answers (13 December 2026)
+
+> 23: Mirage is an overlay option. There is no "Mirage option" aside from accessible variants of the Mirage overlay option. 24A. 25A. 26B. 27B. Keep in mind we'd prefer as few compromises as possible between the new baseline and the platforms its rendered on.
+
+P-28 was not answered, so the design is not approved.
