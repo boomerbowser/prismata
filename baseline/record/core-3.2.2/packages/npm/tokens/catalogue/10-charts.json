@@ -1,0 +1,546 @@
+{
+  "id": "charts",
+  "name": "Charts",
+  "description": "Data visualisation on one shared surface. Prismata named no charting component before 2.0 while every React benchmark shipped one. These are specified against MUI X Charts, PrimeReact Chart and Mantine Charts. Every chart owes a text equivalent of its data, so the chart is never the only representation.",
+  "components": [
+    {
+      "id": "chart-surface",
+      "name": "Chart surface",
+      "anatomy": "The shared frame every chart draws into: plot area, axes, grid, legend and tooltip slots.",
+      "states": [
+        "at-rest",
+        "loading",
+        "empty",
+        "focus-visible"
+      ],
+      "material": "Haze plot fill on the surrounding material",
+      "surface": [
+        "haze"
+      ],
+      "geometry": "Plot area keeps the content radius; the legend is a list of pills.",
+      "semantics": "Each chart has an accessible name and a table equivalent of its data.",
+      "prismata": "Materials, grid and axis colour, focus order, empty and loading surfaces",
+      "product": "Data, scales, formatting",
+      "parity": [
+        "mui-x-charts:ChartContainer"
+      ]
+    },
+    {
+      "id": "bar-chart",
+      "name": "Bar chart",
+      "anatomy": "Categorical values as bars, grouped or stacked.",
+      "states": [
+        "at-rest",
+        "hover",
+        "focus-visible",
+        "empty"
+      ],
+      "material": "Inherits the chart surface",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Bars keep a small radius on the value end only.",
+      "semantics": "Every series is named; values are reachable as text.",
+      "prismata": "Bar geometry, series colour from the palette, enter motion",
+      "product": "Data, stacking, axes",
+      "motion": [
+        "mark-in"
+      ],
+      "parity": [
+        "mui-x-charts:BarChart",
+        "primereact:chart"
+      ]
+    },
+    {
+      "id": "line-chart",
+      "name": "Line chart",
+      "anatomy": "Continuous values as lines, with optional points.",
+      "states": [
+        "at-rest",
+        "hover",
+        "focus-visible",
+        "empty"
+      ],
+      "material": "Inherits the chart surface",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Line weight follows the stroke scale; points reach 44px of hit area.",
+      "semantics": "Series are distinguishable without colour alone.",
+      "prismata": "Stroke scale, point geometry, enter motion (mark-in)",
+      "product": "Data, curve type, axes",
+      "motion": [
+        "mark-in"
+      ],
+      "parity": [
+        "mui-x-charts:LineChart"
+      ]
+    },
+    {
+      "id": "area-chart",
+      "name": "Area chart",
+      "anatomy": "A line chart with the region beneath it filled.",
+      "states": [
+        "at-rest",
+        "hover",
+        "focus-visible",
+        "empty"
+      ],
+      "material": "The series colour at `--pr-chart-fill-opacity` beneath the line",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Fill never obscures gridlines beneath it.",
+      "semantics": "As the line chart.",
+      "prismata": "Fill material and opacity so overlaps stay readable",
+      "product": "Data and stacking",
+      "parity": [
+        "mantine:AreaChart"
+      ]
+    },
+    {
+      "id": "pie-chart",
+      "name": "Pie chart",
+      "anatomy": "Parts of a whole as segments.",
+      "states": [
+        "at-rest",
+        "hover",
+        "focus-visible",
+        "empty"
+      ],
+      "material": "Inherits the chart surface",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Segments separated by a hairline in the surface colour.",
+      "semantics": "Each segment is labelled with its value; the total is stated.",
+      "prismata": "Segment colour ordering, separation, enter motion",
+      "product": "Data and labels",
+      "motion": [
+        "mark-in"
+      ],
+      "parity": [
+        "mui-x-charts:PieChart"
+      ]
+    },
+    {
+      "id": "donut-chart",
+      "name": "Donut chart",
+      "anatomy": "A pie with a hole, often carrying a summary value.",
+      "states": [
+        "at-rest",
+        "hover",
+        "focus-visible",
+        "empty"
+      ],
+      "material": "A centre fill in `--pr-haze-fill`",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Ring thickness is a declared proportion of the radius.",
+      "semantics": "The centre value is text, not an image.",
+      "prismata": "Ring geometry, centre material",
+      "product": "Data and the centre summary",
+      "parity": [
+        "mantine:DonutChart"
+      ]
+    },
+    {
+      "id": "scatter-chart",
+      "name": "Scatter chart",
+      "anatomy": "Points in two dimensions.",
+      "states": [
+        "at-rest",
+        "hover",
+        "focus-visible",
+        "empty"
+      ],
+      "material": "Inherits the chart surface",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Point size is a scale, not an arbitrary radius.",
+      "semantics": "Dense regions remain describable; a table equivalent is required.",
+      "prismata": "Point geometry, overlap treatment",
+      "product": "Data and scales",
+      "parity": [
+        "mui-x-charts:ScatterChart"
+      ]
+    },
+    {
+      "id": "radar-chart",
+      "name": "Radar chart",
+      "anatomy": "Several measures on radial axes.",
+      "states": [
+        "at-rest",
+        "hover",
+        "focus-visible",
+        "empty"
+      ],
+      "material": "The series colour at `--pr-chart-fill-opacity` inside each series polygon",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Axis labels sit outside the outer ring.",
+      "semantics": "Axes are labelled; series are named.",
+      "prismata": "Fill opacity so overlapping series stay readable",
+      "product": "Data and axis set",
+      "parity": [
+        "mui-x-charts:RadarChart",
+        "primereact:chart"
+      ]
+    },
+    {
+      "id": "spark-line",
+      "name": "Spark line",
+      "anatomy": "A small trend line with no axes, sized to sit inside text or a cell.",
+      "states": [
+        "at-rest",
+        "empty"
+      ],
+      "material": "Inherits",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Fixed aspect; no padding of its own.",
+      "semantics": "Needs a text summary beside it; it is never the only carrier of the value.",
+      "prismata": "Stroke weight at small size",
+      "product": "Data and range",
+      "parity": [
+        "mui-x-charts:SparkLineChart",
+        "mantine:Sparkline"
+      ]
+    },
+    {
+      "id": "gauge",
+      "name": "Gauge",
+      "anatomy": "A single value against a range, drawn as an arc.",
+      "states": [
+        "determinate",
+        "empty"
+      ],
+      "material": "A track in `--pr-haze-fill` with a primary arc",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Matches the ring progress stroke.",
+      "semantics": "role=\"meter\" with a text value.",
+      "prismata": "Arc geometry, threshold colour from status tokens",
+      "product": "Value, range, thresholds",
+      "parity": [
+        "mui-x-charts:Gauge"
+      ]
+    },
+    {
+      "id": "heatmap",
+      "name": "Heatmap",
+      "anatomy": "A matrix of values shown as cell intensity.",
+      "states": [
+        "at-rest",
+        "hover",
+        "focus-visible",
+        "empty"
+      ],
+      "material": "Inherits the chart surface",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Cells are square with a hairline gap.",
+      "semantics": "Intensity is paired with a value; colour alone never carries meaning.",
+      "prismata": "Scale construction, contrast floor at every step",
+      "product": "Data and bucketing",
+      "parity": [
+        "mui-x-charts:Heatmap"
+      ]
+    },
+    {
+      "id": "funnel-chart",
+      "name": "Funnel chart",
+      "anatomy": "Sequential stages narrowing toward an outcome.",
+      "states": [
+        "at-rest",
+        "hover",
+        "focus-visible",
+        "empty"
+      ],
+      "material": "Inherits the chart surface",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Stages meet without gaps; labels sit outside when they do not fit.",
+      "semantics": "Each stage states its absolute and relative value.",
+      "prismata": "Stage geometry, label placement",
+      "product": "Stages and values",
+      "parity": [
+        "mui-x-charts:FunnelChart"
+      ]
+    },
+    {
+      "id": "chart-legend",
+      "name": "Chart legend",
+      "anatomy": "Names the series in a chart and toggles them.",
+      "states": [
+        "at-rest",
+        "toggled-off",
+        "focus-visible"
+      ],
+      "material": "Haze entry fills",
+      "surface": [
+        "haze"
+      ],
+      "geometry": "Entries are pills and reach 44px.",
+      "semantics": "Toggles are buttons with a pressed state; hidden series are announced.",
+      "prismata": "Entry material, pressed state, selection by weight",
+      "product": "Which series are toggleable",
+      "motion": [
+        "selection"
+      ],
+      "parity": [
+        "mui-x-charts:ChartsLegend"
+      ]
+    },
+    {
+      "id": "chart-tooltip",
+      "name": "Chart tooltip",
+      "anatomy": "Values at a position, following the pointer or the focused item.",
+      "states": [
+        "hidden",
+        "shown"
+      ],
+      "material": "Frost panel",
+      "surface": [
+        "frost"
+      ],
+      "geometry": "Panel radius; never covers the point it describes.",
+      "semantics": "Mirrors the tooltip contract: reachable by keyboard, dismissible with Escape.",
+      "prismata": "Material, follow motion, placement",
+      "product": "Which values appear and their format",
+      "motion": [
+        "tooltip-in",
+        "tooltip-out"
+      ],
+      "parity": [
+        "mui-x-charts:ChartsTooltip"
+      ]
+    },
+    {
+      "id": "calendar-heatmap",
+      "name": "Calendar heatmap",
+      "anatomy": "Daily values across weeks and months.",
+      "states": [
+        "at-rest",
+        "hover",
+        "focus-visible",
+        "empty"
+      ],
+      "material": "Inherits the chart surface",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Square cells with a hairline gap; week and month labels outside.",
+      "semantics": "Every cell states its date and value; intensity is paired with a number.",
+      "prismata": "Scale construction and the contrast floor at every step",
+      "product": "Data and bucketing",
+      "parity": [
+        "mui-x-charts:Heatmap"
+      ]
+    },
+    {
+      "id": "treemap",
+      "name": "Treemap",
+      "anatomy": "Nested proportions as nested rectangles.",
+      "states": [
+        "at-rest",
+        "hover",
+        "focus-visible",
+        "empty"
+      ],
+      "material": "Inherits the chart surface",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Hairline separation; labels drop out rather than overflow.",
+      "semantics": "Navigable as a tree, with each node stating its share.",
+      "prismata": "Nesting depth rendering, label policy",
+      "product": "Hierarchy and values",
+      "parity": [
+        "recharts:Treemap"
+      ]
+    },
+    {
+      "id": "sankey",
+      "name": "Sankey",
+      "anatomy": "Flow between stages, with width as volume.",
+      "states": [
+        "at-rest",
+        "hover",
+        "focus-visible",
+        "empty"
+      ],
+      "material": "Inherits the chart surface",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Link opacity keeps crossings readable.",
+      "semantics": "Each link states its endpoints and volume as text.",
+      "prismata": "Link material and opacity so overlaps stay legible",
+      "product": "Nodes and flows",
+      "parity": [
+        "recharts:Sankey"
+      ]
+    },
+    {
+      "id": "candlestick-chart",
+      "name": "Candlestick chart",
+      "anatomy": "Open, high, low and close per period.",
+      "states": [
+        "at-rest",
+        "hover",
+        "focus-visible",
+        "empty"
+      ],
+      "material": "Inherits the chart surface",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Wick and body share one x centre; body has no radius.",
+      "semantics": "Each period is reachable and states all four values.",
+      "prismata": "Rise and fall colour from the status tokens, never red and green alone",
+      "product": "Data and period",
+      "parity": [
+        "mui-x-charts:BarChart"
+      ]
+    },
+    {
+      "id": "waterfall-chart",
+      "name": "Waterfall chart",
+      "anatomy": "Cumulative effect of sequential changes.",
+      "states": [
+        "at-rest",
+        "hover",
+        "focus-visible",
+        "empty"
+      ],
+      "material": "Inherits the chart surface",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Connectors align with bar edges.",
+      "semantics": "Each step states its delta and the running total.",
+      "prismata": "Increase, decrease and total colour from the status tokens",
+      "product": "Steps and values",
+      "parity": [
+        "mui-x-charts:BarChart"
+      ]
+    },
+    {
+      "id": "bullet-chart",
+      "name": "Bullet chart",
+      "anatomy": "A measure against a target and qualitative ranges.",
+      "states": [
+        "at-rest",
+        "focus-visible",
+        "empty"
+      ],
+      "material": "Range bands in `--pr-haze-fill`",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Single row; the target is a crisp marker, not a bar.",
+      "semantics": "role=\"meter\" with the target stated in text.",
+      "prismata": "Band materials, marker crispness",
+      "product": "Ranges and targets",
+      "parity": [
+        "mui-x-charts:Gauge"
+      ]
+    },
+    {
+      "id": "box-plot",
+      "name": "Box plot",
+      "anatomy": "Distribution summary: quartiles, median and outliers.",
+      "states": [
+        "at-rest",
+        "hover",
+        "focus-visible",
+        "empty"
+      ],
+      "material": "Inherits the chart surface",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Whisker caps align with the box width.",
+      "semantics": "Each summary statistic is reachable as text; outliers are counted, not only drawn.",
+      "prismata": "Box and whisker geometry",
+      "product": "Data and outlier rule",
+      "parity": [
+        "recharts:Scatter"
+      ]
+    },
+    {
+      "id": "histogram",
+      "name": "Histogram",
+      "anatomy": "Frequency across bins.",
+      "states": [
+        "at-rest",
+        "hover",
+        "focus-visible",
+        "empty"
+      ],
+      "material": "Inherits the chart surface",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Bins meet without gaps; the value end keeps a small radius.",
+      "semantics": "Bin bounds and counts are text.",
+      "prismata": "Bin geometry, series colour",
+      "product": "Bin width and range",
+      "parity": [
+        "mui-x-charts:BarChart"
+      ]
+    },
+    {
+      "id": "geo-map",
+      "name": "Geographic map",
+      "anatomy": "Values by region on a projected map.",
+      "states": [
+        "at-rest",
+        "hover",
+        "focus-visible",
+        "empty"
+      ],
+      "material": "Inherits the chart surface",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Region borders are hairlines in the rim colour.",
+      "semantics": "Regions are reachable by keyboard and state their name and value; a table equivalent is required.",
+      "prismata": "Scale construction, border treatment, contrast floor",
+      "product": "Projection, topology, and the data join",
+      "parity": [
+        "recharts:Customized"
+      ]
+    },
+    {
+      "id": "network-graph",
+      "name": "Network graph",
+      "anatomy": "Nodes and the edges between them.",
+      "states": [
+        "at-rest",
+        "hover",
+        "focus-visible",
+        "empty"
+      ],
+      "material": "Node fills in `--pr-haze-fill`",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Node size is a scale; edges are hairlines.",
+      "semantics": "Nodes are reachable by keyboard; each states its degree and neighbours.",
+      "prismata": "Node material, edge treatment, focus ring on a node",
+      "product": "Layout algorithm and data",
+      "parity": [
+        "primereact:organizationchart"
+      ]
+    }
+  ]
+}
