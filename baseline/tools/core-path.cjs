@@ -1,6 +1,6 @@
-// Where core's repository is, for the tools that read it. Since 9 December 2026
-// the baseline is `baseline/` in core's repository, so core is `../..` from here;
-// a copy outside core finds it at `../../../core`, or is given the path.
+// Where the tools read core from.
+// Since 13 December 2026 the tools read core 3.2.2 as frozen in record/core-3.2.2, whose
+// README says why; the working package is read only when its path is given.
 //
 //   coreRepo(argument) → the folder of core's repository
 //   corePackage(repo)  → its npm package folder: packages/npm, or core/ before
@@ -24,9 +24,8 @@ function coreRepo(argument) {
     if (!corePackage(repo)) throw new Error(`core: no @prismata/core package in ${repo}`);
     return repo;
   }
-  const tried = [path.resolve(__dirname, '..', '..'), path.resolve(__dirname, '..', '..', '..', 'core')];
-  const repo = tried.find((p) => corePackage(p));
-  if (!repo) throw new Error(`core: not found. Tried ${tried.join(' and ')}. Pass the path of core's repository.`);
+  const repo = path.resolve(__dirname, '..', 'record', 'core-3.2.2');
+  if (!corePackage(repo)) throw new Error(`core: the frozen core 3.2.2 is missing (${repo}). Restore it, or pass the path of core's repository.`);
   return repo;
 }
 
