@@ -20,12 +20,13 @@ options look nearly alike: in dark mode all but Sky, and in light mode Reverie, 
 - **C.** One dark scrim for all five: today's stand-in, close to the darkened overlay you scrapped.
 - **Z.** In your own words.
 
-**P-25. Where does the glass bend on the web?** Only Chrome, Edge and their relatives can draw it
-today. It costs nothing visible on this Mac, and halves the speed of a machine with no graphics chip.
+**P-25. Where does the glass bend on the web?** It works in Chrome and its relatives. Safari and Firefox
+could not be tested here, and their open bug reports suggest they cannot draw it yet. It costs nothing
+visible on this Mac, and halves the speed of a machine with no graphics chip.
 - **A (recommended).** It bends wherever the browser can draw it and the device is not weak.
   Elsewhere the glass is blurred and coloured but not bent, recorded as a known difference.
 - **B.** It bends only when a product asks for it.
-- **C.** It bends nowhere on the web until every major browser can draw it.
+- **C.** It bends nowhere on the web until Safari and Firefox can draw it too.
 - **Z.** In your own words.
 
 **P-26. What happens to today's `full` setting?** It separates colours at the rim and adds a highlight
@@ -37,7 +38,7 @@ that follows the pointer. A product turns it on. The baseline has both switched 
 
 **P-27. Does an overlay that covers the whole window bend at the window's edge?** Sketch draws it. It
 would show only in the last 9 to 14pt around the window, for a filter that covers all of it.
-- **A (recommended).** No. Overlays over one region still bend.
+- **A (recommended).** No. This departs from the drawing. Overlays over one region still bend.
 - **B.** Yes, as drawn.
 - **Z.** In your own words.
 

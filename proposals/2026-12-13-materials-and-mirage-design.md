@@ -36,7 +36,8 @@ dialog rim (R-26, R-53); framing (R-9, R-10); raised and dipped (R-25, R-27, R-3
 
 The handoff left one thing unmeasured: what Sketch's "distortion" and "depth" do. They pull what is
 behind the shape inward at its edge. Resin starts at about 20pt and fades out 9pt in; Frost starts at
-about 32pt and fades out 14pt in. The middle does not move. One short formula gives every size.
+about 32pt and fades out 14pt in. The middle does not move. One short formula gives every shape from
+44pt tall up to within 1.4pt. Smaller shapes need their own fit, which the plan adds.
 
 Two smaller findings: Sketch's brightness adds light where CSS multiplies it, and Sketch weighs the
 colour channels a little differently when it saturates. The numbers, method and limits are in
@@ -55,10 +56,11 @@ How close is close enough stays Meridian's ruling at stage 7 (answer 6A).
 ### Approaches
 
 1. **An SVG filter behind the element (recommended).** Core already has the machinery, in today's
-   `full` tier. It works in Chrome, Edge and other Chromium browsers. Safari's and Firefox's bug
-   reports for it are open.
-2. **A WebGL shader.** The handoff names this route. It cannot work: a web page cannot hand a shader
-   what is behind an element.
+   `full` tier. It was confirmed in Chromium. Safari and Firefox were not tested (see the end).
+2. **A WebGL shader.** The handoff names this route. It cannot bend the page: core's own shader
+   manifest says "a web shader cannot sample the page behind it". Core's shaders imitate the light of
+   a bent surface, and only during movement. They separate colours too, so they are looked at in
+   stage 4.
 3. **No bend on the web.** Cheapest, and the furthest from the baseline.
 
 ### The design
@@ -68,8 +70,9 @@ How close is close enough stays Meridian's ruling at stage 7 (answer 6A).
 - **The bend, where it can be drawn (P-25):** core's script adds the filter, with the measured formula.
   CSS alone never bends. In other browsers the glass is blurred and coloured, and stays legible. That
   is recorded as a known difference for the web.
-- **Weak devices do not bend.** Core's bench holds 60 frames a second with the bend on this Mac. With
-  no graphics chip it falls from 14 to 7. So the signals that already choose `lite` also switch the
+- **Weak devices do not bend.** Measured with today's `full` lens, which bends Resin only: core's bench
+  holds 60 frames a second on this Mac, and with no graphics chip it falls from 14 to 7. Frost will add
+  to that, so the plan measures again. So the signals that already choose `lite` also switch the
   bend off. Phones are not measured; the plan measures one before the bend is on there.
 - **Other platforms** get the formula and its numbers in `surface-recipes.json`, in place of today's
   lens numbers.
@@ -105,9 +108,9 @@ an overlay and for a dialog that is itself Frost. It holds even when one use ask
 ### Without blur (P-24)
 
 The baseline never drew this, so it is drawn in Sketch as a proposal, MF-1:
-`baseline/proposals/mirage-fallbacks/` (light and dark pictures in `exports/`, kept out of git as all
-the baseline's exports are). **Recommended: each
-option keeps its own colour, at 88%.**
+`baseline/proposals/mirage-fallbacks/` (light and dark pictures in `exports/`, kept out
+of git as all the baseline's exports are). **Recommended: each option keeps its own colour, at 88%.**
+The ruled look goes into the record, so that every library gets it.
 
 | When | Glimmer, Reverie | Oasis, Aura | Sky |
 |---|---|---|---|
@@ -124,7 +127,7 @@ option keeps its own colour, at 88%.**
 
 ### Two details
 
-- **An overlay over the whole window does not bend (P-27).** The bend would show only in the last 9 to
+- **An overlay over the whole window does not bend (P-27).** This departs from the drawing. The bend would show only in the last 9 to
   14pt of the window's edge, and the filter would cover the whole window.
 - **Sky paints the palette's atmosphere itself.** Today only Plastic knows that picture, so it moves up
   to the theme, where an overlay outside the page's Plastic can reach it.
@@ -138,10 +141,13 @@ option keeps its own colour, at 88%.**
 | Raised Haze and Stone | `.pr-haze.raised` borrows the float shadow | `.raised` on either, with the baseline's recipe |
 | Dipped Haze and Stone | none | `.dipped` on either |
 | A static element's frame | `.pr-resin-haze` for every small label | `.pr-frost-haze` for static ones; `.pr-resin-haze` for interactive ones |
-| What may sit on what | prose | a table in the record, checked against every surface and catalogue entry |
+| What may sit on what | prose | a table in core, taken from the record, and a check |
 
-The catalogue lines that name a wrong material are corrected here. Its wider rewriting stays in
-stage 6.
+**How far this reaches.** 67 catalogue entries name Haze or Stone with no Frost or Resin: alerts, tree
+views, cards and more. Some are only a fill or a track, and the record already frames many others.
+Stage 2 makes the frames, and redraws the dialog and the command palette. The check lists the rest by
+name, and passes; stage 6 corrects them with the catalogue, and from then on it fails on any that is
+left.
 
 ## 4. Values
 
@@ -173,7 +179,7 @@ stage 6.
 ## Not verified
 
 Safari and Firefox were not tested here: the test WebKit drew no backdrop filter at all, and Firefox
-did not start. That both only blur rests on their open bug reports
+did not start. That both only blur is an assumption. It rests on open bug reports
 ([WebKit 245510](https://bugs.webkit.org/show_bug.cgi?id=245510),
 [Mozilla 1961378](https://bugzilla.mozilla.org/show_bug.cgi?id=1961378)) and on core's existing note.
 The plan tests both before anything is merged. The drawings of MF-1 are in Prism only.
