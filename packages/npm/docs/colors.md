@@ -6,7 +6,7 @@ Prismata separates expressive identity from functional meaning. The bolder palet
 
 WCAG does not reserve particular hues for errors, success, warnings, or information. Its use-of-color requirement addresses conveying meaning through color alone. Prismata instead treats separation as a system architecture choice: brand tokens may vary by product, while functional status tokens remain stable and have visible text and symbols. [W3C: Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html).
 
-The eight palettes are brand identities, not success or information indicators. Ember's copper sits between danger and attention, and Ion's green between attention and success, so a status always carries its own text and symbol. Graphite has no hue, and Fog is a quiet slate. The information status uses an independent neutral slate pair to avoid inheriting a product’s primary brand color.
+The eight palettes are brand identities, not success or information indicators. Ember's copper sits between danger and attention, and Ion's green between attention and success, so a status always carries its own text and symbol. Graphite has no hue, and Fog is a quiet slate. The four status colors are one set, the same in every palette: green for success, yellow for attention, red for danger and blue for information.
 
 ## Product palettes
 
@@ -143,10 +143,10 @@ CSS variables use the `--pr-` namespace and kebab-case names. Source JSON uses c
 
 | Meaning | Light ink / surface | Dark ink / surface | Required visible cue |
 |---|---|---|---|
-| Success | `#175D38` / `#E5F4EA` | `#9BE2B3` / `#173525` | Check plus context-specific wording |
-| Attention | `#714B00` / `#FFF0CD` | `#FFDA8A` / `#3D2D0E` | Triangle plus issue/action wording |
-| Danger | `#941D36` / `#FFE8EC` | `#FFB2C0` / `#481C29` | Exclamation plus explicit consequence |
-| Information | `#334155` / `#E8EDF4` | `#D2DCEC` / `#263244` | Information symbol plus explanation |
+| Success | `#046E38` / `#BCF0D0` | `#80F0A8` / `#084E2A` | Check plus context-specific wording |
+| Attention | `#6E4800` / `#FFDE6E` | `#FFD65C` / `#5C4200` | Triangle plus issue/action wording |
+| Danger | `#B01226` / `#FFD0D0` | `#FFA0A0` / `#6E0E1C` | Exclamation plus explicit consequence |
+| Information | `#0852BA` / `#C8DEFF` | `#96C4FF` / `#0C3476` | Information symbol plus explanation |
 
 Use context-specific phrases rather than “red item” or “green action.” Keep errors near the affected input and programmatically associated with it. Never reuse danger styling as ordinary brand decoration inside a status-heavy task.
 

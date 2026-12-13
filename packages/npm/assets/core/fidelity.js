@@ -311,7 +311,7 @@
          inward along the normal, softened only slightly so detail survives,
          with the three channels displaced by slightly different amounts so
          the steepest part of the curve disperses into colour.
-     A lens over a 20px blur would have nothing left to bend; this is why
+     A lens over a blurred field would have little left to bend; this is why
      Liquid Glass reads as glass at the edge and as a calm surface inside.
      sRGB interpolation keeps the map's values as written. */
   function lensFilter(width, height, radius, blur) {
@@ -398,7 +398,7 @@
     const radius = parseFloat(style.borderTopLeftRadius) || 0;
     /* Resin's own blur radius, resolved for this element's scope. CSS blur(n)
        is a Gaussian with standard deviation n. */
-    const blur = parseFloat(style.getPropertyValue('--pr-resin-blur')) || 20;
+    const blur = parseFloat(style.getPropertyValue('--pr-resin-blur')) || 6;
     const id = lensFilter(box.width, box.height, radius, blur);
     element.style.setProperty('--pr-lens', `url(#${id})`);
     element.setAttribute('data-pr-lens', '');

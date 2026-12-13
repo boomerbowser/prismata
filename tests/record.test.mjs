@@ -136,3 +136,21 @@ test('a palette made from a brand colour is what 3.2.2 makes', () => {
   const then = require('../baseline/record/core-3.2.2/packages/npm/assets/core/palette.js').generatePalette;
   for (const seed of ['#00C2A8', '#B5402A', '#777777']) assert.deepEqual(now({ seed }), then({ seed }));
 });
+
+test("the signal colours are the baseline's, and the same in every palette", () => {
+  const record = json('baseline/record/seed.json').palettes.prism;
+  for (const mode of ['light', 'dark']) {
+    for (const signal of ['success', 'attention', 'danger', 'info']) {
+      for (const part of ['ink', 'surface']) {
+        const want = record[mode].colours[`${signal}-${part}`].sketch.slice(0, 7).toUpperCase();
+        for (const palette of PALETTES) assert.equal(theme({ palette }, mode)[`--pr-${signal}-${part}`].toUpperCase(), want);
+      }
+    }
+  }
+  assert.equal(theme({}, 'light')['--pr-danger-ink'].toUpperCase(), '#B01226');
+});
+
+test("Resin's blur is 6, in the theme and where the fidelity runtime falls back", () => {
+  assert.equal(theme({})['--pr-resin-blur'], '6px');
+  assert.doesNotMatch(read('packages/npm/assets/core/fidelity.js'), /\|\| 20\b/);
+});

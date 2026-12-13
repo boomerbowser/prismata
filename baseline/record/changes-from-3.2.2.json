@@ -2,6 +2,8 @@
   "$description": "Every token of 4.0 that differs from the frozen core 3.2.2, with the ruling behind it. tools/build-tokens.cjs refuses a change that is not here, and an entry that covers none. A path may end in *.",
   "changes": [
     { "path": "elevation.*", "ruling": "R-29, R-34", "why": "The resting shadows are data in the record, so that dark mode can have its own edges." },
-    { "path": "palettes.*", "ruling": "R-33", "why": "Eight palettes drawn by one rule. Amethyst leaves; Ember, Graphite and Fog are new; every colour changes. Chart colours are values in the record." }
+    { "path": "palettes.*", "ruling": "R-33", "why": "Eight palettes drawn by one rule. Amethyst leaves; Ember, Graphite and Fog are new; every colour changes. Chart colours are values in the record." },
+    { "path": "status.*", "ruling": "R-30", "why": "Signal colours: strong inks on light surfaces, deep surfaces in dark mode, one set for every palette." },
+    { "path": "material.glassBlur", "ruling": "R-1", "why": "Resin's blur is 6, so that detail behind the glass survives." }
   ]
 }

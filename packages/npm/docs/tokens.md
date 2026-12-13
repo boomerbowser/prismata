@@ -621,7 +621,7 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | --- | --- | --- | --- |
 | `primitive.material.acrylicBlur` | dimension | `40px` | None |
 | `primitive.material.acrylicSaturation` | number | `125` | None |
-| `primitive.material.glassBlur` | dimension | `20px` | None |
+| `primitive.material.glassBlur` | dimension | `6px` | None |
 | `primitive.material.glassSaturation` | number | `165` | None |
 | `primitive.material.glassOpacity` | number | `0.2` | None |
 | `primitive.material.grainOpacity` | number | `0.045` | None |
@@ -718,36 +718,36 @@ What a value means: the surface a card sits on, the duration a control settles o
 
 | Token | Type | Value | Meaning |
 | --- | --- | --- | --- |
-| `semantic.feedback.light.success.ink` | color | `#175D38` | None |
-| `semantic.feedback.light.success.surface` | color | `#E5F4EA` | None |
+| `semantic.feedback.light.success.ink` | color | `#046E38` | None |
+| `semantic.feedback.light.success.surface` | color | `#BCF0D0` | None |
 | `semantic.feedback.light.success.symbol` | string | `✓` | Carries meaning without colour. A check mark means validated or informational, never selected. |
 | `semantic.feedback.light.success.label` | string | `Ready` | None |
-| `semantic.feedback.light.attention.ink` | color | `#714B00` | None |
-| `semantic.feedback.light.attention.surface` | color | `#FFF0CD` | None |
+| `semantic.feedback.light.attention.ink` | color | `#6E4800` | None |
+| `semantic.feedback.light.attention.surface` | color | `#FFDE6E` | None |
 | `semantic.feedback.light.attention.symbol` | string | `△` | Carries meaning without colour. A check mark means validated or informational, never selected. |
 | `semantic.feedback.light.attention.label` | string | `Review needed` | None |
-| `semantic.feedback.light.danger.ink` | color | `#941D36` | None |
-| `semantic.feedback.light.danger.surface` | color | `#FFE8EC` | None |
+| `semantic.feedback.light.danger.ink` | color | `#B01226` | None |
+| `semantic.feedback.light.danger.surface` | color | `#FFD0D0` | None |
 | `semantic.feedback.light.danger.symbol` | string | `!` | Carries meaning without colour. A check mark means validated or informational, never selected. |
 | `semantic.feedback.light.danger.label` | string | `Action blocked` | None |
-| `semantic.feedback.light.info.ink` | color | `#334155` | None |
-| `semantic.feedback.light.info.surface` | color | `#E8EDF4` | None |
+| `semantic.feedback.light.info.ink` | color | `#0852BA` | None |
+| `semantic.feedback.light.info.surface` | color | `#C8DEFF` | None |
 | `semantic.feedback.light.info.symbol` | string | `i` | Carries meaning without colour. A check mark means validated or informational, never selected. |
 | `semantic.feedback.light.info.label` | string | `Information` | None |
-| `semantic.feedback.dark.success.ink` | color | `#9BE2B3` | None |
-| `semantic.feedback.dark.success.surface` | color | `#173525` | None |
+| `semantic.feedback.dark.success.ink` | color | `#80F0A8` | None |
+| `semantic.feedback.dark.success.surface` | color | `#084E2A` | None |
 | `semantic.feedback.dark.success.symbol` | string | `✓` | Carries meaning without colour. A check mark means validated or informational, never selected. |
 | `semantic.feedback.dark.success.label` | string | `Ready` | None |
-| `semantic.feedback.dark.attention.ink` | color | `#FFDA8A` | None |
-| `semantic.feedback.dark.attention.surface` | color | `#3D2D0E` | None |
+| `semantic.feedback.dark.attention.ink` | color | `#FFD65C` | None |
+| `semantic.feedback.dark.attention.surface` | color | `#5C4200` | None |
 | `semantic.feedback.dark.attention.symbol` | string | `△` | Carries meaning without colour. A check mark means validated or informational, never selected. |
 | `semantic.feedback.dark.attention.label` | string | `Review needed` | None |
-| `semantic.feedback.dark.danger.ink` | color | `#FFB2C0` | None |
-| `semantic.feedback.dark.danger.surface` | color | `#481C29` | None |
+| `semantic.feedback.dark.danger.ink` | color | `#FFA0A0` | None |
+| `semantic.feedback.dark.danger.surface` | color | `#6E0E1C` | None |
 | `semantic.feedback.dark.danger.symbol` | string | `!` | Carries meaning without colour. A check mark means validated or informational, never selected. |
 | `semantic.feedback.dark.danger.label` | string | `Action blocked` | None |
-| `semantic.feedback.dark.info.ink` | color | `#D2DCEC` | None |
-| `semantic.feedback.dark.info.surface` | color | `#263244` | None |
+| `semantic.feedback.dark.info.ink` | color | `#96C4FF` | None |
+| `semantic.feedback.dark.info.surface` | color | `#0C3476` | None |
 | `semantic.feedback.dark.info.symbol` | string | `i` | Carries meaning without colour. A check mark means validated or informational, never selected. |
 | `semantic.feedback.dark.info.label` | string | `Information` | None |
 

@@ -684,52 +684,52 @@
   "status": {
     "light": {
       "success": {
-        "ink": "#175D38",
-        "surface": "#E5F4EA",
+        "ink": "#046E38",
+        "surface": "#BCF0D0",
         "symbol": "✓",
         "label": "Ready"
       },
       "attention": {
-        "ink": "#714B00",
-        "surface": "#FFF0CD",
+        "ink": "#6E4800",
+        "surface": "#FFDE6E",
         "symbol": "△",
         "label": "Review needed"
       },
       "danger": {
-        "ink": "#941D36",
-        "surface": "#FFE8EC",
+        "ink": "#B01226",
+        "surface": "#FFD0D0",
         "symbol": "!",
         "label": "Action blocked"
       },
       "info": {
-        "ink": "#334155",
-        "surface": "#E8EDF4",
+        "ink": "#0852BA",
+        "surface": "#C8DEFF",
         "symbol": "i",
         "label": "Information"
       }
     },
     "dark": {
       "success": {
-        "ink": "#9BE2B3",
-        "surface": "#173525",
+        "ink": "#80F0A8",
+        "surface": "#084E2A",
         "symbol": "✓",
         "label": "Ready"
       },
       "attention": {
-        "ink": "#FFDA8A",
-        "surface": "#3D2D0E",
+        "ink": "#FFD65C",
+        "surface": "#5C4200",
         "symbol": "△",
         "label": "Review needed"
       },
       "danger": {
-        "ink": "#FFB2C0",
-        "surface": "#481C29",
+        "ink": "#FFA0A0",
+        "surface": "#6E0E1C",
         "symbol": "!",
         "label": "Action blocked"
       },
       "info": {
-        "ink": "#D2DCEC",
-        "surface": "#263244",
+        "ink": "#96C4FF",
+        "surface": "#0C3476",
         "symbol": "i",
         "label": "Information"
       }
@@ -738,7 +738,7 @@
   "material": {
     "acrylicBlur": 40,
     "acrylicSaturation": 125,
-    "glassBlur": 20,
+    "glassBlur": 6,
     "glassSaturation": 165,
     "glassOpacity": 0.2,
     "grainOpacity": 0.045,
