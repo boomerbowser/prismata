@@ -57,7 +57,7 @@ checks borrow Prismata React's Playwright, as today.
 | `packages/npm/assets/prismata.css` | The glass colour, overlays, raised, dipped, frames, dialog |
 | `packages/npm/assets/core/fidelity.js`, `.d.ts`, `prismata-fidelity.css` | The bend, and what `full` and `lite` change |
 | `packages/npm/assets/core/state.js`, `.d.ts` | `overlayFor`, the one answer for every library |
-| `packages/npm/assets/grain-overlay.svg` (new) | Frost's grain at its own strength, for Reverie on a `::backdrop` |
+| `packages/npm/assets/grain-overlay.svg` (new) | Frost's grain at its own strength, for a layer that has other paint |
 | `packages/npm/tokens/surfaces.json`, `catalogue/*.json` | The surfaces, and which component wears which |
 | `tools/check-record.mjs`, `tools/validate-stacking.cjs` (new), `tools/unframed.json` (new) | Core held to the record; what may sit on what |
 | `tests/bend.test.mjs`, `tests/overlays.test.mjs`, `tests/words.test.mjs` (new) | Join `npm test` |
@@ -69,7 +69,7 @@ checks borrow Prismata React's Playwright, as today.
 
 Branch `baseline/overlays` from `main`. This is a pull request of its own.
 
-**Produces:** `seed.overlays.accessible = { opacity: 0.88, rule }`, read by Task 6.
+**Produces:** `seed.overlays.accessible = { opacity: 0.88, rule }`, read by Task 7.
 
 - [ ] Add R-60 and R-61 to `refinements.json`: key `overlays.accessible`, value
   `{ "opacity": 0.88, "rule": "Without blur, or with less transparency, an overlay is its own colour over the canvas at this opacity. Sky is its atmosphere. Oasis and Aura change only for less transparency." }`.
@@ -96,9 +96,44 @@ Branch `realign/materials` from `next`, in `core-next/`. Starts once this plan i
 
 - [ ] `git -c merge.directoryRenames=true merge origin/main`, then `npm test`. Expected: PASS, and
   `Core matches 1184 of 1184`.
-- [ ] Merge `main` again after Task 1 is merged. Tasks 3 to 5 do not wait for it; Task 6 does.
+- [ ] Merge `main` again after Task 1 is merged. Tasks 3 to 6 do not wait for it; Task 7 does.
 
-### Task 3: The glass's colour
+### Task 3: Glass beside its content, not around it
+
+**Found while planning, after the design was approved.** In the Sketch documents a control keeps its own
+glass when it sits on a Frost or Resin panel. A browser cannot draw that the way core is built: an
+element with a backdrop filter hides the page from everything inside it, so glass inside glass sees
+nothing. Measured against Sketch, on a button, in levels of 255:
+
+| How the panel's glass is drawn | On Resin | On Frost |
+|---|---|---|
+| Core today (the button loses its glass on Resin) | 5.4 to 13.9 | 0 to 3.7 |
+| On a layer beside the content | 0.3 to 0.8 | 0 to 0.2 |
+
+**Files:** `prismata.css`, `prismata-fidelity.css`, `grain-overlay.svg`, `tools/build-surface-recipes.cjs`.
+Test: `tests/core-contracts.cjs`, `tests/fidelity/glass.html`.
+
+**Produces:** Frost's and Resin's fill, filter, grain and sheen on the panel's `::before`; the rim, shadow
+and radius stay on the panel. Controls keep their glass on themselves, because nothing with glass sits in
+them.
+
+- [ ] **Failing contract test:** `.pr-frost` and `.pr-resin` have no `backdrop-filter` of their own and
+  their `::before` has it, in the base recipe and in each variant (`.bar`, `.pane`, `.flat`, `.docked`,
+  `.sheet`, `.reading`, `.panel`, `.transport`, `.divider`, `.pr-dock`, `.pr-table-scroll`).
+- [ ] Move them. `::before` paints, top first: the grain (pre-faded to 0.045, since a pseudo-element has
+  one opacity) or the sheen, then the fill. `.flat` removes the grain or sheen and keeps the rest.
+- [ ] `surface-recipes.json` goes on publishing `fill`, `blur` and `saturation` for the surface, read from
+  its layer. Expected: those three are unchanged for every surface.
+- [ ] If P-35 is A: the rule that strips a control's glass on Resin goes. A Resin *plane* on a Resin plane
+  still loses its own. `materials.md` and its audit say so.
+- [ ] What a page could notice: a `position: fixed` child of a panel is now placed by the window, not the
+  panel. Search core's own pages for one, and write it in the upgrade note.
+- [ ] `glass.html` gets the scene of a button on Resin and on Frost. Expected after Task 6: at most 1.2
+  levels on average in every part of the button, in both modes.
+- [ ] Look at `showcase.html` and `secondary.html` before and after. Expected: no visible change but the
+  controls on Resin. `npm test`, then commit.
+
+### Task 4: The glass's colour
 
 **Files:** `values.json`, `changes-from-3.2.2.json`, `tools/build-tokens.cjs`, `prismata.js`,
 `prismata.css`, `tools/check-record.mjs`. Test: `tests/record.test.mjs`.
@@ -120,7 +155,7 @@ Branch `realign/materials` from `next`, in `core-next/`. Starts once this plan i
   A trial of 864 cases found none lower than without it. Expected: PASS, seven named exceptions as before.
 - [ ] `npm test`, then commit.
 
-### Task 4: The bend, as one pure function
+### Task 5: The bend, as one pure function
 
 **Files:** `packages/npm/assets/core/fidelity.js`, `fidelity.d.ts`, `values.json`. Test: `tests/bend.test.mjs`.
 
@@ -129,24 +164,34 @@ Branch `realign/materials` from `next`, in `core-next/`. Starts once this plan i
 ```ts
 type Glass = 'resin' | 'frost';
 interface Shape { width: number; height: number; radius: number; material: Glass }
-const BEND: Readonly<Record<Glass, { sizes: readonly [shortSide: number, strength: number, band: number, falloff: number][]; softness: number }>>;
+const BEND: Readonly<Record<Glass, readonly { shortSide: number; strength: number; band: number; falloff: number; softness: number }[]>>;
 function bendAt(x: number, y: number, shape: Shape): { dx: number; dy: number };        // points; where the pixel is taken from, minus where it is drawn
 function bendMap(shape: Shape): { width: number; height: number; reach: number; data: Uint8ClampedArray }; // red and green, 128 is no move
 ```
 
 The field, as measured: **direction** toward the centre in shape units, `(0.5 − x/w, 0.5 − y/h)`
-normalised. **Size** `strength · (1 − depth/band)^falloff`, zero past the band. **Depth** is read from the
-shape blurred by `softness` (Resin 7.6, Frost 12.3, scaled by `min(1, short side / 80)`), which makes
-corners about 1.3 times stronger. `sizes` holds the fits by short side, with straight lines between them:
-Resin `[24,27,3.25,2.5] [32,26,3.75,2.5] [44,23,4.75,2.25] [56,22.5,6.25,2.5] [72,21,7.5,2.25]
-[96,21,8.25,2.25] [300,21,8.5,2.25]`; Frost `[44,35.5,7.75,2.5] [96,32.5,13.25,2.25] [300,33,13.75,2.25]`.
+normalised. **Size** `strength · (1 − depth/band)^falloff`, zero past the band. **Depth** is read from
+the shape blurred by `softness`, which makes corners stronger, about 1.3 times at most. Each row is a fit
+at one short side, with straight lines between rows:
+
+| Short side | Resin: strength, band, falloff, softness | Frost: the same |
+|---|---|---|
+| 24 | 27, 3.25, 2.5, 0 | to measure |
+| 32 | 26, 3.75, 2.5, 0 | to measure |
+| 44 | 23, 4.75, 2.25, 0 | 35.5, 7.75, 2.5, 4 |
+| 56 | 22.5, 6.25, 2.5, 0 | to measure |
+| 72 | 21, 7.5, 2.25, 4 | to measure |
+| 96 | 21, 8.25, 2.25, 4 | 32.5, 13.25, 2.25, 7 |
+| 300 | 21, 8.5, 2.25, 6 | 33, 13.75, 2.25, 8 |
 
 - [ ] Measure Frost at 24, 32, 56 and 72 in Sketch with the archived calibration plugin, add the profiles
-  to the measurement file, and add their fits to `sizes`.
+  to the measurement file, and fill the table. Fit every softness to half a point with the archived
+  `soft.cjs`.
 - [ ] **Failing tests**, each read from the measurement file so that no number is typed twice:
   - at the middle of a side, for every size and both materials, `bendAt` is within 0.7pt of each sample;
   - 300 × 300, radius 26, Resin: on the corner's diagonal at 2.5pt deep the size is 14.7 ± 1; where the
     corner meets the left side, 0.6pt deep, the direction is 40° ± 2° from horizontal;
+  - over the corner of each measured shape, both materials, the mean error is at most 1pt;
   - the centre does not move; a point deeper than 30pt does not move;
   - a 1 × 1 shape and a radius larger than half the short side do not throw;
   - `values.json` still gives Resin 0.3 and 0.3, Frost 0.5 and 0.5, the settings `BEND` was measured at.
@@ -159,7 +204,7 @@ Resin `[24,27,3.25,2.5] [32,26,3.75,2.5] [44,23,4.75,2.25] [56,22.5,6.25,2.5] [7
   `bend`, for Metal, AGSL and WGSL. The two contract tests that named the old lens test the new one.
 - [ ] `npm test`, then commit.
 
-### Task 5: Drawing the bend
+### Task 6: Drawing the bend
 
 **Files:** `fidelity.js`, `prismata.css`, `prismata-fidelity.css`. Tests: `tests/core-contracts.cjs`,
 `tests/fidelity/glass.html` and `glass.mjs`.
@@ -171,8 +216,8 @@ tier but `lite`; `bendSupported(): boolean`; the attribute `data-pr-bend` and th
   edge, and without this the sharp page shows through); `feDisplacementMap` with `scale = 2 · reach`; one
   `feColorMatrix` that saturates with the weights 0.299, 0.587, 0.114 and adds `(brightness − 1) / 2`.
 - [ ] `prismata.css` gets the one rule that uses it, so a product needs no extra stylesheet:
-  `[data-pr-bend][data-pr-bend] { backdrop-filter: var(--pr-bend) }`, with the opaque setting, reduced
-  transparency and forced colours after it.
+  `backdrop-filter: var(--pr-bend)`, on a control itself and on a panel's `::before`. The opaque setting,
+  reduced transparency and forced colours come after it.
 - [ ] Surfaces: today's Resin list, and `.pr-frost, .pr-acrylic`. Only a surface that has a backdrop
   filter as rendered, so Resin inside Resin never bends twice.
 - [ ] Only surfaces on screen, plus 200px around it (`IntersectionObserver`). One filter is shared by
@@ -183,27 +228,29 @@ tier but `lite`; `bendSupported(): boolean`; the attribute `data-pr-bend` and th
 - [ ] Contract tests: the filter's stages and their order; no `data-pr-bend` under each of the three
   accessibility settings; `full` without the extras equals `baseline`.
 - [ ] `glass.mjs` draws the seven shapes of the measurement over its two scenes and compares them with
-  Sketch's export, which is added beside it as two PNGs. Expected in Chromium: at most 1.5 levels of 255
-  on average in the outer 10pt, and 0.7 inside. The button with a line along its edge is allowed 3.5 and
-  is named.
+  Sketch's export, which is added beside it as two PNGs. The first button sits 7pt lower than in the
+  measurement, so that no line of the scene runs along its edge. Expected in Chromium: at most 1.3 levels
+  of 255 on average in the outer 10pt, and 0.7 inside.
 - [ ] `node tools/bench-fidelity.mjs --tiers baseline,full,lite --gpu metal` and `--gpu swiftshader`, and a
   page of 400 surfaces. Expected: 60 frames a second on Metal; on SwiftShader at most 15% slower than
   without the bend. If either misses, make it cheaper before making it less, and report.
 - [ ] `npm test`, then commit.
 
-### Task 6: The five overlays and their setting
+### Task 7: The five overlays and their setting
 
-**Files:** `values.json`, `build-tokens.cjs`, `prismata.js`, `prismata.css`, `prismata-fidelity.css`,
-`core/state.js`, `grain-overlay.svg`. Test: `tests/overlays.test.mjs`.
+**Files:** `values.json`, `prismata.js`, `prismata.css`, `core/state.js`, `state.d.ts`, and everything that
+names the retired values: `build-tokens.cjs` (`MATERIAL_ROLES`), `validate-tokens.cjs` (28px, 165%, 88%
+and the fallback), `validate-docs.cjs`, `build-reference.cjs`, `core-contracts.cjs` (the opaque overlay),
+`prismata-fidelity.css` (the `lite` rule), `check-record.mjs`. Test: `tests/overlays.test.mjs`.
 
-**Consumes:** Task 1's `seed.overlays`. **Produces:**
+**Consumes:** Task 1's `seed.overlays`, Task 3's layers. **Produces:**
 
 ```ts
 type Overlay = 'glimmer' | 'reverie' | 'oasis' | 'aura' | 'sky';
 function overlayFor(overlay: string | undefined, panel?: 'frost' | string): Overlay; // unknown → glimmer; reverie with a frost panel → glimmer
 ```
 
-Attribute `data-prismata-overlay`. Class `.pr-overlay`, with `.pr-mirage` as its old name. Properties
+Attribute `data-prismata-overlay`. The layer's class stays `.pr-mirage`. Properties
 `--pr-overlay-<name>` and `--pr-overlay-<name>-accessible`. The existing `--pr-overlay-max-width`,
 `-arrow-*` and `-tooltip-*` belong to popovers and tooltips, and keep their names.
 
@@ -223,18 +270,21 @@ Attribute `data-prismata-overlay`. Class `.pr-overlay`, with `.pr-mirage` as its
 - [ ] `values.json`: `semantic.overlay.<name>` with `base`, `fill`, `dim` and `opacity`,
   `semantic.overlay.accessible.opacity`, and `semantic.default.overlay = "glimmer"` (R-17, R-20, R-60).
   Remove `mirageBlur`, `mirageSaturation`, `mirageBrightness` and `mirageFallbackOpacity` (R-17).
-  `mirageColor` and `mirageOpacity` stay, for `mirage-fill`.
+  `mirageColor` and `mirageOpacity` stay, for `mirage-fill`. `seed.json` still holds
+  `mirage-fallback-fill`, because it records core 3.2.2: `check-record.mjs` names that one role as
+  retired, with R-60, and 16 fewer values are compared.
 - [ ] The setting is inherited and the paint is put together at the overlay, so an inner palette recolours
   it. Each name has a switch, `--pr-overlay-is-<name>`: empty is on, `initial` is off. `:root` and any
   unknown word switch Glimmer on. The overlay reads them in one chain:
   `background: var(--_reverie, var(--_oasis, var(--_aura, var(--_sky, var(--_glimmer)))))`, where
   `--_oasis: var(--pr-overlay-is-oasis) var(--pr-overlay-oasis)`, and the same for its filter. A trial
   passed in Chromium and WebKit for all seven cases, native dialogs included.
-- [ ] An overlay that holds a Frost panel (`.pr-overlay:has(> .pr-frost)`, `dialog.pr-frost::backdrop`)
+- [ ] An overlay that holds a Frost panel (`.pr-mirage:has(> .pr-frost)`, `dialog.pr-frost::backdrop`)
   reads the chain without Reverie, so it falls to Glimmer (R-21).
-- [ ] Sky: the rule that makes Plastic's atmosphere picture also names `.pr-overlay` and
+- [ ] Oasis's 0.85 goes into its fill's alpha (0.8 × 0.85 = 0.68), which is the same pixels.
+- [ ] Sky: the rule that makes Plastic's atmosphere picture also names `.pr-mirage` and
   `.pr-dialog::backdrop`, for each atmosphere style. Its 0.88 is `filter: opacity(.88)` on `::backdrop`
-  and the opacity of `.pr-overlay::before`, never the overlay's own `opacity`, which would fade what it
+  and the opacity of `.pr-mirage::before`, never the overlay's own `opacity`, which would fade what it
   holds and which motion animates.
 - [ ] Accessible variants: reduced transparency and the opaque setting use every `-accessible` paint with
   no filter. No backdrop filter, and `lite`, use Glimmer's and Reverie's. Forced colours use `Canvas` at
@@ -244,13 +294,13 @@ Attribute `data-prismata-overlay`. Class `.pr-overlay`, with `.pr-mirage` as its
   says so.
 - [ ] `npm test`, then commit.
 
-### Task 7: Overlays that bend
+### Task 8: Overlays that bend
 
 **Files:** `fidelity.js`, `prismata.css`, `tests/fidelity/overlays.html`, `glass.mjs`.
 
 - [ ] Glimmer bends as Resin and Reverie as Frost. The script reads the chosen name from
   `--pr-overlay-name`, which each scope sets beside its switches.
-- [ ] `.pr-overlay` over a region bends at its own edge and radius.
+- [ ] `.pr-mirage` over a region bends at its own edge and radius.
 - [ ] An open native dialog's `::backdrop` bends at the window's edge (27B): the script sets
   `--pr-overlay-bend` on the dialog, sized to the window, and the backdrop uses it. It is made when the
   dialog opens, made again when the window is resized, and removed when it closes.
@@ -263,7 +313,7 @@ Attribute `data-prismata-overlay`. Class `.pr-overlay`, with `.pr-mirage` as its
   difference outside text at most 2 levels.
 - [ ] `npm test`, then commit.
 
-### Task 8: Raised and dipped Haze and Stone
+### Task 9: Raised and dipped Haze and Stone
 
 **Files:** `values.json`, `prismata.js`, `prismata.css`, `check-record.mjs`. Test: `tests/record.test.mjs`.
 
@@ -281,7 +331,7 @@ the classes `.raised` and `.dipped` on `.pr-haze` and `.pr-stone`.
   opaque setting both keep their shadows; in forced colours both have a border and no shadow.
 - [ ] `npm test`, then commit.
 
-### Task 9: Frames, the dialog and the command palette
+### Task 10: Frames, the dialog and the command palette
 
 **Files:** `prismata.css`, `surfaces.json`, `catalogue/02-navigation.json`, `catalogue/07-overlays.json`,
 `prismata.js`. Test: `tests/core-contracts.cjs`.
@@ -303,7 +353,7 @@ the classes `.raised` and `.dipped` on `.pr-haze` and `.pr-stone`.
   `baseline/tools/check-dialog-rim.mjs`'s method on a browser screenshot. Expected: 3:1 at every point.
 - [ ] `npm test`, then commit.
 
-### Task 10: What may sit on what
+### Task 11: What may sit on what
 
 **Files:** `surfaces.json`, `tools/validate-stacking.cjs`, `tools/unframed.json`. Test:
 `tests/overlays.test.mjs`.
@@ -313,11 +363,10 @@ the classes `.raised` and `.dipped` on `.pr-haze` and `.pr-stone`.
 - [ ] `validate-stacking.cjs` fails on a catalogue entry that wears Haze or Stone with no Resin or Frost,
   unless `unframed.json` names it with its stage (6), or with why it is only a fill or a track. A name
   that is no longer needed fails too. Start from the 67 entries counted on 13 December.
-- [ ] The surface `mirage` becomes `overlay` in `surfaces.json`, the ten catalogue entries,
-  `parity.json` and the recipe builder. It has no material of its own.
+- [ ] The surface `mirage` keeps its id and is named "Overlay". It has no material of its own.
 - [ ] Plant one unframed entry and one stale name. Expected: both refused. `npm test`, then commit.
 
-### Task 11: Documents and words
+### Task 12: Documents and words
 
 - [ ] `tests/words.test.mjs`: in `packages/npm/docs`, the READMEs, `surfaces.json`, the catalogue and
   `libraries/*.md`, the word "Mirage" appears only in a sentence that also says "family", or inside a
@@ -331,11 +380,11 @@ the classes `.raised` and `.dipped` on `.pr-haze` and `.pr-stone`.
   a 3.x dialog, `.pr-haze.raised` and `data-pr-lens` become.
 - [ ] `npm test`, then commit.
 
-### Task 12: Check it where it ships, and stop
+### Task 13: Check it where it ships, and stop
 
 - [ ] Safari: Meridian opens `archive/2026-12-materials-measurement/can-it-bend.html`, or allows the
   check. Firefox: run it outside Playwright. If either draws the test, add it to `bendSupported()` and
-  repeat Task 5's comparison there.
+  repeat Task 6's comparison there.
 - [ ] A phone, with Meridian's Pixel attached: the comparison, and the bench over the cable. If the bend
   holds less than 90% of the speed without it, report before choosing.
 - [ ] `tests/fidelity/a11y.mjs`: reduced transparency, the opaque setting and forced colours are the same
@@ -345,13 +394,22 @@ the classes `.raised` and `.dipped` on `.pr-haze` and `.pr-stone`.
 - [ ] `npm pack` before and after: name every file that changed, and why.
 - [ ] Open the pull request into `next`. Stop for Meridian's merge.
 
+### Task 14: Code names (only if P-34 is A; done before Task 13)
+
+- [ ] New names, with the old ones still working and marked as old in the type files: the class
+  `.pr-overlay`, the token `overlay-dim`, the motion names `overlay` and `overlay-out`, the surface id
+  `overlay`, and the shader `overlay-flow`.
+- [ ] A contract test proves that each old name still gives the same result. `npm test`, then commit.
+
 ## Claude's calls: override any
 
 1. Task 1 is its own pull request into `main`, because the record and the documents live there.
-2. Tasks 3 to 5 go on while Meridian looks at Task 1's boards.
-3. The limits in Tasks 5 and 7 (1.5, 0.7, 2 levels) are for this work only. The tolerance for web
+2. Tasks 3 to 6 go on while Meridian looks at Task 1's boards.
+3. The limits in Tasks 3, 6 and 8 (1.3, 1.2, 0.7 and 2 levels) are for this work only. The tolerance for web
    conformance stays Meridian's ruling at stage 7 (6A).
-4. A dialog without the new reading part still works, so that a 3.x product does not lose its text.
+4. A dialog without the new reading part gets one Haze pad, so that a 3.x product does not lose its text.
+5. The native checkbox and radio, and `.pr-choice`, gain Resin's saturation, which core left out.
+6. Task 3 was not in the approved design. It is here because the baseline cannot be matched without it.
 
 ## Not in this plan
 
