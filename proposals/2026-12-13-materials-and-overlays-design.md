@@ -29,7 +29,8 @@ exactly what is lost. After this version, these are all the differences on the w
 | Glass is blurred and coloured but not bent in browsers that cannot draw it (25A) | Confirmed to work in Chromium. Safari and Firefox are untested | The edge only: the outer 9pt of Resin, 14pt of Frost |
 | The same wherever a product or a device uses `lite` | `lite` has no blur to bend (31A) | The same |
 | Phones | Untested | Unknown |
-| A rim not exactly Sketch's, where it does bend | Not fully explained. The largest case has a line running exactly along the shape's edge | 0.3 to 1.4 levels of 255 in the outer 10pt, 3.1 where a line runs along the edge, and up to 0.5 inside |
+| No bend where a product loads core's stylesheet without its script | CSS alone cannot make the bend | The edge only |
+| A rim not exactly Sketch's, where it does bend | Not fully explained. A line running exactly along an edge shows it most: the same button measures 0.4 once it is moved off the line | 0.3 to 1.1 levels of 255 in the outer 10pt, about 3 where a line runs exactly along the edge, and up to 0.5 inside |
 | Colours a little less exact without the bend | CSS weighs the colour channels differently from Sketch | 0.4 to 2.1 levels inside |
 
 What the first version gave up, and this one does not:
@@ -78,7 +79,7 @@ Difference from Sketch's own drawing, in levels of 255, over seven shapes:
 |---|---|---|
 | Core today | 3.1 to 6.9 | 3.1 to 5.2 |
 | Colour corrected, no bend | 1.1 to 5.3 | 0.4 to 2.1 |
-| Colour corrected and bent | 0.3 to 1.4 (3.1 on one button) | 0.3 to 0.5 |
+| Colour corrected and bent | 0.3 to 1.1 (3.1 with a line along the edge) | 0.3 to 0.5 |
 
 How close is close enough stays Meridian's ruling at stage 7 (answer 6A).
 
@@ -131,8 +132,8 @@ Nothing set, or an unknown word, means Glimmer. It was tested that a native dial
 `::backdrop` follows the nearest setting in Chromium. Each library's own spelling comes with the
 configuration model (design 2), which this does not pre-empt.
 
-The layer's class becomes `.pr-overlay`, because it holds any of the five. `.pr-mirage` goes on working
-as its old name. The token `mirage-fill` keeps its name, as ruled (10A).
+The layer's class keeps its name, `.pr-mirage`, as recorded since R-17, and so does `mirage-fill` (10A).
+Whether the code's own names should follow the words is asked as P-34.
 
 ### A Frost panel on Reverie
 
@@ -203,7 +204,6 @@ left. No product meets the gap: the first 4.0.0 pre-release comes after stage 6 
    spacing floor that core does not have yet.
 2. **The word "brightness" stays in the record**, with Sketch's meaning written beside it.
 3. `.pr-frost-haze`, `.raised` and `.dipped` are the names, after `.pr-resin-haze`.
-4. `.pr-overlay` is the layer's class, with `.pr-mirage` kept as its old name.
 
 ## What could go wrong
 

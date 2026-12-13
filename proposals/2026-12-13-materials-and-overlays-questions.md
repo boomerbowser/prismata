@@ -119,23 +119,41 @@ written?** The plan comes back to you before anything is built.
 
 For [the plan](2026-12-13-materials-and-overlays-plan.md).
 
-**P-33. Do you approve the plan for stage 2?** It has twelve tasks and two pull requests: one for the
-Sketch documents and their record, and one for core's 4.0. It stops for you at the new Sketch boards and
-at each pull request. Nothing is published.
-- **A (recommended).** Yes.
+**P-33. Do you approve the plan for stage 2?** It ends in two pull requests: one for the Sketch documents
+and their record, and one for core's 4.0. It stops for you at the new Sketch boards and at each pull
+request. Nothing is published. It has one part that the approved design did not: Task 3, which moves a
+panel's glass to a layer beside its content. Without it, a button on a dialog is 5 to 14 levels of 255 away
+from your drawing; with it, under 1.
+- **A (recommended).** Yes, Task 3 included.
 - **B.** Not yet. Say what should change.
 - **Z.** In your own words.
 
-**P-34. Who builds it?** In stage 1 Claude built and reviewed alone, at your word. Two mistakes in this
-stage's design came from measurements that only a second look caught.
-- **A (recommended).** Claude builds it in this session, and one separate agent reviews the finished
-  work before you see each pull request.
+**P-34. Should the code's own names say "overlay" too?** You asked for the overlays to be called overlays,
+so that people on your team are not confused. A few names that developers type still say "mirage": one
+class, one color token, two motion names, one surface id and one shader. On 4 December you ruled that the
+token `mirage-fill` keeps its name (10A).
+- **A (recommended).** Yes. New names say "overlay", and the old ones go on working, so nothing breaks.
+- **B.** No. The code keeps its names, and only documents, captions and speech change.
+- **Z.** In your own words.
+
+**P-35. Does a control keep its glass when it sits on Resin?** Core has a rule from before the baseline:
+"Resin never contains Resin", so a button on a Resin panel loses its glass. Your Sketch documents draw
+buttons on Resin dialogs with their glass.
+- **A (recommended).** As drawn: controls keep their glass on Resin. One Resin panel still never sits on
+  another.
+- **B.** Core's rule stays, and the buttons differ from the drawing.
+- **Z.** In your own words.
+
+**P-36. Who builds it?** In stage 1 Claude built and reviewed alone, at your word. In this stage's design,
+several wrong measurements were caught only by a second look.
+- **A (recommended).** Claude builds it in this session, and one separate agent reviews the finished work
+  before you see each pull request.
 - **B.** As stage 1: no other agents.
 - **C.** A separate agent builds each task and another reviews it. The most thorough, and the most costly.
 - **Z.** In your own words.
 
-**P-35. May Claude merge pull request 28 now?** It holds the approved design, this plan, the measurements
-and your rulings. The work on core's 4.0 reads the measurements from `main`.
-- **A (recommended).** Yes, into `main`, once its check passes.
+**P-37. May Claude merge pull request 28?** It holds the approved design, this plan, the measurements and
+your rulings. The work on core's 4.0 reads them from `main`.
+- **A (recommended, with 33A).** Yes, into `main`, once its check passes.
 - **B.** Not yet.
 - **Z.** In your own words.
