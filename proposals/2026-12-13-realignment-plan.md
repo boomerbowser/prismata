@@ -14,7 +14,7 @@ edges from the baseline's record, and a check holds the two equal.
 generator writes core's token source from it. It is first filled with 3.2.2's own values, to
 prove that nothing changes; then the baseline's values replace them, one group per commit.
 
-**Tech stack:** Node 22, no new dependency. Sketch 2026.3.1 for Task 1 only.
+**Tech stack:** Node 22, no new dependency. Sketch is not needed: no document changes.
 
 **Spec:** `baseline/handoff/` (01, 02, 04, 05, 07);
 `2026-12-03-baseline-outside-the-web.md` §4.3 to §4.8;
