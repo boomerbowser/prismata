@@ -1,4 +1,4 @@
-// The dialog's outline against each Mirage option's fallback, in every palette and mode (MF-1).
+// The dialog's outline against each overlay's look without blur, in every palette and mode (MF-1).
 import fs from 'node:fs';
 const R = JSON.parse(fs.readFileSync(new URL('../../record/seed.json', import.meta.url)));
 const lum = (c) => { const f = c.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
