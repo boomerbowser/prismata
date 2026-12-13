@@ -12,7 +12,7 @@
  * colour of what is behind it. So Frost's refraction is chromatic and formless:
  * the three channels sample the same field at slightly different offsets, which
  * separates them into a slow warm-to-cool wander across the surface rather than
- * into a visible fringe. Resin, at 20px, keeps detail and so disperses sharply
+ * into a visible fringe. Resin, at 6px, keeps detail and so disperses sharply
  * at its rim instead. That difference is the diffusion radius talking, not a
  * stylistic choice: turning Resin's dispersion down does not produce Frost, it
  * produces weak Resin. */

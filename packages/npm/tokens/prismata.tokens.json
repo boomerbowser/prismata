@@ -2981,7 +2981,7 @@
       },
       "glassBlur": {
         "$type": "dimension",
-        "$value": "20px"
+        "$value": "6px"
       },
       "glassSaturation": {
         "$type": "number",
@@ -3453,11 +3453,11 @@
         "success": {
           "ink": {
             "$type": "color",
-            "$value": "#175D38"
+            "$value": "#046E38"
           },
           "surface": {
             "$type": "color",
-            "$value": "#E5F4EA"
+            "$value": "#BCF0D0"
           },
           "symbol": {
             "$type": "string",
@@ -3472,11 +3472,11 @@
         "attention": {
           "ink": {
             "$type": "color",
-            "$value": "#714B00"
+            "$value": "#6E4800"
           },
           "surface": {
             "$type": "color",
-            "$value": "#FFF0CD"
+            "$value": "#FFDE6E"
           },
           "symbol": {
             "$type": "string",
@@ -3491,11 +3491,11 @@
         "danger": {
           "ink": {
             "$type": "color",
-            "$value": "#941D36"
+            "$value": "#B01226"
           },
           "surface": {
             "$type": "color",
-            "$value": "#FFE8EC"
+            "$value": "#FFD0D0"
           },
           "symbol": {
             "$type": "string",
@@ -3510,11 +3510,11 @@
         "info": {
           "ink": {
             "$type": "color",
-            "$value": "#334155"
+            "$value": "#0852BA"
           },
           "surface": {
             "$type": "color",
-            "$value": "#E8EDF4"
+            "$value": "#C8DEFF"
           },
           "symbol": {
             "$type": "string",
@@ -3531,11 +3531,11 @@
         "success": {
           "ink": {
             "$type": "color",
-            "$value": "#9BE2B3"
+            "$value": "#80F0A8"
           },
           "surface": {
             "$type": "color",
-            "$value": "#173525"
+            "$value": "#084E2A"
           },
           "symbol": {
             "$type": "string",
@@ -3550,11 +3550,11 @@
         "attention": {
           "ink": {
             "$type": "color",
-            "$value": "#FFDA8A"
+            "$value": "#FFD65C"
           },
           "surface": {
             "$type": "color",
-            "$value": "#3D2D0E"
+            "$value": "#5C4200"
           },
           "symbol": {
             "$type": "string",
@@ -3569,11 +3569,11 @@
         "danger": {
           "ink": {
             "$type": "color",
-            "$value": "#FFB2C0"
+            "$value": "#FFA0A0"
           },
           "surface": {
             "$type": "color",
-            "$value": "#481C29"
+            "$value": "#6E0E1C"
           },
           "symbol": {
             "$type": "string",
@@ -3588,11 +3588,11 @@
         "info": {
           "ink": {
             "$type": "color",
-            "$value": "#D2DCEC"
+            "$value": "#96C4FF"
           },
           "surface": {
             "$type": "color",
-            "$value": "#263244"
+            "$value": "#0C3476"
           },
           "symbol": {
             "$type": "string",
