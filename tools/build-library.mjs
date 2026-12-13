@@ -4,7 +4,8 @@
  * the library it installs. Nothing here needs Python, so this repository does
  * not either.
  *
- * The order is dependency order. The DTCG source produces the flat token file;
+ * The order is dependency order. The baseline's record produces the DTCG source;
+ * the DTCG source produces the flat token file;
  * the flat file produces `tokens.js`; `tokens.js` and `prismata.js` together
  * produce the exported theme; and the reference sections in `packages/npm/docs/` quote
  * values from all of them, so they are generated last.
@@ -19,14 +20,15 @@ import { createContext, runInContext } from 'node:vm';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const run = (script) =>
-  execFileSync('node', [`tools/${script}`], { cwd: ROOT, encoding: 'utf8', stdio: 'inherit' });
+  execFileSync('node', [script], { cwd: ROOT, encoding: 'utf8', stdio: 'inherit' });
 
-run('build-tokens.cjs');
-run('build-catalogue.cjs');
+run('generators/values.mjs');
+run('tools/build-tokens.cjs');
+run('tools/build-catalogue.cjs');
 /* The surface recipes read the vocabulary the catalogue build has just
    validated and the stylesheet, and write them as token references for the
    platform libraries. */
-run('build-surface-recipes.cjs');
+run('tools/build-surface-recipes.cjs');
 
 /* The browser reads the tokens as a script rather than fetching JSON, so the
    flat file is wrapped. It is generated rather than committed by hand because
@@ -47,6 +49,6 @@ for (const asset of ['packages/npm/assets/tokens.js', 'packages/npm/assets/prism
 }
 writeFileSync(resolve(ROOT, 'packages/npm/assets/prismata-theme.css'), context.window.Prismata.exportCSS());
 
-run('build-reference.cjs');
+run('tools/build-reference.cjs');
 
 console.log('Built the token data, the exported theme and the reference sections.');
