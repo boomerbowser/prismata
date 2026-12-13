@@ -114,3 +114,28 @@ written?** The plan comes back to you before anything is built.
 - **P-31 A.** The glass bends wherever the browser can draw it, weak devices included, except in `lite`.
 - **P-32 A.** The design is approved, and the plan may be written. The plan comes back for approval
   before anything is built.
+
+## Open: the plan (13 December 2026)
+
+For [the plan](2026-12-13-materials-and-overlays-plan.md).
+
+**P-33. Do you approve the plan for stage 2?** It has twelve tasks and two pull requests: one for the
+Sketch documents and their record, and one for core's 4.0. It stops for you at the new Sketch boards and
+at each pull request. Nothing is published.
+- **A (recommended).** Yes.
+- **B.** Not yet. Say what should change.
+- **Z.** In your own words.
+
+**P-34. Who builds it?** In stage 1 Claude built and reviewed alone, at your word. Two mistakes in this
+stage's design came from measurements that only a second look caught.
+- **A (recommended).** Claude builds it in this session, and one separate agent reviews the finished
+  work before you see each pull request.
+- **B.** As stage 1: no other agents.
+- **C.** A separate agent builds each task and another reviews it. The most thorough, and the most costly.
+- **Z.** In your own words.
+
+**P-35. May Claude merge pull request 28 now?** It holds the approved design, this plan, the measurements
+and your rulings. The work on core's 4.0 reads the measurements from `main`.
+- **A (recommended).** Yes, into `main`, once its check passes.
+- **B.** Not yet.
+- **Z.** In your own words.
