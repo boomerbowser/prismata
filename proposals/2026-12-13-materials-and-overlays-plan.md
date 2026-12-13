@@ -111,9 +111,10 @@ Branch `realign/materials` from `next`, in `core-next/`. Starts once this plan i
 - [ ] Run `node --test tests/record.test.mjs`. Expected: FAIL, undefined.
 - [ ] Add `primitive.material.glassBrightness.light` and `.dark`, with a description that says what Sketch
   means by it: *adds (value − 1) / 2 to each channel*. List the change under B-4.
-- [ ] In `prismata.css`, each of the seven rules that blurs Frost or Resin ends its filter with
-  `contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))`. Order matters:
-  contrast first, or white turns grey.
+- [ ] In `prismata.css`, each of the nine rules that blurs Frost or Resin, with its `-webkit-` twin, ends
+  its filter with `contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))`.
+  Order matters: contrast first, or white turns grey. The two that leave out saturation (the native
+  checkbox and radio, and `.pr-choice`) gain it: the record has one Resin.
 - [ ] `check-record.mjs` compares brightness for Frost and Resin, and drops it from `NOT_CARRIED`.
 - [ ] `validate-tokens.cjs`: each RGB-corner composite behind Resin is also measured with the added light.
   A trial of 864 cases found none lower than without it. Expected: PASS, seven named exceptions as before.
