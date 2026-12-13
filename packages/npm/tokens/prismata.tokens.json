@@ -1327,6 +1327,195 @@
         "$type": "cubicBezier",
         "$value": "cubic-bezier(0.4, 0, 0.6, 1)"
       }
+    },
+    "elevation": {
+      "$description": "The resting shadows, as layers in points at 100% elevation. The elevation setting scales the outer layers; an inner layer is an edge line and stays. An ink is contact, cast or highlight, or a palette role, which can be mixed toward black or white by an amount and given an alpha.",
+      "content": {
+        "light": {
+          "$type": "shadow",
+          "$value": [
+            {
+              "inner": false,
+              "y": 2,
+              "blur": 3,
+              "ink": {
+                "role": "contact"
+              }
+            },
+            {
+              "inner": false,
+              "y": 7,
+              "blur": 15,
+              "ink": {
+                "role": "cast"
+              }
+            }
+          ],
+          "$description": "Content: cards and fields at rest, light mode"
+        },
+        "dark": {
+          "$type": "shadow",
+          "$value": [
+            {
+              "inner": false,
+              "y": 2,
+              "blur": 3,
+              "ink": {
+                "role": "contact"
+              }
+            },
+            {
+              "inner": false,
+              "y": 7,
+              "blur": 15,
+              "ink": {
+                "role": "cast"
+              }
+            }
+          ],
+          "$description": "Content: cards and fields at rest, dark mode"
+        }
+      },
+      "panel": {
+        "light": {
+          "$type": "shadow",
+          "$value": [
+            {
+              "inner": true,
+              "y": 1,
+              "blur": 0,
+              "ink": {
+                "role": "highlight"
+              }
+            },
+            {
+              "inner": false,
+              "y": 3,
+              "blur": 5,
+              "ink": {
+                "role": "contact"
+              }
+            },
+            {
+              "inner": false,
+              "y": 14,
+              "blur": 28,
+              "ink": {
+                "role": "cast"
+              }
+            }
+          ],
+          "$description": "Panel: Frost at rest, light mode"
+        },
+        "dark": {
+          "$type": "shadow",
+          "$value": [
+            {
+              "inner": true,
+              "y": 1,
+              "blur": 0,
+              "ink": {
+                "role": "highlight"
+              }
+            },
+            {
+              "inner": false,
+              "y": 3,
+              "blur": 5,
+              "ink": {
+                "role": "contact"
+              }
+            },
+            {
+              "inner": false,
+              "y": 14,
+              "blur": 28,
+              "ink": {
+                "role": "cast"
+              }
+            }
+          ],
+          "$description": "Panel: Frost at rest, dark mode"
+        }
+      },
+      "float": {
+        "light": {
+          "$type": "shadow",
+          "$value": [
+            {
+              "inner": true,
+              "y": 2,
+              "blur": 1,
+              "ink": {
+                "role": "highlight"
+              }
+            },
+            {
+              "inner": true,
+              "y": -1,
+              "blur": 1,
+              "ink": {
+                "role": "highlight"
+              }
+            },
+            {
+              "inner": false,
+              "y": 4,
+              "blur": 7.2,
+              "ink": {
+                "role": "contact"
+              }
+            },
+            {
+              "inner": false,
+              "y": 12.8,
+              "blur": 24,
+              "ink": {
+                "role": "cast"
+              }
+            }
+          ],
+          "$description": "Float: Resin at rest, light mode"
+        },
+        "dark": {
+          "$type": "shadow",
+          "$value": [
+            {
+              "inner": true,
+              "y": 2,
+              "blur": 1,
+              "ink": {
+                "role": "highlight"
+              }
+            },
+            {
+              "inner": true,
+              "y": -1,
+              "blur": 1,
+              "ink": {
+                "role": "highlight"
+              }
+            },
+            {
+              "inner": false,
+              "y": 4,
+              "blur": 7.2,
+              "ink": {
+                "role": "contact"
+              }
+            },
+            {
+              "inner": false,
+              "y": 12.8,
+              "blur": 24,
+              "ink": {
+                "role": "cast"
+              }
+            }
+          ],
+          "$description": "Float: Resin at rest, dark mode"
+        }
+      }
     }
   },
   "semantic": {

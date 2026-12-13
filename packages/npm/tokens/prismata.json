@@ -593,6 +593,170 @@
       "dark": "#202126"
     }
   },
+  "elevation": {
+    "content": {
+      "light": [
+        {
+          "inner": false,
+          "y": 2,
+          "blur": 3,
+          "ink": {
+            "role": "contact"
+          }
+        },
+        {
+          "inner": false,
+          "y": 7,
+          "blur": 15,
+          "ink": {
+            "role": "cast"
+          }
+        }
+      ],
+      "dark": [
+        {
+          "inner": false,
+          "y": 2,
+          "blur": 3,
+          "ink": {
+            "role": "contact"
+          }
+        },
+        {
+          "inner": false,
+          "y": 7,
+          "blur": 15,
+          "ink": {
+            "role": "cast"
+          }
+        }
+      ]
+    },
+    "panel": {
+      "light": [
+        {
+          "inner": true,
+          "y": 1,
+          "blur": 0,
+          "ink": {
+            "role": "highlight"
+          }
+        },
+        {
+          "inner": false,
+          "y": 3,
+          "blur": 5,
+          "ink": {
+            "role": "contact"
+          }
+        },
+        {
+          "inner": false,
+          "y": 14,
+          "blur": 28,
+          "ink": {
+            "role": "cast"
+          }
+        }
+      ],
+      "dark": [
+        {
+          "inner": true,
+          "y": 1,
+          "blur": 0,
+          "ink": {
+            "role": "highlight"
+          }
+        },
+        {
+          "inner": false,
+          "y": 3,
+          "blur": 5,
+          "ink": {
+            "role": "contact"
+          }
+        },
+        {
+          "inner": false,
+          "y": 14,
+          "blur": 28,
+          "ink": {
+            "role": "cast"
+          }
+        }
+      ]
+    },
+    "float": {
+      "light": [
+        {
+          "inner": true,
+          "y": 2,
+          "blur": 1,
+          "ink": {
+            "role": "highlight"
+          }
+        },
+        {
+          "inner": true,
+          "y": -1,
+          "blur": 1,
+          "ink": {
+            "role": "highlight"
+          }
+        },
+        {
+          "inner": false,
+          "y": 4,
+          "blur": 7.2,
+          "ink": {
+            "role": "contact"
+          }
+        },
+        {
+          "inner": false,
+          "y": 12.8,
+          "blur": 24,
+          "ink": {
+            "role": "cast"
+          }
+        }
+      ],
+      "dark": [
+        {
+          "inner": true,
+          "y": 2,
+          "blur": 1,
+          "ink": {
+            "role": "highlight"
+          }
+        },
+        {
+          "inner": true,
+          "y": -1,
+          "blur": 1,
+          "ink": {
+            "role": "highlight"
+          }
+        },
+        {
+          "inner": false,
+          "y": 4,
+          "blur": 7.2,
+          "ink": {
+            "role": "contact"
+          }
+        },
+        {
+          "inner": false,
+          "y": 12.8,
+          "blur": 24,
+          "ink": {
+            "role": "cast"
+          }
+        }
+      ]
+    }
+  },
   "motion": {
     "press": 120,
     "state": 213.33,

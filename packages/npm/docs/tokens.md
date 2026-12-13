@@ -24,7 +24,7 @@ component out of every theme, mode and palette change made at the semantic tier.
 
 Raw values. A component never references a primitive directly: a primitive is what a semantic token points at, so the meaning can be re-pointed without editing every use site.
 
-261 tokens.
+267 tokens.
 
 ### Primitive · palette
 
@@ -311,6 +311,17 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.easing.enter` | cubicBezier | `cubic-bezier(0.22, 0.65, 0.22, 1)` | None |
 | `primitive.easing.settle` | cubicBezier | `cubic-bezier(0.2, 0, 0.2, 1)` | None |
 | `primitive.easing.exit` | cubicBezier | `cubic-bezier(0.4, 0, 0.6, 1)` | None |
+
+### Primitive · elevation
+
+| Token | Type | Value | Meaning |
+| --- | --- | --- | --- |
+| `primitive.elevation.content.light` | shadow | `[{"inner":false,"y":2,"blur":3,"ink":{"role":"contact"}},{"inner":false,"y":7,"blur":15,"ink":{"role":"cast"}}]` | Content: cards and fields at rest, light mode |
+| `primitive.elevation.content.dark` | shadow | `[{"inner":false,"y":2,"blur":3,"ink":{"role":"contact"}},{"inner":false,"y":7,"blur":15,"ink":{"role":"cast"}}]` | Content: cards and fields at rest, dark mode |
+| `primitive.elevation.panel.light` | shadow | `[{"inner":true,"y":1,"blur":0,"ink":{"role":"highlight"}},{"inner":false,"y":3,"blur":5,"ink":{"role":"contact"}},{"inner":false,"y":14,"blur":28,"ink":{"role":"cast"}}]` | Panel: Frost at rest, light mode |
+| `primitive.elevation.panel.dark` | shadow | `[{"inner":true,"y":1,"blur":0,"ink":{"role":"highlight"}},{"inner":false,"y":3,"blur":5,"ink":{"role":"contact"}},{"inner":false,"y":14,"blur":28,"ink":{"role":"cast"}}]` | Panel: Frost at rest, dark mode |
+| `primitive.elevation.float.light` | shadow | `[{"inner":true,"y":2,"blur":1,"ink":{"role":"highlight"}},{"inner":true,"y":-1,"blur":1,"ink":{"role":"highlight"}},{"inner":false,"y":4,"blur":7.2,"ink":{"role":"contact"}},{"inner":false,"y":12.8,"blur":24,"ink":{"role":"cast"}}]` | Float: Resin at rest, light mode |
+| `primitive.elevation.float.dark` | shadow | `[{"inner":true,"y":2,"blur":1,"ink":{"role":"highlight"}},{"inner":true,"y":-1,"blur":1,"ink":{"role":"highlight"}},{"inner":false,"y":4,"blur":7.2,"ink":{"role":"contact"}},{"inner":false,"y":12.8,"blur":24,"ink":{"role":"cast"}}]` | Float: Resin at rest, dark mode |
 
 ## Semantic tokens
 
