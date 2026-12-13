@@ -1,7 +1,6 @@
 /* Prismata token pipeline.
  *
- * The DTCG file is the authoring format; the flat runtime file is generated from
- * it. Derived values (elevation-scaled shadows, rgba composites, scaled motion)
+ * The flat runtime file is generated from the DTCG file. Derived values (elevation-scaled shadows, rgba composites, scaled motion)
  * stay in the resolver, because DTCG has no computation and reimplementing that
  * arithmetic here would risk changing a material specification.
  *
@@ -510,7 +509,7 @@ function buildFlat(tokens) {
       leading: values.leading.$value,
       tracking: values.tracking.$value,
     }]));
-  flat.schemaNote = 'Generated from packages/npm/tokens/prismata.tokens.json (W3C DTCG). Edit the DTCG source, not this file.';
+  flat.schemaNote = 'Generated from baseline/record/values.json, by way of prismata.tokens.json (W3C DTCG). Do not edit by hand.';
   flat.materials = MATERIALS;
   return flat;
 }
@@ -546,7 +545,7 @@ function platformExports(tokens) {
   if (rows.length === semanticCount) throw new Error('Component tier produced no tokens');
 
   const camel = (s) => s.replace(/[.-](\w)/g, (_, c) => c.toUpperCase());
-  const banner = (c) => `${c} Prismata ${tokens.$meta.version} design tokens.\n${c} Generated from packages/npm/tokens/prismata.tokens.json. Do not edit by hand.\n`;
+  const banner = (c) => `${c} Prismata ${tokens.$meta.version} design tokens.\n${c} Generated from baseline/record/values.json. Do not edit by hand.\n`;
   const lit = (v) => JSON.stringify(String(v));
 
   fs.writeFileSync(path.join(EXPORTS, 'prismata-tokens.ts'),

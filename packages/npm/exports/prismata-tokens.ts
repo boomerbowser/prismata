@@ -1,5 +1,5 @@
 // Prismata 3.2.2 design tokens.
-// Generated from packages/npm/tokens/prismata.tokens.json. Do not edit by hand.
+// Generated from baseline/record/values.json. Do not edit by hand.
 
 export const prismataTokens = {
   "material.frost.diffusion": "40px",
