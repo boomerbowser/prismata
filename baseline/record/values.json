@@ -3198,7 +3198,10 @@
               "y": 2,
               "blur": 3,
               "ink": {
-                "role": "contact"
+                "role": "canvas",
+                "toward": "black",
+                "amount": 0.7,
+                "alpha": 0.55
               }
             },
             {
@@ -3206,7 +3209,21 @@
               "y": 7,
               "blur": 15,
               "ink": {
-                "role": "cast"
+                "role": "canvas",
+                "toward": "black",
+                "amount": 0.7,
+                "alpha": 0.6
+              }
+            },
+            {
+              "inner": true,
+              "y": 1,
+              "blur": 1,
+              "ink": {
+                "role": "decorative",
+                "toward": "white",
+                "amount": 0.25,
+                "alpha": 0.3
               }
             }
           ],
@@ -3252,7 +3269,10 @@
               "y": 1,
               "blur": 0,
               "ink": {
-                "role": "highlight"
+                "role": "decorative",
+                "toward": "white",
+                "amount": 0.25,
+                "alpha": 0.3
               }
             },
             {
@@ -3260,7 +3280,10 @@
               "y": 3,
               "blur": 5,
               "ink": {
-                "role": "contact"
+                "role": "canvas",
+                "toward": "black",
+                "amount": 0.7,
+                "alpha": 0.55
               }
             },
             {
@@ -3268,7 +3291,10 @@
               "y": 14,
               "blur": 28,
               "ink": {
-                "role": "cast"
+                "role": "canvas",
+                "toward": "black",
+                "amount": 0.7,
+                "alpha": 0.6
               }
             }
           ],
@@ -3322,7 +3348,10 @@
               "y": 2,
               "blur": 1,
               "ink": {
-                "role": "highlight"
+                "role": "decorative",
+                "toward": "white",
+                "amount": 0.25,
+                "alpha": 0.3
               }
             },
             {
@@ -3330,7 +3359,8 @@
               "y": -1,
               "blur": 1,
               "ink": {
-                "role": "highlight"
+                "role": "companion",
+                "alpha": 0.22
               }
             },
             {
@@ -3338,7 +3368,10 @@
               "y": 4,
               "blur": 7.2,
               "ink": {
-                "role": "contact"
+                "role": "canvas",
+                "toward": "black",
+                "amount": 0.7,
+                "alpha": 0.55
               }
             },
             {
@@ -3346,7 +3379,10 @@
               "y": 12.8,
               "blur": 24,
               "ink": {
-                "role": "cast"
+                "role": "canvas",
+                "toward": "black",
+                "amount": 0.7,
+                "alpha": 0.6
               }
             }
           ],

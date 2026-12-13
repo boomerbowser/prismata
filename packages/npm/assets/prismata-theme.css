@@ -521,9 +521,9 @@
   --pr-rim: rgba(255,255,255,.17);
   --pr-shadow-contact: rgba(70, 26, 91, .50);
   --pr-shadow-cast: rgba(70, 26, 91, .55);
-  --pr-shadow-content: 0 2.5px 3.75px rgba(70, 26, 91, .50), 0 8.75px 18.75px rgba(70, 26, 91, .55);
-  --pr-shadow-panel: inset 0 1px 0 rgba(255,255,255,.17), 0 3.75px 6.25px rgba(70, 26, 91, .50), 0 17.5px 35px rgba(70, 26, 91, .55);
-  --pr-shadow-float: inset 0 2px 1px rgba(255,255,255,.17), inset 0 -1px 1px rgba(255,255,255,.17), 0 5px 9px rgba(70, 26, 91, .50), 0 16px 30px rgba(70, 26, 91, .55);
+  --pr-shadow-content: 0 2.5px 3.75px rgba(5, 4, 9, 0.55), 0 8.75px 18.75px rgba(5, 4, 9, 0.6), inset 0 1px 1px rgba(170, 127, 251, 0.3);
+  --pr-shadow-panel: inset 0 1px 0 rgba(170, 127, 251, 0.3), 0 3.75px 6.25px rgba(5, 4, 9, 0.55), 0 17.5px 35px rgba(5, 4, 9, 0.6);
+  --pr-shadow-float: inset 0 2px 1px rgba(170, 127, 251, 0.3), inset 0 -1px 1px rgba(175, 65, 228, 0.22), 0 5px 9px rgba(5, 4, 9, 0.55), 0 16px 30px rgba(5, 4, 9, 0.6);
   --pr-press: 120ms;
   --pr-state: 213.33ms;
   --pr-spatial: 293.33ms;
