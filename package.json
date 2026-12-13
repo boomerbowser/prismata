@@ -5,11 +5,11 @@
   "type": "commonjs",
   "scripts": {
     "build": "node tools/build-library.mjs",
-    "build:tokens": "node tools/build-tokens.cjs",
+    "build:tokens": "node generators/values.mjs && node tools/build-tokens.cjs",
     "build:catalogue": "node tools/build-catalogue.cjs",
     "build:icons": "node tools/build-icons.cjs",
     "build:licences": "node tools/sync-licences.cjs",
-    "test": "node tools/build-library.mjs && node tests/core-contracts.cjs && node tools/validate-tokens.cjs && node tools/validate-motion.cjs && node tools/validate-docs.cjs && node tools/verify-package.cjs && node --test tests/playwright-from.test.mjs tests/layout.test.mjs tests/baseline-core.test.mjs",
+    "test": "node tools/build-library.mjs && node tests/core-contracts.cjs && node tools/validate-tokens.cjs && node tools/validate-motion.cjs && node tools/validate-docs.cjs && node tools/verify-package.cjs && node --test tests/playwright-from.test.mjs tests/layout.test.mjs tests/baseline-core.test.mjs tests/record.test.mjs",
     "validate:docs": "node tools/validate-docs.cjs",
     "verify:package": "node tools/verify-package.cjs"
   },
