@@ -1,11 +1,10 @@
 {
-  "date": "2026-12-13T17:05:21.734Z",
+  "date": "2026-12-13T17:10:13.382Z",
   "scope": "Token pairs, bounded composite models, normalization and exported theme behavior. Not a WCAG certification.",
   "checks": 3120,
-  "gated": 832,
   "minimum": 2.9482,
   "failures": [],
-  "sweep": [
+  "asDrawn": [
     {
       "label": "Resin scrollbar thumb",
       "ratio": 2.9499,
