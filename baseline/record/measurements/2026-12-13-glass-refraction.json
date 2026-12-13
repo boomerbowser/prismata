@@ -3,12 +3,14 @@
  "sketch": "2026.3.1",
  "method": "A picture whose colours encode position was put behind Glass (blur 0, saturation 1, brightness 1, specular off, no chromatic aberration) and exported at 2x. Each value is how far inward, in points, the point drawn at that depth was taken from. Depths are 0.25pt, 0.75pt, 1.25pt and so on from the edge, at the middle of the side.",
  "findings": {
-  "direction": "Inward, along the edge's normal. The middle does not move. Corner radius and blur do not change the amounts.",
+  "direction": "Toward the centre of the shape, measured in shape units: at x, y in a shape of width w and height h, the pull points along (0.5 - x/w, 0.5 - y/h). Within 0.7 degrees on average, in every size and both materials. At the middle of a side this is the same as the edge's normal, which is how a first reading got it wrong.",
+  "corners": "The pull is about 1.3 times as strong on a corner's diagonal as at the same depth on a side, square corners included. Reading the depth from a copy of the shape blurred by about 6 to 8pt (Resin) reproduces it.",
+  "blur": "The blur does not change the amounts.",
   "depthZero": "With depth 0 the band shrinks to about 3pt; with distortion 0 nothing moves.",
   "shortSide": "The band narrows on shapes whose short side is under about 80pt."
  },
  "fit": {
-  "formula": "offset = A * (1 - t)^2.25, t = depth into the shape / band",
+  "formula": "size on a side = A * (1 - t)^2.25, t = depth into the shape / band; corners and direction as in findings",
   "resin": {
    "distortion": 0.3,
    "depth": 0.3,
@@ -21,64 +23,61 @@
    "A": 33,
    "band": "min(13.75, 0.175 * short side)"
   },
-  "worstRms": "0.26pt, each size fitted on its own"
+  "worstRms": "0.26pt with each size fitted on its own; with the one formula, within 1.4pt from 44pt up and up to 4.3pt under that, at the very edge"
  },
  "colour": {
   "brightness": "Sketch adds (brightness - 1) / 2 to each channel (0 to 1); CSS brightness() multiplies. contrast(1/b) brightness(b) is the same sum in CSS.",
   "saturation": "Sketch weighs the channels 0.299, 0.587, 0.114; CSS saturate() uses 0.213, 0.715, 0.072."
  },
  "comparison": {
-  "unit": "mean difference from Sketch's drawing, levels of 255, range over seven shapes (six Resin, one Frost) with their fills, Prism colours, in Chromium 153",
-  "rim": "the outer 10pt",
+  "unit": "mean difference from Sketch's drawing, levels of 255, over seven shapes (six Resin, one Frost) with their fills, Prism colours, in Chromium 153. Sides and corners are the outer 10pt.",
   "rows": {
    "core today": {
     "light": {
-     "rim": "4.0 to 4.9",
+     "outer 10pt": "4.0 to 4.9",
      "inside": "3.6 to 4.6"
     },
     "dark": {
-     "rim": "3.1 to 6.9",
+     "outer 10pt": "3.1 to 6.9",
      "inside": "3.1 to 5.2"
     }
    },
    "colour only, no bend": {
     "light": {
-     "rim": "1.1 to 3.7",
+     "outer 10pt": "1.1 to 3.7",
      "inside": "0.4 to 1.5"
     },
     "dark": {
-     "rim": "1.1 to 5.3",
+     "outer 10pt": "1.1 to 5.3",
      "inside": "0.6 to 2.1"
     }
    },
    "colour and bend": {
     "light": {
-     "rim": "0.4 to 2.5",
+     "sides": "0.3 to 0.9, and 3.1 on one button",
+     "corners": "0.5 to 1.4",
      "inside": "0.3 to 0.5"
     },
     "dark": {
-     "rim": "0.5 to 1.9",
+     "sides": "0.4 to 1.1, and 2.3 on the same button",
+     "corners": "0.5 to 1.1",
      "inside": "0.3 to 0.5"
     }
    }
-  }
+  },
+  "oneButton": "A line of the test picture runs exactly along that button's top edge. A button of the same height without one measures 0.4."
  },
  "cost": {
-  "tool": "core's tools/bench-fidelity.mjs, two runs; today's `full` lens stands in for the new one, which has fewer steps",
-  "frames": {
-   "Apple M2 Pro": {
-    "no bend": "60 a second",
-    "bend": "60 a second"
-   },
-   "no graphics chip (SwiftShader)": {
-    "no bend": "14 a second",
-    "bend": "7 a second",
-    "lite": "55 a second"
-   }
+  "tool": "core's tools/bench-fidelity.mjs, milliseconds a frame, lower is better",
+  "new bend, on Resin and Frost": {
+   "no graphics chip (SwiftShader), three sets of runs": "72.9 to 75.9 without, 78.3 to 87.6 with: 7 to 15% slower",
+   "Apple M2 Pro": "60 frames a second with and without"
+  },
+  "today's `full` lens, Resin only": {
+   "no graphics chip (SwiftShader)": "72.2 without, 148.8 with: half the speed"
   }
  },
  "secondLook": {
-  "rim": "Three causes of the remaining rim difference were tried and ruled out: using the measured curve in place of the formula, a displacement map at double resolution, and blurring what lies just outside the shape (which made it worse).",
   "wholeWindow": "A dialog's ::backdrop bent over the whole window, something moving behind it, Apple M2 Pro, double resolution: 1440 by 900, 0 late frames of 240; 2560 by 1440, 68 late of 240, 20.2ms a frame on average. Blur alone had none late in either."
  },
  "notMeasured": [
