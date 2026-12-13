@@ -2712,7 +2712,8 @@ changing baseline colours to pass older contrast checks in core. Meridian answer
 
 > All recommended, so long as you're not trying to impose rules established by older versions of Prismata on the newer baseline in the Sketch documents. Keep in mind that the new baseline is updating and thus altering many requirements across the entire design system
 
-**R-59, as it is applied in the realignment.** Where a core rule, test or document from 3.2.2 or
+**R-59, as Claude reads it and applies it in the realignment.** The reading is asked back as
+P-21, because "all recommended" by its letter would have made the two colour changes. Where a core rule, test or document from 3.2.2 or
 earlier disagrees with the approved Sketch baseline, the rule, test or document changes. The
 baseline does not.
 
