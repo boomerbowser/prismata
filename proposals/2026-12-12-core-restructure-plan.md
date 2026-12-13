@@ -4,9 +4,10 @@
 > this plan out task by task in one session (P-14 A). Steps
 > use checkbox (`- [ ]`) syntax for tracking.
 
-**Status:** approved by Meridian on 12 December 2026 ("Yes, approve all A": P-11 A, P-12 A,
-P-13 A, P-14 A). Task 1 is under way; nothing else has started. The questions and their
-options are kept at the end as they were asked.
+**Status:** carried out on 13 December 2026. Approved by Meridian on 12 December ("Yes,
+approve all A": P-11 A, P-12 A, P-13 A, P-14 A). What was done, and the one change to the
+order of the steps, is in "What happened" at the end. The questions and their options are
+kept as they were asked.
 
 **Goal:** core's repository has a `next` branch on which the npm package lives in
 `packages/npm/`, with the published package unchanged except for that folder's name.
@@ -103,7 +104,7 @@ and Kotlin packages are the later plans 5 and 6 of plan 1's list.
   second file, and put this plan's status line in step with them.
 - [x] **Step 2:** On a branch `plans/core-restructure` from `main`, `git add` exactly the
   two files, commit, push, and open a pull request against `main`.
-- [ ] **Step 3: Stop until Meridian has merged it,** so that `next` is cut from a `main`
+- [x] **Step 3: Stop until Meridian has merged it,** so that `next` is cut from a `main`
   that holds this plan.
 
 ### Task 2: `next`, its working copy and the "before" evidence
@@ -112,15 +113,15 @@ and Kotlin packages are the later plans 5 and 6 of plan 1's list.
 `$EV/before/package/`, the unpacked 3.2.x package. `$EV` is
 `$WS/archive/2026-12-core-restructure/`.
 
-- [ ] **Step 1:** `git -C $WS/core fetch origin`, then
+- [x] **Step 1:** `git -C $WS/core fetch origin`, then
   `git -C $WS/core push origin origin/main:refs/heads/next`.
   Check: `git ls-remote origin main next` prints one commit twice.
-- [ ] **Step 2:** `git -C $WS/core worktree add ../core-next -b restructure/packages-npm origin/next`.
+- [x] **Step 2:** `git -C $WS/core worktree add ../core-next -b restructure/packages-npm origin/next`.
   `core/` stays on `main`, as P-10 A put it.
-- [ ] **Step 3:** Copy core's local, ignored `AGENTS.md` into `core-next/`.
-- [ ] **Step 4:** In `core-next/`: `npm ci`, `npm test`. Expected: pass. Then
+- [x] **Step 3:** Copy core's local, ignored `AGENTS.md` into `core-next/`.
+- [x] **Step 4:** In `core-next/`: `npm ci`, `npm test`. Expected: pass. Then
   `git restore validation/token-checks.json`.
-- [ ] **Step 5:** From `core-next/core`: `npm pack --pack-destination $EV/before`, and
+- [x] **Step 5:** From `core-next/core`: `npm pack --pack-destination $EV/before`, and
   unpack it there. Expected: 1,088 files. (Before and after use separate folders: the two
   archives have the same filename.)
 
@@ -131,7 +132,7 @@ and Kotlin packages are the later plans 5 and 6 of plan 1's list.
 - Create: `tests/layout.test.mjs`
 - Modify: the files the rewrite rule matches, and the hand edits below
 
-- [ ] **Step 1: Write the failing test,** `tests/layout.test.mjs`, reading
+- [x] **Step 1: Write the failing test,** `tests/layout.test.mjs`, reading
   `git ls-files`. It has five tests:
 
 ```js
@@ -155,12 +156,12 @@ test('every link from a chapter to a file in the package resolves');
   `core/state`, `core/palette` and `core/modality.js` are import names, not folders, and
   the pattern leaves them alone.
 
-- [ ] **Step 2:** Add the file to the `test` script in `package.json`, after
+- [x] **Step 2:** Add the file to the `test` script in `package.json`, after
   `tests/playwright-from.test.mjs`, and run `node --test tests/layout.test.mjs`.
   Expected: 4 fail, 1 passes (the workflow folders).
-- [ ] **Step 3: Move, and commit only the move.** `mkdir packages && git mv core packages/npm`,
+- [x] **Step 3: Move, and commit only the move.** `mkdir packages && git mv core packages/npm`,
   then commit. Reviewers can then skip this commit: it has no edited line.
-- [ ] **Step 4: Rewrite the paths** in every tracked text file except `HISTORY`'s:
+- [x] **Step 4: Rewrite the paths** in every tracked text file except `HISTORY`'s:
 
   | Find, when followed by one of `OLD`'s names | Put |
   |---|---|
@@ -168,7 +169,7 @@ test('every link from a chapter to a file in the package resolves');
   | `../core/` | `../packages/npm/` |
   | `design-system/core/` (three stale mentions in `libraries/CONTRACT.md`) | `packages/npm/` |
 
-- [ ] **Step 5: The hand edits** the rule cannot see:
+- [x] **Step 5: The hand edits** the rule cannot see:
 
   | File | Edit |
   |---|---|
@@ -180,42 +181,42 @@ test('every link from a chapter to a file in the package resolves');
   | `README.md` | The layout table's first row, and a short "Branches" section: `main` is the release (3.2.x), `next` the pre-release (4.0), and how a fix is carried (Task 6) |
   | `CHANGELOG.md` | A new "Unreleased (4.0.0)" entry: the package's folder moved; nothing a consumer imports changed |
 
-- [ ] **Step 6:** `npm test`. Expected: pass, layout tests included, and
+- [x] **Step 6:** `npm test`. Expected: pass, layout tests included, and
   `git status --short` shows no generated file changed beyond the rewrite except
   `validation/token-checks.json`, which is restored.
-- [ ] **Step 7:** `git diff --stat origin/next -- baseline proposals` is empty. Commit.
+- [x] **Step 7:** `git diff --stat origin/next -- baseline proposals` is empty. Commit.
 
 ### Task 4: The workflows
 
 **Files:** `.github/workflows/verify.yml`, `.github/workflows/publish.yml`.
 
-- [ ] **Step 1:** In `publish.yml`, both `working-directory: core` become `packages/npm`,
+- [x] **Step 1:** In `publish.yml`, both `working-directory: core` become `packages/npm`,
   with the two comments that name the folder. Task 3's rule has already changed the paths
   in the bundle step and in both date exemptions; check each.
-- [ ] **Step 2:** In `verify.yml`, `push.branches` becomes `[main, next, 'prismata-*']`.
-- [ ] **Step 3: The date exemption.** Set `date` in `validation/token-checks.json` to
+- [x] **Step 2:** In `verify.yml`, `push.branches` becomes `[main, next, 'prismata-*']`.
+- [x] **Step 3: The date exemption.** Set `date` in `validation/token-checks.json` to
   `2030-01-01T00:00:00.000Z`, run `node tools/build-reference.cjs`, and run the workflow's
   "Generated files match their source" commands as they are written in the file.
   Expected: exit 0, with two files changed. Then `git restore` both.
-- [ ] **Step 4: The bundle.** Run the "Build the specification bundle" commands from the
+- [x] **Step 4: The bundle.** Run the "Build the specification bundle" commands from the
   file in a temporary folder with `GITHUB_REF_NAME=v0.0.0-test`.
   Expected: a zip of 10 files with the same names as `prismata-spec-3.2.2.zip` on the
   v3.2.2 release.
-- [ ] **Step 5:** Commit.
+- [x] **Step 5:** Commit.
 
 ### Task 5: The package is the same
 
-- [ ] **Step 1:** From `packages/npm`: `npm pack --pack-destination $EV/after`, and unpack.
-- [ ] **Step 2:** The sorted file lists are equal (1,088 each).
-- [ ] **Step 3:** `diff -r` lists 18 files and 22 lines:
+- [x] **Step 1:** From `packages/npm`: `npm pack --pack-destination $EV/after`, and unpack.
+- [x] **Step 2:** The sorted file lists are equal (1,088 each).
+- [x] **Step 3:** `diff -r` lists 18 files and 22 lines:
   `package.json`; `assets/` (`prismata.css`, `prismata-fidelity.css`, `tokens.js`,
   `icons/manifest.json`); `docs/` (`adoption`, `catalogue`, `icons`, `materials`, `motion`,
   `tokens`); `exports/` (all three); `tokens/` (`catalogue.json`, `prismata.json`,
   `surface-recipes.json`, `surfaces.json`).
-- [ ] **Step 4:** In a copy of the "after" package, put `core/` back for `packages/npm/`
+- [x] **Step 4:** In a copy of the "after" package, put `core/` back for `packages/npm/`
   and `"core"` back for `repository.directory`. Expected: `diff -r` against "before" is
   empty. **Any line left over stops the task.**
-- [ ] **Step 5:** `node baseline/tools/seed-record.mjs` leaves `baseline/` unchanged, and
+- [x] **Step 5:** `node baseline/tools/seed-record.mjs` leaves `baseline/` unchanged, and
   `node baseline/tools/build-stamp.mjs` prints that all ten documents are current.
 
 ### Task 6: Carrying a fix from `main` to `next`
@@ -224,13 +225,13 @@ test('every link from a chapter to a file in the package resolves');
 not read it, so a pull request straight from `main` into `next` would most likely stop on
 any new file. The carry is therefore merged on a branch first.
 
-- [ ] **Step 1: Try it, without keeping it.** In a throwaway clone: on a branch from
+- [x] **Step 1: Try it, without keeping it.** In a throwaway clone: on a branch from
   `main`, change `core/assets/prismata.css` and add `core/docs/new-page.md`. On a branch
   from `restructure/packages-npm`, run
   `git -c merge.directoryRenames=true merge <that branch>`.
   Expected: no conflict, the new page at `packages/npm/docs/new-page.md`, no `core/`
   folder, `npm test` passes.
-- [ ] **Step 2:** Write the rule in the README's "Branches" section and in the local
+- [x] **Step 2:** Write the rule in the README's "Branches" section and in the local
   `AGENTS.md` of both working copies:
   1. a 3.2.x fix is made from `main` and merged there;
   2. a carry branch is cut from `next`, and `main` is merged into it with the command
@@ -250,7 +251,7 @@ already do.
 `../prismata-design-system`) and `corePackage(repo: string): string`, which throws an
 error naming the folders it tried.
 
-- [ ] **Step 1: Rust, a pull request of its own against `main`.** A test first,
+- [x] **Step 1: Rust, a pull request of its own against `main`.** A test first,
   `tools/core-package.test.mjs`: `packages/npm` wins over `core`; `core` alone is found;
   a folder with neither throws. Then use it in `tools/build-disposition.mjs`,
   `spikes/S-06/vectors/gen-vectors.mjs` and `spikes/S-07/vectors/gen-spring-vectors.mjs`,
@@ -260,15 +261,15 @@ error naming the folders it tried.
   Check: with `$WS/core` and then `$WS/core-next` as the argument, each generator's output
   differs only in the commit it prints. Restore the outputs. `cargo xtask ci` passes, and
   the S-07 test passes.
-- [ ] **Step 2: The workspace skill,** `.claude/skills/prismata-sister-library/tools/lib.mjs`:
+- [x] **Step 2: The workspace skill,** `.claude/skills/prismata-sister-library/tools/lib.mjs`:
   `readCore` takes every `'core'` path part from one function with the same rule.
   Check: `status.mjs swiftui` gives the same output for `--core $WS/core` and
   `--core $WS/core-next`, apart from path, branch and commit.
-- [ ] **Step 3: The skills' words.** `meridian-prismata-alignment/SKILL.md`'s "Paths" line
+- [x] **Step 3: The skills' words.** `meridian-prismata-alignment/SKILL.md`'s "Paths" line
   says that on `next` the package is `packages/npm/`; the sister-library skill's
   `design.md` and `rulings.md` the same. Run the skills' check and commit in that local
   repository.
-- [ ] **Step 4:** `PRISMATA_CORE_REPO=$WS/core-next` makes React's `core-checkout.mjs` print
+- [x] **Step 4:** `PRISMATA_CORE_REPO=$WS/core-next` makes React's `core-checkout.mjs` print
   `core-next/packages/npm`. No change is expected.
 
 The design system website and React's documentation install the package from npm and need
@@ -276,12 +277,12 @@ nothing.
 
 ### Task 8: The pull request, then the records
 
-- [ ] **Step 1:** Scan exactly the files changed for personal paths, e-mail addresses and
+- [x] **Step 1:** Scan exactly the files changed for personal paths, e-mail addresses and
   app names. Expected: none.
-- [ ] **Step 2:** Push `restructure/packages-npm` and open a pull request against `next`,
+- [x] **Step 2:** Push `restructure/packages-npm` and open a pull request against `next`,
   with the rehearsal table redone from the real run. It says which commit is only the move.
-- [ ] **Step 3: Stop. Meridian merges it** once its check passes.
-- [ ] **Step 4:** After the merge: `core-next/` on `next`; the push to `next` has run the
+- [x] **Step 3: Stop. Meridian merges it** once its check passes.
+- [x] **Step 4:** After the merge: `core-next/` on `next`; the push to `next` has run the
   check; this plan's boxes and status, in a pull request against `main`; the memory note.
 
 ### Undoing it
@@ -355,3 +356,25 @@ A stronger reviewer model read the session before the plan was written. It asked
 package comparison as the main proof, for the folders that are not a move to be put to
 Meridian, and for the two workflow steps that CI would not show. The read of the written
 plan against the design and the code was my own.
+
+## What happened
+
+| Step | Result |
+|---|---|
+| This plan on `main` | [Core #22](https://github.com/boomerbowser/prismata/pull/22), `5ede543` |
+| `next` | Cut from `5ede543` on 13 December |
+| The restructure on `next` | [Core #23](https://github.com/boomerbowser/prismata/pull/23), `c825dce`. The move alone is `d094566`; every edit is `6c55d37` |
+| Rust's tools | [Prismata Rust #18](https://github.com/boomerbowser/prismata-rust/pull/18), `0d2e53b` |
+| The package, before and after | As rehearsed: 1,088 files in both, 18 files and 22 lines that differ, identical with the old folder name put back |
+| The workflow steps, with a changed date | Both pass; with the old path the step fails |
+| The specification bundle | The same 10 file names as the v3.2.2 release |
+| Carrying a fix | Without the setting, the new file stops as a conflict. With it there is none, and `npm test` passes |
+| Node 22 | Core's check on GitHub passed, on the pull request and again on `next` after the merge |
+
+**One change to the order.** The edits to both workflows (Task 4, steps 1 and 2) went into
+Task 3's commit. The layout test checks the folders the workflows work in, so it could not
+pass without them.
+
+**Not run again on the real branch:** the one-off scripts in `tools/`, which were compared
+in the rehearsal only. GitHub's own merge button was not tried for carrying a fix; the rule
+does not use it.
