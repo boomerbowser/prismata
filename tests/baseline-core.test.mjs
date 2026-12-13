@@ -25,8 +25,8 @@ test('a path given by hand still wins over the frozen copy', () => {
 test('without the frozen copy the tools stop, and never fall back to the working core', () => {
   const dir = mkdtempSync(join(tmpdir(), 'baseline-core-'));
   mkdirSync(join(dir, 'core/baseline/tools'), { recursive: true });
-  mkdirSync(join(dir, 'core/core'));
+  mkdirSync(join(dir, 'core/packages/npm'), { recursive: true });
   cpSync(join(ROOT, 'baseline/tools/core-path.cjs'), join(dir, 'core/baseline/tools/core-path.cjs'));
-  writeFileSync(join(dir, 'core/core/package.json'), '{"name":"@prismata/core","version":"4.0.0"}');
+  writeFileSync(join(dir, 'core/packages/npm/package.json'), '{"name":"@prismata/core","version":"4.0.0"}');
   assert.throws(() => require(join(dir, 'core/baseline/tools/core-path.cjs')).coreRepo(), /core-3\.2\.2/);
 });
