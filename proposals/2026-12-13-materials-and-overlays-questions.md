@@ -1,6 +1,6 @@
-# Questions: materials and Mirage
+# Questions: materials and overlays
 
-For [the design](2026-12-13-materials-and-mirage-design.md), 13 December 2026. Answer like
+For [the design](2026-12-13-materials-and-overlays-design.md), 13 December 2026. Answer like
 `23A 24B 25Z: …`. A skipped question stays open.
 
 **P-23. How does a product choose its Mirage option?** You ruled that a product picks a default and
@@ -11,8 +11,8 @@ one use may change it, and left the spelling to us.
 - **Z.** In your own words.
 
 **P-24. What does an option look like without blur?** Some devices cannot blur, and some people ask
-for less transparency. The baseline never drew this. Pictures: `mirage-fallbacks-light.png` and
-`mirage-fallbacks-dark.png` in `baseline/proposals/mirage-fallbacks/exports/`. In A and in B some
+for less transparency. The baseline never drew this. Pictures: `overlays-without-blur-light.png` and
+`overlays-without-blur-dark.png` in `baseline/proposals/overlays-without-blur/exports/`. In A and in B some
 options look nearly alike: in dark mode all but Sky, and in light mode Reverie, Oasis and Aura.
 - **A (recommended).** Each keeps its own colour at 88%, so the app still shows faintly.
 - **B.** Each keeps its own colour, solid. This is the strictest reading of "less transparency", and
@@ -103,3 +103,14 @@ written?** The plan comes back to you before anything is built.
 - **A (recommended).** Yes.
 - **B.** Not yet. Say what should change.
 - **Z.** In your own words.
+
+## Meridian's answers to P-29 to P-32 (13 December 2026)
+
+> 29B but only refer to Mirage as the family name and when you need to describe the overlays call them overlays and not Mirage as it will confuse human members of our team. 30A. 31A. 32A
+
+- **P-29 B.** The five overlays are Glimmer (the default), Reverie, Oasis, Aura and Sky. Mirage is the
+  family's name and nothing else. The overlays are called overlays.
+- **P-30 A.** One setting, `overlay`, at any level. The nearest one wins.
+- **P-31 A.** The glass bends wherever the browser can draw it, weak devices included, except in `lite`.
+- **P-32 A.** The design is approved, and the plan may be written. The plan comes back for approval
+  before anything is built.
