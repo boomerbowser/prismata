@@ -16,7 +16,8 @@ Meridian on the second version, in answer to P-29 to P-32:
 
 > 29B but only refer to Mirage as the family name and when you need to describe the overlays call them overlays and not Mirage as it will confuse human members of our team. 30A. 31A. 32A
 
-[The questions](2026-12-13-materials-and-overlays-questions.md) hold all of them. None is open.
+[The questions](2026-12-13-materials-and-overlays-questions.md) hold all of them, and those about
+[the plan](2026-12-13-materials-and-overlays-plan.md).
 
 ## As few compromises as possible
 
