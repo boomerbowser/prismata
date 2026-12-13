@@ -77,6 +77,10 @@
    }
   }
  },
+ "secondLook": {
+  "rim": "Three causes of the remaining rim difference were tried and ruled out: using the measured curve in place of the formula, a displacement map at double resolution, and blurring what lies just outside the shape (which made it worse).",
+  "wholeWindow": "A dialog's ::backdrop bent over the whole window, something moving behind it, Apple M2 Pro, double resolution: 1440 by 900, 0 late frames of 240; 2560 by 1440, 68 late of 240, 20.2ms a frame on average. Blur alone had none late in either."
+ },
  "notMeasured": [
   "Safari and Firefox: neither could be tested here",
   "phones",

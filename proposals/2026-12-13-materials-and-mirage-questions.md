@@ -58,4 +58,29 @@ P-28 was not answered, so the design is not approved yet.
 
 > 23: Mirage is an overlay option. There is no "Mirage option" aside from accessible variants of the Mirage overlay option. 24A. 25A. 26B. 27B. Keep in mind we'd prefer as few compromises as possible between the new baseline and the platforms its rendered on.
 
-P-28 was not answered, so the design is not approved.
+P-28 was not answered, so the design is not approved. P-30 replaces it.
+
+What this settles: the setting is called `overlay`, at any level, and "Mirage option" is not a term.
+Each overlay's look without blur keeps its own colour at 88% (24A). The glass bends wherever the
+browser can draw it and the device is not weak (25A). `full` keeps its two extras, outside the approved
+look (26B). An overlay over the whole window bends at its edge, as drawn (27B).
+
+## Still open (13 December 2026)
+
+**P-29. Which overlay is called Mirage?** On 4 December you confirmed Glimmer, Reverie, Oasis, Aura and
+Sky, and Claude wrote that Mirage is the name of the whole set. You now say "Mirage is an overlay
+option", which reads as one of them.
+- **A (recommended).** Mirage is the default, the one built from Resin. The options are Mirage, Reverie,
+  Oasis, Aura and Sky, and the name Glimmer goes. The Sketch documents are redrawn with the new name;
+  nothing else in them changes.
+- **B.** The five keep their names, Glimmer included. Mirage is only the family's name in the documents,
+  and never something a product picks.
+- **C.** Mirage is a sixth option beside the five. Say what it looks like, because you scrapped the
+  darkened one.
+- **Z.** In your own words.
+
+**P-30. Do you approve the design as it now stands, so that the plan can be written?** The plan comes
+back to you before anything is built.
+- **A (recommended).** Yes.
+- **B.** Not yet. Say what should change.
+- **Z.** In your own words.
