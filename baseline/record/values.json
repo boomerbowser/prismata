@@ -1,0 +1,4436 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "$description": "Prismata design tokens, W3C DTCG format. Three tiers: primitive holds raw values, semantic names roles and aliases primitives, component binds semantics to control surfaces. Derived values (elevation-scaled shadows, rgba composites, scaled motion) are computed by the resolver, not stored here.",
+  "$meta": {
+    "system": "Prismata",
+    "version": "",
+    "basis": "prismata-03-balanced; Meridian Digital design system",
+    "generatedFrom": "tokens/prismata.json"
+  },
+  "primitive": {
+    "palette": {
+      "prism": {
+        "$name": "Prism",
+        "$description": "Violet, with a kindred second colour. The default.",
+        "seed": {
+          "$type": "color",
+          "value": "#7C4FD8"
+        },
+        "companion": {
+          "$type": "color",
+          "value": "#A839DE"
+        },
+        "glow": {
+          "$type": "color",
+          "value": "#76C9F6"
+        },
+        "light": {
+          "canvas": {
+            "$type": "color",
+            "value": "#F8F6FF",
+            "$description": "Foundation behind every surface"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#FEFEFF",
+            "$description": "Opaque reading surface"
+          },
+          "surfaceAlt": {
+            "$type": "color",
+            "value": "#F0ECFE",
+            "$description": "Secondary reading surface"
+          },
+          "text": {
+            "$type": "color",
+            "value": "#1C152F",
+            "$description": "Body ink"
+          },
+          "muted": {
+            "$type": "color",
+            "value": "#4B3D71",
+            "$description": "Supporting ink"
+          },
+          "primary": {
+            "$type": "color",
+            "value": "#7C4FD8",
+            "$description": "Action colour"
+          },
+          "onPrimary": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on the action colour"
+          },
+          "primarySoft": {
+            "$type": "color",
+            "value": "#D6CEF8",
+            "$description": "Selected or authored container"
+          },
+          "onPrimarySoft": {
+            "$type": "color",
+            "value": "#341767",
+            "$description": "Ink on the soft container"
+          },
+          "secondary": {
+            "$type": "color",
+            "value": "#955EB5",
+            "$description": "Second action colour"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "value": "#F1E6F9",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "value": "#430E5B",
+            "$description": "Ink on the second soft container"
+          },
+          "outline": {
+            "$type": "color",
+            "value": "#6F5FA0",
+            "$description": "Functional boundary"
+          },
+          "decorative": {
+            "$type": "color",
+            "value": "#884BF6",
+            "$description": "Atmosphere and decorative light"
+          },
+          "companion": {
+            "$type": "color",
+            "value": "#A839DE",
+            "$description": "Paired atmosphere colour"
+          },
+          "glow": {
+            "$type": "color",
+            "value": "#76C9F6",
+            "$description": "Highlight light"
+          },
+          "chartSeries1": {
+            "$type": "color",
+            "value": "#A243AB",
+            "$description": "Chart series 1"
+          },
+          "chartSeries2": {
+            "$type": "color",
+            "value": "#C5353A",
+            "$description": "Chart series 2"
+          },
+          "chartSeries3": {
+            "$type": "color",
+            "value": "#906B00",
+            "$description": "Chart series 3"
+          },
+          "chartSeries4": {
+            "$type": "color",
+            "value": "#008A1A",
+            "$description": "Chart series 4"
+          },
+          "chartSeries5": {
+            "$type": "color",
+            "value": "#00818B",
+            "$description": "Chart series 5"
+          },
+          "chartSeries6": {
+            "$type": "color",
+            "value": "#3969D9",
+            "$description": "Chart series 6"
+          },
+          "chartHeat1": {
+            "$type": "color",
+            "value": "#EFECFF",
+            "$description": "Intensity step 1, for a heatmap or calendar cell"
+          },
+          "chartOnHeat1": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 1"
+          },
+          "chartHeat2": {
+            "$type": "color",
+            "value": "#D7CFFA",
+            "$description": "Intensity step 2, for a heatmap or calendar cell"
+          },
+          "chartOnHeat2": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 2"
+          },
+          "chartHeat3": {
+            "$type": "color",
+            "value": "#C0B3F3",
+            "$description": "Intensity step 3, for a heatmap or calendar cell"
+          },
+          "chartOnHeat3": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 3"
+          },
+          "chartHeat4": {
+            "$type": "color",
+            "value": "#AA97EA",
+            "$description": "Intensity step 4, for a heatmap or calendar cell"
+          },
+          "chartOnHeat4": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 4"
+          },
+          "chartHeat5": {
+            "$type": "color",
+            "value": "#957AE1",
+            "$description": "Intensity step 5, for a heatmap or calendar cell"
+          },
+          "chartOnHeat5": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 5"
+          },
+          "chartAxis": {
+            "$type": "color",
+            "value": "#6F5FA0",
+            "$description": "Chart axis rule"
+          },
+          "chartGrid": {
+            "$type": "color",
+            "value": "rgba(28, 21, 47, 0.12)",
+            "$description": "Chart gridline"
+          }
+        },
+        "dark": {
+          "canvas": {
+            "$type": "color",
+            "value": "#100C1D",
+            "$description": "Foundation behind every surface"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#1A1629",
+            "$description": "Opaque reading surface"
+          },
+          "surfaceAlt": {
+            "$type": "color",
+            "value": "#29223E",
+            "$description": "Secondary reading surface"
+          },
+          "text": {
+            "$type": "color",
+            "value": "#F4F2FC",
+            "$description": "Body ink"
+          },
+          "muted": {
+            "$type": "color",
+            "value": "#CCC5E9",
+            "$description": "Supporting ink"
+          },
+          "primary": {
+            "$type": "color",
+            "value": "#B8A5F9",
+            "$description": "Action colour"
+          },
+          "onPrimary": {
+            "$type": "color",
+            "value": "#130E21",
+            "$description": "Ink on the action colour"
+          },
+          "primarySoft": {
+            "$type": "color",
+            "value": "#32205A",
+            "$description": "Selected or authored container"
+          },
+          "onPrimarySoft": {
+            "$type": "color",
+            "value": "#DFD8FF",
+            "$description": "Ink on the soft container"
+          },
+          "secondary": {
+            "$type": "color",
+            "value": "#B078D1",
+            "$description": "Second action colour"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "value": "#170C1E",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "value": "#4B2F5B",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "value": "#ECD3FC",
+            "$description": "Ink on the second soft container"
+          },
+          "outline": {
+            "$type": "color",
+            "value": "#9B8EC8",
+            "$description": "Functional boundary"
+          },
+          "decorative": {
+            "$type": "color",
+            "value": "#8D54FA",
+            "$description": "Atmosphere and decorative light"
+          },
+          "companion": {
+            "$type": "color",
+            "value": "#AF41E4",
+            "$description": "Paired atmosphere colour"
+          },
+          "glow": {
+            "$type": "color",
+            "value": "#76C9F6",
+            "$description": "Highlight light"
+          },
+          "chartSeries1": {
+            "$type": "color",
+            "value": "#DA78E3",
+            "$description": "Chart series 1"
+          },
+          "chartSeries2": {
+            "$type": "color",
+            "value": "#FF716D",
+            "$description": "Chart series 2"
+          },
+          "chartSeries3": {
+            "$type": "color",
+            "value": "#D09B00",
+            "$description": "Chart series 3"
+          },
+          "chartSeries4": {
+            "$type": "color",
+            "value": "#50C054",
+            "$description": "Chart series 4"
+          },
+          "chartSeries5": {
+            "$type": "color",
+            "value": "#00BAC8",
+            "$description": "Chart series 5"
+          },
+          "chartSeries6": {
+            "$type": "color",
+            "value": "#76A2FF",
+            "$description": "Chart series 6"
+          },
+          "chartHeat1": {
+            "$type": "color",
+            "value": "#2E2B3C",
+            "$description": "Intensity step 1, for a heatmap or calendar cell"
+          },
+          "chartOnHeat1": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 1"
+          },
+          "chartHeat2": {
+            "$type": "color",
+            "value": "#494165",
+            "$description": "Intensity step 2, for a heatmap or calendar cell"
+          },
+          "chartOnHeat2": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 2"
+          },
+          "chartHeat3": {
+            "$type": "color",
+            "value": "#665891",
+            "$description": "Intensity step 3, for a heatmap or calendar cell"
+          },
+          "chartOnHeat3": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 3"
+          },
+          "chartHeat4": {
+            "$type": "color",
+            "value": "#8571C0",
+            "$description": "Intensity step 4, for a heatmap or calendar cell"
+          },
+          "chartOnHeat4": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 4"
+          },
+          "chartHeat5": {
+            "$type": "color",
+            "value": "#A48AF2",
+            "$description": "Intensity step 5, for a heatmap or calendar cell"
+          },
+          "chartOnHeat5": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 5"
+          },
+          "chartAxis": {
+            "$type": "color",
+            "value": "#9B8EC8",
+            "$description": "Chart axis rule"
+          },
+          "chartGrid": {
+            "$type": "color",
+            "value": "rgba(244, 242, 252, 0.16)",
+            "$description": "Chart gridline"
+          }
+        }
+      },
+      "fuchsia": {
+        "$name": "Fuchsia",
+        "$description": "Rose-fuchsia, with a kindred second colour.",
+        "seed": {
+          "$type": "color",
+          "value": "#C22879"
+        },
+        "companion": {
+          "$type": "color",
+          "value": "#C91FAE"
+        },
+        "glow": {
+          "$type": "color",
+          "value": "#C1B2F6"
+        },
+        "light": {
+          "canvas": {
+            "$type": "color",
+            "value": "#FFF4F8",
+            "$description": "Foundation behind every surface"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#FFFEFE",
+            "$description": "Opaque reading surface"
+          },
+          "surfaceAlt": {
+            "$type": "color",
+            "value": "#FDE9F0",
+            "$description": "Secondary reading surface"
+          },
+          "text": {
+            "$type": "color",
+            "value": "#2C101C",
+            "$description": "Body ink"
+          },
+          "muted": {
+            "$type": "color",
+            "value": "#6A324B",
+            "$description": "Supporting ink"
+          },
+          "primary": {
+            "$type": "color",
+            "value": "#C22879",
+            "$description": "Action colour"
+          },
+          "onPrimary": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on the action colour"
+          },
+          "primarySoft": {
+            "$type": "color",
+            "value": "#F8C3D7",
+            "$description": "Selected or authored container"
+          },
+          "onPrimarySoft": {
+            "$type": "color",
+            "value": "#580032",
+            "$description": "Ink on the soft container"
+          },
+          "secondary": {
+            "$type": "color",
+            "value": "#AC5699",
+            "$description": "Second action colour"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "value": "#F8E4F3",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "value": "#520246",
+            "$description": "Ink on the second soft container"
+          },
+          "outline": {
+            "$type": "color",
+            "value": "#985270",
+            "$description": "Functional boundary"
+          },
+          "decorative": {
+            "$type": "color",
+            "value": "#D61883",
+            "$description": "Atmosphere and decorative light"
+          },
+          "companion": {
+            "$type": "color",
+            "value": "#C91FAE",
+            "$description": "Paired atmosphere colour"
+          },
+          "glow": {
+            "$type": "color",
+            "value": "#C1B2F6",
+            "$description": "Highlight light"
+          },
+          "chartSeries1": {
+            "$type": "color",
+            "value": "#C5353A",
+            "$description": "Chart series 1"
+          },
+          "chartSeries2": {
+            "$type": "color",
+            "value": "#906B00",
+            "$description": "Chart series 2"
+          },
+          "chartSeries3": {
+            "$type": "color",
+            "value": "#008A1A",
+            "$description": "Chart series 3"
+          },
+          "chartSeries4": {
+            "$type": "color",
+            "value": "#00818B",
+            "$description": "Chart series 4"
+          },
+          "chartSeries5": {
+            "$type": "color",
+            "value": "#3969D9",
+            "$description": "Chart series 5"
+          },
+          "chartSeries6": {
+            "$type": "color",
+            "value": "#A243AB",
+            "$description": "Chart series 6"
+          },
+          "chartHeat1": {
+            "$type": "color",
+            "value": "#FFE7F0",
+            "$description": "Intensity step 1, for a heatmap or calendar cell"
+          },
+          "chartOnHeat1": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 1"
+          },
+          "chartHeat2": {
+            "$type": "color",
+            "value": "#F7C6D8",
+            "$description": "Intensity step 2, for a heatmap or calendar cell"
+          },
+          "chartOnHeat2": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 2"
+          },
+          "chartHeat3": {
+            "$type": "color",
+            "value": "#ECA6C2",
+            "$description": "Intensity step 3, for a heatmap or calendar cell"
+          },
+          "chartOnHeat3": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 3"
+          },
+          "chartHeat4": {
+            "$type": "color",
+            "value": "#E085AB",
+            "$description": "Intensity step 4, for a heatmap or calendar cell"
+          },
+          "chartOnHeat4": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 4"
+          },
+          "chartHeat5": {
+            "$type": "color",
+            "value": "#D36495",
+            "$description": "Intensity step 5, for a heatmap or calendar cell"
+          },
+          "chartOnHeat5": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 5"
+          },
+          "chartAxis": {
+            "$type": "color",
+            "value": "#985270",
+            "$description": "Chart axis rule"
+          },
+          "chartGrid": {
+            "$type": "color",
+            "value": "rgba(44, 16, 28, 0.12)",
+            "$description": "Chart gridline"
+          }
+        },
+        "dark": {
+          "canvas": {
+            "$type": "color",
+            "value": "#1B0910",
+            "$description": "Foundation behind every surface"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#27121B",
+            "$description": "Opaque reading surface"
+          },
+          "surfaceAlt": {
+            "$type": "color",
+            "value": "#3A1D29",
+            "$description": "Secondary reading surface"
+          },
+          "text": {
+            "$type": "color",
+            "value": "#FCF0F4",
+            "$description": "Body ink"
+          },
+          "muted": {
+            "$type": "color",
+            "value": "#E6BECD",
+            "$description": "Supporting ink"
+          },
+          "primary": {
+            "$type": "color",
+            "value": "#F98CBA",
+            "$description": "Action colour"
+          },
+          "onPrimary": {
+            "$type": "color",
+            "value": "#1F0913",
+            "$description": "Ink on the action colour"
+          },
+          "primarySoft": {
+            "$type": "color",
+            "value": "#511131",
+            "$description": "Selected or authored container"
+          },
+          "onPrimarySoft": {
+            "$type": "color",
+            "value": "#FFCFE1",
+            "$description": "Ink on the soft container"
+          },
+          "secondary": {
+            "$type": "color",
+            "value": "#C870B4",
+            "$description": "Second action colour"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "value": "#1C0A18",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "value": "#572B4D",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "value": "#F9D0ED",
+            "$description": "Ink on the second soft container"
+          },
+          "outline": {
+            "$type": "color",
+            "value": "#C2829C",
+            "$description": "Functional boundary"
+          },
+          "decorative": {
+            "$type": "color",
+            "value": "#E01A8A",
+            "$description": "Atmosphere and decorative light"
+          },
+          "companion": {
+            "$type": "color",
+            "value": "#D029B5",
+            "$description": "Paired atmosphere colour"
+          },
+          "glow": {
+            "$type": "color",
+            "value": "#C1B2F6",
+            "$description": "Highlight light"
+          },
+          "chartSeries1": {
+            "$type": "color",
+            "value": "#FF716D",
+            "$description": "Chart series 1"
+          },
+          "chartSeries2": {
+            "$type": "color",
+            "value": "#D09B00",
+            "$description": "Chart series 2"
+          },
+          "chartSeries3": {
+            "$type": "color",
+            "value": "#50C054",
+            "$description": "Chart series 3"
+          },
+          "chartSeries4": {
+            "$type": "color",
+            "value": "#00BAC8",
+            "$description": "Chart series 4"
+          },
+          "chartSeries5": {
+            "$type": "color",
+            "value": "#76A2FF",
+            "$description": "Chart series 5"
+          },
+          "chartSeries6": {
+            "$type": "color",
+            "value": "#DA78E3",
+            "$description": "Chart series 6"
+          },
+          "chartHeat1": {
+            "$type": "color",
+            "value": "#3A282F",
+            "$description": "Intensity step 1, for a heatmap or calendar cell"
+          },
+          "chartOnHeat1": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 1"
+          },
+          "chartHeat2": {
+            "$type": "color",
+            "value": "#613A4A",
+            "$description": "Intensity step 2, for a heatmap or calendar cell"
+          },
+          "chartOnHeat2": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 2"
+          },
+          "chartHeat3": {
+            "$type": "color",
+            "value": "#8B4C67",
+            "$description": "Intensity step 3, for a heatmap or calendar cell"
+          },
+          "chartOnHeat3": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 3"
+          },
+          "chartHeat4": {
+            "$type": "color",
+            "value": "#B65F85",
+            "$description": "Intensity step 4, for a heatmap or calendar cell"
+          },
+          "chartOnHeat4": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 4"
+          },
+          "chartHeat5": {
+            "$type": "color",
+            "value": "#E473A5",
+            "$description": "Intensity step 5, for a heatmap or calendar cell"
+          },
+          "chartOnHeat5": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 5"
+          },
+          "chartAxis": {
+            "$type": "color",
+            "value": "#C2829C",
+            "$description": "Chart axis rule"
+          },
+          "chartGrid": {
+            "$type": "color",
+            "value": "rgba(252, 240, 244, 0.16)",
+            "$description": "Chart gridline"
+          }
+        }
+      },
+      "ember": {
+        "$name": "Ember",
+        "$description": "Copper, with a kindred second colour.",
+        "seed": {
+          "$type": "color",
+          "value": "#AA5915"
+        },
+        "companion": {
+          "$type": "color",
+          "value": "#CA4C10"
+        },
+        "glow": {
+          "$type": "color",
+          "value": "#F79FC3"
+        },
+        "light": {
+          "canvas": {
+            "$type": "color",
+            "value": "#FFF5EF",
+            "$description": "Foundation behind every surface"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#FFFEFD",
+            "$description": "Opaque reading surface"
+          },
+          "surfaceAlt": {
+            "$type": "color",
+            "value": "#FDEBE0",
+            "$description": "Secondary reading surface"
+          },
+          "text": {
+            "$type": "color",
+            "value": "#2C1302",
+            "$description": "Body ink"
+          },
+          "muted": {
+            "$type": "color",
+            "value": "#6A3914",
+            "$description": "Supporting ink"
+          },
+          "primary": {
+            "$type": "color",
+            "value": "#AA5915",
+            "$description": "Action colour"
+          },
+          "onPrimary": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on the action colour"
+          },
+          "primarySoft": {
+            "$type": "color",
+            "value": "#F8C9AC",
+            "$description": "Selected or authored container"
+          },
+          "onPrimarySoft": {
+            "$type": "color",
+            "value": "#4A2100",
+            "$description": "Ink on the soft container"
+          },
+          "secondary": {
+            "$type": "color",
+            "value": "#B85A35",
+            "$description": "Second action colour"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "value": "#F9E7E0",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "value": "#521800",
+            "$description": "Ink on the second soft container"
+          },
+          "outline": {
+            "$type": "color",
+            "value": "#985A2E",
+            "$description": "Functional boundary"
+          },
+          "decorative": {
+            "$type": "color",
+            "value": "#B85F0F",
+            "$description": "Atmosphere and decorative light"
+          },
+          "companion": {
+            "$type": "color",
+            "value": "#CA4C10",
+            "$description": "Paired atmosphere colour"
+          },
+          "glow": {
+            "$type": "color",
+            "value": "#F79FC3",
+            "$description": "Highlight light"
+          },
+          "chartSeries1": {
+            "$type": "color",
+            "value": "#906B00",
+            "$description": "Chart series 1"
+          },
+          "chartSeries2": {
+            "$type": "color",
+            "value": "#008A1A",
+            "$description": "Chart series 2"
+          },
+          "chartSeries3": {
+            "$type": "color",
+            "value": "#00818B",
+            "$description": "Chart series 3"
+          },
+          "chartSeries4": {
+            "$type": "color",
+            "value": "#3969D9",
+            "$description": "Chart series 4"
+          },
+          "chartSeries5": {
+            "$type": "color",
+            "value": "#A243AB",
+            "$description": "Chart series 5"
+          },
+          "chartSeries6": {
+            "$type": "color",
+            "value": "#C5353A",
+            "$description": "Chart series 6"
+          },
+          "chartHeat1": {
+            "$type": "color",
+            "value": "#FFEADD",
+            "$description": "Intensity step 1, for a heatmap or calendar cell"
+          },
+          "chartOnHeat1": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 1"
+          },
+          "chartHeat2": {
+            "$type": "color",
+            "value": "#F6CCB1",
+            "$description": "Intensity step 2, for a heatmap or calendar cell"
+          },
+          "chartOnHeat2": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 2"
+          },
+          "chartHeat3": {
+            "$type": "color",
+            "value": "#ECAE86",
+            "$description": "Intensity step 3, for a heatmap or calendar cell"
+          },
+          "chartOnHeat3": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 3"
+          },
+          "chartHeat4": {
+            "$type": "color",
+            "value": "#E0905A",
+            "$description": "Intensity step 4, for a heatmap or calendar cell"
+          },
+          "chartOnHeat4": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 4"
+          },
+          "chartHeat5": {
+            "$type": "color",
+            "value": "#D37121",
+            "$description": "Intensity step 5, for a heatmap or calendar cell"
+          },
+          "chartOnHeat5": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 5"
+          },
+          "chartAxis": {
+            "$type": "color",
+            "value": "#985A2E",
+            "$description": "Chart axis rule"
+          },
+          "chartGrid": {
+            "$type": "color",
+            "value": "rgba(44, 19, 2, 0.12)",
+            "$description": "Chart gridline"
+          }
+        },
+        "dark": {
+          "canvas": {
+            "$type": "color",
+            "value": "#1B0B02",
+            "$description": "Foundation behind every surface"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#271407",
+            "$description": "Opaque reading surface"
+          },
+          "surfaceAlt": {
+            "$type": "color",
+            "value": "#3A200E",
+            "$description": "Secondary reading surface"
+          },
+          "text": {
+            "$type": "color",
+            "value": "#FBF1EB",
+            "$description": "Body ink"
+          },
+          "muted": {
+            "$type": "color",
+            "value": "#E5C2AD",
+            "$description": "Supporting ink"
+          },
+          "primary": {
+            "$type": "color",
+            "value": "#F99956",
+            "$description": "Action colour"
+          },
+          "onPrimary": {
+            "$type": "color",
+            "value": "#1F0C02",
+            "$description": "Ink on the action colour"
+          },
+          "primarySoft": {
+            "$type": "color",
+            "value": "#45240B",
+            "$description": "Selected or authored container"
+          },
+          "onPrimarySoft": {
+            "$type": "color",
+            "value": "#FFD4B9",
+            "$description": "Ink on the soft container"
+          },
+          "secondary": {
+            "$type": "color",
+            "value": "#D17654",
+            "$description": "Second action colour"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "value": "#200B04",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "value": "#5C2F1E",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "value": "#FFD3C3",
+            "$description": "Ink on the second soft container"
+          },
+          "outline": {
+            "$type": "color",
+            "value": "#C28A65",
+            "$description": "Functional boundary"
+          },
+          "decorative": {
+            "$type": "color",
+            "value": "#C06310",
+            "$description": "Atmosphere and decorative light"
+          },
+          "companion": {
+            "$type": "color",
+            "value": "#D35011",
+            "$description": "Paired atmosphere colour"
+          },
+          "glow": {
+            "$type": "color",
+            "value": "#F79FC3",
+            "$description": "Highlight light"
+          },
+          "chartSeries1": {
+            "$type": "color",
+            "value": "#D09B00",
+            "$description": "Chart series 1"
+          },
+          "chartSeries2": {
+            "$type": "color",
+            "value": "#50C054",
+            "$description": "Chart series 2"
+          },
+          "chartSeries3": {
+            "$type": "color",
+            "value": "#00BAC8",
+            "$description": "Chart series 3"
+          },
+          "chartSeries4": {
+            "$type": "color",
+            "value": "#76A2FF",
+            "$description": "Chart series 4"
+          },
+          "chartSeries5": {
+            "$type": "color",
+            "value": "#DA78E3",
+            "$description": "Chart series 5"
+          },
+          "chartSeries6": {
+            "$type": "color",
+            "value": "#FF716D",
+            "$description": "Chart series 6"
+          },
+          "chartHeat1": {
+            "$type": "color",
+            "value": "#3A2A1F",
+            "$description": "Intensity step 1, for a heatmap or calendar cell"
+          },
+          "chartOnHeat1": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 1"
+          },
+          "chartHeat2": {
+            "$type": "color",
+            "value": "#613E27",
+            "$description": "Intensity step 2, for a heatmap or calendar cell"
+          },
+          "chartOnHeat2": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 2"
+          },
+          "chartHeat3": {
+            "$type": "color",
+            "value": "#8B542E",
+            "$description": "Intensity step 3, for a heatmap or calendar cell"
+          },
+          "chartOnHeat3": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 3"
+          },
+          "chartHeat4": {
+            "$type": "color",
+            "value": "#B76A32",
+            "$description": "Intensity step 4, for a heatmap or calendar cell"
+          },
+          "chartOnHeat4": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 4"
+          },
+          "chartHeat5": {
+            "$type": "color",
+            "value": "#E48135",
+            "$description": "Intensity step 5, for a heatmap or calendar cell"
+          },
+          "chartOnHeat5": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 5"
+          },
+          "chartAxis": {
+            "$type": "color",
+            "value": "#C28A65",
+            "$description": "Chart axis rule"
+          },
+          "chartGrid": {
+            "$type": "color",
+            "value": "rgba(251, 241, 235, 0.16)",
+            "$description": "Chart gridline"
+          }
+        }
+      },
+      "ion": {
+        "$name": "Ion",
+        "$description": "Lime green, with a kindred second colour.",
+        "seed": {
+          "$type": "color",
+          "value": "#568018"
+        },
+        "companion": {
+          "$type": "color",
+          "value": "#7A8210"
+        },
+        "glow": {
+          "$type": "color",
+          "value": "#F7A976"
+        },
+        "light": {
+          "canvas": {
+            "$type": "color",
+            "value": "#F4FAF0",
+            "$description": "Foundation behind every surface"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#FDFFFC",
+            "$description": "Opaque reading surface"
+          },
+          "surfaceAlt": {
+            "$type": "color",
+            "value": "#EAF3E2",
+            "$description": "Secondary reading surface"
+          },
+          "text": {
+            "$type": "color",
+            "value": "#131F04",
+            "$description": "Body ink"
+          },
+          "muted": {
+            "$type": "color",
+            "value": "#38501A",
+            "$description": "Supporting ink"
+          },
+          "primary": {
+            "$type": "color",
+            "value": "#568018",
+            "$description": "Action colour"
+          },
+          "onPrimary": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on the action colour"
+          },
+          "primarySoft": {
+            "$type": "color",
+            "value": "#BCE396",
+            "$description": "Selected or authored container"
+          },
+          "onPrimarySoft": {
+            "$type": "color",
+            "value": "#203500",
+            "$description": "Ink on the soft container"
+          },
+          "secondary": {
+            "$type": "color",
+            "value": "#737A31",
+            "$description": "Second action colour"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "value": "#EAF3AE",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "value": "#2E3100",
+            "$description": "Ink on the second soft container"
+          },
+          "outline": {
+            "$type": "color",
+            "value": "#587735",
+            "$description": "Functional boundary"
+          },
+          "decorative": {
+            "$type": "color",
+            "value": "#5C8B11",
+            "$description": "Atmosphere and decorative light"
+          },
+          "companion": {
+            "$type": "color",
+            "value": "#7A8210",
+            "$description": "Paired atmosphere colour"
+          },
+          "glow": {
+            "$type": "color",
+            "value": "#F7A976",
+            "$description": "Highlight light"
+          },
+          "chartSeries1": {
+            "$type": "color",
+            "value": "#008A1A",
+            "$description": "Chart series 1"
+          },
+          "chartSeries2": {
+            "$type": "color",
+            "value": "#00818B",
+            "$description": "Chart series 2"
+          },
+          "chartSeries3": {
+            "$type": "color",
+            "value": "#3969D9",
+            "$description": "Chart series 3"
+          },
+          "chartSeries4": {
+            "$type": "color",
+            "value": "#A243AB",
+            "$description": "Chart series 4"
+          },
+          "chartSeries5": {
+            "$type": "color",
+            "value": "#C5353A",
+            "$description": "Chart series 5"
+          },
+          "chartSeries6": {
+            "$type": "color",
+            "value": "#906B00",
+            "$description": "Chart series 6"
+          },
+          "chartHeat1": {
+            "$type": "color",
+            "value": "#E8F3DE",
+            "$description": "Intensity step 1, for a heatmap or calendar cell"
+          },
+          "chartOnHeat1": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 1"
+          },
+          "chartHeat2": {
+            "$type": "color",
+            "value": "#C9DEB5",
+            "$description": "Intensity step 2, for a heatmap or calendar cell"
+          },
+          "chartOnHeat2": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 2"
+          },
+          "chartHeat3": {
+            "$type": "color",
+            "value": "#ABCA8C",
+            "$description": "Intensity step 3, for a heatmap or calendar cell"
+          },
+          "chartOnHeat3": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 3"
+          },
+          "chartHeat4": {
+            "$type": "color",
+            "value": "#8DB562",
+            "$description": "Intensity step 4, for a heatmap or calendar cell"
+          },
+          "chartOnHeat4": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 4"
+          },
+          "chartHeat5": {
+            "$type": "color",
+            "value": "#70A030",
+            "$description": "Intensity step 5, for a heatmap or calendar cell"
+          },
+          "chartOnHeat5": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 5"
+          },
+          "chartAxis": {
+            "$type": "color",
+            "value": "#587735",
+            "$description": "Chart axis rule"
+          },
+          "chartGrid": {
+            "$type": "color",
+            "value": "rgba(19, 31, 4, 0.12)",
+            "$description": "Chart gridline"
+          }
+        },
+        "dark": {
+          "canvas": {
+            "$type": "color",
+            "value": "#0A1203",
+            "$description": "Foundation behind every surface"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#141D09",
+            "$description": "Opaque reading surface"
+          },
+          "surfaceAlt": {
+            "$type": "color",
+            "value": "#1F2C11",
+            "$description": "Secondary reading surface"
+          },
+          "text": {
+            "$type": "color",
+            "value": "#F0F5EC",
+            "$description": "Body ink"
+          },
+          "muted": {
+            "$type": "color",
+            "value": "#C0D2B0",
+            "$description": "Supporting ink"
+          },
+          "primary": {
+            "$type": "color",
+            "value": "#8BCB32",
+            "$description": "Action colour"
+          },
+          "onPrimary": {
+            "$type": "color",
+            "value": "#0C1503",
+            "$description": "Ink on the action colour"
+          },
+          "primarySoft": {
+            "$type": "color",
+            "value": "#23340D",
+            "$description": "Selected or authored container"
+          },
+          "onPrimarySoft": {
+            "$type": "color",
+            "value": "#D1E7BD",
+            "$description": "Ink on the soft container"
+          },
+          "secondary": {
+            "$type": "color",
+            "value": "#8E9552",
+            "$description": "Second action colour"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "value": "#111300",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "value": "#3D401E",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "value": "#DDE3B6",
+            "$description": "Ink on the second soft container"
+          },
+          "outline": {
+            "$type": "color",
+            "value": "#87A36B",
+            "$description": "Functional boundary"
+          },
+          "decorative": {
+            "$type": "color",
+            "value": "#609112",
+            "$description": "Atmosphere and decorative light"
+          },
+          "companion": {
+            "$type": "color",
+            "value": "#808812",
+            "$description": "Paired atmosphere colour"
+          },
+          "glow": {
+            "$type": "color",
+            "value": "#F7A976",
+            "$description": "Highlight light"
+          },
+          "chartSeries1": {
+            "$type": "color",
+            "value": "#50C054",
+            "$description": "Chart series 1"
+          },
+          "chartSeries2": {
+            "$type": "color",
+            "value": "#00BAC8",
+            "$description": "Chart series 2"
+          },
+          "chartSeries3": {
+            "$type": "color",
+            "value": "#76A2FF",
+            "$description": "Chart series 3"
+          },
+          "chartSeries4": {
+            "$type": "color",
+            "value": "#DA78E3",
+            "$description": "Chart series 4"
+          },
+          "chartSeries5": {
+            "$type": "color",
+            "value": "#FF716D",
+            "$description": "Chart series 5"
+          },
+          "chartSeries6": {
+            "$type": "color",
+            "value": "#D09B00",
+            "$description": "Chart series 6"
+          },
+          "chartHeat1": {
+            "$type": "color",
+            "value": "#293121",
+            "$description": "Intensity step 1, for a heatmap or calendar cell"
+          },
+          "chartOnHeat1": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 1"
+          },
+          "chartHeat2": {
+            "$type": "color",
+            "value": "#3D4E2B",
+            "$description": "Intensity step 2, for a heatmap or calendar cell"
+          },
+          "chartOnHeat2": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 2"
+          },
+          "chartHeat3": {
+            "$type": "color",
+            "value": "#526D34",
+            "$description": "Intensity step 3, for a heatmap or calendar cell"
+          },
+          "chartOnHeat3": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 3"
+          },
+          "chartHeat4": {
+            "$type": "color",
+            "value": "#688E3B",
+            "$description": "Intensity step 4, for a heatmap or calendar cell"
+          },
+          "chartOnHeat4": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 4"
+          },
+          "chartHeat5": {
+            "$type": "color",
+            "value": "#7FB042",
+            "$description": "Intensity step 5, for a heatmap or calendar cell"
+          },
+          "chartOnHeat5": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 5"
+          },
+          "chartAxis": {
+            "$type": "color",
+            "value": "#87A36B",
+            "$description": "Chart axis rule"
+          },
+          "chartGrid": {
+            "$type": "color",
+            "value": "rgba(240, 245, 236, 0.16)",
+            "$description": "Chart gridline"
+          }
+        }
+      },
+      "harbor": {
+        "$name": "Harbor",
+        "$description": "Sea-glass jade, with a kindred second colour.",
+        "seed": {
+          "$type": "color",
+          "value": "#19846D"
+        },
+        "companion": {
+          "$type": "color",
+          "value": "#108C89"
+        },
+        "glow": {
+          "$type": "color",
+          "value": "#9DD163"
+        },
+        "light": {
+          "canvas": {
+            "$type": "color",
+            "value": "#EEFBF7",
+            "$description": "Foundation behind every surface"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#FBFFFE",
+            "$description": "Opaque reading surface"
+          },
+          "surfaceAlt": {
+            "$type": "color",
+            "value": "#E0F5EE",
+            "$description": "Secondary reading surface"
+          },
+          "text": {
+            "$type": "color",
+            "value": "#002119",
+            "$description": "Body ink"
+          },
+          "muted": {
+            "$type": "color",
+            "value": "#005544",
+            "$description": "Supporting ink"
+          },
+          "primary": {
+            "$type": "color",
+            "value": "#19846D",
+            "$description": "Action colour"
+          },
+          "onPrimary": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on the action colour"
+          },
+          "primarySoft": {
+            "$type": "color",
+            "value": "#7FECCF",
+            "$description": "Selected or authored container"
+          },
+          "onPrimarySoft": {
+            "$type": "color",
+            "value": "#00372C",
+            "$description": "Ink on the soft container"
+          },
+          "secondary": {
+            "$type": "color",
+            "value": "#34807D",
+            "$description": "Second action colour"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "value": "#BEF8F5",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "value": "#003634",
+            "$description": "Ink on the second soft container"
+          },
+          "outline": {
+            "$type": "color",
+            "value": "#047E67",
+            "$description": "Functional boundary"
+          },
+          "decorative": {
+            "$type": "color",
+            "value": "#128E75",
+            "$description": "Atmosphere and decorative light"
+          },
+          "companion": {
+            "$type": "color",
+            "value": "#108C89",
+            "$description": "Paired atmosphere colour"
+          },
+          "glow": {
+            "$type": "color",
+            "value": "#9DD163",
+            "$description": "Highlight light"
+          },
+          "chartSeries1": {
+            "$type": "color",
+            "value": "#00818B",
+            "$description": "Chart series 1"
+          },
+          "chartSeries2": {
+            "$type": "color",
+            "value": "#3969D9",
+            "$description": "Chart series 2"
+          },
+          "chartSeries3": {
+            "$type": "color",
+            "value": "#A243AB",
+            "$description": "Chart series 3"
+          },
+          "chartSeries4": {
+            "$type": "color",
+            "value": "#C5353A",
+            "$description": "Chart series 4"
+          },
+          "chartSeries5": {
+            "$type": "color",
+            "value": "#906B00",
+            "$description": "Chart series 5"
+          },
+          "chartSeries6": {
+            "$type": "color",
+            "value": "#008A1A",
+            "$description": "Chart series 6"
+          },
+          "chartHeat1": {
+            "$type": "color",
+            "value": "#DBF6ED",
+            "$description": "Intensity step 1, for a heatmap or calendar cell"
+          },
+          "chartOnHeat1": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 1"
+          },
+          "chartHeat2": {
+            "$type": "color",
+            "value": "#ADE3D3",
+            "$description": "Intensity step 2, for a heatmap or calendar cell"
+          },
+          "chartOnHeat2": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 2"
+          },
+          "chartHeat3": {
+            "$type": "color",
+            "value": "#7CD1B9",
+            "$description": "Intensity step 3, for a heatmap or calendar cell"
+          },
+          "chartOnHeat3": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 3"
+          },
+          "chartHeat4": {
+            "$type": "color",
+            "value": "#3DBEA0",
+            "$description": "Intensity step 4, for a heatmap or calendar cell"
+          },
+          "chartOnHeat4": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 4"
+          },
+          "chartHeat5": {
+            "$type": "color",
+            "value": "#00A789",
+            "$description": "Intensity step 5, for a heatmap or calendar cell"
+          },
+          "chartOnHeat5": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 5"
+          },
+          "chartAxis": {
+            "$type": "color",
+            "value": "#047E67",
+            "$description": "Chart axis rule"
+          },
+          "chartGrid": {
+            "$type": "color",
+            "value": "rgba(0, 33, 25, 0.12)",
+            "$description": "Chart gridline"
+          }
+        },
+        "dark": {
+          "canvas": {
+            "$type": "color",
+            "value": "#00140E",
+            "$description": "Foundation behind every surface"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#021F18",
+            "$description": "Opaque reading surface"
+          },
+          "surfaceAlt": {
+            "$type": "color",
+            "value": "#032F26",
+            "$description": "Secondary reading surface"
+          },
+          "text": {
+            "$type": "color",
+            "value": "#EAF7F3",
+            "$description": "Body ink"
+          },
+          "muted": {
+            "$type": "color",
+            "value": "#AAD6C8",
+            "$description": "Supporting ink"
+          },
+          "primary": {
+            "$type": "color",
+            "value": "#36D0AE",
+            "$description": "Action colour"
+          },
+          "onPrimary": {
+            "$type": "color",
+            "value": "#001610",
+            "$description": "Ink on the action colour"
+          },
+          "primarySoft": {
+            "$type": "color",
+            "value": "#0E352C",
+            "$description": "Selected or authored container"
+          },
+          "onPrimarySoft": {
+            "$type": "color",
+            "value": "#B5ECDB",
+            "$description": "Ink on the soft container"
+          },
+          "secondary": {
+            "$type": "color",
+            "value": "#589C99",
+            "$description": "Second action colour"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "value": "#001615",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "value": "#214443",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "value": "#B0EBE8",
+            "$description": "Ink on the second soft container"
+          },
+          "outline": {
+            "$type": "color",
+            "value": "#5BAA94",
+            "$description": "Functional boundary"
+          },
+          "decorative": {
+            "$type": "color",
+            "value": "#13957B",
+            "$description": "Atmosphere and decorative light"
+          },
+          "companion": {
+            "$type": "color",
+            "value": "#13938F",
+            "$description": "Paired atmosphere colour"
+          },
+          "glow": {
+            "$type": "color",
+            "value": "#9DD163",
+            "$description": "Highlight light"
+          },
+          "chartSeries1": {
+            "$type": "color",
+            "value": "#00BAC8",
+            "$description": "Chart series 1"
+          },
+          "chartSeries2": {
+            "$type": "color",
+            "value": "#76A2FF",
+            "$description": "Chart series 2"
+          },
+          "chartSeries3": {
+            "$type": "color",
+            "value": "#DA78E3",
+            "$description": "Chart series 3"
+          },
+          "chartSeries4": {
+            "$type": "color",
+            "value": "#FF716D",
+            "$description": "Chart series 4"
+          },
+          "chartSeries5": {
+            "$type": "color",
+            "value": "#D09B00",
+            "$description": "Chart series 5"
+          },
+          "chartSeries6": {
+            "$type": "color",
+            "value": "#50C054",
+            "$description": "Chart series 6"
+          },
+          "chartHeat1": {
+            "$type": "color",
+            "value": "#1D332D",
+            "$description": "Intensity step 1, for a heatmap or calendar cell"
+          },
+          "chartOnHeat1": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 1"
+          },
+          "chartHeat2": {
+            "$type": "color",
+            "value": "#1E5245",
+            "$description": "Intensity step 2, for a heatmap or calendar cell"
+          },
+          "chartOnHeat2": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 2"
+          },
+          "chartHeat3": {
+            "$type": "color",
+            "value": "#13745F",
+            "$description": "Intensity step 3, for a heatmap or calendar cell"
+          },
+          "chartOnHeat3": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 3"
+          },
+          "chartHeat4": {
+            "$type": "color",
+            "value": "#00967B",
+            "$description": "Intensity step 4, for a heatmap or calendar cell"
+          },
+          "chartOnHeat4": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 4"
+          },
+          "chartHeat5": {
+            "$type": "color",
+            "value": "#00B998",
+            "$description": "Intensity step 5, for a heatmap or calendar cell"
+          },
+          "chartOnHeat5": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 5"
+          },
+          "chartAxis": {
+            "$type": "color",
+            "value": "#5BAA94",
+            "$description": "Chart axis rule"
+          },
+          "chartGrid": {
+            "$type": "color",
+            "value": "rgba(234, 247, 243, 0.16)",
+            "$description": "Chart gridline"
+          }
+        }
+      },
+      "cobalt": {
+        "$name": "Cobalt",
+        "$description": "Cerulean, with a kindred second colour.",
+        "seed": {
+          "$type": "color",
+          "value": "#187BA7"
+        },
+        "companion": {
+          "$type": "color",
+          "value": "#1188A0"
+        },
+        "glow": {
+          "$type": "color",
+          "value": "#49D9B7"
+        },
+        "light": {
+          "canvas": {
+            "$type": "color",
+            "value": "#EFF9FF",
+            "$description": "Foundation behind every surface"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#FDFEFF",
+            "$description": "Opaque reading surface"
+          },
+          "surfaceAlt": {
+            "$type": "color",
+            "value": "#E0F2FD",
+            "$description": "Secondary reading surface"
+          },
+          "text": {
+            "$type": "color",
+            "value": "#001E2D",
+            "$description": "Body ink"
+          },
+          "muted": {
+            "$type": "color",
+            "value": "#004E6E",
+            "$description": "Supporting ink"
+          },
+          "primary": {
+            "$type": "color",
+            "value": "#187BA7",
+            "$description": "Action colour"
+          },
+          "onPrimary": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on the action colour"
+          },
+          "primarySoft": {
+            "$type": "color",
+            "value": "#ADDCF7",
+            "$description": "Selected or authored container"
+          },
+          "onPrimarySoft": {
+            "$type": "color",
+            "value": "#003248",
+            "$description": "Ink on the soft container"
+          },
+          "secondary": {
+            "$type": "color",
+            "value": "#357E90",
+            "$description": "Second action colour"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "value": "#D5F1F8",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "value": "#00343F",
+            "$description": "Ink on the second soft container"
+          },
+          "outline": {
+            "$type": "color",
+            "value": "#1E749D",
+            "$description": "Functional boundary"
+          },
+          "decorative": {
+            "$type": "color",
+            "value": "#1184B5",
+            "$description": "Atmosphere and decorative light"
+          },
+          "companion": {
+            "$type": "color",
+            "value": "#1188A0",
+            "$description": "Paired atmosphere colour"
+          },
+          "glow": {
+            "$type": "color",
+            "value": "#49D9B7",
+            "$description": "Highlight light"
+          },
+          "chartSeries1": {
+            "$type": "color",
+            "value": "#3969D9",
+            "$description": "Chart series 1"
+          },
+          "chartSeries2": {
+            "$type": "color",
+            "value": "#A243AB",
+            "$description": "Chart series 2"
+          },
+          "chartSeries3": {
+            "$type": "color",
+            "value": "#C5353A",
+            "$description": "Chart series 3"
+          },
+          "chartSeries4": {
+            "$type": "color",
+            "value": "#906B00",
+            "$description": "Chart series 4"
+          },
+          "chartSeries5": {
+            "$type": "color",
+            "value": "#008A1A",
+            "$description": "Chart series 5"
+          },
+          "chartSeries6": {
+            "$type": "color",
+            "value": "#00818B",
+            "$description": "Chart series 6"
+          },
+          "chartHeat1": {
+            "$type": "color",
+            "value": "#DDF2FF",
+            "$description": "Intensity step 1, for a heatmap or calendar cell"
+          },
+          "chartOnHeat1": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 1"
+          },
+          "chartHeat2": {
+            "$type": "color",
+            "value": "#B0DDF8",
+            "$description": "Intensity step 2, for a heatmap or calendar cell"
+          },
+          "chartOnHeat2": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 2"
+          },
+          "chartHeat3": {
+            "$type": "color",
+            "value": "#82C8EF",
+            "$description": "Intensity step 3, for a heatmap or calendar cell"
+          },
+          "chartOnHeat3": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 3"
+          },
+          "chartHeat4": {
+            "$type": "color",
+            "value": "#4CB2E6",
+            "$description": "Intensity step 4, for a heatmap or calendar cell"
+          },
+          "chartOnHeat4": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 4"
+          },
+          "chartHeat5": {
+            "$type": "color",
+            "value": "#009BD5",
+            "$description": "Intensity step 5, for a heatmap or calendar cell"
+          },
+          "chartOnHeat5": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 5"
+          },
+          "chartAxis": {
+            "$type": "color",
+            "value": "#1E749D",
+            "$description": "Chart axis rule"
+          },
+          "chartGrid": {
+            "$type": "color",
+            "value": "rgba(0, 30, 45, 0.12)",
+            "$description": "Chart gridline"
+          }
+        },
+        "dark": {
+          "canvas": {
+            "$type": "color",
+            "value": "#01121C",
+            "$description": "Foundation behind every surface"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#051C28",
+            "$description": "Opaque reading surface"
+          },
+          "surfaceAlt": {
+            "$type": "color",
+            "value": "#082B3C",
+            "$description": "Secondary reading surface"
+          },
+          "text": {
+            "$type": "color",
+            "value": "#EBF5FC",
+            "$description": "Body ink"
+          },
+          "muted": {
+            "$type": "color",
+            "value": "#ABD1E7",
+            "$description": "Supporting ink"
+          },
+          "primary": {
+            "$type": "color",
+            "value": "#53C1F9",
+            "$description": "Action colour"
+          },
+          "onPrimary": {
+            "$type": "color",
+            "value": "#001420",
+            "$description": "Ink on the action colour"
+          },
+          "primarySoft": {
+            "$type": "color",
+            "value": "#0E3244",
+            "$description": "Selected or authored container"
+          },
+          "onPrimarySoft": {
+            "$type": "color",
+            "value": "#B9E5FF",
+            "$description": "Ink on the soft container"
+          },
+          "secondary": {
+            "$type": "color",
+            "value": "#5799AA",
+            "$description": "Second action colour"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "value": "#00151B",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "value": "#21434B",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "value": "#B1E9F8",
+            "$description": "Ink on the second soft container"
+          },
+          "outline": {
+            "$type": "color",
+            "value": "#60A1C5",
+            "$description": "Functional boundary"
+          },
+          "decorative": {
+            "$type": "color",
+            "value": "#148BBD",
+            "$description": "Atmosphere and decorative light"
+          },
+          "companion": {
+            "$type": "color",
+            "value": "#128FA7",
+            "$description": "Paired atmosphere colour"
+          },
+          "glow": {
+            "$type": "color",
+            "value": "#49D9B7",
+            "$description": "Highlight light"
+          },
+          "chartSeries1": {
+            "$type": "color",
+            "value": "#76A2FF",
+            "$description": "Chart series 1"
+          },
+          "chartSeries2": {
+            "$type": "color",
+            "value": "#DA78E3",
+            "$description": "Chart series 2"
+          },
+          "chartSeries3": {
+            "$type": "color",
+            "value": "#FF716D",
+            "$description": "Chart series 3"
+          },
+          "chartSeries4": {
+            "$type": "color",
+            "value": "#D09B00",
+            "$description": "Chart series 4"
+          },
+          "chartSeries5": {
+            "$type": "color",
+            "value": "#50C054",
+            "$description": "Chart series 5"
+          },
+          "chartSeries6": {
+            "$type": "color",
+            "value": "#00BAC8",
+            "$description": "Chart series 6"
+          },
+          "chartHeat1": {
+            "$type": "color",
+            "value": "#1E303B",
+            "$description": "Intensity step 1, for a heatmap or calendar cell"
+          },
+          "chartOnHeat1": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 1"
+          },
+          "chartHeat2": {
+            "$type": "color",
+            "value": "#234D63",
+            "$description": "Intensity step 2, for a heatmap or calendar cell"
+          },
+          "chartOnHeat2": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 2"
+          },
+          "chartHeat3": {
+            "$type": "color",
+            "value": "#226B8F",
+            "$description": "Intensity step 3, for a heatmap or calendar cell"
+          },
+          "chartOnHeat3": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 3"
+          },
+          "chartHeat4": {
+            "$type": "color",
+            "value": "#178BBC",
+            "$description": "Intensity step 4, for a heatmap or calendar cell"
+          },
+          "chartOnHeat4": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 4"
+          },
+          "chartHeat5": {
+            "$type": "color",
+            "value": "#00ACEB",
+            "$description": "Intensity step 5, for a heatmap or calendar cell"
+          },
+          "chartOnHeat5": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 5"
+          },
+          "chartAxis": {
+            "$type": "color",
+            "value": "#60A1C5",
+            "$description": "Chart axis rule"
+          },
+          "chartGrid": {
+            "$type": "color",
+            "value": "rgba(235, 245, 252, 0.16)",
+            "$description": "Chart gridline"
+          }
+        }
+      },
+      "graphite": {
+        "$name": "Graphite",
+        "$description": "No hue: an ink primary and a grey second colour. Charts keep their colour.",
+        "seed": {
+          "$type": "color",
+          "value": "#222222"
+        },
+        "companion": {
+          "$type": "color",
+          "value": "#4D4D4D"
+        },
+        "glow": {
+          "$type": "color",
+          "value": "#BEBEBE"
+        },
+        "light": {
+          "canvas": {
+            "$type": "color",
+            "value": "#F7F7F7",
+            "$description": "Foundation behind every surface"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#FEFEFE",
+            "$description": "Opaque reading surface"
+          },
+          "surfaceAlt": {
+            "$type": "color",
+            "value": "#EFEFEF",
+            "$description": "Secondary reading surface"
+          },
+          "text": {
+            "$type": "color",
+            "value": "#1B1B1B",
+            "$description": "Body ink"
+          },
+          "muted": {
+            "$type": "color",
+            "value": "#484848",
+            "$description": "Supporting ink"
+          },
+          "primary": {
+            "$type": "color",
+            "value": "#222222",
+            "$description": "Action colour"
+          },
+          "onPrimary": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on the action colour"
+          },
+          "primarySoft": {
+            "$type": "color",
+            "value": "#D1D1D1",
+            "$description": "Selected or authored container"
+          },
+          "onPrimarySoft": {
+            "$type": "color",
+            "value": "#2E2E2E",
+            "$description": "Ink on the soft container"
+          },
+          "secondary": {
+            "$type": "color",
+            "value": "#5B5B5B",
+            "$description": "Second action colour"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "value": "#E4E4E4",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "value": "#2E2E2E",
+            "$description": "Ink on the second soft container"
+          },
+          "outline": {
+            "$type": "color",
+            "value": "#6C6C6C",
+            "$description": "Functional boundary"
+          },
+          "decorative": {
+            "$type": "color",
+            "value": "#7A7A7A",
+            "$description": "Atmosphere and decorative light"
+          },
+          "companion": {
+            "$type": "color",
+            "value": "#4D4D4D",
+            "$description": "Paired atmosphere colour"
+          },
+          "glow": {
+            "$type": "color",
+            "value": "#BEBEBE",
+            "$description": "Highlight light"
+          },
+          "chartSeries1": {
+            "$type": "color",
+            "value": "#7A55CE",
+            "$description": "Chart series 1"
+          },
+          "chartSeries2": {
+            "$type": "color",
+            "value": "#BB3679",
+            "$description": "Chart series 2"
+          },
+          "chartSeries3": {
+            "$type": "color",
+            "value": "#AD5600",
+            "$description": "Chart series 3"
+          },
+          "chartSeries4": {
+            "$type": "color",
+            "value": "#717900",
+            "$description": "Chart series 4"
+          },
+          "chartSeries5": {
+            "$type": "color",
+            "value": "#00856D",
+            "$description": "Chart series 5"
+          },
+          "chartSeries6": {
+            "$type": "color",
+            "value": "#007BAA",
+            "$description": "Chart series 6"
+          },
+          "chartHeat1": {
+            "$type": "color",
+            "value": "#EEEEEE",
+            "$description": "Intensity step 1, for a heatmap or calendar cell"
+          },
+          "chartOnHeat1": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 1"
+          },
+          "chartHeat2": {
+            "$type": "color",
+            "value": "#D6D6D6",
+            "$description": "Intensity step 2, for a heatmap or calendar cell"
+          },
+          "chartOnHeat2": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 2"
+          },
+          "chartHeat3": {
+            "$type": "color",
+            "value": "#BEBEBE",
+            "$description": "Intensity step 3, for a heatmap or calendar cell"
+          },
+          "chartOnHeat3": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 3"
+          },
+          "chartHeat4": {
+            "$type": "color",
+            "value": "#A6A6A6",
+            "$description": "Intensity step 4, for a heatmap or calendar cell"
+          },
+          "chartOnHeat4": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 4"
+          },
+          "chartHeat5": {
+            "$type": "color",
+            "value": "#8F8F8F",
+            "$description": "Intensity step 5, for a heatmap or calendar cell"
+          },
+          "chartOnHeat5": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 5"
+          },
+          "chartAxis": {
+            "$type": "color",
+            "value": "#6C6C6C",
+            "$description": "Chart axis rule"
+          },
+          "chartGrid": {
+            "$type": "color",
+            "value": "rgba(27, 27, 27, 0.12)",
+            "$description": "Chart gridline"
+          }
+        },
+        "dark": {
+          "canvas": {
+            "$type": "color",
+            "value": "#0F0F0F",
+            "$description": "Foundation behind every surface"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#191919",
+            "$description": "Opaque reading surface"
+          },
+          "surfaceAlt": {
+            "$type": "color",
+            "value": "#282828",
+            "$description": "Secondary reading surface"
+          },
+          "text": {
+            "$type": "color",
+            "value": "#F3F3F3",
+            "$description": "Body ink"
+          },
+          "muted": {
+            "$type": "color",
+            "value": "#CACACA",
+            "$description": "Supporting ink"
+          },
+          "primary": {
+            "$type": "color",
+            "value": "#EBEBEB",
+            "$description": "Action colour"
+          },
+          "onPrimary": {
+            "$type": "color",
+            "value": "#121212",
+            "$description": "Ink on the action colour"
+          },
+          "primarySoft": {
+            "$type": "color",
+            "value": "#404040",
+            "$description": "Selected or authored container"
+          },
+          "onPrimarySoft": {
+            "$type": "color",
+            "value": "#DEDEDE",
+            "$description": "Ink on the soft container"
+          },
+          "secondary": {
+            "$type": "color",
+            "value": "#989898",
+            "$description": "Second action colour"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "value": "#121212",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "value": "#2E2E2E",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "value": "#DEDEDE",
+            "$description": "Ink on the second soft container"
+          },
+          "outline": {
+            "$type": "color",
+            "value": "#989898",
+            "$description": "Functional boundary"
+          },
+          "decorative": {
+            "$type": "color",
+            "value": "#808080",
+            "$description": "Atmosphere and decorative light"
+          },
+          "companion": {
+            "$type": "color",
+            "value": "#B1B1B1",
+            "$description": "Paired atmosphere colour"
+          },
+          "glow": {
+            "$type": "color",
+            "value": "#BEBEBE",
+            "$description": "Highlight light"
+          },
+          "chartSeries1": {
+            "$type": "color",
+            "value": "#AB8EFF",
+            "$description": "Chart series 1"
+          },
+          "chartSeries2": {
+            "$type": "color",
+            "value": "#F76DAC",
+            "$description": "Chart series 2"
+          },
+          "chartSeries3": {
+            "$type": "color",
+            "value": "#F87F02",
+            "$description": "Chart series 3"
+          },
+          "chartSeries4": {
+            "$type": "color",
+            "value": "#A4AF00",
+            "$description": "Chart series 4"
+          },
+          "chartSeries5": {
+            "$type": "color",
+            "value": "#00C09E",
+            "$description": "Chart series 5"
+          },
+          "chartSeries6": {
+            "$type": "color",
+            "value": "#00B2F4",
+            "$description": "Chart series 6"
+          },
+          "chartHeat1": {
+            "$type": "color",
+            "value": "#2E2E2E",
+            "$description": "Intensity step 1, for a heatmap or calendar cell"
+          },
+          "chartOnHeat1": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 1"
+          },
+          "chartHeat2": {
+            "$type": "color",
+            "value": "#484848",
+            "$description": "Intensity step 2, for a heatmap or calendar cell"
+          },
+          "chartOnHeat2": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 2"
+          },
+          "chartHeat3": {
+            "$type": "color",
+            "value": "#636363",
+            "$description": "Intensity step 3, for a heatmap or calendar cell"
+          },
+          "chartOnHeat3": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 3"
+          },
+          "chartHeat4": {
+            "$type": "color",
+            "value": "#808080",
+            "$description": "Intensity step 4, for a heatmap or calendar cell"
+          },
+          "chartOnHeat4": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 4"
+          },
+          "chartHeat5": {
+            "$type": "color",
+            "value": "#9E9E9E",
+            "$description": "Intensity step 5, for a heatmap or calendar cell"
+          },
+          "chartOnHeat5": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 5"
+          },
+          "chartAxis": {
+            "$type": "color",
+            "value": "#989898",
+            "$description": "Chart axis rule"
+          },
+          "chartGrid": {
+            "$type": "color",
+            "value": "rgba(243, 243, 243, 0.16)",
+            "$description": "Chart gridline"
+          }
+        }
+      },
+      "fog": {
+        "$name": "Fog",
+        "$description": "Cool slate, with a warm second colour.",
+        "seed": {
+          "$type": "color",
+          "value": "#5D777A"
+        },
+        "companion": {
+          "$type": "color",
+          "value": "#8B7472"
+        },
+        "glow": {
+          "$type": "color",
+          "value": "#B3C3B2"
+        },
+        "light": {
+          "canvas": {
+            "$type": "color",
+            "value": "#F2F9FA",
+            "$description": "Foundation behind every surface"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#FDFEFF",
+            "$description": "Opaque reading surface"
+          },
+          "surfaceAlt": {
+            "$type": "color",
+            "value": "#E6F2F3",
+            "$description": "Secondary reading surface"
+          },
+          "text": {
+            "$type": "color",
+            "value": "#0B1E20",
+            "$description": "Body ink"
+          },
+          "muted": {
+            "$type": "color",
+            "value": "#344D4F",
+            "$description": "Supporting ink"
+          },
+          "primary": {
+            "$type": "color",
+            "value": "#5D777A",
+            "$description": "Action colour"
+          },
+          "onPrimary": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on the action colour"
+          },
+          "primarySoft": {
+            "$type": "color",
+            "value": "#BEDADD",
+            "$description": "Selected or authored container"
+          },
+          "onPrimarySoft": {
+            "$type": "color",
+            "value": "#1B3235",
+            "$description": "Ink on the soft container"
+          },
+          "secondary": {
+            "$type": "color",
+            "value": "#876F6D",
+            "$description": "Second action colour"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "value": "#F9E6E4",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "value": "#3C2826",
+            "$description": "Ink on the second soft container"
+          },
+          "outline": {
+            "$type": "color",
+            "value": "#587174",
+            "$description": "Functional boundary"
+          },
+          "decorative": {
+            "$type": "color",
+            "value": "#668082",
+            "$description": "Atmosphere and decorative light"
+          },
+          "companion": {
+            "$type": "color",
+            "value": "#8B7472",
+            "$description": "Paired atmosphere colour"
+          },
+          "glow": {
+            "$type": "color",
+            "value": "#B3C3B2",
+            "$description": "Highlight light"
+          },
+          "chartSeries1": {
+            "$type": "color",
+            "value": "#007BAA",
+            "$description": "Chart series 1"
+          },
+          "chartSeries2": {
+            "$type": "color",
+            "value": "#7A55CE",
+            "$description": "Chart series 2"
+          },
+          "chartSeries3": {
+            "$type": "color",
+            "value": "#BB3679",
+            "$description": "Chart series 3"
+          },
+          "chartSeries4": {
+            "$type": "color",
+            "value": "#AD5600",
+            "$description": "Chart series 4"
+          },
+          "chartSeries5": {
+            "$type": "color",
+            "value": "#717900",
+            "$description": "Chart series 5"
+          },
+          "chartSeries6": {
+            "$type": "color",
+            "value": "#00856D",
+            "$description": "Chart series 6"
+          },
+          "chartHeat1": {
+            "$type": "color",
+            "value": "#D8F5F8",
+            "$description": "Intensity step 1, for a heatmap or calendar cell"
+          },
+          "chartOnHeat1": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 1"
+          },
+          "chartHeat2": {
+            "$type": "color",
+            "value": "#C0DCDF",
+            "$description": "Intensity step 2, for a heatmap or calendar cell"
+          },
+          "chartOnHeat2": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 2"
+          },
+          "chartHeat3": {
+            "$type": "color",
+            "value": "#A8C4C7",
+            "$description": "Intensity step 3, for a heatmap or calendar cell"
+          },
+          "chartOnHeat3": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 3"
+          },
+          "chartHeat4": {
+            "$type": "color",
+            "value": "#91ACAF",
+            "$description": "Intensity step 4, for a heatmap or calendar cell"
+          },
+          "chartOnHeat4": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 4"
+          },
+          "chartHeat5": {
+            "$type": "color",
+            "value": "#7A9598",
+            "$description": "Intensity step 5, for a heatmap or calendar cell"
+          },
+          "chartOnHeat5": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 5"
+          },
+          "chartAxis": {
+            "$type": "color",
+            "value": "#587174",
+            "$description": "Chart axis rule"
+          },
+          "chartGrid": {
+            "$type": "color",
+            "value": "rgba(11, 30, 32, 0.12)",
+            "$description": "Chart gridline"
+          }
+        },
+        "dark": {
+          "canvas": {
+            "$type": "color",
+            "value": "#061213",
+            "$description": "Foundation behind every surface"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#0F1C1D",
+            "$description": "Opaque reading surface"
+          },
+          "surfaceAlt": {
+            "$type": "color",
+            "value": "#182B2D",
+            "$description": "Secondary reading surface"
+          },
+          "text": {
+            "$type": "color",
+            "value": "#EEF5F6",
+            "$description": "Body ink"
+          },
+          "muted": {
+            "$type": "color",
+            "value": "#B9D0D2",
+            "$description": "Supporting ink"
+          },
+          "primary": {
+            "$type": "color",
+            "value": "#9FBABD",
+            "$description": "Action colour"
+          },
+          "onPrimary": {
+            "$type": "color",
+            "value": "#001518",
+            "$description": "Ink on the action colour"
+          },
+          "primarySoft": {
+            "$type": "color",
+            "value": "#1B3235",
+            "$description": "Selected or authored container"
+          },
+          "onPrimarySoft": {
+            "$type": "color",
+            "value": "#C8E4E7",
+            "$description": "Ink on the soft container"
+          },
+          "secondary": {
+            "$type": "color",
+            "value": "#A38B89",
+            "$description": "Second action colour"
+          },
+          "onSecondary": {
+            "$type": "color",
+            "value": "#1D0C0B",
+            "$description": "Ink on the second action colour"
+          },
+          "secondarySoft": {
+            "$type": "color",
+            "value": "#4C3735",
+            "$description": "Second soft container"
+          },
+          "onSecondarySoft": {
+            "$type": "color",
+            "value": "#F2D7D4",
+            "$description": "Ink on the second soft container"
+          },
+          "outline": {
+            "$type": "color",
+            "value": "#839EA1",
+            "$description": "Functional boundary"
+          },
+          "decorative": {
+            "$type": "color",
+            "value": "#6C8688",
+            "$description": "Atmosphere and decorative light"
+          },
+          "companion": {
+            "$type": "color",
+            "value": "#927A77",
+            "$description": "Paired atmosphere colour"
+          },
+          "glow": {
+            "$type": "color",
+            "value": "#B3C3B2",
+            "$description": "Highlight light"
+          },
+          "chartSeries1": {
+            "$type": "color",
+            "value": "#00B2F4",
+            "$description": "Chart series 1"
+          },
+          "chartSeries2": {
+            "$type": "color",
+            "value": "#AB8EFF",
+            "$description": "Chart series 2"
+          },
+          "chartSeries3": {
+            "$type": "color",
+            "value": "#F76DAC",
+            "$description": "Chart series 3"
+          },
+          "chartSeries4": {
+            "$type": "color",
+            "value": "#F87F02",
+            "$description": "Chart series 4"
+          },
+          "chartSeries5": {
+            "$type": "color",
+            "value": "#A4AF00",
+            "$description": "Chart series 5"
+          },
+          "chartSeries6": {
+            "$type": "color",
+            "value": "#00C09E",
+            "$description": "Chart series 6"
+          },
+          "chartHeat1": {
+            "$type": "color",
+            "value": "#1B3235",
+            "$description": "Intensity step 1, for a heatmap or calendar cell"
+          },
+          "chartOnHeat1": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 1"
+          },
+          "chartHeat2": {
+            "$type": "color",
+            "value": "#344D4F",
+            "$description": "Intensity step 2, for a heatmap or calendar cell"
+          },
+          "chartOnHeat2": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 2"
+          },
+          "chartHeat3": {
+            "$type": "color",
+            "value": "#4F696B",
+            "$description": "Intensity step 3, for a heatmap or calendar cell"
+          },
+          "chartOnHeat3": {
+            "$type": "color",
+            "value": "#FFFFFF",
+            "$description": "Ink on intensity step 3"
+          },
+          "chartHeat4": {
+            "$type": "color",
+            "value": "#6C8688",
+            "$description": "Intensity step 4, for a heatmap or calendar cell"
+          },
+          "chartOnHeat4": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 4"
+          },
+          "chartHeat5": {
+            "$type": "color",
+            "value": "#89A4A7",
+            "$description": "Intensity step 5, for a heatmap or calendar cell"
+          },
+          "chartOnHeat5": {
+            "$type": "color",
+            "value": "#000000",
+            "$description": "Ink on intensity step 5"
+          },
+          "chartAxis": {
+            "$type": "color",
+            "value": "#839EA1",
+            "$description": "Chart axis rule"
+          },
+          "chartGrid": {
+            "$type": "color",
+            "value": "rgba(238, 245, 246, 0.16)",
+            "$description": "Chart gridline"
+          }
+        }
+      }
+    },
+    "material": {
+      "acrylicBlur": {
+        "$type": "dimension",
+        "value": 40,
+        "unit": "pt"
+      },
+      "acrylicSaturation": {
+        "$type": "number",
+        "value": 125
+      },
+      "glassBlur": {
+        "$type": "dimension",
+        "value": 6,
+        "unit": "pt"
+      },
+      "glassSaturation": {
+        "$type": "number",
+        "value": 165
+      },
+      "glassOpacity": {
+        "$type": "number",
+        "value": 0.2
+      },
+      "grainOpacity": {
+        "$type": "number",
+        "value": 0.045
+      },
+      "labelVeil": {
+        "$type": "number",
+        "value": 0.55
+      },
+      "labelVeilDark": {
+        "$type": "number",
+        "value": 0.6
+      },
+      "contentOpacity": {
+        "$type": "number",
+        "value": 0.8
+      },
+      "contentFeather": {
+        "$type": "dimension",
+        "value": 1.95,
+        "unit": "pt"
+      },
+      "stoneFeather": {
+        "$type": "dimension",
+        "value": 1.95,
+        "unit": "pt"
+      },
+      "mirageColor": {
+        "$type": "color",
+        "value": "#111525"
+      },
+      "mirageOpacity": {
+        "$type": "number",
+        "value": 0.38
+      },
+      "mirageBlur": {
+        "$type": "dimension",
+        "value": 28,
+        "unit": "pt"
+      },
+      "mirageSaturation": {
+        "$type": "number",
+        "value": 165
+      },
+      "mirageBrightness": {
+        "$type": "number",
+        "value": 88
+      },
+      "mirageFallbackOpacity": {
+        "$type": "number",
+        "value": 0.64
+      },
+      "plasticInactive": {
+        "light": {
+          "$type": "color",
+          "value": "#f1f1f3"
+        },
+        "dark": {
+          "$type": "color",
+          "value": "#202126"
+        }
+      }
+    },
+    "duration": {
+      "press": {
+        "$type": "duration",
+        "value": 120,
+        "unit": "ms"
+      },
+      "state": {
+        "$type": "duration",
+        "value": 213.33,
+        "unit": "ms"
+      },
+      "spatial": {
+        "$type": "duration",
+        "value": 293.33,
+        "unit": "ms"
+      },
+      "exit": {
+        "$type": "duration",
+        "value": 160,
+        "unit": "ms"
+      },
+      "material": {
+        "$type": "duration",
+        "value": 1000,
+        "unit": "ms"
+      },
+      "liquid": {
+        "$type": "duration",
+        "value": 1400,
+        "unit": "ms"
+      },
+      "flow": {
+        "$type": "duration",
+        "value": 1200,
+        "unit": "ms"
+      },
+      "departure": {
+        "$type": "duration",
+        "value": 650,
+        "unit": "ms"
+      },
+      "maxDuration": {
+        "$type": "duration",
+        "value": 5000,
+        "unit": "ms"
+      }
+    },
+    "distance": {
+      "panel": {
+        "$type": "dimension",
+        "value": 24,
+        "unit": "pt"
+      },
+      "floating": {
+        "$type": "dimension",
+        "value": 30,
+        "unit": "pt"
+      },
+      "content": {
+        "$type": "dimension",
+        "value": 0,
+        "unit": "pt"
+      },
+      "exit": {
+        "$type": "dimension",
+        "value": 20,
+        "unit": "pt"
+      },
+      "depth": {
+        "$type": "dimension",
+        "value": 50,
+        "unit": "pt"
+      },
+      "feather": {
+        "$type": "dimension",
+        "value": 6,
+        "unit": "pt"
+      },
+      "maxTravel": {
+        "$type": "dimension",
+        "value": 50,
+        "unit": "pt"
+      },
+      "$travelPolicy": {
+        "ordinaryRange": [
+          5,
+          30
+        ],
+        "compactGuideline": 50,
+        "extended": "Documented large compositions and measured layout may exceed 50px.",
+        "stationaryMaterials": [
+          "haze",
+          "stone"
+        ]
+      }
+    },
+    "easing": {
+      "enter": {
+        "$type": "cubicBezier",
+        "value": "cubic-bezier(0.22, 0.65, 0.22, 1)"
+      },
+      "settle": {
+        "$type": "cubicBezier",
+        "value": "cubic-bezier(0.2, 0, 0.2, 1)"
+      },
+      "exit": {
+        "$type": "cubicBezier",
+        "value": "cubic-bezier(0.4, 0, 0.6, 1)"
+      }
+    },
+    "elevation": {
+      "$description": "The resting shadows, as layers in points at 100% elevation. The elevation setting scales the outer layers; an inner layer is an edge line and stays. An ink is contact, cast or highlight, or a palette role, which can be mixed toward black or white by an amount and given an alpha.",
+      "content": {
+        "light": {
+          "$type": "shadow",
+          "value": [
+            {
+              "inner": false,
+              "y": 2,
+              "blur": 3,
+              "ink": {
+                "role": "contact"
+              }
+            },
+            {
+              "inner": false,
+              "y": 7,
+              "blur": 15,
+              "ink": {
+                "role": "cast"
+              }
+            }
+          ],
+          "$description": "Content: cards and fields at rest, light mode"
+        },
+        "dark": {
+          "$type": "shadow",
+          "value": [
+            {
+              "inner": false,
+              "y": 2,
+              "blur": 3,
+              "ink": {
+                "role": "canvas",
+                "toward": "black",
+                "amount": 0.7,
+                "alpha": 0.55
+              }
+            },
+            {
+              "inner": false,
+              "y": 7,
+              "blur": 15,
+              "ink": {
+                "role": "canvas",
+                "toward": "black",
+                "amount": 0.7,
+                "alpha": 0.6
+              }
+            },
+            {
+              "inner": true,
+              "y": 1,
+              "blur": 1,
+              "ink": {
+                "role": "decorative",
+                "toward": "white",
+                "amount": 0.25,
+                "alpha": 0.3
+              }
+            }
+          ],
+          "$description": "Content: cards and fields at rest, dark mode"
+        }
+      },
+      "panel": {
+        "light": {
+          "$type": "shadow",
+          "value": [
+            {
+              "inner": true,
+              "y": 1,
+              "blur": 0,
+              "ink": {
+                "role": "highlight"
+              }
+            },
+            {
+              "inner": false,
+              "y": 3,
+              "blur": 5,
+              "ink": {
+                "role": "contact"
+              }
+            },
+            {
+              "inner": false,
+              "y": 14,
+              "blur": 28,
+              "ink": {
+                "role": "cast"
+              }
+            }
+          ],
+          "$description": "Panel: Frost at rest, light mode"
+        },
+        "dark": {
+          "$type": "shadow",
+          "value": [
+            {
+              "inner": true,
+              "y": 1,
+              "blur": 0,
+              "ink": {
+                "role": "decorative",
+                "toward": "white",
+                "amount": 0.25,
+                "alpha": 0.3
+              }
+            },
+            {
+              "inner": false,
+              "y": 3,
+              "blur": 5,
+              "ink": {
+                "role": "canvas",
+                "toward": "black",
+                "amount": 0.7,
+                "alpha": 0.55
+              }
+            },
+            {
+              "inner": false,
+              "y": 14,
+              "blur": 28,
+              "ink": {
+                "role": "canvas",
+                "toward": "black",
+                "amount": 0.7,
+                "alpha": 0.6
+              }
+            }
+          ],
+          "$description": "Panel: Frost at rest, dark mode"
+        }
+      },
+      "float": {
+        "light": {
+          "$type": "shadow",
+          "value": [
+            {
+              "inner": true,
+              "y": 2,
+              "blur": 1,
+              "ink": {
+                "role": "highlight"
+              }
+            },
+            {
+              "inner": true,
+              "y": -1,
+              "blur": 1,
+              "ink": {
+                "role": "highlight"
+              }
+            },
+            {
+              "inner": false,
+              "y": 4,
+              "blur": 7.2,
+              "ink": {
+                "role": "contact"
+              }
+            },
+            {
+              "inner": false,
+              "y": 12.8,
+              "blur": 24,
+              "ink": {
+                "role": "cast"
+              }
+            }
+          ],
+          "$description": "Float: Resin at rest, light mode"
+        },
+        "dark": {
+          "$type": "shadow",
+          "value": [
+            {
+              "inner": true,
+              "y": 2,
+              "blur": 1,
+              "ink": {
+                "role": "decorative",
+                "toward": "white",
+                "amount": 0.25,
+                "alpha": 0.3
+              }
+            },
+            {
+              "inner": true,
+              "y": -1,
+              "blur": 1,
+              "ink": {
+                "role": "companion",
+                "alpha": 0.22
+              }
+            },
+            {
+              "inner": false,
+              "y": 4,
+              "blur": 7.2,
+              "ink": {
+                "role": "canvas",
+                "toward": "black",
+                "amount": 0.7,
+                "alpha": 0.55
+              }
+            },
+            {
+              "inner": false,
+              "y": 12.8,
+              "blur": 24,
+              "ink": {
+                "role": "canvas",
+                "toward": "black",
+                "amount": 0.7,
+                "alpha": 0.6
+              }
+            }
+          ],
+          "$description": "Float: Resin at rest, dark mode"
+        }
+      }
+    }
+  },
+  "semantic": {
+    "material": {
+      "frost": {
+        "diffusion": {
+          "$type": "dimension",
+          "value": "{primitive.material.acrylicBlur}",
+          "$description": "Frost backdrop diffusion"
+        },
+        "saturation": {
+          "$type": "number",
+          "value": "{primitive.material.acrylicSaturation}",
+          "$description": "Frost backdrop saturation, percent"
+        },
+        "grain": {
+          "$type": "number",
+          "value": "{primitive.material.grainOpacity}",
+          "$description": "Frost grain opacity"
+        }
+      },
+      "resin": {
+        "diffusion": {
+          "$type": "dimension",
+          "value": "{primitive.material.glassBlur}",
+          "$description": "Resin backdrop diffusion"
+        },
+        "saturation": {
+          "$type": "number",
+          "value": "{primitive.material.glassSaturation}",
+          "$description": "Resin backdrop saturation, percent"
+        },
+        "fill": {
+          "$type": "number",
+          "value": "{primitive.material.glassOpacity}",
+          "$description": "Resin fill opacity, fixed by the material contract"
+        }
+      },
+      "stone": {
+        "fill": {
+          "light": {
+            "$type": "number",
+            "value": "{primitive.material.labelVeil}",
+            "$description": "Stone label backing, light mode"
+          },
+          "dark": {
+            "$type": "number",
+            "value": "{primitive.material.labelVeilDark}",
+            "$description": "Stone label backing, dark mode"
+          }
+        },
+        "feather": {
+          "$type": "dimension",
+          "value": "{primitive.material.stoneFeather}",
+          "$description": "Stone feathered perimeter"
+        }
+      },
+      "haze": {
+        "fill": {
+          "$type": "number",
+          "value": "{primitive.material.contentOpacity}",
+          "$description": "Haze content fill opacity"
+        },
+        "feather": {
+          "$type": "dimension",
+          "value": "{primitive.material.contentFeather}",
+          "$description": "Haze feathered perimeter"
+        }
+      },
+      "mirage": {
+        "colour": {
+          "$type": "color",
+          "value": "{primitive.material.mirageColor}",
+          "$description": "Mirage scrim colour"
+        },
+        "opacity": {
+          "$type": "number",
+          "value": "{primitive.material.mirageOpacity}",
+          "$description": "Mirage scrim opacity"
+        },
+        "diffusion": {
+          "$type": "dimension",
+          "value": "{primitive.material.mirageBlur}",
+          "$description": "Mirage chromatic diffusion"
+        },
+        "saturation": {
+          "$type": "number",
+          "value": "{primitive.material.mirageSaturation}",
+          "$description": "Mirage saturation, percent"
+        },
+        "brightness": {
+          "$type": "number",
+          "value": "{primitive.material.mirageBrightness}",
+          "$description": "Mirage brightness, percent"
+        },
+        "fallback": {
+          "$type": "number",
+          "value": "{primitive.material.mirageFallbackOpacity}",
+          "$description": "Mirage opacity without backdrop filtering"
+        }
+      },
+      "plastic": {
+        "inactive": {
+          "light": {
+            "$type": "color",
+            "value": "{primitive.material.plasticInactive.light}",
+            "$description": "Plastic neutral fallback, inactive window"
+          },
+          "dark": {
+            "$type": "color",
+            "value": "{primitive.material.plasticInactive.dark}",
+            "$description": "Plastic neutral fallback, inactive window"
+          }
+        }
+      }
+    },
+    "feedback": {
+      "light": {
+        "success": {
+          "ink": {
+            "$type": "color",
+            "value": "#046E38"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#BCF0D0"
+          },
+          "symbol": {
+            "$type": "string",
+            "value": "✓",
+            "$description": "Carries meaning without colour. A check mark means validated or informational, never selected."
+          },
+          "label": {
+            "$type": "string",
+            "value": "Ready"
+          }
+        },
+        "attention": {
+          "ink": {
+            "$type": "color",
+            "value": "#6E4800"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#FFDE6E"
+          },
+          "symbol": {
+            "$type": "string",
+            "value": "△",
+            "$description": "Carries meaning without colour. A check mark means validated or informational, never selected."
+          },
+          "label": {
+            "$type": "string",
+            "value": "Review needed"
+          }
+        },
+        "danger": {
+          "ink": {
+            "$type": "color",
+            "value": "#B01226"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#FFD0D0"
+          },
+          "symbol": {
+            "$type": "string",
+            "value": "!",
+            "$description": "Carries meaning without colour. A check mark means validated or informational, never selected."
+          },
+          "label": {
+            "$type": "string",
+            "value": "Action blocked"
+          }
+        },
+        "info": {
+          "ink": {
+            "$type": "color",
+            "value": "#0852BA"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#C8DEFF"
+          },
+          "symbol": {
+            "$type": "string",
+            "value": "i",
+            "$description": "Carries meaning without colour. A check mark means validated or informational, never selected."
+          },
+          "label": {
+            "$type": "string",
+            "value": "Information"
+          }
+        }
+      },
+      "dark": {
+        "success": {
+          "ink": {
+            "$type": "color",
+            "value": "#80F0A8"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#084E2A"
+          },
+          "symbol": {
+            "$type": "string",
+            "value": "✓",
+            "$description": "Carries meaning without colour. A check mark means validated or informational, never selected."
+          },
+          "label": {
+            "$type": "string",
+            "value": "Ready"
+          }
+        },
+        "attention": {
+          "ink": {
+            "$type": "color",
+            "value": "#FFD65C"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#5C4200"
+          },
+          "symbol": {
+            "$type": "string",
+            "value": "△",
+            "$description": "Carries meaning without colour. A check mark means validated or informational, never selected."
+          },
+          "label": {
+            "$type": "string",
+            "value": "Review needed"
+          }
+        },
+        "danger": {
+          "ink": {
+            "$type": "color",
+            "value": "#FFA0A0"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#6E0E1C"
+          },
+          "symbol": {
+            "$type": "string",
+            "value": "!",
+            "$description": "Carries meaning without colour. A check mark means validated or informational, never selected."
+          },
+          "label": {
+            "$type": "string",
+            "value": "Action blocked"
+          }
+        },
+        "info": {
+          "ink": {
+            "$type": "color",
+            "value": "#96C4FF"
+          },
+          "surface": {
+            "$type": "color",
+            "value": "#0C3476"
+          },
+          "symbol": {
+            "$type": "string",
+            "value": "i",
+            "$description": "Carries meaning without colour. A check mark means validated or informational, never selected."
+          },
+          "label": {
+            "$type": "string",
+            "value": "Information"
+          }
+        }
+      }
+    },
+    "motion": {
+      "duration": {
+        "press": {
+          "$type": "duration",
+          "value": "{primitive.duration.press}"
+        },
+        "state": {
+          "$type": "duration",
+          "value": "{primitive.duration.state}"
+        },
+        "spatial": {
+          "$type": "duration",
+          "value": "{primitive.duration.spatial}"
+        },
+        "exit": {
+          "$type": "duration",
+          "value": "{primitive.duration.exit}"
+        },
+        "material": {
+          "$type": "duration",
+          "value": "{primitive.duration.material}"
+        },
+        "liquid": {
+          "$type": "duration",
+          "value": "{primitive.duration.liquid}"
+        },
+        "flow": {
+          "$type": "duration",
+          "value": "{primitive.duration.flow}"
+        },
+        "departure": {
+          "$type": "duration",
+          "value": "{primitive.duration.departure}"
+        },
+        "ceiling": {
+          "$type": "duration",
+          "value": "{primitive.duration.maxDuration}",
+          "$description": "Hard ceiling for any single animation, including replay-rate adjustment"
+        }
+      },
+      "easing": {
+        "enter": {
+          "$type": "cubicBezier",
+          "value": "{primitive.easing.enter}"
+        },
+        "settle": {
+          "$type": "cubicBezier",
+          "value": "{primitive.easing.settle}"
+        },
+        "exit": {
+          "$type": "cubicBezier",
+          "value": "{primitive.easing.exit}"
+        }
+      },
+      "travel": {
+        "panel": {
+          "$type": "dimension",
+          "value": "{primitive.distance.panel}"
+        },
+        "floating": {
+          "$type": "dimension",
+          "value": "{primitive.distance.floating}"
+        },
+        "content": {
+          "$type": "dimension",
+          "value": "{primitive.distance.content}"
+        },
+        "exit": {
+          "$type": "dimension",
+          "value": "{primitive.distance.exit}"
+        },
+        "depth": {
+          "$type": "dimension",
+          "value": "{primitive.distance.depth}"
+        },
+        "feather": {
+          "$type": "dimension",
+          "value": "{primitive.distance.feather}"
+        },
+        "max": {
+          "$type": "dimension",
+          "value": "{primitive.distance.maxTravel}"
+        }
+      }
+    },
+    "typography": {
+      "family": {
+        "$type": "fontFamily",
+        "value": "Manrope"
+      },
+      "readingSize": {
+        "$type": "dimension",
+        "value": 16,
+        "unit": "pt"
+      },
+      "readingLeading": {
+        "$type": "dimension",
+        "value": 25.6,
+        "unit": "pt"
+      },
+      "scale": {
+        "display": {
+          "ratio": {
+            "$type": "number",
+            "value": 2,
+            "$description": "display: multiple of the reading size"
+          },
+          "leading": {
+            "$type": "number",
+            "value": 1.1,
+            "$description": "display: line height as a multiple of its own size"
+          },
+          "tracking": {
+            "$type": "dimension",
+            "value": "-0.055em",
+            "$description": "display: letter spacing"
+          }
+        },
+        "title": {
+          "ratio": {
+            "$type": "number",
+            "value": 1.5,
+            "$description": "title: multiple of the reading size"
+          },
+          "leading": {
+            "$type": "number",
+            "value": 1.2,
+            "$description": "title: line height as a multiple of its own size"
+          },
+          "tracking": {
+            "$type": "dimension",
+            "value": "-0.04em",
+            "$description": "title: letter spacing"
+          }
+        },
+        "heading": {
+          "ratio": {
+            "$type": "number",
+            "value": 1.25,
+            "$description": "heading: multiple of the reading size"
+          },
+          "leading": {
+            "$type": "number",
+            "value": 1.3,
+            "$description": "heading: line height as a multiple of its own size"
+          },
+          "tracking": {
+            "$type": "dimension",
+            "value": "-0.03em",
+            "$description": "heading: letter spacing"
+          }
+        },
+        "subheading": {
+          "ratio": {
+            "$type": "number",
+            "value": 1.0625,
+            "$description": "subheading: multiple of the reading size"
+          },
+          "leading": {
+            "$type": "number",
+            "value": 1.45,
+            "$description": "subheading: line height as a multiple of its own size"
+          },
+          "tracking": {
+            "$type": "dimension",
+            "value": "-0.01em",
+            "$description": "subheading: letter spacing"
+          }
+        },
+        "body": {
+          "ratio": {
+            "$type": "number",
+            "value": 1,
+            "$description": "body: multiple of the reading size"
+          },
+          "leading": {
+            "$type": "number",
+            "value": 1.6,
+            "$description": "body: line height as a multiple of its own size"
+          },
+          "tracking": {
+            "$type": "dimension",
+            "value": "0",
+            "$description": "body: letter spacing"
+          }
+        },
+        "caption": {
+          "ratio": {
+            "$type": "number",
+            "value": 0.8125,
+            "$description": "caption: multiple of the reading size"
+          },
+          "leading": {
+            "$type": "number",
+            "value": 1.45,
+            "$description": "caption: line height as a multiple of its own size"
+          },
+          "tracking": {
+            "$type": "dimension",
+            "value": "0",
+            "$description": "caption: letter spacing"
+          }
+        }
+      }
+    },
+    "spacing": {
+      "2xs": {
+        "$type": "dimension",
+        "value": 4,
+        "unit": "pt",
+        "$description": "Spacing step 2xs"
+      },
+      "xs": {
+        "$type": "dimension",
+        "value": 8,
+        "unit": "pt",
+        "$description": "Spacing step xs"
+      },
+      "sm": {
+        "$type": "dimension",
+        "value": 12,
+        "unit": "pt",
+        "$description": "Spacing step sm"
+      },
+      "md": {
+        "$type": "dimension",
+        "value": 16,
+        "unit": "pt",
+        "$description": "Spacing step md"
+      },
+      "lg": {
+        "$type": "dimension",
+        "value": 24,
+        "unit": "pt",
+        "$description": "Spacing step lg"
+      },
+      "xl": {
+        "$type": "dimension",
+        "value": 32,
+        "unit": "pt",
+        "$description": "Spacing step xl"
+      },
+      "2xl": {
+        "$type": "dimension",
+        "value": 48,
+        "unit": "pt",
+        "$description": "Spacing step 2xl"
+      }
+    },
+    "breakpoint": {
+      "sm": {
+        "$type": "dimension",
+        "value": 600,
+        "unit": "pt",
+        "$description": "Viewport width at which the sm layout begins"
+      },
+      "md": {
+        "$type": "dimension",
+        "value": 850,
+        "unit": "pt",
+        "$description": "Viewport width at which the md layout begins"
+      },
+      "lg": {
+        "$type": "dimension",
+        "value": 1150,
+        "unit": "pt",
+        "$description": "Viewport width at which the lg layout begins"
+      },
+      "xl": {
+        "$type": "dimension",
+        "value": 1500,
+        "unit": "pt",
+        "$description": "Viewport width at which the xl layout begins"
+      }
+    },
+    "shape": {
+      "contentRadius": {
+        "$type": "dimension",
+        "value": 28,
+        "unit": "pt",
+        "$description": "Default content radius; adjustable 14-28px"
+      }
+    },
+    "range": {
+      "atmosphere": {
+        "$type": "number",
+        "value": 90,
+        "$description": "Default 90; valid range 15-90",
+        "$extensions": {
+          "digital.meridian.prismata": {
+            "minimum": 15,
+            "maximum": 90
+          }
+        }
+      },
+      "translucency": {
+        "$type": "number",
+        "value": 35,
+        "$description": "Default 35; valid range 35-85",
+        "$extensions": {
+          "digital.meridian.prismata": {
+            "minimum": 35,
+            "maximum": 85
+          }
+        }
+      },
+      "elevation": {
+        "$type": "number",
+        "value": 125,
+        "$description": "Default 125; valid range 60-150",
+        "$extensions": {
+          "digital.meridian.prismata": {
+            "minimum": 60,
+            "maximum": 150
+          }
+        }
+      },
+      "radius": {
+        "$type": "number",
+        "value": 28,
+        "$description": "Default 28; valid range 14-28",
+        "$extensions": {
+          "digital.meridian.prismata": {
+            "minimum": 14,
+            "maximum": 28
+          }
+        }
+      },
+      "motionSpeed": {
+        "$type": "number",
+        "value": 1,
+        "$description": "Default 1; valid range 0.25-2",
+        "$extensions": {
+          "digital.meridian.prismata": {
+            "minimum": 0.25,
+            "maximum": 2
+          }
+        }
+      }
+    },
+    "default": {
+      "palette": {
+        "$type": "string",
+        "value": "prism"
+      },
+      "mode": {
+        "$type": "string",
+        "value": "light"
+      },
+      "density": {
+        "$type": "string",
+        "value": "comfortable"
+      },
+      "font": {
+        "$type": "string",
+        "value": "manrope"
+      },
+      "reduced": {
+        "$type": "boolean",
+        "value": false
+      },
+      "reduceMotion": {
+        "$type": "boolean",
+        "value": false
+      }
+    }
+  },
+  "component": {
+    "action": {
+      "radius": {
+        "$type": "dimension",
+        "value": 999,
+        "unit": "pt",
+        "$description": "Action controls are pill-shaped, independent of the content radius"
+      },
+      "minTarget": {
+        "$type": "dimension",
+        "value": 48,
+        "unit": "pt",
+        "$description": "Minimum interactive target. Above the 44px floor Prismata specifies, which this must never fall below."
+      },
+      "paddingBlock": {
+        "$type": "dimension",
+        "value": 15,
+        "unit": "pt",
+        "$description": "Action control block padding"
+      },
+      "paddingInline": {
+        "$type": "dimension",
+        "value": 24,
+        "unit": "pt",
+        "$description": "Action control inline padding"
+      },
+      "gap": {
+        "$type": "dimension",
+        "value": 9,
+        "unit": "pt",
+        "$description": "Gap between an action's icon and its label"
+      },
+      "disabledOpacity": {
+        "$type": "number",
+        "value": 0.55,
+        "$description": "Opacity of a disabled control"
+      }
+    },
+    "scrollbar": {
+      "width": {
+        "$type": "dimension",
+        "value": 10,
+        "unit": "pt",
+        "$description": "Scrollbar track width"
+      },
+      "thumbMinLength": {
+        "$type": "dimension",
+        "value": 32,
+        "unit": "pt",
+        "$description": "Shortest a thumb may become, so a very long surface stays draggable"
+      },
+      "inset": {
+        "$type": "dimension",
+        "value": 2,
+        "unit": "pt",
+        "$description": "Gap between the thumb and the track edge"
+      }
+    },
+    "scrollArea": {
+      "fadeDepth": {
+        "$type": "dimension",
+        "value": 24,
+        "unit": "pt",
+        "$description": "Depth of the scroll area edge fade, and the scroll padding that keeps focus clear of it"
+      }
+    },
+    "layout": {
+      "containerMax": {
+        "$type": "dimension",
+        "value": 1536,
+        "unit": "pt",
+        "$description": "Widest the page shell becomes"
+      },
+      "readingMax": {
+        "$type": "dimension",
+        "value": 920,
+        "unit": "pt",
+        "$description": "Widest a column of prose becomes, so a line stays a comfortable length"
+      },
+      "gutterCompact": {
+        "$type": "dimension",
+        "value": 18,
+        "unit": "pt",
+        "$description": "Shell gutter below the sm breakpoint"
+      },
+      "gutterBase": {
+        "$type": "dimension",
+        "value": 26,
+        "unit": "pt",
+        "$description": "Shell gutter between the sm and lg breakpoints"
+      },
+      "gutterWide": {
+        "$type": "dimension",
+        "value": 44,
+        "unit": "pt",
+        "$description": "Shell gutter at the lg breakpoint and above"
+      },
+      "minCellWidth": {
+        "$type": "dimension",
+        "value": 240,
+        "unit": "pt",
+        "$description": "Narrowest an auto-flowing grid cell becomes before the grid drops a column"
+      },
+      "sidebarWidth": {
+        "$type": "dimension",
+        "value": 280,
+        "unit": "pt",
+        "$description": "Default width of a shell's supporting panel: a two-word label plus an icon at comfortable density"
+      }
+    },
+    "icon": {
+      "size": {
+        "$type": "dimension",
+        "value": 20,
+        "unit": "pt",
+        "$description": "An icon in running content or beside a label"
+      },
+      "action": {
+        "$type": "dimension",
+        "value": 24,
+        "unit": "pt",
+        "$description": "The single icon inside an icon button"
+      }
+    },
+    "choice": {
+      "boxSize": {
+        "$type": "dimension",
+        "value": 26,
+        "unit": "pt",
+        "$description": "A checkbox box or a radio circle"
+      },
+      "boxRadius": {
+        "$type": "dimension",
+        "value": 9,
+        "unit": "pt",
+        "$description": "The checkbox box corner; a radio is a circle"
+      }
+    },
+    "switch": {
+      "trackWidth": {
+        "$type": "dimension",
+        "value": 44,
+        "unit": "pt",
+        "$description": "Switch track width"
+      },
+      "trackHeight": {
+        "$type": "dimension",
+        "value": 28,
+        "unit": "pt",
+        "$description": "Switch track height"
+      }
+    },
+    "slider": {
+      "trackHeight": {
+        "$type": "dimension",
+        "value": 8,
+        "unit": "pt",
+        "$description": "Slider track thickness"
+      },
+      "thumbSize": {
+        "$type": "dimension",
+        "value": 26,
+        "unit": "pt",
+        "$description": "Slider thumb, padded to the target floor"
+      }
+    },
+    "chip": {
+      "height": {
+        "$type": "dimension",
+        "value": 32,
+        "unit": "pt",
+        "$description": "A compact chip, inside a 44px target"
+      }
+    },
+    "overlayArrow": {
+      "size": {
+        "$type": "dimension",
+        "value": 14,
+        "unit": "pt",
+        "$description": "The side of the rotated square that points at an overlay's trigger"
+      },
+      "radius": {
+        "$type": "dimension",
+        "value": 3,
+        "unit": "pt",
+        "$description": "The arrow's tip radius, so a pointer is not a needle"
+      }
+    },
+    "overlay": {
+      "maxWidth": {
+        "$type": "dimension",
+        "value": 480,
+        "unit": "pt",
+        "$description": "How wide an anchored popover may grow before it stops being anchored to anything"
+      },
+      "tooltipMaxWidth": {
+        "$type": "dimension",
+        "value": 352,
+        "unit": "pt",
+        "$description": "About sixty characters: a tooltip longer than this is documentation"
+      },
+      "tooltipRadius": {
+        "$type": "dimension",
+        "value": 18,
+        "unit": "pt",
+        "$description": "A tooltip's corner radius. Smaller than the content radius the other overlays share, because a tooltip is a compact panel of one or two lines."
+      }
+    },
+    "field": {
+      "wellInset": {
+        "$type": "dimension",
+        "value": 7,
+        "unit": "pt",
+        "$description": "How much tighter a well's radius is than the shell containing it"
+      }
+    },
+    "card": {
+      "radius": {
+        "$type": "dimension",
+        "value": "{semantic.shape.contentRadius}",
+        "$description": "Card-shaped buttons keep the content radius so artwork is not clipped"
+      }
+    },
+    "focus": {
+      "coreWidth": {
+        "$type": "dimension",
+        "value": 2,
+        "unit": "pt",
+        "$description": "Crisp focus core, never blurred"
+      },
+      "coreOffset": {
+        "$type": "dimension",
+        "value": 3,
+        "unit": "pt"
+      }
+    },
+    "indicator": {
+      "size": {
+        "$type": "dimension",
+        "value": 20,
+        "unit": "pt",
+        "$description": "Circular state badge"
+      },
+      "fieldSize": {
+        "$type": "dimension",
+        "value": 24,
+        "unit": "pt"
+      },
+      "lineWidth": {
+        "$type": "dimension",
+        "value": 3,
+        "unit": "pt",
+        "$description": "A line that marks: a drop target's rule, a selected swatch's ring, a quotation's leading rule"
+      }
+    },
+    "anchor": {
+      "underlineOffset": {
+        "$type": "dimension",
+        "value": 4,
+        "unit": "pt",
+        "$description": "How far a link's underline sits below the baseline, so a descender is not struck through"
+      }
+    },
+    "tree": {
+      "indentStep": {
+        "$type": "dimension",
+        "value": 20,
+        "unit": "pt",
+        "$description": "How far one level of a tree is indented from its parent"
+      }
+    },
+    "haze": {
+      "inset": {
+        "$type": "dimension",
+        "value": 8,
+        "unit": "pt",
+        "$description": "How far a Resin surface holds its Haze content fill back from its own rim, so the glass edge still reads while the label sits on a stable ground. The fill is feathered and therefore lives on an isolated layer behind the content; feathering an element that contains text blurs the text. A Resin strip uses the same inset and its pills carry no material of their own."
+      }
+    },
+    "chart": {
+      "seriesCount": {
+        "$type": "number",
+        "value": 6,
+        "$description": "How many categorical series the palette can tell apart by colour. A seventh series repeats the first colour and must differ by another channel, such as a dash pattern, a fill pattern or a marker shape. Six hues is where perceptual separation runs out, and charts often need more."
+      },
+      "seriesLightness": {
+        "light": {
+          "$type": "number",
+          "value": 0.55,
+          "$description": "OKLab lightness every light-mode series colour is drawn at. One lightness for all six is what makes them read as one family rather than a ramp: a categorical scale must not imply an order it does not have."
+        },
+        "dark": {
+          "$type": "number",
+          "value": 0.72,
+          "$description": "The same, for dark mode. Higher than light, because the ground is dark and a mark must be lighter than it, but not as high as the ground allows. At 0.80 sRGB can no longer hold the chroma at the violet and blue hues, the colours there go pale, and the first series of a violet palette lands on the same colour as the palette's own action colour, which is a data mark that reads as a button."
+        }
+      },
+      "seriesChroma": {
+        "$type": "number",
+        "value": 0.18,
+        "$description": "OKLab chroma asked for at each series hue, reduced per hue only where sRGB cannot hold it. Asking for one chroma and clipping is what keeps the six equally saturated to the eye."
+      },
+      "seriesHueOffset": {
+        "$type": "number",
+        "value": 30,
+        "$description": "Degrees the ring of series hues is turned from the palette's own seed hue. Half a step, so the palette hue falls exactly between the first and last series rather than on the first. The ring is centred on the palette rather than started from it for one reason: a series colour sitting on the seed hue at the lightness these are drawn at is the palette's action colour, and a data mark that is the colour of every button on the page is a data mark people try to press."
+      },
+      "seriesContrast": {
+        "$type": "number",
+        "value": 3,
+        "$description": "The floor every series colour clears against both the surface and the canvas of its mode. A data mark is a graphical object carrying information, so WCAG 1.4.11 applies to it and 3:1 is the bar. Where a hue cannot reach the floor at the stated lightness, its lightness moves until it does. The floor is fixed, and the family resemblance gives way."
+      },
+      "stroke": {
+        "$type": "dimension",
+        "value": 2,
+        "unit": "pt",
+        "$description": "Line and edge weight for a data mark: a chart line, a polygon edge, a candle wick."
+      },
+      "hairline": {
+        "$type": "dimension",
+        "value": 1,
+        "unit": "pt",
+        "$description": "The separation a chart draws in the surface colour rather than in ink, between pie segments, heatmap cells, treemap rectangles and map regions. It is a gap that shows the ground through."
+      },
+      "pointMin": {
+        "$type": "dimension",
+        "value": 6,
+        "unit": "pt",
+        "$description": "Smallest drawn point diameter. Points are sized on a scale between this and pointMax; the hit area is the action minimum regardless, so a 6px point is still a 44px target."
+      },
+      "pointMax": {
+        "$type": "dimension",
+        "value": 18,
+        "unit": "pt",
+        "$description": "Largest drawn point diameter."
+      },
+      "barRadius": {
+        "$type": "dimension",
+        "value": 4,
+        "unit": "pt",
+        "$description": "Radius on the value end of a bar only. The base end stays square because it sits on the axis, and rounding it would lift the bar off the line it is measured from."
+      },
+      "cellGap": {
+        "$type": "dimension",
+        "value": 2,
+        "unit": "pt",
+        "$description": "Gap between the square cells of a heatmap or calendar heatmap."
+      },
+      "ringThickness": {
+        "$type": "number",
+        "value": 0.32,
+        "$description": "A donut's ring thickness as a proportion of its outer radius. Declared rather than chosen per chart so a donut is recognisably the same object at every size."
+      },
+      "fillOpacity": {
+        "$type": "number",
+        "value": 0.25,
+        "$description": "Opacity of a fill whose job is to show extent without hiding what is behind it, such as the region under a line or the inside of a radar polygon. Low enough that two overlapping series are still two, and that the gridlines a reader measures against are still legible through both."
+      },
+      "linkOpacity": {
+        "$type": "number",
+        "value": 0.45,
+        "$description": "Opacity of a flow between two nodes. Higher than a fill because a link is the mark rather than its backing, and low enough that a crossing reads as two links rather than as a third shape."
+      },
+      "intensitySteps": {
+        "$type": "number",
+        "value": 5,
+        "$description": "How many buckets an intensity scale has, for a heatmap cell or a calendar day. Five, because a reader comparing cells is matching them to a key rather than reading a gradient, and a key with more entries than a hand has fingers is a key nobody uses."
+      },
+      "gaugeSweep": {
+        "$type": "number",
+        "value": 270,
+        "$description": "Degrees an arc gauge sweeps, centred on the bottom. Not a full circle, because a full circle has no ends and a gauge is a value between two of them; not a half, because three quarters gives the same travel half the diameter would and leaves the centre square for the value."
+      }
+    },
+    "progress": {
+      "ringStroke": {
+        "$type": "dimension",
+        "value": 8,
+        "unit": "pt",
+        "$description": "Stroke of a circular progress ring, and of the gauge arc that the catalogue says matches it. One value so the two cannot drift: a gauge is a progress ring that has been told what it is measuring."
+      }
+    }
+  },
+  "$deprecated": {
+    "removedIn": "3.0.0",
+    "reason": "Superseded by the named material vocabulary. Two names for one concept is a documentation and tooling problem that multiplies across platform libraries.",
+    "tokens": {
+      "--pr-acrylic-fill": "--pr-frost-fill",
+      "--pr-acrylic-blur": "--pr-frost-blur",
+      "--pr-acrylic-saturation": "--pr-frost-saturation",
+      "--pr-glass-fill": "--pr-resin-fill",
+      "--pr-glass-blur": "--pr-resin-blur",
+      "--pr-glass-saturation": "--pr-resin-saturation",
+      "--pr-mica-inactive": "--pr-plastic-inactive",
+      "--pr-content-fill": "--pr-haze-fill",
+      "--pr-content-feather": "--pr-haze-feather",
+      "--pr-label-fill": "--pr-stone-fill"
+    },
+    "classes": {
+      ".pr-acrylic": ".pr-frost",
+      ".pr-glass": ".pr-resin"
+    }
+  }
+}

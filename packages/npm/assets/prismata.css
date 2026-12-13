@@ -734,9 +734,8 @@ span.pr-field-shell::after {
  * content fill the primary color."
  *
  * The fill is `--pr-primary` itself and the ink is `--pr-on-primary`: the
- * palette's own tested pair, which `validate-tokens` holds across all six
- * palettes and both modes. Measured against the rendered composite it is 4.74 to
- * 10.31, tightest on Ion in light mode.
+ * palette's own tested pair, which `validate-tokens` holds across all eight
+ * palettes and both modes: 4.60 to 15.91, tightest on Harbor in light mode.
  *
  * Two other placements do not carry the colour. A `background:var(--pr-primary)`
  * on `.pr-button` in the reset layer is outranked by the Resin control rule in
@@ -772,10 +771,9 @@ span.pr-field-shell::after {
  *
  * Restored in 3.1 by Meridian's ruling of 28 November 2026, after it was
  * withdrawn on 22 September 2026 because no palette defined the colour it was
- * named after. Every authored palette now carries a tested pair from its
- * companion (`--pr-secondary` with `--pr-on-secondary`, derived against the
- * palette's own grounds by `tools/derive-secondary.cjs`), and every generated
- * palette always has. It is built the way the primary is: an opaque fill in the
+ * named after. Every authored palette carries a tested pair
+ * (`--pr-secondary` with `--pr-on-secondary`), as the Sketch baseline draws it,
+ * and every generated palette always has. It is built the way the primary is: an opaque fill in the
  * pair's own colour, the Resin rim unchanged.
  *
  * It is not a second primary. A view still has one primary action; secondary
@@ -802,8 +800,8 @@ span.pr-field-shell::after {
  * The pad is what makes a label's contrast independent of whatever is behind
  * the control. Without it the label reads against the Resin fill and therefore
  * against the backdrop. On Prismata's own foundation the margin is wide:
- * measured across all six palettes and both modes, `--pr-text` over the Resin
- * fill over canvas, surface, surface-alt and foundation is 10.88 to 18.28. A
+ * measured across all eight palettes and both modes, `--pr-text` over the Resin
+ * fill over canvas, surface, surface-alt and foundation is 9.79 or better. A
  * quiet button placed over artwork has no protected ground, and that is the one
  * composition to avoid.
  */
@@ -2639,7 +2637,7 @@ dialog.pr-dialog:has(> .pr-dialog-body):not([open]) {
 }
 /* A highlighted word that is then selected takes the action pair, primary
    with on-primary ink, which the resolver holds at 4.5:1 in every palette.
-   The 28% tint over the primary-soft highlight fell to 3.74:1 in Harbor
+   The 28% tint over the primary-soft highlight falls to 3.68:1 in dark Graphite
    (D-39). Forced colours below still draws every selection in Highlight. */
 .pr-editor :where(mark)::selection,
 .pr-editor :where(mark) ::selection {

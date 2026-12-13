@@ -6,7 +6,7 @@ Prismata separates expressive identity from functional meaning. The bolder palet
 
 WCAG does not reserve particular hues for errors, success, warnings, or information. Its use-of-color requirement addresses conveying meaning through color alone. Prismata instead treats separation as a system architecture choice: brand tokens may vary by product, while functional status tokens remain stable and have visible text and symbols. [W3C: Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html).
 
-Prism, Fuchsia and Amethyst emphasize violet/magenta away from conventional traffic-light statuses. Cobalt and Ion provide blue/cyan alternatives. They are brand identities, not success or information indicators. The information status uses an independent neutral slate pair to avoid inheriting a product’s primary brand color.
+The eight palettes are brand identities, not success or information indicators. Ember's copper sits between danger and attention, and Ion's green between attention and success, so a status always carries its own text and symbol. Graphite has no hue, and Fog is a quiet slate. The four status colors are one set, the same in every palette: green for success, yellow for attention, red for danger and blue for information.
 
 ## Product palettes
 
@@ -14,15 +14,17 @@ Prism, Fuchsia and Amethyst emphasize violet/magenta away from conventional traf
 
 | Identity | Seed | Companion | Glow |
 |---|---|---|---|
-| Prism | `#7338EF` | `#EF48C6` | `#52BDF3` |
-| Fuchsia | `#C01993` | `#7C4DFF` | `#FF96DA` |
-| Cobalt | `#2758E8` | `#6D47F2` | `#48C6F0` |
-| Ion | `#007E97` | `#3D45E5` | `#36DCD1` |
-| Amethyst | `#8430C6` | `#CE49B2` | `#9198FF` |
-| Harbor | `#4669B2` | `#8970B5` | `#72C4DF` |
+| Prism | `#7C4FD8` | `#A839DE` | `#76C9F6` |
+| Fuchsia | `#C22879` | `#C91FAE` | `#C1B2F6` |
+| Ember | `#AA5915` | `#CA4C10` | `#F79FC3` |
+| Ion | `#568018` | `#7A8210` | `#F7A976` |
+| Harbor | `#19846D` | `#108C89` | `#9DD163` |
+| Cobalt | `#187BA7` | `#1188A0` | `#49D9B7` |
+| Graphite | `#222222` | `#4D4D4D` | `#BEBEBE` |
+| Fog | `#5D777A` | `#8B7472` | `#B3C3B2` |
 <!-- /generated:palettes -->
 
-The seed is not automatically a text color. The canonical [token JSON](../tokens/prismata.json) defines paired light/dark values. The bold palette entries are authored sRGB mixtures; they do not use or claim conformity to Material’s tonal generator. Harbor retains mapped values from the original generated palette.
+The seed is not automatically a text color. The canonical [token JSON](../tokens/prismata.json) defines paired light/dark values. All eight are drawn by one rule in Prismata's Sketch baseline and stored as values. They do not use or claim conformity to Material’s tonal generator.
 
 ## Token layers
 
@@ -44,25 +46,20 @@ Each palette defines two action pairs:
 The resolver publishes them as `--pr-secondary`, `--pr-on-secondary`,
 `--pr-secondary-soft` and `--pr-on-secondary-soft`.
 
-**Where it comes from.** The secondary pair is the palette's companion given
-tested tones. Promoting the companion as it stands was never possible: as a solid
-reading fill it failed the 4.5 floor in a third of the palette-and-mode
-combinations. Prism dark, for example, measured 3.27 against white and 3.00
-against the text ink. So the companion is not used directly:
-- Each pair is fitted to the palette's own approved canvas, surface and
-  surfaceAlt by the function the palette generator uses (`actionRoles` in
-  `core/palette`). `tools/derive-secondary.cjs` writes the result into the token
-  source.
-- The fill moves only as far as its ink needs; no ground moves.
-- Its chroma is capped at the primary's in the same mode. So the secondary keeps
-  the companion's hue but is never more saturated, and never louder, than the
-  primary. Without the cap, Prism dark's secondary was a full-chroma pink beside
-  a pastel violet primary. Generated palettes follow the same rule.
+**Where it comes from.** In the eight authored palettes it is drawn in the Sketch
+baseline and stored as a value:
+- In the six palettes with a strong hue it is a kindred colour, up to 18° from
+  the primary and leaning away from the nearest status colour. Graphite's is a grey,
+  and Fog's is warm against its cool primary.
+- The two can sit close together. In light mode Harbor's are 0.036 apart in OKLab,
+  so tell the two actions apart by their labels and their place.
 - The same floors as the primary pair apply: 4.5:1 for each ink on its fill, and
-  3:1 for the fill against the surface.
-- A contract test holds every authored palette to the derivation.
-- That test also requires each secondary fill to sit at least 0.08 from the
-  primary in OKLab, so it is never a second primary under another name.
+  3:1 for the fill against the canvas and both surfaces.
+- `tools/check-record.mjs` holds every authored palette to the baseline.
+
+A palette generated from a brand colour still takes its secondary from the
+companion, through `actionRoles` in `core/palette`, with its chroma capped at the
+primary's.
 
 **How to use it.** Secondary marks an action of the same kind as the primary and
 lower rank. Typical uses are "Save draft" beside "Publish", or a second
@@ -73,9 +70,9 @@ destination in an empty state.
 - Emphasis is still opt-in. A plain `.pr-button` stays the neutral Resin control,
   and most buttons should be that.
 
-**The soft forms sit close together in some palettes.** A soft container is low
-in chroma, so two hues near each other converge there. Cobalt light's
-`secondarySoft` is 0.014 from its `primarySoft` in OKLab. Distinguish secondary
+**The soft forms sit close together.** A soft container is low in chroma, so two
+hues near each other converge there. `secondarySoft` is 0.058 to 0.090 from
+`primarySoft` in OKLab. Distinguish secondary
 with its fill or with its label, never with the soft tone alone.
 
 **History.** A `.secondary` button existed until 22 September 2026 and was
@@ -100,11 +97,13 @@ only: a bar, a line, a segment, a cell. It is never ink, an action fill, a
 surface or a state. It has no tested foreground, because nothing is ever set on
 top of it. The companion lacks that property and cannot be given it by renaming.
 
-They are derived in `tools/build-tokens.cjs` and not picked by hand, because
-what has to be true of seventy-two colours is a measurement. Take the palette's
-seed hue, turn half a step off it, step six times around the hue circle, and draw
-all six at one OKLab lightness (0.55 light, 0.72 dark) and one chroma (0.18).
-Then:
+They are worked out by a rule and not picked by hand, because what has to be true
+of them is a measurement. The result is stored in the baseline's record. Take the
+palette's hue, turn half a step off it, step six times around the hue circle, and
+draw all six at one OKLab lightness (0.55 light, 0.72 dark) and one chroma (0.18,
+less where sRGB cannot hold it). The six palettes with a strong hue share one set
+of six colours; Ion's starts at a different one. Graphite and Fog share a second
+set. Then:
 
 - Every one clears 3:1 against both the surface and the canvas of its mode. A
   data mark is a graphical object carrying information, so WCAG 1.4.11 applies.
@@ -118,7 +117,7 @@ Then:
   the seed hue at these lightnesses is the palette's action colour, and people
   try to press a data mark that has the colour of every button on the page.
 
-All four are asserted in `tests/core-contracts.cjs` for all twelve
+All four are asserted in `tests/core-contracts.cjs` for all sixteen
 palette-and-mode combinations.
 
 Beside the series scale, Prismata 2.1.0 publishes an **intensity ramp**:
@@ -128,9 +127,7 @@ a mark, because the value is written on it, so the floor that applies is the tex
 one, 4.5:1, and it applies to every step. The ink changes partway along the ramp
 in some palettes, as a ramp spanning light to dark has to. The construction
 guarantees that no step falls in the gap where neither of a mode's inks reaches
-the floor. It is a search and not a constant because of Harbor: its body ink is a
-soft grey rather than a near-black, and a ramp built for the other five would be
-unreadable in Harbor.
+the floor.
 
 Hue separation runs out at six, and a chart may have more series. **A seventh
 series repeats the first colour and must differ by another channel**: a dash
@@ -146,10 +143,10 @@ CSS variables use the `--pr-` namespace and kebab-case names. Source JSON uses c
 
 | Meaning | Light ink / surface | Dark ink / surface | Required visible cue |
 |---|---|---|---|
-| Success | `#175D38` / `#E5F4EA` | `#9BE2B3` / `#173525` | Check plus context-specific wording |
-| Attention | `#714B00` / `#FFF0CD` | `#FFDA8A` / `#3D2D0E` | Triangle plus issue/action wording |
-| Danger | `#941D36` / `#FFE8EC` | `#FFB2C0` / `#481C29` | Exclamation plus explicit consequence |
-| Information | `#334155` / `#E8EDF4` | `#D2DCEC` / `#263244` | Information symbol plus explanation |
+| Success | `#046E38` / `#BCF0D0` | `#80F0A8` / `#084E2A` | Check plus context-specific wording |
+| Attention | `#6E4800` / `#FFDE6E` | `#FFD65C` / `#5C4200` | Triangle plus issue/action wording |
+| Danger | `#B01226` / `#FFD0D0` | `#FFA0A0` / `#6E0E1C` | Exclamation plus explicit consequence |
+| Information | `#0852BA` / `#C8DEFF` | `#96C4FF` / `#0C3476` | Information symbol plus explanation |
 
 Use context-specific phrases rather than “red item” or “green action.” Keep errors near the affected input and programmatically associated with it. Never reuse danger styling as ordinary brand decoration inside a status-heavy task.
 
@@ -161,13 +158,13 @@ Contrast calculations use sRGB relative luminance. Normal text pairs target at l
 
 ## Adding a company or product palette
 
-Add a complete entry under `palettes` in the canonical JSON, including both modes. Use brand seeds for identity, then define readable semantic pairs, independent functional states and tested gradients. Run the token validation and inspect full tasks, not just swatches. Do not modify the immutable source copies in `reference/` to disguise a new palette as approved.
+Add a complete entry under `primitive.palette` in `baseline/record/values.json`, in Prismata's repository, including both modes. Use brand seeds for identity, then define readable semantic pairs, independent functional states and tested gradients. Run the token validation and inspect full tasks, not just swatches. Do not modify the immutable source copies in `reference/` to disguise a new palette as approved.
 
 The playground's controls offer the curated presets. Arbitrary brand colours go through the generator below, which does the paired-token generation and composite validation an unrestricted picker would need.
 
 ## Generated palettes (3.1)
 
-The six palettes above are authored. A product can also bring its own brand:
+The eight palettes above are authored. A product can also bring its own brand:
 `generatePalette({ seed, companion?, glow?, tint? })` from
 `@prismata/core/core/palette` returns a complete palette in the same shape, for
 both modes, and the resolver and every platform library accept it wherever a
@@ -179,7 +176,7 @@ the role's pair clears its floor. Text clears 7:1 on every ground and 4.5:1 on
 the Haze reading fill composited over black and white; muted text, action inks
 and chart inks clear 4.5:1; outlines, action fills and chart series clear 3:1
 against every ground. `checkPalette` reports every pair, and the generator throws
-rather than return a palette that fails one. The same checks pass for all six
+rather than return a palette that fails one. The same checks pass for all eight
 authored palettes, and the contract tests generate 400 palettes from random
 brands on every run.
 
@@ -191,8 +188,7 @@ neutral whatever `tint` asks for.
 
 **A generated palette has a secondary action pair:** `secondary`, `onSecondary`,
 `secondarySoft` and `onSecondarySoft`, from the companion. The authored palettes
-carry one too, derived by the same function against their own grounds (see "The
-secondary colour").
+carry one too, as drawn in the baseline (see "The secondary colour").
 
 `tint` (0 to 1, default 0.35) sets how far the canvas and surfaces lean towards
 the brand: 0 is Prismata's neutral white and charcoal, 1 a clearly coloured
@@ -222,7 +218,7 @@ identity is expressed in the primary, and status colours are not used to express
 <span class="pr-status" data-status="info"><span aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../assets/icons.svg#info"/></svg></span>Scheduled</span>
 </div>
 
-These render identically under all six palettes. Switch palettes in the
+These render identically under all eight palettes. Switch palettes in the
 [Playground](../playground.html) to see that they do not change.
 
 Status colours still respond to mode, because a red that is legible on a light canvas

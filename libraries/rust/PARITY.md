@@ -125,7 +125,7 @@ weighs them. Don't add them in the library alone.
 The library ships its own evidence, captured on real machines:
 - Windows 11 and Windows 10.
 - GNOME and KDE Plasma, on Wayland and X11.
-- Every component across the six palettes, both modes, both densities, full and
+- Every component across the eight palettes, both modes, both densities, full and
   reduced effects, and both text directions.
 - Screen-reader passes with Narrator, NVDA and Orca.
 - Captures at 100%, 150% and 200% scaling.

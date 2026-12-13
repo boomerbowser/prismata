@@ -51,7 +51,7 @@ Plastic, Frost and Resin are based on and inspired by their respective platform 
 | Plastic | Opaque canvas with bounded product-color gradients; no backdrop blur | Root scene/window; one contextual foundation |
 | Haze | 80% content fill, 1.95px feathered perimeter and shallow paired shadows; crisp foreground | Reading, structured lists, forms, messages, consequential decisions |
 | Frost | Default 45% surface tint (35% base), 40px blur, 125% saturation, grain opacity .045 | Intermediate task frames, transient panels and overlays, with Haze reading/input surrounds |
-| Resin | Fixed 20% surface tint, 20px blur, 165% saturation, defined rim, strongest floating shadow | One clustered navigation or control plane |
+| Resin | Fixed 20% surface tint, 6px blur, 165% saturation, defined rim, strongest floating shadow | One clustered navigation or control plane |
 | Stone | 55% light / 60% dark fill with a 1.95px feather inside the Resin plane | Navigation labels and material comparison captions |
 | Mirage | #111525 at 38% opacity; 28px backdrop blur, 165% saturation, 88% brightness; Haze decision surface above | Blocking decisions, focus managed by the dialog |
 
@@ -73,7 +73,7 @@ these are the values that technique uses.
 |---|---|---|
 | **Plastic** | Opaque. No backdrop filter at all. | None |
 | **Frost** | 40px blur, 125% saturation | grain 0.045 |
-| **Resin** | 20px blur, 165% saturation | fixed 20% fill, both modes |
+| **Resin** | 6px blur, 165% saturation | fixed 20% fill, both modes |
 | **Haze** | 80% content fill | 1.95px feather |
 | **Stone** | 55% light / 60% dark | 1.95px feather |
 | **Mirage** | 28px blur, 165% saturation, 88% brightness | #111525 at 38%; 64% without backdrop filtering |
@@ -85,7 +85,7 @@ Haze is Prismata’s named content material, previously called Solid. Its normal
 
 The `.pr-haze`, `.pr-well`, `.pr-bubble`, `.pr-content-fill` and `.pr-dialog` primitives paint the fill on an isolated, non-interactive `::before` layer. Only that paint layer receives `filter: blur(1.95px)`; text, icons, selection, hit areas and focus outlines stay sharp and fully opaque. The broad interior remains at 80%, while the narrow perimeter feathers into its surroundings. Keep at least 12px of padding between readable content and the feathered edge, including around rounded corners. Do not clip the feather with an ancestor's overflow unless media requires the clip.
 
-Neutral and tinted message surfaces both follow this recipe. The Harbor palette uses stronger supporting ink and a deeper authored-message fill to retain contrast with the added transparency. This is separate from the palette’s solid action/status colors. Actual input controls, status badges and consequential action buttons retain explicit boundaries and their protected color pairs; their surrounding content surface uses the softened fill. Stone retains its own label-backing opacity, separate from Haze.
+Neutral and tinted message surfaces both follow this recipe. Every palette uses its own `muted` and `onPrimarySoft` inks there. Actual input controls, status badges and consequential action buttons retain explicit boundaries and their protected color pairs; their surrounding content surface uses the softened fill. Stone retains its own label-backing opacity, separate from Haze.
 
 The reference includes a content card over a Resin panel. Its appearance follows the palette and light/dark controls, and opaque fallback restores a 100% fill with no feather. Reduced-transparency preferences and forced colors also restore stable surfaces. Exported CSS and JSON include `--pr-haze-fill`, `--pr-haze-own-fill`, `--pr-haze-feather`, `--pr-haze-inset`, and the corresponding content foreground roles.
 
@@ -115,7 +115,7 @@ The reusable `.pr-plastic[data-window-active="false"]` state removes contextual 
 
 ## Frost: Acrylic inspiration and adaptation
 
-Frost adapts Acrylic’s broad backdrop diffusion; the light version has milky tint, while the dark version has charcoal tint, with background color and large shapes still visible. The shared extension increases Frost diffusion to 40px, uses 125% saturation and fine grain at .045 opacity. Resin retains its sharper rim and 20px blur. These authored web values are visual targets, not extracted Microsoft constants.
+Frost adapts Acrylic’s broad backdrop diffusion; the light version has milky tint, while the dark version has charcoal tint, with background color and large shapes still visible. The shared extension increases Frost diffusion to 40px, uses 125% saturation and fine grain at .045 opacity. Resin has a sharper rim and a 6px blur, so what is behind it shows through and the two materials are easy to tell apart. These authored web values are visual targets, not extracted Microsoft constants.
 
 The playground includes a layered, adjustable material study.
 
@@ -129,13 +129,15 @@ The text safety calculation includes the fixed 20% Resin tint, the label veil, a
 
 At 100% elevation, the reference geometry is shown below. The recommended default is 125%, which scales these shadow offsets and blur radii by 1.25:
 
-| Surface | Contact shadow | Ambient shadow | Optical contour |
+| Surface | Contact shadow | Ambient shadow | Edge lines |
 |---|---|---|---|
-| Content | 0 2px 3px | 0 7px 15px | Fine edge |
-| Supporting panel | 0 3px 5px | 0 14px 28px | Inset top highlight |
-| Floating controls | 0 4px 7px | 0 20px 40px | Top highlight and lower inset contour |
+| Content | 0 2px 3px | 0 7px 15px | None in light mode; a light upper line in dark |
+| Supporting panel | 0 3px 5px | 0 14px 28px | A light upper line |
+| Floating controls | 0 4px 7.2px | 0 12.8px 24px | A light upper line and a lower one |
 
-Shadow colors adapt to mode. The elevation control scales offsets and blur from 60% to 150%; hierarchy remains ordered. Depth is a visual relationship and sets no z-index, so products must also manage their actual overlay stack and focus order. Dark mode uses contours and tonal separation alongside shadows.
+Shadow colors adapt to mode. The elevation control scales offsets and blur from 60% to 150%; hierarchy remains ordered. Depth is a visual relationship and sets no z-index, so products must also manage their actual overlay stack and focus order. The edge lines do not scale.
+
+In dark mode a shadow in the palette's own shade would be lighter than the ground and glow beneath the surface. So the shadows there are the canvas taken 70% toward black, and the edge lines carry the palette: the upper one is its decorative light taken 25% toward white, and a floating control's lower one is its companion.
 
 ## Fallbacks
 
@@ -174,7 +176,7 @@ platform library's provider). Load `@prismata/core/fidelity` after
 | Tier | For | What changes |
 |---|---|---|
 | `baseline` | Everyone, by default | Nothing: the approved appearance |
-| `full` | Desktops with a hardware GPU, integrated included | Resin's rim lenses the backdrop with chromatic dispersion while its interior keeps the 20px blur (Chromium); a specular highlight follows the pointer over a control, on the rim in light mode and the pad in dark |
+| `full` | Desktops with a hardware GPU, integrated included | Resin's rim lenses the backdrop with chromatic dispersion while its interior keeps the 6px blur (Chromium); a specular highlight follows the pointer over a control, on the rim in light mode and the pad in dark |
 | `lite` | Devices that cannot afford live backdrop blur | Frost and free-standing Resin are painted from a frozen copy of Plastic's atmosphere, as Mica samples the wallpaper once; controls drop their blur; Mirage uses its opaque scrim; shaders do not run |
 
 `resolveFidelity({ requested, rules, signals })` chooses the tier. `auto`
@@ -268,7 +270,7 @@ A horizontal scroller needs one more declaration. Setting `overflow-x: auto` mak
 
 It clips the block axis and releases the gutter, which is the same treatment `.pr-table-scroll` gets by being excluded from the gutter rule. `verify-scroll` fails any container that scrolls across but not down while still holding a gutter, so a missing `.pr-scroll-x` is caught.
 
-Both thumbs clear 3:1 against every Prismata surface in all six palettes and both modes; the token gate asserts it. Under reduced transparency and forced colors the thumb goes solid and takes the system or outline colour.
+Both thumbs clear 3:1 against the surface in all eight palettes and both modes; the token gate asserts it. On `surfaceAlt` the Resin thumb measures 2.95 to 2.96 in light Harbor, Ion and Fog, as the Sketch baseline draws it. Under reduced transparency and forced colors the thumb goes solid and takes the system or outline colour.
 
 ### Edge fades
 
@@ -294,7 +296,7 @@ Resin is the primary background for buttons and all interaction surfaces. Its bo
 
 This same composition is required for small information displays that sit on content: labels, tags, badges and keyboard caps. Transient overlays (tooltips, toasts, menus, dropdowns, flyouts and popovers) are **Frost** (R15e). They open over content, so they are intermediate panels rather than compact controls, and their reading content sits on Haze inside them. The composition does not replace the structural Plastic → Frost → Resin hierarchy or turn every large component into Resin. Stone remains a named material with its own standalone specifications; compact UI labels choose Resin/Haze instead of an isolated Stone slab.
 
-Optical highlights remain below the Haze reading fill, including during animation. They can cross the exposed Resin perimeter without bleaching the protected label background. Contrast models check this actual ordering across all six palettes, both modes and RGB-corner backdrops.
+Optical highlights remain below the Haze reading fill, including during animation. They can cross the exposed Resin perimeter without bleaching the protected label background. Contrast models check this actual ordering across all eight palettes, both modes and RGB-corner backdrops.
 
 ### Interaction surface geometry
 
@@ -320,7 +322,7 @@ physically is. Each behaviour in this table is a rule.
 | --- | --- | --- |
 | **Plastic** | **Emits.** Carries its palette's glow over the atmosphere tint, drifting slowly. | Plastic is opaque, and an opaque material cannot bend light, so the foundation does not refract. |
 | **Frost** | **Refracts broadly.** A slow, low-amplitude wander of colour temperature across the surface. | At 40px of diffusion nothing sharp survives. Light through frosted glass carries colour and loses shape, so Frost's refraction is chromatic and formless. |
-| **Resin** | **Refracts sharply.** Dispersion concentrated at the rim, with the specular band tracking interaction. | At 20px, detail survives. Resin is the front layer and the one the user is closest to, so its optics are the most defined of the three. |
+| **Resin** | **Refracts sharply.** Dispersion concentrated at the rim, with the specular band tracking interaction. | At 6px, detail survives. Resin is the front layer and the one the user is closest to, so its optics are the most defined of the three. |
 | **Haze** | **Breathes.** Its boundary travels outward and inward. | Haze is defined by its feathered edge, so the edge is what moves. A fill that pulses in opacity leaves the edge where it is and makes it fainter. |
 | **Stone** | **Breathes, more tightly.** The same boundary motion at a shorter period. | Stone is a label backing, so its edge is smaller and closer to text. It moves less far and settles sooner. |
 | **Mirage** | **Flows.** A slow current while a dialog is open. | The scrim is the only surface with nothing above it competing for attention. |
@@ -374,7 +376,7 @@ most often.
 
 ### Why
 
-Resin is a backdrop filter: it samples what is behind it, blurs at 20px and saturates to
+Resin is a backdrop filter: it samples what is behind it, blurs at 6px and saturates to
 165%. A second Resin surface nested inside the first samples the already blurred output of
 the outer one. The result is a blur of a blur. Contrast collapses, edge definition
 disappears, and any text on the inner surface sits on a smeared field that changes as the
@@ -393,7 +395,7 @@ upper layer is made of. Softening Resin would regress the material.
 | A content area in a Resin panel | Nested `.pr-resin` | `.pr-haze` recessed into the frame |
 
 Never weaken the outer Resin to make a nested one legible. Resin's parameters are fixed
-at 20px blur, 165% saturation and a 20% fill, and they do not change to accommodate a
+at 6px blur, 165% saturation and a 20% fill, and they do not change to accommodate a
 composition that should not exist.
 
 ### How it is enforced

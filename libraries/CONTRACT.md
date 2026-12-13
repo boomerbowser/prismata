@@ -6,7 +6,7 @@ Prismata is the base. A library implements Prismata for a platform; it does not 
 
 ## 1. Consume generated tokens. Never redeclare a value.
 
-The canonical source is `packages/npm/tokens/prismata.tokens.json`, a W3C DTCG file. Generated exports for TypeScript, Swift and Kotlin are emitted from it into `packages/npm/exports/`. A library imports those. There is no Rust export yet: the Rust library for Windows and Linux needs `exports/prismata-tokens.rs` generated the same way before it can meet this requirement ([`rust/PARITY.md`](rust/PARITY.md)). A hard-coded `#7338EF`, `40px` or `1.95px` anywhere in a library is a defect, because it is a value that can no longer be changed centrally.
+The canonical source is `packages/npm/tokens/prismata.tokens.json`, a W3C DTCG file, generated from `baseline/record/values.json`. Generated exports for TypeScript, Swift and Kotlin are emitted from it into `packages/npm/exports/`. A library imports those. There is no Rust export yet: the Rust library for Windows and Linux needs `exports/prismata-tokens.rs` generated the same way before it can meet this requirement ([`rust/PARITY.md`](rust/PARITY.md)). A hard-coded `#7C4FD8`, `40px` or `1.95px` anywhere in a library is a defect, because it is a value that can no longer be changed centrally.
 
 Derived values (elevation-scaled shadows, rgba composites, scaled motion durations) are computed, not stored. Reuse the resolver's arithmetic rather than reimplementing it, because two implementations of the same formula will diverge.
 
@@ -39,7 +39,7 @@ A library that cannot wear a CSS selector reads each surface's recipe from `pack
 
 - **Plastic** (`plastic`). `fill: var(--pr-canvas)` and nothing else: no blur, rim, shadow or radius. It is the opaque foundation of a view, `#f9f6fe` in Prism light. Under `forcedColors` it becomes `Canvas` with `CanvasText`.
 - **Frost** (`frost`). `fill: var(--pr-frost-fill)`, `blur: var(--pr-frost-blur)`, `saturation: var(--pr-frost-saturation)`, `rim: 1px solid var(--pr-rim)`, `shadow: var(--pr-shadow-panel)`, `radius: calc(var(--pr-radius) + 6px)`. A panel that blurs what is behind it: 45% white at 40px and 125% in Prism light, at 34px radius. `opaque`, `reducedTransparency` and `noBackdropFilter` all replace the fill with `var(--pr-surface)` and drop the blur.
-- **Resin** (`resin`). The same fields as Frost with the Resin tokens: a 20% fill, 20px blur and 165% saturation, the float shadow, and `radius: 999px`, the pill. Its controls lose their own backdrop filter, because Resin never contains Resin.
+- **Resin** (`resin`). The same fields as Frost with the Resin tokens: a 20% fill, 6px blur and 165% saturation, the float shadow, and `radius: 999px`, the pill. Its controls lose their own backdrop filter, because Resin never contains Resin.
 - **Haze** (`haze`). `fill: transparent`, `radius: var(--pr-radius)`, and a `haze` layer: `fill: var(--pr-haze-fill)` (80% white), `feather: var(--pr-haze-feather)` (1.95px), inset `0`, radius inherited. Draw the fill on its own feathered layer behind the content. `opaque` and `reducedTransparency` make that layer `var(--pr-surface)` with no feather.
 - **Stone** (`stone`). As Haze, with `var(--pr-stone-fill)` (55% light, 60% dark) on the feathered layer. It sets no radius, and `why` says so: Stone backs a label and takes the radius of what it backs.
 - **Mirage** (`mirage`). `fill: var(--pr-mirage-fill)`, and the full filter in `extras`: `blur(var(--pr-mirage-blur)) saturate(var(--pr-mirage-saturation)) brightness(var(--pr-mirage-brightness))`, 28px, 165% and 88%. It is the scrim behind a modal. `reducedTransparency`, `forcedColors` and `noBackdropFilter` replace it with `var(--pr-mirage-fallback-fill)` and no filter.
@@ -67,7 +67,7 @@ Prismata specifies appearance. Products bring their own accessible primitives: f
 
 Prismata's verification covers the design-system package: token contrast, static integrity, motion contracts and visual comparison of the reference preview. It says nothing about a library built on it.
 
-Each library ships its own accessibility and visual-regression evidence, covering every component across the six palettes, both modes, both densities, full and reduced effects, and both text directions. Native clients require real device review; an HTML specimen is not evidence about a native renderer.
+Each library ships its own accessibility and visual-regression evidence, covering every component across the eight palettes, both modes, both densities, full and reduced effects, and both text directions. Native clients require real device review; an HTML specimen is not evidence about a native renderer.
 
 Record intentional platform compromises with actual device captures and review them. Never resolve a rendering or performance problem by silently substituting flat styling: reduce costly effects on supporting surfaces first, keeping palette, silhouette, contour, readable text and depth hierarchy.
 
@@ -273,7 +273,7 @@ Resin.
 **The thumb is ink, never the material's own surface colour.** A thumb painted in the
 material's surface, which is the literal reading of "the scrollbar belongs to the
 material", is white at 62% over a white Frost panel, contrast ratio 1.00. Both thumbs
-clear 3:1 against every Prismata surface in all six palettes and both modes.
+clear 3:1 against the surface in all eight palettes and both modes.
 
 **One mechanism per engine.** Where a platform offers both a standard scrollbar API and
 an older vendor one, a library implements exactly one of them per engine. On the web,

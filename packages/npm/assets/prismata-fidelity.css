@@ -104,7 +104,7 @@
 @layer prismata.component {
 
 /* Resin controls sit on one of the surfaces above, which in lite is already a
-   smooth field, so a 20px blur of it changes almost nothing. They keep their
+   smooth field, so Resin's 6px blur of it changes almost nothing. They keep their
    fill, rim, sheen, pad and shadow and drop only the filter. */
 :where([data-prismata-fidelity=lite]) :is(button,a.pr-button,.pr-control,.pr-field-shell,.pr-resin-haze,.pr-status),
 :where([data-prismata-fidelity=lite]) :is(.pr-choice,.pr-choice.outline),
