@@ -2723,3 +2723,20 @@ What it settles at once: the two colour changes are not made. Resin's scrollbar 
 own contrast table (`tools/palette-design.mjs`) and pass there. They missed only in core's older
 sweep, which measures the thumb on `surfaceAlt` (2.95 to 2.96 in light Harbor, Ion and Fog) and
 the text over pure yellow and white (4.14 to 4.44). No document is rebuilt.
+
+## 2026-12-13 — What a Mirage option looks like without blur (MF-1, a proposal)
+
+Meridian, in answer to "Shall I start the design for stage 2, materials and Mirage?":
+
+> Please proceed
+
+The baseline never drew the five options for a device that cannot blur, or for a person who asks for
+less transparency. MF-1 draws three ways in Sketch, in Prism, light and dark, beside the options as
+ruled: each option's own colour at 88% (recommended), the same colour solid, and today's one dark
+scrim. Every colour is from the record. Its opaque dialog follows core's other opaque surfaces and is
+not a ruled drawing.
+
+- Where: `proposals/mirage-fallbacks/` (`draw.mjs` draws it; the `.sketch` file and the pictures are
+  kept out of git).
+- Asked as P-24, in core's `proposals/2026-12-13-materials-and-mirage-questions.md`.
+- Nothing in the record or the ten documents changes until it is ruled.
