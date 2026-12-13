@@ -105,7 +105,8 @@ an overlay and for a dialog that is itself Frost. It holds even when one use ask
 ### Without blur (P-24)
 
 The baseline never drew this, so it is drawn in Sketch as a proposal, MF-1:
-`baseline/proposals/mirage-fallbacks/` (light and dark pictures in `exports/`). **Recommended: each
+`baseline/proposals/mirage-fallbacks/` (light and dark pictures in `exports/`, kept out of git as all
+the baseline's exports are). **Recommended: each
 option keeps its own colour, at 88%.**
 
 | When | Glimmer, Reverie | Oasis, Aura | Sky |
