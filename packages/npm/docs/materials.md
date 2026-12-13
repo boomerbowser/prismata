@@ -129,13 +129,15 @@ The text safety calculation includes the fixed 20% Resin tint, the label veil, a
 
 At 100% elevation, the reference geometry is shown below. The recommended default is 125%, which scales these shadow offsets and blur radii by 1.25:
 
-| Surface | Contact shadow | Ambient shadow | Optical contour |
+| Surface | Contact shadow | Ambient shadow | Edge lines |
 |---|---|---|---|
-| Content | 0 2px 3px | 0 7px 15px | Fine edge |
-| Supporting panel | 0 3px 5px | 0 14px 28px | Inset top highlight |
-| Floating controls | 0 4px 7px | 0 20px 40px | Top highlight and lower inset contour |
+| Content | 0 2px 3px | 0 7px 15px | None in light mode; a light upper line in dark |
+| Supporting panel | 0 3px 5px | 0 14px 28px | A light upper line |
+| Floating controls | 0 4px 7.2px | 0 12.8px 24px | A light upper line and a lower one |
 
-Shadow colors adapt to mode. The elevation control scales offsets and blur from 60% to 150%; hierarchy remains ordered. Depth is a visual relationship and sets no z-index, so products must also manage their actual overlay stack and focus order. Dark mode uses contours and tonal separation alongside shadows.
+Shadow colors adapt to mode. The elevation control scales offsets and blur from 60% to 150%; hierarchy remains ordered. Depth is a visual relationship and sets no z-index, so products must also manage their actual overlay stack and focus order. The edge lines do not scale.
+
+In dark mode a shadow in the palette's own shade would be lighter than the ground and glow beneath the surface. So the shadows there are the canvas taken 70% toward black, and the edge lines carry the palette: the upper one is its decorative light taken 25% toward white, and a floating control's lower one is its companion.
 
 ## Fallbacks
 
