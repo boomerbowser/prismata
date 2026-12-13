@@ -84,3 +84,25 @@ the colour wheel, where your eight now use a neighbouring one.
 How the condition is read, for this stage and the later ones: where a core rule, test or document
 from 3.2.2 or earlier disagrees with the approved Sketch baseline, the rule, test or document
 changes. The baseline does not. Nothing here approves merging pull requests 24 or 25.
+
+## Asked back after stage 1 was built (13 December 2026)
+
+**P-21. Did we read your condition right?** You answered "All recommended, so long as you're not
+trying to impose rules established by older versions". P-17 A and P-18 A would have changed two
+approved colours to pass checks that are older than the baseline. So neither change was made.
+
+- **A (recommended).** Yes. Both colours stay as drawn, and core's check names the seven cases as
+  exceptions.
+- **B.** No. Make both changes: the Resin scrollbar thumb to 84%, and Graphite's dark text on its
+  soft fill to `#EAEAEA`. The record and all ten Sketch documents are then rebuilt.
+- **Z.** In your own words.
+
+**P-22. May Claude merge the four open pull requests?** In this order: 24 (closing records of the
+restructure), 25 (this plan), 26 (3.2.2 frozen for the baseline's tools), all into `main`; then
+27 (stage 1) into `next`. Nothing is published.
+
+- **A (recommended, with 21 A).** Yes, all four.
+- **B.** Only the ones you name.
+- **Z.** In your own words.
+
+Answer as `21A 22A`. A question you skip stays open.
