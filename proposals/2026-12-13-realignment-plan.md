@@ -217,9 +217,9 @@ assert.equal(normalize({ palette: 'amethyst' }).palette, 'prism');
   Core's older limits on a second button (0.08 from the primary, never stronger than it) no
   longer apply to the authored palettes: the record is what they are held to. They stay for
   palettes generated from a brand colour (P-19 A). Run. Expected: FAIL on the palette names.
-- [ ] `validate-tokens.cjs` gates on the baseline's own contrast table (`contrastTable` in
-  `baseline/tools/palette-design.mjs`, 40 pairs per palette and mode). Its older composite sweep
-  still runs and is reported, case by case, but fails nothing the baseline states.
+- [ ] `validate-tokens.cjs` gains the baseline's own contrast table (`contrastTable` in
+  `baseline/tools/palette-design.mjs`, 40 pairs per palette and mode). Every older case stays
+  required, except the seven that the baseline draws otherwise, which are named.
 - [ ] Write each palette's 35 roles per mode into `values.json` from `record/palettes.json`, by a one-time script in the scratchpad. Chart colours are included. `seed`, `companion` and `glow` are empty in the record: take the light
   `primary`, `companion` and `glow`. Write the new descriptions from each palette's `spec.note`.
 - [ ] `build-tokens.cjs` uses the chart colours it is given, and no longer derives them. Remove
@@ -233,7 +233,7 @@ assert.equal(normalize({ palette: 'amethyst' }).palette, 'prism');
 - [ ] Look for old colours written by hand:
   `git grep -niE "7338ef|ef48c6|52bdf3|harbor|amethyst" -- packages/npm/assets ':!packages/npm/assets/tokens.js' ':!packages/npm/assets/prismata-theme.css'`.
   Expected today: one comment in `prismata.css` and `icon.svg` (call 7).
-- [ ] Run `npm test`. Expected: PASS. The older sweep reports its seven cases.
+- [ ] Run `npm test`. Expected: PASS, with seven named exceptions.
 - [ ] Commit, with an entry for R-33.
 
 ### Task 6: Signal colours and Resin's blur (R-30, R-1)
@@ -303,8 +303,9 @@ step of `npm test`.
    turn them round.
 4. **`amethyst` falls back to the default palette** and is not renamed to Ember, a different colour.
 5. ~~The fixes keep the baseline's 0.1 margin.~~ There are no fixes: the colours stay as drawn.
-6. **Core's older contrast sweep becomes a report** for the authored palettes, rather than being
-   deleted, so a designer can still see how text does over an extreme backdrop.
+6. **Core's older contrast cases stay required, and seven are named exceptions.** The first build
+   turned the whole sweep into a report. That dropped some 2,300 passing cases for the sake of
+   seven, so it was put back.
 7. **The package's icon keeps its violet, `#7338EF`**, which was Prism's old main colour. It is a
    mark, not a palette role, and the baseline does not draw it.
 
@@ -317,3 +318,25 @@ format returns byte for byte.
 Not checked: how the new palettes look in a browser, since states and materials come later.
 I reviewed this plan myself, and a
 stronger model reviewed the approach before it was written.
+
+## Carried out (13 December 2026)
+
+Tasks 1 to 8 are built: pull request 26 (Task 1, into `main`) and 27 (Tasks 2 to 8, into `next`).
+Core matches all 1,184 values the check compares. It compares resolved values at the default
+settings, not how each component uses them.
+
+Left for later stages, found while building: in dark mode these components still build their own
+resting shadows, from core's older and lighter shade, in `prismata.css`.
+
+| Component | Rule | Stage |
+|---|---|---|
+| Every Resin control's light layer, which redraws the edge lines in white | `::after` of `.pr-button` and its kin | 3 |
+| Field shell | `.pr-field-shell` | 3 |
+| Haze inside Resin: matches the record, which keeps core's inks | none to change | |
+| Checkbox and radio | `input:is([type=checkbox],[type=radio])` | 3 |
+| Slider thumb | `input[type=range]` thumbs | 3 |
+| Choices | `.pr-choice`, `.pr-choice.outline` | 3 |
+
+Departures from the task text: `prismata-sister-library` says nothing about where values are
+edited, so it has no change; `bench.html`, a performance page, was not opened. The final review
+was by Claude and the stronger model it consults, not by a separate agent (P-20 A).
