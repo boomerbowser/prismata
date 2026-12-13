@@ -106,3 +106,11 @@ restructure), 25 (this plan), 26 (3.2.2 frozen for the baseline's tools), all in
 - **Z.** In your own words.
 
 Answer as `21A 22A`. A question you skip stays open.
+
+### Meridian's answer (13 December 2026)
+
+> Yes, 21A 22A
+
+- **P-21 A.** The condition was read right. Both colours stay as drawn, and core's check names the
+  seven cases as exceptions.
+- **P-22 A.** Pull requests 24, 25, 26 and 27 are merged, in that order. Nothing is published.
