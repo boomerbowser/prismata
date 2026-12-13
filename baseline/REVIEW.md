@@ -2751,10 +2751,13 @@ P-23 to P-27), verbatim:
 - **MF-1 is ruled, 24A:** without blur, each overlay option keeps its own colour at 88%. It is not yet
   in the record or the documents; that is stage 2's work.
 - **27B:** an overlay over the whole window bends at the window's edge, as drawn.
-- **The words:** the setting is the overlay, and an option is an overlay option. "Mirage option", used
-  in this file, the record and the handoff since R-17, was Claude's term and is withdrawn. Earlier
-  entries stay as written.
-- **Open, P-29:** which option is called Mirage. R-20 confirmed Glimmer for the one built from Resin;
-  the words above read as if that one is Mirage. No name changes until it is answered.
+- **25A:** the glass bends wherever the browser can draw it and the device is not weak. The weak-device
+  part is asked again as P-31, because the cost it was answered on was wrong.
+- **26B:** `full` keeps its colour fringes and its highlight, described as outside the approved look.
+- **The words:** Mirage is an overlay option, and "Mirage option" is not a term. It was Claude's, used in
+  this file, the record and the handoff since R-17. Earlier entries stay as written.
+- **Open:** which overlay is called Mirage (P-29; R-20 confirmed Glimmer for the one built from Resin,
+  and the words above read as if that one is Mirage), and whether a product has one setting or two
+  (P-30). No name changes until P-29 is answered.
 - **As few compromises as possible** is said of every platform. A platform draws the baseline, and where
   it cannot, the difference is listed with its size.

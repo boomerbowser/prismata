@@ -13,7 +13,7 @@ Meridian on the first version, in answer to P-23 to P-27:
 > 23: Mirage is an overlay option. There is no "Mirage option" aside from accessible variants of the Mirage overlay option. 24A. 25A. 26B. 27B. Keep in mind we'd prefer as few compromises as possible between the new baseline and the platforms its rendered on.
 
 [The questions](2026-12-13-materials-and-mirage-questions.md) hold all of them, and the two still
-open: P-29 and P-30.
+open: P-29 to P-32.
 
 ## As few compromises as possible
 
@@ -22,23 +22,25 @@ exactly what is lost. After this version, these are all the differences on the w
 
 | Difference | Why | Size |
 |---|---|---|
-| Glass is blurred and coloured but not bent in some browsers | They cannot bend what is behind an element (25A) | The edge only: the outer 9pt of Resin, 14pt of Frost |
-| The same on weak devices | It halves their speed (25A) | The same |
-| A rim not quite equal to Sketch's, where it does bend | Not found. The curve, its resolution and the blur's edge were each tested, and none is the cause | On average 0.4 to 2.5 levels of 255 in the outer 10pt, and up to 0.5 inside |
+| Glass is blurred and coloured but not bent in browsers that cannot draw it (25A) | Confirmed to work in Chromium. Safari and Firefox are untested | The edge only: the outer 9pt of Resin, 14pt of Frost |
+| The same on weak devices, unless P-31 removes it | 25A, which was answered on a wrong figure: see P-31 | The same |
+| Phones | Untested | Unknown |
+| A rim not exactly Sketch's, where it does bend | Not fully explained. The largest case has a line running exactly along the shape's edge | 0.3 to 1.4 levels of 255 in the outer 10pt, 3.1 where a line runs along the edge, and up to 0.5 inside |
 | Colours a little less exact without the bend | CSS weighs the colour channels differently from Sketch | 0.4 to 2.1 levels inside |
 
 What the first version gave up, and this one does not:
 
 - An overlay over the whole window now bends at the window's edge (27B).
 - There is no limit on how many surfaces bend. Only those off screen are left out, where nobody sees them.
-- Shapes under 44pt use the measured curve itself, not an approximation.
+- The bend follows Sketch's at corners too. The first version pulled straight in from the edge; Sketch
+  pulls toward the shape's centre.
 - The bend stays on while a surface moves or changes size.
 
 ## What it is for
 
 The baseline's materials look different from core's: Resin and Frost bend what is behind them, a
-product chooses between five overlays, Haze and Stone come raised and dipped, and a dialog is a Resin frame around
-Haze. Stage 2 brings these into core on `next`, so that every library builds from them.
+product chooses between five overlays, Haze and Stone come raised and dipped, and a dialog is a Resin
+frame around Haze. Stage 2 brings these into core on `next`, so that every library builds from them.
 
 It is done when a product that sets nothing gets the default overlay and the baseline's glass, and
 `tools/check-record.mjs` has nothing left under "Not carried yet".
@@ -57,9 +59,10 @@ dialog rim (R-26, R-53); framing (R-9, R-10); raised and dipped (R-25, R-27, R-3
 ### What was measured
 
 The handoff left one thing unmeasured: what Sketch's "distortion" and "depth" do. They pull what is
-behind the shape inward at its edge. Resin starts at about 20pt and fades out 9pt in; Frost starts at
-about 32pt and fades out 14pt in. The middle does not move. One short formula gives every shape from
-44pt tall up to within 1.4pt. Smaller shapes need their own fit, which the plan adds.
+behind the shape toward its centre, near the edge only. Resin starts at about 20pt and fades out 9pt
+in; Frost starts at about 32pt and fades out 14pt in. The pull is about a third stronger at corners,
+and the middle does not move. One short formula gives the sides of every shape from 44pt tall up to
+within 1.4pt. Smaller shapes need their own fit, which the plan adds.
 
 Two smaller findings: Sketch's brightness adds light where CSS multiplies it, and Sketch weighs the
 colour channels a little differently when it saturates. The numbers, method and limits are in
@@ -71,7 +74,7 @@ Difference from Sketch's own drawing, in levels of 255, over seven shapes:
 |---|---|---|
 | Core today | 3.1 to 6.9 | 3.1 to 5.2 |
 | Colour corrected, no bend | 1.1 to 5.3 | 0.4 to 2.1 |
-| Colour corrected and bent | 0.4 to 2.5 | 0.3 to 0.5 |
+| Colour corrected and bent | 0.3 to 1.4 (3.1 on one button) | 0.3 to 0.5 |
 
 How close is close enough stays Meridian's ruling at stage 7 (answer 6A).
 
@@ -92,10 +95,10 @@ How close is close enough stays Meridian's ruling at stage 7 (answer 6A).
 - **The bend, wherever it can be drawn (25A):** core's script adds the filter, with the measured formula.
   CSS alone never bends. In other browsers the glass is blurred and coloured, and stays legible. That
   is recorded as a known difference for the web.
-- **Weak devices do not bend.** Measured with today's `full` lens, which bends Resin only: core's bench
-  holds 60 frames a second on this Mac, and with no graphics chip it falls from 14 to 7. The signals
-  that already choose `lite` also switch the bend off. The plan measures again with Frost bent too, and
-  on a phone before the bend is on there.
+- **Weak devices (P-31).** As ruled in 25A they do not bend: the signals that already choose `lite` also
+  switch it off. That answer rested on a figure from today's lens, which halves the speed of a machine
+  with no graphics chip. The new bend does less work. Measured since, with Frost bent too, it slows that
+  machine by 7 to 15%, and this Mac not at all. The plan measures a phone before the bend is on there.
 - **Other platforms** get the formula and its numbers in `surface-recipes.json`, in place of today's
   lens numbers.
 - **The `full` tier keeps its two extras (26B):** colours that separate at the rim, and a highlight that
@@ -109,14 +112,16 @@ How close is close enough stays Meridian's ruling at stage 7 (answer 6A).
 The setting is the **overlay**. A product picks one of five overlay options. Each option has an
 **accessible variant**, the one drawn without blur. The first version said "Mirage option" for all
 five, which was wrong, and the words are gone from this page. Stage 2 also corrects them in the
-record, the handoff and the Sketch documents' captions.
+record, the handoff and the Sketch documents' captions. That rebuilds all ten documents, and waits for
+P-29.
 
 **Which option is called Mirage is open (P-29).** This page says "the default overlay" for the one
 built from Resin, which the Sketch documents call Glimmer.
 
-### How one is chosen
+### How one is chosen (P-30)
 
-One setting, `overlay`, at any level. The nearest one wins, as palette and mode already work.
+**Recommended:** one setting, `overlay`, at any level. The nearest one wins, as palette and mode already
+work.
 
 | Level | Web | React, as an example |
 |---|---|---|
@@ -128,8 +133,9 @@ Nothing set, or an unknown word, means the default overlay. It was tested that a
 `::backdrop` follows the nearest setting in Chromium. Each library's own spelling comes with the
 configuration model (design 2), which this does not pre-empt.
 
-In core the layer's class becomes `.pr-overlay`. `.pr-mirage` goes on working. `mirage-fill` keeps its
-name (10A).
+The layer's class keeps its name, `.pr-mirage`, as recorded since R-17, and so does `mirage-fill` (10A).
+If P-29 is answered A, `.pr-overlay` is added beside `.pr-mirage`, because the class then holds any of
+the five.
 
 ### A Frost panel on Reverie
 
@@ -200,12 +206,13 @@ left. No product meets the gap: the first 4.0.0 pre-release comes after stage 6 
    spacing floor that core does not have yet.
 2. **The word "brightness" stays in the record**, with Sketch's meaning written beside it.
 3. `.pr-frost-haze`, `.raised` and `.dipped` are the names, after `.pr-resin-haze`.
-4. `overlay` is the setting's name on the web and in core, after Meridian's word for it.
+4. If P-29 is A, `.pr-overlay` is added beside `.pr-mirage`.
 
 ## What could go wrong
 
 | Risk | What guards it |
 |---|---|
+| The list of browsers that can bend goes out of date | A one-page test shows whether a browser can, and the plan runs it in each |
 | A browser claims the filter and draws nothing | The bend is offered to Chromium only, as today, not by asking the browser |
 | Hundreds of bent surfaces on one page | Only those on screen are bent, and the plan measures a crowded page |
 | A setting inside another palette | The overlay's colours are put together at the overlay, not where the setting is |
