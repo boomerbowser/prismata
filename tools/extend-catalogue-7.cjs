@@ -30,9 +30,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const DIR = path.resolve(__dirname, '../core/tokens/catalogue');
-const SURFACES = new Set(require('../core/tokens/surfaces.json').surfaces.map((s) => s.id));
-const RECIPES = new Set(require('../core/tokens/motion-recipes.json').recipes.map((r) => r.id));
+const DIR = path.resolve(__dirname, '../packages/npm/tokens/catalogue');
+const SURFACES = new Set(require('../packages/npm/tokens/surfaces.json').surfaces.map((s) => s.id));
+const RECIPES = new Set(require('../packages/npm/tokens/motion-recipes.json').recipes.map((r) => r.id));
 const WRITE = process.argv.includes('--write');
 
 /* [entry, the surface it had, the surface it has now] */

@@ -15,12 +15,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
-const FLAT = path.join(ROOT, 'core/tokens/prismata.json');
-const DTCG = path.join(ROOT, 'core/tokens/prismata.tokens.json');
-/* Inside `core/`, because these files are the package's `.` export and ship
+const FLAT = path.join(ROOT, 'packages/npm/tokens/prismata.json');
+const DTCG = path.join(ROOT, 'packages/npm/tokens/prismata.tokens.json');
+/* Inside `packages/npm/`, because these files are the package's `.` export and ship
    with it. A bare `exports/` beside the tools is outside the library, and a
    build that writes there refreshes a copy nobody installs. */
-const EXPORTS = path.join(ROOT, 'core/exports');
+const EXPORTS = path.join(ROOT, 'packages/npm/exports');
 
 const MODE_ROLES = {
   canvas: 'Foundation behind every surface',
@@ -287,7 +287,7 @@ function migrate() {
       system: flat.name,
       version: flat.version,
       basis: flat.basis,
-      generatedFrom: 'core/tokens/prismata.json',
+      generatedFrom: 'packages/npm/tokens/prismata.json',
     },
     primitive: {},
     semantic: {},
@@ -711,7 +711,7 @@ function buildFlat(tokens) {
       leading: values.leading.$value,
       tracking: values.tracking.$value,
     }]));
-  flat.schemaNote = 'Generated from core/tokens/prismata.tokens.json (W3C DTCG). Edit the DTCG source, not this file.';
+  flat.schemaNote = 'Generated from packages/npm/tokens/prismata.tokens.json (W3C DTCG). Edit the DTCG source, not this file.';
   flat.materials = MATERIALS;
   return flat;
 }
@@ -747,7 +747,7 @@ function platformExports(tokens) {
   if (rows.length === semanticCount) throw new Error('Component tier produced no tokens');
 
   const camel = (s) => s.replace(/[.-](\w)/g, (_, c) => c.toUpperCase());
-  const banner = (c) => `${c} Prismata ${tokens.$meta.version} design tokens.\n${c} Generated from core/tokens/prismata.tokens.json. Do not edit by hand.\n`;
+  const banner = (c) => `${c} Prismata ${tokens.$meta.version} design tokens.\n${c} Generated from packages/npm/tokens/prismata.tokens.json. Do not edit by hand.\n`;
   const lit = (v) => JSON.stringify(String(v));
 
   fs.writeFileSync(path.join(EXPORTS, 'prismata-tokens.ts'),
@@ -780,7 +780,7 @@ if (process.argv.includes('--migrate')) {
      `Prismata.version` and the header of every exported theme said 2.0.0. The
      package is the one place a release is numbered, so the source is stamped
      from it here and everything generated follows. */
-  const released = JSON.parse(fs.readFileSync(path.join(ROOT, 'core/package.json'), 'utf8')).version;
+  const released = JSON.parse(fs.readFileSync(path.join(ROOT, 'packages/npm/package.json'), 'utf8')).version;
   if (tokens.$meta.version !== released) {
     const source = fs.readFileSync(DTCG, 'utf8');
     const stamped = source.replace(/("\$meta":\s*\{[^}]*?"version":\s*")[^"]*(")/, `$1${released}$2`);

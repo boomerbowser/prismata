@@ -779,7 +779,7 @@
     "xl": 32,
     "2xl": 48
   },
-  "schemaNote": "Generated from core/tokens/prismata.tokens.json (W3C DTCG). Edit the DTCG source, not this file.",
+  "schemaNote": "Generated from packages/npm/tokens/prismata.tokens.json (W3C DTCG). Edit the DTCG source, not this file.",
   "materials": {
     "plastic": {
       "name": "Plastic",

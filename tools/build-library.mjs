@@ -6,7 +6,7 @@
  *
  * The order is dependency order. The DTCG source produces the flat token file;
  * the flat file produces `tokens.js`; `tokens.js` and `prismata.js` together
- * produce the exported theme; and the reference sections in `core/docs/` quote
+ * produce the exported theme; and the reference sections in `packages/npm/docs/` quote
  * values from all of them, so they are generated last.
  *
  *   node tools/build-library.mjs
@@ -31,9 +31,9 @@ run('build-surface-recipes.cjs');
 /* The browser reads the tokens as a script rather than fetching JSON, so the
    flat file is wrapped. It is generated rather than committed by hand because
    it is the flat file with eleven characters in front of it. */
-const flat = readFileSync(resolve(ROOT, 'core/tokens/prismata.json'), 'utf8');
+const flat = readFileSync(resolve(ROOT, 'packages/npm/tokens/prismata.json'), 'utf8');
 writeFileSync(
-  resolve(ROOT, 'core/assets/tokens.js'),
+  resolve(ROOT, 'packages/npm/assets/tokens.js'),
   `window.PRISMATA_TOKENS = ${JSON.stringify(JSON.parse(flat))};\n`,
 );
 
@@ -42,10 +42,10 @@ writeFileSync(
    alias resolution, which is the divergence the token pipeline exists to
    prevent. */
 const context = createContext({ window: {} });
-for (const asset of ['core/assets/tokens.js', 'core/assets/prismata.js']) {
+for (const asset of ['packages/npm/assets/tokens.js', 'packages/npm/assets/prismata.js']) {
   runInContext(readFileSync(resolve(ROOT, asset), 'utf8'), context);
 }
-writeFileSync(resolve(ROOT, 'core/assets/prismata-theme.css'), context.window.Prismata.exportCSS());
+writeFileSync(resolve(ROOT, 'packages/npm/assets/prismata-theme.css'), context.window.Prismata.exportCSS());
 
 run('build-reference.cjs');
 

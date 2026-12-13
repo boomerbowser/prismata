@@ -1,9 +1,9 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const data=JSON.parse(fs.readFileSync('core/tokens/motion-recipes.json','utf8')),ids=new Set();
+const data=JSON.parse(fs.readFileSync('packages/npm/tokens/motion-recipes.json','utf8')),ids=new Set();
 /* Every recipe must carry a spring whose settling time reproduces the authored
    duration. Duration stays the authority: the spring is fitted to it, so a
    disagreement means someone changed one without the other. */
-const spring=require('../core/assets/core/spring.js');
+const spring=require('../packages/npm/assets/core/spring.js');
 const SPRING_TOLERANCE=0.15;
 
 /* A fluid is incompressible. Squeezed on one axis, it must expand on the other
@@ -20,8 +20,8 @@ const withoutOffset=frame=>{const{offset,...rest}=frame;return JSON.stringify(re
 /* The one period every continuous indicator shares. It is a published token, so
    "two indicators never tick against each other" is checked against the value
    a platform library reads rather than against a number written here. */
-const FLOW=JSON.parse(fs.readFileSync('core/tokens/prismata.json','utf8')).motion.flow;
-assert(Number.isFinite(FLOW)&&FLOW>0,'motion.flow is missing from core/tokens/prismata.json');
+const FLOW=JSON.parse(fs.readFileSync('packages/npm/tokens/prismata.json','utf8')).motion.flow;
+assert(Number.isFinite(FLOW)&&FLOW>0,'motion.flow is missing from packages/npm/tokens/prismata.json');
 /* Only these may repeat. A loop anywhere else is ambient motion (what a surface
    does at rest), which Meridian withdrew from 2.0. This check keeps it out. */
 const CONTINUOUS=new Set(['activity-turn','activity-travel','skeleton-sweep']);
@@ -85,10 +85,10 @@ assert(recipe.duration>0&&recipe.duration<=ceiling,
   recipe.id+' duration '+recipe.duration+'ms exceeds the '+ceiling+'ms limit for its kind');assert(['Motion','GSAP'].includes(recipe.engine));assert(recipe.use&&recipe.reduced&&recipe.material&&recipe.signature);assert(recipe.keyframes.length>=2);for(const frame of recipe.keyframes){for(const match of (frame.transform||'').matchAll(/translate[XYZ]?\((-?[\d.]+)px/g))assert(Math.abs(Number(match[1]))<=50||recipe.travelException,recipe.id+' requires a documented large-travel exception');}}
 /* The engine versions exist in three places and all three have to agree.
  *
- * `core/package.json` is the authority: gsap and motion are @prismata/core's
+ * `packages/npm/package.json` is the authority: gsap and motion are @prismata/core's
  * runtime contract, and a consumer installs whatever it declares. The workspace
  * manifest needs them too, because `tools/sync-licences.cjs` copies their
- * licence notices out of `node_modules/` and into `core/licenses/`, which the
+ * licence notices out of `node_modules/` and into `packages/npm/licenses/`, which the
  * library ships. A notice for a version the library does not declare would be
  * the wrong notice. The lockfile is what gets installed.
  *
@@ -96,11 +96,11 @@ assert(recipe.duration>0&&recipe.duration<=ceiling,
  * covers. Both stay, and their agreement is a checked invariant: core states
  * the version, the workspace matches it, the lockfile resolves to it. Any one
  * of the three moving alone fails. */
-const core=JSON.parse(fs.readFileSync('core/package.json','utf8'));
+const core=JSON.parse(fs.readFileSync('packages/npm/package.json','utf8'));
 const pkg=JSON.parse(fs.readFileSync('package.json','utf8')),lock=JSON.parse(fs.readFileSync('package-lock.json','utf8'));
 for(const name of ['motion','gsap']){
   const declared=core.dependencies[name];
-  assert(declared,`core/package.json does not declare ${name}`);
+  assert(declared,`packages/npm/package.json does not declare ${name}`);
   assert.equal(pkg.devDependencies[name],declared,
     `the workspace builds the engine bundle from ${name} ${pkg.devDependencies[name]} while @prismata/core ships ${declared}`);
   assert.equal(lock.packages['node_modules/'+name].version,declared,

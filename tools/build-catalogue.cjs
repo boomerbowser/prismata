@@ -6,11 +6,11 @@
  *   1. Every motion recipe family maps to a catalogue component, so Prismata
  *      cannot ship an animation for a component that has no contract.
  *   2. Every motion id a component claims exists, as a recipe in
- *      `motion-recipes.json` or as a material preset in `core/assets/core/presets.js`.
+ *      `motion-recipes.json` or as a material preset in `packages/npm/assets/core/presets.js`.
  *      The check runs in both directions (since 28 September 2026).
  *   3. Every component names its surface, from the closed vocabulary in
- *      `core/tokens/surfaces.json`, and every surface in that vocabulary has a
- *      recipe in `core/assets/prismata.css`. A component cannot be specified in a
+ *      `packages/npm/tokens/surfaces.json`, and every surface in that vocabulary has a
+ *      recipe in `packages/npm/assets/prismata.css`. A component cannot be specified in a
  *      material Prismata has not published a recipe for.
  *   4. Every component states what Prismata supplies and what the product owns.
  *      A contract missing either is a placeholder, and a placeholder lets the
@@ -25,15 +25,15 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
-const DIR = path.join(ROOT, 'core/tokens/catalogue');
-const CHAPTER = path.join(ROOT, 'core/docs/catalogue.md');
+const DIR = path.join(ROOT, 'packages/npm/tokens/catalogue');
+const CHAPTER = path.join(ROOT, 'packages/npm/docs/catalogue.md');
 /* Inside the repository. AGENTS.md: a generator here may not write anything
    outside this repository. A path relative to the repository root, such as
    `../libraries/parity.json`, writes beside the checkout and leaves the
    committed file stale. */
 const MANIFEST = path.join(ROOT, 'libraries/parity.json');
 const STATUS_DIR = path.join(ROOT, 'libraries/status');
-const STYLESHEET = path.join(ROOT, 'core/assets/prismata.css');
+const STYLESHEET = path.join(ROOT, 'packages/npm/assets/prismata.css');
 
 /* Libraries Prismata's parity is measured against. Named explicitly so the claim
    is checkable. */
@@ -51,7 +51,7 @@ function load() {
 }
 
 function loadSurfaces() {
-  const { surfaces } = JSON.parse(fs.readFileSync(path.join(ROOT, 'core/tokens/surfaces.json'), 'utf8'));
+  const { surfaces } = JSON.parse(fs.readFileSync(path.join(ROOT, 'packages/npm/tokens/surfaces.json'), 'utf8'));
   const css = fs.readFileSync(STYLESHEET, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   const problems = [];
   for (const s of surfaces) {
@@ -73,7 +73,7 @@ function loadPresets() {
   /* The material presets live in the headless core, not in the recipe file:
      they are computed from tokens at play time. They are still motion a
      component may claim, so a claim is valid if the preset module exports it. */
-  const presets = require(path.join(ROOT, 'core/assets/core/presets.js'));
+  const presets = require(path.join(ROOT, 'packages/npm/assets/core/presets.js'));
   return new Set(presets.PRESETS);
 }
 
@@ -105,7 +105,7 @@ const UNMEASURED = {};
 function validate(categories, surfaces, presets) {
   const problems = [...surfaces.problems];
   const seen = new Set();
-  const recipes = JSON.parse(fs.readFileSync(path.join(ROOT, 'core/tokens/motion-recipes.json'), 'utf8')).recipes;
+  const recipes = JSON.parse(fs.readFileSync(path.join(ROOT, 'packages/npm/tokens/motion-recipes.json'), 'utf8')).recipes;
   const recipeIds = new Set(recipes.map((r) => r.id));
 
   for (const category of categories) {
@@ -191,7 +191,7 @@ function chapter(categories, stats, surfaces) {
   lines.push('');
   lines.push('Prismata specifies appearance: anatomy, states, material, geometry and the semantics a correct implementation must expose. It does not ship focus management, menu keyboard behaviour, date arithmetic or a rich-text engine. Products bring their own accessible primitives and style them with Prismata. Every entry says which parts Prismata supplies and which parts the product owns.');
   lines.push('');
-  lines.push('This chapter is generated from `core/tokens/catalogue/`. The same source generates the parity manifest in `libraries/parity.json`, so a component cannot appear in one and not the other.');
+  lines.push('This chapter is generated from `packages/npm/tokens/catalogue/`. The same source generates the parity manifest in `libraries/parity.json`, so a component cannot appear in one and not the other.');
   lines.push('');
   lines.push('## Coverage');
   lines.push('');
@@ -204,7 +204,7 @@ function chapter(categories, stats, surfaces) {
   lines.push('');
   lines.push('## Surfaces');
   lines.push('');
-  lines.push('Every component is made of one or more of these surfaces. Its Surface row names them, outer to inner. The vocabulary is `core/tokens/surfaces.json`. Each surface is implemented by the `prismata.css` recipe shown, and the build refuses a component that names a surface with no recipe. A library implements each surface once, and every component made of that surface uses the implementation.');
+  lines.push('Every component is made of one or more of these surfaces. Its Surface row names them, outer to inner. The vocabulary is `packages/npm/tokens/surfaces.json`. Each surface is implemented by the `prismata.css` recipe shown, and the build refuses a component that names a surface with no recipe. A library implements each surface once, and every component made of that surface uses the implementation.');
   lines.push('');
   lines.push('| Surface | Materials | Recipe | Components | Use |');
   lines.push('| --- | --- | --- | --- | --- |');
@@ -260,7 +260,7 @@ function manifest(categories, stats, status) {
   return {
     $description:
       'Per-platform implementation status for every component Prismata specifies. Generated from ' +
-      'core/tokens/catalogue/ with status merged from libraries/status/<platform>.json. A component present ' +
+      'packages/npm/tokens/catalogue/ with status merged from libraries/status/<platform>.json. A component present ' +
       'in one library is expected in the others, with the same states, semantics, surfaces and token bindings.',
     generated: 'tools/build-catalogue.cjs',
     benchmarks: BENCHMARKS,
@@ -312,14 +312,14 @@ fs.writeFileSync(MANIFEST, JSON.stringify(manifest(categories, stats, status.mer
    library needs the second to build a component and to document it, and
    should not have to read fourteen files across a package boundary. */
 fs.writeFileSync(
-  path.join(ROOT, 'core/tokens/catalogue.json'),
+  path.join(ROOT, 'packages/npm/tokens/catalogue.json'),
   JSON.stringify({
-    $description: 'Prismata component catalogue, combined. Generated from core/tokens/catalogue/.',
+    $description: 'Prismata component catalogue, combined. Generated from packages/npm/tokens/catalogue/.',
     /* The version this catalogue ships in, never the build date. Both workflows
        refuse a build that changes a committed file, and a build date makes a
        committed generated file differ on every later UTC day. A version changes
        only when the source does. */
-    version: require('../core/package.json').version,
+    version: require('../packages/npm/package.json').version,
     surfaces: surfaces.surfaces,
     categories: categories.map((category) => ({
       id: category.id, name: category.name, description: category.description,
