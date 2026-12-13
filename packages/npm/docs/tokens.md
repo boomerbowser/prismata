@@ -1,9 +1,9 @@
 # Tokens
 
-Every value Prismata ships, generated from `packages/npm/tokens/prismata.tokens.json`, the W3C
-Design Tokens (DTCG) source of truth. This page is written by
+Every value Prismata ships, from `packages/npm/tokens/prismata.tokens.json`, a W3C Design
+Tokens (DTCG) file. It is generated from `baseline/record/values.json` in Prismata's
+repository, the one place a value is edited. This page is written by
 `tools/build-reference.cjs`, and the next build overwrites any edit made here by hand.
-Edit the token file and run `npm run build`.
 
 ## How the three tiers work
 
