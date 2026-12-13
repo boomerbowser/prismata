@@ -2740,3 +2740,21 @@ not a ruled drawing.
   kept out of git).
 - Asked as P-24, in core's `proposals/2026-12-13-materials-and-mirage-questions.md`.
 - Nothing in the record or the ten documents changes until it is ruled.
+
+## 2026-12-13 — Overlays, and as few compromises as possible (R-60)
+
+Meridian on the design for stage 2 (core's `proposals/2026-12-13-materials-and-mirage-questions.md`,
+P-23 to P-27), verbatim:
+
+> 23: Mirage is an overlay option. There is no "Mirage option" aside from accessible variants of the Mirage overlay option. 24A. 25A. 26B. 27B. Keep in mind we'd prefer as few compromises as possible between the new baseline and the platforms its rendered on.
+
+- **MF-1 is ruled, 24A:** without blur, each overlay option keeps its own colour at 88%. It is not yet
+  in the record or the documents; that is stage 2's work.
+- **27B:** an overlay over the whole window bends at the window's edge, as drawn.
+- **The words:** the setting is the overlay, and an option is an overlay option. "Mirage option", used
+  in this file, the record and the handoff since R-17, was Claude's term and is withdrawn. Earlier
+  entries stay as written.
+- **Open, P-29:** which option is called Mirage. R-20 confirmed Glimmer for the one built from Resin;
+  the words above read as if that one is Mirage. No name changes until it is answered.
+- **As few compromises as possible** is said of every platform. A platform draws the baseline, and where
+  it cannot, the difference is listed with its size.
