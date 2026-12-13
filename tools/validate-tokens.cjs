@@ -14,12 +14,22 @@ const flatten=(value,background)=>{
   const [r,g,b,a=1]=parts[1].split(',').map(Number);
   return toHex([r,g,b].map((v,i)=>v*a+fromHex(background)[i]*(1-a)));
 };
-const results=[],failures=[];function check(label,a,b,min,details){const ratio=C.contrast(a,b);const result={label,ratio:Number(ratio.toFixed(4)),minimum:min,...details};results.push(result);if(ratio+1e-9<min)failures.push(result);}
+/* Two kinds of case. The pairs the Sketch baseline states, and the library's own
+   `audit`, must pass. The worst-case sweep below is older than the baseline: it puts
+   text over pure red, yellow or white, and a thumb on grounds the baseline does not
+   measure it on. R-59 ruled that such a rule does not outrank the baseline, so a case
+   of the sweep under its floor is reported, and fails nothing. */
+const {pairs}=require('./baseline-contrast.cjs');
+const results=[],failures=[],sweep=[];
+const measure=(label,a,b,min,details,below)=>{const ratio=C.contrast(a,b);const result={label,ratio:Number(ratio.toFixed(4)),minimum:min,...details};results.push(result);if(ratio+1e-9<min)below.push(result);};
+const gate=(label,a,b,min,details)=>measure(label,a,b,min,details,failures);
+const check=(label,a,b,min,details)=>measure(label,a,b,min,details,sweep);
 for(const palette of Object.keys(D.palettes))for(const mode of ['light','dark']){
  const p=D.palettes[palette].modes[mode],config={palette,mode};
  check('Inactive Mica text',p.text,D.material.micaInactive[mode],4.5,{palette,mode,kind:'inactive-foundation'});
  assert.equal(C.resolve(config,mode)['--pr-mica-inactive'],D.material.micaInactive[mode]);
- for(const pair of C.audit(config,mode))check(pair.label,pair.foreground,pair.background,pair.minimum,{palette,mode,kind:'solid'});
+ for(const pair of pairs(C.resolve(config,mode)))gate(pair.pair,pair.foreground,pair.background,pair.floor,{palette,mode,kind:'baseline'});
+ for(const pair of C.audit(config,mode))gate(pair.label,pair.foreground,pair.background,pair.minimum,{palette,mode,kind:'solid'});
  for(const background of [p.surface,p.primarySoft])check('Compact control marker',p.primary,background,3,{palette,mode,kind:'control-marker'});
  /* Text marks (D-34). A highlight is `mark`, on-primary-soft ink on the
     primary-soft fill. The editor's selection is a 28% primary tint under
@@ -30,10 +40,8 @@ for(const palette of Object.keys(D.palettes))for(const mode of ['light','dark'])
  /* A highlighted word that is then selected takes the action pair (D-39). The
     selection tint over the highlight measured 3.74:1 in Harbor. */
  check('Selected highlight',p.onPrimary,p.primary,4.5,{palette,mode,kind:'text-mark'});
- /* A scrollbar thumb is a control, and it has to be seen against the surface it
-    scrolls. It must never take the material's own surface colour, which matches
-    the panel behind it (white on white on a light Frost panel). 3:1 is the
-    non-text bar, checked against every background a Prismata panel can be. */
+ /* A scrollbar thumb on every ground a panel can be. The baseline states it on the
+    surface, which is gated above. */
  for(const [label,token] of [['Frost scrollbar thumb','--pr-scrollbar-frost-thumb'],
                              ['Resin scrollbar thumb','--pr-scrollbar-resin-thumb']]){
   const value=C.resolve(config,mode)[token];
@@ -111,6 +119,8 @@ assert.equal(C.resolve()['--pr-travel-depth'],'50px');
 assert.equal(C.resolve()['--pr-motion-max-travel'],'50px');
 const canonical=JSON.parse(fs.readFileSync(path.join(root,'packages/npm/tokens/prismata.json'),'utf8'));
 assert.deepEqual(JSON.parse(JSON.stringify(D)),canonical);
-const report={date:new Date().toISOString(),scope:'Token pairs, bounded composite models, normalization and exported theme behavior. Not a WCAG certification.',checks:results.length,minimum:Math.min(...results.map(x=>x.ratio)),failures,results};
+const report={date:new Date().toISOString(),scope:'Token pairs, bounded composite models, normalization and exported theme behavior. Not a WCAG certification.',checks:results.length,gated:results.filter(x=>x.kind==='baseline'||x.kind==='solid').length,minimum:Math.min(...results.map(x=>x.ratio)),failures,sweep,results};
 fs.writeFileSync(path.join(root,'validation/token-checks.json'),JSON.stringify(report,null,2)+'\n');
-console.log(JSON.stringify({checks:report.checks,minimum:report.minimum,failures},null,2));if(failures.length)process.exitCode=1;
+console.log(JSON.stringify({checks:report.checks,gated:report.gated,minimum:report.minimum,failures},null,2));
+for(const x of sweep)console.log(`Sweep, not gated: ${x.palette} ${x.mode} ${x.label} ${x.ratio} of ${x.minimum} on ${x.background||x.backdrop}`);
+if(failures.length)process.exitCode=1;

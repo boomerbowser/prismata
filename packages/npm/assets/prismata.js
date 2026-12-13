@@ -124,8 +124,8 @@
       '--pr-chart-link-opacity':String(data.component.chart.linkOpacity),
       '--pr-chart-gauge-sweep':data.component.chart.gaugeSweep+'deg',
       '--pr-progress-ring-stroke':data.component.progress.ringStroke+'px',
-      '--pr-content-muted':s.palette==='harbor'?p.text:p.muted,
-      '--pr-content-own-text':s.palette==='harbor'?p.text:p.onPrimarySoft,
+      '--pr-content-muted':p.muted,
+      '--pr-content-own-text':p.onPrimarySoft,
       '--pr-stone-feather':s.reduced?'0px':data.material.stoneFeather+'px',
       /* Scrollbars.
          The thumb is ink, not material. A thumb painted in the material's own

@@ -67,7 +67,7 @@ Prismata specifies appearance. Products bring their own accessible primitives: f
 
 Prismata's verification covers the design-system package: token contrast, static integrity, motion contracts and visual comparison of the reference preview. It says nothing about a library built on it.
 
-Each library ships its own accessibility and visual-regression evidence, covering every component across the six palettes, both modes, both densities, full and reduced effects, and both text directions. Native clients require real device review; an HTML specimen is not evidence about a native renderer.
+Each library ships its own accessibility and visual-regression evidence, covering every component across the eight palettes, both modes, both densities, full and reduced effects, and both text directions. Native clients require real device review; an HTML specimen is not evidence about a native renderer.
 
 Record intentional platform compromises with actual device captures and review them. Never resolve a rendering or performance problem by silently substituting flat styling: reduce costly effects on supporting surfaces first, keeping palette, silhouette, contour, readable text and depth hierarchy.
 
@@ -273,7 +273,7 @@ Resin.
 **The thumb is ink, never the material's own surface colour.** A thumb painted in the
 material's surface, which is the literal reading of "the scrollbar belongs to the
 material", is white at 62% over a white Frost panel, contrast ratio 1.00. Both thumbs
-clear 3:1 against every Prismata surface in all six palettes and both modes.
+clear 3:1 against the surface in all eight palettes and both modes.
 
 **One mechanism per engine.** Where a platform offers both a standard scrollbar API and
 an older vendor one, a library implements exactly one of them per engine. On the web,

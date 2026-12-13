@@ -24,235 +24,596 @@ component out of every theme, mode and palette change made at the semantic tier.
 
 Raw values. A component never references a primitive directly: a primitive is what a semantic token points at, so the meaning can be re-pointed without editing every use site.
 
-267 tokens.
+628 tokens.
 
 ### Primitive · palette
 
 | Token | Type | Value | Meaning |
 | --- | --- | --- | --- |
-| `primitive.palette.prism.seed` | color | `#7338EF` | None |
-| `primitive.palette.prism.companion` | color | `#EF48C6` | None |
-| `primitive.palette.prism.glow` | color | `#52BDF3` | None |
-| `primitive.palette.prism.light.canvas` | color | `#f9f6fe` | Foundation behind every surface |
-| `primitive.palette.prism.light.surface` | color | `#ffffff` | Opaque reading surface |
-| `primitive.palette.prism.light.surfaceAlt` | color | `#f2edfe` | Secondary reading surface |
-| `primitive.palette.prism.light.text` | color | `#171130` | Body ink |
-| `primitive.palette.prism.light.muted` | color | `#402e76` | Supporting ink |
-| `primitive.palette.prism.light.primary` | color | `#7338EF` | Action colour |
-| `primitive.palette.prism.light.onPrimary` | color | `#ffffff` | Ink on the action colour |
-| `primitive.palette.prism.light.primarySoft` | color | `#e6dbfc` | Selected or authored container |
-| `primitive.palette.prism.light.onPrimarySoft` | color | `#2b195a` | Ink on the soft container |
-| `primitive.palette.prism.light.secondary` | color | `#D125AB` | Second action colour, from the companion |
+| `primitive.palette.prism.seed` | color | `#7C4FD8` | None |
+| `primitive.palette.prism.companion` | color | `#A839DE` | None |
+| `primitive.palette.prism.glow` | color | `#76C9F6` | None |
+| `primitive.palette.prism.light.canvas` | color | `#F8F6FF` | Foundation behind every surface |
+| `primitive.palette.prism.light.surface` | color | `#FEFEFF` | Opaque reading surface |
+| `primitive.palette.prism.light.surfaceAlt` | color | `#F0ECFE` | Secondary reading surface |
+| `primitive.palette.prism.light.text` | color | `#1C152F` | Body ink |
+| `primitive.palette.prism.light.muted` | color | `#4B3D71` | Supporting ink |
+| `primitive.palette.prism.light.primary` | color | `#7C4FD8` | Action colour |
+| `primitive.palette.prism.light.onPrimary` | color | `#FFFFFF` | Ink on the action colour |
+| `primitive.palette.prism.light.primarySoft` | color | `#D6CEF8` | Selected or authored container |
+| `primitive.palette.prism.light.onPrimarySoft` | color | `#341767` | Ink on the soft container |
+| `primitive.palette.prism.light.secondary` | color | `#955EB5` | Second action colour |
 | `primitive.palette.prism.light.onSecondary` | color | `#FFFFFF` | Ink on the second action colour |
-| `primitive.palette.prism.light.secondarySoft` | color | `#FFD7F1` | Second soft container |
-| `primitive.palette.prism.light.onSecondarySoft` | color | `#62084F` | Ink on the second soft container |
-| `primitive.palette.prism.light.outline` | color | `#624a9f` | Functional boundary |
-| `primitive.palette.prism.light.decorative` | color | `#7338EF` | Atmosphere and decorative light |
-| `primitive.palette.prism.light.companion` | color | `#EF48C6` | Paired atmosphere colour |
-| `primitive.palette.prism.light.glow` | color | `#52BDF3` | Highlight light |
-| `primitive.palette.prism.dark.canvas` | color | `#120d26` | Foundation behind every surface |
-| `primitive.palette.prism.dark.surface` | color | `#1d1730` | Opaque reading surface |
-| `primitive.palette.prism.dark.surfaceAlt` | color | `#332756` | Secondary reading surface |
-| `primitive.palette.prism.dark.text` | color | `#f7f3fe` | Body ink |
-| `primitive.palette.prism.dark.muted` | color | `#dbcbfb` | Supporting ink |
-| `primitive.palette.prism.dark.primary` | color | `#c8b1f9` | Action colour |
-| `primitive.palette.prism.dark.onPrimary` | color | `#16102e` | Ink on the action colour |
-| `primitive.palette.prism.dark.primarySoft` | color | `#331e65` | Selected or authored container |
-| `primitive.palette.prism.dark.onPrimarySoft` | color | `#ebe3fd` | Ink on the soft container |
-| `primitive.palette.prism.dark.secondary` | color | `#D08BB9` | Second action colour, from the companion |
-| `primitive.palette.prism.dark.onSecondary` | color | `#1B0815` | Ink on the second action colour |
-| `primitive.palette.prism.dark.secondarySoft` | color | `#43293A` | Second soft container |
-| `primitive.palette.prism.dark.onSecondarySoft` | color | `#F0CBE3` | Ink on the second soft container |
-| `primitive.palette.prism.dark.outline` | color | `#bfa3f8` | Functional boundary |
-| `primitive.palette.prism.dark.decorative` | color | `#7e48f0` | Atmosphere and decorative light |
-| `primitive.palette.prism.dark.companion` | color | `#EF48C6` | Paired atmosphere colour |
-| `primitive.palette.prism.dark.glow` | color | `#52BDF3` | Highlight light |
-| `primitive.palette.fuchsia.seed` | color | `#C01993` | None |
-| `primitive.palette.fuchsia.companion` | color | `#7C4DFF` | None |
-| `primitive.palette.fuchsia.glow` | color | `#FF96DA` | None |
-| `primitive.palette.fuchsia.light.canvas` | color | `#fcf5fa` | Foundation behind every surface |
-| `primitive.palette.fuchsia.light.surface` | color | `#ffffff` | Opaque reading surface |
-| `primitive.palette.fuchsia.light.surfaceAlt` | color | `#f9eaf5` | Secondary reading surface |
-| `primitive.palette.fuchsia.light.text` | color | `#210d25` | Body ink |
-| `primitive.palette.fuchsia.light.muted` | color | `#5b2356` | Supporting ink |
-| `primitive.palette.fuchsia.light.primary` | color | `#C01993` | Action colour |
-| `primitive.palette.fuchsia.light.onPrimary` | color | `#ffffff` | Ink on the action colour |
-| `primitive.palette.fuchsia.light.primarySoft` | color | `#f4d6ec` | Selected or authored container |
-| `primitive.palette.fuchsia.light.onPrimarySoft` | color | `#440f3d` | Ink on the soft container |
-| `primitive.palette.fuchsia.light.secondary` | color | `#7B55F2` | Second action colour, from the companion |
+| `primitive.palette.prism.light.secondarySoft` | color | `#F1E6F9` | Second soft container |
+| `primitive.palette.prism.light.onSecondarySoft` | color | `#430E5B` | Ink on the second soft container |
+| `primitive.palette.prism.light.outline` | color | `#6F5FA0` | Functional boundary |
+| `primitive.palette.prism.light.decorative` | color | `#884BF6` | Atmosphere and decorative light |
+| `primitive.palette.prism.light.companion` | color | `#A839DE` | Paired atmosphere colour |
+| `primitive.palette.prism.light.glow` | color | `#76C9F6` | Highlight light |
+| `primitive.palette.prism.light.chartSeries1` | color | `#A243AB` | Chart series 1 |
+| `primitive.palette.prism.light.chartSeries2` | color | `#C5353A` | Chart series 2 |
+| `primitive.palette.prism.light.chartSeries3` | color | `#906B00` | Chart series 3 |
+| `primitive.palette.prism.light.chartSeries4` | color | `#008A1A` | Chart series 4 |
+| `primitive.palette.prism.light.chartSeries5` | color | `#00818B` | Chart series 5 |
+| `primitive.palette.prism.light.chartSeries6` | color | `#3969D9` | Chart series 6 |
+| `primitive.palette.prism.light.chartHeat1` | color | `#EFECFF` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.prism.light.chartOnHeat1` | color | `#000000` | Ink on intensity step 1 |
+| `primitive.palette.prism.light.chartHeat2` | color | `#D7CFFA` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.prism.light.chartOnHeat2` | color | `#000000` | Ink on intensity step 2 |
+| `primitive.palette.prism.light.chartHeat3` | color | `#C0B3F3` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.prism.light.chartOnHeat3` | color | `#000000` | Ink on intensity step 3 |
+| `primitive.palette.prism.light.chartHeat4` | color | `#AA97EA` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.prism.light.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
+| `primitive.palette.prism.light.chartHeat5` | color | `#957AE1` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.prism.light.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
+| `primitive.palette.prism.light.chartAxis` | color | `#6F5FA0` | Chart axis rule |
+| `primitive.palette.prism.light.chartGrid` | color | `rgba(28, 21, 47, 0.12)` | Chart gridline |
+| `primitive.palette.prism.dark.canvas` | color | `#100C1D` | Foundation behind every surface |
+| `primitive.palette.prism.dark.surface` | color | `#1A1629` | Opaque reading surface |
+| `primitive.palette.prism.dark.surfaceAlt` | color | `#29223E` | Secondary reading surface |
+| `primitive.palette.prism.dark.text` | color | `#F4F2FC` | Body ink |
+| `primitive.palette.prism.dark.muted` | color | `#CCC5E9` | Supporting ink |
+| `primitive.palette.prism.dark.primary` | color | `#B8A5F9` | Action colour |
+| `primitive.palette.prism.dark.onPrimary` | color | `#130E21` | Ink on the action colour |
+| `primitive.palette.prism.dark.primarySoft` | color | `#32205A` | Selected or authored container |
+| `primitive.palette.prism.dark.onPrimarySoft` | color | `#DFD8FF` | Ink on the soft container |
+| `primitive.palette.prism.dark.secondary` | color | `#B078D1` | Second action colour |
+| `primitive.palette.prism.dark.onSecondary` | color | `#170C1E` | Ink on the second action colour |
+| `primitive.palette.prism.dark.secondarySoft` | color | `#4B2F5B` | Second soft container |
+| `primitive.palette.prism.dark.onSecondarySoft` | color | `#ECD3FC` | Ink on the second soft container |
+| `primitive.palette.prism.dark.outline` | color | `#9B8EC8` | Functional boundary |
+| `primitive.palette.prism.dark.decorative` | color | `#8D54FA` | Atmosphere and decorative light |
+| `primitive.palette.prism.dark.companion` | color | `#AF41E4` | Paired atmosphere colour |
+| `primitive.palette.prism.dark.glow` | color | `#76C9F6` | Highlight light |
+| `primitive.palette.prism.dark.chartSeries1` | color | `#DA78E3` | Chart series 1 |
+| `primitive.palette.prism.dark.chartSeries2` | color | `#FF716D` | Chart series 2 |
+| `primitive.palette.prism.dark.chartSeries3` | color | `#D09B00` | Chart series 3 |
+| `primitive.palette.prism.dark.chartSeries4` | color | `#50C054` | Chart series 4 |
+| `primitive.palette.prism.dark.chartSeries5` | color | `#00BAC8` | Chart series 5 |
+| `primitive.palette.prism.dark.chartSeries6` | color | `#76A2FF` | Chart series 6 |
+| `primitive.palette.prism.dark.chartHeat1` | color | `#2E2B3C` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.prism.dark.chartOnHeat1` | color | `#FFFFFF` | Ink on intensity step 1 |
+| `primitive.palette.prism.dark.chartHeat2` | color | `#494165` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.prism.dark.chartOnHeat2` | color | `#FFFFFF` | Ink on intensity step 2 |
+| `primitive.palette.prism.dark.chartHeat3` | color | `#665891` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.prism.dark.chartOnHeat3` | color | `#FFFFFF` | Ink on intensity step 3 |
+| `primitive.palette.prism.dark.chartHeat4` | color | `#8571C0` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.prism.dark.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
+| `primitive.palette.prism.dark.chartHeat5` | color | `#A48AF2` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.prism.dark.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
+| `primitive.palette.prism.dark.chartAxis` | color | `#9B8EC8` | Chart axis rule |
+| `primitive.palette.prism.dark.chartGrid` | color | `rgba(244, 242, 252, 0.16)` | Chart gridline |
+| `primitive.palette.fuchsia.seed` | color | `#C22879` | None |
+| `primitive.palette.fuchsia.companion` | color | `#C91FAE` | None |
+| `primitive.palette.fuchsia.glow` | color | `#C1B2F6` | None |
+| `primitive.palette.fuchsia.light.canvas` | color | `#FFF4F8` | Foundation behind every surface |
+| `primitive.palette.fuchsia.light.surface` | color | `#FFFEFE` | Opaque reading surface |
+| `primitive.palette.fuchsia.light.surfaceAlt` | color | `#FDE9F0` | Secondary reading surface |
+| `primitive.palette.fuchsia.light.text` | color | `#2C101C` | Body ink |
+| `primitive.palette.fuchsia.light.muted` | color | `#6A324B` | Supporting ink |
+| `primitive.palette.fuchsia.light.primary` | color | `#C22879` | Action colour |
+| `primitive.palette.fuchsia.light.onPrimary` | color | `#FFFFFF` | Ink on the action colour |
+| `primitive.palette.fuchsia.light.primarySoft` | color | `#F8C3D7` | Selected or authored container |
+| `primitive.palette.fuchsia.light.onPrimarySoft` | color | `#580032` | Ink on the soft container |
+| `primitive.palette.fuchsia.light.secondary` | color | `#AC5699` | Second action colour |
 | `primitive.palette.fuchsia.light.onSecondary` | color | `#FFFFFF` | Ink on the second action colour |
-| `primitive.palette.fuchsia.light.secondarySoft` | color | `#E3E1FF` | Second soft container |
-| `primitive.palette.fuchsia.light.onSecondarySoft` | color | `#39227A` | Ink on the second soft container |
-| `primitive.palette.fuchsia.light.outline` | color | `#813e7a` | Functional boundary |
-| `primitive.palette.fuchsia.light.decorative` | color | `#C01993` | Atmosphere and decorative light |
-| `primitive.palette.fuchsia.light.companion` | color | `#7C4DFF` | Paired atmosphere colour |
-| `primitive.palette.fuchsia.light.glow` | color | `#FF96DA` | Highlight light |
-| `primitive.palette.fuchsia.dark.canvas` | color | `#190a1e` | Foundation behind every surface |
-| `primitive.palette.fuchsia.dark.surface` | color | `#241427` | Opaque reading surface |
-| `primitive.palette.fuchsia.dark.surfaceAlt` | color | `#422144` | Secondary reading surface |
-| `primitive.palette.fuchsia.dark.text` | color | `#fbf1f9` | Body ink |
-| `primitive.palette.fuchsia.dark.muted` | color | `#efc3e3` | Supporting ink |
-| `primitive.palette.fuchsia.dark.primary` | color | `#e6a5d5` | Action colour |
-| `primitive.palette.fuchsia.dark.onPrimary` | color | `#1f0d23` | Ink on the action colour |
-| `primitive.palette.fuchsia.dark.primarySoft` | color | `#4e1344` | Selected or authored container |
-| `primitive.palette.fuchsia.dark.onPrimarySoft` | color | `#f6dff0` | Ink on the soft container |
-| `primitive.palette.fuchsia.dark.secondary` | color | `#A29BDF` | Second action colour, from the companion |
-| `primitive.palette.fuchsia.dark.onSecondary` | color | `#0F0C1F` | Ink on the second action colour |
-| `primitive.palette.fuchsia.dark.secondarySoft` | color | `#322F48` | Second soft container |
-| `primitive.palette.fuchsia.dark.onSecondarySoft` | color | `#D5D3F7` | Ink on the second soft container |
-| `primitive.palette.fuchsia.dark.outline` | color | `#e295cd` | Functional boundary |
-| `primitive.palette.fuchsia.dark.decorative` | color | `#c52b9c` | Atmosphere and decorative light |
-| `primitive.palette.fuchsia.dark.companion` | color | `#7C4DFF` | Paired atmosphere colour |
-| `primitive.palette.fuchsia.dark.glow` | color | `#FF96DA` | Highlight light |
-| `primitive.palette.cobalt.seed` | color | `#2758E8` | None |
-| `primitive.palette.cobalt.companion` | color | `#6D47F2` | None |
-| `primitive.palette.cobalt.glow` | color | `#48C6F0` | None |
-| `primitive.palette.cobalt.light.canvas` | color | `#f5f7fe` | Foundation behind every surface |
-| `primitive.palette.cobalt.light.surface` | color | `#ffffff` | Opaque reading surface |
-| `primitive.palette.cobalt.light.surfaceAlt` | color | `#ecf0fd` | Secondary reading surface |
-| `primitive.palette.cobalt.light.text` | color | `#0d1530` | Body ink |
-| `primitive.palette.cobalt.light.muted` | color | `#263974` | Supporting ink |
-| `primitive.palette.cobalt.light.primary` | color | `#2758E8` | Action colour |
-| `primitive.palette.cobalt.light.onPrimary` | color | `#ffffff` | Ink on the action colour |
-| `primitive.palette.cobalt.light.primarySoft` | color | `#d8e1fb` | Selected or authored container |
-| `primitive.palette.cobalt.light.onPrimarySoft` | color | `#132458` | Ink on the soft container |
-| `primitive.palette.cobalt.light.secondary` | color | `#6C4DEA` | Second action colour, from the companion |
-| `primitive.palette.cobalt.light.onSecondary` | color | `#FFFFFF` | Ink on the second action colour |
-| `primitive.palette.cobalt.light.secondarySoft` | color | `#E1E1FF` | Second soft container |
-| `primitive.palette.cobalt.light.onSecondarySoft` | color | `#36247B` | Ink on the second soft container |
-| `primitive.palette.cobalt.light.outline` | color | `#44579c` | Functional boundary |
-| `primitive.palette.cobalt.light.decorative` | color | `#2758E8` | Atmosphere and decorative light |
-| `primitive.palette.cobalt.light.companion` | color | `#6D47F2` | Paired atmosphere colour |
-| `primitive.palette.cobalt.light.glow` | color | `#48C6F0` | Highlight light |
-| `primitive.palette.cobalt.dark.canvas` | color | `#0b1025` | Foundation behind every surface |
-| `primitive.palette.cobalt.dark.surface` | color | `#151a30` | Opaque reading surface |
-| `primitive.palette.cobalt.dark.surfaceAlt` | color | `#252d55` | Secondary reading surface |
-| `primitive.palette.cobalt.dark.text` | color | `#f2f5fe` | Body ink |
-| `primitive.palette.cobalt.dark.muted` | color | `#c7d4f9` | Supporting ink |
-| `primitive.palette.cobalt.dark.primary` | color | `#abbef6` | Action colour |
-| `primitive.palette.cobalt.dark.onPrimary` | color | `#0d142d` | Ink on the action colour |
-| `primitive.palette.cobalt.dark.primarySoft` | color | `#182962` | Selected or authored container |
-| `primitive.palette.cobalt.dark.onPrimarySoft` | color | `#e1e8fc` | Ink on the soft container |
-| `primitive.palette.cobalt.dark.secondary` | color | `#9F9ED6` | Second action colour, from the companion |
-| `primitive.palette.cobalt.dark.onSecondary` | color | `#0E0D1D` | Ink on the second action colour |
-| `primitive.palette.cobalt.dark.secondarySoft` | color | `#313045` | Second soft container |
-| `primitive.palette.cobalt.dark.onSecondarySoft` | color | `#D4D4F2` | Ink on the second soft container |
-| `primitive.palette.cobalt.dark.outline` | color | `#9cb2f4` | Functional boundary |
-| `primitive.palette.cobalt.dark.decorative` | color | `#3865ea` | Atmosphere and decorative light |
-| `primitive.palette.cobalt.dark.companion` | color | `#6D47F2` | Paired atmosphere colour |
-| `primitive.palette.cobalt.dark.glow` | color | `#48C6F0` | Highlight light |
-| `primitive.palette.ion.seed` | color | `#007E97` | None |
-| `primitive.palette.ion.companion` | color | `#3D45E5` | None |
-| `primitive.palette.ion.glow` | color | `#36DCD1` | None |
-| `primitive.palette.ion.light.canvas` | color | `#f4f9fa` | Foundation behind every surface |
-| `primitive.palette.ion.light.surface` | color | `#ffffff` | Opaque reading surface |
-| `primitive.palette.ion.light.surfaceAlt` | color | `#e8f3f6` | Secondary reading surface |
-| `primitive.palette.ion.light.text` | color | `#081a25` | Body ink |
-| `primitive.palette.ion.light.muted` | color | `#184757` | Supporting ink |
-| `primitive.palette.ion.light.primary` | color | `#007E97` | Action colour |
-| `primitive.palette.ion.light.onPrimary` | color | `#ffffff` | Ink on the action colour |
-| `primitive.palette.ion.light.primarySoft` | color | `#d1e8ec` | Selected or authored container |
-| `primitive.palette.ion.light.onPrimarySoft` | color | `#06303e` | Ink on the soft container |
-| `primitive.palette.ion.light.secondary` | color | `#4F5E9B` | Second action colour, from the companion |
+| `primitive.palette.fuchsia.light.secondarySoft` | color | `#F8E4F3` | Second soft container |
+| `primitive.palette.fuchsia.light.onSecondarySoft` | color | `#520246` | Ink on the second soft container |
+| `primitive.palette.fuchsia.light.outline` | color | `#985270` | Functional boundary |
+| `primitive.palette.fuchsia.light.decorative` | color | `#D61883` | Atmosphere and decorative light |
+| `primitive.palette.fuchsia.light.companion` | color | `#C91FAE` | Paired atmosphere colour |
+| `primitive.palette.fuchsia.light.glow` | color | `#C1B2F6` | Highlight light |
+| `primitive.palette.fuchsia.light.chartSeries1` | color | `#C5353A` | Chart series 1 |
+| `primitive.palette.fuchsia.light.chartSeries2` | color | `#906B00` | Chart series 2 |
+| `primitive.palette.fuchsia.light.chartSeries3` | color | `#008A1A` | Chart series 3 |
+| `primitive.palette.fuchsia.light.chartSeries4` | color | `#00818B` | Chart series 4 |
+| `primitive.palette.fuchsia.light.chartSeries5` | color | `#3969D9` | Chart series 5 |
+| `primitive.palette.fuchsia.light.chartSeries6` | color | `#A243AB` | Chart series 6 |
+| `primitive.palette.fuchsia.light.chartHeat1` | color | `#FFE7F0` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.fuchsia.light.chartOnHeat1` | color | `#000000` | Ink on intensity step 1 |
+| `primitive.palette.fuchsia.light.chartHeat2` | color | `#F7C6D8` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.fuchsia.light.chartOnHeat2` | color | `#000000` | Ink on intensity step 2 |
+| `primitive.palette.fuchsia.light.chartHeat3` | color | `#ECA6C2` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.fuchsia.light.chartOnHeat3` | color | `#000000` | Ink on intensity step 3 |
+| `primitive.palette.fuchsia.light.chartHeat4` | color | `#E085AB` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.fuchsia.light.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
+| `primitive.palette.fuchsia.light.chartHeat5` | color | `#D36495` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.fuchsia.light.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
+| `primitive.palette.fuchsia.light.chartAxis` | color | `#985270` | Chart axis rule |
+| `primitive.palette.fuchsia.light.chartGrid` | color | `rgba(44, 16, 28, 0.12)` | Chart gridline |
+| `primitive.palette.fuchsia.dark.canvas` | color | `#1B0910` | Foundation behind every surface |
+| `primitive.palette.fuchsia.dark.surface` | color | `#27121B` | Opaque reading surface |
+| `primitive.palette.fuchsia.dark.surfaceAlt` | color | `#3A1D29` | Secondary reading surface |
+| `primitive.palette.fuchsia.dark.text` | color | `#FCF0F4` | Body ink |
+| `primitive.palette.fuchsia.dark.muted` | color | `#E6BECD` | Supporting ink |
+| `primitive.palette.fuchsia.dark.primary` | color | `#F98CBA` | Action colour |
+| `primitive.palette.fuchsia.dark.onPrimary` | color | `#1F0913` | Ink on the action colour |
+| `primitive.palette.fuchsia.dark.primarySoft` | color | `#511131` | Selected or authored container |
+| `primitive.palette.fuchsia.dark.onPrimarySoft` | color | `#FFCFE1` | Ink on the soft container |
+| `primitive.palette.fuchsia.dark.secondary` | color | `#C870B4` | Second action colour |
+| `primitive.palette.fuchsia.dark.onSecondary` | color | `#1C0A18` | Ink on the second action colour |
+| `primitive.palette.fuchsia.dark.secondarySoft` | color | `#572B4D` | Second soft container |
+| `primitive.palette.fuchsia.dark.onSecondarySoft` | color | `#F9D0ED` | Ink on the second soft container |
+| `primitive.palette.fuchsia.dark.outline` | color | `#C2829C` | Functional boundary |
+| `primitive.palette.fuchsia.dark.decorative` | color | `#E01A8A` | Atmosphere and decorative light |
+| `primitive.palette.fuchsia.dark.companion` | color | `#D029B5` | Paired atmosphere colour |
+| `primitive.palette.fuchsia.dark.glow` | color | `#C1B2F6` | Highlight light |
+| `primitive.palette.fuchsia.dark.chartSeries1` | color | `#FF716D` | Chart series 1 |
+| `primitive.palette.fuchsia.dark.chartSeries2` | color | `#D09B00` | Chart series 2 |
+| `primitive.palette.fuchsia.dark.chartSeries3` | color | `#50C054` | Chart series 3 |
+| `primitive.palette.fuchsia.dark.chartSeries4` | color | `#00BAC8` | Chart series 4 |
+| `primitive.palette.fuchsia.dark.chartSeries5` | color | `#76A2FF` | Chart series 5 |
+| `primitive.palette.fuchsia.dark.chartSeries6` | color | `#DA78E3` | Chart series 6 |
+| `primitive.palette.fuchsia.dark.chartHeat1` | color | `#3A282F` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.fuchsia.dark.chartOnHeat1` | color | `#FFFFFF` | Ink on intensity step 1 |
+| `primitive.palette.fuchsia.dark.chartHeat2` | color | `#613A4A` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.fuchsia.dark.chartOnHeat2` | color | `#FFFFFF` | Ink on intensity step 2 |
+| `primitive.palette.fuchsia.dark.chartHeat3` | color | `#8B4C67` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.fuchsia.dark.chartOnHeat3` | color | `#FFFFFF` | Ink on intensity step 3 |
+| `primitive.palette.fuchsia.dark.chartHeat4` | color | `#B65F85` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.fuchsia.dark.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
+| `primitive.palette.fuchsia.dark.chartHeat5` | color | `#E473A5` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.fuchsia.dark.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
+| `primitive.palette.fuchsia.dark.chartAxis` | color | `#C2829C` | Chart axis rule |
+| `primitive.palette.fuchsia.dark.chartGrid` | color | `rgba(252, 240, 244, 0.16)` | Chart gridline |
+| `primitive.palette.ember.seed` | color | `#AA5915` | None |
+| `primitive.palette.ember.companion` | color | `#CA4C10` | None |
+| `primitive.palette.ember.glow` | color | `#F79FC3` | None |
+| `primitive.palette.ember.light.canvas` | color | `#FFF5EF` | Foundation behind every surface |
+| `primitive.palette.ember.light.surface` | color | `#FFFEFD` | Opaque reading surface |
+| `primitive.palette.ember.light.surfaceAlt` | color | `#FDEBE0` | Secondary reading surface |
+| `primitive.palette.ember.light.text` | color | `#2C1302` | Body ink |
+| `primitive.palette.ember.light.muted` | color | `#6A3914` | Supporting ink |
+| `primitive.palette.ember.light.primary` | color | `#AA5915` | Action colour |
+| `primitive.palette.ember.light.onPrimary` | color | `#FFFFFF` | Ink on the action colour |
+| `primitive.palette.ember.light.primarySoft` | color | `#F8C9AC` | Selected or authored container |
+| `primitive.palette.ember.light.onPrimarySoft` | color | `#4A2100` | Ink on the soft container |
+| `primitive.palette.ember.light.secondary` | color | `#B85A35` | Second action colour |
+| `primitive.palette.ember.light.onSecondary` | color | `#FFFFFF` | Ink on the second action colour |
+| `primitive.palette.ember.light.secondarySoft` | color | `#F9E7E0` | Second soft container |
+| `primitive.palette.ember.light.onSecondarySoft` | color | `#521800` | Ink on the second soft container |
+| `primitive.palette.ember.light.outline` | color | `#985A2E` | Functional boundary |
+| `primitive.palette.ember.light.decorative` | color | `#B85F0F` | Atmosphere and decorative light |
+| `primitive.palette.ember.light.companion` | color | `#CA4C10` | Paired atmosphere colour |
+| `primitive.palette.ember.light.glow` | color | `#F79FC3` | Highlight light |
+| `primitive.palette.ember.light.chartSeries1` | color | `#906B00` | Chart series 1 |
+| `primitive.palette.ember.light.chartSeries2` | color | `#008A1A` | Chart series 2 |
+| `primitive.palette.ember.light.chartSeries3` | color | `#00818B` | Chart series 3 |
+| `primitive.palette.ember.light.chartSeries4` | color | `#3969D9` | Chart series 4 |
+| `primitive.palette.ember.light.chartSeries5` | color | `#A243AB` | Chart series 5 |
+| `primitive.palette.ember.light.chartSeries6` | color | `#C5353A` | Chart series 6 |
+| `primitive.palette.ember.light.chartHeat1` | color | `#FFEADD` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.ember.light.chartOnHeat1` | color | `#000000` | Ink on intensity step 1 |
+| `primitive.palette.ember.light.chartHeat2` | color | `#F6CCB1` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.ember.light.chartOnHeat2` | color | `#000000` | Ink on intensity step 2 |
+| `primitive.palette.ember.light.chartHeat3` | color | `#ECAE86` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.ember.light.chartOnHeat3` | color | `#000000` | Ink on intensity step 3 |
+| `primitive.palette.ember.light.chartHeat4` | color | `#E0905A` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.ember.light.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
+| `primitive.palette.ember.light.chartHeat5` | color | `#D37121` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.ember.light.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
+| `primitive.palette.ember.light.chartAxis` | color | `#985A2E` | Chart axis rule |
+| `primitive.palette.ember.light.chartGrid` | color | `rgba(44, 19, 2, 0.12)` | Chart gridline |
+| `primitive.palette.ember.dark.canvas` | color | `#1B0B02` | Foundation behind every surface |
+| `primitive.palette.ember.dark.surface` | color | `#271407` | Opaque reading surface |
+| `primitive.palette.ember.dark.surfaceAlt` | color | `#3A200E` | Secondary reading surface |
+| `primitive.palette.ember.dark.text` | color | `#FBF1EB` | Body ink |
+| `primitive.palette.ember.dark.muted` | color | `#E5C2AD` | Supporting ink |
+| `primitive.palette.ember.dark.primary` | color | `#F99956` | Action colour |
+| `primitive.palette.ember.dark.onPrimary` | color | `#1F0C02` | Ink on the action colour |
+| `primitive.palette.ember.dark.primarySoft` | color | `#45240B` | Selected or authored container |
+| `primitive.palette.ember.dark.onPrimarySoft` | color | `#FFD4B9` | Ink on the soft container |
+| `primitive.palette.ember.dark.secondary` | color | `#D17654` | Second action colour |
+| `primitive.palette.ember.dark.onSecondary` | color | `#200B04` | Ink on the second action colour |
+| `primitive.palette.ember.dark.secondarySoft` | color | `#5C2F1E` | Second soft container |
+| `primitive.palette.ember.dark.onSecondarySoft` | color | `#FFD3C3` | Ink on the second soft container |
+| `primitive.palette.ember.dark.outline` | color | `#C28A65` | Functional boundary |
+| `primitive.palette.ember.dark.decorative` | color | `#C06310` | Atmosphere and decorative light |
+| `primitive.palette.ember.dark.companion` | color | `#D35011` | Paired atmosphere colour |
+| `primitive.palette.ember.dark.glow` | color | `#F79FC3` | Highlight light |
+| `primitive.palette.ember.dark.chartSeries1` | color | `#D09B00` | Chart series 1 |
+| `primitive.palette.ember.dark.chartSeries2` | color | `#50C054` | Chart series 2 |
+| `primitive.palette.ember.dark.chartSeries3` | color | `#00BAC8` | Chart series 3 |
+| `primitive.palette.ember.dark.chartSeries4` | color | `#76A2FF` | Chart series 4 |
+| `primitive.palette.ember.dark.chartSeries5` | color | `#DA78E3` | Chart series 5 |
+| `primitive.palette.ember.dark.chartSeries6` | color | `#FF716D` | Chart series 6 |
+| `primitive.palette.ember.dark.chartHeat1` | color | `#3A2A1F` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.ember.dark.chartOnHeat1` | color | `#FFFFFF` | Ink on intensity step 1 |
+| `primitive.palette.ember.dark.chartHeat2` | color | `#613E27` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.ember.dark.chartOnHeat2` | color | `#FFFFFF` | Ink on intensity step 2 |
+| `primitive.palette.ember.dark.chartHeat3` | color | `#8B542E` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.ember.dark.chartOnHeat3` | color | `#FFFFFF` | Ink on intensity step 3 |
+| `primitive.palette.ember.dark.chartHeat4` | color | `#B76A32` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.ember.dark.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
+| `primitive.palette.ember.dark.chartHeat5` | color | `#E48135` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.ember.dark.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
+| `primitive.palette.ember.dark.chartAxis` | color | `#C28A65` | Chart axis rule |
+| `primitive.palette.ember.dark.chartGrid` | color | `rgba(251, 241, 235, 0.16)` | Chart gridline |
+| `primitive.palette.ion.seed` | color | `#568018` | None |
+| `primitive.palette.ion.companion` | color | `#7A8210` | None |
+| `primitive.palette.ion.glow` | color | `#F7A976` | None |
+| `primitive.palette.ion.light.canvas` | color | `#F4FAF0` | Foundation behind every surface |
+| `primitive.palette.ion.light.surface` | color | `#FDFFFC` | Opaque reading surface |
+| `primitive.palette.ion.light.surfaceAlt` | color | `#EAF3E2` | Secondary reading surface |
+| `primitive.palette.ion.light.text` | color | `#131F04` | Body ink |
+| `primitive.palette.ion.light.muted` | color | `#38501A` | Supporting ink |
+| `primitive.palette.ion.light.primary` | color | `#568018` | Action colour |
+| `primitive.palette.ion.light.onPrimary` | color | `#FFFFFF` | Ink on the action colour |
+| `primitive.palette.ion.light.primarySoft` | color | `#BCE396` | Selected or authored container |
+| `primitive.palette.ion.light.onPrimarySoft` | color | `#203500` | Ink on the soft container |
+| `primitive.palette.ion.light.secondary` | color | `#737A31` | Second action colour |
 | `primitive.palette.ion.light.onSecondary` | color | `#FFFFFF` | Ink on the second action colour |
-| `primitive.palette.ion.light.secondarySoft` | color | `#DCE4FC` | Second soft container |
-| `primitive.palette.ion.light.onSecondarySoft` | color | `#2B355B` | Ink on the second soft container |
-| `primitive.palette.ion.light.outline` | color | `#34667c` | Functional boundary |
-| `primitive.palette.ion.light.decorative` | color | `#007E97` | Atmosphere and decorative light |
-| `primitive.palette.ion.light.companion` | color | `#3D45E5` | Paired atmosphere colour |
-| `primitive.palette.ion.light.glow` | color | `#36DCD1` | Highlight light |
-| `primitive.palette.ion.dark.canvas` | color | `#07141e` | Foundation behind every surface |
-| `primitive.palette.ion.dark.surface` | color | `#111e27` | Opaque reading surface |
-| `primitive.palette.ion.dark.surfaceAlt` | color | `#1d3445` | Secondary reading surface |
-| `primitive.palette.ion.dark.text` | color | `#f0f7f9` | Body ink |
-| `primitive.palette.ion.dark.muted` | color | `#bddde4` | Supporting ink |
-| `primitive.palette.ion.dark.primary` | color | `#9ccdd6` | Action colour |
-| `primitive.palette.ion.dark.onPrimary` | color | `#081924` | Ink on the action colour |
-| `primitive.palette.ion.dark.primarySoft` | color | `#0a3646` | Selected or authored container |
-| `primitive.palette.ion.dark.onPrimarySoft` | color | `#dbedf0` | Ink on the soft container |
-| `primitive.palette.ion.dark.secondary` | color | `#99A3C6` | Second action colour, from the companion |
-| `primitive.palette.ion.dark.onSecondary` | color | `#0C0F19` | Ink on the second action colour |
-| `primitive.palette.ion.dark.secondarySoft` | color | `#2E323F` | Second soft container |
-| `primitive.palette.ion.dark.onSecondarySoft` | color | `#D1D7E9` | Ink on the second soft container |
-| `primitive.palette.ion.dark.outline` | color | `#8ac4cf` | Functional boundary |
-| `primitive.palette.ion.dark.decorative` | color | `#14889f` | Atmosphere and decorative light |
-| `primitive.palette.ion.dark.companion` | color | `#3D45E5` | Paired atmosphere colour |
-| `primitive.palette.ion.dark.glow` | color | `#36DCD1` | Highlight light |
-| `primitive.palette.amethyst.seed` | color | `#8430C6` | None |
-| `primitive.palette.amethyst.companion` | color | `#CE49B2` | None |
-| `primitive.palette.amethyst.glow` | color | `#9198FF` | None |
-| `primitive.palette.amethyst.light.canvas` | color | `#f9f6fc` | Foundation behind every surface |
-| `primitive.palette.amethyst.light.surface` | color | `#ffffff` | Opaque reading surface |
-| `primitive.palette.amethyst.light.surfaceAlt` | color | `#f4ecfa` | Secondary reading surface |
-| `primitive.palette.amethyst.light.text` | color | `#19102b` | Body ink |
-| `primitive.palette.amethyst.light.muted` | color | `#462b68` | Supporting ink |
-| `primitive.palette.amethyst.light.primary` | color | `#8430C6` | Action colour |
-| `primitive.palette.amethyst.light.onPrimary` | color | `#ffffff` | Ink on the action colour |
-| `primitive.palette.amethyst.light.primarySoft` | color | `#e9daf5` | Selected or authored container |
-| `primitive.palette.amethyst.light.onPrimarySoft` | color | `#30174d` | Ink on the soft container |
-| `primitive.palette.amethyst.light.secondary` | color | `#C13CA6` | Second action colour, from the companion |
-| `primitive.palette.amethyst.light.onSecondary` | color | `#FFFFFF` | Ink on the second action colour |
-| `primitive.palette.amethyst.light.secondarySoft` | color | `#FFD6F3` | Second soft container |
-| `primitive.palette.amethyst.light.onSecondarySoft` | color | `#610951` | Ink on the second soft container |
-| `primitive.palette.amethyst.light.outline` | color | `#69478f` | Functional boundary |
-| `primitive.palette.amethyst.light.decorative` | color | `#8430C6` | Atmosphere and decorative light |
-| `primitive.palette.amethyst.light.companion` | color | `#CE49B2` | Paired atmosphere colour |
-| `primitive.palette.amethyst.light.glow` | color | `#9198FF` | Highlight light |
-| `primitive.palette.amethyst.dark.canvas` | color | `#130d22` | Foundation behind every surface |
-| `primitive.palette.amethyst.dark.surface` | color | `#1e162c` | Opaque reading surface |
-| `primitive.palette.amethyst.dark.surfaceAlt` | color | `#36254e` | Secondary reading surface |
-| `primitive.palette.amethyst.dark.text` | color | `#f8f3fc` | Body ink |
-| `primitive.palette.amethyst.dark.muted` | color | `#dfc9f0` | Supporting ink |
-| `primitive.palette.amethyst.dark.primary` | color | `#cfaee9` | Action colour |
-| `primitive.palette.amethyst.dark.onPrimary` | color | `#180f29` | Ink on the action colour |
-| `primitive.palette.amethyst.dark.primarySoft` | color | `#391b56` | Selected or authored container |
-| `primitive.palette.amethyst.dark.onPrimarySoft` | color | `#eee2f7` | Ink on the soft container |
-| `primitive.palette.amethyst.dark.secondary` | color | `#C98FB9` | Second action colour, from the companion |
-| `primitive.palette.amethyst.dark.onSecondary` | color | `#190915` | Ink on the second action colour |
-| `primitive.palette.amethyst.dark.secondarySoft` | color | `#402B3A` | Second soft container |
-| `primitive.palette.amethyst.dark.onSecondarySoft` | color | `#ECCDE2` | Ink on the second soft container |
-| `primitive.palette.amethyst.dark.outline` | color | `#c6a0e5` | Functional boundary |
-| `primitive.palette.amethyst.dark.decorative` | color | `#8e41cb` | Atmosphere and decorative light |
-| `primitive.palette.amethyst.dark.companion` | color | `#CE49B2` | Paired atmosphere colour |
-| `primitive.palette.amethyst.dark.glow` | color | `#9198FF` | Highlight light |
-| `primitive.palette.harbor.seed` | color | `#4669B2` | None |
-| `primitive.palette.harbor.companion` | color | `#8970B5` | None |
-| `primitive.palette.harbor.glow` | color | `#72C4DF` | None |
-| `primitive.palette.harbor.light.canvas` | color | `#faf8fe` | Foundation behind every surface |
-| `primitive.palette.harbor.light.surface` | color | `#ffffff` | Opaque reading surface |
-| `primitive.palette.harbor.light.surfaceAlt` | color | `#e7e7f1` | Secondary reading surface |
-| `primitive.palette.harbor.light.text` | color | `#30323a` | Body ink |
-| `primitive.palette.harbor.light.muted` | color | `#5c5f68` | Supporting ink |
-| `primitive.palette.harbor.light.primary` | color | `#4b5e8b` | Action colour |
-| `primitive.palette.harbor.light.onPrimary` | color | `#f9f8ff` | Ink on the action colour |
-| `primitive.palette.harbor.light.primarySoft` | color | `#b8cbff` | Selected or authored container |
-| `primitive.palette.harbor.light.onPrimarySoft` | color | `#2f436e` | Ink on the soft container |
-| `primitive.palette.harbor.light.secondary` | color | `#7D6C9D` | Second action colour, from the companion |
+| `primitive.palette.ion.light.secondarySoft` | color | `#EAF3AE` | Second soft container |
+| `primitive.palette.ion.light.onSecondarySoft` | color | `#2E3100` | Ink on the second soft container |
+| `primitive.palette.ion.light.outline` | color | `#587735` | Functional boundary |
+| `primitive.palette.ion.light.decorative` | color | `#5C8B11` | Atmosphere and decorative light |
+| `primitive.palette.ion.light.companion` | color | `#7A8210` | Paired atmosphere colour |
+| `primitive.palette.ion.light.glow` | color | `#F7A976` | Highlight light |
+| `primitive.palette.ion.light.chartSeries1` | color | `#008A1A` | Chart series 1 |
+| `primitive.palette.ion.light.chartSeries2` | color | `#00818B` | Chart series 2 |
+| `primitive.palette.ion.light.chartSeries3` | color | `#3969D9` | Chart series 3 |
+| `primitive.palette.ion.light.chartSeries4` | color | `#A243AB` | Chart series 4 |
+| `primitive.palette.ion.light.chartSeries5` | color | `#C5353A` | Chart series 5 |
+| `primitive.palette.ion.light.chartSeries6` | color | `#906B00` | Chart series 6 |
+| `primitive.palette.ion.light.chartHeat1` | color | `#E8F3DE` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.ion.light.chartOnHeat1` | color | `#000000` | Ink on intensity step 1 |
+| `primitive.palette.ion.light.chartHeat2` | color | `#C9DEB5` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.ion.light.chartOnHeat2` | color | `#000000` | Ink on intensity step 2 |
+| `primitive.palette.ion.light.chartHeat3` | color | `#ABCA8C` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.ion.light.chartOnHeat3` | color | `#000000` | Ink on intensity step 3 |
+| `primitive.palette.ion.light.chartHeat4` | color | `#8DB562` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.ion.light.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
+| `primitive.palette.ion.light.chartHeat5` | color | `#70A030` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.ion.light.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
+| `primitive.palette.ion.light.chartAxis` | color | `#587735` | Chart axis rule |
+| `primitive.palette.ion.light.chartGrid` | color | `rgba(19, 31, 4, 0.12)` | Chart gridline |
+| `primitive.palette.ion.dark.canvas` | color | `#0A1203` | Foundation behind every surface |
+| `primitive.palette.ion.dark.surface` | color | `#141D09` | Opaque reading surface |
+| `primitive.palette.ion.dark.surfaceAlt` | color | `#1F2C11` | Secondary reading surface |
+| `primitive.palette.ion.dark.text` | color | `#F0F5EC` | Body ink |
+| `primitive.palette.ion.dark.muted` | color | `#C0D2B0` | Supporting ink |
+| `primitive.palette.ion.dark.primary` | color | `#8BCB32` | Action colour |
+| `primitive.palette.ion.dark.onPrimary` | color | `#0C1503` | Ink on the action colour |
+| `primitive.palette.ion.dark.primarySoft` | color | `#23340D` | Selected or authored container |
+| `primitive.palette.ion.dark.onPrimarySoft` | color | `#D1E7BD` | Ink on the soft container |
+| `primitive.palette.ion.dark.secondary` | color | `#8E9552` | Second action colour |
+| `primitive.palette.ion.dark.onSecondary` | color | `#111300` | Ink on the second action colour |
+| `primitive.palette.ion.dark.secondarySoft` | color | `#3D401E` | Second soft container |
+| `primitive.palette.ion.dark.onSecondarySoft` | color | `#DDE3B6` | Ink on the second soft container |
+| `primitive.palette.ion.dark.outline` | color | `#87A36B` | Functional boundary |
+| `primitive.palette.ion.dark.decorative` | color | `#609112` | Atmosphere and decorative light |
+| `primitive.palette.ion.dark.companion` | color | `#808812` | Paired atmosphere colour |
+| `primitive.palette.ion.dark.glow` | color | `#F7A976` | Highlight light |
+| `primitive.palette.ion.dark.chartSeries1` | color | `#50C054` | Chart series 1 |
+| `primitive.palette.ion.dark.chartSeries2` | color | `#00BAC8` | Chart series 2 |
+| `primitive.palette.ion.dark.chartSeries3` | color | `#76A2FF` | Chart series 3 |
+| `primitive.palette.ion.dark.chartSeries4` | color | `#DA78E3` | Chart series 4 |
+| `primitive.palette.ion.dark.chartSeries5` | color | `#FF716D` | Chart series 5 |
+| `primitive.palette.ion.dark.chartSeries6` | color | `#D09B00` | Chart series 6 |
+| `primitive.palette.ion.dark.chartHeat1` | color | `#293121` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.ion.dark.chartOnHeat1` | color | `#FFFFFF` | Ink on intensity step 1 |
+| `primitive.palette.ion.dark.chartHeat2` | color | `#3D4E2B` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.ion.dark.chartOnHeat2` | color | `#FFFFFF` | Ink on intensity step 2 |
+| `primitive.palette.ion.dark.chartHeat3` | color | `#526D34` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.ion.dark.chartOnHeat3` | color | `#FFFFFF` | Ink on intensity step 3 |
+| `primitive.palette.ion.dark.chartHeat4` | color | `#688E3B` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.ion.dark.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
+| `primitive.palette.ion.dark.chartHeat5` | color | `#7FB042` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.ion.dark.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
+| `primitive.palette.ion.dark.chartAxis` | color | `#87A36B` | Chart axis rule |
+| `primitive.palette.ion.dark.chartGrid` | color | `rgba(240, 245, 236, 0.16)` | Chart gridline |
+| `primitive.palette.harbor.seed` | color | `#19846D` | None |
+| `primitive.palette.harbor.companion` | color | `#108C89` | None |
+| `primitive.palette.harbor.glow` | color | `#9DD163` | None |
+| `primitive.palette.harbor.light.canvas` | color | `#EEFBF7` | Foundation behind every surface |
+| `primitive.palette.harbor.light.surface` | color | `#FBFFFE` | Opaque reading surface |
+| `primitive.palette.harbor.light.surfaceAlt` | color | `#E0F5EE` | Secondary reading surface |
+| `primitive.palette.harbor.light.text` | color | `#002119` | Body ink |
+| `primitive.palette.harbor.light.muted` | color | `#005544` | Supporting ink |
+| `primitive.palette.harbor.light.primary` | color | `#19846D` | Action colour |
+| `primitive.palette.harbor.light.onPrimary` | color | `#FFFFFF` | Ink on the action colour |
+| `primitive.palette.harbor.light.primarySoft` | color | `#7FECCF` | Selected or authored container |
+| `primitive.palette.harbor.light.onPrimarySoft` | color | `#00372C` | Ink on the soft container |
+| `primitive.palette.harbor.light.secondary` | color | `#34807D` | Second action colour |
 | `primitive.palette.harbor.light.onSecondary` | color | `#FFFFFF` | Ink on the second action colour |
-| `primitive.palette.harbor.light.secondarySoft` | color | `#E7E1F4` | Second soft container |
-| `primitive.palette.harbor.light.onSecondarySoft` | color | `#3C3150` | Ink on the second soft container |
-| `primitive.palette.harbor.light.outline` | color | `#787a84` | Functional boundary |
-| `primitive.palette.harbor.light.decorative` | color | `#4669B2` | Atmosphere and decorative light |
-| `primitive.palette.harbor.light.companion` | color | `#8970B5` | Paired atmosphere colour |
-| `primitive.palette.harbor.light.glow` | color | `#72C4DF` | Highlight light |
-| `primitive.palette.harbor.dark.canvas` | color | `#0d0e12` | Foundation behind every surface |
-| `primitive.palette.harbor.dark.surface` | color | `#111318` | Opaque reading surface |
-| `primitive.palette.harbor.dark.surfaceAlt` | color | `#1d1f26` | Secondary reading surface |
-| `primitive.palette.harbor.dark.text` | color | `#e4e5f0` | Body ink |
-| `primitive.palette.harbor.dark.muted` | color | `#a9aab5` | Supporting ink |
-| `primitive.palette.harbor.dark.primary` | color | `#b8c6ee` | Action colour |
-| `primitive.palette.harbor.dark.onPrimary` | color | `#314060` | Ink on the action colour |
-| `primitive.palette.harbor.dark.primarySoft` | color | `#445274` | Selected or authored container |
-| `primitive.palette.harbor.dark.onPrimarySoft` | color | `#dae3ff` | Ink on the soft container |
-| `primitive.palette.harbor.dark.secondary` | color | `#AA9DC4` | Second action colour, from the companion |
-| `primitive.palette.harbor.dark.onSecondary` | color | `#110D18` | Ink on the second action colour |
-| `primitive.palette.harbor.dark.secondarySoft` | color | `#35303E` | Second soft container |
-| `primitive.palette.harbor.dark.onSecondarySoft` | color | `#DAD4E8` | Ink on the second soft container |
-| `primitive.palette.harbor.dark.outline` | color | `#73757f` | Functional boundary |
-| `primitive.palette.harbor.dark.decorative` | color | `#4669B2` | Atmosphere and decorative light |
-| `primitive.palette.harbor.dark.companion` | color | `#8970B5` | Paired atmosphere colour |
-| `primitive.palette.harbor.dark.glow` | color | `#72C4DF` | Highlight light |
-| `primitive.palette.harbor.dark.contentOwnSurface` | color | `#283c60` | None |
+| `primitive.palette.harbor.light.secondarySoft` | color | `#BEF8F5` | Second soft container |
+| `primitive.palette.harbor.light.onSecondarySoft` | color | `#003634` | Ink on the second soft container |
+| `primitive.palette.harbor.light.outline` | color | `#047E67` | Functional boundary |
+| `primitive.palette.harbor.light.decorative` | color | `#128E75` | Atmosphere and decorative light |
+| `primitive.palette.harbor.light.companion` | color | `#108C89` | Paired atmosphere colour |
+| `primitive.palette.harbor.light.glow` | color | `#9DD163` | Highlight light |
+| `primitive.palette.harbor.light.chartSeries1` | color | `#00818B` | Chart series 1 |
+| `primitive.palette.harbor.light.chartSeries2` | color | `#3969D9` | Chart series 2 |
+| `primitive.palette.harbor.light.chartSeries3` | color | `#A243AB` | Chart series 3 |
+| `primitive.palette.harbor.light.chartSeries4` | color | `#C5353A` | Chart series 4 |
+| `primitive.palette.harbor.light.chartSeries5` | color | `#906B00` | Chart series 5 |
+| `primitive.palette.harbor.light.chartSeries6` | color | `#008A1A` | Chart series 6 |
+| `primitive.palette.harbor.light.chartHeat1` | color | `#DBF6ED` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.harbor.light.chartOnHeat1` | color | `#000000` | Ink on intensity step 1 |
+| `primitive.palette.harbor.light.chartHeat2` | color | `#ADE3D3` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.harbor.light.chartOnHeat2` | color | `#000000` | Ink on intensity step 2 |
+| `primitive.palette.harbor.light.chartHeat3` | color | `#7CD1B9` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.harbor.light.chartOnHeat3` | color | `#000000` | Ink on intensity step 3 |
+| `primitive.palette.harbor.light.chartHeat4` | color | `#3DBEA0` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.harbor.light.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
+| `primitive.palette.harbor.light.chartHeat5` | color | `#00A789` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.harbor.light.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
+| `primitive.palette.harbor.light.chartAxis` | color | `#047E67` | Chart axis rule |
+| `primitive.palette.harbor.light.chartGrid` | color | `rgba(0, 33, 25, 0.12)` | Chart gridline |
+| `primitive.palette.harbor.dark.canvas` | color | `#00140E` | Foundation behind every surface |
+| `primitive.palette.harbor.dark.surface` | color | `#021F18` | Opaque reading surface |
+| `primitive.palette.harbor.dark.surfaceAlt` | color | `#032F26` | Secondary reading surface |
+| `primitive.palette.harbor.dark.text` | color | `#EAF7F3` | Body ink |
+| `primitive.palette.harbor.dark.muted` | color | `#AAD6C8` | Supporting ink |
+| `primitive.palette.harbor.dark.primary` | color | `#36D0AE` | Action colour |
+| `primitive.palette.harbor.dark.onPrimary` | color | `#001610` | Ink on the action colour |
+| `primitive.palette.harbor.dark.primarySoft` | color | `#0E352C` | Selected or authored container |
+| `primitive.palette.harbor.dark.onPrimarySoft` | color | `#B5ECDB` | Ink on the soft container |
+| `primitive.palette.harbor.dark.secondary` | color | `#589C99` | Second action colour |
+| `primitive.palette.harbor.dark.onSecondary` | color | `#001615` | Ink on the second action colour |
+| `primitive.palette.harbor.dark.secondarySoft` | color | `#214443` | Second soft container |
+| `primitive.palette.harbor.dark.onSecondarySoft` | color | `#B0EBE8` | Ink on the second soft container |
+| `primitive.palette.harbor.dark.outline` | color | `#5BAA94` | Functional boundary |
+| `primitive.palette.harbor.dark.decorative` | color | `#13957B` | Atmosphere and decorative light |
+| `primitive.palette.harbor.dark.companion` | color | `#13938F` | Paired atmosphere colour |
+| `primitive.palette.harbor.dark.glow` | color | `#9DD163` | Highlight light |
+| `primitive.palette.harbor.dark.chartSeries1` | color | `#00BAC8` | Chart series 1 |
+| `primitive.palette.harbor.dark.chartSeries2` | color | `#76A2FF` | Chart series 2 |
+| `primitive.palette.harbor.dark.chartSeries3` | color | `#DA78E3` | Chart series 3 |
+| `primitive.palette.harbor.dark.chartSeries4` | color | `#FF716D` | Chart series 4 |
+| `primitive.palette.harbor.dark.chartSeries5` | color | `#D09B00` | Chart series 5 |
+| `primitive.palette.harbor.dark.chartSeries6` | color | `#50C054` | Chart series 6 |
+| `primitive.palette.harbor.dark.chartHeat1` | color | `#1D332D` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.harbor.dark.chartOnHeat1` | color | `#FFFFFF` | Ink on intensity step 1 |
+| `primitive.palette.harbor.dark.chartHeat2` | color | `#1E5245` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.harbor.dark.chartOnHeat2` | color | `#FFFFFF` | Ink on intensity step 2 |
+| `primitive.palette.harbor.dark.chartHeat3` | color | `#13745F` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.harbor.dark.chartOnHeat3` | color | `#FFFFFF` | Ink on intensity step 3 |
+| `primitive.palette.harbor.dark.chartHeat4` | color | `#00967B` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.harbor.dark.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
+| `primitive.palette.harbor.dark.chartHeat5` | color | `#00B998` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.harbor.dark.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
+| `primitive.palette.harbor.dark.chartAxis` | color | `#5BAA94` | Chart axis rule |
+| `primitive.palette.harbor.dark.chartGrid` | color | `rgba(234, 247, 243, 0.16)` | Chart gridline |
+| `primitive.palette.cobalt.seed` | color | `#187BA7` | None |
+| `primitive.palette.cobalt.companion` | color | `#1188A0` | None |
+| `primitive.palette.cobalt.glow` | color | `#49D9B7` | None |
+| `primitive.palette.cobalt.light.canvas` | color | `#EFF9FF` | Foundation behind every surface |
+| `primitive.palette.cobalt.light.surface` | color | `#FDFEFF` | Opaque reading surface |
+| `primitive.palette.cobalt.light.surfaceAlt` | color | `#E0F2FD` | Secondary reading surface |
+| `primitive.palette.cobalt.light.text` | color | `#001E2D` | Body ink |
+| `primitive.palette.cobalt.light.muted` | color | `#004E6E` | Supporting ink |
+| `primitive.palette.cobalt.light.primary` | color | `#187BA7` | Action colour |
+| `primitive.palette.cobalt.light.onPrimary` | color | `#FFFFFF` | Ink on the action colour |
+| `primitive.palette.cobalt.light.primarySoft` | color | `#ADDCF7` | Selected or authored container |
+| `primitive.palette.cobalt.light.onPrimarySoft` | color | `#003248` | Ink on the soft container |
+| `primitive.palette.cobalt.light.secondary` | color | `#357E90` | Second action colour |
+| `primitive.palette.cobalt.light.onSecondary` | color | `#FFFFFF` | Ink on the second action colour |
+| `primitive.palette.cobalt.light.secondarySoft` | color | `#D5F1F8` | Second soft container |
+| `primitive.palette.cobalt.light.onSecondarySoft` | color | `#00343F` | Ink on the second soft container |
+| `primitive.palette.cobalt.light.outline` | color | `#1E749D` | Functional boundary |
+| `primitive.palette.cobalt.light.decorative` | color | `#1184B5` | Atmosphere and decorative light |
+| `primitive.palette.cobalt.light.companion` | color | `#1188A0` | Paired atmosphere colour |
+| `primitive.palette.cobalt.light.glow` | color | `#49D9B7` | Highlight light |
+| `primitive.palette.cobalt.light.chartSeries1` | color | `#3969D9` | Chart series 1 |
+| `primitive.palette.cobalt.light.chartSeries2` | color | `#A243AB` | Chart series 2 |
+| `primitive.palette.cobalt.light.chartSeries3` | color | `#C5353A` | Chart series 3 |
+| `primitive.palette.cobalt.light.chartSeries4` | color | `#906B00` | Chart series 4 |
+| `primitive.palette.cobalt.light.chartSeries5` | color | `#008A1A` | Chart series 5 |
+| `primitive.palette.cobalt.light.chartSeries6` | color | `#00818B` | Chart series 6 |
+| `primitive.palette.cobalt.light.chartHeat1` | color | `#DDF2FF` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.cobalt.light.chartOnHeat1` | color | `#000000` | Ink on intensity step 1 |
+| `primitive.palette.cobalt.light.chartHeat2` | color | `#B0DDF8` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.cobalt.light.chartOnHeat2` | color | `#000000` | Ink on intensity step 2 |
+| `primitive.palette.cobalt.light.chartHeat3` | color | `#82C8EF` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.cobalt.light.chartOnHeat3` | color | `#000000` | Ink on intensity step 3 |
+| `primitive.palette.cobalt.light.chartHeat4` | color | `#4CB2E6` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.cobalt.light.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
+| `primitive.palette.cobalt.light.chartHeat5` | color | `#009BD5` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.cobalt.light.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
+| `primitive.palette.cobalt.light.chartAxis` | color | `#1E749D` | Chart axis rule |
+| `primitive.palette.cobalt.light.chartGrid` | color | `rgba(0, 30, 45, 0.12)` | Chart gridline |
+| `primitive.palette.cobalt.dark.canvas` | color | `#01121C` | Foundation behind every surface |
+| `primitive.palette.cobalt.dark.surface` | color | `#051C28` | Opaque reading surface |
+| `primitive.palette.cobalt.dark.surfaceAlt` | color | `#082B3C` | Secondary reading surface |
+| `primitive.palette.cobalt.dark.text` | color | `#EBF5FC` | Body ink |
+| `primitive.palette.cobalt.dark.muted` | color | `#ABD1E7` | Supporting ink |
+| `primitive.palette.cobalt.dark.primary` | color | `#53C1F9` | Action colour |
+| `primitive.palette.cobalt.dark.onPrimary` | color | `#001420` | Ink on the action colour |
+| `primitive.palette.cobalt.dark.primarySoft` | color | `#0E3244` | Selected or authored container |
+| `primitive.palette.cobalt.dark.onPrimarySoft` | color | `#B9E5FF` | Ink on the soft container |
+| `primitive.palette.cobalt.dark.secondary` | color | `#5799AA` | Second action colour |
+| `primitive.palette.cobalt.dark.onSecondary` | color | `#00151B` | Ink on the second action colour |
+| `primitive.palette.cobalt.dark.secondarySoft` | color | `#21434B` | Second soft container |
+| `primitive.palette.cobalt.dark.onSecondarySoft` | color | `#B1E9F8` | Ink on the second soft container |
+| `primitive.palette.cobalt.dark.outline` | color | `#60A1C5` | Functional boundary |
+| `primitive.palette.cobalt.dark.decorative` | color | `#148BBD` | Atmosphere and decorative light |
+| `primitive.palette.cobalt.dark.companion` | color | `#128FA7` | Paired atmosphere colour |
+| `primitive.palette.cobalt.dark.glow` | color | `#49D9B7` | Highlight light |
+| `primitive.palette.cobalt.dark.chartSeries1` | color | `#76A2FF` | Chart series 1 |
+| `primitive.palette.cobalt.dark.chartSeries2` | color | `#DA78E3` | Chart series 2 |
+| `primitive.palette.cobalt.dark.chartSeries3` | color | `#FF716D` | Chart series 3 |
+| `primitive.palette.cobalt.dark.chartSeries4` | color | `#D09B00` | Chart series 4 |
+| `primitive.palette.cobalt.dark.chartSeries5` | color | `#50C054` | Chart series 5 |
+| `primitive.palette.cobalt.dark.chartSeries6` | color | `#00BAC8` | Chart series 6 |
+| `primitive.palette.cobalt.dark.chartHeat1` | color | `#1E303B` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.cobalt.dark.chartOnHeat1` | color | `#FFFFFF` | Ink on intensity step 1 |
+| `primitive.palette.cobalt.dark.chartHeat2` | color | `#234D63` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.cobalt.dark.chartOnHeat2` | color | `#FFFFFF` | Ink on intensity step 2 |
+| `primitive.palette.cobalt.dark.chartHeat3` | color | `#226B8F` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.cobalt.dark.chartOnHeat3` | color | `#FFFFFF` | Ink on intensity step 3 |
+| `primitive.palette.cobalt.dark.chartHeat4` | color | `#178BBC` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.cobalt.dark.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
+| `primitive.palette.cobalt.dark.chartHeat5` | color | `#00ACEB` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.cobalt.dark.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
+| `primitive.palette.cobalt.dark.chartAxis` | color | `#60A1C5` | Chart axis rule |
+| `primitive.palette.cobalt.dark.chartGrid` | color | `rgba(235, 245, 252, 0.16)` | Chart gridline |
+| `primitive.palette.graphite.seed` | color | `#222222` | None |
+| `primitive.palette.graphite.companion` | color | `#4D4D4D` | None |
+| `primitive.palette.graphite.glow` | color | `#BEBEBE` | None |
+| `primitive.palette.graphite.light.canvas` | color | `#F7F7F7` | Foundation behind every surface |
+| `primitive.palette.graphite.light.surface` | color | `#FEFEFE` | Opaque reading surface |
+| `primitive.palette.graphite.light.surfaceAlt` | color | `#EFEFEF` | Secondary reading surface |
+| `primitive.palette.graphite.light.text` | color | `#1B1B1B` | Body ink |
+| `primitive.palette.graphite.light.muted` | color | `#484848` | Supporting ink |
+| `primitive.palette.graphite.light.primary` | color | `#222222` | Action colour |
+| `primitive.palette.graphite.light.onPrimary` | color | `#FFFFFF` | Ink on the action colour |
+| `primitive.palette.graphite.light.primarySoft` | color | `#D1D1D1` | Selected or authored container |
+| `primitive.palette.graphite.light.onPrimarySoft` | color | `#2E2E2E` | Ink on the soft container |
+| `primitive.palette.graphite.light.secondary` | color | `#5B5B5B` | Second action colour |
+| `primitive.palette.graphite.light.onSecondary` | color | `#FFFFFF` | Ink on the second action colour |
+| `primitive.palette.graphite.light.secondarySoft` | color | `#E4E4E4` | Second soft container |
+| `primitive.palette.graphite.light.onSecondarySoft` | color | `#2E2E2E` | Ink on the second soft container |
+| `primitive.palette.graphite.light.outline` | color | `#6C6C6C` | Functional boundary |
+| `primitive.palette.graphite.light.decorative` | color | `#7A7A7A` | Atmosphere and decorative light |
+| `primitive.palette.graphite.light.companion` | color | `#4D4D4D` | Paired atmosphere colour |
+| `primitive.palette.graphite.light.glow` | color | `#BEBEBE` | Highlight light |
+| `primitive.palette.graphite.light.chartSeries1` | color | `#7A55CE` | Chart series 1 |
+| `primitive.palette.graphite.light.chartSeries2` | color | `#BB3679` | Chart series 2 |
+| `primitive.palette.graphite.light.chartSeries3` | color | `#AD5600` | Chart series 3 |
+| `primitive.palette.graphite.light.chartSeries4` | color | `#717900` | Chart series 4 |
+| `primitive.palette.graphite.light.chartSeries5` | color | `#00856D` | Chart series 5 |
+| `primitive.palette.graphite.light.chartSeries6` | color | `#007BAA` | Chart series 6 |
+| `primitive.palette.graphite.light.chartHeat1` | color | `#EEEEEE` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.graphite.light.chartOnHeat1` | color | `#000000` | Ink on intensity step 1 |
+| `primitive.palette.graphite.light.chartHeat2` | color | `#D6D6D6` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.graphite.light.chartOnHeat2` | color | `#000000` | Ink on intensity step 2 |
+| `primitive.palette.graphite.light.chartHeat3` | color | `#BEBEBE` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.graphite.light.chartOnHeat3` | color | `#000000` | Ink on intensity step 3 |
+| `primitive.palette.graphite.light.chartHeat4` | color | `#A6A6A6` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.graphite.light.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
+| `primitive.palette.graphite.light.chartHeat5` | color | `#8F8F8F` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.graphite.light.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
+| `primitive.palette.graphite.light.chartAxis` | color | `#6C6C6C` | Chart axis rule |
+| `primitive.palette.graphite.light.chartGrid` | color | `rgba(27, 27, 27, 0.12)` | Chart gridline |
+| `primitive.palette.graphite.dark.canvas` | color | `#0F0F0F` | Foundation behind every surface |
+| `primitive.palette.graphite.dark.surface` | color | `#191919` | Opaque reading surface |
+| `primitive.palette.graphite.dark.surfaceAlt` | color | `#282828` | Secondary reading surface |
+| `primitive.palette.graphite.dark.text` | color | `#F3F3F3` | Body ink |
+| `primitive.palette.graphite.dark.muted` | color | `#CACACA` | Supporting ink |
+| `primitive.palette.graphite.dark.primary` | color | `#EBEBEB` | Action colour |
+| `primitive.palette.graphite.dark.onPrimary` | color | `#121212` | Ink on the action colour |
+| `primitive.palette.graphite.dark.primarySoft` | color | `#404040` | Selected or authored container |
+| `primitive.palette.graphite.dark.onPrimarySoft` | color | `#DEDEDE` | Ink on the soft container |
+| `primitive.palette.graphite.dark.secondary` | color | `#989898` | Second action colour |
+| `primitive.palette.graphite.dark.onSecondary` | color | `#121212` | Ink on the second action colour |
+| `primitive.palette.graphite.dark.secondarySoft` | color | `#2E2E2E` | Second soft container |
+| `primitive.palette.graphite.dark.onSecondarySoft` | color | `#DEDEDE` | Ink on the second soft container |
+| `primitive.palette.graphite.dark.outline` | color | `#989898` | Functional boundary |
+| `primitive.palette.graphite.dark.decorative` | color | `#808080` | Atmosphere and decorative light |
+| `primitive.palette.graphite.dark.companion` | color | `#B1B1B1` | Paired atmosphere colour |
+| `primitive.palette.graphite.dark.glow` | color | `#BEBEBE` | Highlight light |
+| `primitive.palette.graphite.dark.chartSeries1` | color | `#AB8EFF` | Chart series 1 |
+| `primitive.palette.graphite.dark.chartSeries2` | color | `#F76DAC` | Chart series 2 |
+| `primitive.palette.graphite.dark.chartSeries3` | color | `#F87F02` | Chart series 3 |
+| `primitive.palette.graphite.dark.chartSeries4` | color | `#A4AF00` | Chart series 4 |
+| `primitive.palette.graphite.dark.chartSeries5` | color | `#00C09E` | Chart series 5 |
+| `primitive.palette.graphite.dark.chartSeries6` | color | `#00B2F4` | Chart series 6 |
+| `primitive.palette.graphite.dark.chartHeat1` | color | `#2E2E2E` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.graphite.dark.chartOnHeat1` | color | `#FFFFFF` | Ink on intensity step 1 |
+| `primitive.palette.graphite.dark.chartHeat2` | color | `#484848` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.graphite.dark.chartOnHeat2` | color | `#FFFFFF` | Ink on intensity step 2 |
+| `primitive.palette.graphite.dark.chartHeat3` | color | `#636363` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.graphite.dark.chartOnHeat3` | color | `#FFFFFF` | Ink on intensity step 3 |
+| `primitive.palette.graphite.dark.chartHeat4` | color | `#808080` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.graphite.dark.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
+| `primitive.palette.graphite.dark.chartHeat5` | color | `#9E9E9E` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.graphite.dark.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
+| `primitive.palette.graphite.dark.chartAxis` | color | `#989898` | Chart axis rule |
+| `primitive.palette.graphite.dark.chartGrid` | color | `rgba(243, 243, 243, 0.16)` | Chart gridline |
+| `primitive.palette.fog.seed` | color | `#5D777A` | None |
+| `primitive.palette.fog.companion` | color | `#8B7472` | None |
+| `primitive.palette.fog.glow` | color | `#B3C3B2` | None |
+| `primitive.palette.fog.light.canvas` | color | `#F2F9FA` | Foundation behind every surface |
+| `primitive.palette.fog.light.surface` | color | `#FDFEFF` | Opaque reading surface |
+| `primitive.palette.fog.light.surfaceAlt` | color | `#E6F2F3` | Secondary reading surface |
+| `primitive.palette.fog.light.text` | color | `#0B1E20` | Body ink |
+| `primitive.palette.fog.light.muted` | color | `#344D4F` | Supporting ink |
+| `primitive.palette.fog.light.primary` | color | `#5D777A` | Action colour |
+| `primitive.palette.fog.light.onPrimary` | color | `#FFFFFF` | Ink on the action colour |
+| `primitive.palette.fog.light.primarySoft` | color | `#BEDADD` | Selected or authored container |
+| `primitive.palette.fog.light.onPrimarySoft` | color | `#1B3235` | Ink on the soft container |
+| `primitive.palette.fog.light.secondary` | color | `#876F6D` | Second action colour |
+| `primitive.palette.fog.light.onSecondary` | color | `#FFFFFF` | Ink on the second action colour |
+| `primitive.palette.fog.light.secondarySoft` | color | `#F9E6E4` | Second soft container |
+| `primitive.palette.fog.light.onSecondarySoft` | color | `#3C2826` | Ink on the second soft container |
+| `primitive.palette.fog.light.outline` | color | `#587174` | Functional boundary |
+| `primitive.palette.fog.light.decorative` | color | `#668082` | Atmosphere and decorative light |
+| `primitive.palette.fog.light.companion` | color | `#8B7472` | Paired atmosphere colour |
+| `primitive.palette.fog.light.glow` | color | `#B3C3B2` | Highlight light |
+| `primitive.palette.fog.light.chartSeries1` | color | `#007BAA` | Chart series 1 |
+| `primitive.palette.fog.light.chartSeries2` | color | `#7A55CE` | Chart series 2 |
+| `primitive.palette.fog.light.chartSeries3` | color | `#BB3679` | Chart series 3 |
+| `primitive.palette.fog.light.chartSeries4` | color | `#AD5600` | Chart series 4 |
+| `primitive.palette.fog.light.chartSeries5` | color | `#717900` | Chart series 5 |
+| `primitive.palette.fog.light.chartSeries6` | color | `#00856D` | Chart series 6 |
+| `primitive.palette.fog.light.chartHeat1` | color | `#D8F5F8` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.fog.light.chartOnHeat1` | color | `#000000` | Ink on intensity step 1 |
+| `primitive.palette.fog.light.chartHeat2` | color | `#C0DCDF` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.fog.light.chartOnHeat2` | color | `#000000` | Ink on intensity step 2 |
+| `primitive.palette.fog.light.chartHeat3` | color | `#A8C4C7` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.fog.light.chartOnHeat3` | color | `#000000` | Ink on intensity step 3 |
+| `primitive.palette.fog.light.chartHeat4` | color | `#91ACAF` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.fog.light.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
+| `primitive.palette.fog.light.chartHeat5` | color | `#7A9598` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.fog.light.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
+| `primitive.palette.fog.light.chartAxis` | color | `#587174` | Chart axis rule |
+| `primitive.palette.fog.light.chartGrid` | color | `rgba(11, 30, 32, 0.12)` | Chart gridline |
+| `primitive.palette.fog.dark.canvas` | color | `#061213` | Foundation behind every surface |
+| `primitive.palette.fog.dark.surface` | color | `#0F1C1D` | Opaque reading surface |
+| `primitive.palette.fog.dark.surfaceAlt` | color | `#182B2D` | Secondary reading surface |
+| `primitive.palette.fog.dark.text` | color | `#EEF5F6` | Body ink |
+| `primitive.palette.fog.dark.muted` | color | `#B9D0D2` | Supporting ink |
+| `primitive.palette.fog.dark.primary` | color | `#9FBABD` | Action colour |
+| `primitive.palette.fog.dark.onPrimary` | color | `#001518` | Ink on the action colour |
+| `primitive.palette.fog.dark.primarySoft` | color | `#1B3235` | Selected or authored container |
+| `primitive.palette.fog.dark.onPrimarySoft` | color | `#C8E4E7` | Ink on the soft container |
+| `primitive.palette.fog.dark.secondary` | color | `#A38B89` | Second action colour |
+| `primitive.palette.fog.dark.onSecondary` | color | `#1D0C0B` | Ink on the second action colour |
+| `primitive.palette.fog.dark.secondarySoft` | color | `#4C3735` | Second soft container |
+| `primitive.palette.fog.dark.onSecondarySoft` | color | `#F2D7D4` | Ink on the second soft container |
+| `primitive.palette.fog.dark.outline` | color | `#839EA1` | Functional boundary |
+| `primitive.palette.fog.dark.decorative` | color | `#6C8688` | Atmosphere and decorative light |
+| `primitive.palette.fog.dark.companion` | color | `#927A77` | Paired atmosphere colour |
+| `primitive.palette.fog.dark.glow` | color | `#B3C3B2` | Highlight light |
+| `primitive.palette.fog.dark.chartSeries1` | color | `#00B2F4` | Chart series 1 |
+| `primitive.palette.fog.dark.chartSeries2` | color | `#AB8EFF` | Chart series 2 |
+| `primitive.palette.fog.dark.chartSeries3` | color | `#F76DAC` | Chart series 3 |
+| `primitive.palette.fog.dark.chartSeries4` | color | `#F87F02` | Chart series 4 |
+| `primitive.palette.fog.dark.chartSeries5` | color | `#A4AF00` | Chart series 5 |
+| `primitive.palette.fog.dark.chartSeries6` | color | `#00C09E` | Chart series 6 |
+| `primitive.palette.fog.dark.chartHeat1` | color | `#1B3235` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.fog.dark.chartOnHeat1` | color | `#FFFFFF` | Ink on intensity step 1 |
+| `primitive.palette.fog.dark.chartHeat2` | color | `#344D4F` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.fog.dark.chartOnHeat2` | color | `#FFFFFF` | Ink on intensity step 2 |
+| `primitive.palette.fog.dark.chartHeat3` | color | `#4F696B` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.fog.dark.chartOnHeat3` | color | `#FFFFFF` | Ink on intensity step 3 |
+| `primitive.palette.fog.dark.chartHeat4` | color | `#6C8688` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.fog.dark.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
+| `primitive.palette.fog.dark.chartHeat5` | color | `#89A4A7` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.fog.dark.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
+| `primitive.palette.fog.dark.chartAxis` | color | `#839EA1` | Chart axis rule |
+| `primitive.palette.fog.dark.chartGrid` | color | `rgba(238, 245, 246, 0.16)` | Chart gridline |
 
 ### Primitive · material
 

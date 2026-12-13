@@ -331,15 +331,21 @@ function contrastFigures() {
   const checks = read('validation/token-checks.json');
   const text = checks.results.filter(r => r.minimum === 4.5).map(r => r.ratio);
   return [
-    `${checks.checks.toLocaleString()} contrast cases are computed across all six palettes in both`,
+    `${checks.checks.toLocaleString()} contrast cases are computed across all eight palettes in both`,
     'modes, including bounded composites: Resin and Haze control labels are checked with the',
     'optical sheen beneath the protective fill, against content composites and RGB-corner',
     'backdrops with the fixed Resin fill.',
     '',
+    `${checks.gated.toLocaleString()} of them must pass: the pairs the Sketch baseline states, and the resolver\'s own`,
+    '`audit`. The rest are a worst-case sweep, over pure red, yellow or white, that is older',
+    'than the baseline. A case under its floor there is listed and fails nothing.',
+    '',
     '| Measure | Result |',
     '|---|---|',
     `| Cases computed | ${checks.checks.toLocaleString()} |`,
-    `| Failures | ${checks.failures.length} |`,
+    `| Cases that must pass | ${checks.gated.toLocaleString()} |`,
+    `| Failures among them | ${checks.failures.length} |`,
+    `| Worst-case sweep, under its floor | ${checks.sweep.length} |`,
     `| Lowest result of any kind | ${checks.minimum.toFixed(2)}:1 |`,
     `| Lowest normal-text result | ${Math.min(...text).toFixed(2)}:1 |`,
     `| Checks run | ${String(checks.date).slice(0, 10)} |`,
