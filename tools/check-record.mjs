@@ -1,0 +1,117 @@
+/* Hold core to the Sketch baseline.
+ *
+ * `baseline/record/seed.json` is the look the Sketch documents are drawn from. This resolves
+ * every palette and mode with core's own resolver, at the default settings, and compares each
+ * colour, resting shadow and material value with it. When the two differ, core is wrong.
+ *
+ * Derived colours come from the same arithmetic on both sides, so a match proves core's
+ * inputs, not the arithmetic. What core does not carry yet is listed, with the stage of the
+ * realignment that brings it.
+ *
+ *   node tools/check-record.mjs     exit 1 if anything differs
+ */
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+
+const ROOT = resolve(import.meta.dirname, '..');
+const read = (file) => readFileSync(resolve(ROOT, file), 'utf8');
+
+const NOT_CARRIED = [
+  { what: 'glass brightness (Frost and Resin)', stage: 2 },
+  { what: 'refraction (Frost and Resin)', stage: 2 },
+  { what: 'the five Mirage overlays', stage: 2 },
+];
+const MATERIALS = {
+  frost: { diffusion: 'frost-blur', saturation: 'frost-saturation', grain: 'grain-opacity' },
+  resin: { diffusion: 'resin-blur', saturation: 'resin-saturation' },
+  haze: { feather: 'haze-feather', inset: 'haze-inset' },
+  stone: { feather: 'stone-feather' },
+};
+
+/** `[r, g, b, alpha]` of a resolved CSS colour. */
+function colour(css, env) {
+  const value = css.trim();
+  let m;
+  if ((m = /^var\((--[\w-]+)\)$/.exec(value))) return colour(env[m[1]], env);
+  if (/^#[0-9a-f]{6}$/i.test(value)) return [...[1, 3, 5].map((i) => parseInt(value.slice(i, i + 2), 16)), 1];
+  if ((m = /^rgba?\(([^)]+)\)$/.exec(value))) { const p = m[1].split(',').map(Number); return [...p.slice(0, 3), p[3] ?? 1]; }
+  if ((m = /^color-mix\(in srgb,\s*(.+?)\s+([\d.]+)%,\s*transparent\)$/.exec(value))) {
+    const c = colour(m[1], env);
+    return [...c.slice(0, 3), (c[3] * m[2]) / 100];
+  }
+  throw new Error(`Cannot read the colour "${css}".`);
+}
+
+function layers(css, env) {
+  return css.split(/,(?![^(]*\))/).map((part) => {
+    const inner = /^\s*inset\b/.test(part);
+    const m = /^(.*?)((?:rgba?|var)\(.*\)|#[0-9a-f]+)\s*$/i.exec(part.replace(/^\s*inset\s+/, '').trim());
+    const [x, y, blur = 0, spread = 0] = m[1].trim().split(/\s+/).map(parseFloat);
+    return { inner, x, y, blur, spread, colour: colour(m[2], env) };
+  });
+}
+
+const near = (a, b, by) => Math.abs(a - b) <= by;
+const sameColour = (a, b) => a.slice(0, 3).every((v, i) => near(v, b[i], 1)) && near(a[3], b[3], 0.002);
+const sameLayers = (a, b) => a.length === b.length && a.every((l, i) => l.inner === b[i].inner
+  && ['x', 'y', 'blur', 'spread'].every((k) => near(l[k], b[i][k], 0.01))
+  && sameColour(l.colour, [...b[i].colour.rgb, b[i].colour.alpha]));
+
+/** Haze's own edge inside Resin is written in the stylesheet, from two resolved inks. */
+function hazeInResin() {
+  const found = /:is\(\.pr-resin,[^{]*\.pr-haze[^{]*\{\s*box-shadow:\s*(inset 0 1px 2px[^;]+);/.exec(read('packages/npm/assets/prismata.css'));
+  if (!found) throw new Error("Haze's edge inside Resin was not found in prismata.css.");
+  return found[1];
+}
+
+export function distance() {
+  const require = createRequire(import.meta.url);
+  const core = require('../packages/npm/assets/prismata.js');
+  const known = JSON.parse(read('packages/npm/tokens/prismata.json')).palettes;
+  const record = JSON.parse(read('baseline/record/seed.json'));
+  const haze = hazeInResin();
+  const misses = [];
+  let total = 0;
+  for (const [palette, modes] of Object.entries(record.palettes)) {
+    for (const mode of ['light', 'dark']) {
+      const want = modes[mode];
+      const env = known[palette] ? core.resolve({ palette }, mode) : null;
+      const compare = (what, expected, actual) => {
+        total += 1;
+        if (!env) { misses.push({ where: `${palette} ${mode} ${what}`, core: 'no such palette', record: expected }); return; }
+        const got = actual();
+        if (!got.same) misses.push({ where: `${palette} ${mode} ${what}`, core: got.value, record: expected });
+      };
+      for (const [role, c] of Object.entries(want.colours)) {
+        compare(role, c.sketch, () => ({ value: env[`--pr-${role}`], same: sameColour(colour(env[`--pr-${role}`], env), [...c.rgb, c.alpha]) }));
+      }
+      for (const level of ['content', 'panel', 'float', 'focus', 'hazeInResin']) {
+        compare(`elevation ${level}`, `${want.elevation[level].length} layers`, () => {
+          const css = level === 'hazeInResin' ? haze : env[level === 'focus' ? '--pr-focus-ring' : `--pr-shadow-${level}`];
+          return { value: css, same: sameLayers(layers(css, env), want.elevation[level]) };
+        });
+      }
+      for (const [material, values] of Object.entries(MATERIALS)) {
+        for (const [key, property] of Object.entries(values)) {
+          const expected = want.materials[material][key];
+          compare(`${material} ${key}`, expected, () => {
+            const css = env[`--pr-${property}`];
+            const value = css.endsWith('%') ? parseFloat(css) / 100 : parseFloat(css);
+            return { value, same: near(value, expected, 0.001) };
+          });
+        }
+      }
+    }
+  }
+  return { total, matched: total - misses.length, misses, notCarried: NOT_CARRIED };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
+  const { total, matched, misses, notCarried } = distance();
+  console.log(`Core matches ${matched} of ${total} values in the baseline's record.`);
+  for (const m of misses.slice(0, 40)) console.error(`  ${m.where}: core ${m.core}, record ${m.record}`);
+  if (misses.length > 40) console.error(`  ...and ${misses.length - 40} more`);
+  console.log(`Not carried yet: ${notCarried.map((n) => `${n.what} (stage ${n.stage})`).join('; ')}.`);
+  if (misses.length) process.exitCode = 1;
+}

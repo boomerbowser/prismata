@@ -62,3 +62,29 @@ test("a system theme's dark block carries the dark shadows", () => {
   const dark = exportCSS({ mode: 'system' }).split('@media (prefers-color-scheme: dark)')[1];
   assert.ok(dark.includes(`--pr-shadow-float: ${theme({}, 'dark')['--pr-shadow-float']};`));
 });
+
+const { uncovered } = createRequire(import.meta.url)('../tools/changes.cjs');
+const entry = (path) => ({ path, ruling: 'R-1', why: 'test' });
+
+test('a changed, added or removed value needs an entry in the change list', () => {
+  const was = { a: { b: 1, c: 2 }, gone: 3 };
+  const is = { a: { b: 1, c: 5 }, fresh: 4 };
+  assert.deepEqual(uncovered(was, is, []).unlisted, ['a.c: 2 -> 5', 'fresh: added 4', 'gone: removed 3']);
+  assert.deepEqual(uncovered(was, is, [entry('a.*'), entry('fresh'), entry('gone')]), { unlisted: [], unused: [] });
+});
+
+test('an entry that covers no change is reported', () => {
+  assert.deepEqual(uncovered({ a: 1 }, { a: 1 }, [entry('a')]).unused, ['a']);
+});
+
+test('an entry without a ruling or a reason is refused', () => {
+  assert.throws(() => uncovered({ a: 1 }, { a: 2 }, [{ path: 'a', why: 'x' }]), /a.*ruling/);
+});
+
+test('the gauge reads core and the record, and says what it does not carry', async () => {
+  const { distance } = await import('../tools/check-record.mjs');
+  const d = distance();
+  assert.equal(d.total, 1184); // 8 palettes x 2 modes x (61 colours + 5 shadows + 8 material values)
+  assert.equal(d.matched + d.misses.length, d.total);
+  assert.deepEqual(d.notCarried.map((n) => n.stage), [2, 2, 2]);
+});

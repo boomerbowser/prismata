@@ -8,15 +8,19 @@
  *   --migrate   flat runtime tokens -> DTCG source   (one-time, deterministic)
  *   (default)   DTCG source -> flat runtime tokens + platform exports
  *
- * The default path asserts a byte-identical round trip. That assertion is the
- * mechanical proof that restructuring the source changed no material value.
+ * The DTCG source is itself generated, from the Sketch baseline's record
+ * (`generators/values.mjs`). The default path compares the result with core 3.2.2
+ * and refuses any difference that the change list does not name with its ruling.
  */
 const fs = require('node:fs');
 const path = require('node:path');
+const { uncovered } = require('./changes.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const FLAT = path.join(ROOT, 'packages/npm/tokens/prismata.json');
 const DTCG = path.join(ROOT, 'packages/npm/tokens/prismata.tokens.json');
+const RELEASED = path.join(ROOT, 'baseline/record/core-3.2.2/packages/npm/tokens/prismata.json');
+const CHANGES = path.join(ROOT, 'baseline/record/changes-from-3.2.2.json');
 /* Inside `packages/npm/`, because these files are the package's `.` export and ship
    with it. A bare `exports/` beside the tools is outside the library, and a
    build that writes there refreshes a copy nobody installs. */
@@ -72,8 +76,7 @@ const MATERIAL_ROLES = {
 
    This is the one place the pipeline computes a colour rather than copying one.
    The inputs are tokens (`component.chart.series*`), the output is asserted in
-   `tests/core-contracts.cjs`, and the round-trip guard reports every value it
-   adds.
+   `tests/core-contracts.cjs`, and the change list names every value it adds.
 
    The construction: take the palette's own seed hue, turn half a step off it,
    step six times around the hue circle, and draw all six at one OKLab lightness
@@ -686,10 +689,9 @@ function buildFlat(tokens) {
   };
   /* Every component token, projected whole.
 
-     The round-trip guard compares the rebuilt flat file against the committed
-     one, so a token the projection skipped could change or vanish with the
-     build still reporting "no token value changed". The whole tier is
-     projected so that the guard covers all of it.
+     The change list compares the rebuilt flat file with core 3.2.2, so a token
+     the projection skipped could change or vanish unreported. The whole tier is
+     projected so that the list covers all of it.
 
      Aliases are dereferenced, because a flat file holding
      `{semantic.shape.contentRadius}` asks every consumer to implement alias
@@ -781,66 +783,22 @@ if (process.argv.includes('--migrate')) {
 } else {
   const tokens = JSON.parse(fs.readFileSync(DTCG, 'utf8'));
   const rebuilt = buildFlat(tokens);
-  const current = JSON.parse(fs.readFileSync(FLAT, 'utf8'));
-
-  /* Compare values, not key order. Key order is a formatting choice of the
-     generator; a changed value is a material regression. */
-  const canonical = (v) => {
-    if (Array.isArray(v)) return v.map(canonical);
-    if (v && typeof v === 'object') {
-      return Object.fromEntries(Object.keys(v).sort().map((k) => [k, canonical(v[k])]));
-    }
-    return v;
-  };
-  /* Metadata. The guard exists to prove that no token value changed while the
-     file was restructured; a version string is supposed to change and would
-     otherwise make every release look like a regression. The exemption is
-     narrow: two named metadata keys, nothing that participates in a colour,
-     size or duration. */
-  const strip = (o) => {
-    const c = structuredClone(o);
-    delete c.schemaNote;
-    delete c.version;
-    return canonical(c);
-  };
-  /* An addition is not a regression. A token that is new (absent from the
-     committed flat file, present in the rebuilt one) is somebody deciding to
-     name a value. A token whose value moved is a material specification
-     changing under everybody, which is what this gate exists to catch. A token
-     that disappeared is the same harm from the other direction, so it is fatal
-     too. Treating additions as regressions would make every genuine addition
-     fail the gate. */
-  const changes = [];
-  const additions = [];
-  (function compare(a, b, trail) {
-    if (JSON.stringify(a) === JSON.stringify(b)) return;
-    if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a)) {
-      for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
-        compare(a[key], b[key], [...trail, key]);
-      }
-      return;
-    }
-    const where = trail.join('.');
-    if (b === undefined) additions.push(`${where} = ${JSON.stringify(a)}`);
-    else changes.push(`${where}: ${JSON.stringify(b)} -> ${JSON.stringify(a)}`);
-  })(strip(rebuilt), strip(current), []);
-
-  if (changes.length) {
-    console.error('Round trip mismatch. A token value changed or disappeared:');
-    for (const d of changes.slice(0, 40)) console.error('  ' + d);
-    if (changes.length > 40) console.error(`  ...and ${changes.length - 40} more`);
+  /* A changed value is a design decision, so it is allowed only when the change
+     list names it with its ruling. The reference is core 3.2.2 as published, which
+     is frozen beside the record. The version and the schema note are not values. */
+  const released = JSON.parse(fs.readFileSync(RELEASED, 'utf8'));
+  const { changes } = JSON.parse(fs.readFileSync(CHANGES, 'utf8'));
+  const values = ({ version, schemaNote, ...rest }) => rest;
+  const { unlisted, unused } = uncovered(values(released), values(rebuilt), changes);
+  if (unlisted.length || unused.length) {
+    console.error('The tokens and baseline/record/changes-from-3.2.2.json disagree.');
+    for (const line of unlisted.slice(0, 40)) console.error(`  not listed: ${line}`);
+    if (unlisted.length > 40) console.error(`  ...and ${unlisted.length - 40} more`);
+    for (const path of unused) console.error(`  listed, but nothing changed: ${path}`);
     process.exit(1);
-  }
-
-  /* Announced. Naming a value is a design decision even when the number is not
-     new, and it should be visible in the build log of the commit that does
-     it. */
-  if (additions.length) {
-    console.log(`${additions.length} new token(s):`);
-    for (const a of additions) console.log('  + ' + a);
   }
 
   fs.writeFileSync(FLAT, JSON.stringify(rebuilt, null, 2) + '\n');
   const count = platformExports(tokens);
-  console.log(`Round trip verified: no token value changed. Emitted ${count} semantic/component tokens to TypeScript, Swift and Kotlin.`);
+  console.log(`Every change from 3.2.2 is listed (${changes.length} entries). Emitted ${count} semantic/component tokens to TypeScript, Swift and Kotlin.`);
 }
