@@ -64,8 +64,9 @@ I tried stage 1 in a throwaway copy of `next`. Scripts and results are in the wo
 | Resin's scrollbar thumb | Harbor, Ion, Fog, light | 2.95, 2.95, 2.96 | 3 |
 | Text on selected Haze, over a pure yellow or white backdrop | Graphite, dark (4 cases) | 4.14 to 4.27 | 4.5 |
 
-- **Two of core's own tests contradict pass 5, which Meridian chose with these measures
-  shown** (handoff 07 §3, §6). The tests change, not the palettes:
+- **Two of core's own tests contradict pass 5, the design Meridian chose.** Its question said
+  that in Harbor, Ember, Cobalt and Ion the two buttons look alike, and the strength is a
+  departure listed in R-33. So the tests change, not the palettes (call 6):
   - "secondary at least 0.08 from primary": light Harbor 0.036, Ember 0.038, Cobalt 0.042,
     Ion 0.051, Fog 0.063;
   - "secondary never stronger than primary": Prism dark, 0.021 over.
@@ -75,8 +76,9 @@ I tried stage 1 in a throwaway copy of `next`. Scripts and results are in the wo
 
 ## Global constraints
 
-- Baseline work goes to `main`; core's values go to `next`. Both through pull requests that
-  Meridian merges. No push to either branch, no `v*` tag, no release.
+- The Sketch documents, their record and tools change on `main`. What builds core 4.0, the
+  inputs file and the change list included, changes on `next` (call 1). Both through pull
+  requests that Meridian merges. No push to either branch, no `v*` tag, no release.
 - A change of pipeline and a change of value are never in the same commit.
 - No value is typed into `prismata.js`, `prismata.css` or a generated file. It is in
   `values.json`, with its ruling.
@@ -117,27 +119,34 @@ I tried stage 1 in a throwaway copy of `next`. Scripts and results are in the wo
 
 **Files:** Create `baseline/record/core-3.2.2/packages/npm/` (`package.json`, `tokens/`,
 `assets/{tokens.js,prismata.js,grain.svg,core/palette.js}`). Modify
-`baseline/tools/core-path.cjs`, `record/refinements.json`, `record/palettes-chosen.json`,
-`record/palettes.json`, `record/seed.json`, `build-stamps.json`, `Prismata Baseline/*.sketch`,
-`REVIEW.md`, `handoff/01-changes.md`, `handoff/07-palettes.md`.
+`baseline/tools/{core-path.cjs,seed-record.mjs,check.mjs}`, `record/refinements.json`,
+`record/seed.json`, `atmosphere-derived.json`, `build-stamps.json`, `Prismata Baseline/*.sketch`,
+`REVIEW.md`, `handoff/01-changes.md`, `handoff/07-palettes.md`. **Not**
+`record/palettes-chosen.json` or `palettes.json`: they are the design as chosen, frozen, and
+three tools compare with them.
 
-**Interfaces:** Produces `coreRepo()`, which returns the frozen folder when given no argument.
+**Interfaces:** Produces `coreRepo()`, which returns the frozen folder when given no argument;
+and `refinements.json` `contrastFixes`: `[{ role, palette?, mode?, alpha? | hex?, ruling }]`.
 
-- [ ] Branch `baseline/freeze-core` from `origin/main`. Extract the files from tag `v3.2.2`
-  (its package folder is `core/`).
-- [ ] Put `record/core-3.2.2` first in `coreRepo`'s list. Run `node tools/seed-record.mjs`.
-  Expected: `core:` names the frozen folder; `seed.json` hash starts `ce1364ac`; no diff.
-- [ ] Run `node tools/build-stamp.mjs`. Expected: "all 10 documents are from the current
-  builder and record". Commit.
+- [ ] `git switch -c baseline/freeze-core origin/main`. Extract the 26 files:
+  `git archive v3.2.2 core/package.json core/tokens core/assets/{tokens.js,prismata.js,grain.svg} core/assets/core/palette.js`,
+  unpacked under `packages/npm/`.
+- [ ] Put `record/core-3.2.2` first in `coreRepo`'s list. Run `node tools/seed-record.mjs` in
+  `baseline/`. Expected: `core:` names the frozen folder, and `git diff record/seed.json` is empty.
+- [ ] Run `node tools/palette-design.mjs --verify`, `node tools/build-stamp.mjs` and, at the
+  root, `npm test`. Expected: "8 palettes, whole"; "all 10 documents are from the current builder
+  and record"; exit 0. Commit.
 - [ ] Record Meridian's answers to P-17 and P-18 in `REVIEW.md`, verbatim, as R-59 and R-60.
-- [ ] Apply them: the thumb as a refinement; Graphite in `palettes-chosen.json`, then
-  `node tools/import-palettes.mjs` and `seed-record.mjs`. Expected with the recommended
-  answers: 16 thumb alphas 0.8 to 0.84, and Graphite dark `on-primary-soft` `#EAEAEA`.
-  Nothing else differs.
-- [ ] Rebuild the ten documents (`zsh tools/build-folder.sh "<name>"`), then
-  `node tools/check.mjs` and `node tools/build-stamp.mjs`. Expected: both pass.
-- [ ] Commit, open a pull request to `main`, stop for Meridian's merge. Then carry `main` into
-  `next` by the README's "Branches" rule.
+- [ ] Add them to `contrastFixes`. `seed-record.mjs` applies the list right after it reads
+  `refinements.json`. Run it. Expected with the recommended answers: 17 colours differ (the
+  thumb in 16 palette-modes, Graphite dark `on-primary-soft`), and nothing else in the file.
+- [ ] Run `node tools/check.mjs`. Expected: FAIL, the same 17 named as differing from the chosen
+  design. Teach that comparison to accept exactly the colours in `contrastFixes`. An eighteenth
+  difference must still fail: plant one, see it, remove it.
+- [ ] Rebuild all ten: `zsh tools/build-folder.sh`. Then `node tools/check.mjs`. Expected: it
+  passes, stamps included.
+- [ ] Commit, push the branch, open a pull request to `main`, stop for Meridian's merge. Then
+  carry `main` into `next` by the README's "Branches" rule.
 
 ### Task 2: The record as core's source, with 3.2.2's values
 
@@ -149,7 +158,7 @@ I tried stage 1 in a throwaway copy of `next`. Scripts and results are in the wo
 `{ "$type", "value", "unit"?: "pt" | "ms", "$description"?, "$extensions"? }`, in the token
 source's own tree.
 
-- [ ] Branch `realign/values` from `origin/next`. Write the failing test:
+- [ ] `git switch -c realign/values origin/next` in `core-next/`. Write the failing test:
 
 ```js
 test('the record regenerates the token source', () => {
@@ -176,10 +185,14 @@ layers of `{ inner, y, blur, ink: { role, toward?, amount?, alpha? } }`. `role` 
 role, or `contact`, `cast` or `highlight`. Outer layers scale with the elevation setting;
 inner ones do not. Produces `component.scrollbar.resinThumbOpacity` (0.8).
 
-- [ ] Save `resolve()` for 6 palettes × 2 modes × elevation 60, 100, 125, 150, and
-  `exportCSS({ mode: 'system' })`.
-- [ ] Make the resolver build the three shadows and the thumb from the data. Expected: the saved
-  output is identical, and `npm test` passes. Commit.
+- [ ] First write a script in the scratchpad that prints, as JSON,
+  `resolve({ palette, elevation }, mode)` for 6 palettes × 2 modes × elevation 60, 100, 125 and
+  150, and `exportCSS({ mode: 'system' })`. Save its output as `before.json`.
+- [ ] Make the resolver build the three shadows and the thumb from the data. Run the script again
+  to `after.json`. Expected: `cmp before.json after.json` is silent, and `npm test` passes.
+- [ ] Add two tests. In dark mode at elevation 60 and 150, the inner layers are equal and every
+  outer `y` and `blur` is in the ratio 60 to 150. The dark block of `exportCSS({ mode: 'system' })`
+  holds the same `--pr-shadow-float` as `resolve({}, 'dark')`. Run `npm test`: PASS. Commit.
 
 ### Task 4: The check, and the list of changes
 
@@ -218,53 +231,83 @@ const STRONGER = { 'prism dark': .021 };
 ```
 
   Every pair not named keeps the old limits. Run. Expected: FAIL on the palette names.
-- [ ] Copy each palette's 35 roles per mode from `record/palettes.json` into `values.json`, chart
-  colours included. `seed`, `companion` and `glow` are empty in the record: take the light
+- [ ] Write each palette's 35 roles per mode into `values.json` from `record/palettes.json`, with
+  `contrastFixes` applied, by a one-time script in the scratchpad. Chart colours are included. `seed`, `companion` and `glow` are empty in the record: take the light
   `primary`, `companion` and `glow`. Write the new descriptions from each palette's `spec.note`.
 - [ ] Set `component.scrollbar.resinThumbOpacity` to P-17's answer (0.84 if A).
 - [ ] `build-tokens.cjs` uses the chart colours it is given, and no longer derives them. Remove
   the resolver's two Harbor cases.
 - [ ] Correct every "six palettes" that counts palettes (`git grep -niE "six (authored )?palettes"`),
   and the passages handoff 07 §6 lists. Leave "six materials" and "six" chart colours.
+- [ ] Add two tests: with `reduced: true`, the Frost, Resin, Haze and Stone fills equal the
+  surface in all eight palettes and both modes; and
+  `resolve({ palette: generatePalette({ seed: '#00C2A8' }) }, 'dark')` equals the output saved
+  before this task, except for `--pr-scrollbar-resin-thumb`.
+- [ ] Look for old colours written by hand:
+  `git grep -niE "7338ef|ef48c6|52bdf3|harbor|amethyst" -- packages/npm/assets ':!packages/npm/assets/tokens.js' ':!packages/npm/assets/prismata-theme.css'`.
+  Expected today: one comment in `prismata.css` and `icon.svg` (call 7).
 - [ ] Run `npm test`. Expected: PASS, 2,480 contrast cases, none failing (Task 1 settled them).
 - [ ] Commit, with entries for R-33, R-59 and R-60.
 
 ### Task 6: Signal colours and Resin's blur (R-30, R-1)
 
+**Files:** Modify `values.json`, the change list, `packages/npm/assets/core/fidelity.js`,
+`packages/npm/docs/{materials,colors}.md`, `tests/record.test.mjs`.
+
+**Interfaces:** Consumes `distance()`. Produces nothing new.
+
 - [ ] Test first: light danger ink is `#B01226`, `--pr-resin-blur` is `6px`, and all eight
-  palettes share one signal set. Run. Expected: FAIL.
-- [ ] Set the 16 signal values from `seed.json` and `primitive.material.glassBlur` to 6 pt.
-- [ ] Run `npm test`, then `distance()`. Expected: PASS; only dark `content`, `panel` and
-  `float` still miss, 24 in all. Commit.
+  palettes share one signal set. Run `node --test tests/record.test.mjs`. Expected: FAIL.
+- [ ] Set the 16 signal values from `seed.json`, and `primitive.material.glassBlur` to 6 pt.
+- [ ] Change the old blur where it is written by hand. `fidelity.js:401` falls back to `|| 20`.
+  Then `git grep -nE "20px|\|\| 20\b|175D38|E5F4EA" -- packages/npm/assets packages/npm/docs`,
+  and judge each line.
+- [ ] Run `npm test`, then `node tools/check-record.mjs`. Expected: PASS; 24 misses, all of them
+  dark `content`, `panel` and `float`. Commit.
 
 ### Task 7: Dark edges (R-29, R-34), and the check switched on
 
-- [ ] Test first: `check-record` in `npm test`. Expected: FAIL, 24 misses.
+**Files:** Modify `values.json`, the change list, `package.json`, `tests/core-contracts.cjs`,
+`packages/npm/docs/materials.md`.
+
+**Interfaces:** Consumes Task 3's layers and Task 4's `distance()`. Produces `check-record` as a
+step of `npm test`.
+
+- [ ] Add `node tools/check-record.mjs` to `npm test` and run it. Expected: FAIL, 24 misses.
 - [ ] Set the dark layers from `seed.json` `contentElevation.dark` and `darkEdge`: outer shadows
   in `canvas` 70% toward black at 0.55 and 0.60; upper line in `decorative` 25% toward white at
   0.30; float's lower line in `companion` at 0.22. Offsets and blurs stay 3.2.2's: the record
   states them at the default elevation, 125%, and `values.json` at 100%. Content gains one inner
   line, `y` 1 and blur 1.
-- [ ] Run `npm test`. Expected: PASS, no misses. Change one value: expected FAIL. Restore.
-- [ ] Add the five Review focus tests. Commit.
+- [ ] Look for shadows written by hand: `git grep -nE "inset 0 -?[12]px|255, ?255, ?255, ?\.17" -- packages/npm/assets/*.css`.
+  Change any that copies a resting level; leave state recipes to stage 3 and list them.
+- [ ] Run `npm test`. Expected: PASS, no misses. Change one value: FAIL. Restore. Commit.
 
 ### Task 8: Documents, comparison, pull request
 
-- [ ] Say where values are edited now: the README, `libraries/README.md`, the workspace skill, and
-  the header of every generated file ("Generated from baseline/record/values.json").
+**Files:** Modify `README.md`, `libraries/README.md`, `CHANGELOG.md`,
+`tools/{build-tokens,build-reference}.cjs` (the headers they write), and the workspace skill
+`prismata-sister-library`.
+
+**Interfaces:** Consumes the change list, which the changelog is written from.
+
+- [ ] Say where values are edited now, in each file above and in every generated header:
+  "Generated from baseline/record/values.json".
 - [ ] CHANGELOG "[Unreleased]": Amethyst removed (stored choices fall back to Prism), Ember,
   Graphite and Fog added, every colour changed, Resin's blur, dark edges. Each names its ruling.
-- [ ] Compare `npm pack` with `c825dce`'s. Expected: no file added or lost; every changed file is
-  explained by a task. Keep both lists in `archive/`.
-- [ ] Open `tests/fidelity/*.html` before and after, light and dark, and look. Check the resting
-  button, a Frost panel and a status in each palette against the Sketch boards. Record what
-  differs because it belongs to stages 2 to 5.
-- [ ] Run `npm test`, push `realign/values`, open a pull request into `next`, stop.
+- [ ] `npm pack` in `packages/npm/` here and at the carried `next`, unpack both, `diff -rq`.
+  Expected: no file added or lost; every changed file belongs to a task. Keep both lists in
+  `archive/2026-12-core-realignment-trial/`.
+- [ ] Open `tests/fidelity/{showcase,secondary,bench}.html` in the browser pane before and after,
+  light and dark. Compare the resting button, a Frost panel and a status in each palette with the
+  Sketch boards. List what differs and the stage it belongs to in the pull request.
+- [ ] Run `npm test`. Expected: PASS. Push `realign/values`, open a pull request into `next`, stop.
 
 ## Claude's calls, override any
 
-1. **The record stays in `baseline/record/`**, as design 1 has it, not in a `record/` folder of
-   the package, as the older proposal drew it.
+1. **The record stays in `baseline/record/`**, as design 1 has it, not in the package as the older
+   proposal drew it. `values.json` and the change list are created on `next` only, because they
+   build 4.0. They reach `main` when 4.0 does.
 2. **Chart colours and second buttons are values in the record**, not worked out again by core.
    The method stays in `baseline/tools/palette-design.mjs`. The handoff expected
    `derive-secondary.cjs` to learn the new rule; one copy of it is enough.
@@ -273,10 +316,20 @@ const STRONGER = { 'prism dark': .021 };
    turn them round.
 4. **`amethyst` falls back to the default palette** and is not renamed to Ember, a different colour.
 5. **The fixes keep the baseline's 0.1 margin** over each floor.
+6. **Core's two secondary-button tests take pass 5's measures**, palette by palette; every other
+   pair keeps the old limits. The alternative is to redraw the second buttons of five palettes.
+   The 0.08 limit was core's own test and is not among R-33's twelve listed departures, so it is
+   named here.
+7. **The package's icon keeps its violet, `#7338EF`**, which was Prism's old main colour. It is a
+   mark, not a palette role, and the baseline does not draw it.
 
 ## Checked, and not checked
 
-Checked: the trial above; the frozen copy writes today's record; the format returns byte for
-byte. Not checked: how long rebuilding the ten documents takes now; how the new palettes look
-in a browser, since states and materials come later. I reviewed this plan myself, and a
+Checked: the trial above; the frozen copy writes today's record, inside the baseline folder;
+core's tests pass on `main` and `next` with it there; both contrast fixes run through the real
+tools; the format returns byte for byte.
+
+Not checked: the Sketch half of Task 1 (the rebuild, and `check.mjs` after the fixes), or how
+long it takes; how the new palettes look in a browser, since states and materials come later.
+I reviewed this plan myself, and a
 stronger model reviewed the approach before it was written.

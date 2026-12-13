@@ -48,7 +48,7 @@ measures 4.14 to 4.27, and the floor is 4.5. The other seven palettes pass, at 5
 - C. Leave it, and record an exception to the floor.
 - Z. In your own words.
 
-A to either P-17 or P-18 changes the record, so all ten Sketch documents are rebuilt once.
+A or B to either P-17 or P-18 changes the record, so all ten Sketch documents are rebuilt once.
 
 ## P-19. Palettes made from a customer's own brand colour
 
