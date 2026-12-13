@@ -33,7 +33,7 @@ import '@prismata/core/css';
 
 Set `data-prismata-mode="dark"` or `"light"` on the root element to choose a mode.
 The generated theme is the Prism palette in both modes. The resolver produces a
-theme for any of the six palettes and any settings within the documented ranges.
+theme for any of the eight palettes and any settings within the documented ranges.
 
 ## Materials
 

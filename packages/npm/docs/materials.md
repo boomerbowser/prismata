@@ -85,7 +85,7 @@ Haze is Prismata’s named content material, previously called Solid. Its normal
 
 The `.pr-haze`, `.pr-well`, `.pr-bubble`, `.pr-content-fill` and `.pr-dialog` primitives paint the fill on an isolated, non-interactive `::before` layer. Only that paint layer receives `filter: blur(1.95px)`; text, icons, selection, hit areas and focus outlines stay sharp and fully opaque. The broad interior remains at 80%, while the narrow perimeter feathers into its surroundings. Keep at least 12px of padding between readable content and the feathered edge, including around rounded corners. Do not clip the feather with an ancestor's overflow unless media requires the clip.
 
-Neutral and tinted message surfaces both follow this recipe. The Harbor palette uses stronger supporting ink and a deeper authored-message fill to retain contrast with the added transparency. This is separate from the palette’s solid action/status colors. Actual input controls, status badges and consequential action buttons retain explicit boundaries and their protected color pairs; their surrounding content surface uses the softened fill. Stone retains its own label-backing opacity, separate from Haze.
+Neutral and tinted message surfaces both follow this recipe. Every palette uses its own `muted` and `onPrimarySoft` inks there. Actual input controls, status badges and consequential action buttons retain explicit boundaries and their protected color pairs; their surrounding content surface uses the softened fill. Stone retains its own label-backing opacity, separate from Haze.
 
 The reference includes a content card over a Resin panel. Its appearance follows the palette and light/dark controls, and opaque fallback restores a 100% fill with no feather. Reduced-transparency preferences and forced colors also restore stable surfaces. Exported CSS and JSON include `--pr-haze-fill`, `--pr-haze-own-fill`, `--pr-haze-feather`, `--pr-haze-inset`, and the corresponding content foreground roles.
 
@@ -268,7 +268,7 @@ A horizontal scroller needs one more declaration. Setting `overflow-x: auto` mak
 
 It clips the block axis and releases the gutter, which is the same treatment `.pr-table-scroll` gets by being excluded from the gutter rule. `verify-scroll` fails any container that scrolls across but not down while still holding a gutter, so a missing `.pr-scroll-x` is caught.
 
-Both thumbs clear 3:1 against every Prismata surface in all six palettes and both modes; the token gate asserts it. Under reduced transparency and forced colors the thumb goes solid and takes the system or outline colour.
+Both thumbs clear 3:1 against the surface in all eight palettes and both modes; the token gate asserts it. On `surfaceAlt` the Resin thumb measures 2.95 to 2.96 in light Harbor, Ion and Fog, as the Sketch baseline draws it. Under reduced transparency and forced colors the thumb goes solid and takes the system or outline colour.
 
 ### Edge fades
 
@@ -294,7 +294,7 @@ Resin is the primary background for buttons and all interaction surfaces. Its bo
 
 This same composition is required for small information displays that sit on content: labels, tags, badges and keyboard caps. Transient overlays (tooltips, toasts, menus, dropdowns, flyouts and popovers) are **Frost** (R15e). They open over content, so they are intermediate panels rather than compact controls, and their reading content sits on Haze inside them. The composition does not replace the structural Plastic → Frost → Resin hierarchy or turn every large component into Resin. Stone remains a named material with its own standalone specifications; compact UI labels choose Resin/Haze instead of an isolated Stone slab.
 
-Optical highlights remain below the Haze reading fill, including during animation. They can cross the exposed Resin perimeter without bleaching the protected label background. Contrast models check this actual ordering across all six palettes, both modes and RGB-corner backdrops.
+Optical highlights remain below the Haze reading fill, including during animation. They can cross the exposed Resin perimeter without bleaching the protected label background. Contrast models check this actual ordering across all eight palettes, both modes and RGB-corner backdrops.
 
 ### Interaction surface geometry
 

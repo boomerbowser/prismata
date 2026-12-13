@@ -147,25 +147,31 @@ Every state that is communicated with colour is also communicated another way:
 | Validated | Status green | A check mark |
 | Current page | A primary dot | The dot is a mark rather than a tint, and the label takes weight; `aria-current="page"` |
 
-Status colours are independent of the six brand palettes, so none of these signals changes
+Status colours are independent of the eight brand palettes, so none of these signals changes
 meaning when a product re-themes. See [Color](colors.html#status).
 
 ## Contrast
 
 <!-- generated:contrast -->
 
-1,860 contrast cases are computed across all six palettes in both
+3,120 contrast cases are computed across all eight palettes in both
 modes, including bounded composites: Resin and Haze control labels are checked with the
 optical sheen beneath the protective fill, against content composites and RGB-corner
 backdrops with the fixed Resin fill.
 
+832 of them must pass: the pairs the Sketch baseline states, and the resolver's own
+`audit`. The rest are a worst-case sweep, over pure red, yellow or white, that is older
+than the baseline. A case under its floor there is listed and fails nothing.
+
 | Measure | Result |
 |---|---|
-| Cases computed | 1,860 |
-| Failures | 0 |
-| Lowest result of any kind | 3.07:1 |
-| Lowest normal-text result | 4.60:1 |
-| Checks run | 2026-11-28 |
+| Cases computed | 3,120 |
+| Cases that must pass | 832 |
+| Failures among them | 0 |
+| Worst-case sweep, under its floor | 7 |
+| Lowest result of any kind | 2.95:1 |
+| Lowest normal-text result | 4.14:1 |
+| Checks run | 2026-12-13 |
 
 Normal text is held to 4.5:1. Essential non-text (focus rings, control boundaries,
 indicator lines) is held to the separate 3:1 threshold that applies to those elements.

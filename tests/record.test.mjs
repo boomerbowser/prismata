@@ -88,3 +88,51 @@ test('the gauge reads core and the record, and says what it does not carry', asy
   assert.equal(d.matched + d.misses.length, d.total);
   assert.deepEqual(d.notCarried.map((n) => n.stage), [2, 2, 2]);
 });
+
+const PALETTES = ['prism', 'fuchsia', 'ember', 'ion', 'harbor', 'cobalt', 'graphite', 'fog'];
+const require = createRequire(import.meta.url);
+
+test('core has the eight palettes of the baseline, in its order', () => {
+  assert.deepEqual(Object.keys(flat().palettes), PALETTES);
+  for (const palette of Object.values(flat().palettes)) {
+    assert.ok(palette.name && palette.description && palette.seed && palette.companion && palette.glow);
+    assert.equal(Object.keys(palette.modes.light).length, 35);
+    assert.equal(Object.keys(palette.modes.dark).length, 35);
+  }
+});
+
+test('a stored choice of a palette that left falls back to the default', () => {
+  assert.equal(require('../packages/npm/assets/prismata.js').normalize({ palette: 'amethyst' }).palette, 'prism');
+});
+
+test("core's contrast table is the baseline's: the same pairs, the same ratios", () => {
+  const { pairs } = require('../tools/baseline-contrast.cjs');
+  const chosen = json('baseline/record/palettes-chosen.json').palettes;
+  for (const palette of PALETTES) {
+    for (const mode of ['light', 'dark']) {
+      const mine = pairs(theme({ palette }, mode));
+      const want = chosen[palette][mode].contrast;
+      assert.deepEqual(mine.map((p) => [p.pair, p.floor]), want.map((p) => [p.pair, p.floor]));
+      /* One channel step of rounding in a composite moves a ratio by under 0.01. */
+      mine.forEach((p, i) => assert.ok(Math.abs(p.ratio - want[i].ratio) < 0.01,
+        `${palette} ${mode} ${p.pair}: ${p.ratio}, the baseline has ${want[i].ratio}`));
+    }
+  }
+});
+
+test('reduced transparency gives every palette solid fills', () => {
+  for (const palette of PALETTES) {
+    for (const mode of ['light', 'dark']) {
+      const t = theme({ palette, reduced: true }, mode);
+      for (const material of ['frost', 'resin', 'haze', 'stone']) {
+        assert.equal(t[`--pr-${material}-fill`], t['--pr-surface'], `${palette} ${mode} ${material}`);
+      }
+    }
+  }
+});
+
+test('a palette made from a brand colour is what 3.2.2 makes', () => {
+  const now = require('../packages/npm/assets/core/palette.js').generatePalette;
+  const then = require('../baseline/record/core-3.2.2/packages/npm/assets/core/palette.js').generatePalette;
+  for (const seed of ['#00C2A8', '#B5402A', '#777777']) assert.deepEqual(now({ seed }), then({ seed }));
+});

@@ -1,6 +1,6 @@
 /* Prismata headless core: palette generation.
  *
- * Prismata shipped six authored palettes and refused arbitrary colours, because
+ * Prismata once shipped only authored palettes and refused arbitrary colours, because
  * a palette is not three swatches: it is ~31 paired roles per mode, each pair
  * tested for contrast (colors.md, "Adding a company or product palette"). This
  * module does that pairing and testing by construction, so a product can bring
@@ -138,9 +138,7 @@
   /* An action pair fitted to a palette's existing grounds: `actionPair`, then,
      if the fill does not read as a control against every ground (3:1), the
      fill moved until it does and the ink re-chosen for it. The generator uses
-     this for both of its pairs. The authored palettes' secondary roles were
-     derived with it against their own approved grounds
-     (tools/derive-secondary.cjs), so the grounds never move to fit an action. */
+     this for both of its pairs, so the grounds never move to fit an action. */
   function actionRoles(hex, mode, ground, options) {
     const dark = mode === 'dark';
     const grounds = [ground.canvas, ground.surface, ground.surfaceAlt];
