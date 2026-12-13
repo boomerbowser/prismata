@@ -113,3 +113,23 @@ Verbatim:
 | — | "merge pr#19" | Pull request #19 merged on Meridian's word, 9 December (`dde1ead`), its required check passing. |
 
 These answers cover what was put and nothing wider.
+
+## Meridian's words of 12 December 2026
+
+| Asked | Meridian's answer, verbatim | What it covers |
+|---|---|---|
+| "Shall I merge all five pull requests in that order: core 21, core 20, React 29, Rust 17, then Rust 16, each only once its required checks pass?" | "Yes, merge all five" | Those five, merged the same day (`acb0a58`, `5c53426`, `735030f`, `09bc247`, `155ff51`). Plan 1 is finished. |
+| "Shall I write the plan for the core restructure next?" | "Yes, write the plan" | Writing `2026-12-12-core-restructure-plan.md`. It approves nothing in that plan; its questions are P-11 to P-14. |
+| "Do you approve the plan with the recommended answers (11A, 12A, 13A, 14A)?" | "Yes, approve all A" | The core restructure plan and these four answers, below. |
+
+What each A said when it was approved (the full questions are at the end of the plan):
+
+- **P-11 A.** The plan may start as written. It creates `next` in core's public repository
+  and opens three pull requests in core and one in Rust, which Meridian merges. It
+  publishes nothing.
+- **P-12 A.** `generators/`, `platforms/`, a top-level `docs/`, and `libraries/` inside
+  every package wait for the plans that fill them.
+- **P-13 A.** Putting the baseline's values into core is the next plan. Claude writes it,
+  for Meridian's approval, and it is carried out before any pre-release. That plan is not
+  approved by this answer.
+- **P-14 A.** Claude carries this plan out in this session, with no other agents.
