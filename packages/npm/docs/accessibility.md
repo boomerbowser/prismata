@@ -159,22 +159,30 @@ modes, including bounded composites: Resin and Haze control labels are checked w
 optical sheen beneath the protective fill, against content composites and RGB-corner
 backdrops with the fixed Resin fill.
 
-832 of them must pass: the pairs the Sketch baseline states, and the resolver's own
-`audit`. The rest are a worst-case sweep, over pure red, yellow or white, that is older
-than the baseline. A case under its floor there is listed and fails nothing.
-
 | Measure | Result |
 |---|---|
 | Cases computed | 3,120 |
-| Cases that must pass | 832 |
-| Failures among them | 0 |
-| Worst-case sweep, under its floor | 7 |
+| Failures | 0 |
+| Under their floor, as the Sketch baseline draws them | 7 |
 | Lowest result of any kind | 2.95:1 |
 | Lowest normal-text result | 4.14:1 |
 | Checks run | 2026-12-13 |
 
 Normal text is held to 4.5:1. Essential non-text (focus rings, control boundaries,
 indicator lines) is held to the separate 3:1 threshold that applies to those elements.
+
+7 cases are exceptions, by ruling (R-59). The Sketch baseline measures these colours on the
+ground they are drawn on, where they pass, and these cases use a harsher one:
+
+| Palette | Case | Ground | Result | Floor |
+|---|---|---|---|---|
+| ion, light | Resin scrollbar thumb | `#EAF3E2` | 2.95:1 | 3:1 |
+| harbor, light | Resin scrollbar thumb | `#E0F5EE` | 2.95:1 | 3:1 |
+| graphite, dark | Authored content over RGB corner | `#ffffff` | 4.14:1 | 4.5:1 |
+| graphite, dark | Authored content over RGB corner | `#ffffff` | 4.27:1 | 4.5:1 |
+| graphite, dark | Authored content over RGB corner | `#ffff00` | 4.32:1 | 4.5:1 |
+| graphite, dark | Authored content over RGB corner | `#ffff00` | 4.44:1 | 4.5:1 |
+| fog, light | Resin scrollbar thumb | `#E6F2F3` | 2.96:1 | 3:1 |
 <!-- /generated:contrast -->
 
 **The field shell's rim is decorative, by ruling.** `.pr-field-shell` draws its edge in the
