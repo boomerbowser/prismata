@@ -67,3 +67,20 @@ the colour wheel, where your eight now use a neighbouring one.
 - B. I do, and one fresh agent reviews the whole change before you see it.
 - C. A fresh agent for each task, with a review after each. Slowest and most costly.
 - Z. In your own words.
+
+## Meridian's answer (13 December 2026)
+
+> All recommended, so long as you're not trying to impose rules established by older versions of Prismata on the newer baseline in the Sketch documents. Keep in mind that the new baseline is updating and thus altering many requirements across the entire design system
+
+| # | Result |
+|---|---|
+| P-15 | A. The split is approved and stage 1 is carried out. Later stages come for approval one by one. |
+| P-16 | A. The first `4.0.0-alpha` is cut after stage 6. |
+| P-17 | **The condition applies, so A is not carried out.** The baseline's own contrast table measures this thumb on the surface, and it passes. The 2.95 comes from core's sweep of 20 September 2026, which also measures it on `surfaceAlt`. The drawn 80% stays; core's check gives way. |
+| P-18 | **The same.** The baseline's table measures this text on its own Haze over Resin, and it passes. The 4.14 comes from the same older sweep, over pure yellow and white. `#DEDEDE` on `#404040` stays; core's check gives way. |
+| P-19 | A. The brand palette generator is left as it is, and its new rule is designed in Sketch before 4.0.0. |
+| P-20 | A. Claude carries it out in this session, with no other agents. |
+
+How the condition is read, for this stage and the later ones: where a core rule, test or document
+from 3.2.2 or earlier disagrees with the approved Sketch baseline, the rule, test or document
+changes. The baseline does not. Nothing here approves merging pull requests 24 or 25.
