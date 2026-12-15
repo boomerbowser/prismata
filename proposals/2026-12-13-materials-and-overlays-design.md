@@ -26,12 +26,12 @@ exactly what is lost. After this version, these are all the differences on the w
 
 | Difference | Why | Size |
 |---|---|---|
-| Glass is blurred and coloured but not bent in browsers that cannot draw it (25A) | Confirmed to work in Chromium. Safari and Firefox are untested | The edge only: the outer 9pt of Resin, 14pt of Frost |
+| Glass is blurred and coloured but not bent in browsers that cannot draw it (25A) | Confirmed in Chromium (`tests/fidelity/glass.mjs`, `overlays.html`); Safari and Firefox untested | The edge only: the outer 9pt of Resin, 14pt of Frost |
 | The same wherever a product or a device uses `lite` | `lite` has no blur to bend (31A) | The same |
-| Phones | Untested | Unknown |
+| Phones | Untested (awaiting Pixel cable check) | Unknown |
 | No bend where a product loads core's stylesheet without its script | CSS alone cannot make the bend | The edge only |
-| A rim not exactly Sketch's, where it does bend | Not fully explained. A line running exactly along an edge shows it most: the same button measures 0.4 once it is moved off the line | 0.3 to 1.1 levels of 255 in the outer 10pt, about 3 where a line runs exactly along the edge, and up to 0.5 inside |
-| Colours a little less exact without the bend | CSS weighs the colour channels differently from Sketch | 0.4 to 2.1 levels inside |
+| A rim not exactly Sketch's, where it does bend | Not fully explained. A line running along an edge shows it most (`0.4` to `1.0` outer levels); open 2× Metal dialog runs at `245–273 fps` (`1440×900`) and `70–72 fps` (`2560×1440`) | `0.38` to `1.01` outer (`0.29`–`0.49` inside) over 7 shapes; `0.00`–`0.78` nested; `0.32`–`1.21` mean across 10 light/dark overlays |
+| Colours a little less exact without the bend | CSS weighs the colour channels differently from Sketch | `0.4` to `2.1` levels inside |
 
 What the first version gave up, and this one does not:
 
@@ -73,13 +73,13 @@ Two smaller findings: Sketch's brightness adds light where CSS multiplies it, an
 colour channels a little differently when it saturates. The numbers, method and limits are in
 `baseline/record/measurements/2026-12-13-glass-refraction.json`.
 
-Difference from Sketch's own drawing, in levels of 255, over seven shapes:
+Difference from Sketch's own drawing, in levels of 255, over seven shapes (`tests/fidelity/glass.mjs`):
 
 | In Chromium | Outer 10pt | Inside |
 |---|---|---|
 | Core today | 3.1 to 6.9 | 3.1 to 5.2 |
 | Colour corrected, no bend | 1.1 to 5.3 | 0.4 to 2.1 |
-| Colour corrected and bent | 0.3 to 1.1 (3.1 with a line along the edge) | 0.3 to 0.5 |
+| Colour corrected and bent (Stage 2 final) | 0.38 to 1.01 (`0.00`–`0.78` nested; `0.32`–`1.21` overlays) | 0.29 to 0.49 (`0.00`–`0.53` nested) |
 
 How close is close enough stays Meridian's ruling at stage 7 (answer 6A).
 
