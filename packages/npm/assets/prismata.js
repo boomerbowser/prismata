@@ -167,6 +167,8 @@
     const glint=ctl.skeleton.glint[mode].stops;
     out['--pr-skeleton-glint']=`linear-gradient(90deg, ${glint.map(([at,role,a])=>`${rgbaOf(roleRgb(role),a)} ${fmt(at*100)}%`).join(', ')})`;
     out['--pr-skeleton-glint-width']=fmt(ctl.skeleton.glint.width*100)+'%';
+    /* The band as a fraction of the group's width, for the band's own size and travel (02-mechanisms s10). */
+    out['--pr-skeleton-band']=String(ctl.skeleton.glint.width);
     /* The loading ring (R-6, R-12): the prismatic comet on an edge track, or on a tinted pad
        a comet of the label's ink on a track of it. */
     const P=K.loading.progress;

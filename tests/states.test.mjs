@@ -575,3 +575,29 @@ test('P-40 A: [data-prismata-state] draws each family on any control, and raised
   st('lift', 'background:var(--pr-surface)', 'box-shadow:var(--pr-shadow-float)');
   assert.ok(rules.some((r) => r.selector.includes('[data-prismata-state=raised]') && r.body.includes('background-image:var(--pr-button-hover-face)')), 'a raised control without a face span still takes the face');
 });
+
+/* ---- Task 8: the skeleton's bone and one band across the group (R-8, R-44 5A) ---- */
+
+test('the skeleton: bone fill, one 40% band across the whole group (02-mechanisms s10), and no band with reduced motion', () => {
+  const S = values.control.skeleton;
+  for (const mode of ['light', 'dark']) {
+    const t = core.resolve({ palette: 'ion' }, mode);
+    assert.equal(t['--pr-skeleton-band'], String(S.glint.width), `${mode} band`);
+    assert.ok(t['--pr-skeleton-bone'], `${mode} bone`);
+  }
+  assert.notEqual(core.resolve({}, 'dark')['--pr-skeleton-bone'], core.resolve({}, 'dark')['--pr-surface-alt'], 'R-44 5A: dark bone is 12% toward text');
+  const css = read(COMPONENT).replace(/\/\*[\s\S]*?\*\//g, '');
+  const flat = css.replace(/\s+/g, '');
+  assert.ok(/@property--pr-glint-x\{syntax:'<length>';inherits:true;initial-value:0px;?\}/.test(flat), '--pr-glint-x is a registered length');
+  assert.ok(/@property--pr-glint-t\{syntax:'<number>';inherits:true;initial-value:0;?\}/.test(flat), 'the phase is a registered number');
+  const rules = cssRules(COMPONENT);
+  const group = ruleWith(rules, /:is\(\.pr-skeleton,\[data-prismata-skeleton\]\)$/, 'container-type:inline-size', 'animation:pr-skeleton-sweepvar(--pr-flow)linearinfinite');
+  assert.ok(group, 'the group carries the one sweep, once per --pr-flow, linear');
+  assert.ok(/@keyframespr-skeleton-sweep\{from\{--pr-glint-t:0;?\}to\{--pr-glint-t:1;?\}\}/.test(flat), 'the phase runs 0 to 1');
+  const shape = ruleWith(rules, /\.pr-skeleton-item/, 'background-color:var(--pr-skeleton-bone)', 'background-image:var(--pr-skeleton-glint)', 'background-position-x:calc(var(--pr-glint-x)-var(--pr-shape-left,0px))', 'background-repeat:no-repeat');
+  assert.ok(shape, 'each shape paints the part of the one band over it');
+  assert.ok(shape.body.includes('--pr-skeleton-width:100cqi'), 'the band is measured on the group');
+  assert.ok(/prefers-reduced-motion:reduce\)\{[^@]*:is\(\.pr-skeleton,\[data-prismata-skeleton\]\)\{animation:none/.test(flat), 'reduced motion stops the sweep');
+  assert.ok(/prefers-reduced-motion:reduce\)\{[^@]*\.pr-skeleton-item[^{]*\{background-image:none/.test(flat), 'and removes the band, keeping the bone');
+  assert.ok(/html\[data-motion=reduce\]:is\(\.pr-skeleton,\[data-prismata-skeleton\]\)\{animation:none/.test(flat), 'the setting too');
+});

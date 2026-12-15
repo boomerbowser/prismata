@@ -115,9 +115,9 @@
 
   <h2>Skeleton</h2>
   <div class="skeleton-demo pr-skeleton" id="skeleton" data-prismata-skeleton aria-hidden="true">
-    <div class="head"><div class="avatar pr-skeleton-item"></div><div class="line pr-skeleton-item"></div></div>
-    <div class="line pr-skeleton-item"></div>
-    <div class="line short pr-skeleton-item"></div>
+    <div class="head"><div class="avatar pr-skeleton-item" id="sk-avatar"></div><div class="line pr-skeleton-item" id="sk-head"></div></div>
+    <div class="line pr-skeleton-item" id="sk-line"></div>
+    <div class="line short pr-skeleton-item" id="sk-short"></div>
   </div>
 </main>
 <script>
@@ -134,6 +134,9 @@
   }
   if (tier && tier !== 'baseline') document.documentElement.setAttribute('data-prismata-fidelity', tier);
   document.getElementById('check-mixed').indeterminate = true;
+  /* A skeleton shape's offset from its group's start edge, as a product sets it (02-mechanisms s10). */
+  const group = document.getElementById('skeleton');
+  for (const shape of group.querySelectorAll('.pr-skeleton-item')) shape.style.setProperty('--pr-shape-left', `${shape.getBoundingClientRect().left - group.getBoundingClientRect().left}px`);
   PrismataCore.fidelity.enhance(document.documentElement);
 </script>
 </body>
