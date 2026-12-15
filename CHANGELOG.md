@@ -7,17 +7,37 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 ## [Unreleased]
 
 The work for 4.0.0, on the `next` branch. Core's values now follow the approved Sketch
-baseline. Its glass brightness and refraction, the Mirage overlays, states, motion and
-spacing are still to come.
+baseline, including glass brightness and measured refraction, the five overlays of the
+Mirage family, raised and dipped Haze and Stone elevations, Resin dialogs with
+`.pr-dialog-reading`, `.pr-frost-haze` static frames, and stacking enforcement. Motion and
+spacing remain to come.
 
 ### Added
 
 - **Ember, Graphite and Fog**, three new palettes (R-33).
-- **Resting shadows as data**: `elevation` in the token file, for each level and mode.
+- **Resting shadows as data**: `elevation` in the token file, for each level and mode, plus
+  `raised` and `dipped` Haze and Stone (`--pr-shadow-raised`, `--pr-shadow-dipped`, `.dipped`, R-27, R-38).
+- **Five overlay options in the Mirage family**: `glimmer` (default), `reverie`, `oasis`, `aura`,
+  and `sky`, set via `data-prismata-overlay` / `Prismata.normalize` / `exportCSS`, with
+  `--pr-overlay-<name>-accessible` `0.88` fallbacks (R-14, R-20, R-60), `state.overlayFor` (R-21),
+  and `--pr-dialog-rim` (R-53).
+- **Static frame `.pr-frost-haze`** (with `.count`) for static Frost/raised-Haze labels and badges,
+  and `.pr-dialog-reading` for the 18px-radius Haze reading surface inside the new Resin `.pr-dialog`.
+- **Measured edge refraction (`BEND`)** in `assets/core/fidelity.js` (`bendAt`, `bendMap`,
+  `bendSupported()`) with `--pr-glass-brightness` (`1.06` light, `0.96` dark) on Frost/Resin
+  panels, controls, overlays, and open native `<dialog>` backdrops (`--pr-overlay-bend`).
 
 ### Removed
 
 - **Amethyst** (R-33). A stored choice of it falls back to the default, Prism.
+- **Core's darkened Mirage blur/saturation/brightness/fallback tokens** (`--pr-mirage-blur`,
+  `--pr-mirage-saturation`, `--pr-mirage-brightness`, `--pr-mirage-fallback-fill`) and unmeasured `lens` (`data-pr-lens`, `lensMap`, `lensSupported`), replaced by the Mirage family overlays and `data-pr-bend` / `BEND`.
+
+### Upgrading from 3.x
+
+- **3.x dialogs**: `.pr-dialog` is now a Resin frame (34px radius, 16px padding, `--pr-dialog-rim`, float shadow). Move headings and scrolling `.pr-dialog-body` into `.pr-dialog-reading` (Haze, 18px radius), leaving actions on Resin 16px below. Legacy dialogs without `.pr-dialog-reading` receive an automatic 16px-inset Haze pad (`::after`) so existing markup remains readable.
+- **`.pr-haze.raised`**: now reads `--pr-shadow-raised` (with R-38 palette lights in dark mode) rather than borrowing `--pr-shadow-float`.
+- **`data-pr-lens`**: replaced by `data-pr-bend` (and `data-pr-overlay-bend` on open modal dialogs).
 
 ### Changed
 

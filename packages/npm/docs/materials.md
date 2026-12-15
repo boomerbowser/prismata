@@ -32,35 +32,35 @@ The canonical tokens, generated theme and playground’s **Reset** action use th
 
 ## Material family and inspiration
 
-Prismata has six first-class materials: Plastic, Frost, Resin, Haze, Stone, and Mirage. Each has its own named recipe and reusable primitive. Plastic → Frost → Resin is the main spatial stack. Haze and Stone are readable fills within components, and Mirage separates a modal from the rest of the interface.
+Prismata has five core material layers—Plastic, Frost, Resin, Haze, and Stone—plus the Mirage family of overlays. Plastic → Frost → Resin is the main spatial stack. Haze and Stone are readable fills within components, and an overlay separates a modal or sheet from the rest of the interface.
 
 | Prismata material | Previous name / inspiration | Prismata adaptation |
 |---|---|---|
 | Plastic | Microsoft Mica | Opaque contextual foundation, bounded product tint and neutral inactive state |
-| Frost | Microsoft Acrylic | Diffusion, tint and grain tuned for Prismata’s intermediate surfaces |
-| Resin | Apple Liquid Glass | Floating optical contours, 20% fill and authored web blur rather than native refraction |
-| Haze | Solid content | 80% reading fill with a 1.95px feathered perimeter |
-| Stone | Protected labels | 55% light / 60% dark backing, feathered like Haze, with crisp labels |
-| Mirage | Smoke / modal scrim | Chromatic diffusion of the underlying scene, darkened behind a focused modal |
+| Frost | Microsoft Acrylic | Diffusion, tint, grain and measured edge bend tuned for intermediate surfaces |
+| Resin | Apple Liquid Glass | Floating optical contours, 20% fill, 6px diffusion and measured edge bend |
+| Haze | Solid content | 80% reading fill with a 1.95px feathered perimeter (`raised` and `dipped` forms) |
+| Stone | Protected labels | 55% light / 60% dark backing, feathered like Haze, with crisp labels (`raised` and `dipped` forms) |
+| Overlays (Mirage family) | Smoke / modal scrim | Five configurable backdrops (`glimmer`, `reverie`, `oasis`, `aura`, `sky`), each built from a core material |
 
-Plastic, Frost and Resin are based on and inspired by their respective platform materials, then adjusted to work together as Prismata. They are not vendor-certified implementations. Microsoft’s [Mica](https://learn.microsoft.com/en-us/windows/apps/design/style/mica) describes an opaque contextual base; [Acrylic](https://learn.microsoft.com/en-us/windows/apps/design/style/acrylic) combines tint, diffusion and texture; Apple’s [material guidance](https://developer.apple.com/design/human-interface-guidelines/materials) informs Resin’s floating functional role. Haze, Stone and Mirage are Prismata’s adaptations of content fills, readability veils and modal scrims.
+Plastic, Frost and Resin are based on and inspired by their respective platform materials, then adjusted to work together as Prismata. They are not vendor-certified implementations. Microsoft’s [Mica](https://learn.microsoft.com/en-us/windows/apps/design/style/mica) describes an opaque contextual base; [Acrylic](https://learn.microsoft.com/en-us/windows/apps/design/style/acrylic) combines tint, diffusion and texture; Apple’s [material guidance](https://developer.apple.com/design/human-interface-guidelines/materials) informs Resin’s floating functional role. Haze, Stone and the Mirage family of overlays are Prismata’s adaptations of content fills, readability veils and modal separation.
 
 ## Material assignment
 
 | Material | Web recipe | Where it belongs |
 |---|---|---|
 | Plastic | Opaque canvas with bounded product-color gradients; no backdrop blur | Root scene/window; one contextual foundation |
-| Haze | 80% content fill, 1.95px feathered perimeter and shallow paired shadows; crisp foreground | Reading, structured lists, forms, messages, consequential decisions |
-| Frost | Default 45% surface tint (35% base), 40px blur, 125% saturation, grain opacity .045 | Intermediate task frames, transient panels and overlays, with Haze reading/input surrounds |
-| Resin | Fixed 20% surface tint, 6px blur, 165% saturation, defined rim, strongest floating shadow | One clustered navigation or control plane |
-| Stone | 55% light / 60% dark fill with a 1.95px feather inside the Resin plane | Navigation labels and material comparison captions |
-| Mirage | #111525 at 38% opacity; 28px backdrop blur, 165% saturation, 88% brightness; Haze decision surface above | Blocking decisions, focus managed by the dialog |
+| Haze | 80% content fill, 1.95px feathered perimeter and paired shadows (`content`, `raised`, `dipped`); crisp foreground | Reading, structured lists, forms, messages, consequential decisions |
+| Frost | Default 45% surface tint (35% base), 40px blur, 125% saturation, grain opacity .045, edge bend (0.5/0.5) | Intermediate task frames, static `.pr-frost-haze` frames, transient panels and drawers |
+| Resin | Fixed 20% surface tint, 6px blur, 165% saturation, defined rim, strongest floating shadow, edge bend (0.3/0.3) | Control planes, interactive `.pr-resin-haze` frames and `.pr-dialog` frames |
+| Stone | 55% light / 60% dark fill with a 1.95px feather inside a frame (`raised` and `dipped` forms) | Navigation labels, media captions and status bars |
+| Overlays | Five options in the Mirage family (`glimmer` default, `reverie`, `oasis`, `aura`, `sky`) | Modal, drawer and lightbox separation, chosen per product or per overlay |
 
 Resin renders at a fixed 20% fill opacity in both modes, independent of the Frost base tint control. Frost retains its existing recipe (45% fill from the recommended 35% base). Text, rims and shadows retain their opacity. Label protection is 55% in light mode and 60% in dark mode, with the dark backing strengthened to preserve contrast over bright backdrops at this lower glass opacity. Opaque accessibility fallbacks remain fully opaque. This deliberately differs from the original recipes preserved in `reference/`.
 
 The persistent Frost task frame is a Prismata hybrid and does not claim strict Microsoft placement conformance. One frame can contain several softened content wells; avoid nesting independently blurred panes. All three live scenes show that same stack.
 
-Do not apply opacity to an entire pane containing text. Do not stack backdrop blur on adjacent cards or every message; the content recipe feathers only its own background paint. Do not sample the desktop, capture other windows or duplicate private content into canvases to create a refraction effect. This implementation provides CSS blur, tint, texture, highlights and shadows; it does not implement native optical lensing.
+Do not apply opacity to an entire pane containing text. Do not stack backdrop blur on adjacent cards or every message; the content recipe feathers only its own background paint. Do not sample the desktop, capture other windows or duplicate private content into canvases to create a refraction effect. On Chromium engines that support `backdrop-filter: url(#...)`, `fidelity.js` applies the calibrated edge-bend displacement field and Sketch-weight brightness (`--pr-glass-brightness`: `1.06` light, `0.96` dark) directly through the backdrop filter.
 
 ## Material recipe values
 
@@ -77,7 +77,7 @@ these are the values that technique uses.
 | **Resin** | 6px blur, 165% saturation | fixed 20% fill, both modes |
 | **Haze** | 80% content fill | 1.95px feather |
 | **Stone** | 55% light / 60% dark | 1.95px feather |
-| **Mirage (overlays)** | Five options (Glimmer default, Reverie, Oasis, Aura, Sky) | #111525 at 38% (half dims Glimmer); 88% over canvas without blur |
+| **Overlays (Mirage family)** | Five options (Glimmer default, Reverie, Oasis, Aura, Sky) | #111525 at 38% (half dims Glimmer); 88% over canvas without blur |
 <!-- /generated:material-recipes -->
 
 ## Haze: integrated reading surfaces
@@ -100,11 +100,37 @@ Stone is the lighter-density backing shown inside Resin controls. It has the sam
 
 Stone’s contrast model includes Resin’s 20% fill, optical highlights and a conservative one-percentage-point reduction in the label fill to cover the feather’s reading-area tail. The feathered perimeter itself is not a valid text area.
 
-## Mirage: modal separation
+## Overlays
 
-Mirage is the named material formerly called Smoke. Its recipe blends the actual colors underneath into a dark, chromatic backdrop: 28px blur, then 165% saturation, then 88% brightness, followed by a 38% `#111525` tint. Broad diffusion merges shapes into color fields, and saturation preserves their color through the dark veil. No fixed brand gradient, hue rotation, screenshot capture or duplicate page render is used. A Haze modal sits above it and remains crisp. Mirage is not a content surface and must not carry ordinary reading text.
+Overlays belong to the Mirage family, which replaces the single darkened scrim of 3.x with five configurable options built from the core materials (R-14, R-20). Until a product chooses another option, every overlay uses **Glimmer**. A single overlay (`dialog`, drawer or `.pr-mirage`) may override the product default without changing any other overlay on screen.
 
-The working native dialog uses Mirage through `::backdrop`. `.pr-mirage` exposes the same paint recipe for application-owned overlay implementations; it does not itself implement modal behavior, positioning or focus management. Products must provide actual modality, keyboard containment, a named dialog, dismissal and focus return. The preview’s **Preview Mirage** button opens the real dialog. Reduced transparency removes diffusion and color filtering and uses a stronger 64% `#111525` scrim; the same scrim is the unsupported-filter fallback. Modal separation remains visible. The preview also includes a live artwork comparison: toggle Mirage to see the real underlying colors before and after the filter. Changing the palette changes the artwork and therefore the resulting chromatic blur.
+| Option | Material base | Paint & optics | Opacity |
+|---|---|---|---|
+| **Glimmer** *(default)* | Resin | `resin-fill` over half of `--pr-mirage-fill`, Resin blur & bend | `1` |
+| **Reverie** | Frost | Frost blur, bend, grain (`grain-overlay.svg`) and `frost-fill` | `1` |
+| **Oasis** | Haze | `haze-fill` at 85% (`0.68` alpha baked into fill), no blur | `0.85` |
+| **Aura** | Stone | `stone-fill` (`0.55` light / `0.60` dark), no blur | `1` |
+| **Sky** | Plastic | `--pr-atmosphere-image` over `canvas`, no blur | `0.88` on backdrop layer |
+
+**The inherited setting (`data-prismata-overlay`).** Set `data-prismata-overlay="glimmer|reverie|oasis|aura|sky"` on `:root` or any container, or pass `{ overlay }` to `Prismata.normalize` / `exportCSS`. Unknown words fall back to `glimmer`. The paint is assembled at the overlay itself (`--pr-overlay-<name>`), so an inner palette scope recolours the overlay seamlessly. Sky applies `0.88` opacity to `.pr-mirage::before` (or `filter: opacity(.88)` on `.pr-dialog::backdrop`), never to the overlay host itself, so dialog content and motion are not faded.
+
+**Frost panels never sit on Reverie (R-21).** Because Reverie is built from Frost, a drawer or dialog wearing `.pr-frost` (`.pr-mirage:has(> .pr-frost)` or `dialog.pr-frost::backdrop`) would match its backdrop in the same frosted glass and disappear; under `reverie`, CSS and `state.overlayFor('reverie', 'frost')` fall that overlay back to `glimmer`.
+
+**Accessible variants (R-60).** Without blur or with reduced transparency, each option becomes its own fill composited over `canvas` at `0.88` opacity (`--pr-overlay-<name>-accessible`):
+- `[data-effects=opaque]` and `prefers-reduced-transparency: reduce` switch all overlays to their `-accessible` paints with no filter (Sky keeps its atmosphere at `0.88`).
+- `forced-colors: active` paints `Canvas` at `0.88` with no filter.
+- Browsers without `backdrop-filter` and the `lite` fidelity tier switch Glimmer and Reverie to their accessible paints while keeping Oasis, Aura and Sky unchanged.
+
+As before, `.pr-mirage` and `.pr-dialog::backdrop` supply the visual backdrop only; products own real modality, focus containment, Escape handling and focus return.
+
+## Material stacking and framing
+
+Materials stack in strict order from back to front (`surfaces.json` `stacking`, matching `seed.hierarchy`):
+- **Allowed:** Frost on Plastic; Resin on Plastic; Resin on Frost; Haze on Resin; Stone on Resin; Frost on Resin (nested panels strip nested Resin panels while controls keep their Resin glass per P-35 A).
+- **Conditional on Frost as a frame (R-9, R-10):** Haze on Frost requires raised Haze (`.pr-frost-haze`); Stone on Frost is allowed where Frost is the frame. Neither applies to a Frost panel already nested on Resin.
+- **Never:** Haze directly on Plastic, or Stone directly on Plastic.
+
+**Framing rule:** anything wearing Haze or Stone with nothing valid beneath it gets a frame of its own—`.pr-resin-haze` when interactive, or `.pr-frost-haze` (a Frost frame with raised Haze `--pr-haze-inset` inside, or `.count` for compact badges) when static. `.pr-dialog` uses a Resin frame (34px radius, 16px padding, `--pr-dialog-rim`, float shadow) holding `.pr-dialog-reading` (Haze, 18px radius) with actions on Resin 16px below, and falls back to a 16px-inset Haze pad (`::after`) when 3.x markup omits `.pr-dialog-reading`.
 
 ## Plastic: Mica inspiration and adaptation
 
@@ -124,17 +150,23 @@ The playground includes a layered, adjustable material study.
 
 Resin adapts Liquid Glass’s rounded volume, visible backdrop color, a fine illuminated perimeter, smooth surfaces and floating separation. The refinement adds directional optical sheen and an inner rim, and reduces label backing from 92% to 55% in light mode and 60% in dark mode. Frost remains grainier and more broadly diffused; Resin remains the clearer top functional layer.
 
-The text safety calculation includes the fixed 20% Resin tint, the label veil, and a bright optical highlight over extreme backdrops. Readability relies on tested foreground/background pairs and protected labels, not text shadows. Product layouts still require accessibility verification. The CSS implementation does not claim physical refraction.
+**Measured edge bend (`BEND`).** Both Resin (distortion 0.3, depth 0.3) and Frost (0.5, 0.5) carry a measured 4-fold perimeter displacement profile calibrated against the Sketch baseline (`bendAt` / `bendMap` in `assets/core/fidelity.js`). In Chromium, `fidelity.enhance()` attaches `[data-pr-bend]` to Resin and Frost panels, controls, `.pr-mirage` overlays using Glimmer or Reverie (respecting R-21), and open modal `<dialog class="pr-dialog">` backdrops (`--pr-overlay-bend` sized to the window on open and resize, removed on close). Non-Chromium engines keep their un-bent blur cleanly via `@supports`, and `bendSupported()` never enables SVG URL filters on engines that would invalidate the backdrop blur.
+
+The text safety calculation includes the fixed 20% Resin tint, the label veil, `glassBrightness` (`1.06` light, `0.96` dark, `1` reduced), and the bright optical highlight over extreme backdrops. Readability relies on tested foreground/background pairs and protected labels, not text shadows. Product layouts still require accessibility verification.
 
 ## Elevation hierarchy
 
-At 100% elevation, the reference geometry is shown below. The recommended default is 125%, which scales these shadow offsets and blur radii by 1.25:
+At 100% elevation, the reference geometry is shown below. The recommended default is 125%, which scales outer shadow offsets and blur radii by 1.25 while keeping inner edge lines fixed:
 
 | Surface | Contact shadow | Ambient shadow | Edge lines |
 |---|---|---|---|
 | Content | 0 2px 3px | 0 7px 15px | None in light mode; a light upper line in dark |
+| Raised (`raised`) | 0 2.5px 3.45px (1.9× light, 0.5× dark) | 0 8.75px 17.25px (plus top light & palette glows) | Outer rim + palette lights; inner highlight light / dark bevel |
+| Dipped (`dipped`) | Inner layers only (no outer shadow) | — | Pressed inner top shade and lit bottom lip |
 | Supporting panel | 0 3px 5px | 0 14px 28px | A light upper line |
 | Floating controls | 0 4px 7.2px | 0 12.8px 24px | A light upper line and a lower one |
+
+**Raised and dipped Haze and Stone (R-27, R-38).** Both Haze and Stone support `.raised` (`--pr-shadow-raised`) and `.dipped` (`--pr-shadow-dipped`). Raised Haze no longer borrows `--pr-shadow-float`; in dark mode (R-38) its top edge light uses the palette's own light (`decorative` 25% toward white) above near-black cast shadows. Dipped surfaces sink inward with inner shadow layers only. Under `[data-effects=opaque]` and reduced transparency both keep their shadows; under forced colours both switch to a `CanvasText` border with no shadow.
 
 Shadow colors adapt to mode. The elevation control scales offsets and blur from 60% to 150%; hierarchy remains ordered. Depth is a visual relationship and sets no z-index, so products must also manage their actual overlay stack and focus order. The edge lines do not scale.
 
@@ -176,9 +208,9 @@ platform library's provider). Load `@prismata/core/fidelity` after
 
 | Tier | For | What changes |
 |---|---|---|
-| `baseline` | Everyone, by default | Nothing: the approved appearance |
-| `full` | Desktops with a hardware GPU, integrated included | Resin's rim lenses the backdrop with chromatic dispersion while its interior keeps the 6px blur (Chromium); a specular highlight follows the pointer over a control, on the rim in light mode and the pad in dark |
-| `lite` | Devices that cannot afford live backdrop blur | Frost and free-standing Resin are painted from a frozen copy of Plastic's atmosphere, as Mica samples the wallpaper once; controls drop their blur; Mirage uses its opaque scrim; shaders do not run |
+| `baseline` | Everyone, by default | The approved baseline appearance (including edge bend in Chromium where supported) |
+| `full` | Desktops with a hardware GPU (outside the approved look, 26B) | Adds optional chromatic dispersion on the bent edge and a pointer-tracking specular highlight on controls; deliberate opt-in outside the approved baseline appearance |
+| `lite` | Devices that cannot afford live backdrop blur | Frost, `.pr-frost-haze` and free-standing Resin paint from a frozen copy of Plastic's atmosphere; controls drop live blur; Glimmer and Reverie overlays switch to their accessible `0.88` paints (Oasis, Aura and Sky stay unchanged); shaders do not run |
 
 `resolveFidelity({ requested, rules, signals })` chooses the tier. `auto`
 selects `lite` on a software renderer, the data saver, 2GB of memory or less, or
@@ -202,10 +234,7 @@ same way they take every other surface:
   those declarations.
 - **Lite:** the four `--pr-lite-*` measurements come from the platform's own
   layout.
-- **Full:** the lens parameters (`fidelity.full.lens`) are the ones the web
-  runtime uses. A native library builds its lens from them with its own shader
-  (Metal, AGSL or WGSL) when the library itself is built. Until then, native
-  `full` renders baseline plus the specular highlight.
+- **Full:** optional optical dispersion (`fidelity.full`) and pointer-tracking specular highlight sit outside the approved look (`baseline` carries the approved `fidelity.baseline.bend` refraction curve on Metal, AGSL or WGSL).
 
 This follows Meridian's ruling of 28 November 2026: recipes now, lenses later.
 
@@ -326,7 +355,7 @@ physically is. Each behaviour in this table is a rule.
 | **Resin** | **Refracts sharply.** Dispersion concentrated at the rim, with the specular band tracking interaction. | At 6px, detail survives. Resin is the front layer and the one the user is closest to, so its optics are the most defined of the three. |
 | **Haze** | **Breathes.** Its boundary travels outward and inward. | Haze is defined by its feathered edge, so the edge is what moves. A fill that pulses in opacity leaves the edge where it is and makes it fainter. |
 | **Stone** | **Breathes, more tightly.** The same boundary motion at a shorter period. | Stone is a label backing, so its edge is smaller and closer to text. It moves less far and settles sooner. |
-| **Mirage** | **Flows.** A slow current while a dialog is open. | The scrim is the only surface with nothing above it competing for attention. |
+| **Overlay (Mirage family)** | **Flows.** A slow current while a dialog is open. | An overlay is the one surface with nothing above it competing for attention. |
 
 Resin and Frost differ in kind as well as in amount. Turning Resin's dispersion down
 produces weak Resin and does not produce Frost. The diffusion radius decides which is
@@ -469,4 +498,4 @@ Under reduced transparency and in opaque mode the caption's backing becomes the 
 The [Playground](../playground.html#foundations) renders the full hierarchy live, with
 atmosphere, Frost tint, elevation and content radius adjustable. The
 [supporting materials section](../playground.html#supporting-materials) shows Haze, Stone
-and Mirage in the compositions each is intended for.
+and the Mirage family of overlays in the compositions each is intended for.

@@ -23,7 +23,7 @@ The full contract is [`CONTRACT.md`](CONTRACT.md). In outline, a library must:
   surface from `packages/npm/tokens/surfaces.json`, and a library implements each surface
   once.
 - Implement the material hierarchy Plastic → Frost → Resin, plus Haze, Stone and
-  Mirage, with techniques that suit the platform. A CSS approximation is not a
+  the Mirage family of overlays, with techniques that suit the platform. A CSS approximation is not a
   native optical specification.
 - Preserve the documented focus, selection, geometry, motion and reduced-effects
   contracts. They are in the specification chapters in `packages/npm/docs/`.

@@ -3754,12 +3754,12 @@
         "colour": {
           "$type": "color",
           "value": "{primitive.material.mirageColor}",
-          "$description": "Mirage scrim colour"
+          "$description": "Overlay dim colour for the Mirage family (half dims Glimmer)"
         },
         "opacity": {
           "$type": "number",
           "value": "{primitive.material.mirageOpacity}",
-          "$description": "Mirage scrim opacity"
+          "$description": "Overlay dim opacity for the Mirage family (half dims Glimmer)"
         }
       },
       "plastic": {

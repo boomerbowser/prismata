@@ -17,7 +17,7 @@ The live table checks ten defined solid color pairs per palette/mode. It does no
 - Forms: persistent label, associated instructions/errors, native semantics, no placeholder-only labeling, useful validation.
 - Text: support 200% text enlargement and applicable 400% zoom/reflow; do not hide overflow to mask failures.
 - Touch: preserve target-size requirements and spacing; prefer 44px targets for primary actions.
-- Motion/effects: honor reduced-motion, reduced-transparency where supported, explicit opaque mode and forced colors.
+- Motion/effects: honor reduced-motion, reduced-transparency where supported, explicit opaque mode and forced colors. Under reduced transparency or `[data-effects=opaque]`, all five overlays (the Mirage family) resolve to `--pr-overlay-<name>-accessible` (`0.88` over `canvas`, with Sky keeping its atmosphere at `0.88`) and drop backdrop filtering; in forced colors they paint `Canvas` at `0.88`; without backdrop filtering or in `lite`, Glimmer and Reverie use their accessible paints. Dark dialog rims use `--pr-dialog-rim` (white at `0.4` in dark mode) to maintain at least 3:1 contrast against every overlay across all eight palettes (R-53).
 - Structure: meaningful landmarks/headings, list/table semantics, accessible names and visible state cues.
 - RTL/localization: mirrored directional geometry, logical ordering, long translations and native reading direction.
 

@@ -246,7 +246,7 @@ function materialRecipeTable() {
     ['Resin', `${r.glassBlur}px blur, ${r.glassSaturation}% saturation`, `fixed ${pct(r.glassOpacity)} fill, both modes`],
     ['Haze', `${pct(r.contentOpacity)} content fill`, `${r.contentFeather}px feather`],
     ['Stone', `${pct(r.labelVeil)} light / ${pct(r.labelVeilDark)} dark`, `${r.stoneFeather || r.contentFeather}px feather`],
-    ['Mirage (overlays)', 'Five options (Glimmer default, Reverie, Oasis, Aura, Sky)',
+    ['Overlays (Mirage family)', 'Five options (Glimmer default, Reverie, Oasis, Aura, Sky)',
       `${r.mirageColor} at ${pct(r.mirageOpacity)} (half dims Glimmer); 88% over canvas without blur`],
   ];
   return ['| Material | Diffusion | Fill |', '|---|---|---|']
