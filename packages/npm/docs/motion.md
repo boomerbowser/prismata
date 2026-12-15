@@ -4,14 +4,14 @@ Prismata's motion makes its materials recognisable: Plastic levitates, Frost eme
 
 ## Timing and easing
 
-Small interaction tokens keep the earlier 25% speed reduction. The larger material journeys have their own longer timings, so that bounded travel and layered detail have time to resolve smoothly. The preview's 1× setting uses the defaults below.
+Motion is long and deep enough to register (R-42, R-45): the four small interaction tokens run twice as long as 3.x's, and every recipe twice as long and twice as deep. Compositions and loops keep their length, and so does the modal departure; a travel that is a real distance (a drawer's width, a switch's track) does not change, only the depth around it. The preview's 1× setting uses the defaults below.
 
 | Token | Default | Use |
 |---|---|---|
-| `--pr-press` | 120ms | Small button press feedback |
-| `--pr-state` | 213.33ms | Simple state transitions |
-| `--pr-spatial` | 293.33ms | Compact product transitions |
-| `--pr-exit` | 160ms | Compact departures |
+| `--pr-press` | 240ms | Small button press feedback |
+| `--pr-state` | 426.67ms | Simple state transitions |
+| `--pr-spatial` | 586.67ms | Compact product transitions |
+| `--pr-exit` | 320ms | Compact departures |
 | `--pr-material` | 1000ms | Plastic, Frost, Haze and Stone choreography |
 | `--pr-liquid` | 1400ms | Resin deformation and traveling light |
 | `--pr-flow` | 1200ms | Overlay arrival, including dialog backdrop |
@@ -28,15 +28,54 @@ The legacy `maxTravel: 50` token bounds the six compact material presets. Larger
 
 ## State transitions (4.0)
 
-A state change runs on tracks, each with its own delay, duration token and easing (R-11).
-Loading enters from pressed: the slot's width over `spatial` with `enter`, the shape
-(shadows, travel, light, pad) over `state` with `settle`, and the ring's opacity after 120ms
-over `press` with `enter`. It leaves to rest with the ring first, over `exit`, then the
-width and the shape after 80ms. The delays are tokens too (`--pr-loading-enter-ring-delay`
-and its five siblings), divided by the motion speed like the durations and 0ms with reduced
-motion. The ring turns once per `flow` (1200ms), linear, and the skeleton's band crosses
+A state change runs on tracks, each with its own delay, length and easing (R-11).
+Loading enters from pressed: the slot's width over 293ms with `enter`, the shape (shadows,
+travel, light, pad) over 213ms with `settle`, and the ring's opacity after 120ms over 120ms
+with `enter`, 340ms in all. It leaves to rest with the ring first, over 160ms, then the width
+and the shape after 80ms, 380ms in all. Those are R-7's confirmed lengths, which do not double
+with the small tokens: each track has its own `--pr-loading-<enter|exit>-<part>-duration`
+and `-delay`, divided by the motion speed and 0ms with reduced motion. The `loading-in` and
+`loading-out` recipes carry the same three `parts`. The ring turns once per `flow` (1200ms), linear, and the skeleton's band crosses
 its group once per `flow`. Hover's 1px lift and the press's 2px travel are the states'
 own; `motion.css` times them and stills them under reduced motion.
+
+## The timing rules (R-45)
+
+Every recipe meets five rules, published as `motion.timingRules` and enforced by
+`tools/validate-motion.cjs`. Each recipe names its `timing` class (`touch`, `passive`,
+`arrival`, `departure` or `held`), and a departure names the `arrival` it undoes:
+
+- **T-1, starts at once.** The movement begins with the touch; nothing waits. A staged part
+  (loading's ring, at 120ms) may start later when the movement itself starts at once.
+- **T-2, long enough to see.** No two keyframes are under 160ms apart.
+- **T-3, deep enough to see.** A squash or bulge answering a touch or swelling under a pointer
+  reaches 4% of its size, a press 8%, and none passes 12% unless core 3.2.2 was already
+  deeper (the switch at 23.8%, the Resin confluence at 46.5%), and then no deeper than it was.
+- **T-4, leaving is quicker than arriving.** A departure lasts between two thirds of its
+  arrival and its full length (menu-out and popover-out are 827ms against 1240ms).
+- **T-5, length follows intention.** A touch is answered soonest, an arrival takes longer, a
+  composition the longest; a passive swell such as hover may be slow.
+
+The 67 recipes are the Sketch baseline's ruled boards: core's sixty at their new length and
+depth, eleven of them redrawn so every scale keeps its volume (MD-43), and seven added
+(MA-1): `release`, `hover-out`, `raise-complete`, `dialog-in`, `dialog-out`,
+`popover-reposition` and `window-resize`. Menus, popovers, tooltips and toasts move as Frost,
+as their catalogue says. `tools/sync-motion.cjs` copies every recipe from the record and the
+build fails if one drifts.
+
+## The material moves with the movement (NM-2)
+
+A recipe's `tracks` say what the material does at each keyframe, beside its transform:
+`bend` (the face towards its convex or dipped state, and how far), `depth` (the elevation
+level an arriving element has reached: flat, then content, overshooting to float, settling at
+its resting level, panel for Frost, float for Resin, content for Haze and Stone), `tint`
+(the selected tint's share) and `groove` (a loader runs in the dipped recipe). A state change
+reaches its state at its largest movement: a press dips fully at its deepest and swings past
+rest on the way back. A swing that changes no state bulges by its distance from rest over the
+press's deepest. Faceless recipes have no bend. Each recipe also keeps its part-way frame
+(`partWay`, R-36). `presets.materialFrames` turns the tracks into a box-shadow per keyframe on
+one geometry per slot, so a platform animates the shading continuously; the web runtime plays
+it beside the keyframes, not under reduced motion and not on the `lite` tier.
 
 ## Material signatures
 
