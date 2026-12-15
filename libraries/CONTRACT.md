@@ -118,6 +118,14 @@ than liquid moving. That defect was corrected in 2.0 across seventeen keyframes.
 If your platform expresses deformation differently, preserve the invariant in
 whatever syntax the platform uses.
 
+### The material in motion (NM-2) and the timing rules
+
+A library plays a recipe's `tracks` beside its keyframes: the face bending towards its
+convex or dipped state, an arrival climbing the elevation levels to where it rests, the tint
+and the groove. `presets.materialFrames` computes the shadow at each keyframe from the
+resolved lists, so a library either calls it or reproduces it from the same data. Its own
+recipes meet `motion.timingRules` (T-1 to T-5), and it checks them as core does.
+
 ## 7. Treat the optical layer as an enhancement.
 
 `packages/npm/assets/shaders/manifest.json` is the portable artefact, and the
