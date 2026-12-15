@@ -1431,6 +1431,54 @@ html[data-motion=reduce] .pr-progress[role=progressbar]:not([aria-valuenow])::be
     transform:none
 }
 
+/* The skeleton (R-8, R-44 5A; 02-mechanisms s10).
+ *
+ * The shapes are bone: surface-alt in light, 12% toward the text in dark. One
+ * band, 40% of the group's width, crosses the whole group, entering beyond its
+ * leading edge and leaving beyond its trailing edge once per --pr-flow, so the
+ * shapes light in turn as one light passes; it is never a band per shape.
+ *
+ * The group is an inline-size container and animates the band's phase, a
+ * number from 0 to 1. Each shape turns the phase into --pr-glint-x, the band's
+ * leading edge across the group (100cqi is the group's width there), and shows
+ * the part of the band over it. A shape's own offset from the group's start
+ * edge is --pr-shape-left, which the product sets (0px for a shape at the
+ * start). The group takes its width from its container. Reduced motion stops the
+ * sweep and removes the band; the bone stays. */
+@property --pr-glint-t { syntax:'<number>'; inherits:true; initial-value:0 }
+@property --pr-glint-x { syntax:'<length>'; inherits:true; initial-value:0px }
+:is(.pr-skeleton,[data-prismata-skeleton]) {
+    container-type:inline-size;
+    animation:pr-skeleton-sweep var(--pr-flow) linear infinite
+}
+@keyframes pr-skeleton-sweep {
+    from { --pr-glint-t:0 }
+    to { --pr-glint-t:1 }
+}
+:is(.pr-skeleton,[data-prismata-skeleton]) .pr-skeleton-item {
+    --pr-skeleton-width:100cqi;
+    --pr-glint-x:calc((var(--pr-glint-t) * (1 + var(--pr-skeleton-band,0.4)) - var(--pr-skeleton-band,0.4)) * var(--pr-skeleton-width));
+    background-color:var(--pr-skeleton-bone);
+    background-image:var(--pr-skeleton-glint);
+    background-size:calc(var(--pr-skeleton-band,0.4) * var(--pr-skeleton-width)) 100%;
+    background-position-x:calc(var(--pr-glint-x) - var(--pr-shape-left,0px));
+    background-repeat:no-repeat
+}
+@media(prefers-reduced-motion:reduce) {
+:is(.pr-skeleton,[data-prismata-skeleton]) {
+    animation:none
+}
+:is(.pr-skeleton,[data-prismata-skeleton]) .pr-skeleton-item {
+    background-image:none
+}
+}
+html[data-motion=reduce] :is(.pr-skeleton,[data-prismata-skeleton]) {
+    animation:none
+}
+html[data-motion=reduce] :is(.pr-skeleton,[data-prismata-skeleton]) .pr-skeleton-item {
+    background-image:none
+}
+
 /* Reduced motion stills the travel; the shadows and the dome still change, as
  * semantic state is immediate. Forced colours clears the neumorphism. */
 @media(prefers-reduced-motion:reduce) {

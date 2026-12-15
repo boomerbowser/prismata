@@ -69,7 +69,7 @@ function measure() {
   for (const n of ['--pr-haze-inset', '--pr-loading-ring-slot', '--pr-loading-ring-still-rotation', '--pr-state-quiet-opacity']) tok[n] = tokens.getPropertyValue(n).trim();
   /* A token's colour as computed styles print it. */
   const probe = document.createElement('i'); document.body.append(probe);
-  for (const n of ['--pr-selected-tint', '--pr-surface']) { probe.style.color = `var(${n})`; tok[`${n}-computed`] = getComputedStyle(probe).color; }
+  for (const n of ['--pr-selected-tint', '--pr-surface', '--pr-skeleton-bone']) { probe.style.color = `var(${n})`; tok[`${n}-computed`] = getComputedStyle(probe).color; }
   probe.remove();
   res.tok = tok;
   res.el = {};
@@ -77,7 +77,7 @@ function measure() {
     if (el.children.length > 3 && !el.matches('.pr-group')) continue;
     const cs = style(el), before = style(el, '::before'), after = style(el, '::after');
     const o = {
-      rect: rect(el), transform: cs.transform, boxShadow: cs.boxShadow, backgroundImage: cs.backgroundImage, backgroundColor: cs.backgroundColor, opacity: cs.opacity, outline: cs.outlineWidth,
+      rect: rect(el), animationName: cs.animationName, bgPosX: px(cs.backgroundPositionX), bgSizeX: px(cs.backgroundSize), transform: cs.transform, boxShadow: cs.boxShadow, backgroundImage: cs.backgroundImage, backgroundColor: cs.backgroundColor, opacity: cs.opacity, outline: cs.outlineWidth,
       position: cs.position, transitionDuration: cs.transitionDuration, transitionDelay: cs.transitionDelay,
       before: { inset: before.inset, top: px(before.top), left: px(before.left), boxShadow: before.boxShadow, backgroundImage: before.backgroundImage, width: px(before.width), animationName: before.animationName, transform: before.transform },
       after: { opacity: after.opacity, backgroundPosition: after.backgroundPosition, boxShadow: after.boxShadow, backgroundColor: after.backgroundColor, backgroundImage: after.backgroundImage },
@@ -204,6 +204,19 @@ function checkSelectedAndLeftovers(where, { m }, mode) {
   if (!E['u-selected'].before.backgroundImage.includes(tint)) fail(where, 'the selected attribute is not tinted');
 }
 
+/* Stage 3, task 8: one band across the group (R-8, 02-mechanisms s10), on bone (R-44 5A). */
+function checkSkeleton(where, { m }) {
+  const E = m.el, group = E['skeleton'], ids = ['sk-avatar', 'sk-head', 'sk-line', 'sk-short'];
+  if (group.animationName !== 'pr-skeleton-sweep') fail(where, `the group does not sweep (${group.animationName})`);
+  const edge = ids.map((id) => E[id].bgPosX + (E[id].rect.x - group.rect.x));
+  if (!edge.every((x) => near(x, edge[0], 1))) fail(where, `the shapes show different bands: their band edges sit at ${edge.map((x) => x.toFixed(1)).join(', ')} across the group`);
+  for (const id of ids) {
+    if (!near(E[id].bgSizeX, 0.4 * group.rect.w, 1)) fail(where, `${id}'s band is ${E[id].bgSizeX}px, not 40% of the group (${(0.4 * group.rect.w).toFixed(1)}px)`);
+    if (E[id].backgroundColor !== m.tok['--pr-skeleton-bone-computed']) fail(where, `${id} is ${E[id].backgroundColor}, not the bone`);
+    if (!/linear-gradient/.test(E[id].backgroundImage)) fail(where, `${id} has no band`);
+  }
+}
+
 function checkReduced(where, { m }) {
   const E = m.el;
   const ring = E['l-busy'].kids[0];
@@ -211,6 +224,11 @@ function checkReduced(where, { m }) {
   const prog = E['progress'];
   if (prog.before.animationName !== 'none') fail(where, 'the indeterminate bar still travels under reduced motion');
   if (!near(prog.before.left, 0.3 * prog.rect.w, 1) || !near(prog.before.width, 0.4 * prog.rect.w, 1)) fail(where, `the still bar is at ${prog.before.left}px, ${prog.before.width}px wide, not the centred 40% (R-13)`);
+  for (const id of ['sk-avatar', 'sk-line']) {
+    if (E[id].backgroundImage !== 'none') fail(where, `${id} keeps its band under reduced motion`);
+    if (E[id].backgroundColor !== m.tok['--pr-skeleton-bone-computed']) fail(where, `${id} loses its bone under reduced motion`);
+  }
+  if (E['skeleton'].animationName !== 'none') fail(where, 'the skeleton still sweeps under reduced motion');
   for (const id of ['l-busy', 'l-rest']) {
     const d = E[id].transitionDuration.split(',').map(parseFloat), w = E[id].transitionDelay.split(',').map(parseFloat);
     if (d.some(Boolean) || w.some(Boolean)) fail(where, `${id} still transitions (${E[id].transitionDuration} after ${E[id].transitionDelay}); every part takes its end value at once`);
@@ -239,6 +257,7 @@ for (const palette of PALETTES) {
     for (const e of r.errors) fail(where, `page error: ${e}`);
     checkButtons(where, r, { dippedLayers: dippedLayers(mode) });
     checkSelectedAndLeftovers(where, r, mode);
+    checkSkeleton(where, r);
   }
 }
 for (const tier of ['lite', 'full']) {

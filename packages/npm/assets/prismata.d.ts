@@ -87,6 +87,8 @@ export interface PrismataStateTokenMap {
   /** R-13: an indeterminate bar held still is this wide, from this far along, centred. */
   '--pr-progress-still-width': string;
   '--pr-progress-still-left': string;
+  /** The skeleton band's width as a fraction of the group's (0.4, R-8). */
+  '--pr-skeleton-band': string;
   /** The shell's top inner light as the float draws it: white in light, the palette's light in dark (R-34, R-44 4A). */
   '--pr-shell-rim-light': string;
   /** The quiet family's opacity: the disabled state's, from the record. */
