@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans or subagent-driven-development. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status: awaiting Meridian's approval.** Design and choices approved 15 December 2026 (`38A, 39A, 40A, 41A, 42A` -> `P-38 A` to `P-42 A`).
+**Status: approved 15 December 2026.** Design and choices approved 15 December 2026 (`38A, 39A, 40A, 41A, 42A` -> `P-38 A` to `P-42 A`).
 
 **Goal:** `@prismata/core` on `next` carries the Sketch baseline's complete neumorphic state library — dynamic elevation-derived state shadows, hover convex bulge (`.pr-button-face` + bare fallback), pressed concave dip + 1px pad squeeze, selected tint (`85%` light / `100%` dark), held/loading growing container + 3-track transitions + R-12/R-13 still frames, skeleton bone + 40% group-spanning glint, all five R-44 dark refinements (`1A–5A`), passive `raised` parts (`R-35`, `R-51 2a`), dipped pressed (`R-48 19A`), Stage 1 dark resting leftovers, and the 1,008-state family map (`R-28`) — without flattening or compromising a single layer, gradient stop, or alpha.
 
