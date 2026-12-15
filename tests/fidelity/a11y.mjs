@@ -53,7 +53,7 @@ const differing = (a, b) => comparer.evaluate(async ([a, b]) => {
 }, [a, b]);
 
 let failures = 0;
-for (const file of ['bench.html', 'showcase.html']) {
+for (const file of ['bench.html', 'showcase.html', 'glass.html', 'overlays.html']) {
   for (const setting of Object.keys(settings)) {
     const baseline = await render(file, 'baseline', setting);
     for (const tier of ['full', 'lite']) {
