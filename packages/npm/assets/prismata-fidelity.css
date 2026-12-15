@@ -113,41 +113,19 @@
 :where([data-prismata-fidelity=lite]) :is(button,a.pr-button,.pr-control,.pr-field-shell,.pr-resin-haze,.pr-status),
 :where([data-prismata-fidelity=lite]) :is(.pr-choice,.pr-choice.outline),
 :where([data-prismata-fidelity=lite]) input:is([type=checkbox],[type=radio]),
-:where([data-prismata-fidelity=lite]) .pr-group {
+:where([data-prismata-fidelity=lite]) .pr-group,
+:where([data-prismata-fidelity=lite]) [data-pr-bend][data-pr-bend],
+:where([data-prismata-fidelity=lite]) [data-pr-bend][data-pr-bend]::before {
   -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 
 /* ======================================================================
    full
    ======================================================================
- * Resin becomes Liquid Glass. fidelity.js marks each Resin surface that
- * renders a backdrop filter with data-pr-lens and gives it --pr-lens, an SVG
- * filter that blurs the interior by Resin's own radius, exactly as baseline
- * does, and shows the band just inside the rim lensed instead: the backdrop
- * displaced inward along the normal, barely softened, the three channels
- * displaced by slightly different amounts so the steepest part of the curve
- * disperses (the optical model in shaders/manifest.json). Only Chromium applies
- * an SVG filter through backdrop-filter, so the attribute is never set
- * elsewhere and other engines keep baseline Resin.
- *
- * On a control, a specular highlight follows the pointer while it is over the
- * control, fading in over the hover-light duration (700ms) and out again. Light
- * on glass shows at the rim, so it lights the band of Resin around the reading
- * pad (the control's own background). In dark mode it also lifts the pad
- * itself (a second layer on ::before), where a white pad would hide it in light
- * mode. Resin planes take the lens and no highlight: their only free layer
- * paints above their controls. Nothing is drawn at rest. fidelity.js marks a
- * control for the highlight with data-pr-light in every engine, and for the
- * lens with data-pr-lens in Chromium only.
- *
- * These rules are in prismata.component, a later layer than the Resin planes'
- * own rules, so the opaque setting and reduced transparency are restated for
- * them at the end of this layer. */
+ * full adds subtle rim dispersion to the SVG bend filter (fidelity.js) and a
+ * specular highlight that follows the pointer on controls. Nothing is drawn at
+ * rest. fidelity.js marks controls for the highlight with data-pr-light. */
 
-:where([data-prismata-fidelity=full]) [data-pr-lens][data-pr-lens] {
-  /* The lens filter blurs the interior itself, so blur() is not repeated. */
-  backdrop-filter: var(--pr-lens) saturate(var(--pr-resin-saturation));
-}
 :where([data-prismata-fidelity=full]) :is(button,a.pr-button,.pr-control)[data-pr-light][data-pr-light] {
   background-image: radial-gradient(circle at var(--pr-light-x, 50%) var(--pr-light-y, 0%), rgb(255 255 255 / calc(var(--pr-light) * var(--pr-rim-light, .85))), transparent 55%);
 }
@@ -162,18 +140,15 @@
   :where([data-prismata-fidelity=full]) [data-pr-light] { transition: --pr-light 700ms cubic-bezier(.2, .8, .2, 1); }
 }
 
-/* Accessibility outranks full. fidelity.js does not lens under these settings,
-   and these rules cover a setting that changes after it ran. */
-[data-effects=opaque] [data-pr-lens][data-pr-lens][data-pr-lens] { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Accessibility outranks full. fidelity.js does not bend or light under these
+   settings, and these rules cover a setting that changes after it ran. */
 [data-effects=opaque] [data-pr-light][data-pr-light][data-pr-light] { background-image: none; }
 [data-effects=opaque] :is(button,a.pr-button,.pr-control)[data-pr-light]::before { background-image: none; }
 @media (prefers-reduced-transparency: reduce) {
-  :where([data-prismata-fidelity]) [data-pr-lens][data-pr-lens] { backdrop-filter: none; }
   :where([data-prismata-fidelity]) [data-pr-light][data-pr-light] { background-image: none; }
   :where([data-prismata-fidelity]) :is(button,a.pr-button,.pr-control)[data-pr-light]::before { background-image: none; }
 }
 @media (forced-colors: active) {
-  :where([data-prismata-fidelity]) [data-pr-lens][data-pr-lens] { backdrop-filter: none !important; }
   :where([data-prismata-fidelity]) [data-pr-light][data-pr-light] { background-image: none !important; }
   :where([data-prismata-fidelity]) :is(button,a.pr-button,.pr-control)[data-pr-light]::before { background-image: none !important; }
   :where([data-prismata-fidelity]) :is(.pr-frost,.pr-acrylic,.pr-resin,.pr-glass,.pr-dock,.pr-table-scroll) { background-image: none !important; }

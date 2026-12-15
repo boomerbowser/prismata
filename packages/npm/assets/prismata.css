@@ -2772,6 +2772,34 @@ dialog.pr-dialog:has(> .pr-dialog-body):not([open]) {
 }
 }
 
+[data-pr-bend][data-pr-bend]:is(button, a.pr-button, .pr-control, .pr-field-shell, .pr-resin-haze, .pr-status, .pr-group, .pr-choice, input:is([type=checkbox],[type=radio])) {
+    -webkit-backdrop-filter: var(--pr-bend);
+    backdrop-filter: var(--pr-bend);
+}
+[data-pr-bend][data-pr-bend]:is(.pr-frost, .pr-acrylic, .pr-resin, .pr-glass, .pr-dock, .pr-table-scroll)::before {
+    -webkit-backdrop-filter: var(--pr-bend);
+    backdrop-filter: var(--pr-bend);
+}
+[data-effects=opaque] [data-pr-bend][data-pr-bend],
+[data-effects=opaque] [data-pr-bend][data-pr-bend]::before {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+@media (prefers-reduced-transparency:reduce) {
+[data-pr-bend][data-pr-bend],
+[data-pr-bend][data-pr-bend]::before {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+}
+@media (forced-colors:active) {
+[data-pr-bend][data-pr-bend],
+[data-pr-bend][data-pr-bend]::before {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+}
+
 /* With transparency reduced the well is the opaque surface, and so is the
    toolbar's backing. */
 [data-effects=opaque] .pr-editor-toolbar {
