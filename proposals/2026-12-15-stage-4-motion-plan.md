@@ -2,7 +2,11 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans or subagent-driven-development. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status: proposed 15 December 2026 (awaiting Meridian's approval & answers to P-43 to P-45).**
+**Status: open questions answered 15 December 2026 (`P-43 A`, `P-44 A`, `P-45 A`); the plan awaits approval with PR #32.**
+
+> All A
+
+— Meridian, 15 December 2026, answering the batch of four sent with the Stage 3 report: 1 (merge PR #33, then #32: A, Meridian reviews and merges), 2 (`P-43`), 3 (`P-44`), 4 (`P-45`).
 
 **Goal:** `@prismata/core` on `next` adopts the Sketch baseline's doubled motion timings & distances (`R-42`, `R-45`), all **67** motion recipes (`60` redesigned + `7` added `MA-1`), the **11** volume-preserving `MD-43` recipe redraws, **4** neumorphic material tracks (`bend`, `depth`, `groove`, `tint` — `NM-2`), multi-track loading enter/exit transitions (`R-7`), `Frost` correction for `menu`/`popover`/`tooltip`/`toast` (fifth batch `19A`), settled + part-way movement frames (`R-36`), and timing rules **`T-1` to `T-5`** enforced in `tools/validate-motion.cjs`.
 
@@ -18,7 +22,7 @@
 - **Departure rule (`T-4`, `R-45`):** a departure runs `0.6667×` to `0.80×` of its arrival (e.g. `menu-out` & `popover-out` become `827ms`), never longer than arrival and never under two-thirds.
 - **Scale ceiling (`T-3`, `R-45`):** touch squash/bulge reaches at least `4%`, press reaches at least `8%`, and none exceeds `12%` unless already deeper in the approved baseline.
 
-### Open Questions (`P-43` to `P-45`, recommendation A first)
+### Questions (`P-43` to `P-45`), answered `P-43 A`, `P-44 A`, `P-45 A` (15 December 2026)
 - **P-43. Track format in `motion-recipes.json` for `NM-2` material tracks (`bend`, `depth`, `groove`, `tint`)**
   - **A (Recommended):** Add an optional `tracks` object (`{ bend, depth, groove, tint }`) and multi-track `parts` array (for loading enter/exit `width`/`shape`/`ring`) on each recipe in `motion-recipes.json`, while keeping `keyframes` intact for non-neumorphic callers and `presets.js`.
   - **B:** Represent each material track as separate standalone recipes grouped only by naming prefix (`button-loading-width-in`, etc.).
