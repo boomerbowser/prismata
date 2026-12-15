@@ -421,7 +421,7 @@
       "material": "Frost panel over the product's overlay",
       "surface": [
         "frost",
-        "mirage"
+        "overlay"
       ],
       "geometry": "Panel radius; the highlight follows the target radius.",
       "semantics": "Escapable at every step; progress announced; focus moves with the step.",

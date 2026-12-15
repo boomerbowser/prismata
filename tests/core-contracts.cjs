@@ -1796,6 +1796,81 @@ check('the icon gallery addresses its files relative to the package', () => {
   assert.ok(!/['"`]\.\.\/assets\/icons\.svg/.test(script), 'icons.js addresses the sprite relative to the page');
 });
 
+/* Task 14 (P-34 A): new code names say `overlay`, keeping `mirage*` working as
+   deprecated aliases with identical resolved recipes, tokens, presets, and
+   shader sources. */
+check('Task 14: overlay code names match deprecated mirage aliases', () => {
+  const prismata = require('../packages/npm/assets/prismata.js');
+  const presets = require('../packages/npm/assets/core/presets.js');
+  const recipesDoc = require('../packages/npm/tokens/surface-recipes.json');
+  const manifest = require('../packages/npm/assets/shaders/manifest.json');
+
+  // 1. Surface recipes: `overlay` (.pr-overlay) matches deprecated `mirage` (.pr-mirage)
+  const byId = Object.fromEntries(recipesDoc.surfaces.map((s) => [s.id, s]));
+  assert.ok(byId.overlay, 'surface-recipes.json is missing surface "overlay"');
+  assert.ok(byId.mirage, 'surface-recipes.json must retain deprecated alias "mirage"');
+  assert.equal(byId.overlay.selector, '.pr-overlay');
+  assert.equal(byId.mirage.selector, '.pr-mirage');
+  assert.deepEqual(byId.overlay.layers, byId.mirage.layers, 'overlay and mirage recipe layers differ');
+  assert.deepEqual(byId.overlay.fallbacks, byId.mirage.fallbacks, 'overlay and mirage fallbacks differ');
+
+  // 2. Token `--pr-overlay-dim` equals deprecated `--pr-mirage-fill`
+  for (const palette of ['prism', 'ember', 'harbor', 'graphite']) {
+    for (const mode of ['light', 'dark']) {
+      const resolved = prismata.resolve({ palette }, mode);
+      assert.ok(resolved['--pr-overlay-dim'], `${palette} ${mode}: missing --pr-overlay-dim`);
+      assert.equal(resolved['--pr-overlay-dim'], resolved['--pr-mirage-fill'], `${palette} ${mode}: --pr-overlay-dim !== --pr-mirage-fill`);
+    }
+  }
+
+  // 3. Motion presets: `overlay` / `overlay-out` match `mirage` / `mirage-out`
+  for (const name of ['overlay', 'overlay-out', 'mirage', 'mirage-out']) {
+    assert.ok(presets.PRESETS.includes(name), `presets.PRESETS missing "${name}"`);
+  }
+  assert.equal(presets.DURATION_ROLE.overlay, presets.DURATION_ROLE.mirage);
+  assert.equal(presets.DURATION_ROLE['overlay-out'], presets.DURATION_ROLE['mirage-out']);
+  assert.ok(presets.EXITING.has('overlay-out') && presets.EXITING.has('mirage-out'));
+  for (const from of ['left', 'right', 'top', 'bottom']) {
+    for (const softFlow of [false, true]) {
+      const opts = { travel: 24, depth: 50, from, softFlow };
+      assert.deepEqual(presets.presetKeyframes('overlay', opts), presets.presetKeyframes('mirage', opts), `overlay !== mirage (${from}, soft=${softFlow})`);
+      assert.deepEqual(presets.presetKeyframes('overlay-out', opts), presets.presetKeyframes('mirage-out', opts), `overlay-out !== mirage-out (${from}, soft=${softFlow})`);
+    }
+  }
+
+  // 4. CSS / fidelity / motion runtime include `.pr-overlay` alongside `.pr-mirage`
+  for (const rel of [
+    '../packages/npm/assets/prismata.css',
+    '../packages/npm/assets/prismata-fidelity.css',
+    '../packages/npm/assets/motion.css',
+    '../packages/npm/assets/core/fidelity.js',
+  ]) {
+    const src = fs.readFileSync(path.join(__dirname, rel), 'utf8');
+    assert.ok(src.includes('.pr-overlay'), `${rel} does not include .pr-overlay`);
+    assert.ok(src.includes('.pr-mirage'), `${rel} must retain .pr-mirage`);
+  }
+  const motionSrc = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/motion.js'), 'utf8');
+  assert.ok(/overlay\s*:/.test(motionSrc) && /'overlay-out'\s*:/.test(motionSrc), 'motion.js missing overlay/overlay-out durationNames');
+
+  // 5. Shaders: `overlay-flow` and deprecated `mirage-flow`
+  const overlayShader = manifest.shaders.find((s) => s.id === 'overlay-flow');
+  const mirageShader = manifest.shaders.find((s) => s.id === 'mirage-flow');
+  assert.ok(overlayShader, 'shaders/manifest.json missing overlay-flow');
+  assert.ok(mirageShader && mirageShader.deprecated === true, 'shaders/manifest.json must keep mirage-flow marked deprecated');
+  const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').trim();
+  const overlayFrag = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/shaders', overlayShader.file), 'utf8');
+  const mirageFrag = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/shaders', mirageShader.file), 'utf8');
+  assert.equal(stripComments(overlayFrag), stripComments(mirageFrag), 'overlay-flow.frag and mirage-flow.frag bodies differ');
+
+  // 6. Type definitions document new names and deprecate old ones
+  const presetsDts = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/core/presets.d.ts'), 'utf8');
+  assert.ok(presetsDts.includes("'overlay'") && presetsDts.includes("'overlay-out'"), 'presets.d.ts missing overlay preset types');
+  assert.ok(/@deprecated[\s\S]*mirage/.test(presetsDts), 'presets.d.ts must mark mirage* @deprecated');
+  const prismataDts = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.d.ts'), 'utf8');
+  assert.ok(prismataDts.includes('--pr-overlay-dim'), 'prismata.d.ts missing --pr-overlay-dim');
+  assert.ok(/@deprecated[\s\S]*--pr-mirage-fill/.test(prismataDts), 'prismata.d.ts must mark --pr-mirage-fill @deprecated');
+});
+
 /* -------------------------------------------------------------- report */
 
 const failures = results.filter((r) => r.status === 'fail');

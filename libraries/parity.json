@@ -404,7 +404,7 @@
       "name": "Command palette",
       "category": "navigation",
       "surface": [
-        "mirage",
+        "overlay",
         "dialog",
         "field"
       ],
@@ -2517,7 +2517,7 @@
       "name": "Loading overlay",
       "category": "feedback",
       "surface": [
-        "mirage"
+        "overlay"
       ],
       "status": {
         "web": "implemented",
@@ -2589,7 +2589,7 @@
       "category": "feedback",
       "surface": [
         "frost",
-        "mirage"
+        "overlay"
       ],
       "motion": [
         "popover-in",
@@ -2665,11 +2665,11 @@
       "category": "overlays",
       "surface": [
         "dialog",
-        "mirage"
+        "overlay"
       ],
       "motion": [
-        "mirage",
-        "mirage-out",
+        "overlay",
+        "overlay-out",
         "dismiss"
       ],
       "status": {
@@ -2686,7 +2686,7 @@
       "category": "overlays",
       "surface": [
         "frost",
-        "mirage"
+        "overlay"
       ],
       "motion": [
         "drawer-in",
@@ -2802,11 +2802,11 @@
       "name": "Scrim",
       "category": "overlays",
       "surface": [
-        "mirage"
+        "overlay"
       ],
       "motion": [
-        "mirage",
-        "mirage-out"
+        "overlay",
+        "overlay-out"
       ],
       "status": {
         "web": "implemented",
@@ -3953,7 +3953,7 @@
       "category": "media",
       "surface": [
         "haze",
-        "mirage"
+        "overlay"
       ],
       "motion": [
         "media-in",
@@ -3973,7 +3973,7 @@
       "name": "Lightbox",
       "category": "media",
       "surface": [
-        "mirage"
+        "overlay"
       ],
       "motion": [
         "media-in",
@@ -4111,7 +4111,7 @@
       "category": "commerce",
       "surface": [
         "haze",
-        "mirage"
+        "overlay"
       ],
       "motion": [
         "media-in",
@@ -4955,7 +4955,7 @@
       "category": "blocks",
       "surface": [
         "frost",
-        "mirage"
+        "overlay"
       ],
       "motion": [
         "page-in",

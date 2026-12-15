@@ -596,7 +596,8 @@
     return isChromium && CSS.supports('backdrop-filter', 'url(#a)');
   }
 
-  const PANEL_SURFACES = '.pr-frost, .pr-acrylic, .pr-resin, .pr-glass, .pr-dock, .pr-table-scroll, .pr-frost-haze, .pr-dialog, .pr-mirage';
+  const OVERLAY_SURFACES = '.pr-overlay, .pr-mirage';
+  const PANEL_SURFACES = `.pr-frost, .pr-acrylic, .pr-resin, .pr-glass, .pr-dock, .pr-table-scroll, .pr-frost-haze, .pr-dialog, ${OVERLAY_SURFACES}`;
   const CONTROL_SURFACES = 'button, a.pr-button, .pr-control, .pr-field-shell, .pr-resin-haze, .pr-status, .pr-group, .pr-choice, input[type=checkbox], input[type=radio]';
   const BEND_SURFACES = `${PANEL_SURFACES}, ${CONTROL_SURFACES}`;
   const LIGHT_CONTROLS = 'button, a.pr-button, .pr-control, .pr-field-shell, .pr-resin-haze, .pr-status, .pr-resin, .pr-glass, .pr-dock, .pr-group, .pr-choice.outline';
@@ -614,7 +615,7 @@
 
   function hasLiveBackdrop(element) {
     if (element.hasAttribute('data-pr-bend')) return true;
-    if (element.matches('.pr-mirage')) {
+    if (element.matches(OVERLAY_SURFACES)) {
       if (!overlayMaterial(element)) return false;
       const before = getComputedStyle(element, '::before');
       const bf = before.backdropFilter || before.webkitBackdropFilter;
@@ -657,7 +658,7 @@
     if (!hasLiveBackdrop(element)) { unbend(element); return false; }
     const box = element.getBoundingClientRect();
     const style = getComputedStyle(element);
-    const material = element.matches('.pr-mirage')
+    const material = element.matches(OVERLAY_SURFACES)
       ? overlayMaterial(element)
       : (element.matches('.pr-frost, .pr-acrylic, .pr-frost-haze') ? 'frost' : 'resin');
     if (!material) { unbend(element); return false; }
@@ -903,9 +904,9 @@
     const refreshAll = () => {
       for (const el of [...active]) bend(el, useDispersion);
       for (const el of [...tracked]) {
-        if (!active.has(el) && el.matches('.pr-mirage') && hasLiveBackdrop(el) && (!io || nearViewport(el))) activate(el);
+        if (!active.has(el) && el.matches(OVERLAY_SURFACES) && hasLiveBackdrop(el) && (!io || nearViewport(el))) activate(el);
       }
-      for (const el of scope.querySelectorAll('.pr-mirage')) consider(el);
+      for (const el of scope.querySelectorAll(OVERLAY_SURFACES)) consider(el);
       for (const d of dialogs) if (d.isConnected) bendDialog(d, useDispersion);
     };
 

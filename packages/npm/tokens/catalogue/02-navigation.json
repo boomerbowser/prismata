@@ -264,7 +264,7 @@
       ],
       "material": "Product's overlay; Resin frame, Haze reading surface, dipped well search field, raised Haze highlighted row",
       "surface": [
-        "mirage",
+        "overlay",
         "dialog",
         "field"
       ],

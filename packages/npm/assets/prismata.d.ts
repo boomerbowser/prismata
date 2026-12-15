@@ -24,11 +24,18 @@ export interface PrismataConfiguration {
 /** Clamp and normalise a configuration against Prismata's own ranges and choices. */
 export function normalize(value?: PrismataConfiguration): Required<PrismataConfiguration>;
 
+/** Token properties exported by `resolve()`. `--pr-overlay-dim` is the primary overlay dim variable; `--pr-mirage-fill` is kept as a deprecated alias. */
+export interface PrismataDeprecatedTokenMap {
+  '--pr-overlay-dim': string;
+  /** @deprecated Use '--pr-overlay-dim'. */
+  '--pr-mirage-fill': string;
+}
+
 /** Every `--pr-*` custom property for a configuration in a mode. */
 export function resolve(
   value?: PrismataConfiguration,
   mode?: 'light' | 'dark',
-): Record<string, string>;
+): Record<string, string> & PrismataDeprecatedTokenMap;
 
 export function contrast(a: string, b: string): number;
 export function exportCSS(value?: PrismataConfiguration): string;

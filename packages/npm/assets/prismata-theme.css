@@ -130,6 +130,7 @@
   --pr-scrollbar-frost-thumb: rgba(28, 21, 47, 0.55);
   --pr-scrollbar-resin-thumb: rgba(124, 79, 216, 0.8);
   --pr-scrollbar-track: rgba(111, 95, 160, 0.12);
+  --pr-overlay-dim: rgba(17, 21, 37, 0.38);
   --pr-mirage-fill: rgba(17, 21, 37, 0.38);
   --pr-label-fill: rgba(254, 254, 255, 0.55);
   --pr-acrylic-blur: 40px;
@@ -341,6 +342,7 @@
   --pr-scrollbar-frost-thumb: rgba(28, 21, 47, 0.55);
   --pr-scrollbar-resin-thumb: rgba(124, 79, 216, 0.8);
   --pr-scrollbar-track: rgba(111, 95, 160, 0.12);
+  --pr-overlay-dim: rgba(17, 21, 37, 0.38);
   --pr-mirage-fill: rgba(17, 21, 37, 0.38);
   --pr-label-fill: rgba(254, 254, 255, 0.55);
   --pr-acrylic-blur: 40px;
@@ -544,6 +546,7 @@
   --pr-scrollbar-frost-thumb: rgba(244, 242, 252, 0.55);
   --pr-scrollbar-resin-thumb: rgba(184, 165, 249, 0.8);
   --pr-scrollbar-track: rgba(155, 142, 200, 0.12);
+  --pr-overlay-dim: rgba(17, 21, 37, 0.38);
   --pr-mirage-fill: rgba(17, 21, 37, 0.38);
   --pr-label-fill: rgba(26, 22, 41, 0.6);
   --pr-acrylic-blur: 40px;

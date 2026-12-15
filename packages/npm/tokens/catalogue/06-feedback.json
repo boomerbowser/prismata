@@ -208,7 +208,7 @@
       ],
       "material": "The product's overlay at region scope",
       "surface": [
-        "mirage"
+        "overlay"
       ],
       "geometry": "Inherits the region's radius",
       "semantics": "Blocked content is inert; focus does not enter it; the reason is announced",
@@ -317,7 +317,7 @@
       "material": "Frost step panel over the product's overlay",
       "surface": [
         "frost",
-        "mirage"
+        "overlay"
       ],
       "geometry": "Panel keeps panel radius; the highlight follows the target's own radius.",
       "semantics": "Focus moves to each step; the sequence is escapable and its position is announced.",

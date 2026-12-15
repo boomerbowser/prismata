@@ -16,15 +16,15 @@
       "material": "Product's overlay; Resin frame (float shadow, dialog rim) with Haze reading surface inside",
       "surface": [
         "dialog",
-        "mirage"
+        "overlay"
       ],
       "geometry": "Panel radius (34px) and 16px padding on the Resin frame; 18px radius on the Haze reading surface with actions 16px below",
       "semantics": "Real modal semantics with a named dialog, focus containment, Escape, and focus return to the trigger",
       "prismata": "Scrim, surface, entrance and exit motion, elevation",
       "product": "Modality, focus management, the decision itself and its consequences",
       "motion": [
-        "mirage",
-        "mirage-out",
+        "overlay",
+        "overlay-out",
         "dismiss"
       ],
       "parity": [
@@ -45,7 +45,7 @@
       "material": "The product's overlay and a Frost panel",
       "surface": [
         "frost",
-        "mirage"
+        "overlay"
       ],
       "geometry": "Panel radius on the inner edges only",
       "semantics": "Dialog semantics when modal; a complementary region when not. Modality must be real, not implied.",
@@ -209,15 +209,15 @@
       ],
       "material": "One of the five overlay options (`glimmer`, `reverie`, `oasis`, `aura`, `sky`)",
       "surface": [
-        "mirage"
+        "overlay"
       ],
       "geometry": "Full viewport, or region-scoped for a local overlay",
       "semantics": "Content beneath is inert; the scrim is not a focus target; clicking it dismisses only when dismissal is safe",
       "prismata": "The five overlay recipes and their accessible fallbacks",
       "product": "Inertness, dismissal policy and stack order",
       "motion": [
-        "mirage",
-        "mirage-out"
+        "overlay",
+        "overlay-out"
       ],
       "parity": [
         "mui:Backdrop",
