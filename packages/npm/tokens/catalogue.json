@@ -168,15 +168,13 @@
     },
     {
       "id": "mirage",
-      "name": "Mirage scrim",
-      "materials": [
-        "Mirage"
-      ],
+      "name": "Overlay",
+      "materials": [],
       "class": ".pr-mirage",
       "also": [
         ".pr-dialog::backdrop"
       ],
-      "use": "The chromatic diffusion of the real scene behind a modal. Never a content surface; the decision surface above it is Haze. The opaque setting draws it as the flat fallback fill, as reduced transparency does (2.7.0)."
+      "use": "The overlay layer behind a modal, drawer, or scrim. Carries no material of its own; instead renders whichever of the five Mirage-family options (`glimmer` default, `reverie`, `oasis`, `aura`, `sky`) is chosen in `data-prismata-overlay`, falling back to accessible `0.88` over canvas paints under reduced transparency or the opaque setting."
     },
     {
       "id": "dialog",
@@ -4049,7 +4047,7 @@
             "hidden",
             "visible"
           ],
-          "material": "Mirage at region scope",
+          "material": "The product's overlay at region scope",
           "surface": [
             "mirage"
           ],
@@ -4157,7 +4155,7 @@
             "active",
             "focus-visible"
           ],
-          "material": "Frost step panel over a Mirage scrim",
+          "material": "Frost step panel over the product's overlay",
           "surface": [
             "frost",
             "mirage"
@@ -4289,13 +4287,13 @@
         {
           "id": "drawer",
           "name": "Drawer",
-          "anatomy": "An edge-anchored panel over a Mirage scrim, with a label and a close control.",
+          "anatomy": "An edge-anchored panel over the product's overlay, with a label and a close control.",
           "states": [
             "closed",
             "open",
             "dragging"
           ],
-          "material": "Mirage scrim and a Frost panel",
+          "material": "The product's overlay and a Frost panel",
           "surface": [
             "frost",
             "mirage"
@@ -4455,18 +4453,18 @@
         {
           "id": "scrim",
           "name": "Scrim",
-          "anatomy": "The Mirage layer separating an overlay from the scene beneath it.",
+          "anatomy": "The overlay layer separating a modal from the scene beneath it.",
           "states": [
             "hidden",
             "visible"
           ],
-          "material": "Mirage: chromatic diffusion of the real scene beneath",
+          "material": "One of the five overlay options (`glimmer`, `reverie`, `oasis`, `aura`, `sky`)",
           "surface": [
             "mirage"
           ],
           "geometry": "Full viewport, or region-scoped for a local overlay",
           "semantics": "Content beneath is inert; the scrim is not a focus target; clicking it dismisses only when dismissal is safe",
-          "prismata": "The complete Mirage recipe and its reduced-transparency fallback",
+          "prismata": "The five overlay recipes and their accessible fallbacks",
           "product": "Inertness, dismissal policy and stack order",
           "motion": [
             "mirage",
@@ -6109,7 +6107,7 @@
             "open",
             "focus-visible"
           ],
-          "material": "Thumbnails are Haze; the viewer sits on a Mirage scrim",
+          "material": "Thumbnails are Haze; the viewer sits on the product's overlay",
           "surface": [
             "haze",
             "mirage"
@@ -6137,7 +6135,7 @@
             "open",
             "focus-visible"
           ],
-          "material": "Mirage scrim; the item sits above it",
+          "material": "The product's overlay; the item sits above it",
           "surface": [
             "mirage"
           ],
@@ -6330,7 +6328,7 @@
             "zoomed",
             "focus-visible"
           ],
-          "material": "Haze thumbnails; Mirage scrim when enlarged",
+          "material": "Haze thumbnails; the product's overlay when enlarged",
           "surface": [
             "haze",
             "mirage"
@@ -7508,7 +7506,7 @@
             "complete",
             "skipped"
           ],
-          "material": "Frost panel over a Mirage scrim",
+          "material": "Frost panel over the product's overlay",
           "surface": [
             "frost",
             "mirage"

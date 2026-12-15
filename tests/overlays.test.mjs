@@ -114,3 +114,17 @@ test('check-record carries every role with empty NOT_CARRIED and zero misses', a
   assert.deepEqual(d.notCarried, []);
   assert.deepEqual(d.misses, []);
 });
+
+test('surfaces.stacking matches seed.hierarchy and mirage surface is named Overlay with no material', () => {
+  const surfaces = JSON.parse(fs.readFileSync(path.join(ROOT, 'packages/npm/tokens/surfaces.json'), 'utf8'));
+  assert.deepEqual(surfaces.stacking, {
+    allowed: seed.hierarchy.allowed,
+    conditional: seed.hierarchy.conditional,
+    never: seed.hierarchy.banned,
+    framing: seed.hierarchy.framing,
+  });
+  const ov = surfaces.surfaces.find((s) => s.id === 'mirage');
+  assert.ok(ov);
+  assert.equal(ov.name, 'Overlay');
+  assert.deepEqual(ov.materials, []);
+});

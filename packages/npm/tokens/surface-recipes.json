@@ -4950,10 +4950,8 @@
     },
     {
       "id": "mirage",
-      "name": "Mirage scrim",
-      "materials": [
-        "Mirage"
-      ],
+      "name": "Overlay",
+      "materials": [],
       "kind": "class",
       "selector": ".pr-mirage",
       "fill": "transparent",

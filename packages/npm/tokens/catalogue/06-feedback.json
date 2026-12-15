@@ -206,7 +206,7 @@
         "hidden",
         "visible"
       ],
-      "material": "Mirage at region scope",
+      "material": "The product's overlay at region scope",
       "surface": [
         "mirage"
       ],
@@ -314,7 +314,7 @@
         "active",
         "focus-visible"
       ],
-      "material": "Frost step panel over a Mirage scrim",
+      "material": "Frost step panel over the product's overlay",
       "surface": [
         "frost",
         "mirage"

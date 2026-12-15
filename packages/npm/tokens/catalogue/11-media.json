@@ -105,7 +105,7 @@
         "open",
         "focus-visible"
       ],
-      "material": "Thumbnails are Haze; the viewer sits on a Mirage scrim",
+      "material": "Thumbnails are Haze; the viewer sits on the product's overlay",
       "surface": [
         "haze",
         "mirage"
@@ -133,7 +133,7 @@
         "open",
         "focus-visible"
       ],
-      "material": "Mirage scrim; the item sits above it",
+      "material": "The product's overlay; the item sits above it",
       "surface": [
         "mirage"
       ],

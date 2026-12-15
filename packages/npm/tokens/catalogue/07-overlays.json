@@ -36,13 +36,13 @@
     {
       "id": "drawer",
       "name": "Drawer",
-      "anatomy": "An edge-anchored panel over a Mirage scrim, with a label and a close control.",
+      "anatomy": "An edge-anchored panel over the product's overlay, with a label and a close control.",
       "states": [
         "closed",
         "open",
         "dragging"
       ],
-      "material": "Mirage scrim and a Frost panel",
+      "material": "The product's overlay and a Frost panel",
       "surface": [
         "frost",
         "mirage"
@@ -202,18 +202,18 @@
     {
       "id": "scrim",
       "name": "Scrim",
-      "anatomy": "The Mirage layer separating an overlay from the scene beneath it.",
+      "anatomy": "The overlay layer separating a modal from the scene beneath it.",
       "states": [
         "hidden",
         "visible"
       ],
-      "material": "Mirage: chromatic diffusion of the real scene beneath",
+      "material": "One of the five overlay options (`glimmer`, `reverie`, `oasis`, `aura`, `sky`)",
       "surface": [
         "mirage"
       ],
       "geometry": "Full viewport, or region-scoped for a local overlay",
       "semantics": "Content beneath is inert; the scrim is not a focus target; clicking it dismisses only when dismissal is safe",
-      "prismata": "The complete Mirage recipe and its reduced-transparency fallback",
+      "prismata": "The five overlay recipes and their accessible fallbacks",
       "product": "Inertness, dismissal policy and stack order",
       "motion": [
         "mirage",
