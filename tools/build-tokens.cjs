@@ -516,6 +516,14 @@ function buildFlat(tokens) {
         '$value' in child ? unpx(deref(tokens, child.$value)) : projectComponent(child),
       ]));
   flat.component = projectComponent(tokens.component);
+  /* The neutral state inputs (control) and Resin's inner light (light) are recipes in the record's own
+     terms: palette roles, layer geometry and 'toward black|white' mixes, never one palette's colours.
+     They are carried whole, so that each platform resolves them against its own palette and mode. */
+  const recipes = (node) => JSON.parse(JSON.stringify(node, (key, value) => (key.startsWith('$') ? undefined : value)));
+  for (const group of ['control', 'light']) {
+    if (!tokens[group]) throw new Error(`The token source has no "${group}" group (baseline/record/values.json).`);
+    flat[group] = recipes(tokens[group]);
+  }
   /* Spacing reaches CSS as custom properties because a product writing plain CSS
      against Prismata needs the same scale the libraries compile against. It does
      not vary with palette, mode or density; `--pr-space` is the density-aware
