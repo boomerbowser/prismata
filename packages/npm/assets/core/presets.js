@@ -146,9 +146,105 @@
   }
 
   /** The travel token a preset moves by: `travel-<role>`. */
+  /* ---- NM-2: the material moving during a movement (P-43 A, P-44 A) ----
+   *
+   * A recipe's `tracks` say, at each keyframe, how far the face has bent towards its
+   * convex or dipped state (bend), which elevation level an arriving element has
+   * reached (depth) and how much of the selected tint it shows (tint). These turn
+   * them into a box-shadow per keyframe from the resolved shadow lists, put on one
+   * geometry per slot, so the shadow animates continuously between keyframes as
+   * Stage 3's states do (02-mechanisms s7). Pure: the caller passes the resolved
+   * lists in, so every platform computes the same frames. */
+  function colour(text) {
+    if (text[0] === '#') {
+      const h = text.length <= 5 ? text.slice(1).split('').map((c) => c + c).join('') : text.slice(1);
+      const n = h.match(/../g).map((x) => parseInt(x, 16));
+      return [n[0], n[1], n[2], n.length > 3 ? n[3] / 255 : 1];
+    }
+    const n = text.slice(text.indexOf('(') + 1, -1).split(/[\s,/]+/).filter(Boolean).map(Number);
+    return [n[0], n[1], n[2], n.length > 3 ? n[3] : 1];
+  }
+  /* A box-shadow list: layers split at the commas outside parentheses, each read as its
+     lengths, its colour (first or last) and `inset` (anywhere). */
+  function parseShadow(css) {
+    const out = [];
+    if (!css || css === 'none') return out;
+    const layers = [];
+    let depth = 0, cur = '';
+    for (const ch of String(css)) {
+      if (ch === '(') depth += 1;
+      if (ch === ')') depth -= 1;
+      if (ch === ',' && !depth) { layers.push(cur); cur = ''; } else cur += ch;
+    }
+    if (cur.trim()) layers.push(cur);
+    for (const layer of layers) {
+      const c = layer.match(/rgba?\([^)]*\)|#[0-9a-fA-F]{3,8}/);
+      const rest = layer.replace(c ? c[0] : '', ' ');
+      const lengths = rest.split(/\s+/).filter((t) => t && t !== 'inset').map((t) => parseFloat(t));
+      out.push({ inset: /\binset\b/.test(rest), x: lengths[0] || 0, y: lengths[1] || 0, blur: lengths[2] || 0, spread: lengths[3] || 0, rgba: c ? colour(c[0]) : [0, 0, 0, 1] });
+    }
+    return out;
+  }
+  const num = (n) => Number(n.toFixed(4));
+  function formatLayer(l) {
+    const c = l.rgba.map((v, i) => (i < 3 ? Math.round(Math.min(255, Math.max(0, v))) : num(Math.min(1, Math.max(0, v)))));
+    return `${l.inset ? 'inset ' : ''}${num(l.x)}px ${num(l.y)}px ${num(l.blur)}px${l.spread ? ` ${num(l.spread)}px` : ''} rgba(${c[0]}, ${c[1]}, ${c[2]}, ${c[3]})`;
+  }
+  const formatShadow = (layers) => (layers.length ? layers.map(formatLayer).join(', ') : 'none');
+  const geometry = (l) => [l.inset ? 1 : 0, num(l.x), num(l.y), num(l.blur), num(l.spread)].join('|');
+  /* Every list on one list of slots, a slot being a geometry; a list with no layer for a
+     slot takes a transparent twin of another list's, so each list keeps its own order. */
+  function alignShadows(lists) {
+    const parsed = lists.map((x) => (Array.isArray(x) ? x : parseShadow(x)));
+    const slots = [];
+    const ids = (list) => { const seen = {}; return list.map((l) => { const g = geometry(l); seen[g] = (seen[g] || 0) + 1; return `${g}#${seen[g]}`; }); };
+    for (const list of parsed) {
+      let at = -1;
+      ids(list).forEach((id, k) => {
+        let i = slots.findIndex((x) => x.id === id);
+        if (i < 0) { slots.splice(at + 1, 0, { id, twin: { ...list[k], rgba: [...list[k].rgba.slice(0, 3), 0] } }); i = at + 1; }
+        at = Math.max(at, i);
+      });
+    }
+    return parsed.map((list) => {
+      const byId = new Map(ids(list).map((id, k) => [id, list[k]]));
+      return slots.map((x) => byId.get(x.id) || { ...x.twin, rgba: [...x.twin.rgba] });
+    });
+  }
+  /* Two aligned lists, mixed: 0 is the first, 1 the second. */
+  function mixShadows(a, b, t) {
+    return a.map((l, i) => ({ ...l, rgba: l.rgba.map((v, k) => v + (b[i].rgba[k] - v) * t) }));
+  }
+  const LEVELS = ['flat', 'content', 'panel', 'float'];
+  /* The record's material tracks as a box-shadow and a tint at each keyframe, from the
+     resolved lists: rest, convex and dipped (a control's states) and flat, content,
+     panel and float (the elevation levels). Depth sets the level; bend adds its state's
+     change from rest by its amount, the way Sketch mixes a state's shading with rest by
+     opacity (NM-2). A loader's groove is drawn by the loader itself, so it has none. */
+  function materialFrames(recipe, shadows) {
+    const T = recipe && recipe.tracks;
+    if (!T || (!T.bend && !T.depth && !T.tint)) return null;
+    const names = ['rest', 'convex', 'dipped', ...LEVELS];
+    const aligned = alignShadows(names.map((n) => (n === 'flat' ? 'none' : shadows[n])));
+    const list = Object.fromEntries(names.map((n, i) => [n, aligned[i]]));
+    return recipe.keyframes.map((frame, i) => {
+      const level = T.depth && T.depth[i];
+      let layers = level && list[level] ? list[level] : list.rest;
+      const bend = T.bend && T.bend[i];
+      if (bend && bend.state !== 'rest' && list[bend.state]) {
+        layers = layers.map((l, k) => ({ ...l, rgba: l.rgba.map((v, c) => v + (list[bend.state][k].rgba[c] - list.rest[k].rgba[c]) * bend.amount) }));
+      }
+      const out = { offset: frame.offset, boxShadow: formatShadow(layers) };
+      if (T.tint) out.tint = T.tint[i];
+      return out;
+    });
+  }
+  /* The frame half-way through a movement, as the record draws it (R-36, 18A). */
+  const partWayFrame = (recipe) => (recipe && recipe.partWay) || null;
+
   function travelRole(name) {
     return TRAVEL_ROLE[name] || 'panel';
   }
 
-  return { presetKeyframes, travelRole, squash, PRESETS, DURATION_ROLE, EXITING, ORIGINS };
+  return { presetKeyframes, travelRole, squash, PRESETS, DURATION_ROLE, EXITING, ORIGINS, parseShadow, formatLayer, formatShadow, alignShadows, mixShadows, materialFrames, partWayFrame };
 });

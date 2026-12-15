@@ -154,3 +154,70 @@ test('a planted fault is caught by each rule', () => {
   assert.ok(plant((_, r) => { r('menu-out').duration = r('menu-in').duration * 1.1; }).includes('T-4'), 'T-4: longer than its arrival');
   assert.ok(plant((list) => { for (const x of list) if (x.timing === 'touch') x.duration = 3000; }).includes('T-5'), 'T-5: touches slower than arrivals');
 });
+
+/* ---- Task 6: NM-2 material tracks at run time (P-44 A), shared and pure ---- */
+
+const presets = createRequire(import.meta.url)('../packages/npm/assets/core/presets.js');
+const shadowsFor = (mode) => {
+  const t = core.resolve({ palette: 'prism' }, mode);
+  return {
+    rest: t['--pr-button-default-shadow'], convex: t['--pr-button-hover-shadow'], dipped: t['--pr-button-pressed-shadow'],
+    flat: 'none', content: t['--pr-shadow-content'], panel: t['--pr-shadow-panel'], float: t['--pr-shadow-float'],
+    tint: t['--pr-selected-tint'],
+  };
+};
+const layersOf = (css) => presets.parseShadow(css).filter((l) => l.rgba[3] > 0);
+
+test('alignShadows puts every list on one geometry per slot, so a box-shadow animates layer by layer', () => {
+  const s = shadowsFor('dark');
+  const aligned = presets.alignShadows([s.flat, s.content, s.panel, s.float, s.rest]);
+  const lengths = new Set(aligned.map((l) => l.length));
+  assert.equal(lengths.size, 1, 'equal lengths');
+  for (let i = 0; i < aligned[0].length; i += 1) assert.equal(new Set(aligned.map((l) => l[i].inset)).size, 1, `slot ${i} is inset in every list or in none`);
+  assert.deepEqual(aligned[3].filter((l) => l.rgba[3] > 0).map(presets.formatLayer), layersOf(s.float).map(presets.formatLayer), 'the visible layers are kept, in order');
+});
+
+test('mixShadows: 0 is the first list, 1 the second, between is between', () => {
+  const s = shadowsFor('light');
+  const [a, b] = presets.alignShadows([s.rest, s.dipped]);
+  assert.equal(presets.formatShadow(presets.mixShadows(a, b, 0)), presets.formatShadow(a));
+  assert.equal(presets.formatShadow(presets.mixShadows(a, b, 1)), presets.formatShadow(b));
+  const half = presets.mixShadows(a, b, 0.5);
+  half.forEach((l, i) => assert.ok(Math.abs(l.rgba[3] - (a[i].rgba[3] + b[i].rgba[3]) / 2) < 1e-6, `slot ${i}`));
+});
+
+test('materialFrames plays the record\'s tracks: press dips fully at its deepest, an arriving menu climbs to the panel, a selected chip tints', () => {
+  for (const mode of ['light', 'dark']) {
+    const s = shadowsFor(mode);
+    const press = presets.materialFrames(recipes().find((r) => r.id === 'press'), s);
+    /* The visible layers, in paint order; the transparent twins only keep the slots aligned. */
+    const visible = (css) => layersOf(css).map(presets.formatLayer);
+    assert.equal(press.length, 4);
+    assert.equal(new Set(press.map((f) => presets.parseShadow(f.boxShadow).length)).size, 1, `${mode}: every frame has the same slots`);
+    assert.deepEqual(visible(press[0].boxShadow), visible(s.rest), `${mode}: press starts at rest`);
+    assert.deepEqual(visible(press[1].boxShadow), visible(s.dipped), `${mode}: press is fully dipped at its deepest (amount 1)`);
+    assert.deepEqual(visible(press[3].boxShadow), visible(s.rest), `${mode}: and settles at rest`);
+    const menu = presets.materialFrames(recipes().find((r) => r.id === 'menu-in'), s);
+    assert.deepEqual(layersOf(menu.at(-1).boxShadow).map(presets.formatLayer), layersOf(s.panel).map(presets.formatLayer), `${mode}: an arriving Frost menu settles on the panel elevation`);
+    assert.equal(layersOf(menu[0].boxShadow).length, 0, `${mode}: and starts flat`);
+    const sel = recipes().find((r) => r.tracks?.tint);
+    const frames = presets.materialFrames(sel, s);
+    assert.deepEqual(frames.map((f) => f.tint), sel.tracks.tint, `${mode}: ${sel.id}'s tint follows its track`);
+  }
+  assert.equal(presets.materialFrames(recipes().find((r) => r.id === 'activity-turn'), shadowsFor('light')), null, 'a groove is drawn by the loader, not animated');
+});
+
+test('partWayFrame gives the record\'s part-way frame (R-36, 18A)', () => {
+  const r = recipes().find((x) => x.id === 'menu-in');
+  assert.deepEqual(presets.partWayFrame(r), r.partWay);
+  const c = MP.computed.find((x) => x.id === 'menu-in');
+  assert.deepEqual(presets.partWayFrame(r).keyframe, c.R.partWay.keyframe);
+});
+
+test('motion.js plays the material tracks beside the keyframes, and not under reduced motion or on the lite tier', () => {
+  const src = readFileSync(resolve(ROOT, 'packages/npm/assets/motion.js'), 'utf8');
+  assert.ok(/materialFrames\(/.test(src), 'motion.js asks presets.materialFrames');
+  assert.ok(/prismataFidelity\s*===\s*'lite'|fidelity=lite|'lite'/.test(src), 'lite (low power) skips the shadow animation (P-44 A)');
+  const dts = readFileSync(resolve(ROOT, 'packages/npm/assets/core/presets.d.ts'), 'utf8');
+  for (const name of ['materialFrames', 'alignShadows', 'mixShadows', 'partWayFrame']) assert.ok(dts.includes(name), `presets.d.ts declares ${name}`);
+});

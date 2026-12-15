@@ -68,3 +68,27 @@ declare const presets: {
   ORIGINS: typeof ORIGINS;
 };
 export default presets;
+
+/** One box-shadow layer: inset or outer, its geometry in px and its colour as [r, g, b, alpha]. */
+export interface PrismataShadowLayer { inset: boolean; x: number; y: number; blur: number; spread: number; rgba: [number, number, number, number]; }
+/** A recipe's NM-2 material tracks (P-43 A), one entry per keyframe. */
+export interface PrismataMaterialTracks {
+  bend?: Array<{ state: 'rest' | 'convex' | 'dipped'; amount: number }>;
+  depth?: Array<'flat' | 'content' | 'panel' | 'float' | null>;
+  tint?: number[];
+  groove?: 'dipped';
+}
+/** The resolved lists material frames are drawn from: a control's states and the elevation levels. */
+export interface PrismataMaterialShadows { rest: string; convex: string; dipped: string; content: string; panel: string; float: string; tint?: string; }
+export interface PrismataMaterialFrame { offset?: number; boxShadow: string; tint?: number; }
+export function parseShadow(css: string): PrismataShadowLayer[];
+export function formatLayer(layer: PrismataShadowLayer): string;
+export function formatShadow(layers: PrismataShadowLayer[]): string;
+/** Every list on one geometry per slot, padded with transparent twins, so a box-shadow animates layer by layer. */
+export function alignShadows(lists: Array<string | PrismataShadowLayer[]>): PrismataShadowLayer[][];
+/** Two aligned lists mixed: 0 is the first, 1 the second. */
+export function mixShadows(a: PrismataShadowLayer[], b: PrismataShadowLayer[], t: number): PrismataShadowLayer[];
+/** A recipe's material tracks as a box-shadow (and a tint) per keyframe; null when it has none to animate. */
+export function materialFrames(recipe: { keyframes: Array<{ offset?: number }>; tracks?: PrismataMaterialTracks }, shadows: PrismataMaterialShadows): PrismataMaterialFrame[] | null;
+/** The record's frame half-way through a movement (R-36, 18A). */
+export function partWayFrame(recipe: { partWay?: unknown }): unknown | null;
