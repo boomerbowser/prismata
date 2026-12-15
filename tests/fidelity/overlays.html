@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-prismata-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prismata overlays: five options and accessible variants</title>
+<!-- ?overlay=glimmer|reverie|oasis|aura|sky, ?mode=light|dark, ?palette=prism, ?accessible=0|1, ?tier=baseline|full|lite, ?single=1 -->
+<link rel="stylesheet" href="../../packages/npm/assets/prismata-theme.css">
+<link rel="stylesheet" href="../../packages/npm/assets/prismata.css">
+<link rel="stylesheet" href="../../packages/npm/assets/prismata-fidelity.css">
+<style>
+  html, body { margin: 0; font: 16px/1.6 var(--pr-font); color: var(--pr-text); background: var(--pr-canvas); }
+  .gallery { padding: 24px; display: grid; gap: 28px; }
+  .row-title { font-size: 18px; font-weight: 700; margin: 0 0 12px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 24px; }
+  .board { position: relative; width: 640px; height: 420px; overflow: hidden; border-radius: 12px; }
+  body.single { overflow: hidden; }
+  body.single .gallery { padding: 0; display: block; }
+  body.single .board { border-radius: 0; }
+  .scene { position: absolute; inset: 0; width: 640px; height: 420px; }
+  .sidebar { position: absolute; left: 16px; top: 16px; width: 150px; height: 388px; border-radius: 34px; padding: 28px 20px; display: flex; flex-direction: column; gap: 19px; font-size: 14px; font-weight: 600; }
+  .main-resin { position: absolute; left: 186px; top: 16px; width: 438px; height: 214px; border-radius: 34px; }
+  .main-haze { position: absolute; left: 20px; top: 20px; width: 398px; height: 174px; border-radius: 28px; padding: 22px 24px; }
+  .main-haze h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.2; }
+  .main-haze p { margin: 0; color: var(--pr-muted); font-size: 14px; line-height: 1.5; }
+  .act-primary { position: absolute; left: 186px; top: 270px; }
+  .act-neutral { position: absolute; left: 330px; top: 270px; }
+  .ov-layer { position: absolute; inset: 0; width: 640px; height: 420px; display: grid; place-items: center; }
+  .ov-region { position: relative; width: 320px; height: 140px; border-radius: 28px; overflow: hidden; }
+  .controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+</style>
+<script src="../../packages/npm/assets/tokens.js"></script>
+<script src="../../packages/npm/assets/prismata.js"></script>
+<script src="../../packages/npm/assets/core/fidelity.js"></script>
+</head>
+<body>
+<div class="gallery" id="root"></div>
+<template id="scene-tpl">
+  <div class="scene pr-plastic">
+    <aside class="sidebar pr-frost">
+      <div>Overview</div><div>Projects</div><div>Settings</div>
+    </aside>
+    <div class="main-resin pr-resin">
+      <div class="main-haze pr-haze">
+        <h3>Quarterly report</h3>
+        <p>Revenue grew across every region. The full breakdown, with charts and notes from each team, follows below.</p>
+      </div>
+    </div>
+    <button class="pr-button primary act-primary" type="button">Publish</button>
+    <button class="pr-button act-neutral" type="button">Preview</button>
+  </div>
+</template>
+<dialog id="modal-demo" class="pr-dialog">
+  <h2>Discard changes?</h2>
+  <p>Your edits to this report will be lost.</p>
+  <footer>
+    <button class="pr-button quiet" type="button" id="close-demo">Keep editing</button>
+    <button class="pr-button primary" type="button">Discard</button>
+  </footer>
+</dialog>
+<script>
+  const q = new URLSearchParams(location.search);
+  const mode = q.get('mode') || 'light';
+  const palette = q.get('palette') || 'prism';
+  const tier = q.get('tier');
+  const single = q.get('single') === '1';
+  const oneOverlay = q.get('overlay');
+  const accessibleParam = q.get('accessible') === '1';
+  document.documentElement.setAttribute('data-prismata-mode', mode);
+  for (const [k, v] of Object.entries(Prismata.resolve({ palette }, mode))) {
+    document.documentElement.style.setProperty(k, v);
+  }
+  if (tier && tier !== 'baseline') {
+    document.documentElement.setAttribute('data-prismata-fidelity', tier);
+  }
+
+  const OVERLAYS = ['glimmer', 'reverie', 'oasis', 'aura', 'sky'];
+  const root = document.getElementById('root');
+  const tpl = document.getElementById('scene-tpl');
+
+  function makeBoard(overlayName, accessible) {
+    const board = document.createElement('div');
+    board.className = 'board';
+    board.id = `board-${overlayName}${accessible ? '-acc' : ''}`;
+    board.appendChild(tpl.content.cloneNode(true));
+    const ov = document.createElement('div');
+    ov.className = 'pr-mirage ov-layer';
+    ov.setAttribute('data-prismata-overlay', overlayName);
+    if (accessible) {
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'position:absolute;inset:0;';
+      wrap.setAttribute('data-effects', 'opaque');
+      wrap.appendChild(ov);
+      board.appendChild(wrap);
+    } else {
+      board.appendChild(ov);
+    }
+    return board;
+  }
+
+  if (single && oneOverlay) {
+    document.body.classList.add('single');
+    root.appendChild(makeBoard(oneOverlay, accessibleParam));
+  } else {
+    for (const acc of [false, true]) {
+      const heading = document.createElement('h2');
+      heading.className = 'row-title';
+      heading.textContent = acc ? 'Accessible variants (without blur / opaque)' : 'Drawn overlays (Mirage family)';
+      root.appendChild(heading);
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      for (const name of OVERLAYS) grid.appendChild(makeBoard(name, acc));
+      root.appendChild(grid);
+    }
+    const ctrl = document.createElement('div');
+    ctrl.className = 'controls';
+    const openBtn = document.createElement('button');
+    openBtn.className = 'pr-button';
+    openBtn.id = 'open-modal-demo';
+    openBtn.textContent = 'Open native dialog backdrop';
+    openBtn.onclick = () => document.getElementById('modal-demo').showModal();
+    document.getElementById('close-demo').onclick = () => document.getElementById('modal-demo').close();
+    ctrl.appendChild(openBtn);
+    const frostMirage = document.createElement('div');
+    frostMirage.id = 'r21-frost-on-reverie';
+    frostMirage.className = 'pr-overlay ov-region';
+    frostMirage.setAttribute('data-prismata-overlay', 'reverie');
+    const innerFrost = document.createElement('div');
+    innerFrost.className = 'pr-frost';
+    innerFrost.style.cssText = 'position:absolute;inset:24px;padding:12px;';
+    innerFrost.textContent = 'Frost panel on Reverie falls back to Glimmer';
+    frostMirage.appendChild(innerFrost);
+    ctrl.appendChild(frostMirage);
+    root.appendChild(ctrl);
+  }
+
+  if (!q.has('nobend')) PrismataCore.fidelity.enhance(document.documentElement);
+</script>
+</body>
+</html>

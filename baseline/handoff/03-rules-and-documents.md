@@ -109,38 +109,36 @@ order stays, and two things are added:
   `core/docs/materials.md` and `components.md`. **Each platform is checked for breaks
   during its own realignment, not in a separate audit now** (Meridian chose this on
   4 December, answer 7B). The React docs homepage chip named there is the known break.
-- **Mirage becomes a set** (R-4, R-17 to R-20). Mirage keeps its name and becomes the overlay
-  material: five options built from the other materials (Glimmer, Reverie, Oasis, Aura
-  and Sky; [changes](01-changes.md#mirage-the-overlay-material-r-4-r-14-r-17-to-r-20)),
-  Glimmer by default. **The darkened Mirage is scrapped.** In core this means:
-  - `core/docs/materials.md`: "Mirage: modal separation" becomes "Mirage: the overlay
-    material", describing the five options. Mirage is no longer a material with its own
-    recipe beside Plastic, Frost, Resin, Haze and Stone.
+- **Overlays become a set in the Mirage family** (R-4, R-17 to R-20, R-60, R-61).
+  **Mirage** is only the family name; **Glimmer, Reverie, Oasis, Aura and Sky** are five
+  overlays built from the other materials ([changes](01-changes.md#overlays--the-mirage-family-r-4-r-14-r-17-to-r-20-r-60-r-61)),
+  Glimmer by default. **The darkened overlay is scrapped.** Under reduced transparency or
+  without blur, each overlay falls back to its own colour at 0.88 opacity over the canvas
+  (R-60; Oasis and Aura change only for less transparency, and Sky keeps its atmosphere).
+  In core this means:
+  - `core/docs/materials.md`: "Mirage: modal separation" becomes the overlay section,
+    describing the five overlays in the Mirage family. Mirage is no longer a material with
+    its own recipe beside Plastic, Frost, Resin, Haze and Stone.
   - Tokens: `--pr-mirage-blur`, `--pr-mirage-saturation` and `--pr-mirage-brightness`
-    (the darkened recipe) go. `mirage-fill` stays, **with its name** (answer 10A): it is
-    Mirage's dim, and Glimmer dims by half of it. `mirage-fallback-fill` was the
-    darkened overlay's fallback without `backdrop-filter`; each option needs its own
-    fallback, so propose them in the plan.
-  - `.pr-mirage` and the libraries' Mirage types keep their names and gain an option.
-  - The catalogue's Scrim entry ("The Mirage layer separating an overlay from the scene
-    beneath it") stays true; its material line ("Mirage: chromatic diffusion of the real
-    scene beneath") becomes the product's Mirage option.
-  - Copy that describes the darkened Mirage changes, such as the preview site's
+    (the darkened recipe) go. Historical `mirage-fill` keeps its name (answer 10A) only
+    because Glimmer dims by half of it; new code symbols use `overlay`, with `.pr-mirage`
+    and older names kept as deprecated aliases (R-61, P-34 A).
+  - The catalogue's Scrim entry ("The overlay layer separating an overlay from the scene
+    beneath it") uses the product's chosen overlay.
+  - Copy that describes the scrapped darkened overlay changes, such as the preview site's
     materials note ("Mirage dims the scene behind a modal"). The Scenes page's
     material-hierarchy studies copy that note as drawn from the site, and keep copying
     it: the note changes in Sketch when the site changes (answer 8A).
 - **Choosing an overlay** (R-14, "Default, per-use change"): a product picks a default
-  overlay from the family, and a single use (one dialog, drawer, region or other overlay)
-  may pick another. Prismata does not fix an overlay per component kind. Today
-  `.pr-dialog::backdrop` and `.pr-mirage` hard-wire the darkened Mirage; they read the
-  product's Mirage option instead, with a per-use override. Spell both in the plan (a property, a class,
-  a token, or a mix); the ten catalogue entries that name "Mirage scrim" (dialog, drawer,
-  command palette, tour, lightbox, gallery, product gallery, onboarding block, loading
-  overlay, scrim) keep "Mirage" and mean the product's option.
+  overlay from the Mirage family, and a single use (one dialog, drawer, region or other
+  overlay) may pick another. Prismata does not fix an overlay per component kind.
+  `.pr-dialog::backdrop` and `.pr-overlay` (`.pr-mirage` alias) read the product's
+  overlay choice instead of the scrapped dark tint, with a per-use override; the ten
+  catalogue entries that name a backdrop scrim mean the product's chosen overlay.
 - **A Frost panel never sits on Reverie** (R-21, answer 1A). Reverie is built from Frost,
   so a drawer, tour, onboarding block or search block over it would be Frost on Frost.
   Where a product picks Reverie, its Frost panels get Glimmer (the default) instead.
-- **Separation** (R-22, answer 2A): measured (see [changes](01-changes.md#mirage-the-overlay-material-r-4-r-14-r-17-to-r-20)).
+- **Separation** (R-22, answer 2A): measured (see [changes](01-changes.md#overlays--the-mirage-family-r-4-r-14-r-17-to-r-20-r-60-r-61)).
   Ruled (R-26, 1B): 3:1 on the dialog's rim in dark mode only.
 
 If the token validator or catalogue checks list allowed material pairs, they gain the

@@ -6,7 +6,7 @@ Prismata is Meridian Digital's reusable design system, built out from the approv
 
 **Plastic → Frost → Resin, from back to front, is Prismata's defining invariant.** The user reaffirmed this priority on September 17, 2026. Product colors and layouts may vary; the hierarchy must remain recognizable. Plastic grounds the window, Frost forms the intermediate material layer, and Resin floats above it for functional controls. Haze reading wells sit inside the hierarchy for legibility. They do not replace the theme and do not form a fourth material identity.
 
-Prismata names six materials: Plastic, Frost, Resin, Haze, Stone, Mirage. Haze fills reading surfaces; Stone protects labels within controls; Mirage separates modal decisions. The first three establish the main spatial hierarchy.
+Prismata names five core materials (Plastic, Frost, Resin, Haze, Stone) plus the Mirage family of overlays. Haze fills reading surfaces; Stone protects labels; the Mirage family overlays separate modal decisions. The first three establish the main spatial hierarchy.
 
 ## Prismorphism
 

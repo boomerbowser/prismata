@@ -36,6 +36,7 @@
        object: every role it carries is resolved like an authored palette's. */
     else if(isPaletteEntry(source.palette))state.palette=source.palette;
     if(['light','dark','system'].includes(source.mode))state.mode=source.mode;
+    if(['glimmer','reverie','oasis','aura','sky'].includes(source.overlay))state.overlay=source.overlay;
     if(['comfortable','compact'].includes(source.density))state.density=source.density;
     if(['manrope','system'].includes(source.font))state.font=source.font;
     if(typeof source.reduced==='boolean')state.reduced=source.reduced;
@@ -62,15 +63,21 @@
     const shadow=ink(dark?'.55':'.18');const contact=ink(dark?'.50':'.15');const highlight=dark?'rgba(255,255,255,.17)':'rgba(255,255,255,.85)';
     /* The resting shadows are data (`elevation` in the token file). The elevation
        setting scales the shadows beneath a surface; its edge lines stay put. */
-    const layerInk=({role,toward,amount,alpha})=>{
-      if(role==='contact')return contact;if(role==='cast')return shadow;if(role==='highlight')return highlight;
+    const layerInk=({role,toward,amount,alpha,strength})=>{
+      if(role==='contact')return alpha!=null?ink(alpha):strength!=null?ink(Number(((dark?.50:.15)*strength).toFixed(4))):contact;
+      if(role==='cast')return alpha!=null?ink(alpha):strength!=null?ink(Number(((dark?.55:.18)*strength).toFixed(4))):shadow;
+      if(role==='highlight')return alpha!=null?`rgba(255, 255, 255, ${alpha})`:highlight;
       const [r,g,b]=toward?mixInto(rgb(p[role]),toward==='black'?'#000000':'#ffffff',amount):rgb(p[role]);
       return `rgba(${r}, ${g}, ${b}, ${alpha})`;
     };
     const px=n=>n===0?'0':n+'px';
-    const resting=level=>data.elevation[level][mode].map(l=>l.inner
-      ?`inset 0 ${px(l.y)} ${px(l.blur)} ${layerInk(l.ink)}`
-      :`0 ${px(l.y*e)} ${px(l.blur*e)} ${layerInk(l.ink)}`).join(', ');
+    const num=v=>Number(v.toFixed(4));
+    const resting=level=>data.elevation[level][mode].map(l=>{
+      const x=l.x||0;
+      return l.inner
+        ?`inset ${px(x)} ${px(l.y)} ${px(l.blur)} ${layerInk(l.ink)}`
+        :`${px(num(x*e))} ${px(num(l.y*e))} ${px(num(l.blur*e))} ${layerInk(l.ink)}`;
+    }).join(', ');
     Object.assign(tokens,{
       '--pr-font':s.font==='manrope'?'Manrope, system-ui, sans-serif':'system-ui, sans-serif',
       '--pr-radius':s.radius+'px','--pr-space':s.density==='compact'?'14px':'20px',
@@ -241,15 +248,16 @@
       '--pr-scrollbar-frost-thumb':s.reduced?p.text:rgba(p.text,0.55),
       '--pr-scrollbar-resin-thumb':s.reduced?p.primary:rgba(p.primary,0.80),
       '--pr-scrollbar-track':s.reduced?p.surfaceAlt:rgba(p.outline,0.12),
-      '--pr-mirage-fill':rgba(data.material.mirageColor,s.reduced?data.material.mirageFallbackOpacity:data.material.mirageOpacity),
-      '--pr-mirage-blur':s.reduced?'0px':data.material.mirageBlur+'px',
-      '--pr-mirage-saturation':(s.reduced?100:data.material.mirageSaturation)+'%',
-      '--pr-mirage-brightness':(s.reduced?100:data.material.mirageBrightness)+'%',
-      '--pr-mirage-fallback-fill':rgba(data.material.mirageColor,data.material.mirageFallbackOpacity),
+      '--pr-overlay-dim':rgba(data.material.mirageColor,data.material.mirageOpacity),
+      '--pr-mirage-fill':rgba(data.material.mirageColor,data.material.mirageOpacity),
       '--pr-label-fill':s.reduced?p.surface:rgba(p.surface,dark?data.material.labelVeilDark:data.material.labelVeil),
       '--pr-acrylic-blur':s.reduced?'0px':data.material.acrylicBlur+'px','--pr-glass-blur':s.reduced?'0px':data.material.glassBlur+'px',
       '--pr-acrylic-saturation':data.material.acrylicSaturation+'%','--pr-glass-saturation':data.material.glassSaturation+'%','--pr-grain-opacity':String(data.material.grainOpacity),
+      '--pr-frost-distortion':String(data.material.frostDistortion),'--pr-frost-depth':String(data.material.frostDepth),
+      '--pr-resin-distortion':String(data.material.resinDistortion),'--pr-resin-depth':String(data.material.resinDepth),
+      '--pr-glass-brightness':s.reduced?'1':String(data.material.glassBrightness[mode]),
       '--pr-edge':rgba(p.outline,dark?.34:.25),'--pr-rim':highlight,
+      '--pr-dialog-rim':dark?'rgba(255, 255, 255, 0.4)':highlight,
       /* The two inks the composed shadows are built from, exported so a one-off
          shadow can be made of Prismata's ink instead of a literal.
 
@@ -265,6 +273,8 @@
       '--pr-shadow-content':resting('content'),
       '--pr-shadow-panel':resting('panel'),
       '--pr-shadow-float':resting('float'),
+      '--pr-shadow-raised':resting('raised'),
+      '--pr-shadow-dipped':resting('dipped'),
       '--pr-press':ms(data.motion.press),'--pr-state':ms(data.motion.state),'--pr-spatial':ms(data.motion.spatial),
       '--pr-exit':ms(data.motion.exit),'--pr-motion-enabled':s.reduceMotion?'0':'1',
       '--pr-travel-panel':data.motion.distance.panel+'px','--pr-travel-floating':data.motion.distance.floating+'px','--pr-travel-content':data.motion.distance.content+'px','--pr-travel-exit':data.motion.distance.exit+'px',
@@ -279,6 +289,38 @@
     // Named material exports, retaining legacy variables for existing adopters.
     const aliases={'plastic-inactive':'mica-inactive','plastic-fill':'canvas','frost-fill':'acrylic-fill','frost-blur':'acrylic-blur','frost-saturation':'acrylic-saturation','resin-fill':'glass-fill','resin-blur':'glass-blur','resin-saturation':'glass-saturation','haze-fill':'content-fill','haze-feather':'content-feather','haze-own-fill':'content-own-fill','stone-fill':'label-fill'};
     for(const [name,legacy] of Object.entries(aliases))tokens['--pr-'+name]=tokens['--pr-'+legacy];
+    const ownOverlay=(steps)=>{
+      let c=rgb(p.canvas);
+      for(const [colorRgb,a] of steps)c=c.map((v,i)=>v*(1-a)+colorRgb[i]*a);
+      const r=c.map(v=>Math.round(v));
+      return `rgba(${r[0]}, ${r[1]}, ${r[2]}, ${data.overlay.accessible.opacity})`;
+    };
+    const surfRgb=rgb(p.surface),mirageRgb=rgb(data.material.mirageColor);
+    const resinFill=rgba(p.surface,data.material.glassOpacity);
+    const halfMirage=rgba(data.material.mirageColor,data.material.mirageOpacity*data.overlay.glimmer.dim);
+    const frostAlpha=Math.min(.94,tint+.1),frostFill=rgba(p.surface,frostAlpha);
+    const oasisFill=rgba(p.surface,data.material.contentOpacity*data.overlay.oasis.opacity);
+    const stoneAlpha=dark?data.material.labelVeilDark:data.material.labelVeil,stoneFill=rgba(p.surface,stoneAlpha);
+    const skyPaint=`var(--pr-atmosphere-image) ${p.canvas}`;
+    const overlays={
+      glimmer:`linear-gradient(${resinFill}, ${resinFill}), ${halfMirage}`,
+      reverie:frostFill,
+      oasis:oasisFill,
+      aura:stoneFill,
+      sky:skyPaint,
+    };
+    const accessibleOverlays={
+      glimmer:ownOverlay([[mirageRgb,data.material.mirageOpacity*data.overlay.glimmer.dim],[surfRgb,data.material.glassOpacity]]),
+      reverie:ownOverlay([[surfRgb,frostAlpha]]),
+      oasis:ownOverlay([[surfRgb,data.material.contentOpacity]]),
+      aura:ownOverlay([[surfRgb,stoneAlpha]]),
+      sky:skyPaint,
+    };
+    for(const name of ['glimmer','reverie','oasis','aura','sky']){
+      tokens['--pr-overlay-'+name]=s.reduced?accessibleOverlays[name]:overlays[name];
+      tokens['--pr-overlay-'+name+'-accessible']=accessibleOverlays[name];
+    }
+    tokens['--pr-overlay-grain']=s.reduced?'none':'initial';
     return tokens;
   }
   function exportCSS(value={}){
@@ -286,8 +328,10 @@
     const defaultMode=s.mode==='dark'?'dark':'light';
     /* A generated palette is an entry of its own, not a name among the authored six. */
     const palette=typeof s.palette==='object'?s.palette:data.palettes[s.palette];
+    const allOverlays=['glimmer','reverie','oasis','aura','sky'];
+    const overlayRule=`:root:not([data-prismata-overlay]) {\n  --pr-overlay-name: ${s.overlay};\n`+allOverlays.map(n=>`  --pr-overlay-is-${n}: ${n===s.overlay?'':'initial'};`).join('\n')+'\n}';
     return `/* Prismata ${data.version} · ${palette.name}\n   Generated from explicit semantic tokens. Pair with assets/prismata.css.\n   Set data-prismata-mode="light" or "dark" on <html> to override.\n   This token export is not an accessibility certification. */\n`+
-      rules(defaultMode,':root')+'\n'+rules('light',':root[data-prismata-mode="light"]')+'\n'+rules('dark',':root[data-prismata-mode="dark"]')+
+      rules(defaultMode,':root')+'\n'+overlayRule+'\n'+rules('light',':root[data-prismata-mode="light"]')+'\n'+rules('dark',':root[data-prismata-mode="dark"]')+
       (s.mode==='system'?'\n@media (prefers-color-scheme: dark) {\n'+rules('dark',':root:not([data-prismata-mode="light"])')+'\n}':'')+
       (s.reduceMotion?'\n*, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } button:hover, button:active { transform: none !important; }\n':'')+
       (s.reduced?'\n:is(.pr-frost,.pr-acrylic)::before, :is(.pr-resin,.pr-glass)::before, :is(.pr-resin,.pr-glass)::after { display: none; }\n:is(.pr-frost,.pr-acrylic), :is(.pr-resin,.pr-glass) { backdrop-filter: none; -webkit-backdrop-filter: none; border-color: var(--pr-outline); }':'')+'\n';

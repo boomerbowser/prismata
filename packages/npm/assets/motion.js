@@ -5,7 +5,7 @@
   'use strict';
   const media=matchMedia('(prefers-reduced-motion: reduce)'),active=new Map();
   const directions=['left','bottom','right','top'];let flowIndex=0;
-  const durationNames={plastic:'material',frost:'material',resin:'liquid',haze:'material',stone:'material',mirage:'flow','mirage-out':'departure',dismiss:'departure'};
+  const durationNames={plastic:'material',frost:'material',resin:'liquid',haze:'material',stone:'material',overlay:'flow','overlay-out':'departure',mirage:'flow','mirage-out':'departure',dismiss:'departure'};
   function reduced(){return media.matches||getComputedStyle(document.documentElement).getPropertyValue('--pr-motion-enabled').trim()==='0';}
   function stop(element){const current=active.get(element);if(current){active.delete(element);element.dataset.prMotionState='cancelled';for(const animation of current)animation.cancel();}}
   function stopAll(){for(const element of active.keys())stop(element);}
@@ -153,13 +153,13 @@
     const anchored=name==='haze'||name==='stone'||(name==='dismiss'&&element.matches('.pr-dialog,.pr-haze,.pr-surface,.pr-stone'));
     const rate=Number.isFinite(options.rate)?Math.max(.25,Math.min(2,options.rate)):1;
     const duration=Math.min(read('motion-max-duration',5000),read(durationNames[name],1000)/rate);
-    const easingRole=presets&&presets.EXITING.has(name)?'exit':(name==='dismiss'||name==='mirage-out'?'exit':'enter');
+    const easingRole=presets&&presets.EXITING.has(name)?'exit':(name==='dismiss'||name==='overlay-out'||name==='mirage-out'?'exit':'enter');
     const easing=tokens.getPropertyValue('--pr-ease-'+easingRole).trim()||'ease-in-out';
     const opts={duration,easing,fill:'none'},animations=[];
     const add=(frames,pseudoElement)=>{element.dataset.prMotionEngine=pseudoElement?'Motion + GSAP':'Motion';animations.push(PrismataEngines.frames(element,frames,{...opts,...(pseudoElement?{pseudoElement}:{} )}));};
     const built=presets?presets.presetKeyframes(name,{
       travel,depth,anchored,
-      from:(name==='mirage'||name==='mirage-out')?direction(element,options.direction):undefined,
+      from:(name==='overlay'||name==='overlay-out'||name==='mirage'||name==='mirage-out')?direction(element,options.direction):undefined,
       softFlow:element.dataset.flowSoft==='true',
     }):{keyframes:[]};
     if(built.keyframes.length)add(built.keyframes);

@@ -1,6 +1,6 @@
 # Motion: material in movement
 
-Prismata's motion makes its materials recognisable: Plastic levitates, Frost emerges toward the viewer, Resin flows and catches light, Haze and Stone carry moving feathered edges, and Mirage washes across the scene. [Open the interactive motion studies](../motion.html).
+Prismata's motion makes its materials recognisable: Plastic levitates, Frost emerges toward the viewer, Resin flows and catches light, Haze and Stone carry moving feathered edges, and overlays wash across the scene. [Open the interactive motion studies](../motion.html).
 
 ## Timing and easing
 
@@ -14,8 +14,8 @@ Small interaction tokens keep the earlier 25% speed reduction. The larger materi
 | `--pr-exit` | 160ms | Compact departures |
 | `--pr-material` | 1000ms | Plastic, Frost, Haze and Stone choreography |
 | `--pr-liquid` | 1400ms | Resin deformation and traveling light |
-| `--pr-flow` | 1200ms | Mirage arrival, including dialog backdrop |
-| `--pr-departure` | 650ms | Modal dismissal and Mirage withdrawal |
+| `--pr-flow` | 1200ms | Overlay arrival, including dialog backdrop |
+| `--pr-departure` | 650ms | Modal dismissal and overlay withdrawal |
 | `--pr-ease-enter` | `cubic-bezier(0.22, 0.65, 0.22, 1)` | Progressive arrival, soft settling |
 | `--pr-ease-settle` | `cubic-bezier(0.2, 0, 0.2, 1)` | Small control response |
 | `--pr-ease-exit` | `cubic-bezier(0.4, 0, 0.6, 1)` | Smooth acceleration and departure |
@@ -35,19 +35,19 @@ The legacy `maxTravel: 50` token bounds the six compact material presets. Larger
 | Resin | 30px arrival, vertical stretch into horizontal compression, then a small damped settling motion | A highlight travels across the body; illuminated rim changes direction and contour | Resin specimen; reserve stronger deformation for compact controls, not dense reading content |
 | Haze | Fixed component and label; movement stays within the surface | Background-only feathered contour drifts up to 6px and changes shape, then returns to the exact resting recipe | Reading surface study and Haze dialog entrance |
 | Stone | Fixed component and label; movement stays within the surface | Feathered background ripples around its fixed center; label retains its own crisp paint | Label backing study; ordinary button presses still use the short press token |
-| Mirage | Curved reveal spreads from left, right, top or bottom; withdrawal contracts toward an edge | Actual underlying colors continue to blend through its chromatic blur; no fabricated wallpaper or hue sweep | Entrance and exit specimens, native dialog backdrop |
+| Overlay (Mirage family) | Curved reveal spreads from left, right, top or bottom; withdrawal contracts toward an edge | Actual underlying colors continue to blend through the overlay backdrop; no fabricated wallpaper or hue sweep | Entrance and exit specimens, native dialog backdrop |
 
 Resin light is a temporary optical overlay, and the 20% fill recipe does not change. Haze and Stone start and end at rest. Neither slides in, scales its content or changes label opacity during replay. Their feathered backgrounds make one subdued outward-and-return cycle. The cycle moves the already feathered `::before` layer. The blur radius stays at 1.95px and the resting opacity is unchanged. Foreground labels are not blurred. Component transforms move their children together, so Resin's small scale/skew deformation also affects its compact label. Avoid applying that preset to long-form text.
 
-Mirage uses an expanding elliptical mask with a broad feathered front. It does not simulate a fluid physically. Registered CSS properties animate the reveal radius, and engines without registration support use a curved clip-path fallback. The native dialog's entrance begins at the chosen edge and its exit contracts toward the opposite edge. **Cycle directions** advances through left, bottom, right and top, in that order. An explicit direction choice makes a study repeatable. Mirage's fixed 28px chromatic filter continues to sample the real scene beneath the reveal.
+Overlays use an expanding elliptical mask with a broad feathered front. It does not simulate a fluid physically. Registered CSS properties animate the reveal radius, and engines without registration support use a curved clip-path fallback. The native dialog's entrance begins at the chosen edge and its exit contracts toward the opposite edge. **Cycle directions** advances through left, bottom, right and top, in that order. An explicit direction choice makes a study repeatable. The overlay backdrop filter continues to sample the real scene beneath the reveal.
 
 **In 2.x the material presets are studies (D-31).** The catalogue assigns `mirage`, `mirage-out` and `dismiss`, to the dialog and its scrim. It assigns none of `plastic`, `frost`, `resin`, `haze` and `stone`, and none of the five material compositions (`resin-confluence`, `frost-unfold`, `plastic-settle`, `haze-tide`, `stone-contour`), so a platform library is not expected to play them as entrances. The preview uses them as the table above says, as specimens and in its own scenes. Which preset a surface enters with when a person opens it (Frost for a side sheet, Resin for a floating transport) is decided per surface in 3.0, against the approved baseline.
 
 ## Working examples
 
-Each Replay button runs a finite animation. **Replay Mirage exit** withdraws and hides the specimen, and **Replay Mirage** brings it back. Animation speed ranges from 0.25× to 2× and applies to specimens, scene transitions, button feedback and modal/backdrop timings. It is saved as `motionSpeed` alongside appearance and included in CSS/JSON exports. Labels show the resolved duration. Each resolved duration is `min(5000ms, baseDuration / motionSpeed)`; reduced motion resolves it to zero. Default sequences should stay within 0 to 2 seconds. Five seconds is a hard ceiling, including any extra API replay-rate adjustment. At 0.25×, Resin would take 5.6 seconds and is capped at 5 seconds; other effects retain their own scaled timings. Interactions, data and focus respond immediately even during a long visual transition. Appearance and reduced-motion preferences are shared with the main playground. No effect autoplays, and nothing loops, with one exception. A **continuous indicator** (`activity-turn`, `activity-travel` or `skeleton-sweep`) repeats while the work it reports is genuinely pending and stops when that work resolves. Ambient motion is what a surface does at rest. A continuous indicator has no rest state, only a pending one, so it is not ambient motion. All three share one period, `motion.flow`, and reduced motion replaces each with its whole track or fill, static. `tools/validate-motion.cjs` enforces the rule and refuses any other loop.
+Each Replay button runs a finite animation. **Replay exit** withdraws and hides the overlay specimen, and **Replay** brings it back. Animation speed ranges from 0.25× to 2× and applies to specimens, scene transitions, button feedback and modal/backdrop timings. It is saved as `motionSpeed` alongside appearance and included in CSS/JSON exports. Labels show the resolved duration. Each resolved duration is `min(5000ms, baseDuration / motionSpeed)`; reduced motion resolves it to zero. Default sequences should stay within 0 to 2 seconds. Five seconds is a hard ceiling, including any extra API replay-rate adjustment. At 0.25×, Resin would take 5.6 seconds and is capped at 5 seconds; other effects retain their own scaled timings. Interactions, data and focus respond immediately even during a long visual transition. Appearance and reduced-motion preferences are shared with the main playground. No effect autoplays, and nothing loops, with one exception. A **continuous indicator** (`activity-turn`, `activity-travel` or `skeleton-sweep`) repeats while the work it reports is genuinely pending and stops when that work resolves. Ambient motion is what a surface does at rest. A continuous indicator has no rest state, only a pending one, so it is not ambient motion. All three share one period, `motion.flow`, and reduced motion replaces each with its whole track or fill, static. `tools/validate-motion.cjs` enforces the rule and refuses any other loop.
 
-The native modal opens with Haze's in-place edge motion, matching its content material, while Mirage reveals the backdrop. Its content stays fixed on entrance; dismissal fades it in place while its edge settles. Focus and modality take effect immediately. The 650ms default exit (scaled by the speed preference, capped at five seconds) finishes before the dialog closes and focus returns. Escape uses that same path; repeated dismissal requests do not stack.
+The native modal opens with the dialog frame and reading surface motion, while the overlay reveals the backdrop. Its content stays fixed on entrance; dismissal fades it in place while its edge settles. Focus and modality take effect immediately. The 650ms default exit (scaled by the speed preference, capped at five seconds) finishes before the dialog closes and focus returns. Escape uses that same path; repeated dismissal requests do not stack.
 
 ## Interruption, accessibility and rendering
 
@@ -55,9 +55,9 @@ New playback cancels the previous animation group on that element, including pai
 
 Reduced transparency and forced colors omit decorative light, shadow choreography and feather-layer movement. They retain their stable material fallback; motion preferences separately govern component movement. Keyboard focus remains immediate and visible. Disabled controls have no press movement, and hover lift is limited to fine pointers that support hover.
 
-Animations never postpone routing or data availability. Changes in opacity are supplemental: they must never be the sole indication of an essential state. Full-page Mirage clipping can reveal an unobscured portion of the background during transition, but the dialog retains native modality throughout.
+Animations never postpone routing or data availability. Changes in opacity are supplemental: they must never be the sole indication of an essential state. Full-page overlay clipping can reveal an unobscured portion of the background during transition, but the dialog retains native modality throughout.
 
-Transforms and opacity are the primary motion channels. Small specimen rim/shadow/background-position effects and directional masks/clip paths can require repainting; they are not guaranteed to run solely on the compositor. Backdrop blur, grain, saturation and feather radii remain constant. Benchmark actual devices before using many simultaneous effects, especially full-screen Mirage. Do not add permanent `will-change` hints. Screen-reader, zoom, native-renderer and cross-engine verification remain product adoption requirements.
+Transforms and opacity are the primary motion channels. Small specimen rim/shadow/background-position effects and directional masks/clip paths can require repainting; they are not guaranteed to run solely on the compositor. Backdrop blur, grain, saturation and feather radii remain constant. Benchmark actual devices before using many simultaneous effects, especially full-screen overlays. Do not add permanent `will-change` hints. Screen-reader, zoom, native-renderer and cross-engine verification remain product adoption requirements.
 
 ## Adoption
 
@@ -405,6 +405,15 @@ Light focused by a curved surface concentrates into bright curves. The curvature
 
 Frost refracts colour, not shape. At 40px of diffusion nothing sharp survives the material, so the three channels sample the same field at slightly separated points and resolve into a slow warm-to-cool wander across the surface rather than a visible fringe. Resin, at 20px, keeps detail and disperses sharply at its rim instead: the diffusion radius decides which behaviour is correct, not taste. Turning Resin down does not produce Frost, it produces weak Resin.
 
+#### `overlay-flow`
+
+- **Material**: overlay
+- **Signatures**: iris
+- **Blend mode**: `screen`
+- **Degrades to**: The existing clip-path ellipse reveal.
+
+An overlay washes across a scene as a curved front. A flow field advects the front so its edge is organic rather than a geometric ellipse.
+
 #### `mirage-flow`
 
 - **Material**: mirage
@@ -412,7 +421,7 @@ Frost refracts colour, not shape. At 40px of diffusion nothing sharp survives th
 - **Blend mode**: `screen`
 - **Degrades to**: The existing clip-path ellipse reveal.
 
-Mirage washes across a scene as a curved front. A flow field advects the front so its edge is organic rather than a geometric ellipse.
+Deprecated alias for `overlay-flow`. An overlay washes across a scene as a curved front. A flow field advects the front so its edge is organic rather than a geometric ellipse.
 
 ### Compositing
 

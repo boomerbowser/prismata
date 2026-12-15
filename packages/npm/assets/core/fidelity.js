@@ -4,17 +4,19 @@
  * GPU the materials may use; it never changes the material hierarchy, the
  * geometry or a contrast pair.
  *
- *   baseline  The approved appearance (17 September 2026). The default.
- *   full      For desktops with a hardware GPU, integrated included. Resin
- *             gains Liquid Glass edge lensing with rim dispersion (Chromium)
- *             and a specular highlight that follows the pointer while it is
- *             over the control. Shaders run as in baseline.
+ *   baseline  The approved appearance (17 September 2026). The default. In
+ *             Chromium, Resin and Frost also bend what is behind them via a
+ *             fitted SVG displacement filter.
+ *   full      For desktops with a hardware GPU, integrated included. Adds
+ *             subtle rim dispersion on the bend and a specular highlight that
+ *             follows the pointer while it is over a control. Shaders run as
+ *             in baseline.
  *   lite      For devices that cannot afford live backdrop filters. Frost and
  *             free-standing Resin are painted from a frozen copy of Plastic's
  *             atmosphere, the way Mica samples the wallpaper once instead of
  *             blurring live; controls above them drop their own blur, because
- *             what is behind them is already smooth. Mirage uses its opaque
- *             scrim. Shaders do not run.
+ *             what is behind them is already smooth. Never bends. Shaders do
+ *             not run.
  *
  * Accessibility settings outrank every tier: reduced transparency, the opaque
  * effects setting and forced colours render exactly as they do in baseline.
@@ -214,87 +216,302 @@
     return !scope || scope.getAttribute(ATTRIBUTE) !== 'lite';
   }
 
-  /* ---------- the Liquid Glass lens (full tier, DOM) ---------- */
+  /* ---------- measured glass refraction (bend) ---------- */
 
-  /* The lens's numbers, in one place. The SVG filter below reads them, and
-     tools/build-surface-recipes.cjs publishes them in surface-recipes.json
-     (`fidelity.full.lens`) so a native port (Metal, AGSL, WGSL) builds the same
-     lens rather than reading this file.
-
-       band         how far in from the boundary the lens acts, as a fraction of
-                    the short side, clamped to [min, max] px
-       falloff      the displacement's weight across the band, t from the edge
-                    (0) to the band's inner end (1): (1 - t)^2
-       displacement the largest offset, as a multiple of the band
-       dispersion   red, green and blue offsets relative to the largest; the
-                    spread is what splits light at the rim
-       rimExponent  the band's weight is raised to this power before it masks
-                    the lensed image, so detail fades into the interior early
-       rimSoftness  the blur, px, of the image the rim lenses
-       interior     the interior is the material's own blur, so a label reads
-                    exactly as in baseline */
-  const LENS = Object.freeze({
-    band: Object.freeze({ fraction: 0.3, min: 4, max: 16 }),
-    falloff: '(1 - t)^2',
-    displacement: 1.25,
-    dispersion: Object.freeze([1, 1.06, 1.12]),
-    rimExponent: 2.2,
-    rimSoftness: 2.6,
-    interior: 'var(--pr-resin-blur)',
+  const BEND = Object.freeze({
+    resin: Object.freeze([
+      Object.freeze({ shortSide: 24, strength: 27, band: 3.25, falloff: 2.5, softness: 2 }),
+      Object.freeze({ shortSide: 32, strength: 26, band: 3.75, falloff: 2.5, softness: 2.5 }),
+      Object.freeze({ shortSide: 44, strength: 23, band: 4.75, falloff: 2.25, softness: 3.5 }),
+      Object.freeze({ shortSide: 56, strength: 22.5, band: 6.25, falloff: 2.5, softness: 4 }),
+      Object.freeze({ shortSide: 72, strength: 21, band: 7.5, falloff: 2.25, softness: 5 }),
+      Object.freeze({ shortSide: 96, strength: 21, band: 8.25, falloff: 2.25, softness: 6 }),
+      Object.freeze({ shortSide: 300, strength: 21, band: 8.5, falloff: 2.25, softness: 7.5 }),
+    ]),
+    frost: Object.freeze([
+      Object.freeze({ shortSide: 24, strength: 34.75, band: 3.75, falloff: 1.75, softness: 3 }),
+      Object.freeze({ shortSide: 32, strength: 37.5, band: 6.5, falloff: 2.875, softness: 3.5 }),
+      Object.freeze({ shortSide: 44, strength: 35, band: 8.25, falloff: 2.625, softness: 4.5 }),
+      Object.freeze({ shortSide: 56, strength: 34, band: 9.5, falloff: 2.375, softness: 6 }),
+      Object.freeze({ shortSide: 72, strength: 32.75, band: 11.75, falloff: 2.25, softness: 7.5 }),
+      Object.freeze({ shortSide: 96, strength: 32.5, band: 12.75, falloff: 2.125, softness: 8.5 }),
+      Object.freeze({ shortSide: 300, strength: 32.5, band: 13.75, falloff: 2.2, softness: 9.5 }),
+    ]),
   });
 
-  /* Edge lensing, as the shader manifest's optical model describes it: the
-     displacement is concentrated in a band just inside the boundary and falls
-     off steeply, so the centre stays optically clear. Each pixel of the map
-     points inward along the surface normal, scaled by (1 - t)^2 across the
-     band. Encoded for feDisplacementMap: 0.5 is no displacement. */
-  function lensMap(width, height, radius, band) {
-    const w = Math.max(1, Math.round(width));
-    const h = Math.max(1, Math.round(height));
-    const r = Math.min(radius, w / 2, h / 2);
-    const canvas = document.createElement('canvas');
-    canvas.width = w; canvas.height = h;
-    const ctx = canvas.getContext('2d');
-    const img = ctx.createImageData(w, h);
-    const hx = w / 2 - r; const hy = h / 2 - r;
-    for (let y = 0; y < h; y++) {
-      for (let x = 0; x < w; x++) {
-        const px = x + 0.5 - w / 2; const py = y + 0.5 - h / 2;
-        const qx = Math.abs(px) - hx; const qy = Math.abs(py) - hy;
-        let nx; let ny; let d;
-        if (qx > 0 && qy > 0) {
-          const len = Math.hypot(qx, qy) || 1;
-          d = len - r; nx = Math.sign(px) * qx / len; ny = Math.sign(py) * qy / len;
-        } else if (qx > qy) {
-          d = qx - r; nx = Math.sign(px); ny = 0;
-        } else {
-          d = qy - r; nx = 0; ny = Math.sign(py);
-        }
-        const t = Math.min(1, Math.max(0, -d / band));
-        const m = d > 0 ? 0 : (1 - t) * (1 - t);
-        const i = (y * w + x) * 4;
-        img.data[i] = Math.round((0.5 - nx * m * 0.5) * 255);
-        img.data[i + 1] = Math.round((0.5 - ny * m * 0.5) * 255);
-        img.data[i + 2] = Math.round(m * 255); /* the band's weight, used as the rim mask */
-        img.data[i + 3] = 255;
+  function bendParams(material, shortSide) {
+    const table = BEND[material === 'frost' ? 'frost' : 'resin'];
+    if (shortSide <= table[0].shortSide) return table[0];
+    const last = table[table.length - 1];
+    if (shortSide >= last.shortSide) return last;
+    for (let i = 0; i < table.length - 1; i++) {
+      const a = table[i];
+      const b = table[i + 1];
+      if (shortSide <= b.shortSide) {
+        const t = (shortSide - a.shortSide) / (b.shortSide - a.shortSide);
+        return {
+          shortSide,
+          strength: a.strength + (b.strength - a.strength) * t,
+          band: a.band + (b.band - a.band) * t,
+          falloff: a.falloff + (b.falloff - a.falloff) * t,
+          softness: a.softness + (b.softness - a.softness) * t,
+        };
       }
     }
-    ctx.putImageData(img, 0, 0);
-    return canvas.toDataURL('image/png');
+    return last;
+  }
+
+  function roundedRectSd(x, y, w, h, r) {
+    const qx = Math.abs(x - w * 0.5) - (w * 0.5 - r);
+    const qy = Math.abs(y - h * 0.5) - (h * 0.5 - r);
+    return qx > 0 && qy > 0 ? Math.hypot(qx, qy) - r : Math.max(qx, qy) - r;
+  }
+
+  /* Acklam's rational approximation for the inverse standard normal CDF. */
+  function invNormCdf(p) {
+    if (p <= 0) return -5;
+    if (p >= 1) return 5;
+    const a1 = -3.969683028665376e+01; const a2 = 2.209460984245205e+02;
+    const a3 = -2.759285104469687e+02; const a4 = 1.383577518672690e+02;
+    const a5 = -3.066479806614716e+01; const a6 = 2.506628277459239e+00;
+    const b1 = -5.447609879822406e+01; const b2 = 1.615858368580409e+02;
+    const b3 = -1.556989798598866e+02; const b4 = 6.680131188771972e+01;
+    const b5 = -1.328068155288572e+01;
+    const c1 = -7.784894002430293e-03; const c2 = -3.223964580411365e-01;
+    const c3 = -2.400758277161838e+00; const c4 = -2.549732539343734e+00;
+    const c5 = 4.374664141464968e+00; const c6 = 2.938163982698783e+00;
+    const d1 = 7.784695709041462e-03; const d2 = 3.224671290700398e-01;
+    const d3 = 2.445134137142996e+00; const d4 = 3.754408661907416e+00;
+    const pLow = 0.02425;
+    if (p < pLow) {
+      const q = Math.sqrt(-2 * Math.log(p));
+      return (((((c1 * q + c2) * q + c3) * q + c4) * q + c5) * q + c6)
+        / ((((d1 * q + d2) * q + d3) * q + d4) * q + 1);
+    }
+    if (p <= 1 - pLow) {
+      const q = p - 0.5; const r = q * q;
+      return ((((((a1 * r + a2) * r + a3) * r + a4) * r + a5) * r + a6) * q)
+        / (((((b1 * r + b2) * r + b3) * r + b4) * r + b5) * r + 1);
+    }
+    const q = Math.sqrt(-2 * Math.log(1 - p));
+    return -(((((c1 * q + c2) * q + c3) * q + c4) * q + c5) * q + c6)
+      / ((((d1 * q + d2) * q + d3) * q + d4) * q + 1);
+  }
+
+  const blurCache = new Map();
+  function cornerBlurField(w, h, r, band, sg) {
+    if (sg <= 0) return null;
+    const pad = Math.ceil(sg * 3) + 2;
+    const reachEdge = r + band + Math.ceil(sg * 3) + 2;
+    const fullW = w <= 2 * reachEdge;
+    const fullH = h <= 2 * reachEdge;
+    const spanX = fullW ? Math.ceil(w) : Math.ceil(reachEdge);
+    const spanY = fullH ? Math.ceil(h) : Math.ceil(reachEdge);
+    const key = `${fullW ? w : 0}|${fullH ? h : 0}|${r.toFixed(2)}|${sg.toFixed(2)}|${spanX}|${spanY}`;
+    const hit = blurCache.get(key);
+    if (hit) { blurCache.delete(key); blurCache.set(key, hit); return hit; }
+    const W = spanX + 2 * pad;
+    const H = spanY + 2 * pad;
+    const al = new Float32Array(W * H);
+    for (let b = 0; b < H; b++) {
+      const Y = b + 0.5 - pad;
+      for (let a = 0; a < W; a++) {
+        const X = a + 0.5 - pad;
+        al[b * W + a] = Math.max(0, Math.min(1, 0.5 - roundedRectSd(X, Y, w, h, r)));
+      }
+    }
+    const g = new Float32Array(2 * pad + 1);
+    let total = 0;
+    const inv2s2 = 1 / (2 * sg * sg);
+    for (let z = -pad; z <= pad; z++) { const v = Math.exp(-z * z * inv2s2); g[z + pad] = v; total += v; }
+    const invTotal = 1 / total;
+    for (let i = 0; i < g.length; i++) g[i] *= invTotal;
+    const T = new Float32Array(W * H);
+    for (let b = 0; b < H; b++) {
+      const row = b * W;
+      for (let a = 0; a < W; a++) {
+        let v = 0;
+        for (let z = -pad; z <= pad; z++) {
+          const x = a + z < 0 ? 0 : a + z >= W ? W - 1 : a + z;
+          v += al[row + x] * g[z + pad];
+        }
+        T[row + a] = v;
+      }
+    }
+    for (let a = 0; a < W; a++) {
+      for (let b = 0; b < H; b++) {
+        let v = 0;
+        for (let z = -pad; z <= pad; z++) {
+          const y = b + z < 0 ? 0 : b + z >= H ? H - 1 : b + z;
+          v += T[y * W + a] * g[z + pad];
+        }
+        al[b * W + a] = v;
+      }
+    }
+    const entry = { al, W, H, pad, spanX, spanY, fullW, fullH };
+    if (blurCache.size >= 64) blurCache.delete(blurCache.keys().next().value);
+    blurCache.set(key, entry);
+    return entry;
+  }
+
+  function bendDepthAndMag(x, y, w, h, r, p, field) {
+    const qx = Math.abs(x - w * 0.5) - (w * 0.5 - r);
+    const qy = Math.abs(y - h * 0.5) - (h * 0.5 - r);
+    const raw = -(qx > 0 && qy > 0 ? Math.hypot(qx, qy) - r : Math.max(qx, qy) - r);
+    const sg = p.softness;
+    if (raw <= 0 || raw > 30 || raw > p.band + 3 * sg + 1) return 0;
+    let depth = raw;
+    if (field) {
+      const mx = field.fullW ? x : (x <= w * 0.5 ? x : w - x);
+      const my = field.fullH ? y : (y <= h * 0.5 ? y : h - y);
+      const straightX = !field.fullW && mx > r + 3 * sg;
+      const straightY = !field.fullH && my > r + 3 * sg;
+      if (!(straightX && !field.fullH && my < p.band) && !(straightY && !field.fullW && mx < p.band)) {
+        const fx = Math.max(0, Math.min(field.W - 2, mx - 0.5 + field.pad));
+        const fy = Math.max(0, Math.min(field.H - 2, my - 0.5 + field.pad));
+        const x0 = fx | 0; const y0 = fy | 0;
+        const tx = fx - x0; const ty = fy - y0;
+        const idx = y0 * field.W + x0;
+        const v = (field.al[idx] * (1 - tx) + field.al[idx + 1] * tx) * (1 - ty)
+          + (field.al[idx + field.W] * (1 - tx) + field.al[idx + field.W + 1] * tx) * ty;
+        depth = Math.max(-1.5, sg * invNormCdf(v < 0.00001 ? 0.00001 : v > 0.99999 ? 0.99999 : v));
+      }
+    }
+    if (depth >= p.band) return 0;
+    return p.strength * Math.pow(1 - depth / p.band, p.falloff);
+  }
+
+  function bendVector(x, y, w, h, r, p, field) {
+    const mag = bendDepthAndMag(x, y, w, h, r, p, field);
+    if (mag === 0) return { dx: 0, dy: 0 };
+    const ax = 0.5 - x / w;
+    const ay = 0.5 - y / h;
+    const len = Math.hypot(ax, ay);
+    if (len < 1e-9) return { dx: 0, dy: 0 };
+    return { dx: mag * (ax / len), dy: mag * (ay / len) };
+  }
+
+  function normalizeShape(shape) {
+    const w = Math.max(1, Number(shape && shape.width) || 1);
+    const h = Math.max(1, Number(shape && shape.height) || 1);
+    const r = Math.min(Math.max(0, Number(shape && shape.radius) || 0), w * 0.5, h * 0.5);
+    const material = shape && shape.material === 'frost' ? 'frost' : 'resin';
+    return { w, h, r, material };
+  }
+
+  function bendAt(x, y, shape) {
+    const { w, h, r, material } = normalizeShape(shape);
+    const p = bendParams(material, Math.min(w, h));
+    const field = cornerBlurField(w, h, r, p.band, p.softness);
+    return bendVector(x, y, w, h, r, p, field);
+  }
+
+  const LITTLE_ENDIAN = (new Uint8Array(new Uint32Array([0x04030201]).buffer))[0] === 1;
+
+  function bendMap(shape) {
+    const { w: rawW, h: rawH, r: rawR, material } = normalizeShape(shape);
+    const w = Math.max(1, Math.round(rawW));
+    const h = Math.max(1, Math.round(rawH));
+    const r = Math.min(rawR, w * 0.5, h * 0.5);
+    const p = bendParams(material, Math.min(w, h));
+    const field = cornerBlurField(w, h, r, p.band, p.softness);
+    const data = new Uint8ClampedArray(w * h * 4);
+    if (LITTLE_ENDIAN) new Uint32Array(data.buffer).fill(0xff808080);
+    else for (let i = 0; i < data.length; i += 4) { data[i] = 128; data[i + 1] = 128; data[i + 2] = 128; data[i + 3] = 255; }
+
+    /* A rounded rectangle is 4-fold symmetric about (w/2, h/2): evaluate depth & magnitude on one
+       quadrant only (mirroring mag to the 3 symmetric pixels) and trace tight perimeter strips. */
+    const sg = p.softness;
+    const cornerBand = Math.ceil(Math.min(Math.max(w, h), p.band + 3 * sg + 1));
+    const sideBand = field && (field.fullW || field.fullH) ? cornerBand : Math.ceil(Math.min(30, p.band));
+    const halfW = (w + 1) >> 1;
+    const halfH = (h + 1) >> 1;
+    const cxEnd = field && !field.fullW && !field.fullH ? Math.min(halfW, Math.ceil(r + 3 * sg + 2)) : halfW;
+    const cyEnd = field && !field.fullW && !field.fullH ? Math.min(halfH, Math.ceil(r + 3 * sg + 2)) : Math.min(halfH, cornerBand);
+    const invW = 1 / w; const invH = 1 / h;
+
+    const maxPx = 4 * (cxEnd * cyEnd + Math.max(0, halfW - cxEnd) * sideBand + Math.max(0, halfH - cyEnd) * sideBand);
+    const cap = Math.min(w * h, Math.max(64, maxPx));
+    const hitOff = new Int32Array(cap);
+    const hitDx = new Float32Array(cap);
+    const hitDy = new Float32Array(cap);
+    let count = 0;
+    let maxAbs = 1;
+
+    const emit4 = (x, y, mag) => {
+      const mx = w - 1 - x; const my = h - 1 - y;
+      const push = (px, py) => {
+        const ax = 0.5 - (px + 0.5) * invW;
+        const ay = 0.5 - (py + 0.5) * invH;
+        const len = Math.hypot(ax, ay);
+        if (len < 1e-9) return;
+        const dx = mag * (ax / len); const dy = mag * (ay / len);
+        const adx = dx < 0 ? -dx : dx; const ady = dy < 0 ? -dy : dy;
+        if (adx > maxAbs) maxAbs = adx;
+        if (ady > maxAbs) maxAbs = ady;
+        hitOff[count] = (py * w + px) * 4;
+        hitDx[count] = dx; hitDy[count] = dy;
+        count++;
+      };
+      push(x, y);
+      if (mx !== x) push(mx, y);
+      if (my !== y) {
+        push(x, my);
+        if (mx !== x) push(mx, my);
+      }
+    };
+
+    for (let y = 0; y < cyEnd; y++) {
+      for (let x = 0; x < cxEnd; x++) {
+        const mag = bendDepthAndMag(x + 0.5, y + 0.5, w, h, r, p, field);
+        if (mag !== 0) emit4(x, y, mag);
+      }
+    }
+    if (halfW > cxEnd) {
+      const yLimit = Math.min(halfH, sideBand);
+      for (let y = 0; y < yLimit; y++) {
+        const d = y + 0.5;
+        if (d < p.band) {
+          const mag = p.strength * Math.pow(1 - d / p.band, p.falloff);
+          for (let x = cxEnd; x < halfW; x++) emit4(x, y, mag);
+        }
+      }
+    }
+    if (halfH > cyEnd) {
+      const xLimit = Math.min(halfW, sideBand);
+      for (let x = 0; x < xLimit; x++) {
+        const d = x + 0.5;
+        if (d < p.band) {
+          const mag = p.strength * Math.pow(1 - d / p.band, p.falloff);
+          for (let y = cyEnd; y < halfH; y++) emit4(x, y, mag);
+        }
+      }
+    }
+
+    const reach = Math.max(1, Math.ceil(maxAbs));
+    const inv2Reach = 255 / (2 * reach);
+    for (let i = 0; i < count; i++) {
+      const off = hitOff[i];
+      const rx = Math.round(127.5 + hitDx[i] * inv2Reach);
+      const ry = Math.round(127.5 + hitDy[i] * inv2Reach);
+      data[off] = rx < 0 ? 0 : rx > 255 ? 255 : rx;
+      data[off + 1] = ry < 0 ? 0 : ry > 255 ? 255 : ry;
+    }
+    return { width: w, height: h, reach, data };
   }
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
   let defs;
   const filters = new Map();
 
-  function lensDefs() {
+  function bendDefs() {
     if (defs && defs.isConnected) return defs;
     const svg = document.createElementNS(SVG_NS, 'svg');
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('width', '0');
     svg.setAttribute('height', '0');
     svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
-    svg.setAttribute('data-prismata-lens-defs', '');
+    svg.setAttribute('data-prismata-bend-defs', '');
     defs = document.createElementNS(SVG_NS, 'defs');
     svg.appendChild(defs);
     document.body.appendChild(svg);
@@ -302,26 +519,31 @@
     return defs;
   }
 
-  /* One filter per quantised size, radius and blur, shared by every element of
-     that shape. The filter does Resin's blur itself, so it can treat the rim
-     differently from the interior:
-       - the interior is the backdrop blurred by Resin's own radius, exactly
-         as baseline draws it, so a label reads the same;
-       - the band inside the rim shows the backdrop lensed instead: displaced
-         inward along the normal, softened only slightly so detail survives,
-         with the three channels displaced by slightly different amounts so
-         the steepest part of the curve disperses into colour.
-     A lens over a blurred field would have little left to bend; this is why
-     Liquid Glass reads as glass at the edge and as a calm surface inside.
+  /* One filter per quantised size, radius, material, saturation, brightness and
+     tier, shared by every element of that shape. Stages in order:
+       1. feImage of bendMap(shape);
+       2. opaque copy of SourceGraphic (Chromium hands over a partly clear edge);
+       3. feDisplacementMap (single pass on baseline; [1, 1.06, 1.12] scales on full);
+       4. feColorMatrix saturating with Sketch weights (0.299, 0.587, 0.114) and
+          adding (brightness - 1) / 2 to RGB.
      sRGB interpolation keeps the map's values as written. */
-  function lensFilter(width, height, radius, blur) {
-    const w = Math.round(width / 2) * 2; const h = Math.round(height / 2) * 2;
+  function bendFilter(width, height, radius, material, saturation, brightness, disperse) {
+    const w = Math.max(2, Math.round(width / 2) * 2);
+    const h = Math.max(2, Math.round(height / 2) * 2);
     const r = Math.round(Math.min(radius, w / 2, h / 2));
-    const sigma = Math.max(0, Math.round(blur));
-    const id = `pr-lens-${w}x${h}r${r}b${sigma}`;
+    const sat = Number.isFinite(saturation) ? saturation : (material === 'frost' ? 1.25 : 1.65);
+    const bri = Number.isFinite(brightness) ? brightness : 1;
+    const id = `pr-bend-${material}-${w}x${h}r${r}-s${Math.round(sat * 100)}-b${Math.round(bri * 100)}${disperse ? '-f' : ''}`;
     if (filters.has(id)) return id;
-    const band = Math.max(LENS.band.min, Math.min(LENS.band.max, Math.min(w, h) * LENS.band.fraction));
-    const scale = band * LENS.displacement;
+
+    const map = bendMap({ width: w, height: h, radius: r, material });
+    const canvas = document.createElement('canvas');
+    canvas.width = map.width; canvas.height = map.height;
+    const ctx = canvas.getContext('2d');
+    const img = ctx.createImageData(map.width, map.height);
+    img.data.set(map.data);
+    ctx.putImageData(img, 0, 0);
+
     const f = document.createElementNS(SVG_NS, 'filter');
     f.setAttribute('id', id);
     f.setAttribute('x', '0'); f.setAttribute('y', '0');
@@ -334,90 +556,162 @@
       for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
       f.appendChild(el);
     };
-    add('feImage', { href: lensMap(w, h, r, band), x: 0, y: 0, width: w, height: h, preserveAspectRatio: 'none', result: 'map' });
-    /* The backdrop Chromium hands the filter is partly transparent at the
-       element's edge. Splitting a partly transparent image into channels and
-       adding them back darkens it, so the split runs on an opaque copy and the
-       original alpha is restored at the end. */
-    add('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: sigma, edgeMode: 'duplicate', result: 'interior' });
-    add('feColorMatrix', { in: 'map', type: 'matrix', values: '0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0', result: 'bandwide' });
-    /* The rim shows lensed detail only in its outer part: the band's weight is
-       raised to the power 2.2, so detail fades into the interior's blur well
-       before the band ends. With the full band, a line crossing the rim stopped
-       at the blur as a visible bead (seen in Chrome on 28 November 2026). */
-    const thin = document.createElementNS(SVG_NS, 'feComponentTransfer');
-    thin.setAttribute('in', 'bandwide'); thin.setAttribute('result', 'band');
-    const fa = document.createElementNS(SVG_NS, 'feFuncA');
-    fa.setAttribute('type', 'gamma'); fa.setAttribute('amplitude', '1'); fa.setAttribute('exponent', String(LENS.rimExponent)); fa.setAttribute('offset', '0');
-    thin.appendChild(fa); f.appendChild(thin);
-    add('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: LENS.rimSoftness, edgeMode: 'duplicate', result: 'soft' });
-    add('feColorMatrix', { in: 'soft', type: 'matrix', values: '1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1', result: 'opaque' });
-    const channels = [['r', LENS.dispersion[0], '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1'], ['g', LENS.dispersion[1], '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 0 1'], ['b', LENS.dispersion[2], '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 0 1']];
-    for (const [c, k, matrix] of channels) {
-      add('feDisplacementMap', { in: 'opaque', in2: 'map', scale: (scale * k).toFixed(2), xChannelSelector: 'R', yChannelSelector: 'G', result: `d${c}` });
-      add('feColorMatrix', { in: `d${c}`, type: 'matrix', values: matrix, result: c });
+
+    add('feImage', { href: canvas.toDataURL('image/png'), x: 0, y: 0, width: w, height: h, preserveAspectRatio: 'none', result: 'map' });
+    add('feColorMatrix', { in: 'SourceGraphic', type: 'matrix', values: '1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1', result: 'opaque' });
+    if (disperse) {
+      const channels = [
+        ['r', 1, '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1'],
+        ['g', 1.06, '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 0 1'],
+        ['b', 1.12, '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 0 1'],
+      ];
+      for (const [c, k, matrix] of channels) {
+        add('feDisplacementMap', { in: 'opaque', in2: 'map', scale: (2 * map.reach * k).toFixed(2), xChannelSelector: 'R', yChannelSelector: 'G', result: `d${c}` });
+        add('feColorMatrix', { in: `d${c}`, type: 'matrix', values: matrix, result: c });
+      }
+      add('feComposite', { in: 'r', in2: 'g', operator: 'arithmetic', k1: 0, k2: 1, k3: 1, k4: 0, result: 'rg' });
+      add('feComposite', { in: 'rg', in2: 'b', operator: 'arithmetic', k1: 0, k2: 1, k3: 1, k4: 0, result: 'displaced' });
+    } else {
+      add('feDisplacementMap', { in: 'opaque', in2: 'map', scale: (2 * map.reach).toFixed(2), xChannelSelector: 'R', yChannelSelector: 'G', result: 'displaced' });
     }
-    add('feComposite', { in: 'r', in2: 'g', operator: 'arithmetic', k1: 0, k2: 1, k3: 1, k4: 0, result: 'rg' });
-    add('feComposite', { in: 'rg', in2: 'b', operator: 'arithmetic', k1: 0, k2: 1, k3: 1, k4: 0, result: 'rgb' });
-    add('feComposite', { in: 'rgb', in2: 'band', operator: 'in', result: 'rim' });
-    add('feComposite', { in: 'rim', in2: 'interior', operator: 'over', result: 'glass' });
-    add('feComposite', { in: 'glass', in2: 'SourceGraphic', operator: 'in' });
-    lensDefs().appendChild(f);
+
+    const L = [0.299, 0.587, 0.114];
+    const off = ((bri - 1) / 2).toFixed(4);
+    const row = (n) => [0, 1, 2].map((q) => ((1 - sat) * L[q] + (q === n ? sat : 0)).toFixed(4)).join(' ') + ` 0 ${off}`;
+    add('feColorMatrix', { in: 'displaced', type: 'matrix', values: `${row(0)} ${row(1)} ${row(2)} 0 0 0 1 0` });
+
+    bendDefs().appendChild(f);
     filters.set(id, f);
     return id;
   }
 
-  /* Chromium is the only engine that applies an SVG filter through
-     backdrop-filter. Elsewhere a url() would make the whole declaration
-     invalid and remove the blur, so the lens is never offered there. */
-  function lensSupported() {
+  /* Chromium is the only engine that applies Prismata's feImage + feDisplacementMap
+     SVG filter through backdrop-filter cleanly. WebKit/Safari ignores url() in
+     backdrop-filter, and Firefox 162 renders simple feColorMatrix filters on Android
+     but drops backdrop-filter (including blur) when given feImage + feDisplacementMap,
+     so bend stays Chromium-only to preserve blurred glass elsewhere. */
+  function bendSupported() {
     if (typeof window === 'undefined' || !window.CSS || !CSS.supports) return false;
     const brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
-    return brands.some((b) => /Chromium/i.test(b.brand)) && CSS.supports('backdrop-filter', 'url(#a)');
+    const isChromium = brands.some((b) => /Chromium|Chrome|Edge/i.test(b.brand))
+      || /Chrome|Chromium|Edg\//i.test(navigator.userAgent || '');
+    return isChromium && CSS.supports('backdrop-filter', 'url(#a)');
   }
 
-  /* The Resin coat, wherever core paints it. An element is lensed only if, as
-     rendered, it actually has a backdrop filter: Resin inside Resin has none
-     (materials.md, "Resin never contains Resin"), and neither does anything
-     under reduced transparency or the opaque effects setting. */
-  const RESIN = 'button, a.pr-button, .pr-control, .pr-field-shell, .pr-resin-haze, .pr-status, .pr-resin, .pr-glass, .pr-dock, .pr-group, .pr-choice.outline';
+  const OVERLAY_SURFACES = '.pr-overlay, .pr-mirage';
+  const PANEL_SURFACES = `.pr-frost, .pr-acrylic, .pr-resin, .pr-glass, .pr-dock, .pr-table-scroll, .pr-frost-haze, .pr-dialog, ${OVERLAY_SURFACES}`;
+  const CONTROL_SURFACES = 'button, a.pr-button, .pr-control, .pr-field-shell, .pr-resin-haze, .pr-status, .pr-group, .pr-choice, input[type=checkbox], input[type=radio]';
+  const BEND_SURFACES = `${PANEL_SURFACES}, ${CONTROL_SURFACES}`;
+  const LIGHT_CONTROLS = 'button, a.pr-button, .pr-control, .pr-field-shell, .pr-resin-haze, .pr-status, .pr-resin, .pr-glass, .pr-dock, .pr-group, .pr-choice.outline';
 
-  /* Whether an element is Resin as rendered: it has a backdrop filter now, or
-     was already marked (and is being resized). */
-  function isResin(element, style) {
-    if (element.hasAttribute('data-pr-light')) return true;
-    const filter = style.backdropFilter || style.webkitBackdropFilter;
-    return !!filter && filter !== 'none';
-  }
-
-  function lens(element) {
+  function overlayMaterial(element) {
     const style = getComputedStyle(element);
-    if (!isResin(element, style)) return false;
+    const name = (style.getPropertyValue('--pr-overlay-name') || '').trim() || 'glimmer';
+    if (name === 'glimmer') return 'resin';
+    if (name !== 'reverie') return null;
+    if (element.matches('dialog')) {
+      return element.matches('.pr-frost, .pr-acrylic') ? 'resin' : 'frost';
+    }
+    return element.querySelector(':scope > .pr-frost, :scope > .pr-acrylic') ? 'resin' : 'frost';
+  }
+
+  function hasLiveBackdrop(element) {
+    if (element.hasAttribute('data-pr-bend')) return true;
+    if (element.matches(OVERLAY_SURFACES)) {
+      if (!overlayMaterial(element)) return false;
+      const before = getComputedStyle(element, '::before');
+      const bf = before.backdropFilter || before.webkitBackdropFilter;
+      return !!bf && bf !== 'none';
+    }
+    if (element.matches(PANEL_SURFACES)) {
+      const before = getComputedStyle(element, '::before');
+      if (before.content && before.content !== 'none' && before.display !== 'none') {
+        const bf = before.backdropFilter || before.webkitBackdropFilter;
+        if (bf && bf !== 'none') return true;
+      }
+    }
+    const own = getComputedStyle(element);
+    const bf = own.backdropFilter || own.webkitBackdropFilter;
+    return !!bf && bf !== 'none';
+  }
+
+  function readPropFloat(style, prop, fallback) {
+    const raw = (style.getPropertyValue(prop) || '').trim();
+    if (!raw) return fallback;
+    const num = parseFloat(raw);
+    if (!Number.isFinite(num)) return fallback;
+    return raw.endsWith('%') ? num / 100 : num;
+  }
+
+  function applyShapeBend(material, width, height, radius, style, disperse, setFilter) {
+    if (width < 8 || height < 8) return false;
+    const blur = readPropFloat(style, material === 'frost' ? '--pr-frost-blur' : '--pr-resin-blur', material === 'frost' ? 40 : 6);
+    if (blur <= 0) return false;
+    let sat = readPropFloat(style, material === 'frost' ? '--pr-frost-saturation' : '--pr-resin-saturation', material === 'frost' ? 1.25 : 1.65);
+    if (sat > 10) sat /= 100;
+    const bri = readPropFloat(style, '--pr-glass-brightness', 1);
+    const id = bendFilter(width, height, radius, material, sat, bri, disperse);
+    setFilter(`blur(${blur}px) url(#${id})`);
+    return true;
+  }
+
+  function bend(element, disperse) {
+    if (element.closest && element.closest('[data-effects=opaque]')) { unbend(element); return false; }
+    if (!hasLiveBackdrop(element)) { unbend(element); return false; }
     const box = element.getBoundingClientRect();
-    if (box.width < 8 || box.height < 8) return false;
+    const style = getComputedStyle(element);
+    const material = element.matches(OVERLAY_SURFACES)
+      ? overlayMaterial(element)
+      : (element.matches('.pr-frost, .pr-acrylic, .pr-frost-haze') ? 'frost' : 'resin');
+    if (!material) { unbend(element); return false; }
     const radius = parseFloat(style.borderTopLeftRadius) || 0;
-    /* Resin's own blur radius, resolved for this element's scope. CSS blur(n)
-       is a Gaussian with standard deviation n. */
-    const blur = parseFloat(style.getPropertyValue('--pr-resin-blur')) || 6;
-    const id = lensFilter(box.width, box.height, radius, blur);
-    element.style.setProperty('--pr-lens', `url(#${id})`);
-    element.setAttribute('data-pr-lens', '');
-    element.setAttribute('data-pr-light', '');
+    return applyShapeBend(material, box.width, box.height, radius, style, disperse, (val) => {
+      element.style.setProperty('--pr-bend', val);
+      element.setAttribute('data-pr-bend', '');
+    });
+  }
+
+  function unbend(element) {
+    element.style.removeProperty('--pr-bend');
+    element.removeAttribute('data-pr-bend');
+  }
+
+  function unbendDialog(dialog) {
+    dialog.style.removeProperty('--pr-overlay-bend');
+    dialog.removeAttribute('data-pr-overlay-bend');
+  }
+
+  function bendDialog(dialog, disperse) {
+    if (!dialog.hasAttribute('open') || (dialog.closest && dialog.closest('[data-effects=opaque]'))) {
+      unbendDialog(dialog);
+      return false;
+    }
+    const material = overlayMaterial(dialog);
+    if (!material) { unbendDialog(dialog); return false; }
+    const w = window.innerWidth || document.documentElement.clientWidth || 0;
+    const h = window.innerHeight || document.documentElement.clientHeight || 0;
+    const style = getComputedStyle(dialog);
+    if (!applyShapeBend(material, w, h, 0, style, disperse, (val) => {
+      dialog.style.setProperty('--pr-overlay-bend', val);
+      dialog.setAttribute('data-pr-overlay-bend', '');
+    })) {
+      unbendDialog(dialog);
+      return false;
+    }
     return true;
   }
 
-  /* The specular highlight alone, for engines without the lens. */
   function light(element) {
-    if (!isResin(element, getComputedStyle(element))) return false;
+    if (!element.matches(LIGHT_CONTROLS)) return false;
+    if (!hasLiveBackdrop(element) && !element.hasAttribute('data-pr-light')) return false;
     element.setAttribute('data-pr-light', '');
     return true;
   }
 
-  function unlens(element) {
-    element.style.removeProperty('--pr-lens');
+  function unenhance(element) {
+    unbend(element);
     element.style.removeProperty('--pr-light-x');
     element.style.removeProperty('--pr-light-y');
-    element.removeAttribute('data-pr-lens');
     element.removeAttribute('data-pr-light');
   }
 
@@ -448,7 +742,7 @@
   /* ---------- the frozen atmosphere (lite tier, DOM) ---------- */
 
   /* The surfaces lite paints from Plastic's atmosphere. */
-  const FROZEN = '.pr-frost, .pr-acrylic, .pr-resin, .pr-glass, .pr-dock, .pr-table-scroll, .pr-group';
+  const FROZEN = '.pr-frost, .pr-acrylic, .pr-resin, .pr-glass, .pr-dock, .pr-table-scroll, .pr-frost-haze, .pr-dialog, .pr-group';
   const PLASTIC = '.pr-plastic, .pr-foundation';
 
   /* Size each frozen surface's copy of the atmosphere to its Plastic and offset
@@ -509,50 +803,166 @@
 
   /* Turn a tier's runtime on inside a scope and keep it current as surfaces
      appear, resize and leave. Returns a function that turns it off.
-     - lite: aligns the frozen atmosphere (freeze).
-     - full: the specular highlight on every Resin control, and in Chromium the
-       Liquid Glass lens on every Resin surface. A no-op under reduced
-       transparency or forced colours.
-     - baseline: nothing. */
-  function enhance(scope) {
+     - lite: aligns the frozen atmosphere (freeze). Never bends.
+     - baseline / full: bends live Resin and Frost surfaces in Chromium when on
+       screen (+200px). full adds chromatic dispersion and pointer-tracking
+       specular highlight. A no-op under opaque, reduced transparency, or
+       forced colours. */
+  function enhance(scope, options) {
     /* Both runtimes watch layout; an environment without the observers (a
        test DOM, an old engine) keeps the tier's CSS and skips the runtime. */
     if (!scope || typeof window === 'undefined' || typeof ResizeObserver === 'undefined' || typeof MutationObserver === 'undefined') return () => {};
-    const tierOf = () => (scope.closest(`[${ATTRIBUTE}]`) || scope).getAttribute(ATTRIBUTE);
-    if (tierOf() === 'lite') return freeze(scope);
-    if (tierOf() !== 'full') return () => {};
+    const tierOf = () => (scope.closest(`[${ATTRIBUTE}]`) || scope).getAttribute(ATTRIBUTE) || 'baseline';
+    const tier = tierOf();
+    if (tier === 'lite') return freeze(scope);
+    if (tier !== 'baseline' && tier !== 'full') return () => {};
+    if (scope.closest && scope.closest('[data-effects=opaque]')) return () => {};
     if (window.matchMedia && window.matchMedia('(prefers-reduced-transparency: reduce), (forced-colors: active)').matches) return () => {};
-    const lensing = lensSupported();
-    const stopSpecular = trackSpecular(scope);
 
-    const seen = new Set();
-    const resize = new ResizeObserver((entries) => {
-      if (lensing) for (const e of entries) if (e.target.isConnected) lens(e.target);
-    });
-    const consider = (el) => {
-      if (seen.has(el) || !el.matches(RESIN)) return;
-      if (lensing ? lens(el) : light(el)) { seen.add(el); if (lensing) resize.observe(el); }
+    const opts = options || {};
+    const isFull = tier === 'full';
+    const useDispersion = isFull && opts.dispersion !== false;
+    const useSpecular = isFull && opts.specular !== false;
+    const bending = bendSupported();
+    const stopSpecular = useSpecular ? trackSpecular(scope) : () => {};
+
+    const tracked = new Set();
+    const active = new Set();
+    const dialogs = new Set();
+    const nearViewport = (el) => {
+      const b = el.getBoundingClientRect();
+      const vw = window.innerWidth || 1440; const vh = window.innerHeight || 900;
+      return b.bottom >= -200 && b.top <= vh + 200 && b.right >= -200 && b.left <= vw + 200;
     };
+
+    const activate = (el) => {
+      if (bending) {
+        if (bend(el, useDispersion)) { active.add(el); resize.observe(el); }
+      }
+      if (useSpecular) light(el);
+    };
+
+    const deactivate = (el) => {
+      if (active.delete(el)) resize.unobserve(el);
+      unbend(el);
+    };
+
+    const resize = new ResizeObserver((entries) => {
+      if (!bending) return;
+      for (const e of entries) {
+        if (!e.target.isConnected || !active.has(e.target)) continue;
+        bend(e.target, useDispersion);
+      }
+    });
+
+    const io = typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.target.isConnected) continue;
+          if (e.isIntersecting) activate(e.target);
+          else deactivate(e.target);
+        }
+      }, { rootMargin: '200px' })
+      : null;
+
+    const considerDialog = (el) => {
+      if (!bending || !el.matches || !el.matches('dialog.pr-dialog')) return;
+      dialogs.add(el);
+      if (el.hasAttribute('open')) bendDialog(el, useDispersion);
+      else unbendDialog(el);
+    };
+
+    const consider = (el) => {
+      considerDialog(el);
+      if (tracked.has(el) || !el.matches(BEND_SURFACES)) return;
+      if (el.closest && el.closest('[data-effects=opaque]')) return;
+      if (!hasLiveBackdrop(el)) return;
+      tracked.add(el);
+      if (io) {
+        io.observe(el);
+        if (nearViewport(el)) activate(el);
+      } else {
+        activate(el);
+      }
+    };
+
     const sweep = (root) => {
-      if (root.nodeType !== 1) return;
+      if (!root || root.nodeType !== 1) return;
       consider(root);
-      for (const el of root.querySelectorAll(RESIN)) consider(el);
+      for (const el of root.querySelectorAll(BEND_SURFACES)) consider(el);
+      for (const d of root.querySelectorAll('dialog.pr-dialog')) considerDialog(d);
     };
     sweep(scope);
+
+    const onWindowResize = () => {
+      if (!bending) return;
+      for (const d of dialogs) {
+        if (!d.isConnected) { dialogs.delete(d); continue; }
+        if (d.hasAttribute('open')) bendDialog(d, useDispersion);
+      }
+    };
+    if (bending) window.addEventListener('resize', onWindowResize, { passive: true });
+
+    const refreshAll = () => {
+      for (const el of [...active]) bend(el, useDispersion);
+      for (const el of [...tracked]) {
+        if (!active.has(el) && el.matches(OVERLAY_SURFACES) && hasLiveBackdrop(el) && (!io || nearViewport(el))) activate(el);
+      }
+      for (const el of scope.querySelectorAll(OVERLAY_SURFACES)) consider(el);
+      for (const d of dialogs) if (d.isConnected) bendDialog(d, useDispersion);
+    };
+
     const mutations = new MutationObserver((records) => {
+      let overlayChanged = false;
       for (const r of records) {
+        if (r.type === 'attributes') {
+          if (r.attributeName === 'open' && r.target instanceof Element && r.target.matches('dialog.pr-dialog')) {
+            considerDialog(r.target);
+            consider(r.target);
+            continue;
+          }
+          if (r.attributeName === 'data-prismata-overlay') { overlayChanged = true; continue; }
+          for (const el of [...tracked]) {
+            if (el.closest && el.closest('[data-effects=opaque]')) unenhance(el);
+          }
+          for (const d of dialogs) {
+            if (d.closest && d.closest('[data-effects=opaque]')) unbendDialog(d);
+          }
+          continue;
+        }
         for (const n of r.addedNodes) sweep(n);
         for (const n of r.removedNodes) {
           if (n.nodeType !== 1) continue;
-          for (const el of [n, ...n.querySelectorAll('[data-pr-light]')]) if (seen.delete(el)) resize.unobserve(el);
+          for (const d of [n, ...n.querySelectorAll('dialog.pr-dialog')]) {
+            dialogs.delete(d);
+            unbendDialog(d);
+          }
+          for (const el of [n, ...n.querySelectorAll('[data-pr-bend], [data-pr-light]')]) {
+            tracked.delete(el);
+            active.delete(el);
+            if (io) io.unobserve(el);
+            resize.unobserve(el);
+          }
         }
       }
+      if (overlayChanged && bending) refreshAll();
     });
-    mutations.observe(scope, { childList: true, subtree: true });
+    mutations.observe(scope, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-effects', 'open', 'data-prismata-overlay'] });
+    if (document.documentElement !== scope) {
+      mutations.observe(document.documentElement, { attributes: true, attributeFilter: ['data-effects', 'data-prismata-overlay'] });
+    }
+
     return () => {
-      stopSpecular(); mutations.disconnect(); resize.disconnect();
-      for (const el of seen) unlens(el);
-      seen.clear();
+      if (bending) window.removeEventListener('resize', onWindowResize);
+      stopSpecular();
+      mutations.disconnect();
+      if (io) io.disconnect();
+      resize.disconnect();
+      for (const el of tracked) unenhance(el);
+      for (const d of dialogs) unbendDialog(d);
+      tracked.clear();
+      active.clear();
+      dialogs.clear();
     };
   }
 
@@ -561,6 +971,6 @@
     resolveFidelity, ruleMatches, matchesValue,
     collectSignals, collectSignalsSync,
     applyFidelity, allowsShaders,
-    lensMap, lensSupported, enhance, LENS,
+    bendSupported, enhance, BEND, bendAt, bendMap,
   };
 });

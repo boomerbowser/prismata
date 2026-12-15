@@ -226,8 +226,8 @@ function overlayStyle(p, m, O, w, h) {
   if (O.opacity) st.opacity = O.opacity;
   return st;
 }
-// Mirage is the overlay material: a set of options, each built from another material (R-17).
-// The default option, by the record (Resin Mirage until Meridian renames it).
+// Mirage is the overlay family: five overlays, each built from another material (R-17, R-61).
+// The default overlay, by the record (Glimmer, built from Resin).
 function defaultOverlay() { return SEED.explorations.overlays.find((O) => O.base === SEED.overlays.picking.default); }
 
 let LS = {};
@@ -400,7 +400,7 @@ function pageMaterials(doc, page) {
   LOG.steps.push('material symbols ' + row * MATS.length);
 }
 
-// One study per palette x mode: the five materials, then Mirage’s default option, over Plastic and content.
+// One study per palette x mode: the five materials, then the default overlay, over Plastic and content.
 function pageStudies(doc, page) {
   page.name = 'Material studies';
   const W = 1360, H = 460;
@@ -433,7 +433,7 @@ function pageStudies(doc, page) {
         text(f, labels[mat], 'Type/' + cap(m) + '/label', new Rectangle(x + 16, y + h / 2 - 11, w - 32, 22), { align: 'center', color: col(p, m, 'text').sketch });
       }
     });
-    text(f, cap(p) + ' · ' + m + ' — Plastic → Frost → Resin, Haze and Stone on Resin, ' + defaultOverlay().name + ' (Mirage’s default) over the scene', 'Type/' + cap(m) + '/caption', new Rectangle(40, 40, W - 80, 20), { color: col(p, m, 'text').sketch });
+    text(f, cap(p) + ' · ' + m + ' — Plastic → Frost → Resin, Haze and Stone on Resin, ' + defaultOverlay().name + ' (the default overlay) over the scene', 'Type/' + cap(m) + '/caption', new Rectangle(40, 40, W - 80, 20), { color: col(p, m, 'text').sketch });
   }));
 }
 
@@ -1150,7 +1150,7 @@ function dialogPlate(parent, p, m, x, y, w, h) {
   return g;
 }
 function overlayLayer(f, p, m, O, W, H) { return overlayPlate(f, p, m, O, 0, 0, W, H); }
-// One Mirage option on its own rectangle, styled from its shared style.
+// One overlay on its own rectangle, styled from its shared style.
 function overlayPlate(parent, p, m, O, x, y, w, h) {
   const T = SEED.palettes[p][m];
   const g = new Group({ name: 'Overlay / ' + O.name, parent });
@@ -1158,6 +1158,18 @@ function overlayPlate(parent, p, m, O, x, y, w, h) {
   if (O.base === 'plastic') sh.style.fills = plasticFills(p, m, w, h); // size-dependent: restated per shape
   if (O.grain) grainLayer(g, new Rectangle(x, y, w, h), 0, T.materials.frost.grain);
   return g;
+}
+// Accessible overlay colour (R-60, 24A): the overlay's dim and fill composited over the palette's canvas.
+function ownColour(p, m, O) {
+  let c = col(p, m, 'canvas').rgb.slice();
+  const over = (r, a) => { c = c.map((v, i) => v * (1 - a) + r[i] * a); };
+  if (O.dim) { const d = col(p, m, 'mirage-fill'); over(d.rgb, d.alpha * O.dim); }
+  if (O.fill) { const f = col(p, m, O.fill); over(f.rgb, f.alpha); }
+  return c;
+}
+function noBlurDialog(g, p, m, x, y, w, h) {
+  const s = new ShapePath({ name: 'Dialog, opaque', parent: g, frame: new Rectangle(x, y, w, h), style: { fills: Array.of(solid(colourRef(p, m, 'surface'))), borders: Array.of({ color: colourRef(p, m, 'outline'), thickness: 1, position: 'Inside', fillType: 'Color' }), shadows: shadowStyle(SEED.palettes[p][m].elevation.float.filter((l) => !l.inner)).shadows } });
+  rounded(s, SEED.shape.frostRadius); return s;
 }
 function pageOverlays(doc, page) {
   page.name = 'Overlays';
@@ -1182,7 +1194,27 @@ function pageOverlays(doc, page) {
     framedElement(f, BL.frame, BL.content, p, m, nx, H - 60, nw, 44, O.name, col(p, m, 'text').sketch, 'Type/' + cap(m) + '/');
   }));
   LOG.steps.push('overlays ' + list.length * 2);
-  overlayPickingBoards(page, p, Math.ceil(list.length / 3) * (H + 120));
+  const pickH = overlayPickingBoards(page, p, Math.ceil(list.length / 3) * (H + 120));
+  const yAcc = Math.ceil(list.length / 3) * (H + 120) + pickH + 120;
+  const accOp = SEED.overlays.accessible.opacity;
+  MODES.forEach((m, mi) => list.forEach((O, i) => {
+    const f = frame(page, 'Overlay / ' + O.name + ' / accessible / ' + cap(p) + ' / ' + cap(m), (i % 3) * (W + 60) + mi * 3 * (W + 60) + mi * 120, yAcc + Math.floor(i / 3) * (H + 120), W, H);
+    appScene(f, p, m, W, H);
+    const sh = new ShapePath({ name: O.name + ' without blur', parent: f, frame: new Rectangle(0, 0, W, H), style: { borders: [] } });
+    if (O.base === 'plastic') { sh.style.fills = plasticFills(p, m, W, H); sh.style.opacity = accOp; }
+    else sh.style.fills = Array.of(solid(hexA(ownColour(p, m, O), accOp)));
+    const dw = 330, dh = 190, dx = (W - dw) / 2, dy = (H - dh) / 2;
+    noBlurDialog(f, p, m, dx, dy, dw, dh);
+    text(f, 'Discard changes?', 'Type/' + cap(m) + '/heading', new Rectangle(dx + 34, dy + 32, dw - 68, 30), { name: 'Dialog title' });
+    text(f, 'Your edits to this report will be lost.', 'Type/' + cap(m) + '/body', new Rectangle(dx + 34, dy + 70, dw - 68, 26), { name: 'Dialog body', color: col(p, m, 'muted').sketch });
+    button(f, p, m, 'quiet', 'default', dx + 34, dy + dh - 76, 'Keep editing');
+    button(f, p, m, 'primary', 'default', dx + 192, dy + dh - 76, 'Discard');
+    const BL = SEED.hierarchy.boardLabels, lbl = O.name + ' · accessible', nt = text(f, lbl, 'Type/' + cap(m) + '/label', new Rectangle(0, 0, 300, 21), { name: 'measure' });
+    nt.fixedWidth = false; nt.adjustToFit();
+    const nw = Math.ceil(nt.frame.width) + 44, nx = W - nw - 16; nt.remove();
+    framedElement(f, BL.frame, BL.content, p, m, nx, H - 60, nw, 44, lbl, col(p, m, 'text').sketch, 'Type/' + cap(m) + '/');
+  }));
+  LOG.steps.push('overlays accessible ' + list.length * 2);
 }
 // Choosing an overlay (open question 2; record.overlayPicking, a proposal). Three options
 // across, three moments down, each cell the app scene at a smaller size. Each cell is
@@ -1233,7 +1265,7 @@ function overlayPickingBoards(page, p, y0) {
     const T = 'Type/' + cap(m) + '/', ink = col(p, m, 'text').sketch, muted = col(p, m, 'muted').sketch;
     const chosen = SEED.overlays.picking && SEED.overlays.picking.option;
     const namesConfirmed = !/for confirmation/.test(SEED.overlays.namesStatus || '');
-    text(f, (chosen ? 'Ruled (R-14): the product picks a default overlay, and one use may change it. ' : '') + 'Choosing an overlay: ' + OP.question + ' The same three moments under three ways of choosing' + (chosen ? '; the overlays in each cell are proposals.' : ' (our proposal, not ruled).') + ' Mirage is now a set of overlays, each built from one material; core’s darkened Mirage is scrapped (R-17). Its default, until a product picks its own, is ' + OP.defaultOverlay.name + ' (R-17).' + (namesConfirmed ? '' : ' The option names are our proposal, for Meridian to confirm.') + (SEED.overlays.picking.frostPanelsOnReverie ? ' A Frost panel, such as this drawer, never sits on ' + SEED.explorations.overlays.find((O) => O.base === 'frost').name + ' (built from Frost); where a product picks it, its Frost panels get ' + OP.defaultOverlay.name + ' (R-21).' : ' Under the first two options a product could pick ' + SEED.explorations.overlays.find((O) => O.base === 'frost').name + ' (built from Frost), which would put the drawer’s Frost panel on Frost: not drawn yet.') + ' How it is spelled in code (a property, a class, a token) is for the team’s plan.', T + 'caption', new Rectangle(32, 24, W - 64, 60), { color: ink });
+    text(f, (chosen ? 'Ruled (R-14): the product picks a default overlay, and one use may change it. ' : '') + 'Choosing an overlay: ' + OP.question + ' The same three moments under three ways of choosing' + (chosen ? '; the overlays in each cell are proposals.' : ' (our proposal, not ruled).') + ' Mirage is the overlay family, each built from one material; core’s darkened overlay is scrapped (R-17). The default overlay, until a product picks its own, is ' + OP.defaultOverlay.name + ' (R-17).' + (namesConfirmed ? '' : ' The option names are our proposal, for Meridian to confirm.') + (SEED.overlays.picking.frostPanelsOnReverie ? ' A Frost panel, such as this drawer, never sits on ' + SEED.explorations.overlays.find((O) => O.base === 'frost').name + ' (built from Frost); where a product picks it, its Frost panels get ' + OP.defaultOverlay.name + ' (R-21).' : ' Under the first two options a product could pick ' + SEED.explorations.overlays.find((O) => O.base === 'frost').name + ' (built from Frost), which would put the drawer’s Frost panel on Frost: not drawn yet.') + ' How it is spelled in code is settled as overlay (R-61).', T + 'caption', new Rectangle(32, 24, W - 64, 60), { color: ink });
     OP.options.forEach((o, oi) => {
       const x = X0 + oi * (CW + GX);
       const head = !chosen ? o.label : o.id === chosen ? 'Ruled (R-14): ' + o.label : o.label + ' (not chosen)';
@@ -2225,7 +2257,7 @@ function motionBoardsControlsForms(page, p, x0) {
 
 // ------------------------------------------------------------ batch 3: navigation, overlays, feedback
 // Every component in every state core names, drawn from its state's family (R-28, with the
-// batch 3 calls B3-1). Overlays use the record's default Mirage option (R-17); a Frost panel
+// batch 3 calls B3-1). Overlays use the record's default overlay (R-17); a Frost panel
 // never sits on Reverie (R-21). Haze and Stone are framed (R-9, R-10): a Frost panel's
 // reading fill is raised Haze, and controls sit on the Frost or Resin, never on Haze.
 // Sizes from core's tokens and geometry lines (record.batch3.geometry). Labels are layout text.
@@ -2395,7 +2427,7 @@ function stepperCell(g, id, st, fam, p, m, x, y) {
   });
 }
 function burgerCell(g, id, st, fam, p, m, x, y) { ctl(g, p, m, 'neutral', btnState(fam), x, y, null, { h: G3().target, w: G3().target, icon: st === 'open' ? GLYPH.close : GLYPH.bars, iconSize: 18, name: 'Part / shell' }); }
-// Command palette: a Resin dialog over the product's Mirage option, a dipped search well,
+// Command palette: a Resin dialog over the product's overlay, a dipped search well,
 // result rows on the Resin (the highlighted one raised Haze).
 function paletteCell(g, id, st, fam, p, m, x, y) {
   if (st === 'closed') { sceneBox(g, p, m, x, y, null, {}); return; }
@@ -3639,7 +3671,7 @@ const UTIL_DRAW = {
 // ---- pages
 const B3_CATS = Array.of(
   { key: 'navigation', title: 'Navigation', draw: NAV_DRAW, h: NAV_H, caption: 'Navigation (batch 3). An entry has no material at rest; hover is a raised Resin pill and the current entry dips with the primary tint (R-31). Strips keep one Resin plane. Tree view and table of contents hold their Haze in a Resin panel (R-9, R-10).' },
-  { key: 'overlays', title: 'Overlay components', draw: OVL_DRAW, h: OVL_H, caption: 'Overlays (batch 3). Each acts on a small scene. Dialogs are Resin over the product’s Mirage option (Glimmer by default, R-17, R-26); transient panels are Frost with a raised Haze reading fill (R-9); controls sit on the Frost or Resin, never on Haze.' },
+  { key: 'overlays', title: 'Overlay components', draw: OVL_DRAW, h: OVL_H, caption: 'Overlays (batch 3). Each acts on a small scene. Dialogs are Resin over the product’s overlay (Glimmer by default, R-17, R-26); transient panels are Frost with a raised Haze reading fill (R-9); controls sit on the Frost or Resin, never on Haze.' },
   { key: 'feedback', title: 'Feedback', draw: FBK_DRAW, h: FBK_H, caption: 'Feedback and status (batch 3). Static messages are a Frost frame holding raised Haze, with the signal pair (R-30) on the symbol well only. Progress tracks are dipped grooves in core’s colours; an indeterminate bar or ring is drawn as its still frame (R-12, R-13).' });
 // Batch 4 (20A): drawn straight through on the seventh batch's answer; nothing here is approved until batch 8.
 // ---- batch 5: charts, media, commerce (20A)
@@ -3857,7 +3889,7 @@ function networkCell(g, id, st, fam, p, m, x, y) {
 const CHART_DRAW = { 'chart-surface': chartSurfaceCell, 'bar-chart': barCell, 'line-chart': lineCell, 'area-chart': lineCell, 'pie-chart': pieCell, 'donut-chart': pieCell, 'scatter-chart': scatterCell, 'radar-chart': radarCell, 'spark-line': sparkCell, gauge: gaugeCell, heatmap: heatmapCell, 'funnel-chart': funnelCell, 'chart-legend': legendCell, 'chart-tooltip': chartTooltipCell, 'calendar-heatmap': heatmapCell, treemap: treemapCell, sankey: sankeyCell, 'candlestick-chart': candleCell, 'waterfall-chart': waterfallCell, 'bullet-chart': bulletCell, 'box-plot': boxPlotCell, histogram: histogramCell, 'geo-map': geoCell, 'network-graph': networkCell };
 // ---- batch 5: media. The stage keeps the content radius; the transport is a Resin pill over it with
 // Haze behind the time readouts; caption cues sit on Stone; the settings menu is Frost; gallery and
-// lightbox viewers sit on the Mirage scrim.
+// lightbox viewers sit on the overlay scrim.
 function playGlyph(g, x, y, s, ink) { return poly(g, 'Glyph / play', Array.of(Array.of(x + s * 0.18, y + s * 0.14), Array.of(x + s * 0.86, y + s * 0.5), Array.of(x + s * 0.18, y + s * 0.86)), { fills: Array.of(solid(ink.sketch)), borders: [] }); }
 function pauseGlyph(g, x, y, s, ink) { const G = new Group({ name: 'Glyph / pause', parent: g }); bar(G, 'Bar', x + s * 0.2, y + s * 0.12, s * 0.2, s * 0.76, ink); bar(G, 'Bar', x + s * 0.6, y + s * 0.12, s * 0.2, s * 0.76, ink); G.adjustToFit(); return G; }
 function replayGlyph(g, p, m, x, y, s, ink) { const G = new Group({ name: 'Glyph / replay', parent: g }); ovalS(G, 'Arc', x + 2, y + 2, s - 4, s - 4, { fills: [], borders: Array.of({ color: ink.sketch, thickness: 2, position: 'Center', fillType: 'Color' }) }); poly(G, 'Head', Array.of(Array.of(x + s * 0.5, y - 1), Array.of(x + s * 0.72, y + 3), Array.of(x + s * 0.5, y + 7)), { fills: Array.of(solid(ink.sketch)), borders: [] }); G.adjustToFit(); return G; }
@@ -4605,7 +4637,7 @@ function pageSurfaces(doc, page) {
 const B5_TAIL = 'Every state core names, drawn from its family (R-28). Batch 5 is drawn straight through on the seventh batch’s answer (20A): the calls no ruling settles are listed in the ledger for your word at batch 8. A movement is drawn settled.';
 const B5_CATS = Array.of(
   { key: 'charts', title: 'Charts', draw: CHART_DRAW, h: {}, tail: B5_TAIL, caption: 'Charts (batch 5). Every chart draws into the chart surface: a Resin frame (charts answer hover and focus) holding the Haze plot 16 in, labels 24 and 16 from its edges. Data marks take the chart series colours; a hovered datum takes hover’s face (convex), a focused one the focus ring; empty says so inside the plot; loading draws bones. The legend is Haze pills in a Resin frame; the tooltip is Frost.' },
-  { key: 'media', title: 'Media', draw: MEDIA_DRAW, h: {}, tail: B5_TAIL, caption: 'Media (batch 5). The stage keeps the content radius; the transport is a Resin pill holding 44 controls 18 in (core: 58 tall around 48; grown to the floors, 10A), with a compact Haze pill behind the time. Playing dips the play control; paused and ended dim the stage (quiet); buffering holds a ring. Captions sit on Stone; settings open a Frost menu; the gallery and lightbox viewers sit on the Mirage scrim.' },
+  { key: 'media', title: 'Media', draw: MEDIA_DRAW, h: {}, tail: B5_TAIL, caption: 'Media (batch 5). The stage keeps the content radius; the transport is a Resin pill holding 44 controls 18 in (core: 58 tall around 48; grown to the floors, 10A), with a compact Haze pill behind the time. Playing dips the play control; paused and ended dim the stage (quiet); buffering holds a ring. Captions sit on Stone; settings open a Frost menu; the gallery and lightbox viewers sit on the overlay scrim.' },
   { key: 'commerce', title: 'Commerce', draw: COMMERCE_DRAW, h: {}, cw: 460, tail: B5_TAIL, caption: 'Commerce (batch 5). Content fills are Haze in a frame: Resin where the part answers, Frost where it only shows (R-9, R-10). Options are Haze pills or cards that dip when chosen, with the R-31 tint; wells dip at rest (9A); signals carry their ink with a glyph (R-30). Checkout steps complete is drawn twice (21A): today’s, and the raised drawing beside it.' });
 const B6_TAIL = 'Every state core names, drawn from its family (R-28). Batch 6 is drawn straight through on the seventh batch’s answer (20A): the calls no ruling settles are listed in the ledger for your word at batch 8. A movement is drawn settled.';
 const B6_CATS = Array.of(
@@ -5376,7 +5408,7 @@ function atmBoard(page, name, bp, m, levels, x, y, title) {
   });
   const rx = 32 + levels.length * CW, rules = Array.of(
     'The setting: ' + R.setting.min + ' to ' + R.setting.max + ', default ' + R.setting.default + '. Core’s value is the level × 0.9 (core runs ' + R.setting.core.min + ' to ' + R.setting.core.max + ').',
-    'Plastic’s three glows, and Mirage’s Sky painted from them: alpha × level, as core.',
+    'Plastic’s three glows, and the Sky overlay painted from them: alpha × level, as core.',
     'The light and shade on the controls: alpha and lightness kept; hue (OKLab chroma) × level, never under ' + Math.round(R.floor * 100) + '%. The edge keeps its depth.',
     'Fixed at every level: text, inks, primary, the selected tint, signals, focus, outline and edge, charts, material fills and the dialog’s rim.',
     'Departures from core: ' + R.departures.join('; ') + '.');

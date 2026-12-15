@@ -24,7 +24,7 @@ so 50 is core's 45% and 15 is core's 13.5%.
 
 | Kind | Roles | At level L (t = L / 100) |
 |---|---|---|
-| Backdrop | `atmosphere-one`, `atmosphere-two`, `atmosphere-glow` (Plastic's glows, and Mirage's Sky, painted from them) | alpha × t; the colour is unchanged (as core) |
+| Backdrop | `atmosphere-one`, `atmosphere-two`, `atmosphere-glow` (Plastic's glows, and the Sky overlay in the Mirage family, painted from them) | alpha × t; the colour is unchanged (as core) |
 | Light | `decorative`, `companion`, `glow`, `control-color`, `control-light` | alpha and OKLab L kept; OKLab a and b × max(t, ½) |
 | Shade | `shadow-contact`, and every layer of every elevation level **but focus** | as light |
 | Fixed | every other role (text and inks, primary, `primary-soft` the selected tint, signals, focus and the focus elevation, outline and edge, charts, material fills, `rim` and R-53's dialog rim) | unchanged at every level |

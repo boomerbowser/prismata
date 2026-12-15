@@ -48,8 +48,12 @@ const MODE_ROLES = {
 const MATERIAL_ROLES = {
   acrylicBlur: ['frost.diffusion', 'dimension', 'Frost backdrop diffusion'],
   acrylicSaturation: ['frost.saturation', 'number', 'Frost backdrop saturation, percent'],
+  frostDistortion: ['frost.distortion', 'number', 'Frost glass distortion'],
+  frostDepth: ['frost.depth', 'number', 'Frost glass depth'],
   glassBlur: ['resin.diffusion', 'dimension', 'Resin backdrop diffusion'],
   glassSaturation: ['resin.saturation', 'number', 'Resin backdrop saturation, percent'],
+  resinDistortion: ['resin.distortion', 'number', 'Resin glass distortion'],
+  resinDepth: ['resin.depth', 'number', 'Resin glass depth'],
   glassOpacity: ['resin.fill', 'number', 'Resin fill opacity, fixed by the material contract'],
   grainOpacity: ['frost.grain', 'number', 'Frost grain opacity'],
   labelVeil: ['stone.fill.light', 'number', 'Stone label backing, light mode'],
@@ -57,12 +61,8 @@ const MATERIAL_ROLES = {
   contentOpacity: ['haze.fill', 'number', 'Haze content fill opacity'],
   contentFeather: ['haze.feather', 'dimension', 'Haze feathered perimeter'],
   stoneFeather: ['stone.feather', 'dimension', 'Stone feathered perimeter'],
-  mirageColor: ['mirage.colour', 'color', 'Mirage scrim colour'],
-  mirageOpacity: ['mirage.opacity', 'number', 'Mirage scrim opacity'],
-  mirageBlur: ['mirage.diffusion', 'dimension', 'Mirage chromatic diffusion'],
-  mirageSaturation: ['mirage.saturation', 'number', 'Mirage saturation, percent'],
-  mirageBrightness: ['mirage.brightness', 'number', 'Mirage brightness, percent'],
-  mirageFallbackOpacity: ['mirage.fallback', 'number', 'Mirage opacity without backdrop filtering'],
+  mirageColor: ['mirage.colour', 'color', 'Overlay dim colour for the Mirage family (half dims Glimmer)'],
+  mirageOpacity: ['mirage.opacity', 'number', 'Overlay dim opacity for the Mirage family (half dims Glimmer)'],
 };
 
 const leaf = ($type, $value, $description) =>
@@ -128,6 +128,9 @@ function migrate() {
   for (const [mode, value] of Object.entries(m.micaInactive)) {
     set(out.primitive, `material.plasticInactive.${mode}`, leaf('color', value));
   }
+  for (const [mode, value] of Object.entries(m.glassBrightness)) {
+    set(out.primitive, `material.glassBrightness.${mode}`, leaf('number', value));
+  }
 
   const mo = flat.motion;
   for (const key of ['press', 'state', 'spatial', 'exit', 'material', 'liquid', 'flow', 'departure', 'maxDuration']) {
@@ -151,6 +154,10 @@ function migrate() {
     leaf('color', '{primitive.material.plasticInactive.light}', 'Plastic neutral fallback, inactive window'));
   set(out.semantic, 'material.plastic.inactive.dark',
     leaf('color', '{primitive.material.plasticInactive.dark}', 'Plastic neutral fallback, inactive window'));
+  set(out.semantic, 'material.glassBrightness.light',
+    leaf('number', '{primitive.material.glassBrightness.light}', 'Glass brightness in light mode; Sketch adds (value - 1) / 2 to each channel'));
+  set(out.semantic, 'material.glassBrightness.dark',
+    leaf('number', '{primitive.material.glassBrightness.dark}', 'Glass brightness in dark mode; Sketch adds (value - 1) / 2 to each channel'));
 
   /* semantic: feedback pairs, independent of any brand palette */
   for (const [mode, statuses] of Object.entries(flat.status)) {
@@ -404,7 +411,7 @@ function buildFlat(tokens) {
   const meta = tokens.$meta;
   const flat = { version: meta.version, name: meta.system, basis: meta.basis, default: {} };
 
-  for (const key of ['palette', 'mode']) flat.default[key] = tokens.semantic.default[key].$value;
+  for (const key of ['palette', 'mode', 'overlay']) flat.default[key] = tokens.semantic.default[key].$value;
   for (const key of ['atmosphere', 'translucency', 'elevation', 'radius']) {
     flat.default[key] = tokens.semantic.range[key].$value;
   }
@@ -453,6 +460,18 @@ function buildFlat(tokens) {
     light: p.material.plasticInactive.light.$value,
     dark: p.material.plasticInactive.dark.$value,
   };
+  flat.material.glassBrightness = {
+    light: p.material.glassBrightness.light.$value,
+    dark: p.material.glassBrightness.dark.$value,
+  };
+  const projectGroup = (node) => Object.fromEntries(
+    Object.entries(node)
+      .filter(([key]) => !key.startsWith('$'))
+      .map(([key, child]) => [
+        key,
+        '$value' in child ? deref(tokens, child.$value) : projectGroup(child),
+      ]));
+  flat.overlay = projectGroup(tokens.semantic.overlay);
 
   flat.elevation = {};
   for (const [level, modes] of Object.entries(p.elevation)) {

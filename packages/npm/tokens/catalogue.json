@@ -35,14 +35,15 @@
         "Haze"
       ],
       "class": ".pr-haze",
-      "use": "Anything read: cards, rows, panels, wells, forms, messages, decisions. 80% fill, 1.95px feather on an isolated paint layer, crisp foreground. `.pr-well` is the same recipe recessed into a Frost or Resin frame. `.pr-haze.overlay` is the recessed overlay: a transient overlay opened inside a pane that is already lifted, drawn as a flat Haze fill with the `--pr-edge` rim and the content shadow, so it can be told from the pane it sits in. `.inset` is a reading card with no border box, its fill inset by `--pr-haze-inset` and no shadow under it: an alert, a result, a product card. `.flush` is the same card filled to its own edge: a thumbnail, a slide, a chart node. `.flat` is the fill on the element itself, with no feather and no layer: a list or accordion row. `.flat.sunken` falls back to the alternate surface instead of the surface: a placeholder. `.raised` gives the fill the float shadow: a command palette (2.7.0).",
+      "use": "Anything read: cards, rows, panels, wells, forms, messages, decisions. 80% fill, 1.95px feather on an isolated paint layer, crisp foreground. `.pr-well` is the same recipe recessed into a Frost or Resin frame. `.pr-haze.overlay` is the recessed overlay: a transient overlay opened inside a pane that is already lifted, drawn as a flat Haze fill with the `--pr-edge` rim and the content shadow, so it can be told from the pane it sits in. `.inset` is a reading card with no border box, its fill inset by `--pr-haze-inset` and no shadow under it: an alert, a result, a product card. `.flush` is the same card filled to its own edge: a thumbnail, a slide, a chart node. `.flat` is the fill on the element itself, with no feather and no layer: a list or accordion row. `.flat.sunken` falls back to the alternate surface instead of the surface: a placeholder. `.raised` gives raised elevation; `.dipped` sinks inward with inner layers only.",
       "also": [
         ".pr-haze.overlay",
         ".pr-haze.inset",
         ".pr-haze.flush",
         ".pr-haze.flat",
         ".pr-haze.flat.sunken",
-        ".pr-haze.raised"
+        ".pr-haze.raised",
+        ".pr-haze.dipped"
       ]
     },
     {
@@ -52,7 +53,7 @@
         "Resin"
       ],
       "class": ".pr-resin",
-      "use": "One floating Resin plane with no reading fill of its own, pill-shaped unless it is a panel: a player's transport bar, a pinned element, a Resin handle over imagery or between regions. Controls inside it lose their own backdrop filter, because Resin never contains Resin. A plane whose controls are labels to be read holds a Haze fill as well, and is a dock. `.pr-resin.transport` is the media transport: the pill with 4px block and 12px inline padding around its 48px controls (58px tall with its rim), with tabular time readouts, wrapping to a second row in a player narrower than 420px. `.pr-media` is the stage it sits on (the content radius, the letterbox, `--pr-media-aspect` and `--pr-media-fit`), and `.pr-media-bar` is the region inset 12px, or the safe area in full screen, that holds the transport. `.flat` drops the sheen layers, for a plane that is a mark rather than a control: a step or timeline marker. `.divider` is the handle between resizable regions: the Resin fill and blur only, with no rim, shadow or sheen, falling back to the outline colour (2.7.0).",
+      "use": "One floating Resin plane with no reading fill of its own, pill-shaped unless it is a panel: a player's transport bar, a pinned element, a Resin handle over imagery or between regions. Its glass sits on `::before` beside its content so controls inside it keep their own glass (P-35 A), while a nested Resin plane still loses its backdrop filter. A plane whose controls are labels to be read holds a Haze fill as well, and is a dock. `.pr-resin.transport` is the media transport: the pill with 4px block and 12px inline padding around its 48px controls (58px tall with its rim), with tabular time readouts, wrapping to a second row in a player narrower than 420px. `.pr-media` is the stage it sits on (the content radius, the letterbox, `--pr-media-aspect` and `--pr-media-fit`), and `.pr-media-bar` is the region inset 12px, or the safe area in full screen, that holds the transport. `.flat` drops the sheen layers, for a plane that is a mark rather than a control: a step or timeline marker. `.divider` is the handle between resizable regions: the Resin fill and blur only, with no rim, shadow or sheen, falling back to the outline colour (2.7.0).",
       "also": [
         ".pr-resin.transport",
         ".pr-resin.flat",
@@ -124,6 +125,22 @@
       }
     },
     {
+      "id": "frost-haze",
+      "name": "Static frame",
+      "materials": [
+        "Frost",
+        "Haze"
+      ],
+      "class": ".pr-frost-haze",
+      "also": [
+        ".pr-frost-haze.count"
+      ],
+      "use": "Static information displays (non-interactive tags, labels, board plates, counts) framed in Frost with raised Haze 8px inside (R-9, R-10). Same padding as `.pr-resin-haze`, while interactive elements use `.pr-resin-haze`. `.count` sizes it for a 20px circle or compact pill filled to its own edge.",
+      "partial": {
+        ".pr-frost-haze": "Static frame: Frost glass with raised Haze inset `--pr-haze-inset`."
+      }
+    },
+    {
       "id": "stone",
       "name": "Stone label backing",
       "materials": [
@@ -132,6 +149,8 @@
       "class": ".pr-stone",
       "use": "A label over an unknown or moving backdrop: a caption on media, a status bar over a scene. 55% light / 60% dark fill, feathered like Haze, crisp text. `.pr-media-caption` is a caption cue rendered by the library: the Stone backing on a box above the transport, never under it. `.large`, `.larger` and `.solid` are the reader's caption style: a cue 1.25 or 1.5 times the size, and a cue on the opaque surface. `::cue` on a `.pr-media` video is the flat fill for the browser's own renderer, which follows the reader's system caption settings.",
       "also": [
+        ".pr-stone.raised",
+        ".pr-stone.dipped",
         ".pr-media-caption",
         ".pr-media-caption.large",
         ".pr-media-caption.larger",
@@ -139,6 +158,8 @@
       ],
       "partial": {
         ".pr-stone": "Stone backs a label and takes the radius of the element it backs.",
+        ".pr-stone.raised": "Raised Stone: the stone layer gains the raised shadow elevation.",
+        ".pr-stone.dipped": "Dipped Stone: the stone layer sinks inward with inner shadows only.",
         ".pr-media-caption": "A part: the outer element positions the cue, and its inner box (`.pr-media-caption > *`) carries the Stone backing and the radius.",
         ".pr-media-caption.large": "The reader's caption style, larger: `--pr-caption-scale` multiplies the cue's 15px to 28px range on its inner box. Worn with the cue's own recipe.",
         ".pr-media-caption.larger": "The reader's caption style, largest: `--pr-caption-scale` multiplies the cue's 15px to 28px range on its inner box. Worn with the cue's own recipe.",
@@ -146,31 +167,43 @@
       }
     },
     {
-      "id": "mirage",
-      "name": "Mirage scrim",
-      "materials": [
-        "Mirage"
+      "id": "overlay",
+      "name": "Overlay",
+      "materials": [],
+      "class": ".pr-overlay",
+      "also": [
+        ".pr-dialog::backdrop"
       ],
+      "use": "The overlay layer behind a modal, drawer, or scrim. Carries no material of its own; instead renders whichever of the five Mirage-family options (`glimmer` default, `reverie`, `oasis`, `aura`, `sky`) is chosen in `data-prismata-overlay`, falling back to accessible `0.88` over canvas paints under reduced transparency or the opaque setting."
+    },
+    {
+      "id": "mirage",
+      "name": "Overlay (deprecated alias)",
+      "deprecated": true,
+      "aliasOf": "overlay",
+      "materials": [],
       "class": ".pr-mirage",
       "also": [
         ".pr-dialog::backdrop"
       ],
-      "use": "The chromatic diffusion of the real scene behind a modal. Never a content surface; the decision surface above it is Haze. The opaque setting draws it as the flat fallback fill, as reduced transparency does (2.7.0)."
+      "use": "Deprecated alias for `overlay` (`.pr-overlay`). Kept so 3.x markup and consumers reading surface id `mirage` continue to resolve the same overlay recipe."
     },
     {
       "id": "dialog",
       "name": "Dialog",
       "materials": [
-        "Haze",
-        "Mirage"
+        "Resin",
+        "Haze"
       ],
       "class": ".pr-dialog",
-      "use": "A Haze decision surface over a Mirage scrim, with the float shadow. Modality, focus and dismissal are the product's. The surface does not scroll: `.pr-dialog-body`, worn with `.pr-scroll-frost`, scrolls inside it, so the title stays in view and the edge fade does not dissolve the surface. `position: fixed` is for a native `<dialog>`; on any other element the host positions it.",
+      "use": "A Resin frame (panel radius 34px, padding 16px, float shadow, `--pr-dialog-rim`) over the product's overlay, holding a `.pr-dialog-reading` Haze surface (18px radius) with actions on Resin 16px below. Without `.pr-dialog-reading`, the dialog draws one Haze pad 16px inside (`::after`) so 3.x markup stays readable. `.pr-dialog-body`, worn with `.pr-scroll-frost`, scrolls inside `.pr-dialog-reading`. `position: fixed` is for a native `<dialog>`; on any other element the host positions it.",
       "also": [
+        ".pr-dialog-reading",
         ".pr-dialog-body"
       ],
       "partial": {
-        ".pr-dialog-body": "A part: the scrolling body inside the dialog's Haze surface, which carries the material; the body adds the scroll contract."
+        ".pr-dialog-reading": "A part: the Haze reading surface inside the dialog's Resin frame, holding header and scrolling body at 18px radius.",
+        ".pr-dialog-body": "A part: the scrolling body inside `.pr-dialog-reading`, which adds the scroll contract."
       }
     },
     {
@@ -877,7 +910,7 @@
         {
           "id": "command-palette",
           "name": "Command palette",
-          "anatomy": "A Mirage-backed overlay with a search field, grouped results and keyboard hints.",
+          "anatomy": "An overlay from the product's option holding a Resin frame, a Haze reading surface, a dipped search well, raised Haze highlighted rows, and keyboard hints.",
           "states": [
             "closed",
             "open",
@@ -885,13 +918,13 @@
             "empty",
             "loading"
           ],
-          "material": "Mirage scrim, Haze decision surface, Resin field shell",
+          "material": "Product's overlay; Resin frame, Haze reading surface, dipped well search field, raised Haze highlighted row",
           "surface": [
-            "mirage",
+            "overlay",
             "dialog",
             "field"
           ],
-          "geometry": "Content radius; results list inset 8px",
+          "geometry": "Panel radius (34px) and 16px padding on the Resin frame; 18px radius on the Haze reading surface; dipped search well and raised Haze highlighted row",
           "semantics": "Modal dialog with a combobox; aria-activedescendant for the highlighted result",
           "prismata": "Overlay material, result row treatment, keyboard hint styling",
           "product": "The command registry, search, modality, focus containment and focus return",
@@ -4025,9 +4058,9 @@
             "hidden",
             "visible"
           ],
-          "material": "Mirage at region scope",
+          "material": "The product's overlay at region scope",
           "surface": [
-            "mirage"
+            "overlay"
           ],
           "geometry": "Inherits the region's radius",
           "semantics": "Blocked content is inert; focus does not enter it; the reason is announced",
@@ -4133,10 +4166,10 @@
             "active",
             "focus-visible"
           ],
-          "material": "Frost step panel over a Mirage scrim",
+          "material": "Frost step panel over the product's overlay",
           "surface": [
             "frost",
-            "mirage"
+            "overlay"
           ],
           "geometry": "Panel keeps panel radius; the highlight follows the target's own radius.",
           "semantics": "Focus moves to each step; the sequence is escapable and its position is announced.",
@@ -4235,25 +4268,25 @@
         {
           "id": "dialog",
           "name": "Dialog",
-          "anatomy": "A Mirage scrim, a Haze decision surface, a title, body and named actions.",
+          "anatomy": "A Resin frame over the product's overlay, a Haze reading surface holding title and body, and actions on Resin 16px below.",
           "states": [
             "closed",
             "opening",
             "open",
             "closing"
           ],
-          "material": "Mirage scrim; 80% feathered Haze surface above it",
+          "material": "Product's overlay; Resin frame (float shadow, dialog rim) with Haze reading surface inside",
           "surface": [
             "dialog",
-            "mirage"
+            "overlay"
           ],
-          "geometry": "Panel radius (the content radius plus 6px), as .pr-dialog draws it; 12px minimum from content to the feathered edge",
+          "geometry": "Panel radius (34px) and 16px padding on the Resin frame; 18px radius on the Haze reading surface with actions 16px below",
           "semantics": "Real modal semantics with a named dialog, focus containment, Escape, and focus return to the trigger",
           "prismata": "Scrim, surface, entrance and exit motion, elevation",
           "product": "Modality, focus management, the decision itself and its consequences",
           "motion": [
-            "mirage",
-            "mirage-out",
+            "overlay",
+            "overlay-out",
             "dismiss"
           ],
           "parity": [
@@ -4265,16 +4298,16 @@
         {
           "id": "drawer",
           "name": "Drawer",
-          "anatomy": "An edge-anchored panel over a Mirage scrim, with a label and a close control.",
+          "anatomy": "An edge-anchored panel over the product's overlay, with a label and a close control.",
           "states": [
             "closed",
             "open",
             "dragging"
           ],
-          "material": "Mirage scrim and a Frost panel",
+          "material": "The product's overlay and a Frost panel",
           "surface": [
             "frost",
-            "mirage"
+            "overlay"
           ],
           "geometry": "Panel radius on the inner edges only",
           "semantics": "Dialog semantics when modal; a complementary region when not. Modality must be real, not implied.",
@@ -4431,22 +4464,22 @@
         {
           "id": "scrim",
           "name": "Scrim",
-          "anatomy": "The Mirage layer separating an overlay from the scene beneath it.",
+          "anatomy": "The overlay layer separating a modal from the scene beneath it.",
           "states": [
             "hidden",
             "visible"
           ],
-          "material": "Mirage: chromatic diffusion of the real scene beneath",
+          "material": "One of the five overlay options (`glimmer`, `reverie`, `oasis`, `aura`, `sky`)",
           "surface": [
-            "mirage"
+            "overlay"
           ],
           "geometry": "Full viewport, or region-scoped for a local overlay",
           "semantics": "Content beneath is inert; the scrim is not a focus target; clicking it dismisses only when dismissal is safe",
-          "prismata": "The complete Mirage recipe and its reduced-transparency fallback",
+          "prismata": "The five overlay recipes and their accessible fallbacks",
           "product": "Inertness, dismissal policy and stack order",
           "motion": [
-            "mirage",
-            "mirage-out"
+            "overlay",
+            "overlay-out"
           ],
           "parity": [
             "mui:Backdrop",
@@ -6085,10 +6118,10 @@
             "open",
             "focus-visible"
           ],
-          "material": "Thumbnails are Haze; the viewer sits on a Mirage scrim",
+          "material": "Thumbnails are Haze; the viewer sits on the product's overlay",
           "surface": [
             "haze",
-            "mirage"
+            "overlay"
           ],
           "geometry": "Thumbnails keep the content radius; the viewer is full-bleed within the scrim.",
           "semantics": "The viewer is a dialog: focus is contained, Escape closes, and arrows move between items with position announced.",
@@ -6113,9 +6146,9 @@
             "open",
             "focus-visible"
           ],
-          "material": "Mirage scrim; the item sits above it",
+          "material": "The product's overlay; the item sits above it",
           "surface": [
-            "mirage"
+            "overlay"
           ],
           "geometry": "The item keeps its own aspect; the scrim is full-bleed.",
           "semantics": "A dialog. Zoom and pan are keyboard reachable, and closing returns focus to the thumbnail.",
@@ -6306,10 +6339,10 @@
             "zoomed",
             "focus-visible"
           ],
-          "material": "Haze thumbnails; Mirage scrim when enlarged",
+          "material": "Haze thumbnails; the product's overlay when enlarged",
           "surface": [
             "haze",
-            "mirage"
+            "overlay"
           ],
           "geometry": "Thumbnails keep the content radius; the viewer is full-bleed within the scrim.",
           "semantics": "Arrow keys move between items with position announced; zoom is keyboard reachable.",
@@ -7484,10 +7517,10 @@
             "complete",
             "skipped"
           ],
-          "material": "Frost panel over a Mirage scrim",
+          "material": "Frost panel over the product's overlay",
           "surface": [
             "frost",
-            "mirage"
+            "overlay"
           ],
           "geometry": "Panel radius; the highlight follows the target radius.",
           "semantics": "Escapable at every step; progress announced; focus moves with the step.",

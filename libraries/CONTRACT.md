@@ -12,7 +12,7 @@ Derived values (elevation-scaled shadows, rgba composites, scaled motion duratio
 
 ## 2. Implement all six materials with platform-appropriate techniques.
 
-The six materials are Plastic → Frost → Resin, plus Haze, Stone and Mirage. The contract is their qualities, not the CSS recipe numbers: opacity, diffusion, colour transmission, perimeter definition, feathering, elevation and foreground clarity. The CSS recipe is an approximation and does not specify native optics, so a native renderer is not obliged to reach the same result the same way.
+The five core materials are Plastic → Frost → Resin, plus Haze and Stone, with five overlay options in the Mirage family. The contract is their qualities, not the CSS recipe numbers: opacity, diffusion, colour transmission, perimeter definition, feathering, elevation and foreground clarity. The CSS recipe is an approximation and does not specify native optics, so a native renderer is not obliged to reach the same result the same way.
 
 What must survive on every platform: the material order, visibly distinct material behaviour, contextual colour, optical rims, elevation, feathered Haze and Stone paint, and crisp foregrounds. Text, icons, hit areas and focus rings are never blurred.
 
@@ -20,7 +20,7 @@ What must survive on every platform: the material order, visibly distinct materi
 
 A library that cannot wear a CSS selector reads each surface's recipe from `packages/npm/tokens/surface-recipes.json`, exported as `@prismata/core/surface-recipes`. It is generated from `prismata.css` and `surfaces.json` on every build, so it cannot drift from what the web renders. There is one record per surface in `surfaces.json`, in the same order. Every value is written as the stylesheet writes it: a token reference (`var(--pr-resin-fill)`), a literal (`999px`) or an expression (`calc(var(--pr-radius) + 6px)`). Resolve the tokens from your platform's export (`exports/prismata-tokens.swift`, `.kt` or `.ts`), never from the values quoted below, which are the Prism light defaults for illustration.
 
-**The fields a platform draws.** `fill` is the element's own background. `blur` and `saturation` are the arguments of its backdrop filter; when the filter has more functions than those two, the whole of it is in `extras` under `backdrop-filter` (Mirage's brightness is there). `rim` is the border, `shadow` the elevation, `radius` the corner and `padding` the inset. `haze` is a feathered paint layer behind the content: draw `haze.fill` on its own layer, inset by `haze.inset` and blurred by `haze.feather`, and keep text, icons and focus crisp above it. `layers` lists every other painted layer (the Resin sheen, for example). A record with `alternatives` has one recipe per element, for a selector the stylesheet paints differently by element (the checkbox and the radio).
+**The fields a platform draws.** `fill` is the element's own background. `blur` and `saturation` are the arguments of its backdrop filter; when the filter has more functions than those two (such as `glassBrightness`), the whole of it is in `extras` under `backdrop-filter`. `rim` is the border, `shadow` the elevation, `radius` the corner and `padding` the inset. `haze` is a feathered paint layer behind the content: draw `haze.fill` on its own layer, inset by `haze.inset` and blurred by `haze.feather`, and keep text, icons and focus crisp above it. `layers` lists every other painted layer (the Resin sheen, for example). A record with `alternatives` has one recipe per element, for a selector the stylesheet paints differently by element (the checkbox and the radio).
 
 **The four fallbacks a platform must honour.** Each lists only what changes:
 
@@ -42,7 +42,7 @@ A library that cannot wear a CSS selector reads each surface's recipe from `pack
 - **Resin** (`resin`). The same fields as Frost with the Resin tokens: a 20% fill, 6px blur and 165% saturation, the float shadow, and `radius: 999px`, the pill. Its controls lose their own backdrop filter, because Resin never contains Resin.
 - **Haze** (`haze`). `fill: transparent`, `radius: var(--pr-radius)`, and a `haze` layer: `fill: var(--pr-haze-fill)` (80% white), `feather: var(--pr-haze-feather)` (1.95px), inset `0`, radius inherited. Draw the fill on its own feathered layer behind the content. `opaque` and `reducedTransparency` make that layer `var(--pr-surface)` with no feather.
 - **Stone** (`stone`). As Haze, with `var(--pr-stone-fill)` (55% light, 60% dark) on the feathered layer. It sets no radius, and `why` says so: Stone backs a label and takes the radius of what it backs.
-- **Mirage** (`mirage`). `fill: var(--pr-mirage-fill)`, and the full filter in `extras`: `blur(var(--pr-mirage-blur)) saturate(var(--pr-mirage-saturation)) brightness(var(--pr-mirage-brightness))`, 28px, 165% and 88%. It is the scrim behind a modal. `reducedTransparency`, `forcedColors` and `noBackdropFilter` replace it with `var(--pr-mirage-fallback-fill)` and no filter.
+- **Overlays** (`mirage` surface, Mirage family). Five options selected by `data-prismata-overlay`: `glimmer` (default: Resin over half of `--pr-mirage-fill`), `reverie` (Frost grain + `frost-fill`), `oasis` (`haze-fill` at 85%), `aura` (`stone-fill`), and `sky` (Plastic atmosphere over `canvas` at 0.88). Frost panels (`dialog.pr-frost`, `.pr-mirage:has(> .pr-frost)`) fall back from `reverie` to `glimmer`. Under `opaque` and `reducedTransparency`, each resolves to its `--pr-overlay-<name>-accessible` paint (`0.88` over `canvas`, Sky unchanged); `noBackdropFilter` and `lite` switch Glimmer and Reverie to their accessible paints; `forcedColors` paints `Canvas` at `0.88`.
 
 The compositions (`control`, `field`, `dock`, `table` and the rest) are these materials combined, and their records read the same way: the Resin shell's fields on the element, the Haze pad on its `haze` layer.
 
@@ -267,8 +267,7 @@ reading surfaces and dialogs, because Frost is the intermediate surface and its
 scrollbar belongs to the panel the way the panel's own text does. The Resin scrollbar,
 in the palette's primary, is for control planes, menus, popovers and compact or
 horizontal scrollers, because Resin is the floating control plane and a scrollbar there
-is a control. A dialog takes the Frost one, because a dialog is Haze over Mirage, not
-Resin.
+is a control. A dialog takes the Frost one, because a dialog's reading surface (`.pr-dialog-reading`) is Haze inside a Resin frame over an overlay, not Resin controls.
 
 **The thumb is ink, never the material's own surface colour.** A thumb painted in the
 material's surface, which is the literal reading of "the scrollbar belongs to the

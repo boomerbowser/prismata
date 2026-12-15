@@ -2,7 +2,7 @@
 
 [Open the live component studies](../motion.html#component-motion) · [Search all recipes](../motion.html#recipe-library) · [Run browser contracts](../motion-contracts.html)
 
-Prismata ships 60 executable component recipes in nine families, the six material signatures, Mirage withdrawal, a modal dismissal, a measured-layout helper, and the travelling selection pill, which plays `selection-travel` between measured segments. Three of the recipes are continuous indicators of pending work. This is the animation foundation for future component libraries. The demonstration includes real local component behavior, but is not an audited production React, Rust or native component library. No remote operation is represented as implemented.
+Prismata ships 60 executable component recipes in nine families, the material signatures, overlay withdrawal, a modal dismissal, a measured-layout helper, and the travelling selection pill, which plays `selection-travel` between measured segments. Three of the recipes are continuous indicators of pending work. This is the animation foundation for future component libraries. The demonstration includes real local component behavior, but is not an audited production React, Rust or native component library. No remote operation is represented as implemented.
 
 ## Engine responsibilities
 
@@ -41,8 +41,8 @@ The same formula applies to display labels, tags, badges and keyboard caps. Use 
 | Tab, navigation rail, bottom navigation | `selection`, `tab-in`; on a strip, `selection-travel` through `travel()` | Selected semantics, roving tab stop, panel visibility |
 | Segmented control, dock, toggle button group | `selection-travel` through `travel()` | Selected semantics first; selection stays label weight, so the pill is never the only sign of it |
 | Page/view, wizard step, breadcrumb, pagination | `page-in/out`, `breadcrumb` | Router/history and focus managed by the host |
-| Dialog / alert dialog | Haze + Mirage + `dismiss` | Native modality, initial focus, Escape, focus return |
-| Drawer / inspector / sheet | `drawer-in/out` + Mirage | Native modality or an explicitly nonmodal panel contract |
+| Dialog / alert dialog | Resin + Haze + Overlay + `dismiss` | Native modality, initial focus, Escape, focus return |
+| Drawer / inspector / sheet | `drawer-in/out` + Overlay | Native modality or an explicitly nonmodal panel contract |
 | Dropdown / select / command menu | `menu-in/out` | Keyboard selection, dismissal and trigger state |
 | Popover / hover card | `popover-in/out` | No accidental focus trap; close and outside dismissal |
 | Tooltip | `tooltip-in/out` | Focus and hover access; `aria-describedby`; Escape |
@@ -56,7 +56,7 @@ The same formula applies to display labels, tags, badges and keyboard caps. Use 
 | Busy indicator / skeleton | `busy`, `skeleton-resolve`; while pending: `activity-turn` (loader), `skeleton-sweep` (skeleton) | Real pending/ready state, no inference from animation completion. The continuous recipe runs only while the work is pending and stops when it resolves |
 | Chart mark (bar, series, segment) | `mark-in`, staggered by index | Plays when the chart first appears, never when its data changes; critically damped, so no mark ever shows a value it does not have |
 | Empty state / no-results panel | `empty-in` | Actual empty collection or search result |
-| Image / video surface / lightbox | `media-in`, `caption-in`, Haze/Mirage if modal | Decode/readiness event, reserved layout space, media controls owned by host |
+| Image / video surface / lightbox | `media-in`, `caption-in`, Haze / Overlay if modal | Decode/readiness event, reserved layout space, media controls owned by host |
 | Carousel / gallery / thumbnail strip | `carousel-next/previous`, `selection` | Explicit navigation, item count, descriptive text; no autoplay |
 | Avatar / presence / badge / unread counter | `selection`, `highlight`, `attention` | Status text or accessible label; no color-only meaning |
 | Calendar / date picker / combobox | `menu-in/out`, `selection`, `page-in` | Full keyboard/locale/date semantics supplied by the component library |
@@ -175,7 +175,7 @@ The engine bridge restores prior inline values and priorities for its owned prop
 
 The component page includes local validation and actual clipboard handling; keyboard tabs and menus; a disclosure protected against rapid open/close races; hover/focus tooltip; dismissible popover; native modal inspector sheet; collection insertion/removal/reordering; a local message log with reactions; manually dismissed notifications; actual browser SHA-256 computation; carousel studies; and decoding of a user-selected local image without uploading it.
 
-Disclosure, popover, menu and toast closures use an intent counter so a stale completion cannot hide a reopened component. A removed item preserves focus. Tab changes cancel the previous panel. Modal dismissal contains focus until it ends. The sheet exit shares the 650ms departure clock with its Mirage backdrop. Tooltip display is tied to both hover (including the tooltip itself) and focus; Escape dismisses it. Files use object URLs that are revoked when replaced or the page exits.
+Disclosure, popover, menu and toast closures use an intent counter so a stale completion cannot hide a reopened component. A removed item preserves focus. Tab changes cancel the previous panel. Modal dismissal contains focus until it ends. The sheet exit shares the 650ms departure clock with its overlay backdrop. Tooltip display is tied to both hover (including the tooltip itself) and focus; Escape dismisses it. Files use object URLs that are revoked when replaced or the page exits.
 
 The catalog replays visual recipes on isolated specimens; a menu recipe replay is not itself a menu implementation. The separate live examples demonstrate behavior where supplied. This separation prevents a replay sample from being mistaken for a production application feature.
 
@@ -208,4 +208,4 @@ Toolbars, segmented controls and tab groups share one Resin/Haze surface. Their 
 
 The Motion adapter uses its native `motion/mini` entry point for the existing CSS keyframes; GSAP still coordinates pseudo-element paint. Wait for the complete property group before restoring the caller's inline values and priorities. Do not restore paint inside a per-property completion callback while another renderer can still commit final values. In particular, dismissal must never leave `opacity: 0` on a reusable dialog.
 
-The runtime regression checks inspect restored styles after subsequent browser frames and exercise four real Mirage open/close cycles, including reduced motion and focus return. Main and motion previews share this adapter. Dialogs suppress incidental horizontal overflow caused by animated feather paint; long code content retains its own scroll container.
+The runtime regression checks inspect restored styles after subsequent browser frames and exercise four real overlay open/close cycles, including reduced motion and focus return. Main and motion previews share this adapter. Dialogs suppress incidental horizontal overflow caused by animated feather paint; long code content retains its own scroll container.
