@@ -25,7 +25,11 @@
       "product": "The action itself, progress reporting and error recovery",
       "motion": [
         "press",
-        "hover"
+        "hover",
+        "release",
+        "hover-out",
+        "loading-in",
+        "loading-out"
       ],
       "parity": [
         "mantine:Button",
@@ -55,7 +59,10 @@
       "product": "The action and the accessible name",
       "motion": [
         "press",
-        "icon-turn"
+        "icon-turn",
+        "release",
+        "loading-in",
+        "loading-out"
       ],
       "parity": [
         "mantine:ActionIcon",

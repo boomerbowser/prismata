@@ -371,7 +371,8 @@
         "haze"
       ],
       "motion": [
-        "selection"
+        "selection",
+        "raise-complete"
       ],
       "status": {
         "web": "implemented",
@@ -557,7 +558,11 @@
       ],
       "motion": [
         "press",
-        "hover"
+        "hover",
+        "release",
+        "hover-out",
+        "loading-in",
+        "loading-out"
       ],
       "status": {
         "web": "implemented",
@@ -576,7 +581,10 @@
       ],
       "motion": [
         "press",
-        "icon-turn"
+        "icon-turn",
+        "release",
+        "loading-in",
+        "loading-out"
       ],
       "status": {
         "web": "implemented",
@@ -1942,7 +1950,8 @@
         "resin"
       ],
       "motion": [
-        "list-in"
+        "list-in",
+        "raise-complete"
       ],
       "status": {
         "web": "implemented",
@@ -2670,7 +2679,9 @@
       "motion": [
         "overlay",
         "overlay-out",
-        "dismiss"
+        "dismiss",
+        "dialog-in",
+        "dialog-out"
       ],
       "status": {
         "web": "implemented",
@@ -2749,7 +2760,8 @@
       ],
       "motion": [
         "popover-in",
-        "popover-out"
+        "popover-out",
+        "popover-reposition"
       ],
       "status": {
         "web": "implemented",
@@ -2768,7 +2780,8 @@
       ],
       "motion": [
         "popover-in",
-        "popover-out"
+        "popover-out",
+        "popover-reposition"
       ],
       "status": {
         "web": "implemented",
@@ -2840,7 +2853,8 @@
       ],
       "motion": [
         "drawer-in",
-        "drawer-out"
+        "drawer-out",
+        "window-resize"
       ],
       "status": {
         "web": "implemented",
@@ -4959,7 +4973,8 @@
       ],
       "motion": [
         "page-in",
-        "page-out"
+        "page-out",
+        "raise-complete"
       ],
       "status": {
         "web": "implemented",

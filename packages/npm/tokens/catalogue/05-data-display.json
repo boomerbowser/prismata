@@ -326,7 +326,8 @@
       "prismata": "Marker and connector treatment, state appearance",
       "product": "Events and their ordering",
       "motion": [
-        "list-in"
+        "list-in",
+        "raise-complete"
       ],
       "parity": [
         "mantine:Timeline",
