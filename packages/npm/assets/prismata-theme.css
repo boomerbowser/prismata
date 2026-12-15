@@ -141,6 +141,10 @@
   --pr-acrylic-saturation: 125%;
   --pr-glass-saturation: 165%;
   --pr-grain-opacity: 0.045;
+  --pr-frost-distortion: 0.5;
+  --pr-frost-depth: 0.5;
+  --pr-resin-distortion: 0.3;
+  --pr-resin-depth: 0.3;
   --pr-glass-brightness: 1.06;
   --pr-edge: rgba(111, 95, 160, 0.25);
   --pr-rim: rgba(255,255,255,.85);
@@ -330,6 +334,10 @@
   --pr-acrylic-saturation: 125%;
   --pr-glass-saturation: 165%;
   --pr-grain-opacity: 0.045;
+  --pr-frost-distortion: 0.5;
+  --pr-frost-depth: 0.5;
+  --pr-resin-distortion: 0.3;
+  --pr-resin-depth: 0.3;
   --pr-glass-brightness: 1.06;
   --pr-edge: rgba(111, 95, 160, 0.25);
   --pr-rim: rgba(255,255,255,.85);
@@ -519,6 +527,10 @@
   --pr-acrylic-saturation: 125%;
   --pr-glass-saturation: 165%;
   --pr-grain-opacity: 0.045;
+  --pr-frost-distortion: 0.5;
+  --pr-frost-depth: 0.5;
+  --pr-resin-distortion: 0.3;
+  --pr-resin-depth: 0.3;
   --pr-glass-brightness: 0.96;
   --pr-edge: rgba(155, 142, 200, 0.34);
   --pr-rim: rgba(255,255,255,.17);

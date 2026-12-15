@@ -837,10 +837,13 @@ function buildSurfaceRecipes() {
     ].join(' '),
     layerOrder: parsed.layerOrder,
     fidelity: {
+      baseline: {
+        description: 'Glass edge bend fitted to Sketch Glass refraction (Resin 0.3 / 0.3, Frost 0.5 / 0.5). Direction toward the centre in shape units, (0.5 - x/w, 0.5 - y/h) normalised; magnitude strength * (1 - depth / band)^falloff using blurred-shape depth for corners (zero past band). Chromium applies the bend as an SVG displacement filter in backdrop-filter; native renderers (Metal, AGSL, WGSL) build the same field from `bend`.',
+        bend: require('../packages/npm/assets/core/fidelity.js').BEND,
+      },
       lite: 'No live backdrop blur. Frost and free-standing Resin paint a frozen copy of Plastic\'s atmosphere (`--pr-atmosphere-image` over `--pr-atmosphere-base`) under their own fill. `--pr-lite-w`, `--pr-lite-h`, `--pr-lite-x` and `--pr-lite-y` are the Plastic ground\'s size and the surface\'s offset within it, measured when layout changes and never per frame: a platform supplies them from its own layout, the way Mica samples the wallpaper once. Mirage takes its opaque scrim, and shaders do not run.',
       full: {
-        description: 'Baseline\'s declarations, plus two effects applied at runtime to Resin surfaces and controls, which no selector here can carry: an edge lens through the backdrop, and a specular highlight that follows the pointer (on the rim in light mode, on the reading pad in dark). The web builds the lens as an SVG filter in Chromium; Safari and Firefox keep baseline Resin and the highlight. Native libraries build the lens from `lens` with their own shader (Metal, AGSL, WGSL), when each library is built.',
-        lens: require('../packages/npm/assets/core/fidelity.js').LENS,
+        description: 'Baseline\'s declarations and bend, plus subtle rim dispersion ([1, 1.06, 1.12] scales) and a specular highlight that follows the pointer (on the rim in light mode, on the reading pad in dark). Safari and Firefox keep baseline Resin and the highlight.',
       },
     },
     surfaces: records,

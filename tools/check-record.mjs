@@ -18,7 +18,6 @@ const ROOT = resolve(import.meta.dirname, '..');
 const read = (file) => readFileSync(resolve(ROOT, file), 'utf8');
 
 const NOT_CARRIED = [
-  { what: 'refraction (Frost and Resin)', stage: 2 },
   { what: 'the five Mirage overlays', stage: 2 },
 ];
 const MATERIALS = {
@@ -102,11 +101,14 @@ export function distance() {
         }
       }
       for (const material of ['frost', 'resin']) {
-        const expected = want.materials[material].glass.brightness;
-        compare(`${material} glass brightness`, expected, () => {
-          const value = parseFloat(env['--pr-glass-brightness']);
-          return { value, same: near(value, expected, 0.001) };
-        });
+        for (const prop of ['brightness', 'distortion', 'depth']) {
+          const expected = want.materials[material].glass[prop];
+          const cssName = prop === 'brightness' ? '--pr-glass-brightness' : `--pr-${material}-${prop}`;
+          compare(`${material} glass ${prop}`, expected, () => {
+            const value = parseFloat(env[cssName]);
+            return { value, same: near(value, expected, 0.001) };
+          });
+        }
       }
     }
   }

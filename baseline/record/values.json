@@ -2989,6 +2989,22 @@
         "$type": "number",
         "value": 165
       },
+      "frostDistortion": {
+        "$type": "number",
+        "value": 0.5
+      },
+      "frostDepth": {
+        "$type": "number",
+        "value": 0.5
+      },
+      "resinDistortion": {
+        "$type": "number",
+        "value": 0.3
+      },
+      "resinDepth": {
+        "$type": "number",
+        "value": 0.3
+      },
       "glassOpacity": {
         "$type": "number",
         "value": 0.2
@@ -3420,6 +3436,16 @@
           "$type": "number",
           "value": "{primitive.material.grainOpacity}",
           "$description": "Frost grain opacity"
+        },
+        "distortion": {
+          "$type": "number",
+          "value": "{primitive.material.frostDistortion}",
+          "$description": "Frost glass distortion"
+        },
+        "depth": {
+          "$type": "number",
+          "value": "{primitive.material.frostDepth}",
+          "$description": "Frost glass depth"
         }
       },
       "resin": {
@@ -3437,6 +3463,16 @@
           "$type": "number",
           "value": "{primitive.material.glassOpacity}",
           "$description": "Resin fill opacity, fixed by the material contract"
+        },
+        "distortion": {
+          "$type": "number",
+          "value": "{primitive.material.resinDistortion}",
+          "$description": "Resin glass distortion"
+        },
+        "depth": {
+          "$type": "number",
+          "value": "{primitive.material.resinDepth}",
+          "$description": "Resin glass depth"
         }
       },
       "stone": {

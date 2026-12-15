@@ -24,7 +24,7 @@ component out of every theme, mode and palette change made at the semantic tier.
 
 Raw values. A component never references a primitive directly: a primitive is what a semantic token points at, so the meaning can be re-pointed without editing every use site.
 
-630 tokens.
+634 tokens.
 
 ### Primitive · palette
 
@@ -623,6 +623,10 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.material.acrylicSaturation` | number | `125` | None |
 | `primitive.material.glassBlur` | dimension | `6px` | None |
 | `primitive.material.glassSaturation` | number | `165` | None |
+| `primitive.material.frostDistortion` | number | `0.5` | None |
+| `primitive.material.frostDepth` | number | `0.5` | None |
+| `primitive.material.resinDistortion` | number | `0.3` | None |
+| `primitive.material.resinDepth` | number | `0.3` | None |
 | `primitive.material.glassOpacity` | number | `0.2` | None |
 | `primitive.material.grainOpacity` | number | `0.045` | None |
 | `primitive.material.labelVeil` | number | `0.55` | None |
@@ -690,7 +694,7 @@ Raw values. A component never references a primitive directly: a primitive is wh
 
 What a value means: the surface a card sits on, the duration a control settles over. Components consume this tier and nothing below it.
 
-116 tokens.
+120 tokens.
 
 ### Semantic · material
 
@@ -699,9 +703,13 @@ What a value means: the surface a card sits on, the duration a control settles o
 | `semantic.material.frost.diffusion` | dimension | `{primitive.material.acrylicBlur}` | Frost backdrop diffusion |
 | `semantic.material.frost.saturation` | number | `{primitive.material.acrylicSaturation}` | Frost backdrop saturation, percent |
 | `semantic.material.frost.grain` | number | `{primitive.material.grainOpacity}` | Frost grain opacity |
+| `semantic.material.frost.distortion` | number | `{primitive.material.frostDistortion}` | Frost glass distortion |
+| `semantic.material.frost.depth` | number | `{primitive.material.frostDepth}` | Frost glass depth |
 | `semantic.material.resin.diffusion` | dimension | `{primitive.material.glassBlur}` | Resin backdrop diffusion |
 | `semantic.material.resin.saturation` | number | `{primitive.material.glassSaturation}` | Resin backdrop saturation, percent |
 | `semantic.material.resin.fill` | number | `{primitive.material.glassOpacity}` | Resin fill opacity, fixed by the material contract |
+| `semantic.material.resin.distortion` | number | `{primitive.material.resinDistortion}` | Resin glass distortion |
+| `semantic.material.resin.depth` | number | `{primitive.material.resinDepth}` | Resin glass depth |
 | `semantic.material.stone.fill.light` | number | `{primitive.material.labelVeil}` | Stone label backing, light mode |
 | `semantic.material.stone.fill.dark` | number | `{primitive.material.labelVeilDark}` | Stone label backing, dark mode |
 | `semantic.material.stone.feather` | dimension | `{primitive.material.stoneFeather}` | Stone feathered perimeter |

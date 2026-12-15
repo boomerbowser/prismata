@@ -249,6 +249,8 @@
       '--pr-label-fill':s.reduced?p.surface:rgba(p.surface,dark?data.material.labelVeilDark:data.material.labelVeil),
       '--pr-acrylic-blur':s.reduced?'0px':data.material.acrylicBlur+'px','--pr-glass-blur':s.reduced?'0px':data.material.glassBlur+'px',
       '--pr-acrylic-saturation':data.material.acrylicSaturation+'%','--pr-glass-saturation':data.material.glassSaturation+'%','--pr-grain-opacity':String(data.material.grainOpacity),
+      '--pr-frost-distortion':String(data.material.frostDistortion),'--pr-frost-depth':String(data.material.frostDepth),
+      '--pr-resin-distortion':String(data.material.resinDistortion),'--pr-resin-depth':String(data.material.resinDepth),
       '--pr-glass-brightness':s.reduced?'1':String(data.material.glassBrightness[mode]),
       '--pr-edge':rgba(p.outline,dark?.34:.25),'--pr-rim':highlight,
       /* The two inks the composed shadows are built from, exported so a one-off
