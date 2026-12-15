@@ -63,15 +63,21 @@
     const shadow=ink(dark?'.55':'.18');const contact=ink(dark?'.50':'.15');const highlight=dark?'rgba(255,255,255,.17)':'rgba(255,255,255,.85)';
     /* The resting shadows are data (`elevation` in the token file). The elevation
        setting scales the shadows beneath a surface; its edge lines stay put. */
-    const layerInk=({role,toward,amount,alpha})=>{
-      if(role==='contact')return contact;if(role==='cast')return shadow;if(role==='highlight')return highlight;
+    const layerInk=({role,toward,amount,alpha,strength})=>{
+      if(role==='contact')return alpha!=null?ink(alpha):strength!=null?ink(Number(((dark?.50:.15)*strength).toFixed(4))):contact;
+      if(role==='cast')return alpha!=null?ink(alpha):strength!=null?ink(Number(((dark?.55:.18)*strength).toFixed(4))):shadow;
+      if(role==='highlight')return alpha!=null?`rgba(255, 255, 255, ${alpha})`:highlight;
       const [r,g,b]=toward?mixInto(rgb(p[role]),toward==='black'?'#000000':'#ffffff',amount):rgb(p[role]);
       return `rgba(${r}, ${g}, ${b}, ${alpha})`;
     };
     const px=n=>n===0?'0':n+'px';
-    const resting=level=>data.elevation[level][mode].map(l=>l.inner
-      ?`inset 0 ${px(l.y)} ${px(l.blur)} ${layerInk(l.ink)}`
-      :`0 ${px(l.y*e)} ${px(l.blur*e)} ${layerInk(l.ink)}`).join(', ');
+    const num=v=>Number(v.toFixed(4));
+    const resting=level=>data.elevation[level][mode].map(l=>{
+      const x=l.x||0;
+      return l.inner
+        ?`inset ${px(x)} ${px(l.y)} ${px(l.blur)} ${layerInk(l.ink)}`
+        :`${px(num(x*e))} ${px(num(l.y*e))} ${px(num(l.blur*e))} ${layerInk(l.ink)}`;
+    }).join(', ');
     Object.assign(tokens,{
       '--pr-font':s.font==='manrope'?'Manrope, system-ui, sans-serif':'system-ui, sans-serif',
       '--pr-radius':s.radius+'px','--pr-space':s.density==='compact'?'14px':'20px',
@@ -265,6 +271,8 @@
       '--pr-shadow-content':resting('content'),
       '--pr-shadow-panel':resting('panel'),
       '--pr-shadow-float':resting('float'),
+      '--pr-shadow-raised':resting('raised'),
+      '--pr-shadow-dipped':resting('dipped'),
       '--pr-press':ms(data.motion.press),'--pr-state':ms(data.motion.state),'--pr-spatial':ms(data.motion.spatial),
       '--pr-exit':ms(data.motion.exit),'--pr-motion-enabled':s.reduceMotion?'0':'1',
       '--pr-travel-panel':data.motion.distance.panel+'px','--pr-travel-floating':data.motion.distance.floating+'px','--pr-travel-content':data.motion.distance.content+'px','--pr-travel-exit':data.motion.distance.exit+'px',

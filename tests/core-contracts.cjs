@@ -924,7 +924,18 @@ check('the material variants resolve to their recipes in every mode', () => {
     assert.equal(fb(r, 'reducedTransparency').declarations.background, ground, `${sel}: reduced transparency`);
     assert.equal(fb(r, 'forcedColors').declarations.background, 'Canvas', `${sel}: forced colours`);
   }
-  assert.equal(of('haze', '.pr-haze.raised').layers['::before']['box-shadow'], 'var(--pr-shadow-float)', '.pr-haze.raised: float shadow');
+  assert.equal(of('haze', '.pr-haze.raised').layers['::before']['box-shadow'], 'var(--pr-shadow-raised)', '.pr-haze.raised: raised shadow');
+  assert.equal(of('haze', '.pr-haze.dipped').layers['::before']['box-shadow'], 'var(--pr-shadow-dipped)', '.pr-haze.dipped: dipped shadow');
+  assert.equal(of('stone', '.pr-stone.raised').layers['::before']['box-shadow'], 'var(--pr-shadow-raised)', '.pr-stone.raised: raised shadow');
+  assert.equal(of('stone', '.pr-stone.dipped').layers['::before']['box-shadow'], 'var(--pr-shadow-dipped)', '.pr-stone.dipped: dipped shadow');
+  for (const r of [of('haze', '.pr-haze.raised'), of('haze', '.pr-haze.dipped'), of('stone', '.pr-stone.raised'), of('stone', '.pr-stone.dipped')]) {
+    const want = 'var(--pr-shadow-' + (r.selector.endsWith('.raised') ? 'raised' : 'dipped') + ')';
+    assert.equal(fb(r, 'opaque').layers['::before']?.['box-shadow'] ?? r.layers['::before']['box-shadow'], want, `${r.selector}: opaque keeps shadow`);
+    assert.equal(fb(r, 'reducedTransparency').layers['::before']?.['box-shadow'] ?? r.layers['::before']['box-shadow'], want, `${r.selector}: reducedTransparency keeps shadow`);
+    assert.equal(fb(r, 'forcedColors').declarations['box-shadow'] ?? r.shadow, 'none', `${r.selector}: forcedColors removes shadow`);
+    assert.equal(fb(r, 'forcedColors').declarations.border, '1px solid CanvasText', `${r.selector}: forcedColors adds border`);
+    assert.equal(fb(r, 'forcedColors').layers['::before'].display, 'none', `${r.selector}: forcedColors hides layer`);
+  }
 
   /* Frost. */
   assert.equal(of('frost', '.pr-frost.pane').radius, 'var(--pr-radius)', '.pr-frost.pane: content radius');

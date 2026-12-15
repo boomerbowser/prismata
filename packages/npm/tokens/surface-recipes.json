@@ -1848,7 +1848,99 @@
             "::before": {
               "background": "var(--pr-haze-fill)",
               "border-radius": "inherit",
-              "box-shadow": "var(--pr-shadow-float)",
+              "box-shadow": "var(--pr-shadow-raised)",
+              "content": "''",
+              "filter": "blur(var(--pr-haze-feather))",
+              "inset": "0",
+              "pointer-events": "none",
+              "position": "absolute",
+              "z-index": "-1"
+            }
+          },
+          "fallbacks": {
+            "opaque": {
+              "layers": {
+                "::before": {
+                  "background": "var(--pr-surface)",
+                  "filter": "none"
+                }
+              }
+            },
+            "reducedTransparency": {
+              "layers": {
+                "::before": {
+                  "background": "var(--pr-surface)",
+                  "filter": "none"
+                }
+              }
+            },
+            "forcedColors": {
+              "declarations": {
+                "-webkit-backdrop-filter": "none",
+                "backdrop-filter": "none",
+                "background": "Canvas",
+                "border": "1px solid CanvasText",
+                "box-shadow": "none",
+                "color": "CanvasText"
+              },
+              "layers": {
+                "::before": {
+                  "display": "none"
+                }
+              }
+            },
+            "noBackdropFilter": null
+          },
+          "conditions": {},
+          "variants": {
+            "atmosphere": {
+              "horizon": null,
+              "spotlight": null,
+              "mesh": null,
+              "still": null
+            },
+            "fidelity": {
+              "lite": {
+                "declarations": {
+                  "--pr-lite-under": "linear-gradient(transparent, transparent)"
+                }
+              },
+              "full": null
+            }
+          },
+          "shadowed": [],
+          "diagnostics": [
+            "rim composed from the border shorthand (1px solid var(--pr-edge)) and border-color (transparent), which cascades after it"
+          ],
+          "missing": []
+        },
+        ".pr-haze.dipped": {
+          "selector": ".pr-haze.dipped",
+          "fill": "transparent",
+          "blur": null,
+          "saturation": null,
+          "rim": "1px solid transparent",
+          "shadow": "none",
+          "radius": "var(--pr-radius)",
+          "padding": null,
+          "haze": {
+            "layer": "::before",
+            "inset": "0",
+            "fill": "var(--pr-haze-fill)",
+            "feather": "var(--pr-haze-feather)",
+            "radius": "inherit"
+          },
+          "feather": "var(--pr-haze-feather)",
+          "extras": {
+            "color": "var(--pr-text)",
+            "isolation": "isolate",
+            "position": "relative"
+          },
+          "layers": {
+            "::before": {
+              "background": "var(--pr-haze-fill)",
+              "border-radius": "inherit",
+              "box-shadow": "var(--pr-shadow-dipped)",
               "content": "''",
               "filter": "blur(var(--pr-haze-feather))",
               "inset": "0",
@@ -1922,7 +2014,8 @@
         "--pr-haze-inset",
         "--pr-radius",
         "--pr-shadow-content",
-        "--pr-shadow-float",
+        "--pr-shadow-dipped",
+        "--pr-shadow-raised",
         "--pr-surface",
         "--pr-surface-alt",
         "--pr-text"
@@ -4010,6 +4103,7 @@
           "declarations": {
             "background": "Canvas",
             "border": "1px solid CanvasText",
+            "box-shadow": "none",
             "color": "CanvasText"
           },
           "layers": {
@@ -4039,6 +4133,180 @@
         "radius"
       ],
       "also": {
+        ".pr-stone.raised": {
+          "selector": ".pr-stone.raised",
+          "fill": "transparent",
+          "blur": null,
+          "saturation": null,
+          "rim": null,
+          "shadow": null,
+          "radius": null,
+          "padding": null,
+          "haze": {
+            "layer": "::before",
+            "inset": "0",
+            "fill": "var(--pr-stone-fill)",
+            "feather": "var(--pr-stone-feather)",
+            "radius": "inherit"
+          },
+          "feather": "var(--pr-stone-feather)",
+          "extras": {
+            "color": "var(--pr-text)",
+            "isolation": "isolate",
+            "position": "relative"
+          },
+          "layers": {
+            "::before": {
+              "background": "var(--pr-stone-fill)",
+              "border-radius": "inherit",
+              "box-shadow": "var(--pr-shadow-raised)",
+              "content": "''",
+              "filter": "blur(var(--pr-stone-feather))",
+              "inset": "0",
+              "pointer-events": "none",
+              "position": "absolute",
+              "z-index": "-1"
+            }
+          },
+          "fallbacks": {
+            "opaque": {
+              "layers": {
+                "::before": {
+                  "background": "var(--pr-surface)",
+                  "filter": "none"
+                }
+              }
+            },
+            "reducedTransparency": {
+              "layers": {
+                "::before": {
+                  "background": "var(--pr-surface)",
+                  "filter": "none"
+                }
+              }
+            },
+            "forcedColors": {
+              "declarations": {
+                "background": "Canvas",
+                "border": "1px solid CanvasText",
+                "box-shadow": "none",
+                "color": "CanvasText"
+              },
+              "layers": {
+                "::before": {
+                  "display": "none"
+                }
+              }
+            },
+            "noBackdropFilter": null
+          },
+          "conditions": {},
+          "variants": {
+            "atmosphere": {
+              "horizon": null,
+              "spotlight": null,
+              "mesh": null,
+              "still": null
+            },
+            "fidelity": {
+              "lite": null,
+              "full": null
+            }
+          },
+          "shadowed": [],
+          "diagnostics": [],
+          "missing": [
+            "radius"
+          ],
+          "why": "Raised Stone: the stone layer gains the raised shadow elevation."
+        },
+        ".pr-stone.dipped": {
+          "selector": ".pr-stone.dipped",
+          "fill": "transparent",
+          "blur": null,
+          "saturation": null,
+          "rim": null,
+          "shadow": null,
+          "radius": null,
+          "padding": null,
+          "haze": {
+            "layer": "::before",
+            "inset": "0",
+            "fill": "var(--pr-stone-fill)",
+            "feather": "var(--pr-stone-feather)",
+            "radius": "inherit"
+          },
+          "feather": "var(--pr-stone-feather)",
+          "extras": {
+            "color": "var(--pr-text)",
+            "isolation": "isolate",
+            "position": "relative"
+          },
+          "layers": {
+            "::before": {
+              "background": "var(--pr-stone-fill)",
+              "border-radius": "inherit",
+              "box-shadow": "var(--pr-shadow-dipped)",
+              "content": "''",
+              "filter": "blur(var(--pr-stone-feather))",
+              "inset": "0",
+              "pointer-events": "none",
+              "position": "absolute",
+              "z-index": "-1"
+            }
+          },
+          "fallbacks": {
+            "opaque": {
+              "layers": {
+                "::before": {
+                  "background": "var(--pr-surface)",
+                  "filter": "none"
+                }
+              }
+            },
+            "reducedTransparency": {
+              "layers": {
+                "::before": {
+                  "background": "var(--pr-surface)",
+                  "filter": "none"
+                }
+              }
+            },
+            "forcedColors": {
+              "declarations": {
+                "background": "Canvas",
+                "border": "1px solid CanvasText",
+                "box-shadow": "none",
+                "color": "CanvasText"
+              },
+              "layers": {
+                "::before": {
+                  "display": "none"
+                }
+              }
+            },
+            "noBackdropFilter": null
+          },
+          "conditions": {},
+          "variants": {
+            "atmosphere": {
+              "horizon": null,
+              "spotlight": null,
+              "mesh": null,
+              "still": null
+            },
+            "fidelity": {
+              "lite": null,
+              "full": null
+            }
+          },
+          "shadowed": [],
+          "diagnostics": [],
+          "missing": [
+            "radius"
+          ],
+          "why": "Dipped Stone: the stone layer sinks inward with inner shadows only."
+        },
         ".pr-media-caption": {
           "selector": ".pr-media-caption",
           "fill": null,
@@ -4271,6 +4539,8 @@
       "why": "Stone backs a label and takes the radius of the element it backs.",
       "tokens": [
         "--pr-media-transport",
+        "--pr-shadow-dipped",
+        "--pr-shadow-raised",
         "--pr-spacing-lg",
         "--pr-spacing-sm",
         "--pr-stone-feather",
