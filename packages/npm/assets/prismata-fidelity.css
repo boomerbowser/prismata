@@ -119,7 +119,10 @@
 :where([data-prismata-fidelity=lite]) input:is([type=checkbox],[type=radio]),
 :where([data-prismata-fidelity=lite]) .pr-group,
 :where([data-prismata-fidelity=lite]) [data-pr-bend][data-pr-bend],
-:where([data-prismata-fidelity=lite]) [data-pr-bend][data-pr-bend]::before {
+:where([data-prismata-fidelity=lite]) [data-pr-bend][data-pr-bend]::before,
+:where([data-prismata-fidelity=lite]) .pr-dialog[data-pr-overlay-bend][data-pr-overlay-bend]::backdrop {
+  --_b-glimmer: none;
+  --_b-reverie: none;
   -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 

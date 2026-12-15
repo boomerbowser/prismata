@@ -2782,21 +2782,38 @@ dialog.pr-dialog:has(> .pr-dialog-body):not([open]) {
     -webkit-backdrop-filter: var(--pr-bend);
     backdrop-filter: var(--pr-bend);
 }
+.pr-mirage[data-pr-bend][data-pr-bend]::before {
+    --_b-glimmer: var(--pr-bend);
+    --_b-reverie: var(--pr-bend);
+}
+.pr-dialog[data-pr-overlay-bend][data-pr-overlay-bend]::backdrop {
+    --_b-glimmer: var(--pr-overlay-bend);
+    --_b-reverie: var(--pr-overlay-bend);
+}
 [data-effects=opaque] [data-pr-bend][data-pr-bend],
-[data-effects=opaque] [data-pr-bend][data-pr-bend]::before {
+[data-effects=opaque] [data-pr-bend][data-pr-bend]::before,
+[data-effects=opaque] .pr-dialog[data-pr-overlay-bend][data-pr-overlay-bend]::backdrop {
+    --_b-glimmer: none;
+    --_b-reverie: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
 }
 @media (prefers-reduced-transparency:reduce) {
 [data-pr-bend][data-pr-bend],
-[data-pr-bend][data-pr-bend]::before {
+[data-pr-bend][data-pr-bend]::before,
+.pr-dialog[data-pr-overlay-bend][data-pr-overlay-bend]::backdrop {
+    --_b-glimmer: none;
+    --_b-reverie: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
 }
 }
 @media (forced-colors:active) {
 [data-pr-bend][data-pr-bend],
-[data-pr-bend][data-pr-bend]::before {
+[data-pr-bend][data-pr-bend]::before,
+.pr-dialog[data-pr-overlay-bend][data-pr-overlay-bend]::backdrop {
+    --_b-glimmer: none;
+    --_b-reverie: none;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
 }

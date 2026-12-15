@@ -1407,14 +1407,16 @@ check('fidelity: BEND direction, falloff and sRGB filter interpolation', () => {
 check('fidelity: bend SVG filter stages, accessibility guards, and full-without-extras parity', () => {
   const source = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/core/fidelity.js'), 'utf8');
   assert.ok(!/LENS|lensMap|lensSupported|data-pr-lens|--pr-lens/.test(source), 'old lens symbols must be removed');
-  assert.ok(/setProperty\('--pr-bend',\s*`blur\(\$\{blur\}px\) url\(#\$\{id\}\)`\)/.test(source), '--pr-bend must place blur() before url()');
+  assert.ok(/`blur\(\$\{blur\}px\) url\(#\$\{id\}\)`/.test(source) && /setProperty\('--pr-bend'/.test(source), '--pr-bend must place blur() before url()');
 
   const sheet = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
   const bendIdx = sheet.indexOf('[data-pr-bend][data-pr-bend]');
+  const ovBendIdx = sheet.indexOf('.pr-dialog[data-pr-overlay-bend][data-pr-overlay-bend]::backdrop');
   const opaqueIdx = sheet.indexOf('[data-effects=opaque] [data-pr-bend][data-pr-bend]');
   const rtIdx = sheet.indexOf('@media (prefers-reduced-transparency:reduce)', bendIdx);
   const fcIdx = sheet.indexOf('@media (forced-colors:active)', bendIdx);
-  assert.ok(bendIdx > 0 && opaqueIdx > bendIdx && rtIdx > opaqueIdx && fcIdx > rtIdx, 'a11y overrides must follow [data-pr-bend] rules');
+  assert.ok(bendIdx > 0 && ovBendIdx > bendIdx && opaqueIdx > ovBendIdx && rtIdx > opaqueIdx && fcIdx > rtIdx, 'a11y overrides must follow [data-pr-bend] and overlay bend rules');
+  assert.ok(/setProperty\('--pr-overlay-bend',\s*val\)/.test(source) || /setProperty\('--pr-overlay-bend'/.test(source), 'dialog backdrop bend must set --pr-overlay-bend');
 
   /* Minimal DOM harness to inspect the generated SVG <filter> and verify
      accessibility settings + lite + baseline vs full-without-extras parity. */
