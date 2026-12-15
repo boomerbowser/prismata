@@ -1052,6 +1052,179 @@ span.pr-field-shell::after {
     border-color:var(--pr-button-danger-hover-rim,var(--pr-danger-ink))
 }
 
+/* Held, and loading (Stage 3, task 6: R-6, R-8, R-11, R-12, R-13, R-50).
+ *
+ * `aria-busy="true"` is the held state: the button keeps the float, takes the
+ * shallow inner dip and half its light, and is not dimmed, so it does not read
+ * as disabled. It outranks hover and press, which cannot lift a held button.
+ * Activation while busy is the product's to ignore; the CSS only draws it.
+ */
+:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true]:not(:disabled) {
+    transform:translateY(var(--pr-button-loading-offset,0px));
+    box-shadow:var(--pr-button-loading-shadow);
+    background-image:none
+}
+:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true]:not(:disabled)::after {
+    opacity:var(--pr-button-loading-light-opacity,0.5)
+}
+:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true]:not(:disabled) .pr-button-face::before {
+    opacity:0
+}
+:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.quiet[aria-busy=true]:not(:disabled) {
+    background-image:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent))
+}
+:where(:root:not([data-prismata-modality=pointer])) :is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true]:focus-visible:not(:disabled) {
+    box-shadow:inset 0 2px 1px var(--pr-rim),var(--pr-focus-ring)
+}
+
+/* The ring is a 16px comet on a 2px track, in a slot before the label. The
+ * slot is the first column of an inline grid, and it grows from 0 to 25px (the
+ * ring and its gap), so the button widens and stays centred; the label is never
+ * overlaid. The gap lives in the slot, so the grid has no column gap and the
+ * action's 9px `gap` is left alone for every button that has no ring.
+ *
+ * The transition is three tracks, each with its own delay, duration and easing
+ * from the record: the width of the slot, the shape (shadows, travel, light, pad)
+ * and the ring's opacity. Entering is written on the busy button and leaving on
+ * the resting one that can load, so each direction takes its own timing. A
+ * button without a ring keeps the plain timing of its hover and press. */
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:has(> .pr-loading-ring) {
+    display:inline-grid;
+    grid-template-columns:var(--_slot,0px) auto;
+    column-gap:0;
+    justify-content:center;
+    align-items:center;
+    transition:grid-template-columns var(--pr-spatial) var(--pr-ease-settle) 80ms,box-shadow var(--pr-state) var(--pr-ease-settle) 80ms,transform var(--pr-state) var(--pr-ease-settle) 80ms,background-color var(--pr-state) var(--pr-ease-settle)
+}
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:has(> .pr-loading-ring)::after {
+    transition:opacity var(--pr-state) var(--pr-ease-settle) 80ms,background-position var(--pr-state) var(--pr-ease-settle) 80ms
+}
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:has(> .pr-loading-ring)::before {
+    transition:inset var(--pr-state) var(--pr-ease-settle) 80ms
+}
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true]:has(> .pr-loading-ring) {
+    --_slot:var(--pr-loading-ring-slot,25px);
+    transition:grid-template-columns var(--pr-spatial) var(--pr-ease-enter),box-shadow var(--pr-state) var(--pr-ease-settle),transform var(--pr-state) var(--pr-ease-settle),background-color var(--pr-state) var(--pr-ease-settle)
+}
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true]:has(> .pr-loading-ring)::after {
+    transition:opacity var(--pr-state) var(--pr-ease-settle),background-position var(--pr-state) var(--pr-ease-settle)
+}
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true]:has(> .pr-loading-ring)::before {
+    transition:inset var(--pr-state) var(--pr-ease-settle)
+}
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:not(.icon-only):has(> .pr-loading-ring) > :not(.pr-loading-ring) {
+    grid-column:2
+}
+.pr-loading-ring {
+    --_arc:var(--pr-loading-ring-arc-ink);
+    --_track:var(--pr-loading-ring-track-ink);
+    display:block;
+    flex:none;
+    grid-column:1;
+    grid-row:1;
+    justify-self:start;
+    width:var(--pr-loading-ring-size,16px);
+    height:var(--pr-loading-ring-size,16px);
+    border-radius:50%;
+    pointer-events:none;
+    background:var(--_arc),linear-gradient(var(--_track),var(--_track));
+    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - var(--pr-loading-ring-stroke,2px)),#000 calc(100% - var(--pr-loading-ring-stroke,2px)));
+    mask:radial-gradient(farthest-side,transparent calc(100% - var(--pr-loading-ring-stroke,2px)),#000 calc(100% - var(--pr-loading-ring-stroke,2px)));
+    transform:rotate(var(--pr-loading-ring-still-rotation,0deg));
+    opacity:0;
+    transition:opacity var(--pr-exit) var(--pr-ease-exit)
+}
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true] > .pr-loading-ring {
+    opacity:1;
+    animation:pr-loading-turn var(--pr-flow) linear infinite;
+    transition:opacity var(--pr-press) var(--pr-ease-enter) 120ms
+}
+@keyframes pr-loading-turn {
+    from { transform:rotate(var(--pr-loading-ring-still-rotation,0deg)) }
+    to { transform:rotate(calc(var(--pr-loading-ring-still-rotation,0deg) + 360deg)) }
+}
+/* On a tinted pad the prismatic comet would vanish, so the ring takes the
+ * label's own ink, on a 28% track of it. */
+.pr-button.primary > .pr-loading-ring {
+    --_arc:var(--pr-loading-ring-primary-arc-ink);
+    --_track:var(--pr-loading-ring-primary-track-ink)
+}
+.pr-button.secondary > .pr-loading-ring {
+    --_arc:var(--pr-loading-ring-secondary-arc-ink);
+    --_track:var(--pr-loading-ring-secondary-track-ink)
+}
+
+/* R-50: an icon-only control (marked `.icon-only`: a bare text label is not an
+ * element, so `:only-child` cannot tell it from a glyph) has no label to make room for. The ring takes the
+ * glyph's place, centred, with no gap, and the button keeps its size. */
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.icon-only:has(> .pr-loading-ring) {
+    grid-template-columns:auto;
+    column-gap:0
+}
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.icon-only > .pr-loading-ring {
+    grid-area:1/1;
+    justify-self:center
+}
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.icon-only[aria-busy=true] > :not(.pr-loading-ring) {
+    grid-area:1/1;
+    opacity:0
+}
+
+/* An indeterminate bar: a segment travelling a primary-soft track. */
+.pr-progress {
+    position:relative;
+    display:block;
+    height:8px;
+    border-radius:999px;
+    overflow:hidden;
+    background:var(--pr-primary-soft)
+}
+.pr-progress::before {
+    content:'';
+    position:absolute;
+    inset-block:0;
+    left:0;
+    width:var(--pr-progress-value,0%);
+    border-radius:inherit;
+    background:var(--pr-primary);
+    transition:width var(--pr-state) var(--pr-ease-settle)
+}
+.pr-progress[role=progressbar]:not([aria-valuenow])::before {
+    width:var(--pr-progress-still-width,40%);
+    transform:translateX(-100%);
+    animation:pr-progress-travel var(--pr-flow) linear infinite
+}
+@keyframes pr-progress-travel {
+    from { transform:translateX(-100%) }
+    to { transform:translateX(250%) }
+}
+
+/* R-12 and R-13: with reduced motion every loader holds still. The ring keeps
+ * its arc at the rest rotation, and an indeterminate bar holds a segment 40% of
+ * its track wide, centred, touching neither end so it never reads as progress. */
+@media(prefers-reduced-motion:reduce) {
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true] > .pr-loading-ring {
+    animation:none;
+    transform:rotate(var(--pr-loading-ring-still-rotation,0deg))
+}
+.pr-progress[role=progressbar]:not([aria-valuenow])::before {
+    animation:none;
+    left:var(--pr-progress-still-left);
+    width:var(--pr-progress-still-width);
+    transform:none
+}
+}
+html[data-motion=reduce] :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true] > .pr-loading-ring {
+    animation:none;
+    transform:rotate(var(--pr-loading-ring-still-rotation,0deg))
+}
+html[data-motion=reduce] .pr-progress[role=progressbar]:not([aria-valuenow])::before {
+    animation:none;
+    left:var(--pr-progress-still-left);
+    width:var(--pr-progress-still-width);
+    transform:none
+}
+
 /* Reduced motion stills the travel; the shadows and the dome still change, as
  * semantic state is immediate. Forced colours clears the neumorphism. */
 @media(prefers-reduced-motion:reduce) {
