@@ -1322,23 +1322,23 @@ span.pr-field-shell::after {
     column-gap:0;
     justify-content:center;
     align-items:center;
-    transition:grid-template-columns var(--pr-spatial) var(--pr-ease-settle) var(--pr-loading-exit-width-delay,80ms),box-shadow var(--pr-state) var(--pr-ease-settle) var(--pr-loading-exit-shape-delay,80ms),transform var(--pr-state) var(--pr-ease-settle) var(--pr-loading-exit-shape-delay,80ms),background-color var(--pr-state) var(--pr-ease-settle)
+    transition:grid-template-columns var(--pr-loading-exit-width-duration,293.33ms) var(--pr-ease-settle) var(--pr-loading-exit-width-delay,80ms),box-shadow var(--pr-loading-exit-shape-duration,213.33ms) var(--pr-ease-settle) var(--pr-loading-exit-shape-delay,80ms),transform var(--pr-loading-exit-shape-duration,213.33ms) var(--pr-ease-settle) var(--pr-loading-exit-shape-delay,80ms),background-color var(--pr-state) var(--pr-ease-settle)
 }
 :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:has(> .pr-loading-ring)::after {
-    transition:opacity var(--pr-state) var(--pr-ease-settle) var(--pr-loading-exit-shape-delay,80ms),background-position var(--pr-state) var(--pr-ease-settle) var(--pr-loading-exit-shape-delay,80ms)
+    transition:opacity var(--pr-loading-exit-shape-duration,213.33ms) var(--pr-ease-settle) var(--pr-loading-exit-shape-delay,80ms),background-position var(--pr-loading-exit-shape-duration,213.33ms) var(--pr-ease-settle) var(--pr-loading-exit-shape-delay,80ms)
 }
 :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:has(> .pr-loading-ring)::before {
-    transition:inset var(--pr-state) var(--pr-ease-settle) var(--pr-loading-exit-shape-delay,80ms)
+    transition:inset var(--pr-loading-exit-shape-duration,213.33ms) var(--pr-ease-settle) var(--pr-loading-exit-shape-delay,80ms)
 }
 :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true]:has(> .pr-loading-ring) {
     --_slot:var(--pr-loading-ring-slot,25px);
-    transition:grid-template-columns var(--pr-spatial) var(--pr-ease-enter) var(--pr-loading-enter-width-delay,0ms),box-shadow var(--pr-state) var(--pr-ease-settle) var(--pr-loading-enter-shape-delay,0ms),transform var(--pr-state) var(--pr-ease-settle) var(--pr-loading-enter-shape-delay,0ms),background-color var(--pr-state) var(--pr-ease-settle)
+    transition:grid-template-columns var(--pr-loading-enter-width-duration,293.33ms) var(--pr-ease-enter) var(--pr-loading-enter-width-delay,0ms),box-shadow var(--pr-loading-enter-shape-duration,213.33ms) var(--pr-ease-settle) var(--pr-loading-enter-shape-delay,0ms),transform var(--pr-loading-enter-shape-duration,213.33ms) var(--pr-ease-settle) var(--pr-loading-enter-shape-delay,0ms),background-color var(--pr-state) var(--pr-ease-settle)
 }
 :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true]:has(> .pr-loading-ring)::after {
-    transition:opacity var(--pr-state) var(--pr-ease-settle) var(--pr-loading-enter-shape-delay,0ms),background-position var(--pr-state) var(--pr-ease-settle) var(--pr-loading-enter-shape-delay,0ms)
+    transition:opacity var(--pr-loading-enter-shape-duration,213.33ms) var(--pr-ease-settle) var(--pr-loading-enter-shape-delay,0ms),background-position var(--pr-loading-enter-shape-duration,213.33ms) var(--pr-ease-settle) var(--pr-loading-enter-shape-delay,0ms)
 }
 :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true]:has(> .pr-loading-ring)::before {
-    transition:inset var(--pr-state) var(--pr-ease-settle) var(--pr-loading-enter-shape-delay,0ms)
+    transition:inset var(--pr-loading-enter-shape-duration,213.33ms) var(--pr-ease-settle) var(--pr-loading-enter-shape-delay,0ms)
 }
 /* Everything after the ring is one row: each child takes the next column, so a
  * glyph and a label sit side by side as they do in a button without a ring,
@@ -1367,12 +1367,12 @@ span.pr-field-shell::after {
     mask:radial-gradient(farthest-side,transparent calc(100% - var(--pr-loading-ring-stroke,2px)),#000 calc(100% - var(--pr-loading-ring-stroke,2px)));
     transform:rotate(var(--pr-loading-ring-still-rotation,0deg));
     opacity:0;
-    transition:opacity var(--pr-exit) var(--pr-ease-exit) var(--pr-loading-exit-ring-delay,0ms)
+    transition:opacity var(--pr-loading-exit-ring-duration,160ms) var(--pr-ease-exit) var(--pr-loading-exit-ring-delay,0ms)
 }
 :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true] > .pr-loading-ring {
     opacity:1;
     animation:pr-loading-turn var(--pr-flow) linear infinite;
-    transition:opacity var(--pr-press) var(--pr-ease-enter) var(--pr-loading-enter-ring-delay,120ms)
+    transition:opacity var(--pr-loading-enter-ring-duration,120ms) var(--pr-ease-enter) var(--pr-loading-enter-ring-delay,120ms)
 }
 @keyframes pr-loading-turn {
     from { transform:rotate(var(--pr-loading-ring-still-rotation,0deg)) }
