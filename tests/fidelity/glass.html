@@ -54,8 +54,8 @@
   }
   if (tier && tier !== 'baseline') {
     document.documentElement.setAttribute('data-prismata-fidelity', tier);
-    PrismataCore.fidelity.enhance(document.documentElement);
   }
+  if (!q.has('nobend')) PrismataCore.fidelity.enhance(document.documentElement);
 </script>
 </body>
 </html>

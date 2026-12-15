@@ -4,17 +4,19 @@
  * GPU the materials may use; it never changes the material hierarchy, the
  * geometry or a contrast pair.
  *
- *   baseline  The approved appearance (17 September 2026). The default.
- *   full      For desktops with a hardware GPU, integrated included. Resin
- *             gains Liquid Glass edge lensing with rim dispersion (Chromium)
- *             and a specular highlight that follows the pointer while it is
- *             over the control. Shaders run as in baseline.
+ *   baseline  The approved appearance (17 September 2026). The default. In
+ *             Chromium, Resin and Frost also bend what is behind them via a
+ *             fitted SVG displacement filter.
+ *   full      For desktops with a hardware GPU, integrated included. Adds
+ *             subtle rim dispersion on the bend and a specular highlight that
+ *             follows the pointer while it is over a control. Shaders run as
+ *             in baseline.
  *   lite      For devices that cannot afford live backdrop filters. Frost and
  *             free-standing Resin are painted from a frozen copy of Plastic's
  *             atmosphere, the way Mica samples the wallpaper once instead of
  *             blurring live; controls above them drop their own blur, because
- *             what is behind them is already smooth. Mirage uses its opaque
- *             scrim. Shaders do not run.
+ *             what is behind them is already smooth. Never bends. Shaders do
+ *             not run.
  *
  * Accessibility settings outrank every tier: reduced transparency, the opaque
  * effects setting and forced colours render exactly as they do in baseline.
@@ -502,14 +504,14 @@
   let defs;
   const filters = new Map();
 
-  function lensDefs() {
+  function bendDefs() {
     if (defs && defs.isConnected) return defs;
     const svg = document.createElementNS(SVG_NS, 'svg');
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('width', '0');
     svg.setAttribute('height', '0');
     svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
-    svg.setAttribute('data-prismata-lens-defs', '');
+    svg.setAttribute('data-prismata-bend-defs', '');
     defs = document.createElementNS(SVG_NS, 'defs');
     svg.appendChild(defs);
     document.body.appendChild(svg);
@@ -517,32 +519,31 @@
     return defs;
   }
 
-  /* One filter per quantised size, radius and blur, shared by every element of
-     that shape. The filter does Resin's blur itself, so it can treat the rim
-     differently from the interior:
-       - the interior is the backdrop blurred by Resin's own radius, exactly
-         as baseline draws it, so a label reads the same;
-       - the band inside the rim shows the backdrop lensed instead: displaced
-         inward along the normal, softened only slightly so detail survives,
-         with the three channels displaced by slightly different amounts so
-         the steepest part of the curve disperses into colour.
-     A lens over a blurred field would have little left to bend; this is why
-     Liquid Glass reads as glass at the edge and as a calm surface inside.
+  /* One filter per quantised size, radius, material, saturation, brightness and
+     tier, shared by every element of that shape. Stages in order:
+       1. feImage of bendMap(shape);
+       2. opaque copy of SourceGraphic (Chromium hands over a partly clear edge);
+       3. feDisplacementMap (single pass on baseline; [1, 1.06, 1.12] scales on full);
+       4. feColorMatrix saturating with Sketch weights (0.299, 0.587, 0.114) and
+          adding (brightness - 1) / 2 to RGB.
      sRGB interpolation keeps the map's values as written. */
-  function lensFilter(width, height, radius, blur) {
-    const w = Math.round(width / 2) * 2; const h = Math.round(height / 2) * 2;
+  function bendFilter(width, height, radius, material, saturation, brightness, disperse) {
+    const w = Math.max(2, Math.round(width / 2) * 2);
+    const h = Math.max(2, Math.round(height / 2) * 2);
     const r = Math.round(Math.min(radius, w / 2, h / 2));
-    const sigma = Math.max(0, Math.round(blur));
-    const id = `pr-lens-${w}x${h}r${r}b${sigma}`;
+    const sat = Number.isFinite(saturation) ? saturation : (material === 'frost' ? 1.25 : 1.65);
+    const bri = Number.isFinite(brightness) ? brightness : 1;
+    const id = `pr-bend-${material}-${w}x${h}r${r}-s${Math.round(sat * 100)}-b${Math.round(bri * 100)}${disperse ? '-f' : ''}`;
     if (filters.has(id)) return id;
-    const map = bendMap({ width: w, height: h, radius: r, material: 'resin' });
+
+    const map = bendMap({ width: w, height: h, radius: r, material });
     const canvas = document.createElement('canvas');
     canvas.width = map.width; canvas.height = map.height;
     const ctx = canvas.getContext('2d');
     const img = ctx.createImageData(map.width, map.height);
     img.data.set(map.data);
     ctx.putImageData(img, 0, 0);
-    const scale = map.reach;
+
     const f = document.createElementNS(SVG_NS, 'filter');
     f.setAttribute('id', id);
     f.setAttribute('x', '0'); f.setAttribute('y', '0');
@@ -555,76 +556,110 @@
       for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
       f.appendChild(el);
     };
+
     add('feImage', { href: canvas.toDataURL('image/png'), x: 0, y: 0, width: w, height: h, preserveAspectRatio: 'none', result: 'map' });
-    /* The backdrop Chromium hands the filter is partly transparent at the
-       element's edge. Splitting a partly transparent image into channels and
-       adding them back darkens it, so the split runs on an opaque copy and the
-       original alpha is restored at the end. */
-    add('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: sigma, edgeMode: 'duplicate', result: 'interior' });
     add('feColorMatrix', { in: 'SourceGraphic', type: 'matrix', values: '1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1', result: 'opaque' });
-    for (const [c, k, matrix] of [['r', 1, '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1'], ['g', 1.06, '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 0 1'], ['b', 1.12, '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 0 1']]) {
-      add('feDisplacementMap', { in: 'opaque', in2: 'map', scale: (2 * scale * k).toFixed(2), xChannelSelector: 'R', yChannelSelector: 'G', result: `d${c}` });
-      add('feColorMatrix', { in: `d${c}`, type: 'matrix', values: matrix, result: c });
+    if (disperse) {
+      const channels = [
+        ['r', 1, '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1'],
+        ['g', 1.06, '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 0 1'],
+        ['b', 1.12, '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 0 1'],
+      ];
+      for (const [c, k, matrix] of channels) {
+        add('feDisplacementMap', { in: 'opaque', in2: 'map', scale: (2 * map.reach * k).toFixed(2), xChannelSelector: 'R', yChannelSelector: 'G', result: `d${c}` });
+        add('feColorMatrix', { in: `d${c}`, type: 'matrix', values: matrix, result: c });
+      }
+      add('feComposite', { in: 'r', in2: 'g', operator: 'arithmetic', k1: 0, k2: 1, k3: 1, k4: 0, result: 'rg' });
+      add('feComposite', { in: 'rg', in2: 'b', operator: 'arithmetic', k1: 0, k2: 1, k3: 1, k4: 0, result: 'displaced' });
+    } else {
+      add('feDisplacementMap', { in: 'opaque', in2: 'map', scale: (2 * map.reach).toFixed(2), xChannelSelector: 'R', yChannelSelector: 'G', result: 'displaced' });
     }
-    add('feComposite', { in: 'r', in2: 'g', operator: 'arithmetic', k1: 0, k2: 1, k3: 1, k4: 0, result: 'rg' });
-    add('feComposite', { in: 'rg', in2: 'b', operator: 'arithmetic', k1: 0, k2: 1, k3: 1, k4: 0, result: 'rgb' });
-    add('feComposite', { in: 'rgb', in2: 'SourceGraphic', operator: 'in' });
-    lensDefs().appendChild(f);
+
+    const L = [0.299, 0.587, 0.114];
+    const off = ((bri - 1) / 2).toFixed(4);
+    const row = (n) => [0, 1, 2].map((q) => ((1 - sat) * L[q] + (q === n ? sat : 0)).toFixed(4)).join(' ') + ` 0 ${off}`;
+    add('feColorMatrix', { in: 'displaced', type: 'matrix', values: `${row(0)} ${row(1)} ${row(2)} 0 0 0 1 0` });
+
+    bendDefs().appendChild(f);
     filters.set(id, f);
     return id;
   }
 
   /* Chromium is the only engine that applies an SVG filter through
      backdrop-filter. Elsewhere a url() would make the whole declaration
-     invalid and remove the blur, so the lens is never offered there. */
-  function lensSupported() {
+     invalid and remove the blur, so bend is never offered there. */
+  function bendSupported() {
     if (typeof window === 'undefined' || !window.CSS || !CSS.supports) return false;
     const brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
-    return brands.some((b) => /Chromium/i.test(b.brand)) && CSS.supports('backdrop-filter', 'url(#a)');
+    const isChromium = brands.some((b) => /Chromium|Chrome|Edge/i.test(b.brand))
+      || /Chrome|Chromium|Edg\//i.test(navigator.userAgent || '');
+    return isChromium && CSS.supports('backdrop-filter', 'url(#a)');
   }
 
-  /* The Resin coat, wherever core paints it. An element is lensed only if, as
-     rendered, it actually has a backdrop filter: Resin inside Resin has none
-     (materials.md, "Resin never contains Resin"), and neither does anything
-     under reduced transparency or the opaque effects setting. */
-  const RESIN = 'button, a.pr-button, .pr-control, .pr-field-shell, .pr-resin-haze, .pr-status, .pr-resin, .pr-glass, .pr-dock, .pr-group, .pr-choice.outline';
+  const PANEL_SURFACES = '.pr-frost, .pr-acrylic, .pr-resin, .pr-glass, .pr-dock, .pr-table-scroll';
+  const CONTROL_SURFACES = 'button, a.pr-button, .pr-control, .pr-field-shell, .pr-resin-haze, .pr-status, .pr-group, .pr-choice, input[type=checkbox], input[type=radio]';
+  const BEND_SURFACES = `${PANEL_SURFACES}, ${CONTROL_SURFACES}`;
+  const LIGHT_CONTROLS = 'button, a.pr-button, .pr-control, .pr-field-shell, .pr-resin-haze, .pr-status, .pr-resin, .pr-glass, .pr-dock, .pr-group, .pr-choice.outline';
 
-  /* Whether an element is Resin as rendered: it has a backdrop filter now, or
-     was already marked (and is being resized). */
-  function isResin(element, style) {
-    if (element.hasAttribute('data-pr-light')) return true;
-    const filter = style.backdropFilter || style.webkitBackdropFilter;
-    return !!filter && filter !== 'none';
+  function hasLiveBackdrop(element) {
+    if (element.hasAttribute('data-pr-bend')) return true;
+    if (element.matches(PANEL_SURFACES)) {
+      const before = getComputedStyle(element, '::before');
+      if (before.content && before.content !== 'none' && before.display !== 'none') {
+        const bf = before.backdropFilter || before.webkitBackdropFilter;
+        if (bf && bf !== 'none') return true;
+      }
+    }
+    const own = getComputedStyle(element);
+    const bf = own.backdropFilter || own.webkitBackdropFilter;
+    return !!bf && bf !== 'none';
   }
 
-  function lens(element) {
+  function readPropFloat(style, prop, fallback) {
+    const raw = (style.getPropertyValue(prop) || '').trim();
+    if (!raw) return fallback;
+    const num = parseFloat(raw);
+    if (!Number.isFinite(num)) return fallback;
+    return raw.endsWith('%') ? num / 100 : num;
+  }
+
+  function bend(element, disperse) {
+    if (element.closest && element.closest('[data-effects=opaque]')) { unbend(element); return false; }
     const style = getComputedStyle(element);
-    if (!isResin(element, style)) return false;
+    if (!hasLiveBackdrop(element)) { unbend(element); return false; }
     const box = element.getBoundingClientRect();
     if (box.width < 8 || box.height < 8) return false;
+    const isFrost = element.matches('.pr-frost, .pr-acrylic');
+    const material = isFrost ? 'frost' : 'resin';
+    const blur = readPropFloat(style, isFrost ? '--pr-frost-blur' : '--pr-resin-blur', isFrost ? 40 : 6);
+    if (blur <= 0) return false;
+    let sat = readPropFloat(style, isFrost ? '--pr-frost-saturation' : '--pr-resin-saturation', isFrost ? 1.25 : 1.65);
+    if (sat > 10) sat /= 100;
+    const bri = readPropFloat(style, '--pr-glass-brightness', 1);
     const radius = parseFloat(style.borderTopLeftRadius) || 0;
-    /* Resin's own blur radius, resolved for this element's scope. CSS blur(n)
-       is a Gaussian with standard deviation n. */
-    const blur = parseFloat(style.getPropertyValue('--pr-resin-blur')) || 6;
-    const id = lensFilter(box.width, box.height, radius, blur);
-    element.style.setProperty('--pr-lens', `url(#${id})`);
-    element.setAttribute('data-pr-lens', '');
-    element.setAttribute('data-pr-light', '');
+    /* Build the new filter before swapping --pr-bend on resize. */
+    const id = bendFilter(box.width, box.height, radius, material, sat, bri, disperse);
+    element.style.setProperty('--pr-bend', `blur(${blur}px) url(#${id})`);
+    element.setAttribute('data-pr-bend', '');
     return true;
   }
 
-  /* The specular highlight alone, for engines without the lens. */
+  function unbend(element) {
+    element.style.removeProperty('--pr-bend');
+    element.removeAttribute('data-pr-bend');
+  }
+
   function light(element) {
-    if (!isResin(element, getComputedStyle(element))) return false;
+    if (!element.matches(LIGHT_CONTROLS)) return false;
+    if (!hasLiveBackdrop(element) && !element.hasAttribute('data-pr-light')) return false;
     element.setAttribute('data-pr-light', '');
     return true;
   }
 
-  function unlens(element) {
-    element.style.removeProperty('--pr-lens');
+  function unenhance(element) {
+    unbend(element);
     element.style.removeProperty('--pr-light-x');
     element.style.removeProperty('--pr-light-y');
-    element.removeAttribute('data-pr-lens');
     element.removeAttribute('data-pr-light');
   }
 
@@ -716,50 +751,120 @@
 
   /* Turn a tier's runtime on inside a scope and keep it current as surfaces
      appear, resize and leave. Returns a function that turns it off.
-     - lite: aligns the frozen atmosphere (freeze).
-     - full: the specular highlight on every Resin control, and in Chromium the
-       Liquid Glass lens on every Resin surface. A no-op under reduced
-       transparency or forced colours.
-     - baseline: nothing. */
-  function enhance(scope) {
+     - lite: aligns the frozen atmosphere (freeze). Never bends.
+     - baseline / full: bends live Resin and Frost surfaces in Chromium when on
+       screen (+200px). full adds chromatic dispersion and pointer-tracking
+       specular highlight. A no-op under opaque, reduced transparency, or
+       forced colours. */
+  function enhance(scope, options) {
     /* Both runtimes watch layout; an environment without the observers (a
        test DOM, an old engine) keeps the tier's CSS and skips the runtime. */
     if (!scope || typeof window === 'undefined' || typeof ResizeObserver === 'undefined' || typeof MutationObserver === 'undefined') return () => {};
-    const tierOf = () => (scope.closest(`[${ATTRIBUTE}]`) || scope).getAttribute(ATTRIBUTE);
-    if (tierOf() === 'lite') return freeze(scope);
-    if (tierOf() !== 'full') return () => {};
+    const tierOf = () => (scope.closest(`[${ATTRIBUTE}]`) || scope).getAttribute(ATTRIBUTE) || 'baseline';
+    const tier = tierOf();
+    if (tier === 'lite') return freeze(scope);
+    if (tier !== 'baseline' && tier !== 'full') return () => {};
+    if (scope.closest && scope.closest('[data-effects=opaque]')) return () => {};
     if (window.matchMedia && window.matchMedia('(prefers-reduced-transparency: reduce), (forced-colors: active)').matches) return () => {};
-    const lensing = lensSupported();
-    const stopSpecular = trackSpecular(scope);
 
-    const seen = new Set();
-    const resize = new ResizeObserver((entries) => {
-      if (lensing) for (const e of entries) if (e.target.isConnected) lens(e.target);
-    });
-    const consider = (el) => {
-      if (seen.has(el) || !el.matches(RESIN)) return;
-      if (lensing ? lens(el) : light(el)) { seen.add(el); if (lensing) resize.observe(el); }
+    const opts = options || {};
+    const isFull = tier === 'full';
+    const useDispersion = isFull && opts.dispersion !== false;
+    const useSpecular = isFull && opts.specular !== false;
+    const bending = bendSupported();
+    const stopSpecular = useSpecular ? trackSpecular(scope) : () => {};
+
+    const tracked = new Set();
+    const active = new Set();
+    const nearViewport = (el) => {
+      const b = el.getBoundingClientRect();
+      const vw = window.innerWidth || 1440; const vh = window.innerHeight || 900;
+      return b.bottom >= -200 && b.top <= vh + 200 && b.right >= -200 && b.left <= vw + 200;
     };
+
+    const activate = (el) => {
+      if (bending) {
+        if (bend(el, useDispersion)) { active.add(el); resize.observe(el); }
+      }
+      if (useSpecular) light(el);
+    };
+
+    const deactivate = (el) => {
+      if (active.delete(el)) resize.unobserve(el);
+      unbend(el);
+    };
+
+    const resize = new ResizeObserver((entries) => {
+      if (!bending) return;
+      for (const e of entries) {
+        if (!e.target.isConnected || !active.has(e.target)) continue;
+        bend(e.target, useDispersion);
+      }
+    });
+
+    const io = typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.target.isConnected) continue;
+          if (e.isIntersecting) activate(e.target);
+          else deactivate(e.target);
+        }
+      }, { rootMargin: '200px' })
+      : null;
+
+    const consider = (el) => {
+      if (tracked.has(el) || !el.matches(BEND_SURFACES)) return;
+      if (el.closest && el.closest('[data-effects=opaque]')) return;
+      if (!hasLiveBackdrop(el)) return;
+      tracked.add(el);
+      if (io) {
+        io.observe(el);
+        if (nearViewport(el)) activate(el);
+      } else {
+        activate(el);
+      }
+    };
+
     const sweep = (root) => {
-      if (root.nodeType !== 1) return;
+      if (!root || root.nodeType !== 1) return;
       consider(root);
-      for (const el of root.querySelectorAll(RESIN)) consider(el);
+      for (const el of root.querySelectorAll(BEND_SURFACES)) consider(el);
     };
     sweep(scope);
+
     const mutations = new MutationObserver((records) => {
       for (const r of records) {
+        if (r.type === 'attributes') {
+          for (const el of [...tracked]) {
+            if (el.closest && el.closest('[data-effects=opaque]')) unenhance(el);
+          }
+          continue;
+        }
         for (const n of r.addedNodes) sweep(n);
         for (const n of r.removedNodes) {
           if (n.nodeType !== 1) continue;
-          for (const el of [n, ...n.querySelectorAll('[data-pr-light]')]) if (seen.delete(el)) resize.unobserve(el);
+          for (const el of [n, ...n.querySelectorAll('[data-pr-bend], [data-pr-light]')]) {
+            tracked.delete(el);
+            active.delete(el);
+            if (io) io.unobserve(el);
+            resize.unobserve(el);
+          }
         }
       }
     });
-    mutations.observe(scope, { childList: true, subtree: true });
+    mutations.observe(scope, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-effects'] });
+    if (document.documentElement !== scope) {
+      mutations.observe(document.documentElement, { attributes: true, attributeFilter: ['data-effects'] });
+    }
+
     return () => {
-      stopSpecular(); mutations.disconnect(); resize.disconnect();
-      for (const el of seen) unlens(el);
-      seen.clear();
+      stopSpecular();
+      mutations.disconnect();
+      if (io) io.disconnect();
+      resize.disconnect();
+      for (const el of tracked) unenhance(el);
+      tracked.clear();
+      active.clear();
     };
   }
 
@@ -768,6 +873,6 @@
     resolveFidelity, ruleMatches, matchesValue,
     collectSignals, collectSignalsSync,
     applyFidelity, allowsShaders,
-    lensSupported, enhance, BEND, bendAt, bendMap,
+    bendSupported, enhance, BEND, bendAt, bendMap,
   };
 });

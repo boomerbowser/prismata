@@ -1402,6 +1402,185 @@ check('fidelity: BEND direction, falloff and sRGB filter interpolation', () => {
   assert.ok(/color-interpolation-filters', 'sRGB'/.test(source), 'the bend filter must interpolate in sRGB or the map is re-encoded');
 });
 
+check('fidelity: bend SVG filter stages, accessibility guards, and full-without-extras parity', () => {
+  const source = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/core/fidelity.js'), 'utf8');
+  assert.ok(!/LENS|lensMap|lensSupported|data-pr-lens|--pr-lens/.test(source), 'old lens symbols must be removed');
+  assert.ok(/setProperty\('--pr-bend',\s*`blur\(\$\{blur\}px\) url\(#\$\{id\}\)`\)/.test(source), '--pr-bend must place blur() before url()');
+
+  const sheet = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
+  const bendIdx = sheet.indexOf('[data-pr-bend][data-pr-bend]');
+  const opaqueIdx = sheet.indexOf('[data-effects=opaque] [data-pr-bend][data-pr-bend]');
+  const rtIdx = sheet.indexOf('@media (prefers-reduced-transparency:reduce)', bendIdx);
+  const fcIdx = sheet.indexOf('@media (forced-colors:active)', bendIdx);
+  assert.ok(bendIdx > 0 && opaqueIdx > bendIdx && rtIdx > opaqueIdx && fcIdx > rtIdx, 'a11y overrides must follow [data-pr-bend] rules');
+
+  /* Minimal DOM harness to inspect the generated SVG <filter> and verify
+     accessibility settings + lite + baseline vs full-without-extras parity. */
+  const makeEl = (tag = 'div', attrs = {}, box = { left: 10, top: 10, right: 170, bottom: 54, width: 160, height: 44 }, classes = [], beforeFilter = null) => {
+    const children = [];
+    const attrMap = new Map(Object.entries(attrs));
+    const styleMap = new Map();
+    const el = {
+      tagName: tag.toUpperCase(),
+      nodeType: 1,
+      isConnected: true,
+      attributes: attrMap,
+      style: {
+        cssText: '',
+        setProperty: (k, v) => styleMap.set(k, String(v)),
+        getPropertyValue: (k) => styleMap.get(k) || '',
+        removeProperty: (k) => styleMap.delete(k),
+      },
+      children,
+      parentElement: null,
+      setAttribute: (k, v) => attrMap.set(k, String(v)),
+      getAttribute: (k) => (attrMap.has(k) ? attrMap.get(k) : null),
+      hasAttribute: (k) => attrMap.has(k),
+      removeAttribute: (k) => attrMap.delete(k),
+      appendChild: (c) => { c.parentElement = el; children.push(c); return c; },
+      matches: (sel) => classes.some((c) => sel.includes(c)) || (tag === 'button' && sel.includes('button')),
+      closest: (sel) => {
+        let cur = el;
+        const m = /^\[([^=\]]+)(?:=([^\]]+))?\]$/.exec(sel);
+        while (cur) {
+          if (m) {
+            const v = cur.getAttribute(m[1]);
+            if (v !== null && (!m[2] || v === m[2])) return cur;
+          }
+          cur = cur.parentElement;
+        }
+        return null;
+      },
+      querySelectorAll: (sel) => {
+        const out = [];
+        const walk = (node) => {
+          for (const c of node.children) {
+            if (c.nodeType === 1 && c.matches(sel)) out.push(c);
+            walk(c);
+          }
+        };
+        walk(el);
+        return out;
+      },
+      getBoundingClientRect: () => box,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      _classes: classes,
+      _beforeFilter: beforeFilter,
+    };
+    return el;
+  };
+
+  const createdFilters = [];
+  const docEl = makeEl('html', { 'data-prismata-mode': 'light' });
+  const body = makeEl('body');
+  docEl.appendChild(body);
+  const btn = makeEl('button', {}, { left: 20, top: 20, right: 150, bottom: 64, width: 130, height: 44 }, ['.pr-button', 'button']);
+  const panel = makeEl('div', {}, { left: 20, top: 100, right: 320, bottom: 240, width: 300, height: 140 }, ['.pr-frost'], 'blur(40px)');
+  panel.appendChild(btn);
+  body.appendChild(panel);
+
+  const vm = require('node:vm');
+  const runHarness = (modeAttrs, mediaFlags, enhanceOpts) => {
+    createdFilters.length = 0;
+    btn.removeAttribute('data-pr-bend'); btn.removeAttribute('data-pr-light'); btn.style.removeProperty('--pr-bend');
+    panel.removeAttribute('data-pr-bend'); panel.removeAttribute('data-pr-light'); panel.style.removeProperty('--pr-bend');
+    for (const k of ['data-prismata-fidelity', 'data-effects']) docEl.removeAttribute(k);
+    for (const [k, v] of Object.entries(modeAttrs)) docEl.setAttribute(k, v);
+
+    const ctx = {
+      document: {
+        documentElement: docEl,
+        body,
+        createElement: () => ({
+          width: 0, height: 0,
+          getContext: () => ({ createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }), putImageData: () => {} }),
+          toDataURL: () => 'data:image/png;base64,AA==',
+        }),
+        createElementNS: (_ns, tag) => {
+          const el = makeEl(tag);
+          if (tag === 'filter') createdFilters.push(el);
+          return el;
+        },
+        addEventListener: () => {},
+        removeEventListener: () => {},
+      },
+      window: {
+        CSS: { supports: () => true },
+        innerWidth: 1440,
+        innerHeight: 900,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        matchMedia: (q) => ({
+          matches: (mediaFlags.rt && q.includes('prefers-reduced-transparency'))
+            || (mediaFlags.fc && q.includes('forced-colors')),
+        }),
+      },
+      navigator: { userAgentData: { brands: [{ brand: 'Chromium' }] } },
+      CSS: { supports: () => true },
+      ResizeObserver: class { observe() {} unobserve() {} disconnect() {} },
+      MutationObserver: class { observe() {} disconnect() {} },
+      IntersectionObserver: class { constructor(cb) { this.cb = cb; } observe() {} unobserve() {} disconnect() {} },
+      getComputedStyle: (el, pseudo) => ({
+        content: pseudo === '::before' ? '""' : 'normal',
+        display: 'block',
+        backdropFilter: pseudo === '::before' ? (el._beforeFilter || 'none') : (el.tagName === 'BUTTON' ? 'blur(6px)' : 'none'),
+        borderTopLeftRadius: '22px',
+        getPropertyValue: (p) => (p === '--pr-frost-blur' ? '40px' : p === '--pr-resin-blur' ? '6px' : p === '--pr-frost-saturation' ? '125%' : p === '--pr-resin-saturation' ? '165%' : p === '--pr-glass-brightness' ? '1.06' : ''),
+      }),
+      requestAnimationFrame: () => 1,
+      cancelAnimationFrame: () => {},
+      Element: function () {},
+      Map, Set, Array, Object, Number, String, Math, Uint8ClampedArray, Uint32Array, Uint8Array, Float32Array, Int32Array,
+    };
+    ctx.globalThis = ctx;
+    vm.runInNewContext(source, ctx);
+    const stop = ctx.PrismataCore.fidelity.enhance(docEl, enhanceOpts);
+    return {
+      stop,
+      btnBend: btn.getAttribute('data-pr-bend'),
+      panelBend: panel.getAttribute('data-pr-bend'),
+      btnProp: btn.style.getPropertyValue('--pr-bend'),
+      panelProp: panel.style.getPropertyValue('--pr-bend'),
+      btnLight: btn.getAttribute('data-pr-light'),
+      filters: createdFilters.map((f) => ({
+        id: f.getAttribute('id'),
+        stages: f.children.map((c) => ({ tag: c.tagName, in: c.getAttribute('in'), in2: c.getAttribute('in2'), values: c.getAttribute('values'), scale: c.getAttribute('scale'), result: c.getAttribute('result') })),
+      })),
+    };
+  };
+
+  /* 1. baseline filter stages and order */
+  const base = runHarness({}, {});
+  assert.equal(base.btnBend, '');
+  assert.equal(base.panelBend, '');
+  assert.equal(base.btnLight, null);
+  assert.match(base.btnProp, /^blur\(6px\) url\(#pr-bend-resin-/);
+  assert.match(base.panelProp, /^blur\(40px\) url\(#pr-bend-frost-/);
+  const s = base.filters[0].stages;
+  assert.deepEqual(s.map((x) => x.tag.toLowerCase()), ['feimage', 'fecolormatrix', 'fedisplacementmap', 'fecolormatrix']);
+  assert.equal(s[1].in, 'SourceGraphic');
+  assert.equal(s[1].values, '1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1');
+  assert.equal(s[2].in, 'opaque');
+  assert.equal(s[2].in2, 'map');
+  assert.ok(s[3].values.includes('0.0300')); /* (1.06 - 1) / 2 */
+
+  /* 2. accessibility settings prevent data-pr-bend */
+  const opaque = runHarness({ 'data-effects': 'opaque' }, {});
+  assert.equal(opaque.btnBend, null); assert.equal(opaque.panelBend, null);
+  const rt = runHarness({}, { rt: true });
+  assert.equal(rt.btnBend, null); assert.equal(rt.panelBend, null);
+  const fc = runHarness({}, { fc: true });
+  assert.equal(fc.btnBend, null); assert.equal(fc.panelBend, null);
+
+  /* 3. full without extras equals baseline */
+  const fullPlain = runHarness({ 'data-prismata-fidelity': 'full' }, {}, { dispersion: false, specular: false });
+  assert.deepEqual(fullPlain.filters, base.filters);
+  assert.equal(fullPlain.btnProp, base.btnProp);
+  assert.equal(fullPlain.panelProp, base.panelProp);
+  assert.equal(fullPlain.btnLight, null);
+});
+
 check('the shader manifest declares every uniform the shaders read', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../packages/npm/assets/shaders/manifest.json'), 'utf8'));
   const dir = path.join(__dirname, '../packages/npm/assets/shaders');

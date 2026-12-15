@@ -103,17 +103,18 @@ export const BEND: Readonly<Record<Glass, readonly BendRow[]>>;
 export function bendAt(x: number, y: number, shape: Shape): { dx: number; dy: number };
 /** Displacement texture for one shape (red and green, 128 is no move). */
 export function bendMap(shape: Shape): { width: number; height: number; reach: number; data: Uint8ClampedArray };
-/** Whether the Liquid Glass lens can run here (Chromium only). */
-export function lensSupported(): boolean;
-/** Run a scope's tier: lite aligns the frozen atmosphere, full lenses Resin and
- *  tracks the specular highlight. Returns a function that undoes it. */
-export function enhance(scope: Element): () => void;
+/** Whether the SVG backdrop bend filter can run here (Chromium only). */
+export function bendSupported(): boolean;
+/** Run a scope's tier: lite aligns the frozen atmosphere; baseline and full
+ *  bend live Resin and Frost surfaces in Chromium; full adds dispersion and
+ *  pointer specular highlight. Returns a function that undoes it. */
+export function enhance(scope: Element, options?: { dispersion?: boolean; specular?: boolean }): () => void;
 
 declare const fidelity: {
   TIERS: typeof TIERS; REQUESTS: typeof REQUESTS; ATTRIBUTE: typeof ATTRIBUTE; SOFTWARE_RENDERERS: typeof SOFTWARE_RENDERERS;
   resolveFidelity: typeof resolveFidelity; ruleMatches: typeof ruleMatches; matchesValue: typeof matchesValue;
   collectSignals: typeof collectSignals; collectSignalsSync: typeof collectSignalsSync;
   applyFidelity: typeof applyFidelity; allowsShaders: typeof allowsShaders;
-  BEND: typeof BEND; bendAt: typeof bendAt; bendMap: typeof bendMap; lensSupported: typeof lensSupported; enhance: typeof enhance;
+  BEND: typeof BEND; bendAt: typeof bendAt; bendMap: typeof bendMap; bendSupported: typeof bendSupported; enhance: typeof enhance;
 };
 export default fidelity;
