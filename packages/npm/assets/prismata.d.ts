@@ -87,6 +87,15 @@ export interface PrismataStateTokenMap {
   /** R-13: an indeterminate bar held still is this wide, from this far along, centred. */
   '--pr-progress-still-width': string;
   '--pr-progress-still-left': string;
+  /** The loading transition's three tracks (02-mechanisms §7): each track's delay,
+   *  divided by the motion speed and 0ms with reduced motion. Entering (from pressed). */
+  '--pr-loading-enter-width-delay': string;
+  '--pr-loading-enter-shape-delay': string;
+  '--pr-loading-enter-ring-delay': string;
+  /** Leaving (to rest). */
+  '--pr-loading-exit-ring-delay': string;
+  '--pr-loading-exit-width-delay': string;
+  '--pr-loading-exit-shape-delay': string;
 }
 
 /** Every `--pr-*` custom property for a configuration in a mode. */

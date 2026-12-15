@@ -222,7 +222,7 @@ test('prismata.js stays a standalone browser script and every state token is doc
   const browser = context.window.Prismata.resolve({ palette: 'graphite' }, 'dark');
   assert.equal(JSON.stringify(browser), JSON.stringify(core.resolve({ palette: 'graphite' }, 'dark')));
   const dts = read('packages/npm/assets/prismata.d.ts');
-  const names = Object.keys(browser).filter((k) => /^--pr-(button-(default|hover|pressed|loading|danger)|resin-inner-light|quiet-dark-wash|selected-tint|skeleton|loading-ring|progress-still)/.test(k));
+  const names = Object.keys(browser).filter((k) => /^--pr-(button-(default|hover|pressed|loading|danger)|resin-inner-light|quiet-dark-wash|selected-tint|skeleton|loading-ring|loading-(enter|exit)-|progress-still)/.test(k));
   assert.ok(names.length >= 30, `${names.length} state tokens`);
   for (const name of names) assert.ok(dts.includes(`'${name}'`), `${name} is in prismata.d.ts`);
 });
@@ -355,12 +355,17 @@ test('button hover lifts, takes the convex shell, and wears the hover shadow and
   assert.ok(ruleWith(rules, /\.pr-button:not\(:hover\):not\(:active\)|\.pr-button(?!.*:)/, 'box-shadow:var(--pr-button-default-shadow'), 'rest uses the aligned default shadow so the list interpolates');
 });
 
-test('.pr-button-face domes the pad: above the pad, under the label, painted only while hovered or raised', () => {
+test('.pr-button-face domes the shell: the size of the shell, above the pad, under the label, painted only while hovered or raised', () => {
   const rules = cssRules(COMPONENT);
-  const face = ruleWith(rules, /^\.pr-button-face$/, 'position:relative', 'z-index:0');
+  const face = ruleWith(rules, /^\.pr-button-face$/, 'display:inline-flex');
   assert.ok(face, 'face box');
-  const dome = ruleWith(rules, /^\.pr-button-face::before$/, 'z-index:-1', 'background:var(--pr-button-hover-face)', 'box-shadow:var(--pr-button-hover-face-shadow)', 'opacity:0');
-  assert.ok(dome, 'dome layer is hidden at rest');
+  /* 02-mechanisms §5: "the same size as the shell". The span is not positioned,
+     so its ::before is placed against the button, whatever its padding or width
+     (tests/fidelity/states.mjs measures it). */
+  assert.ok(!/position:/.test(face.body), 'the face span is not a containing block');
+  const dome = ruleWith(rules, /^\.pr-button-face::before$/, 'z-index:-1', 'inset:calc(-1*var(--pr-button-face-border,1px))', 'background:var(--pr-button-hover-face)', 'box-shadow:var(--pr-button-hover-face-shadow)', 'opacity:0');
+  assert.ok(dome, 'dome layer covers the shell and is hidden at rest');
+  assert.ok(!/bleed/.test(read(COMPONENT)), 'no padding-dependent bleed');
   assert.ok(ruleWith(rules, /\.pr-button:hover:not\(:disabled\) \.pr-button-face::before/, 'opacity:1'), 'shown on hover');
   assert.ok(ruleWith(rules, /\[data-prismata-state=raised\] \.pr-button-face::before|\.pr-button\[data-prismata-state=raised\] \.pr-button-face::before/, 'opacity:1'), 'shown when raised');
 });
@@ -379,7 +384,22 @@ test('R-44 2A and 3A: a 7% dark wash on quiet and danger, and a danger rim that 
   const rules = cssRules(COMPONENT);
   assert.ok(ruleWith(rules, /\.pr-button\.quiet$/, 'var(--pr-quiet-dark-wash,transparent)'), 'quiet wash');
   assert.ok(ruleWith(rules, /\.pr-button\.danger::before/, 'var(--pr-quiet-dark-wash,transparent)'), 'danger wash');
-  assert.ok(ruleWith(rules, /\.pr-button\.danger:hover:not\(:disabled\)/, 'border-color:var(--pr-button-danger-hover-rim,var(--pr-danger-ink))'), 'danger rim on hover');
+  assert.ok(ruleWith(rules, /\.pr-button\.danger:hover:not\(:disabled\)$/, 'border-color:var(--pr-button-danger-hover-rim,var(--pr-danger-ink))'), 'danger rim on hover');
+  assert.ok(ruleWith(rules, /\.pr-button\.danger:hover:not\(:disabled\) \.pr-button-face::after$/, 'border:1pxsolidvar(--pr-button-danger-hover-rim,transparent)'), 'the rim is drawn above the face, as Sketch draws it');
+});
+
+test('hover is drawn only where a pointer can hover, so a tap does not leave a button lifted', () => {
+  const css = read(COMPONENT).replace(/\/\*[\s\S]*?\*\//g, '');
+  const outside = css.replace(/@media\(hover:hover\)\s*\{(?:[^{}]*\{[^{}]*\})*\s*\}/g, '');
+  assert.ok(/@media\(hover:hover\)/.test(css), 'a hover media block');
+  assert.ok(!/\.pr-button(\.[\w-]+)?:hover:not\(:disabled\)(::after| \.pr-button-face::before)?\s*\{/.test(outside), 'no hover rule outside it');
+});
+
+test('a group is one plane (D-26): segments never lift, travel or float; hover is the face and press the dip', () => {
+  const rules = cssRules(COMPONENT);
+  assert.ok(ruleWith(rules, /^\.pr-group > .*\.pr-button:is\(:hover,:active,\[aria-busy=true\]\):not\(:disabled\)$/, 'transform:none', 'box-shadow:none', 'background-image:none'), 'segments stay on the plane');
+  assert.ok(ruleWith(rules, /^\.pr-group > .*\.pr-button:hover:not\(:active,\[aria-busy=true\],:disabled\)$/, 'background-image:var(--pr-button-hover-face)', 'box-shadow:var(--pr-button-hover-face-shadow)'), 'hover: the face on the segment');
+  assert.ok(ruleWith(rules, /^\.pr-group > .*\.pr-button:active:not\(\[aria-busy=true\],:disabled\)$/, 'box-shadow:var(--pr-shadow-dipped)'), 'press: the dipped recipe');
 });
 
 test('motion.css leaves the button its travel, except under reduced motion; forced colours clears the shadows', () => {
@@ -403,7 +423,8 @@ test('lite keeps the neumorphism: only backdrop blur is dropped for buttons', ()
 const LOADING = values.control.states.loading;
 const trackOf = (list, part) => LOADING.transitions[list].tracks.find((t) => t.part === part);
 const tokenOf = { spatial: '--pr-spatial', state: '--pr-state', press: '--pr-press', exit: '--pr-exit' };
-const listItem = (property, t) => `${property} var(${tokenOf[t.duration]}) var(--pr-ease-${t.easing})${t.delay ? ` ${t.delay}ms` : ''}`;
+const delayOf = (way, t) => `var(--pr-loading-${way}-${t.part}-delay,${t.delay}ms)`;
+const listItem = (property, t, way) => `${property} var(${tokenOf[t.duration]}) var(--pr-ease-${t.easing}) ${delayOf(way, t)}`;
 const busy = /\.pr-button\[aria-busy=true\]/;
 
 test('held: a busy button keeps the float, takes the shallow dip and half light, and does not read as disabled', () => {
@@ -411,7 +432,8 @@ test('held: a busy button keeps the float, takes the shallow dip and half light,
   const held = ruleWith(rules, /\.pr-button\[aria-busy=true\]:not\(:disabled\)$/, 'box-shadow:var(--pr-button-loading-shadow', 'transform:translateY(var(--pr-button-loading-offset', 'background-image:none');
   assert.ok(held, 'held rule beats hover and press');
   assert.ok(!/opacity/.test(held.body), 'a busy button is not dimmed like a disabled one');
-  assert.ok(ruleWith(rules, /\.pr-button\[aria-busy=true\]:not\(:disabled\)(:not\(\[aria-disabled=true\]\))?::after$/, 'opacity:var(--pr-button-loading-light-opacity'), 'light at 0.5');
+  assert.ok(ruleWith(rules, /\.pr-button\[aria-busy=true\]:not\(:disabled\)(:not\(\[aria-disabled=true\]\))?::after$/, 'opacity:var(--pr-button-loading-light-opacity', 'background-position:100%0'), 'light at 0.5, and hover does not slide it');
+  assert.ok(ruleWith(rules, /\.pr-button\[aria-busy=true\]:not\(:disabled\)::before$/, 'inset:var(--pr-haze-inset)'), 'a press does not squeeze a held pad');
   assert.ok(ruleWith(rules, /\.pr-button\[aria-busy=true\]:not\(:disabled\)[^,]* \.pr-button-face::before$/, 'opacity:0'), 'no bulge while held');
   assert.ok(ruleWith(rules, /\.pr-button\.quiet\[aria-busy=true\]/, 'var(--pr-quiet-dark-wash,transparent)'), 'quiet keeps its wash, not hover\'s gradient');
   assert.ok(rules.some((r) => /:focus-visible/.test(r.selector) && busy.test(r.selector) && r.body.includes('var(--pr-focus-ring)')), 'a busy button keeps its focus ring');
@@ -420,10 +442,11 @@ test('held: a busy button keeps the float, takes the shallow dip and half light,
 test('the growing slot: the ring and its gap (25px) open before the label; the button stays centred', () => {
   const rules = cssRules(COMPONENT);
   assert.equal(LOADING.progress.size + LOADING.progress.gap, 25);
-  assert.ok(ruleWith(rules, /\.pr-button:has\(> \.pr-loading-ring\)$/, 'display:inline-grid', 'grid-template-columns:var(--_slot,0px)auto', 'column-gap:0', 'justify-content:center'), 'grid with a slot column');
+  assert.ok(ruleWith(rules, /\.pr-button:has\(> \.pr-loading-ring\)$/, 'display:inline-grid', 'grid-template-columns:var(--_slot,0px);', 'grid-template-rows:auto', 'grid-auto-flow:column', 'column-gap:0', 'justify-content:center'), 'one row: the slot column, then a column per child');
   assert.ok(ruleWith(rules, /\.pr-button\[aria-busy=true\]:has\(> \.pr-loading-ring\)$/, '--_slot:var(--pr-loading-ring-slot'), 'busy opens the slot');
   assert.ok(ruleWith(rules, /^\.pr-loading-ring$/, 'width:var(--pr-loading-ring-size', 'height:var(--pr-loading-ring-size', 'grid-column:1', 'opacity:0'), 'ring is in the slot, invisible at rest');
-  assert.ok(ruleWith(rules, /:has\(> \.pr-loading-ring\) > :not\(\.pr-loading-ring\)/, 'grid-column:2'), 'label in column 2');
+  assert.ok(ruleWith(rules, /:has\(> \.pr-loading-ring\) > :not\(\.pr-loading-ring\)$/, 'grid-row:1'), 'a glyph and a label share the row');
+  assert.ok(ruleWith(rules, /> :not\(\.pr-loading-ring\) ~ :not\(\.pr-loading-ring\)$/, 'margin-inline-start:9px'), 'with the action\'s gap between them');
 });
 
 test('R-50: an icon-only loading control has no gap and a centred ring over the glyph', () => {
@@ -431,7 +454,8 @@ test('R-50: an icon-only loading control has no gap and a centred ring over the 
   const only = ruleWith(rules, /\.pr-button\.icon-only:has\(> \.pr-loading-ring\)$/, 'grid-template-columns:auto', 'column-gap:0');
   assert.ok(!rules.some((r) => /:only-child/.test(r.selector) && /pr-loading-ring/.test(r.selector)), 'a text label is not an element, so :only-child would shut the slot on every labelled button');
   assert.ok(only, 'ring alone');
-  assert.ok(ruleWith(rules, /\.pr-button\.icon-only\[aria-busy=true\] > :not\(\.pr-loading-ring\)/, 'grid-area:1/1', 'opacity:0'), 'glyph yields to the ring');
+  assert.ok(ruleWith(rules, /\.pr-button\.icon-only:has\(> \.pr-loading-ring\) > :not\(\.pr-loading-ring\)$/, 'grid-area:1/1'), 'the glyph shares the ring\'s cell, resting or held, so the button keeps its size');
+  assert.ok(ruleWith(rules, /\.pr-button\.icon-only\[aria-busy=true\] > :not\(\.pr-loading-ring\)$/, 'opacity:0'), 'glyph yields to the ring');
   assert.ok(ruleWith(rules, /\.pr-button\.icon-only:has\(> \.pr-loading-ring\) > \.pr-loading-ring|\.pr-button\.icon-only > \.pr-loading-ring/, 'grid-area:1/1', 'justify-self:center'), 'centred');
 });
 
@@ -443,13 +467,24 @@ test('three tracks: width, shape and ring each take the record\'s delay, duratio
   assert.ok(exit, 'exit list on the resting button that can load');
   const flat = (r) => r.body.replace(/\s+/g, '');
   const has = (r, s) => flat(r).includes(s.replace(/\s+/g, ''));
-  assert.ok(has(enter, listItem('grid-template-columns', trackOf('enter', 'width'))), 'enter width');
-  assert.ok(has(enter, listItem('box-shadow', trackOf('enter', 'shape'))), 'enter shape');
-  assert.ok(has(exit, listItem('grid-template-columns', trackOf('exit', 'width'))), 'exit width');
-  assert.ok(has(exit, listItem('box-shadow', trackOf('exit', 'shape'))), 'exit shape');
-  const ring = (track) => `opacity var(${tokenOf[track.duration]}) var(--pr-ease-${track.easing})${track.delay ? ` ${track.delay}ms` : ''}`;
-  assert.ok(ruleWith(rules, /^\.pr-loading-ring$/, ring(trackOf('exit', 'ring')).replace(/\s+/g, '')), 'exit ring on the ring at rest');
-  assert.ok(ruleWith(rules, /\.pr-button\[aria-busy=true\] > \.pr-loading-ring$/, 'opacity:1', ring(trackOf('enter', 'ring')).replace(/\s+/g, '')), 'enter ring on the busy ring');
+  assert.ok(has(enter, listItem('grid-template-columns', trackOf('enter', 'width'), 'enter')), 'enter width');
+  assert.ok(has(enter, listItem('box-shadow', trackOf('enter', 'shape'), 'enter')), 'enter shape');
+  assert.ok(has(exit, listItem('grid-template-columns', trackOf('exit', 'width'), 'exit')), 'exit width');
+  assert.ok(has(exit, listItem('box-shadow', trackOf('exit', 'shape'), 'exit')), 'exit shape');
+  const ring = (track, way) => `opacity var(${tokenOf[track.duration]}) var(--pr-ease-${track.easing}) ${delayOf(way, track)}`;
+  assert.ok(ruleWith(rules, /^\.pr-loading-ring$/, ring(trackOf('exit', 'ring'), 'exit').replace(/\s+/g, '')), 'exit ring on the ring at rest');
+  assert.ok(ruleWith(rules, /\.pr-button\[aria-busy=true\] > \.pr-loading-ring$/, 'opacity:1', ring(trackOf('enter', 'ring'), 'enter').replace(/\s+/g, '')), 'enter ring on the busy ring');
+});
+
+test('each track delay is a token from the record, timed like the durations: by motion speed, and none with reduced motion', () => {
+  for (const way of ['enter', 'exit']) {
+    for (const t of LOADING.transitions[way].tracks) {
+      const name = `--pr-loading-${way}-${t.part}-delay`;
+      assert.equal(core.resolve({}, 'light')[name], `${t.delay}ms`, name);
+      assert.equal(core.resolve({ motionSpeed: 2 }, 'light')[name], `${t.delay / 2}ms`, `${name} at speed 2`);
+      assert.equal(core.resolve({ reduceMotion: true }, 'dark')[name], '0ms', `${name} reduced`);
+    }
+  }
 });
 
 test('the ring: 16px, 2px stroke, one turn per 1200ms linear, inks on tinted pads', () => {
@@ -468,7 +503,7 @@ test('R-12: reduced motion holds the ring still at its rest rotation; R-13: an i
   const rules = cssRules(COMPONENT);
   assert.ok(ruleWith(rules, /^\.pr-progress$/, 'border-radius:999px', 'height:8px'), 'bar track');
   assert.ok(ruleWith(rules, /\.pr-progress\[role=progressbar\]:not\(\[aria-valuenow\]\)::before$/, 'animation:pr-progress-travel'), 'indeterminate travels');
-  assert.ok(/prefers-reduced-motion:reduce\)\{[^@]*\.pr-progress\[role=progressbar\]:not\(\[aria-valuenow\]\)::before\{animation:none;left:var\(--pr-progress-still-left\);width:var\(--pr-progress-still-width\)/.test(css), 'still segment');
+  assert.ok(/prefers-reduced-motion:reduce\)\{[^@]*\.pr-progress\[role=progressbar\]:not\(\[aria-valuenow\]\)::before\{animation:none;left:var\(--pr-progress-still-left,30%\);width:var\(--pr-progress-still-width,40%\)/.test(css), 'still segment');
   assert.equal(values.component.progressBar.stillSegment.width.value, 0.4);
   assert.equal(values.component.progressBar.stillSegment.centre.value, 0.5);
 });

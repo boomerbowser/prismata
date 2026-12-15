@@ -175,6 +175,11 @@
     out['--pr-loading-ring-size']=P.size+'px';out['--pr-loading-ring-stroke']=P.stroke+'px';out['--pr-loading-ring-gap']=P.gap+'px';
     out['--pr-loading-ring-slot']=(P.size+P.gap)+'px';
     out['--pr-loading-ring-still-rotation']=P.frames[0]+'deg';
+    /* Each track's delay (02-mechanisms §7), timed as the durations are: divided
+       by the motion speed, and none at all with reduced motion, where every part
+       takes its end value at once. */
+    for(const way of ['enter','exit'])for(const tr of K.loading.transitions[way].tracks)
+      out[`--pr-loading-${way}-${tr.part}-delay`]=(s.reduceMotion?0:Math.round(Math.min(data.motion.maxDuration,tr.delay/s.motionSpeed)*100)/100)+'ms';
     /* An indeterminate bar held still (R-13): 40% of its track, centred. */
     const still=data.component.progressBar.stillSegment;
     out['--pr-progress-still-width']=fmt(still.width*100)+'%';
