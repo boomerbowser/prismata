@@ -2,7 +2,11 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans or subagent-driven-development. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status: open questions answered 15 December 2026 (`P-43 A`, `P-44 A`, `P-45 A`); the plan awaits approval with PR #32.**
+**Status: approved 15 December 2026.** Open questions answered (`P-43 A`, `P-44 A`, `P-45 A`), and the plan approved:
+
+> Merge and start
+
+— Meridian, 15 December 2026, asked whether to merge PR #32 and start building Stage 4.
 
 > All A
 
