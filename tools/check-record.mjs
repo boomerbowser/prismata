@@ -99,6 +99,46 @@ export function distance() {
           return { value: css, same: sameLayers(layers(css, env), want.elevation[level]) };
         });
       }
+      const inkRgb = (s) => {
+        const base = want.colours[s.role].rgb;
+        if (!s.toward) return base;
+        const target = s.toward === 'white' ? [255, 255, 255] : [0, 0, 0];
+        return base.map((v, i) => Math.round(v + (target[i] - v) * s.amount));
+      };
+      const raisedSpec = record.hazeRaised;
+      const darkSpec = record.darkRaised;
+      const raisedExp = want.elevation[mode === 'dark' ? darkSpec.base : raisedSpec.base]
+        .filter((l) => !l.inner)
+        .map((l) => ({
+          inner: false,
+          x: l.x,
+          y: l.y * raisedSpec.outer.yScale,
+          blur: l.blur * raisedSpec.outer.blurScale,
+          spread: l.spread,
+          colour: { rgb: l.colour.rgb, alpha: l.colour.alpha * raisedSpec.outer.alphaScale[mode] },
+        }));
+      for (const l of raisedSpec.add[mode]) {
+        const spec = (mode === 'dark' && l.role === 'rim' && !l.inner)
+          ? { ...darkSpec.rim, x: l.x, y: l.y, blur: l.blur, alpha: l.alpha }
+          : l;
+        raisedExp.push({ inner: !!l.inner, x: spec.x, y: spec.y, blur: spec.blur, spread: 0, colour: { rgb: inkRgb(spec), alpha: spec.alpha } });
+      }
+      compare('elevation raised', `${raisedExp.length} layers`, () => {
+        const css = env['--pr-shadow-raised'];
+        return { value: css, same: sameLayers(layers(css, env), raisedExp) };
+      });
+      const dippedExp = record.dipped.recipe[mode].map((l) => ({
+        inner: !!l.inner,
+        x: l.x,
+        y: l.y,
+        blur: l.blur,
+        spread: 0,
+        colour: { rgb: inkRgb(l), alpha: l.alpha },
+      }));
+      compare('elevation dipped', `${dippedExp.length} layers`, () => {
+        const css = env['--pr-shadow-dipped'];
+        return { value: css, same: sameLayers(layers(css, env), dippedExp) };
+      });
       for (const [material, values] of Object.entries(MATERIALS)) {
         for (const [key, property] of Object.entries(values)) {
           const expected = want.materials[material][key];

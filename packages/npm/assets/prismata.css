@@ -321,7 +321,7 @@ dialog.pr-dialog{position:fixed}
   .pr-dialog::backdrop,.pr-mirage::before{--_p-glimmer:var(--pr-overlay-glimmer-accessible);--_p-reverie:var(--pr-overlay-reverie-accessible);--_p-oasis:var(--pr-overlay-oasis-accessible);--_p-aura:var(--pr-overlay-aura-accessible);--_p-sky:var(--pr-atmosphere-image) var(--pr-canvas);--_b-glimmer:none;--_b-reverie:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @media(forced-colors:active){
-  .pr-stone{background:Canvas!important;color:CanvasText!important;border:1px solid CanvasText}
+  .pr-stone{background:Canvas!important;color:CanvasText!important;box-shadow:none!important;border:1px solid CanvasText}
   :is(.pr-stone,.pr-dock-inner)::before{display:none}
   .pr-mirage::before{background:Canvas!important;opacity:.88!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   .pr-dialog::backdrop{background:Canvas!important;filter:opacity(.88)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -2010,10 +2010,14 @@ dialog.pr-dialog:has(> .pr-dialog-body):not([open]) {
 }
 }
 
-/* Haze, raised. The fill takes the float shadow, as the dialog's does: a
-   reading surface that opens over everything, such as a command palette. */
-:is(.pr-haze,.pr-surface).raised::before {
-    box-shadow: var(--pr-shadow-float);
+/* Haze and Stone, raised and dipped (R-27, R-38). Raised lifts gently with
+   two palette lights and near-black dark shadows; dipped sinks inward with
+   inner shadow layers only. */
+:is(.pr-haze,.pr-surface,.pr-stone).raised::before {
+    box-shadow: var(--pr-shadow-raised);
+}
+:is(.pr-haze,.pr-surface,.pr-stone).dipped::before {
+    box-shadow: var(--pr-shadow-dipped);
 }
 
 /* Frost, pane. The content radius, 28px, instead of the panel's 34px: a pane

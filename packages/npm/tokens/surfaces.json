@@ -22,8 +22,8 @@
       "name": "Haze reading surface",
       "materials": ["Haze"],
       "class": ".pr-haze",
-      "use": "Anything read: cards, rows, panels, wells, forms, messages, decisions. 80% fill, 1.95px feather on an isolated paint layer, crisp foreground. `.pr-well` is the same recipe recessed into a Frost or Resin frame. `.pr-haze.overlay` is the recessed overlay: a transient overlay opened inside a pane that is already lifted, drawn as a flat Haze fill with the `--pr-edge` rim and the content shadow, so it can be told from the pane it sits in. `.inset` is a reading card with no border box, its fill inset by `--pr-haze-inset` and no shadow under it: an alert, a result, a product card. `.flush` is the same card filled to its own edge: a thumbnail, a slide, a chart node. `.flat` is the fill on the element itself, with no feather and no layer: a list or accordion row. `.flat.sunken` falls back to the alternate surface instead of the surface: a placeholder. `.raised` gives the fill the float shadow: a command palette (2.7.0).",
-      "also": [".pr-haze.overlay", ".pr-haze.inset", ".pr-haze.flush", ".pr-haze.flat", ".pr-haze.flat.sunken", ".pr-haze.raised"]
+      "use": "Anything read: cards, rows, panels, wells, forms, messages, decisions. 80% fill, 1.95px feather on an isolated paint layer, crisp foreground. `.pr-well` is the same recipe recessed into a Frost or Resin frame. `.pr-haze.overlay` is the recessed overlay: a transient overlay opened inside a pane that is already lifted, drawn as a flat Haze fill with the `--pr-edge` rim and the content shadow, so it can be told from the pane it sits in. `.inset` is a reading card with no border box, its fill inset by `--pr-haze-inset` and no shadow under it: an alert, a result, a product card. `.flush` is the same card filled to its own edge: a thumbnail, a slide, a chart node. `.flat` is the fill on the element itself, with no feather and no layer: a list or accordion row. `.flat.sunken` falls back to the alternate surface instead of the surface: a placeholder. `.raised` gives raised elevation; `.dipped` sinks inward with inner layers only.",
+      "also": [".pr-haze.overlay", ".pr-haze.inset", ".pr-haze.flush", ".pr-haze.flat", ".pr-haze.flat.sunken", ".pr-haze.raised", ".pr-haze.dipped"]
     },
     {
       "id": "resin",
@@ -82,9 +82,11 @@
       "materials": ["Stone"],
       "class": ".pr-stone",
       "use": "A label over an unknown or moving backdrop: a caption on media, a status bar over a scene. 55% light / 60% dark fill, feathered like Haze, crisp text. `.pr-media-caption` is a caption cue rendered by the library: the Stone backing on a box above the transport, never under it. `.large`, `.larger` and `.solid` are the reader's caption style: a cue 1.25 or 1.5 times the size, and a cue on the opaque surface. `::cue` on a `.pr-media` video is the flat fill for the browser's own renderer, which follows the reader's system caption settings.",
-      "also": [".pr-media-caption", ".pr-media-caption.large", ".pr-media-caption.larger", ".pr-media-caption.solid"],
+      "also": [".pr-stone.raised", ".pr-stone.dipped", ".pr-media-caption", ".pr-media-caption.large", ".pr-media-caption.larger", ".pr-media-caption.solid"],
       "partial": {
         ".pr-stone": "Stone backs a label and takes the radius of the element it backs.",
+        ".pr-stone.raised": "Raised Stone: the stone layer gains the raised shadow elevation.",
+        ".pr-stone.dipped": "Dipped Stone: the stone layer sinks inward with inner shadows only.",
         ".pr-media-caption": "A part: the outer element positions the cue, and its inner box (`.pr-media-caption > *`) carries the Stone backing and the radius.",
         ".pr-media-caption.large": "The reader's caption style, larger: `--pr-caption-scale` multiplies the cue's 15px to 28px range on its inner box. Worn with the cue's own recipe.",
         ".pr-media-caption.larger": "The reader's caption style, largest: `--pr-caption-scale` multiplies the cue's 15px to 28px range on its inner box. Worn with the cue's own recipe.",
