@@ -66,15 +66,15 @@ is `canvas` 70% toward black, the inner top edge is `decorative` lifted toward w
 a near-black inner shade sits on the lower edge. Core's content shadow under it is kept at half strength in dark mode (its plum is lighter than a dark surface). Light is unchanged. Compare
 `exports/review/nesting/haze-raised-dark-before-r24.png` with `haze-raised-dark.png`.
 
-## Mirage, the overlay material (R-4, R-14, R-17 to R-20)
+## Overlays — the Mirage family (R-4, R-14, R-17 to R-20, R-60, R-61)
 
-Mirage stops being one darkened overlay and becomes **a set of configurable overlays**,
-each built from one of the other materials (R-17, 4 December: "…turn what was one
-default overlay material into a set of configurable overlay materials"). **Today's
-darkened Mirage is scrapped entirely**: core's recipe (diffusion 28, saturation 1.65,
+The overlay layer stops being one darkened overlay and becomes **a set of five configurable
+overlays** in the Mirage family, each built from one of the other materials (R-17, 4 December: "…turn what was one
+default overlay material into a set of configurable overlay materials"; R-61: the five are **overlays**, and **Mirage** is only the family name). **Today's
+darkened overlay is scrapped entirely**: core's recipe (diffusion 28, saturation 1.65,
 brightness 0.88 and `mirage-fill` over the whole scene) is not an option.
 
-| Option | Built from | Formerly (R-4) | What it is |
+| Overlay | Built from | Formerly (R-4) | What it is |
 |---|---|---|---|
 | **Glimmer** (the default) | Resin | Resin backdrop | Resin's glass (σ 6, refraction 0.3) and fill, dimmed by half of `mirage-fill`: the app stays visible, bent |
 | **Reverie** | Frost | Frost backdrop | Frost's own glass (σ 40, refraction 0.5), fill and grain: the app frosts over |
@@ -82,37 +82,41 @@ brightness 0.88 and `mirage-fill` over the whole scene) is not an option.
 | **Aura** | Stone | Stone wash | Stone's fill, no blur: a flat tint (lightens in light mode, darkens in dark) |
 | **Sky** | Plastic | Plastic curtain | the Plastic atmosphere at 88%: the app recedes into the palette's colour |
 
-The option names are confirmed (R-20, "We approve of Reverie and Aura, please proceed";
-Meridian asked for Mirage-themed words in R-18 and changed two of ours in R-19). Each
+The overlay names are confirmed (R-20, "We approve of Reverie and Aura, please proceed";
+Meridian asked for Mirage-themed words in R-18 and changed two of ours in R-19; R-61 clarifies they are overlays). Each
 names how a mirage looks. Glimmer: the scene glimmers through, bent. Reverie: the scene
 dissolves into a dream, frosted past recognition. Oasis: where the eye rests, a reading
 veil. Aura: an even tint of colour, lighter in light mode and darker in dark. Sky: a
 desert mirage is an image of the sky, and Sky replaces the app with the palette's
-atmosphere. In code each option is named by
+atmosphere. In code each overlay is named by
 its word (e.g. `glimmer`); the material it is built from is in the record (`base`). Values: `record.explorations.overlays`; names:
-`record.overlays.names`; the scrapped overlay is kept for history in
+`record.overlays.names`; accessible rules: `record.overlays.accessible`; the scrapped overlay is kept for history in
 `record.overlays.scrappedOverlays`.
 
-**The default** (R-17, "make the Resin backdrop the default overlay for Mirage"): until a
-product picks its own, Mirage is Glimmer. `mirage-fill` stays as a token, because
+**Accessible variants (R-60).** Without blur, or with less transparency, each overlay
+is its own colour over the canvas at **0.88** opacity (Sky uses its atmosphere; Oasis and
+Aura already have no blur and change only for less transparency). Drawn on the
+`Overlay / <name> / accessible / Prism / <Mode>` boards in `01 Foundations` (Overlays page).
+
+**The default** (R-17, "make the Resin backdrop the default overlay"): until a
+product picks its own, every overlay is Glimmer. `mirage-fill` stays as a historical token, because
 Glimmer dims by half of it. Every existing dialog changes look, so this ships with
-the baseline look (opt-in in 3.x, the default in 4.0.0, as B-15 has every change).
+the baseline look (the default in 4.0.0).
 **Choosing one** (R-14, 4 December: "Default, per-use change"): a product picks its
-default option, and a single use may pick another; Prismata does not fix one per
+default overlay, and a single use may pick another; Prismata does not fix one per
 component kind. The boards Meridian ruled on are
-`exports/review/overlays/overlay-picking-prism-*`. How it is spelled in code is the
-team's to propose; see [rules §4](03-rules-and-documents.md#4-the-material-hierarchy-and-overlays).
+`exports/review/overlays/overlay-picking-prism-*`. See [rules §4](03-rules-and-documents.md#4-the-material-hierarchy-and-overlays).
 
 **A Frost panel never sits on Reverie** (R-21, 4 December, answer 1A). Where a product
 picks Reverie, its Frost panels (drawers, tours, onboarding and search blocks) get
 Glimmer instead.
 
-**Separation** (R-22, answer 2A: "measure first"). Without the darkened Mirage, the
+**Separation** (R-22, answer 2A: "measure first"). Without the darkened overlay, the
 dialog's own edge separates it. Luminance contrast against the scene 4pt outside the
 dialog, lowest side, on the overlay boards: **rim** is the 1pt rim line, **body** the
 dialog 6pt inside its edge.
 
-| Option | Rim, light | Rim, dark | Body, light | Body, dark |
+| Overlay | Rim, light | Rim, dark | Body, light | Body, dark |
 |---|---|---|---|---|
 | Glimmer | 1.67 | 2.83 | 1.23 | 1.02 |
 | Reverie | 1.14 | 2.69 | 1.09 | 1.02 |
@@ -124,7 +128,7 @@ dialog 6pt inside its edge.
 **Ruled (R-26, 4 December, answer 1B): 3:1 on the dialog's rim, in dark mode only.**
 Light mode keeps today's edge. A dialog over an overlay has its rim at white 28% in dark
 mode (core's dark rim is white 17%), which measures 3.12 to 3.19 against the five
-options. Resin's rim elsewhere is unchanged. **Proven narrowly:** measured on Prism, on
+overlays. Resin's rim elsewhere is unchanged. **Proven narrowly:** measured on Prism, on
 the dialog only, with a margin of 0.12 over 3:1. The other palettes, and Frost panels
 over an overlay (the drawer), are measured when batch 3 of the full build draws them. Value: `record.overlays.separation.darkRim`.
 Verify with `node tools/measure-overlay-contrast.cjs exports/vN --min-dark 3`. Numbers:

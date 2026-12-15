@@ -279,7 +279,7 @@ if (record.darkEdge && record.darkEdge.ruled) {
   record.overlayPicking.defaultOverlay.name = D.name;
   record.overlays.defaultName = D.name;
   record.overlayPicking.status = 'ruled: default-and-use (R-14) and the default, ' + D.name + ' (R-17); the other cells remain proposals';
-  record.overlays.picking.defaultRule = 'Until a product picks its own default, every overlay is ' + D.name + ' (Mirage built from ' + D.base[0].toUpperCase() + D.base.slice(1) + '; formerly ' + D.formerly + ')';
+  record.overlays.picking.defaultRule = 'Until a product picks its own default, every overlay is ' + D.name;
 }
 // Batch 1 of the full build: core's catalogue, surfaces and motion recipes, read as core
 // states them (no new values), and every component state mapped to a family (R-28).

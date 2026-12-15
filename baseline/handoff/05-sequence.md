@@ -98,7 +98,7 @@ then the batch 8 review (R-50, R-51). What each item below was, and where it sta
 
 - **The team's plan** for the realignment, which nothing in section 1 starts without.
 
-Settled in the first batch and not open: refraction is measured at web conformance (M5,
+Settled in the first batch and not open: refraction was measured on 13 December 2026 (`record/measurements/2026-12-13-glass-refraction.json`), with tolerances ruled at web conformance (M5,
 answer 6A); framing breaks are checked per platform during its realignment, with no
 separate audit now (answer 7B); the Scenes page keeps copying the site's note (8A); the
 twelve Haze over Resin scenes stay (9A); `mirage-fill` keeps its name (10A).
