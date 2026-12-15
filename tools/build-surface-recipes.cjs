@@ -609,10 +609,19 @@ function branchShape(branch) {
 
 function normalise(resolved) {
   const own = resolved.base[''] || new Map();
-  const value = (p) => (own.has(p) ? own.get(p).value : null);
+  const before = resolved.base['::before'] || new Map();
+  const value = (p, src = own) => (src.has(p) ? src.get(p).value : null);
   const consumed = new Set();
   const take = (p) => { consumed.add(p); return value(p); };
   const diagnostics = [];
+
+  /* Glass surfaces (Frost, Resin, Dock, Table-scroll) paint their fill and
+     backdrop-filter on `::before` beside their content so nested controls keep
+     their own glass. When the element itself has no backdrop-filter and
+     `::before` has one, `fill`, `blur` and `saturation` come from `::before`. */
+  const beforeBackdrop = value('backdrop-filter', before);
+  const ownBackdrop = value('backdrop-filter', own);
+  const glassOnBefore = ownBackdrop === null && beforeBackdrop !== null && beforeBackdrop !== 'none';
 
   /* Fill is whichever of `background` and `background-color` wins. */
   let fill = null;
@@ -620,18 +629,24 @@ function normalise(resolved) {
   const bgc = own.get('background-color');
   if (bg && (!bgc || compareTuple(bg.key, bgc.key) > 0)) { fill = take('background'); }
   else if (bgc) { fill = take('background-color'); }
+  else if (glassOnBefore) {
+    const bbg = before.get('background');
+    const bbgc = before.get('background-color');
+    if (bbg && (!bbgc || compareTuple(bbg.key, bbgc.key) > 0)) fill = bbg.value;
+    else if (bbgc) fill = bbgc.value;
+  }
 
   let blur = null;
   let saturation = null;
-  const backdrop = value('backdrop-filter');
+  const backdrop = ownBackdrop !== null ? ownBackdrop : (glassOnBefore ? beforeBackdrop : null);
   if (backdrop !== null) {
     const { functions, rest } = filterFunctions(backdrop);
     blur = functions.blur ?? null;
     saturation = functions.saturate ?? null;
     const extra = Object.keys(functions).filter((f) => f !== 'blur' && f !== 'saturate');
-    if (!extra.length && !rest) consumed.add('backdrop-filter');
-    const webkit = value('-webkit-backdrop-filter');
-    if (webkit === backdrop) consumed.add('-webkit-backdrop-filter');
+    if (!glassOnBefore && !extra.length && !rest) consumed.add('backdrop-filter');
+    const webkit = glassOnBefore ? value('-webkit-backdrop-filter', before) : value('-webkit-backdrop-filter');
+    if (!glassOnBefore && webkit === backdrop) consumed.add('-webkit-backdrop-filter');
     else if (webkit === null && backdrop !== 'none') diagnostics.push('backdrop-filter has no -webkit-backdrop-filter twin, so Safari before 18 renders no diffusion');
   }
 

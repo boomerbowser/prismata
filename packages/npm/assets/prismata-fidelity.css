@@ -74,6 +74,10 @@
   background-size: var(--pr-lite-w, 100vw) var(--pr-lite-h, 100vh);
   background-position: calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px));
 }
+:where([data-prismata-fidelity=lite]) :is(.pr-frost,.pr-acrylic,.pr-resin,.pr-glass,.pr-dock,.pr-table-scroll)::before {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  background-color: transparent;
+}
 
 /* Mirage takes its own opaque scrim, the recipe it already uses where a
    browser cannot filter. A full-viewport blur is the single most expensive

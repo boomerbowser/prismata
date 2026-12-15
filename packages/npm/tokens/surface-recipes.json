@@ -135,11 +135,13 @@
       },
       "layers": {
         "::before": {
-          "background-image": "url('grain.svg')",
+          "-webkit-backdrop-filter": "blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation))",
+          "backdrop-filter": "blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation))",
+          "background-color": "var(--pr-frost-fill)",
+          "background-image": "url('grain-overlay.svg')",
           "border-radius": "inherit",
           "content": "''",
           "inset": "0",
-          "opacity": "var(--pr-grain-opacity)",
           "pointer-events": "none",
           "position": "absolute",
           "z-index": "-1"
@@ -148,25 +150,25 @@
       "fallbacks": {
         "opaque": {
           "declarations": {
-            "-webkit-backdrop-filter": "none",
-            "backdrop-filter": "none",
             "background": "var(--pr-surface)",
             "border-color": "var(--pr-outline)"
           },
           "layers": {
             "::before": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
               "display": "none"
             }
           }
         },
         "reducedTransparency": {
           "declarations": {
-            "-webkit-backdrop-filter": "none",
-            "backdrop-filter": "none",
             "background": "var(--pr-surface)"
           },
           "layers": {
             "::before": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
               "display": "none"
             }
           }
@@ -182,6 +184,8 @@
           },
           "layers": {
             "::before": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
               "display": "none"
             }
           }
@@ -190,6 +194,11 @@
           "declarations": {
             "background": "var(--pr-surface)",
             "border-color": "var(--pr-outline)"
+          },
+          "layers": {
+            "::before": {
+              "display": "none"
+            }
           }
         }
       },
@@ -211,6 +220,13 @@
               "background-image": "linear-gradient(var(--pr-frost-fill), var(--pr-frost-fill)), var(--pr-atmosphere-image, none)",
               "background-position": "calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px))",
               "background-size": "var(--pr-lite-w, 100vw) var(--pr-lite-h, 100vh)"
+            },
+            "layers": {
+              "::before": {
+                "-webkit-backdrop-filter": "none",
+                "backdrop-filter": "none",
+                "background-color": "transparent"
+              }
             },
             "conditions": {
               "@media (forced-colors:active)": {
@@ -265,11 +281,13 @@
           },
           "layers": {
             "::before": {
-              "background-image": "url('grain.svg')",
+              "-webkit-backdrop-filter": "blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation))",
+              "backdrop-filter": "blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation))",
+              "background-color": "var(--pr-frost-fill)",
+              "background-image": "url('grain-overlay.svg')",
               "border-radius": "inherit",
               "content": "''",
               "inset": "0",
-              "opacity": "var(--pr-grain-opacity)",
               "pointer-events": "none",
               "position": "absolute",
               "z-index": "-1"
@@ -278,25 +296,25 @@
           "fallbacks": {
             "opaque": {
               "declarations": {
-                "-webkit-backdrop-filter": "none",
-                "backdrop-filter": "none",
                 "background": "var(--pr-surface)",
                 "border-color": "var(--pr-outline)"
               },
               "layers": {
                 "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
                   "display": "none"
                 }
               }
             },
             "reducedTransparency": {
               "declarations": {
-                "-webkit-backdrop-filter": "none",
-                "backdrop-filter": "none",
                 "background": "var(--pr-surface)"
               },
               "layers": {
                 "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
                   "display": "none"
                 }
               }
@@ -312,6 +330,8 @@
               },
               "layers": {
                 "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
                   "display": "none"
                 }
               }
@@ -320,6 +340,11 @@
               "declarations": {
                 "background": "var(--pr-surface)",
                 "border-color": "var(--pr-outline)"
+              },
+              "layers": {
+                "::before": {
+                  "display": "none"
+                }
               }
             }
           },
@@ -341,6 +366,13 @@
                   "background-image": "linear-gradient(var(--pr-frost-fill), var(--pr-frost-fill)), var(--pr-atmosphere-image, none)",
                   "background-position": "calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px))",
                   "background-size": "var(--pr-lite-w, 100vw) var(--pr-lite-h, 100vh)"
+                },
+                "layers": {
+                  "::before": {
+                    "-webkit-backdrop-filter": "none",
+                    "backdrop-filter": "none",
+                    "background-color": "transparent"
+                  }
                 },
                 "conditions": {
                   "@media (forced-colors:active)": {
@@ -392,11 +424,13 @@
           },
           "layers": {
             "::before": {
-              "background-image": "url('grain.svg')",
+              "-webkit-backdrop-filter": "blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation))",
+              "backdrop-filter": "blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation))",
+              "background-color": "var(--pr-frost-fill)",
+              "background-image": "url('grain-overlay.svg')",
               "border-radius": "inherit",
               "content": "''",
               "inset": "0",
-              "opacity": "var(--pr-grain-opacity)",
               "pointer-events": "none",
               "position": "absolute",
               "z-index": "-1"
@@ -405,25 +439,25 @@
           "fallbacks": {
             "opaque": {
               "declarations": {
-                "-webkit-backdrop-filter": "none",
-                "backdrop-filter": "none",
                 "background": "var(--pr-surface)",
                 "border-color": "var(--pr-outline)"
               },
               "layers": {
                 "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
                   "display": "none"
                 }
               }
             },
             "reducedTransparency": {
               "declarations": {
-                "-webkit-backdrop-filter": "none",
-                "backdrop-filter": "none",
                 "background": "var(--pr-surface)"
               },
               "layers": {
                 "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
                   "display": "none"
                 }
               }
@@ -439,6 +473,8 @@
               },
               "layers": {
                 "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
                   "display": "none"
                 }
               }
@@ -447,6 +483,11 @@
               "declarations": {
                 "background": "var(--pr-surface)",
                 "border-color": "var(--pr-outline)"
+              },
+              "layers": {
+                "::before": {
+                  "display": "none"
+                }
               }
             }
           },
@@ -468,6 +509,13 @@
                   "background-image": "linear-gradient(var(--pr-frost-fill), var(--pr-frost-fill)), var(--pr-atmosphere-image, none)",
                   "background-position": "calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px))",
                   "background-size": "var(--pr-lite-w, 100vw) var(--pr-lite-h, 100vh)"
+                },
+                "layers": {
+                  "::before": {
+                    "-webkit-backdrop-filter": "none",
+                    "backdrop-filter": "none",
+                    "background-color": "transparent"
+                  }
                 },
                 "conditions": {
                   "@media (forced-colors:active)": {
@@ -519,12 +567,13 @@
           },
           "layers": {
             "::before": {
-              "background-image": "url('grain.svg')",
+              "-webkit-backdrop-filter": "blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation))",
+              "backdrop-filter": "blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation))",
+              "background-color": "var(--pr-frost-fill)",
+              "background-image": "none",
               "border-radius": "inherit",
               "content": "''",
-              "display": "none",
               "inset": "0",
-              "opacity": "var(--pr-grain-opacity)",
               "pointer-events": "none",
               "position": "absolute",
               "z-index": "-1"
@@ -533,17 +582,27 @@
           "fallbacks": {
             "opaque": {
               "declarations": {
-                "-webkit-backdrop-filter": "none",
-                "backdrop-filter": "none",
                 "background": "var(--pr-surface)",
                 "border-color": "var(--pr-outline)"
+              },
+              "layers": {
+                "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
+                  "display": "none"
+                }
               }
             },
             "reducedTransparency": {
               "declarations": {
-                "-webkit-backdrop-filter": "none",
-                "backdrop-filter": "none",
                 "background": "var(--pr-surface)"
+              },
+              "layers": {
+                "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
+                  "display": "none"
+                }
               }
             },
             "forcedColors": {
@@ -554,12 +613,24 @@
                 "border": "1px solid CanvasText",
                 "box-shadow": "none",
                 "color": "CanvasText"
+              },
+              "layers": {
+                "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
+                  "display": "none"
+                }
               }
             },
             "noBackdropFilter": {
               "declarations": {
                 "background": "var(--pr-surface)",
                 "border-color": "var(--pr-outline)"
+              },
+              "layers": {
+                "::before": {
+                  "display": "none"
+                }
               }
             }
           },
@@ -581,6 +652,13 @@
                   "background-image": "linear-gradient(var(--pr-frost-fill), var(--pr-frost-fill)), var(--pr-atmosphere-image, none)",
                   "background-position": "calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px))",
                   "background-size": "var(--pr-lite-w, 100vw) var(--pr-lite-h, 100vh)"
+                },
+                "layers": {
+                  "::before": {
+                    "-webkit-backdrop-filter": "none",
+                    "backdrop-filter": "none",
+                    "background-color": "transparent"
+                  }
                 },
                 "conditions": {
                   "@media (forced-colors:active)": {
@@ -632,11 +710,13 @@
           },
           "layers": {
             "::before": {
-              "background-image": "url('grain.svg')",
+              "-webkit-backdrop-filter": "blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation))",
+              "backdrop-filter": "blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation))",
+              "background-color": "var(--pr-frost-fill)",
+              "background-image": "url('grain-overlay.svg')",
               "border-radius": "inherit",
               "content": "''",
               "inset": "0",
-              "opacity": "var(--pr-grain-opacity)",
               "pointer-events": "none",
               "position": "absolute",
               "z-index": "-1"
@@ -645,25 +725,25 @@
           "fallbacks": {
             "opaque": {
               "declarations": {
-                "-webkit-backdrop-filter": "none",
-                "backdrop-filter": "none",
                 "background": "var(--pr-surface)",
                 "border-color": "var(--pr-outline)"
               },
               "layers": {
                 "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
                   "display": "none"
                 }
               }
             },
             "reducedTransparency": {
               "declarations": {
-                "-webkit-backdrop-filter": "none",
-                "backdrop-filter": "none",
                 "background": "var(--pr-surface)"
               },
               "layers": {
                 "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
                   "display": "none"
                 }
               }
@@ -678,6 +758,8 @@
               },
               "layers": {
                 "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
                   "display": "none"
                 }
               }
@@ -686,6 +768,11 @@
               "declarations": {
                 "background": "var(--pr-surface)",
                 "border-color": "var(--pr-outline)"
+              },
+              "layers": {
+                "::before": {
+                  "display": "none"
+                }
               }
             }
           },
@@ -707,6 +794,13 @@
                   "background-image": "linear-gradient(var(--pr-frost-fill), var(--pr-frost-fill)), var(--pr-atmosphere-image, none)",
                   "background-position": "calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px))",
                   "background-size": "var(--pr-lite-w, 100vw) var(--pr-lite-h, 100vh)"
+                },
+                "layers": {
+                  "::before": {
+                    "-webkit-backdrop-filter": "none",
+                    "backdrop-filter": "none",
+                    "background-color": "transparent"
+                  }
                 },
                 "conditions": {
                   "@media (forced-colors:active)": {
@@ -766,11 +860,13 @@
           },
           "layers": {
             "::before": {
-              "background-image": "url('grain.svg')",
+              "-webkit-backdrop-filter": "blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation))",
+              "backdrop-filter": "blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation))",
+              "background-color": "var(--pr-frost-fill)",
+              "background-image": "url('grain-overlay.svg')",
               "border-radius": "inherit",
               "content": "''",
               "inset": "0",
-              "opacity": "var(--pr-grain-opacity)",
               "pointer-events": "none",
               "position": "absolute",
               "z-index": "-1"
@@ -779,25 +875,25 @@
           "fallbacks": {
             "opaque": {
               "declarations": {
-                "-webkit-backdrop-filter": "none",
-                "backdrop-filter": "none",
                 "background": "var(--pr-surface)",
                 "border-color": "var(--pr-outline)"
               },
               "layers": {
                 "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
                   "display": "none"
                 }
               }
             },
             "reducedTransparency": {
               "declarations": {
-                "-webkit-backdrop-filter": "none",
-                "backdrop-filter": "none",
                 "background": "var(--pr-surface)"
               },
               "layers": {
                 "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
                   "display": "none"
                 }
               }
@@ -812,6 +908,8 @@
               },
               "layers": {
                 "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
                   "display": "none"
                 }
               }
@@ -820,6 +918,11 @@
               "declarations": {
                 "background": "var(--pr-surface)",
                 "border-color": "var(--pr-outline)"
+              },
+              "layers": {
+                "::before": {
+                  "display": "none"
+                }
               }
             }
           },
@@ -841,6 +944,13 @@
                   "background-image": "linear-gradient(var(--pr-frost-fill), var(--pr-frost-fill)), var(--pr-atmosphere-image, none)",
                   "background-position": "calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px))",
                   "background-size": "var(--pr-lite-w, 100vw) var(--pr-lite-h, 100vh)"
+                },
+                "layers": {
+                  "::before": {
+                    "-webkit-backdrop-filter": "none",
+                    "backdrop-filter": "none",
+                    "background-color": "transparent"
+                  }
                 },
                 "conditions": {
                   "@media (forced-colors:active)": {
@@ -917,11 +1027,13 @@
               "z-index": "-1"
             },
             "::before": {
-              "background-image": "url('grain.svg')",
+              "-webkit-backdrop-filter": "blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation))",
+              "backdrop-filter": "blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation))",
+              "background-color": "var(--pr-frost-fill)",
+              "background-image": "url('grain-overlay.svg')",
               "border-radius": "inherit",
               "content": "''",
               "inset": "0",
-              "opacity": "var(--pr-grain-opacity)",
               "pointer-events": "none",
               "position": "absolute",
               "z-index": "-1"
@@ -930,8 +1042,6 @@
           "fallbacks": {
             "opaque": {
               "declarations": {
-                "-webkit-backdrop-filter": "none",
-                "backdrop-filter": "none",
                 "background": "var(--pr-surface)",
                 "border-color": "var(--pr-outline)"
               },
@@ -941,14 +1051,14 @@
                   "filter": "none"
                 },
                 "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
                   "display": "none"
                 }
               }
             },
             "reducedTransparency": {
               "declarations": {
-                "-webkit-backdrop-filter": "none",
-                "backdrop-filter": "none",
                 "background": "var(--pr-surface)"
               },
               "layers": {
@@ -957,6 +1067,8 @@
                   "filter": "none"
                 },
                 "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
                   "display": "none"
                 }
               }
@@ -975,6 +1087,8 @@
                   "display": "none"
                 },
                 "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
                   "display": "none"
                 }
               }
@@ -983,6 +1097,11 @@
               "declarations": {
                 "background": "var(--pr-surface)",
                 "border-color": "var(--pr-outline)"
+              },
+              "layers": {
+                "::before": {
+                  "display": "none"
+                }
               }
             }
           },
@@ -1004,6 +1123,13 @@
                   "background-image": "linear-gradient(var(--pr-frost-fill), var(--pr-frost-fill)), var(--pr-atmosphere-image, none)",
                   "background-position": "calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px))",
                   "background-size": "var(--pr-lite-w, 100vw) var(--pr-lite-h, 100vh)"
+                },
+                "layers": {
+                  "::before": {
+                    "-webkit-backdrop-filter": "none",
+                    "backdrop-filter": "none",
+                    "background-color": "transparent"
+                  }
                 },
                 "conditions": {
                   "@media (forced-colors:active)": {
@@ -1048,7 +1174,6 @@
         "--pr-frost-fill",
         "--pr-frost-reading-inset",
         "--pr-frost-saturation",
-        "--pr-grain-opacity",
         "--pr-haze-feather",
         "--pr-haze-fill",
         "--pr-haze-inset",
@@ -1743,7 +1868,10 @@
           "position": "absolute"
         },
         "::before": {
-          "background": "linear-gradient(145deg,rgba(255,255,255,.23),transparent 32%,transparent 69%,rgba(255,255,255,.10))",
+          "-webkit-backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))",
+          "backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))",
+          "background-color": "var(--pr-resin-fill)",
+          "background-image": "linear-gradient(145deg,rgba(255,255,255,.23),transparent 32%,transparent 69%,rgba(255,255,255,.10))",
           "border-radius": "inherit",
           "content": "''",
           "inset": "0",
@@ -1755,31 +1883,35 @@
       "fallbacks": {
         "opaque": {
           "declarations": {
-            "-webkit-backdrop-filter": "none",
-            "backdrop-filter": "none",
             "background": "var(--pr-surface)",
             "border-color": "var(--pr-outline)"
           },
           "layers": {
             "::after": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
               "display": "none"
             },
             "::before": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
               "display": "none"
             }
           }
         },
         "reducedTransparency": {
           "declarations": {
-            "-webkit-backdrop-filter": "none",
-            "backdrop-filter": "none",
             "background": "var(--pr-surface)"
           },
           "layers": {
             "::after": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
               "display": "none"
             },
             "::before": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
               "display": "none"
             }
           }
@@ -1795,9 +1927,13 @@
           },
           "layers": {
             "::after": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
               "display": "none"
             },
             "::before": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
               "display": "none"
             }
           }
@@ -1806,6 +1942,14 @@
           "declarations": {
             "background": "var(--pr-surface)",
             "border-color": "var(--pr-outline)"
+          },
+          "layers": {
+            "::after": {
+              "display": "none"
+            },
+            "::before": {
+              "display": "none"
+            }
           }
         }
       },
@@ -1826,6 +1970,13 @@
               "background-image": "linear-gradient(var(--pr-resin-fill), var(--pr-resin-fill)), var(--pr-lite-under, var(--pr-atmosphere-image, none), linear-gradient(var(--pr-atmosphere-base, var(--pr-canvas)), var(--pr-atmosphere-base, var(--pr-canvas))))",
               "background-position": "calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px))",
               "background-size": "var(--pr-lite-w, 100vw) var(--pr-lite-h, 100vh)"
+            },
+            "layers": {
+              "::before": {
+                "-webkit-backdrop-filter": "none",
+                "backdrop-filter": "none",
+                "background-color": "transparent"
+              }
             },
             "conditions": {
               "@media (forced-colors:active)": {
@@ -1891,7 +2042,10 @@
               "position": "absolute"
             },
             "::before": {
-              "background": "linear-gradient(145deg,rgba(255,255,255,.23),transparent 32%,transparent 69%,rgba(255,255,255,.10))",
+              "-webkit-backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))",
+              "backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))",
+              "background-color": "var(--pr-resin-fill)",
+              "background-image": "linear-gradient(145deg,rgba(255,255,255,.23),transparent 32%,transparent 69%,rgba(255,255,255,.10))",
               "border-radius": "inherit",
               "content": "''",
               "inset": "0",
@@ -1903,31 +2057,35 @@
           "fallbacks": {
             "opaque": {
               "declarations": {
-                "-webkit-backdrop-filter": "none",
-                "backdrop-filter": "none",
                 "background": "var(--pr-surface)",
                 "border-color": "var(--pr-outline)"
               },
               "layers": {
                 "::after": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
                   "display": "none"
                 },
                 "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
                   "display": "none"
                 }
               }
             },
             "reducedTransparency": {
               "declarations": {
-                "-webkit-backdrop-filter": "none",
-                "backdrop-filter": "none",
                 "background": "var(--pr-surface)"
               },
               "layers": {
                 "::after": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
                   "display": "none"
                 },
                 "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
                   "display": "none"
                 }
               }
@@ -1943,9 +2101,13 @@
               },
               "layers": {
                 "::after": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
                   "display": "none"
                 },
                 "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
                   "display": "none"
                 }
               }
@@ -1954,6 +2116,14 @@
               "declarations": {
                 "background": "var(--pr-surface)",
                 "border-color": "var(--pr-outline)"
+              },
+              "layers": {
+                "::after": {
+                  "display": "none"
+                },
+                "::before": {
+                  "display": "none"
+                }
               }
             }
           },
@@ -1982,6 +2152,13 @@
                   "background-image": "linear-gradient(var(--pr-resin-fill), var(--pr-resin-fill)), var(--pr-lite-under, var(--pr-atmosphere-image, none), linear-gradient(var(--pr-atmosphere-base, var(--pr-canvas)), var(--pr-atmosphere-base, var(--pr-canvas))))",
                   "background-position": "calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px))",
                   "background-size": "var(--pr-lite-w, 100vw) var(--pr-lite-h, 100vh)"
+                },
+                "layers": {
+                  "::before": {
+                    "-webkit-backdrop-filter": "none",
+                    "backdrop-filter": "none",
+                    "background-color": "transparent"
+                  }
                 },
                 "conditions": {
                   "@media (forced-colors:active)": {
@@ -2042,10 +2219,12 @@
               "position": "absolute"
             },
             "::before": {
-              "background": "linear-gradient(145deg,rgba(255,255,255,.23),transparent 32%,transparent 69%,rgba(255,255,255,.10))",
+              "-webkit-backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))",
+              "backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))",
+              "background-color": "var(--pr-resin-fill)",
+              "background-image": "none",
               "border-radius": "inherit",
               "content": "''",
-              "display": "none",
               "inset": "0",
               "pointer-events": "none",
               "position": "absolute",
@@ -2055,17 +2234,35 @@
           "fallbacks": {
             "opaque": {
               "declarations": {
-                "-webkit-backdrop-filter": "none",
-                "backdrop-filter": "none",
                 "background": "var(--pr-surface)",
                 "border-color": "var(--pr-outline)"
+              },
+              "layers": {
+                "::after": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none"
+                },
+                "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
+                  "display": "none"
+                }
               }
             },
             "reducedTransparency": {
               "declarations": {
-                "-webkit-backdrop-filter": "none",
-                "backdrop-filter": "none",
                 "background": "var(--pr-surface)"
+              },
+              "layers": {
+                "::after": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none"
+                },
+                "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
+                  "display": "none"
+                }
               }
             },
             "forcedColors": {
@@ -2076,12 +2273,28 @@
                 "border": "1px solid CanvasText",
                 "box-shadow": "none",
                 "color": "CanvasText"
+              },
+              "layers": {
+                "::after": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none"
+                },
+                "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
+                  "display": "none"
+                }
               }
             },
             "noBackdropFilter": {
               "declarations": {
                 "background": "var(--pr-surface)",
                 "border-color": "var(--pr-outline)"
+              },
+              "layers": {
+                "::before": {
+                  "display": "none"
+                }
               }
             }
           },
@@ -2102,6 +2315,13 @@
                   "background-image": "linear-gradient(var(--pr-resin-fill), var(--pr-resin-fill)), var(--pr-lite-under, var(--pr-atmosphere-image, none), linear-gradient(var(--pr-atmosphere-base, var(--pr-canvas)), var(--pr-atmosphere-base, var(--pr-canvas))))",
                   "background-position": "calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px))",
                   "background-size": "var(--pr-lite-w, 100vw) var(--pr-lite-h, 100vh)"
+                },
+                "layers": {
+                  "::before": {
+                    "-webkit-backdrop-filter": "none",
+                    "backdrop-filter": "none",
+                    "background-color": "transparent"
+                  }
                 },
                 "conditions": {
                   "@media (forced-colors:active)": {
@@ -2162,10 +2382,12 @@
               "position": "absolute"
             },
             "::before": {
-              "background": "linear-gradient(145deg,rgba(255,255,255,.23),transparent 32%,transparent 69%,rgba(255,255,255,.10))",
+              "-webkit-backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))",
+              "backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))",
+              "background-color": "var(--pr-resin-fill)",
+              "background-image": "none",
               "border-radius": "inherit",
               "content": "''",
-              "display": "none",
               "inset": "0",
               "pointer-events": "none",
               "position": "absolute",
@@ -2175,17 +2397,35 @@
           "fallbacks": {
             "opaque": {
               "declarations": {
-                "-webkit-backdrop-filter": "none",
-                "backdrop-filter": "none",
                 "background": "var(--pr-outline)",
                 "border-color": "var(--pr-outline)"
+              },
+              "layers": {
+                "::after": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none"
+                },
+                "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
+                  "display": "none"
+                }
               }
             },
             "reducedTransparency": {
               "declarations": {
-                "-webkit-backdrop-filter": "none",
-                "backdrop-filter": "none",
                 "background": "var(--pr-outline)"
+              },
+              "layers": {
+                "::after": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none"
+                },
+                "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
+                  "display": "none"
+                }
               }
             },
             "forcedColors": {
@@ -2195,12 +2435,28 @@
                 "background": "CanvasText",
                 "box-shadow": "none",
                 "color": "CanvasText"
+              },
+              "layers": {
+                "::after": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none"
+                },
+                "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
+                  "display": "none"
+                }
               }
             },
             "noBackdropFilter": {
               "declarations": {
                 "background": "var(--pr-outline)",
                 "border-color": "var(--pr-outline)"
+              },
+              "layers": {
+                "::before": {
+                  "display": "none"
+                }
               }
             }
           },
@@ -2221,6 +2477,13 @@
                   "background-image": "linear-gradient(var(--pr-resin-fill), var(--pr-resin-fill)), var(--pr-lite-under, var(--pr-atmosphere-image, none), linear-gradient(var(--pr-atmosphere-base, var(--pr-canvas)), var(--pr-atmosphere-base, var(--pr-canvas))))",
                   "background-position": "calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px))",
                   "background-size": "var(--pr-lite-w, 100vw) var(--pr-lite-h, 100vh)"
+                },
+                "layers": {
+                  "::before": {
+                    "-webkit-backdrop-filter": "none",
+                    "backdrop-filter": "none",
+                    "background-color": "transparent"
+                  }
                 },
                 "conditions": {
                   "@media (forced-colors:active)": {
@@ -2318,7 +2581,10 @@
           "position": "absolute"
         },
         "::before": {
-          "background": "linear-gradient(145deg,rgba(255,255,255,.23),transparent 32%,transparent 69%,rgba(255,255,255,.10))",
+          "-webkit-backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))",
+          "backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))",
+          "background-color": "var(--pr-resin-fill)",
+          "background-image": "linear-gradient(145deg,rgba(255,255,255,.23),transparent 32%,transparent 69%,rgba(255,255,255,.10))",
           "border-radius": "inherit",
           "content": "''",
           "inset": "0",
@@ -2330,31 +2596,35 @@
       "fallbacks": {
         "opaque": {
           "declarations": {
-            "-webkit-backdrop-filter": "none",
-            "backdrop-filter": "none",
             "background": "var(--pr-surface)",
             "border-color": "var(--pr-outline)"
           },
           "layers": {
             "::after": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
               "display": "none"
             },
             "::before": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
               "display": "none"
             }
           }
         },
         "reducedTransparency": {
           "declarations": {
-            "-webkit-backdrop-filter": "none",
-            "backdrop-filter": "none",
             "background": "var(--pr-surface)"
           },
           "layers": {
             "::after": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
               "display": "none"
             },
             "::before": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
               "display": "none"
             }
           }
@@ -2370,9 +2640,13 @@
           },
           "layers": {
             "::after": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
               "display": "none"
             },
             "::before": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
               "display": "none"
             }
           }
@@ -2381,6 +2655,14 @@
           "declarations": {
             "background": "var(--pr-surface)",
             "border-color": "var(--pr-outline)"
+          },
+          "layers": {
+            "::after": {
+              "display": "none"
+            },
+            "::before": {
+              "display": "none"
+            }
           }
         }
       },
@@ -2401,6 +2683,13 @@
               "background-image": "linear-gradient(var(--pr-resin-fill), var(--pr-resin-fill)), var(--pr-lite-under, var(--pr-atmosphere-image, none), linear-gradient(var(--pr-atmosphere-base, var(--pr-canvas)), var(--pr-atmosphere-base, var(--pr-canvas))))",
               "background-position": "calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px))",
               "background-size": "var(--pr-lite-w, 100vw) var(--pr-lite-h, 100vh)"
+            },
+            "layers": {
+              "::before": {
+                "-webkit-backdrop-filter": "none",
+                "backdrop-filter": "none",
+                "background-color": "transparent"
+              }
             },
             "conditions": {
               "@media (forced-colors:active)": {
@@ -4655,7 +4944,7 @@
       "radius": "var(--pr-radius)",
       "padding": null,
       "haze": {
-        "layer": "::before",
+        "layer": "::after",
         "inset": "6px",
         "fill": "var(--pr-haze-fill)",
         "feather": "var(--pr-haze-feather)",
@@ -4673,7 +4962,7 @@
         "touch-action": "pan-x pan-y"
       },
       "layers": {
-        "::before": {
+        "::after": {
           "background": "var(--pr-haze-fill)",
           "border-radius": "inherit",
           "content": "''",
@@ -4682,44 +4971,70 @@
           "pointer-events": "none",
           "position": "absolute",
           "z-index": "-1"
+        },
+        "::before": {
+          "-webkit-backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))",
+          "backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))",
+          "background-color": "var(--pr-resin-fill)",
+          "border-radius": "inherit",
+          "content": "''",
+          "inset": "0",
+          "pointer-events": "none",
+          "position": "absolute",
+          "z-index": "-2"
         }
       },
       "fallbacks": {
         "opaque": {
           "declarations": {
-            "-webkit-backdrop-filter": "none",
-            "backdrop-filter": "none",
             "background": "var(--pr-surface)"
           },
           "layers": {
+            "::after": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
+              "display": "none"
+            },
             "::before": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
               "display": "none"
             }
           }
         },
         "reducedTransparency": {
           "declarations": {
-            "-webkit-backdrop-filter": "none",
-            "backdrop-filter": "none",
             "background": "var(--pr-surface)"
           },
           "layers": {
+            "::after": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
+              "display": "none"
+            },
             "::before": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
               "display": "none"
             }
           }
         },
         "forcedColors": {
           "declarations": {
-            "-webkit-backdrop-filter": "none",
-            "backdrop-filter": "none",
             "background": "Canvas",
             "border": "1px solid CanvasText",
             "box-shadow": "none",
             "scrollbar-color": "CanvasText Canvas"
           },
           "layers": {
+            "::after": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
+              "display": "none"
+            },
             "::before": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
               "display": "none"
             }
           }
@@ -4766,6 +5081,8 @@
         "fidelity": {
           "lite": {
             "declarations": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
               "background-color": "transparent",
               "background-image": "linear-gradient(var(--pr-resin-fill), var(--pr-resin-fill)), var(--pr-lite-under, var(--pr-atmosphere-image, none), linear-gradient(var(--pr-atmosphere-base, var(--pr-canvas)), var(--pr-atmosphere-base, var(--pr-canvas))))",
               "background-position": "calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px))",
@@ -4776,27 +5093,31 @@
                 "declarations": {
                   "background-image": "none"
                 }
+              },
+              "@media (prefers-reduced-transparency:reduce)": {
+                "declarations": {
+                  "background": "var(--pr-surface)"
+                }
               }
             },
             "shadowed": [
               {
-                "layer": null,
-                "property": "background",
-                "value": "var(--pr-surface)",
-                "by": "var(--pr-resin-fill)",
-                "condition": "@media (prefers-reduced-transparency:reduce)"
-              },
-              {
-                "layer": null,
+                "layer": "::before",
                 "property": "-webkit-backdrop-filter",
                 "value": "none",
                 "by": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))"
               },
               {
-                "layer": null,
+                "layer": "::before",
                 "property": "backdrop-filter",
                 "value": "none",
                 "by": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))"
+              },
+              {
+                "layer": "::before",
+                "property": "background-color",
+                "value": "transparent",
+                "by": "var(--pr-resin-fill)"
               }
             ]
           },
@@ -4806,17 +5127,13 @@
                 "declarations": {
                   "background-image": "none"
                 }
+              },
+              "@media (prefers-reduced-transparency:reduce)": {
+                "declarations": {
+                  "background": "var(--pr-surface)"
+                }
               }
-            },
-            "shadowed": [
-              {
-                "layer": null,
-                "property": "background",
-                "value": "var(--pr-surface)",
-                "by": "var(--pr-resin-fill)",
-                "condition": "@media (prefers-reduced-transparency:reduce)"
-              }
-            ]
+            }
           }
         }
       },
@@ -4914,7 +5231,7 @@
       "radius": "calc(26px + 9px + 1px)",
       "padding": "9px",
       "haze": {
-        "layer": "::before",
+        "layer": "::after",
         "inset": "var(--pr-haze-inset)",
         "fill": "var(--pr-haze-fill)",
         "feather": "var(--pr-haze-feather)",
@@ -4930,7 +5247,7 @@
         "position": "relative"
       },
       "layers": {
-        "::before": {
+        "::after": {
           "background": "var(--pr-haze-fill)",
           "border-radius": "inherit",
           "content": "''",
@@ -4939,33 +5256,59 @@
           "pointer-events": "none",
           "position": "absolute",
           "z-index": "-1"
+        },
+        "::before": {
+          "-webkit-backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))",
+          "backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))",
+          "background-color": "var(--pr-resin-fill)",
+          "border-radius": "inherit",
+          "content": "''",
+          "inset": "0",
+          "pointer-events": "none",
+          "position": "absolute",
+          "z-index": "-2"
         }
       },
       "fallbacks": {
         "opaque": {
           "declarations": {
-            "-webkit-backdrop-filter": "none",
-            "backdrop-filter": "none",
             "background": "var(--pr-surface)"
+          },
+          "layers": {
+            "::before": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
+              "display": "none"
+            }
           }
         },
         "reducedTransparency": {
           "declarations": {
-            "-webkit-backdrop-filter": "none",
-            "backdrop-filter": "none",
             "background": "var(--pr-surface)"
+          },
+          "layers": {
+            "::before": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
+              "display": "none"
+            }
           }
         },
         "forcedColors": {
           "declarations": {
-            "-webkit-backdrop-filter": "none",
-            "backdrop-filter": "none",
             "background": "Canvas",
             "border": "1px solid ButtonText",
             "box-shadow": "none"
           },
           "layers": {
+            "::after": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
+              "display": "none"
+            },
             "::before": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
               "display": "none"
             }
           }
@@ -4990,6 +5333,8 @@
         "fidelity": {
           "lite": {
             "declarations": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
               "background-color": "transparent",
               "background-image": "linear-gradient(var(--pr-resin-fill), var(--pr-resin-fill)), var(--pr-lite-under, var(--pr-atmosphere-image, none), linear-gradient(var(--pr-atmosphere-base, var(--pr-canvas)), var(--pr-atmosphere-base, var(--pr-canvas))))",
               "background-position": "calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px))",
@@ -5000,27 +5345,31 @@
                 "declarations": {
                   "background-image": "none"
                 }
+              },
+              "@media (prefers-reduced-transparency:reduce)": {
+                "declarations": {
+                  "background": "var(--pr-surface)"
+                }
               }
             },
             "shadowed": [
               {
-                "layer": null,
-                "property": "background",
-                "value": "var(--pr-surface)",
-                "by": "var(--pr-resin-fill)",
-                "condition": "@media (prefers-reduced-transparency:reduce)"
-              },
-              {
-                "layer": null,
+                "layer": "::before",
                 "property": "-webkit-backdrop-filter",
                 "value": "none",
                 "by": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))"
               },
               {
-                "layer": null,
+                "layer": "::before",
                 "property": "backdrop-filter",
                 "value": "none",
                 "by": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))"
+              },
+              {
+                "layer": "::before",
+                "property": "background-color",
+                "value": "transparent",
+                "by": "var(--pr-resin-fill)"
               }
             ]
           },
@@ -5030,17 +5379,13 @@
                 "declarations": {
                   "background-image": "none"
                 }
+              },
+              "@media (prefers-reduced-transparency:reduce)": {
+                "declarations": {
+                  "background": "var(--pr-surface)"
+                }
               }
-            },
-            "shadowed": [
-              {
-                "layer": null,
-                "property": "background",
-                "value": "var(--pr-surface)",
-                "by": "var(--pr-resin-fill)",
-                "condition": "@media (prefers-reduced-transparency:reduce)"
-              }
-            ]
+            }
           }
         }
       },

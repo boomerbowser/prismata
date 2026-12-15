@@ -369,29 +369,19 @@ gate G8 proves it.
 
 ## Resin never contains Resin
 
-**A Resin surface may not contain another Resin surface.** When something has to sit on
-top of a Resin element (a label, a badge, a nested control or a content area), that upper
-layer becomes a Haze content fill. This is a hard rule, and it is the one adopters break
-most often.
+**A Resin plane may not contain another Resin plane.** Because a panel paints its glass on `::before` beside its content rather than around it, controls inside a Resin panel keep their own glass (P-35 A). A nested Resin *plane* inside a Resin surface still loses its backdrop filter; when a content area or label has to sit on top of a Resin surface, that upper layer becomes a Haze content fill or Stone label backing.
 
 ### Why
 
 Resin is a backdrop filter: it samples what is behind it, blurs at 6px and saturates to
-165%. A second Resin surface nested inside the first samples the already blurred output of
-the outer one. The result is a blur of a blur. Contrast collapses, edge definition
-disappears, and any text on the inner surface sits on a smeared field that changes as the
-page scrolls behind it.
-
-This is a repeatedly documented failure of translucent interface materials: stacked
-translucency looks good in a static mock and is illegible in use. Prismata changes what the
-upper layer is made of. Softening Resin would regress the material.
+165%. Because a panel paints that filter on `::before` beside its children, a standalone control reads the real scene behind the panel instead of resampling the panel. A second Resin *plane* nested inside the first still competes as a stacked plane; the upper plane gives up its backdrop filter, and content areas use Haze.
 
 ### The fix is always the upper layer
 
 | Situation | Wrong | Right |
 | --- | --- | --- |
 | A label on a Resin dock | Give the label its own Resin chip | Give it a Haze content fill, or Stone if the backdrop is unknown |
-| A control inside a Resin bar | `.pr-resin` on the control | Plastic control, no backdrop filter |
+| A Resin plane inside a Resin bar | Nested `.pr-resin` plane keeping its backdrop filter | Strip the nested plane's backdrop filter, or use Haze/Stone |
 | A content area in a Resin panel | Nested `.pr-resin` | `.pr-haze` recessed into the frame |
 
 Never weaken the outer Resin to make a nested one legible. Resin's parameters are fixed
@@ -400,22 +390,22 @@ composition that should not exist.
 
 ### How it is enforced
 
-The rule is enforced in CSS, which corrects a mistake where it occurs:
+The rule is enforced in CSS, which corrects a nested Resin plane where it occurs while leaving controls on Resin with their own glass:
 
 ```css
-/* Any control inside a Resin surface loses its own backdrop filter and gets its
-   own stacking context, so it composites against the frame instead of resampling it. */
-:is(.pr-resin,.pr-glass,.pr-resin-haze) :is(button,a.pr-button,.pr-button,.pr-control){
-  backdrop-filter:none;
+/* Controls keep their own glass on Resin (P-35 A), because the panel's glass
+   sits on ::before beside them. Only a Resin plane inside another Resin plane
+   gives up its backdrop filter. */
+:is(.pr-resin,.pr-glass,.pr-resin-haze,.pr-dock,.pr-table-scroll) :is(.pr-resin,.pr-glass,.pr-dock,.pr-table-scroll)::before{
   -webkit-backdrop-filter:none;
-  isolation:isolate;
+  backdrop-filter:none;
 }
 ```
 
 It is also checked. `npm run audit:materials` loads every page in the site, reads the
-*computed* backdrop filter of every element, classifies each surface by its blur radius
-against the live `--pr-resin-blur` and `--pr-frost-blur` tokens, and fails on any Resin
-nested inside Resin. The audit classifies by radius and not by "has a backdrop filter",
+*computed* backdrop filter of every element and `::before` layer, classifies each surface by its blur radius
+against the live `--pr-resin-blur` and `--pr-frost-blur` tokens, and fails on any Resin plane
+nested inside a Resin plane (controls inside a Resin panel are allowed). The audit classifies by radius and not by "has a backdrop filter",
 because Resin inside Frost is the intended hierarchy and must not be flagged.
 
 This page has no live counter-example. A rendered Resin-on-Resin specimen would break the
@@ -465,7 +455,7 @@ feather softens the edge of the fill against the frame behind it and does nothin
 The media and text recipes of 2.4.0 compose the materials above and add none. The [components chapter](components.html#media-and-text) has each recipe's values and a specimen.
 
 - **The media stage is a frame, not a material.** It clips the picture to the content radius and letterboxes it in `--pr-surface-alt`, so it follows the palette and mode.
-- **The transport is a Resin plane over the picture.** Its controls give up their own diffusion, because Resin never contains Resin. Its time readouts are labels read through a 20% fill over moving pictures, so each sits on its own Haze pill.
+- **The transport is a Resin plane over the picture.** Its panel paints glass on `::before` beside its controls, so controls keep their own glass (P-35 A); nested Resin planes still drop theirs. Its time readouts are labels read through a 20% fill over moving pictures, so each sits on its own Haze pill.
 - **A caption cue is Stone,** which exists for a label over an unknown or moving backdrop. The cue keeps its crisp text over a feathered backing and sits above the transport, never under it.
 - **The audio card is Haze.** With no picture, the player is a reading surface holding a title and the transport.
 - **The selection toolbar is Frost,** because every transient overlay is (R15e). It takes a pill silhouette because it holds a row of controls, not a paragraph.

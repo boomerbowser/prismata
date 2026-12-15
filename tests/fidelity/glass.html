@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-prismata-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prismata glass: button on Resin and Frost</title>
+<!-- ?tier=baseline|full|lite, ?mode=light|dark, ?palette=prism -->
+<link rel="stylesheet" href="../../packages/npm/assets/prismata-theme.css">
+<link rel="stylesheet" href="../../packages/npm/assets/prismata.css">
+<link rel="stylesheet" href="../../packages/npm/assets/prismata-fidelity.css">
+<style>
+  html, body { margin: 0; font: 16px/1.6 var(--pr-font); color: var(--pr-text); }
+  .scene { position: relative; width: 900px; min-height: 440px; padding: 32px; overflow: hidden; }
+  .backdrop { position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(120deg, #2b195a 0%, #7338EF 45%, #EF48C6 100%);
+  }
+  .backdrop .stripe { position: absolute; inset: 0; opacity: 0.45;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 4px, transparent 4px 28px);
+  }
+  .backdrop .disc { position: absolute; left: 60px; top: 30px; width: 180px; height: 180px; border-radius: 50%; background: #52BDF3; }
+  .backdrop .pill { position: absolute; right: 80px; bottom: 40px; width: 260px; height: 96px; border-radius: 48px; background: rgba(255,255,255,.55); transform: rotate(-10deg); }
+  .panels { position: relative; display: grid; grid-template-columns: repeat(2, 340px); gap: 40px; align-items: start; }
+  .panel-box { width: 340px; min-height: 170px; padding: 32px; display: grid; place-items: center; gap: 16px; }
+</style>
+<script src="../../packages/npm/assets/tokens.js"></script>
+<script src="../../packages/npm/assets/prismata.js"></script>
+<script src="../../packages/npm/assets/core/fidelity.js"></script>
+</head>
+<body>
+<div class="scene pr-plastic">
+  <div class="backdrop" aria-hidden="true">
+    <div class="disc"></div>
+    <div class="pill"></div>
+    <div class="stripe"></div>
+  </div>
+  <div class="panels">
+    <div class="pr-resin panel panel-box" id="on-resin">
+      <button class="pr-button">Button on Resin</button>
+    </div>
+    <div class="pr-frost panel-box" id="on-frost">
+      <button class="pr-button">Button on Frost</button>
+    </div>
+  </div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const mode = q.get('mode') || 'light';
+  const palette = q.get('palette') || 'prism';
+  const tier = q.get('tier');
+  document.documentElement.setAttribute('data-prismata-mode', mode);
+  for (const [k, v] of Object.entries(Prismata.resolve({ palette }, mode))) {
+    document.documentElement.style.setProperty(k, v);
+  }
+  if (tier && tier !== 'baseline') {
+    document.documentElement.setAttribute('data-prismata-fidelity', tier);
+    PrismataCore.fidelity.enhance(document.documentElement);
+  }
+</script>
+</body>
+</html>
