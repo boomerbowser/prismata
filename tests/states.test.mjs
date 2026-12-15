@@ -336,3 +336,64 @@ test('tokens/states.json is rebuilt identically by tools/build-states.cjs', () =
   const out = createRequire(import.meta.url)('../tools/build-states.cjs').build();
   assert.equal(JSON.stringify(out, null, 2) + '\n', before);
 });
+
+/* ---- Task 5: hover bulge, concave press, R-44 2A/3A (prismata.css, motion.css) ---- */
+
+const cssRules = (file) => [...read(file).replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+  .map(([, selector, body]) => ({ selector: selector.trim().replace(/\s+/g, ' '), body: body.replace(/\s+/g, '') }))
+  .filter(({ selector }) => !selector.startsWith('@'));
+const pad = (selector, ...needles) => ({ selector, needles });
+const ruleWith = (rules, selector, ...needles) => rules.find((r) => selector.test(r.selector) && needles.every((n) => r.body.includes(n)));
+const COMPONENT = 'packages/npm/assets/prismata.css';
+
+test('button hover lifts, takes the convex shell, and wears the hover shadow and light (P-39 A: bare button too)', () => {
+  const rules = cssRules(COMPONENT);
+  const hover = ruleWith(rules, /\.pr-button:hover:not\(:disabled\)/, 'transform:translateY(var(--pr-button-hover-offset', 'box-shadow:var(--pr-button-hover-shadow', 'background-image:var(--pr-button-hover-convex');
+  assert.ok(hover, 'hover rule');
+  assert.ok(!/\.pr-button-face/.test(hover.selector), 'the bare button needs no face for the dome');
+  assert.ok(ruleWith(rules, /\.pr-button:hover:not\(:disabled\)::after/, 'background-position:40%0', 'opacity:var(--pr-button-hover-light-opacity'), 'sheen moves to 40% 0');
+  assert.ok(ruleWith(rules, /\.pr-button:not\(:hover\):not\(:active\)|\.pr-button(?!.*:)/, 'box-shadow:var(--pr-button-default-shadow'), 'rest uses the aligned default shadow so the list interpolates');
+});
+
+test('.pr-button-face domes the pad: above the pad, under the label, painted only while hovered or raised', () => {
+  const rules = cssRules(COMPONENT);
+  const face = ruleWith(rules, /^\.pr-button-face$/, 'position:relative', 'z-index:0');
+  assert.ok(face, 'face box');
+  const dome = ruleWith(rules, /^\.pr-button-face::before$/, 'z-index:-1', 'background:var(--pr-button-hover-face)', 'box-shadow:var(--pr-button-hover-face-shadow)', 'opacity:0');
+  assert.ok(dome, 'dome layer is hidden at rest');
+  assert.ok(ruleWith(rules, /\.pr-button:hover:not\(:disabled\) \.pr-button-face::before/, 'opacity:1'), 'shown on hover');
+  assert.ok(ruleWith(rules, /\[data-prismata-state=raised\] \.pr-button-face::before|\.pr-button\[data-prismata-state=raised\] \.pr-button-face::before/, 'opacity:1'), 'shown when raised');
+});
+
+test('pressed is concave: +2px, contact shadow, light at 40%, pad squeezed 1px, never lifted', () => {
+  const rules = cssRules(COMPONENT);
+  assert.ok(ruleWith(rules, /\.pr-button:active:not\(:disabled\)$/, 'transform:translateY(var(--pr-button-pressed-offset', 'box-shadow:var(--pr-button-pressed-shadow'), 'press');
+  assert.ok(ruleWith(rules, /\.pr-button:active:not\(:disabled\)::after/, 'opacity:var(--pr-button-pressed-light-opacity'), 'light dims');
+  assert.ok(ruleWith(rules, /\.pr-button:active:not\(:disabled\)::before/, 'inset:calc(var(--pr-haze-inset)+var(--pr-button-pressed-pad-squeeze'), 'pad squeeze');
+  assert.ok(!ruleWith(rules, /\.pr-button:active:not\(:disabled\) \.pr-button-face::before/, 'opacity:1'), 'the bulge goes while pressed');
+  assert.ok(/^button\{transition[^}]*\}|button:active:not\(:disabled\)\{transform:translateY\(var\(--pr-button-pressed-offset/.test(read(COMPONENT).replace(/\s+/g, '')), 'the reset layer reads the token, not 1px');
+  assert.ok(!/button:active:not\(:disabled\)\{transform:translateY\(1px\)\}/.test(read(COMPONENT)), 'no hardcoded 1px press');
+});
+
+test('R-44 2A and 3A: a 7% dark wash on quiet and danger, and a danger rim that survives hover in dark', () => {
+  const rules = cssRules(COMPONENT);
+  assert.ok(ruleWith(rules, /\.pr-button\.quiet$/, 'var(--pr-quiet-dark-wash,transparent)'), 'quiet wash');
+  assert.ok(ruleWith(rules, /\.pr-button\.danger::before/, 'var(--pr-quiet-dark-wash,transparent)'), 'danger wash');
+  assert.ok(ruleWith(rules, /\.pr-button\.danger:hover:not\(:disabled\)/, 'border-color:var(--pr-button-danger-hover-rim,var(--pr-danger-ink))'), 'danger rim on hover');
+});
+
+test('motion.css leaves the button its travel, except under reduced motion; forced colours clears the shadows', () => {
+  const motion = read('packages/npm/assets/motion.css');
+  assert.ok(!/\.pr-button:hover:not\(:disabled\)\{transform:none\}/.test(motion.replace(/\s+/g, '')), 'hover transform:none removed');
+  assert.ok(!/\.pr-button:active:not\(:disabled\)[^{]*\{transform:none\}/.test(motion.replace(/\s+/g, '')), 'active transform:none removed');
+  assert.ok(/html\[data-motion=reduce\]button:hover,html\[data-motion=reduce\]button:active\{transform:none!important\}/.test(motion.replace(/\s+/g, '')), 'reduced motion still stills the buttons');
+  assert.ok(/prefers-reduced-motion:reduce\)\{[^]*button:hover,button:active\{transform:none!important\}/.test(motion.replace(/\s+/g, '')));
+  const forced = cssRules(COMPONENT).find((r) => /\.pr-button/.test(r.selector) && r.body.includes('box-shadow:none!important'));
+  assert.ok(forced, 'forced-colors clears the neumorphic shadows and travel');
+});
+
+test('lite keeps the neumorphism: only backdrop blur is dropped for buttons', () => {
+  const lite = cssRules('packages/npm/assets/prismata-fidelity.css').filter((r) => /fidelity=lite/.test(r.selector) && /pr-button|button/.test(r.selector));
+  assert.ok(lite.length > 0);
+  for (const r of lite) assert.ok(!/box-shadow|background-image|transform/.test(r.body), `${r.selector} must not remove state layers`);
+});

@@ -12,7 +12,7 @@
 /* Prismata: framework-independent primitives. Theme variables are supplied by
    prismata-theme.css or by a configuration exported from the playground. */
 :root{--pr-font:Manrope,system-ui,sans-serif;--pr-radius:28px;--pr-space:20px;--pr-reading:16px;--pr-leading:1.6;color-scheme:light}
-*{box-sizing:border-box}body{margin:0;color:var(--pr-text);background:var(--pr-canvas);font-family:var(--pr-font);font-size:16px;line-height:var(--pr-leading)}button,input,select,textarea{font:inherit;color:inherit}button,a,input,select,textarea{touch-action:manipulation}button{cursor:pointer}a{color:var(--pr-primary);text-underline-offset:4px}:where(:root:not([data-prismata-modality=pointer])) button:focus-visible,:where(:root:not([data-prismata-modality=pointer])) a:focus-visible,:where(:root:not([data-prismata-modality=pointer])) input:focus-visible,:where(:root:not([data-prismata-modality=pointer])) select:focus-visible,:where(:root:not([data-prismata-modality=pointer])) textarea:focus-visible,:where(:root:not([data-prismata-modality=pointer])) summary:focus-visible,:where(:root:not([data-prismata-modality=pointer])) [tabindex]:focus-visible{outline:var(--pr-focus-core-width,2px) solid var(--pr-focus-core,var(--pr-primary));outline-offset:var(--pr-focus-core-offset,3px);box-shadow:var(--pr-focus-ring,0 0 6px 1px var(--pr-focus-feather-1,color-mix(in srgb,var(--pr-primary) 46%,transparent)),0 0 16px 3px var(--pr-focus-feather-2,color-mix(in srgb,var(--pr-primary) 30%,transparent)),0 0 30px 6px var(--pr-focus-feather-3,color-mix(in srgb,var(--pr-primary) 17%,transparent)),0 0 54px 11px var(--pr-focus-feather-4,color-mix(in srgb,var(--pr-primary) 8%,transparent)),0 8px 18px var(--pr-focus-feather-2,color-mix(in srgb,var(--pr-primary) 30%,transparent)),0 22px 40px var(--pr-focus-shadow,color-mix(in srgb,var(--pr-decorative) 27%,transparent)))}button:disabled{cursor:not-allowed;opacity:.55}button{transition:background var(--pr-state),box-shadow var(--pr-state),transform var(--pr-press)}button:active:not(:disabled){transform:translateY(1px)}[hidden]{display:none!important}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}h1,h2,h3,h4,p{margin-top:0}h1,h2,h3,h4{line-height:1.2;letter-spacing:-.04em}button:has(svg){display:inline-flex;align-items:center;justify-content:center;gap:9px}
+*{box-sizing:border-box}body{margin:0;color:var(--pr-text);background:var(--pr-canvas);font-family:var(--pr-font);font-size:16px;line-height:var(--pr-leading)}button,input,select,textarea{font:inherit;color:inherit}button,a,input,select,textarea{touch-action:manipulation}button{cursor:pointer}a{color:var(--pr-primary);text-underline-offset:4px}:where(:root:not([data-prismata-modality=pointer])) button:focus-visible,:where(:root:not([data-prismata-modality=pointer])) a:focus-visible,:where(:root:not([data-prismata-modality=pointer])) input:focus-visible,:where(:root:not([data-prismata-modality=pointer])) select:focus-visible,:where(:root:not([data-prismata-modality=pointer])) textarea:focus-visible,:where(:root:not([data-prismata-modality=pointer])) summary:focus-visible,:where(:root:not([data-prismata-modality=pointer])) [tabindex]:focus-visible{outline:var(--pr-focus-core-width,2px) solid var(--pr-focus-core,var(--pr-primary));outline-offset:var(--pr-focus-core-offset,3px);box-shadow:var(--pr-focus-ring,0 0 6px 1px var(--pr-focus-feather-1,color-mix(in srgb,var(--pr-primary) 46%,transparent)),0 0 16px 3px var(--pr-focus-feather-2,color-mix(in srgb,var(--pr-primary) 30%,transparent)),0 0 30px 6px var(--pr-focus-feather-3,color-mix(in srgb,var(--pr-primary) 17%,transparent)),0 0 54px 11px var(--pr-focus-feather-4,color-mix(in srgb,var(--pr-primary) 8%,transparent)),0 8px 18px var(--pr-focus-feather-2,color-mix(in srgb,var(--pr-primary) 30%,transparent)),0 22px 40px var(--pr-focus-shadow,color-mix(in srgb,var(--pr-decorative) 27%,transparent)))}button:disabled{cursor:not-allowed;opacity:.55}button{transition:background var(--pr-state),box-shadow var(--pr-state),transform var(--pr-press)}button:active:not(:disabled){transform:translateY(var(--pr-button-pressed-offset,2px))}[hidden]{display:none!important}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}h1,h2,h3,h4,p{margin-top:0}h1,h2,h3,h4{line-height:1.2;letter-spacing:-.04em}button:has(svg){display:inline-flex;align-items:center;justify-content:center;gap:9px}
 /* Plastic has a glow of its own, the primary lifted by the scheme's tint. It is
    a material property and stays. The drift of that glow across the foundation
    is ambient motion, which is deferred with the rest of the tier, so the
@@ -936,6 +936,140 @@ span.pr-field-shell::after {
 :is(button,a.pr-button):hover {
     background:var(--pr-resin-fill);
     filter:none
+}
+
+/* The button's states are neumorphic (Stage 3, P-38 A to P-41 A, R-44).
+ *
+ * Every value is a token the resolver writes from the record: the four shadow
+ * lists are built on one geometry per slot (the unused slots are transparent
+ * twins), so a `box-shadow` transition runs layer by layer. Resting is the
+ * default list for that reason, not `--pr-shadow-float`, which is the same
+ * layers on a shorter list.
+ *
+ * Hover is convex: the button lifts, the shell takes the vertical gradient, the
+ * light slides, and the shadow list changes. The face, when a button has one,
+ * is a second dome across the pad (`<span class="pr-button-face">` around the
+ * label). A bare button without it still gets everything above (P-39 A).
+ *
+ * Pressed is concave: it changes only the shadows. The button goes 2px down, the
+ * light dims to 40%, the pad squeezes in by 1px, and the convex gradient and the
+ * bulge are gone.
+ *
+ * Specificity is deliberate. These rules must beat the shell's resting rule and
+ * the hover rule above, and must lose to nothing but the forced-colours and
+ * reduced-motion rules below, which are important.
+ */
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button {
+    box-shadow:var(--pr-button-default-shadow,var(--pr-shadow-float));
+    transform:translateY(var(--pr-button-default-offset,0px));
+    transition:box-shadow var(--pr-state) var(--pr-ease-settle),transform var(--pr-press) var(--pr-ease-settle),background-color var(--pr-state) var(--pr-ease-settle)
+}
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button::after {
+    opacity:var(--pr-button-default-light-opacity,1);
+    transition:opacity var(--pr-state) var(--pr-ease-settle),background-position var(--pr-state) var(--pr-ease-settle)
+}
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button::before {
+    transition:inset var(--pr-press) var(--pr-ease-settle)
+}
+:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:hover:not(:disabled) {
+    transform:translateY(var(--pr-button-hover-offset,-1px));
+    box-shadow:var(--pr-button-hover-shadow);
+    background-image:var(--pr-button-hover-convex)
+}
+:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:hover:not(:disabled)::after {
+    background-position:40% 0;
+    opacity:var(--pr-button-hover-light-opacity,1)
+}
+:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:active:not(:disabled) {
+    transform:translateY(var(--pr-button-pressed-offset,2px));
+    box-shadow:var(--pr-button-pressed-shadow);
+    background-image:none
+}
+:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:active:not(:disabled)::after {
+    opacity:var(--pr-button-pressed-light-opacity,0.4)
+}
+:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:active:not(:disabled)::before {
+    inset:calc(var(--pr-haze-inset) + var(--pr-button-pressed-pad-squeeze,1px))
+}
+
+/* Keyboard focus keeps its ring over hover and press: the ring is the recipe
+ * `:focus-visible` always had, and a button's neumorphic shadow yields to it. */
+:where(:root:not([data-prismata-modality=pointer])) :is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:focus-visible:not(:disabled):is(:hover,:active) {
+    box-shadow:inset 0 2px 1px var(--pr-rim),var(--pr-focus-ring)
+}
+
+/* The face: a box the size of the pad, between the pad and the label. Its own
+ * pseudo-element is the dome, so the label stays crisp above it. The bleed is
+ * the action's padding, which it reaches back across to the pad's edge; a
+ * button with another padding sets it again. */
+.pr-button-face {
+    position:relative;
+    z-index:0;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    border-radius:999px
+}
+.pr-button-face::before {
+    content:'';
+    position:absolute;
+    z-index:-1;
+    inset:calc(var(--pr-haze-inset) - var(--pr-button-face-bleed-block,15px)) calc(var(--pr-haze-inset) - var(--pr-button-face-bleed-inline,24px));
+    border-radius:inherit;
+    pointer-events:none;
+    background:var(--pr-button-hover-face);
+    box-shadow:var(--pr-button-hover-face-shadow);
+    opacity:0;
+    transition:opacity var(--pr-state) var(--pr-ease-settle)
+}
+:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:hover:not(:disabled) .pr-button-face::before,
+.pr-button[data-prismata-state=raised] .pr-button-face::before {
+    opacity:1
+}
+:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:active:not(:disabled) .pr-button-face::before {
+    opacity:0
+}
+
+/* R-44 2A: in dark, a white wash at 7% over the quiet and danger buttons' face.
+ * The token is transparent in light. Quiet has no pad, so its wash is on the
+ * shell, under hover's gradient; danger has a pad, so the wash is on the pad. */
+.pr-button.quiet {
+    background-image:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent))
+}
+:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.quiet:hover:not(:disabled) {
+    background-image:var(--pr-button-hover-convex),linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent))
+}
+:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.quiet:active:not(:disabled) {
+    background-image:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent))
+}
+.pr-button.danger::before {
+    background:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent)),var(--pr-haze-fill)
+}
+/* R-44 3A: in dark, the danger boundary stays red over hover's inner lights.
+ * The token is `initial` in light, so the fallback is the boundary it has. */
+:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.danger:hover:not(:disabled) {
+    border-color:var(--pr-button-danger-hover-rim,var(--pr-danger-ink))
+}
+
+/* Reduced motion stills the travel; the shadows and the dome still change, as
+ * semantic state is immediate. Forced colours clears the neumorphism. */
+@media(prefers-reduced-motion:reduce) {
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:is(:hover,:active) {
+    transform:none!important
+}
+}
+html[data-motion=reduce] :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:is(:hover,:active) {
+    transform:none!important
+}
+@media(forced-colors:active) {
+:is(button,a).pr-button {
+    box-shadow:none!important;
+    background-image:none!important
+}
+.pr-button-face::before {
+    display:none
+}
 }
 :is(button[aria-pressed=true],button[aria-selected=true],button[aria-checked=true]) {
     color:var(--pr-on-primary)

@@ -12,10 +12,8 @@
 .pr-dialog[open]::backdrop{animation:pr-flow-in var(--pr-flow) var(--pr-ease-enter)}
 .pr-dialog[data-closing]::backdrop{animation:pr-flow-out var(--pr-departure) var(--pr-ease-exit) forwards}
 .pr-button,.pr-dock button{transition:transform var(--pr-press) var(--pr-ease-settle),background-color var(--pr-state) var(--pr-ease-settle)}
-@media(hover:hover) and (pointer:fine){
-  .pr-button:hover:not(:disabled){transform:none}
-}
-.pr-button:active:not(:disabled),.pr-dock button:active:not(:disabled){transform:none}
+/* The button's lift on hover and travel on press are the states' own (prismata.css);
+   this file only times them. Reduced motion stills them below. */
 /* Immediate semantic state and focus; motion is supplemental. */
 html[data-motion=reduce] *,html[data-motion=reduce] *::before,html[data-motion=reduce] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html[data-motion=reduce] button:hover,html[data-motion=reduce] button:active{transform:none!important}
