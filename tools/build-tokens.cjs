@@ -61,8 +61,8 @@ const MATERIAL_ROLES = {
   contentOpacity: ['haze.fill', 'number', 'Haze content fill opacity'],
   contentFeather: ['haze.feather', 'dimension', 'Haze feathered perimeter'],
   stoneFeather: ['stone.feather', 'dimension', 'Stone feathered perimeter'],
-  mirageColor: ['mirage.colour', 'color', 'Mirage scrim colour'],
-  mirageOpacity: ['mirage.opacity', 'number', 'Mirage scrim opacity'],
+  mirageColor: ['mirage.colour', 'color', 'Overlay dim colour for the Mirage family (half dims Glimmer)'],
+  mirageOpacity: ['mirage.opacity', 'number', 'Overlay dim opacity for the Mirage family (half dims Glimmer)'],
 };
 
 const leaf = ($type, $value, $description) =>

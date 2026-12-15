@@ -5248,8 +5248,7 @@
       "name": "Dialog",
       "materials": [
         "Resin",
-        "Haze",
-        "Mirage"
+        "Haze"
       ],
       "kind": "class",
       "selector": ".pr-dialog",

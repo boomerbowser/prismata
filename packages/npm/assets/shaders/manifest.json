@@ -110,7 +110,7 @@
         "iris"
       ],
       "blend": "screen",
-      "claim": "Mirage washes across a scene as a curved front. A flow field advects the front so its edge is organic rather than a geometric ellipse.",
+      "claim": "An overlay washes across a scene as a curved front. A flow field advects the front so its edge is organic rather than a geometric ellipse.",
       "degradesTo": "The existing clip-path ellipse reveal.",
       "ambient": false
     }

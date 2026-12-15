@@ -181,8 +181,7 @@
       "name": "Dialog",
       "materials": [
         "Resin",
-        "Haze",
-        "Mirage"
+        "Haze"
       ],
       "class": ".pr-dialog",
       "use": "A Resin frame (panel radius 34px, padding 16px, float shadow, `--pr-dialog-rim`) over the product's overlay, holding a `.pr-dialog-reading` Haze surface (18px radius) with actions on Resin 16px below. Without `.pr-dialog-reading`, the dialog draws one Haze pad 16px inside (`::after`) so 3.x markup stays readable. `.pr-dialog-body`, worn with `.pr-scroll-frost`, scrolls inside `.pr-dialog-reading`. `position: fixed` is for a native `<dialog>`; on any other element the host positions it.",

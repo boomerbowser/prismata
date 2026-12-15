@@ -715,8 +715,8 @@ What a value means: the surface a card sits on, the duration a control settles o
 | `semantic.material.stone.feather` | dimension | `{primitive.material.stoneFeather}` | Stone feathered perimeter |
 | `semantic.material.haze.fill` | number | `{primitive.material.contentOpacity}` | Haze content fill opacity |
 | `semantic.material.haze.feather` | dimension | `{primitive.material.contentFeather}` | Haze feathered perimeter |
-| `semantic.material.mirage.colour` | color | `{primitive.material.mirageColor}` | Mirage scrim colour |
-| `semantic.material.mirage.opacity` | number | `{primitive.material.mirageOpacity}` | Mirage scrim opacity |
+| `semantic.material.mirage.colour` | color | `{primitive.material.mirageColor}` | Overlay dim colour for the Mirage family (half dims Glimmer) |
+| `semantic.material.mirage.opacity` | number | `{primitive.material.mirageOpacity}` | Overlay dim opacity for the Mirage family (half dims Glimmer) |
 | `semantic.material.plastic.inactive.light` | color | `{primitive.material.plasticInactive.light}` | Plastic neutral fallback, inactive window |
 | `semantic.material.plastic.inactive.dark` | color | `{primitive.material.plasticInactive.dark}` | Plastic neutral fallback, inactive window |
 | `semantic.material.glassBrightness.light` | number | `{primitive.material.glassBrightness.light}` | Glass brightness in light mode; Sketch adds (value - 1) / 2 to each channel |
