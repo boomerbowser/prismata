@@ -593,7 +593,7 @@ Square-ratio Resin shell containing a single 24px icon.
 Adjacent actions sharing one Resin plane with internal hairlines.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
-<tr><th scope="row">States</th><td>default, hover, focus, disabled</td></tr>
+<tr><th scope="row">States</th><td>default, hover, pressed, focus, disabled</td></tr>
 <tr><th scope="row">Material</th><td>One shared Resin plane, not one plane per button</td></tr>
 <tr><th scope="row">Surface</th><td><a href="#surface-group">Group</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Pill outer geometry; interior corners square against neighbours</td></tr>
@@ -643,7 +643,7 @@ A persistent circular Resin action floating above content.
 An action that copies a value and confirms in place.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
-<tr><th scope="row">States</th><td>idle, copied, hover, focus, error</td></tr>
+<tr><th scope="row">States</th><td>idle, copied, hover, pressed, focus, error</td></tr>
 <tr><th scope="row">Material</th><td>Resin shell; the confirmation is a transient label change</td></tr>
 <tr><th scope="row">Surface</th><td><a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Pill; 44px minimum</td></tr>
@@ -969,7 +969,7 @@ A pill strip of mutually exclusive options sharing one Resin plane.
 An ordered set of symbols expressing a score, with optional fractional fill.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
-<tr><th scope="row">States</th><td>empty, partial, filled, hover, focus, read-only</td></tr>
+<tr><th scope="row">States</th><td>empty, partial, filled, hover, pressed, focus, read-only</td></tr>
 <tr><th scope="row">Material</th><td>Primary fill on the active symbols</td></tr>
 <tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
 <tr><th scope="row">Geometry</th><td>24px symbols on the icon grid; 44px targets when interactive</td></tr>
@@ -1113,7 +1113,7 @@ A field shell with hour, minute and optional period segments.
 A named file action with selected-file rows and per-file removal.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
-<tr><th scope="row">States</th><td>empty, selected, uploading, error, disabled</td></tr>
+<tr><th scope="row">States</th><td>empty, selected, uploading, error, disabled, pressed</td></tr>
 <tr><th scope="row">Material</th><td>Resin action, Haze file rows</td></tr>
 <tr><th scope="row">Surface</th><td><a href="#surface-control">Resin control</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Pill action; rows at content radius</td></tr>

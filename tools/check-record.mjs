@@ -71,7 +71,148 @@ function hazeInResin() {
   return found[1];
 }
 
-export function distance() {
+
+/** `[r, g, b, alpha]` of a gradient's stops, and its angle (or null for conic and bare gradients). */
+function gradient(css, env) {
+  const m = /^(linear|conic)-gradient\((.*)\)$/.exec(css.trim());
+  if (!m) throw new Error(`Cannot read the gradient "${css}".`);
+  const parts = m[2].split(/,(?![^(]*\))/).map((x) => x.trim());
+  let angle = null;
+  if (/^-?[\d.]+deg$/.test(parts[0])) angle = parseFloat(parts.shift());
+  const stops = parts.map((part) => {
+    const g = /^(.*\))\s+([\d.]+)%$/.exec(part);
+    if (!g) throw new Error(`Cannot read the gradient stop "${part}".`);
+    return { colour: colour(g[1], env), at: parseFloat(g[2]) / 100 };
+  });
+  return { kind: m[1], angle, stops };
+}
+
+/** The record's own ink for a layer or stop: a role, moved toward black or white by `amount`, in encoded sRGB. */
+const inkOf = (want, s) => {
+  const base = want.colours[s.role].rgb;
+  if (!s.toward) return base;
+  const target = s.toward === 'white' ? 255 : 0;
+  return base.map((v) => Math.round(v + (target - v) * s.amount));
+};
+const modeValue = (v, mode) => (v && typeof v === 'object' && !Array.isArray(v) && ('light' in v || 'dark' in v) ? v[mode] : v);
+
+/** A state's shadows worked out from the record alone (`stateElevation()` in the Sketch builder). */
+export function expectedState(want, mode, spec, boost) {
+  const norm = (l, a) => ({ inner: !!l.inner, x: l.x, y: l.y, blur: l.blur, spread: 0, colour: { rgb: l.colour.rgb, alpha: Math.min(1, a) } });
+  const out = [];
+  if (!spec) want.elevation.float.forEach((l) => out.push(norm(l, l.colour.alpha)));
+  else {
+    const base = want.elevation[spec.base];
+    for (const inner of [false, true]) {
+      const rule = (inner ? spec.inner : spec.outer) || {};
+      base.filter((l) => !!l.inner === inner).forEach((l, i) => {
+        if (rule.keep && !rule.keep.includes(i)) return;
+        const a = l.colour.alpha * (modeValue(rule.alphaScale, mode) ?? 1);
+        out.push({ ...norm(l, a), y: inner ? l.y : l.y * (rule.yScale || 1), blur: inner ? l.blur : l.blur * (rule.blurScale || 1) });
+      });
+    }
+    for (const l of (modeValue(spec.add, mode) || [])) out.push({ inner: !!l.inner, x: l.x, y: l.y, blur: l.blur, spread: 0, colour: { rgb: inkOf(want, l), alpha: modeValue(l.alpha, mode) } });
+  }
+  return out.map((l) => ({ ...l, colour: { rgb: l.colour.rgb, alpha: Math.min(1, l.colour.alpha * boost) } }));
+}
+
+/** Layers a resolved shadow list draws, without the transparent twins that only align it for a transition. */
+const drawn = (list) => list.filter((l) => l.colour[3] > 0.0005);
+const byGeometry = (a, b) => (JSON.stringify([a.inner, a.x, a.y, a.blur, a.colour]) < JSON.stringify([b.inner, b.x, b.y, b.blur, b.colour]) ? -1 : 1);
+const sameShadows = (got, want) => {
+  const g = drawn(got).sort(byGeometry), w = want.map((l) => ({ ...l, colour: { rgb: l.colour.rgb, alpha: l.colour.alpha } })).sort((a, b) => byGeometry(
+    { ...a, colour: [...a.colour.rgb, a.colour.alpha] }, { ...b, colour: [...b.colour.rgb, b.colour.alpha] }));
+  return sameLayers(g, w);
+};
+const sameStops = (got, want) => got.length === want.length
+  && got.every((s, i) => near(s.at, want[i].at, 0.001) && sameColour(s.colour, want[i].colour));
+
+/** The stage 3 state values, held to the record for one palette and mode. */
+function checkStates({ record, want, env, mode, palette, compare }) {
+  const ruled = record.darkProposals.ruled;
+  const neutral = mode === 'dark' && ruled.q9.palettes.includes(palette);
+  const K = record.control.states;
+  const rgbaOf = (rgb, alpha) => [...rgb, alpha];
+  const stopOf = (s, alpha) => ({ colour: rgbaOf(inkOf(want, s), alpha ?? modeValue(s.alpha, mode)), at: s.at });
+  for (const st of ['default', 'hover', 'pressed', 'loading']) {
+    const S = K[st] || {};
+    const boost = neutral && ruled.q9.buttonStates.includes(st) ? ruled.q9.boost : 1;
+    const exp = expectedState(want, mode, S.elevation, boost);
+    compare(`button ${st} shadow`, `${exp.length} layers`, () => {
+      const css = env[`--pr-button-${st}-shadow`];
+      return { value: css, same: sameShadows(layers(css, env), exp) };
+    });
+    compare(`button ${st} offset`, `${S.translateY || 0}px`, () => ({ value: env[`--pr-button-${st}-offset`], same: near(parseFloat(env[`--pr-button-${st}-offset`]), S.translateY || 0, 0.001) }));
+    compare(`button ${st} light opacity`, S.lightOpacity ?? 1, () => ({ value: env[`--pr-button-${st}-light-opacity`], same: near(parseFloat(env[`--pr-button-${st}-light-opacity`]), S.lightOpacity ?? 1, 0.001) }));
+  }
+  compare('button pressed pad squeeze', `${K.pressed.padSqueeze}px`, () => ({ value: env['--pr-button-pressed-pad-squeeze'], same: near(parseFloat(env['--pr-button-pressed-pad-squeeze']), K.pressed.padSqueeze, 0.001) }));
+  const H = K.hover, C = modeValue(H.convex, mode), F = H.face[mode];
+  compare('button hover convex', `${C.from.role} to ${C.to.role}`, () => {
+    const css = env['--pr-button-hover-convex'], g = gradient(css, env);
+    return { value: css, same: g.angle === H.convex.angle && sameStops(g.stops, [stopOf({ ...C.from, at: 0 }), stopOf({ ...C.to, at: 1 })]) };
+  });
+  compare('button hover face', `${F.stops.length} stops`, () => {
+    const css = env['--pr-button-hover-face'], g = gradient(css, env);
+    return { value: css, same: g.angle === H.face.angle && sameStops(g.stops, F.stops.map((s) => stopOf(s))) };
+  });
+  compare('button hover face shadow', `${F.inner.length} layers`, () => {
+    const css = env['--pr-button-hover-face-shadow'];
+    const exp = F.inner.map((l) => ({ inner: true, x: l.x, y: l.y, blur: l.blur, spread: 0, colour: { rgb: inkOf(want, l), alpha: Math.min(1, l.alpha * (neutral ? ruled.q9.boost : 1)) } }));
+    return { value: css, same: sameShadows(layers(css, env), exp) };
+  });
+  // R-44 2A, 3A and 4A
+  const wash = mode === 'dark' ? rgbaOf(ruled.q10.lift.rgb, ruled.q10.lift.alpha) : [0, 0, 0, 0];
+  compare('quiet dark wash (R-44 2A)', JSON.stringify(wash), () => ({ value: env['--pr-quiet-dark-wash'], same: sameColour(env['--pr-quiet-dark-wash'] === 'transparent' ? [0, 0, 0, 0] : colour(env['--pr-quiet-dark-wash'], env), wash) }));
+  compare('danger hover rim (R-44 3A)', mode === 'dark' ? ruled.q14.rim : 'unchanged', () => {
+    const css = env['--pr-button-danger-hover-rim'];
+    return { value: css, same: mode === 'dark' ? sameColour(colour(css, env), rgbaOf(want.colours[ruled.q14.rim].rgb, want.colours[ruled.q14.rim].alpha)) : css === 'initial' };
+  });
+  const lit = mode === 'dark' ? inkOf(want, ruled.q11.lit) : [255, 255, 255];
+  compare('resin inner light (R-44 4A)', `rgb(${lit.join(', ')})`, () => ({ value: env['--pr-resin-inner-light'], same: sameColour(colour(env['--pr-resin-inner-light'], env), rgbaOf(lit, 1)) }));
+  // selected tint (R-31, R-39)
+  const T = record.selectedTint, tint = want.colours[T.role];
+  compare('selected tint', `${T.role} at ${T.alpha[mode]}`, () => ({ value: env['--pr-selected-tint'], same: sameColour(colour(env['--pr-selected-tint'], env), rgbaOf(tint.rgb, T.alpha[mode])) }));
+  // skeleton (R-8, R-44 5A)
+  const sk = record.skeleton, fill = want.colours[sk.fill].rgb, toward = want.colours[ruled.q13.bone.role].rgb;
+  const boneWant = mode === 'dark' ? fill.map((v, i) => Math.round(v + (toward[i] - v) * ruled.q13.bone.amount)) : fill;
+  compare('skeleton bone (R-44 5A)', `rgb(${boneWant.join(', ')})`, () => ({ value: env['--pr-skeleton-bone'], same: sameColour(colour(env['--pr-skeleton-bone'], env), rgbaOf(boneWant, 1)) }));
+  const glint = (mode === 'dark' ? ruled.q13.sweep : sk.glint.stops).map(([at, role, a]) => ({ at, colour: rgbaOf(want.colours[role].rgb, a) }));
+  compare('skeleton glint', `${glint.length} stops, ${sk.glint.width * 100}% wide`, () => {
+    const css = env['--pr-skeleton-glint'], g = gradient(css, env);
+    return { value: css, same: g.angle === 90 && sameStops(g.stops, glint) && near(parseFloat(env['--pr-skeleton-glint-width']), sk.glint.width * 100, 0.001) };
+  });
+  // loading ring (R-6, R-12) and the indeterminate bar's still segment (R-13)
+  const P = K.loading.progress;
+  const arc = (rgbOf) => P.arc.map(([at, role, a]) => ({ at, colour: rgbaOf(rgbOf(role), a) }));
+  compare('loading ring arc', 'decorative to companion', () => {
+    const g = gradient(env['--pr-loading-ring-arc-ink'], env);
+    return { value: env['--pr-loading-ring-arc-ink'], same: g.kind === 'conic' && sameStops(g.stops, arc((r) => want.colours[r].rgb)) };
+  });
+  compare('loading ring track', 'edge', () => ({ value: env['--pr-loading-ring-track-ink'], same: sameColour(colour(env['--pr-loading-ring-track-ink'], env), rgbaOf(want.colours[P.track.role].rgb, want.colours[P.track.role].alpha)) }));
+  for (const [variant, ink] of Object.entries(P.inkOn)) {
+    compare(`loading ring ${variant} arc`, ink, () => {
+      const g = gradient(env[`--pr-loading-ring-${variant}-arc-ink`], env);
+      return { value: env[`--pr-loading-ring-${variant}-arc-ink`], same: g.kind === 'conic' && sameStops(g.stops, arc(() => want.colours[ink].rgb)) };
+    });
+    compare(`loading ring ${variant} track`, `${ink} at ${P.inkTrackAlpha}`, () => ({
+      value: env[`--pr-loading-ring-${variant}-track-ink`],
+      same: sameColour(colour(env[`--pr-loading-ring-${variant}-track-ink`], env), rgbaOf(want.colours[ink].rgb, P.inkTrackAlpha)),
+    }));
+  }
+  compare('loading ring tinted track', `on-primary at ${P.inkTrackAlpha}`, () => ({ value: env['--pr-loading-ring-tinted-track'], same: sameColour(colour(env['--pr-loading-ring-tinted-track'], env), rgbaOf(want.colours['on-primary'].rgb, P.inkTrackAlpha)) }));
+  compare('loading ring geometry', `${P.size}px, ${P.stroke}px, ${P.gap}px`, () => {
+    const got = ['size', 'stroke', 'gap', 'still-rotation'].map((k) => parseFloat(env[`--pr-loading-ring-${k}`]));
+    return { value: got.join(', '), same: got[0] === P.size && got[1] === P.stroke && got[2] === P.gap && got[3] === P.frames[0] && parseFloat(env['--pr-loading-ring-slot']) === P.size + P.gap };
+  });
+  const still = record.progressBar.stillSegment;
+  compare('progress still segment', `${still.width * 100}% centred`, () => {
+    const w = parseFloat(env['--pr-progress-still-width']), l = parseFloat(env['--pr-progress-still-left']);
+    return { value: `${w}%, ${l}%`, same: near(w, still.width * 100, 0.001) && near(l, (still.centre - still.width / 2) * 100, 0.001) };
+  });
+}
+
+/** `scope` 'record' is the colours, shadows, materials and overlays; 'states' is the stage 3 state values. */
+export function distance(scope = 'record') {
   const require = createRequire(import.meta.url);
   const core = require('../packages/npm/assets/prismata.js');
   const known = JSON.parse(read('packages/npm/tokens/prismata.json')).palettes;
@@ -83,10 +224,12 @@ export function distance() {
     for (const mode of ['light', 'dark']) {
       const want = modes[mode];
       const env = known[palette] ? core.resolve({ palette }, mode) : null;
-      const compare = (what, expected, actual) => {
+      const compare = (what, expected, actual, kind = 'record') => {
+        if (kind !== scope) return;
         total += 1;
         if (!env) { misses.push({ where: `${palette} ${mode} ${what}`, core: 'no such palette', record: expected }); return; }
-        const got = actual();
+        let got;
+        try { got = actual(); } catch (error) { got = { value: `unreadable: ${error.message}`, same: false }; }
         if (!got.same) misses.push({ where: `${palette} ${mode} ${what}`, core: got.value, record: expected });
       };
       for (const [role, c] of Object.entries(want.colours)) {
@@ -215,14 +358,20 @@ export function distance() {
         value: env['--pr-dialog-rim'],
         same: sameColour(colour(env['--pr-dialog-rim'], env), wantRim),
       }));
+      if (env) checkStates({ record, want, env, mode, palette, compare: (what, expected, actual) => compare(what, expected, actual, 'states') });
     }
   }
   return { total, matched: total - misses.length, misses, notCarried: NOT_CARRIED };
 }
 
+/** The record's stage 3 state values, held to core's resolver the same way. */
+export const stateDistance = () => distance('states');
+
 if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
-  const { total, matched, misses, notCarried } = distance();
-  console.log(`Core matches ${matched} of ${total} values in the baseline's record.`);
+  const record = distance(), states = stateDistance();
+  const total = record.total + states.total, matched = record.matched + states.matched;
+  const misses = [...record.misses, ...states.misses], notCarried = record.notCarried;
+  console.log(`Core matches ${matched} of ${total} values in the baseline's record (${record.matched} of ${record.total} colours, shadows, materials and overlays; ${states.matched} of ${states.total} state values).`);
   for (const m of misses.slice(0, 40)) console.error(`  ${m.where}: core ${m.core}, record ${m.record}`);
   if (misses.length > 40) console.error(`  ...and ${misses.length - 40} more`);
   console.log(`Not carried yet: ${notCarried.map((n) => `${n.what} (stage ${n.stage})`).join('; ')}.`);

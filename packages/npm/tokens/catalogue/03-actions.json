@@ -70,6 +70,7 @@
       "states": [
         "default",
         "hover",
+        "pressed",
         "focus",
         "disabled"
       ],
@@ -157,6 +158,7 @@
         "idle",
         "copied",
         "hover",
+        "pressed",
         "focus",
         "error"
       ],

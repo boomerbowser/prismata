@@ -63,6 +63,19 @@ Prismata specifies appearance. Products bring their own accessible primitives: f
 - **Reduced motion** removes spatial change and keeps state feedback. **Reduced transparency** and **forced colours** remove diffusion while preserving shapes, readable pairs and hierarchy.
 - **Status colours** are independent of brand palettes and are never redefined by them. Meaning is carried by words; symbol and colour reinforce.
 
+### The states as data: `states.json`
+
+`@prismata/core/states` carries the ten state families, the family of each of the 1,012
+catalogue states, the neutral recipes (`control.states`, `selectedTint`, `darkProposals`,
+`skeleton`, `progressBar`) and, for every palette and mode, the resolved layers at the
+default elevation (P-38 A). A library either resolves the recipes for its own elevation
+setting, scaling outer layers and keeping inner ones, or draws the resolved layers. Either
+way it draws a state on the material, as the Sketch baseline does: the face across the
+whole shell on hover, the pad squeezed by 1pt when pressed, the selected tint under the
+label, a held control that never reads as disabled, the R-44 dark refinements, the 25pt
+loading slot, and one skeleton band across the group. A library asks `stateFamilyFor` (or
+reads the map) instead of keeping its own table.
+
 ## 5. Ship your own evidence.
 
 Prismata's verification covers the design-system package: token contrast, static integrity, motion contracts and visual comparison of the reference preview. It says nothing about a library built on it.

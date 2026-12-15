@@ -489,6 +489,7 @@
         "partial",
         "filled",
         "hover",
+        "pressed",
         "focus",
         "read-only"
       ],
@@ -777,7 +778,8 @@
         "selected",
         "uploading",
         "error",
-        "disabled"
+        "disabled",
+        "pressed"
       ],
       "material": "Resin action, Haze file rows",
       "surface": [

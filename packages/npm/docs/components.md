@@ -262,13 +262,91 @@ A focus ring is for someone moving through the interface with the keyboard. Draw
 
 Platform libraries follow the same rule: Prismata React's `PrismataProvider` watches the document, and its own fields' rings stand behind the same attribute.
 
+## States
+
+A control's state is drawn on its material, never by scaling it or by a drop shadow of
+its own (R-3). The Sketch baseline is the reference for every state below, and each one
+resolves from the record for the palette, the mode and the elevation setting, so nothing
+here is a fixed colour.
+
+### The ten families
+
+Every state core names (1,008 across 284 catalogue components, plus the four `pressed`
+states added by R-48 19A) belongs to one of ten families: `rest`, `convex`, `dipped`,
+`held`, `quiet`, `signal`, `focus`, `lift`, `content` and `raised` (R-28).
+`@prismata/core/core/state` exports `STATE_FAMILIES` and
+`stateFamilyFor(componentId, stateName)`, which returns the family a component's own state
+maps to, with the record's per-component exceptions (a tour's `active` is `rest`, an
+onboarding block's is `dipped`). `@prismata/core/states` publishes the same map, the
+neutral recipes and the resolved layers for every palette and mode, for libraries that
+are not on the web (P-38 A).
+
+Native pseudo-classes and ARIA draw the families on their own: `:hover`, `:active`,
+`:disabled`, `:checked`, `aria-busy`, `aria-pressed`, `aria-selected`, `aria-checked`. A
+component they cannot express sets `data-prismata-state` to `rest`, `convex`, `dipped`,
+`selected`, `held`, `quiet`, `raised` or `lift` on any control (P-40 A).
+
+### Hover, press and held on a button
+
+| State | What it draws |
+|---|---|
+| Rest | The float, on a shadow list aligned with the other three so the change is animated layer by layer. |
+| Hover (convex) | Up 1px, the hover shadow, the shell's 180° convex gradient, the light slid to 40%, and the face. |
+| Pressed (concave) | Down 2px, the contact shadow and concave inner layers, the light at 40%, the pad squeezed by 1px (its inset 8px to 9px); no face. |
+| Held (`aria-busy="true"`) | The float with a shallow inner dip and half the light. It is not dimmed, and hover and press do not move it (R-6). |
+
+The face is the bulge across the whole shell, above the pad and under the label. Wrap the
+label: `<button class="pr-button"><span class="pr-button-face">Save</span></button>`. A
+bare button still takes the convex shell, the hover shadow and the light; only the face
+needs the span (P-39 A). Hover is drawn only where the pointer can hover, so a tap never
+leaves a button lifted.
+
+A loading button holds a ring in a slot before its label. Put
+`<span class="pr-loading-ring" aria-hidden="true"></span>` first in the button; while
+`aria-busy="true"` the slot opens to 25px (the 16px ring and its 9px gap) and the button
+widens around its own centre. A glyph and a label after the ring stay on one row, so wrap
+a bare text label in a span. An icon-only button, marked `.icon-only`, has no slot: the
+ring replaces the glyph in the centre (R-50). On `.primary` and `.secondary` the ring takes
+the label's ink on a 28% track of it.
+
+A button in a `.pr-group` stays on the group's plane: hovered, a segment takes the face;
+pressed, the dipped recipe; selected, the dip and the tint. It never lifts or casts its
+own shadow (D-26).
+
+### Selected
+
+A selected control is the pressed shell with the selected tint over its pad, under the
+label and glyphs: `primary-soft` at 85% in light and fully in dark (R-31, R-39, R-40). This
+replaces the opaque primary fill selection had in 3.x, and the label keeps its own ink. A
+checkbox or radio that is on, and an indeterminate checkbox, take the tint over their well
+and a mark in `on-primary-soft`. A swatch takes no tint: it dips and takes a 2px primary
+ring 2px outside it (16A). The weight rule below still applies.
+
+### Quiet, raised and lift
+
+Quiet is the material at the disabled opacity, 0.55. Raised is passive content brought up
+to the reader: the face across the shell and a 1px lift at rest, for a completed stepper
+step, a timeline item, a checked prose item, a completed onboarding block and a completed
+checkout step (R-35, R-51 2a). Lift is a row picked up to move: an opaque surface on the
+float.
+
+### The skeleton
+
+Shapes marked `.pr-skeleton-item` inside a `.pr-skeleton` (or `[data-prismata-skeleton]`)
+group are bone: `surface-alt`, lifted 12% toward the text in dark (R-44 5A). One band, 40%
+of the group's width, crosses the whole group once per 1200ms, so the shapes light in turn
+as one light passes (R-8). The group takes its width from its container. Give each shape
+its offset from the group's start edge as `--pr-shape-left` (0px for a shape at the start).
+Under reduced motion the band goes and the bone stays.
+
 ## Selection
 
 **A check mark means validated or informational. It never means "selected".** This is
 Prismata's most frequently violated rule, because a check is the reflexive choice for
 selection in most systems.
 
-Selection is expressed with **label weight**:
+Selection is expressed with **label weight**, and on a control's material by the dipped
+shell and the selected tint (see [Selected](#selected)):
 
 - the label at weight 800 instead of 650
 - `aria-current="page"` for navigation, or `aria-selected` / `aria-pressed` as the control

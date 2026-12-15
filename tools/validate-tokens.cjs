@@ -125,6 +125,19 @@ assert.equal(C.resolve()['--pr-motion-max-travel'],'50px');
 const canonical=JSON.parse(fs.readFileSync(path.join(root,'packages/npm/tokens/prismata.json'),'utf8'));
 assert.deepEqual(JSON.parse(JSON.stringify(D)),canonical);
 const report={date:new Date().toISOString(),scope:'Token pairs, bounded composite models, normalization and exported theme behavior. Not a WCAG certification.',checks:results.length,minimum:Math.min(...results.map(x=>x.ratio)),failures,asDrawn,results};
+/* The neutral state inputs are published whole, and every layer names a palette role, never a colour. */
+{
+ const flat=JSON.parse(fs.readFileSync(path.join(root,'packages/npm/tokens/prismata.json'),'utf8'));
+ const {control}=flat,states=control&&control.states;
+ assert.ok(states&&states.hover&&states.pressed&&states.loading,'prismata.json carries control.states hover, pressed and loading');
+ assert.deepEqual(control.selectedTint.alpha,{light:.85,dark:1});
+ assert.equal(control.darkProposals.q9.boost,1.6);assert.ok(control.darkProposals.q9.neutralRule.chromaMax<=.03);
+ assert.equal(control.skeleton.glint.width,.4);assert.equal(control.skeleton.period,1200);
+ assert.equal(flat.component.progressBar.stillSegment.width,.4);
+ assert.deepEqual(Object.keys(flat.light.resinInnerLight).sort(),['blur','lit','shade','x','y']);
+ const hex=/#[0-9a-f]{3,8}\b|rgba?\(/i;
+ assert.ok(!hex.test(JSON.stringify([states,control.darkProposals.q11,control.darkProposals.q13,control.skeleton.glint])),'state recipes name palette roles, not colours');
+}
 fs.writeFileSync(path.join(root,'validation/token-checks.json'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({checks:report.checks,minimum:report.minimum,failures},null,2));
 for(const x of asDrawn)console.log(`As the baseline draws it: ${x.palette} ${x.mode} ${x.label} ${x.ratio} of ${x.minimum} on ${x.background||x.backdrop}`);

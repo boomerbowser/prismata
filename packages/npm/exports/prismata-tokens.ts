@@ -195,6 +195,8 @@ export const prismataTokens = {
   "chart.intensitySteps": "5",
   "chart.gaugeSweep": "270",
   "progress.ringStroke": "8px",
+  "progressBar.stillSegment.width": "0.4",
+  "progressBar.stillSegment.centre": "0.5",
 } as const;
 
 export type PrismataToken = keyof typeof prismataTokens;
