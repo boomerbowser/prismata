@@ -6,19 +6,19 @@
     {
       "id": "dialog",
       "name": "Dialog",
-      "anatomy": "A Mirage scrim, a Haze decision surface, a title, body and named actions.",
+      "anatomy": "A Resin frame over the product's overlay, a Haze reading surface holding title and body, and actions on Resin 16px below.",
       "states": [
         "closed",
         "opening",
         "open",
         "closing"
       ],
-      "material": "Mirage scrim; 80% feathered Haze surface above it",
+      "material": "Product's overlay; Resin frame (float shadow, dialog rim) with Haze reading surface inside",
       "surface": [
         "dialog",
         "mirage"
       ],
-      "geometry": "Panel radius (the content radius plus 6px), as .pr-dialog draws it; 12px minimum from content to the feathered edge",
+      "geometry": "Panel radius (34px) and 16px padding on the Resin frame; 18px radius on the Haze reading surface with actions 16px below",
       "semantics": "Real modal semantics with a named dialog, focus containment, Escape, and focus return to the trigger",
       "prismata": "Scrim, surface, entrance and exit motion, elevation",
       "product": "Modality, focus management, the decision itself and its consequences",

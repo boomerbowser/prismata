@@ -256,6 +256,7 @@
       '--pr-resin-distortion':String(data.material.resinDistortion),'--pr-resin-depth':String(data.material.resinDepth),
       '--pr-glass-brightness':s.reduced?'1':String(data.material.glassBrightness[mode]),
       '--pr-edge':rgba(p.outline,dark?.34:.25),'--pr-rim':highlight,
+      '--pr-dialog-rim':dark?'rgba(255, 255, 255, 0.4)':highlight,
       /* The two inks the composed shadows are built from, exported so a one-off
          shadow can be made of Prismata's ink instead of a literal.
 

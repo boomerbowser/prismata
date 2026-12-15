@@ -207,6 +207,14 @@ export function distance() {
           same: css.startsWith(prefix) && sameColour(colour(css.slice(prefix.length), env), [...want.colours.canvas.rgb, want.colours.canvas.alpha]),
         };
       });
+      const darkRim = record.overlays.separation.darkRim;
+      const wantRim = mode === 'dark'
+        ? [...want.colours[darkRim.role].rgb, darkRim.alpha]
+        : [...want.colours.rim.rgb, want.colours.rim.alpha];
+      compare('dialog rim', `rgba(${wantRim.slice(0, 3).join(', ')}, ${wantRim[3]})`, () => ({
+        value: env['--pr-dialog-rim'],
+        same: sameColour(colour(env['--pr-dialog-rim'], env), wantRim),
+      }));
     }
   }
   return { total, matched: total - misses.length, misses, notCarried: NOT_CARRIED };

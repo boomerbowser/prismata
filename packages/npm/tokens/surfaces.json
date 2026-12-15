@@ -77,6 +77,17 @@
       }
     },
     {
+      "id": "frost-haze",
+      "name": "Static frame",
+      "materials": ["Frost", "Haze"],
+      "class": ".pr-frost-haze",
+      "also": [".pr-frost-haze.count"],
+      "use": "Static information displays (non-interactive tags, labels, board plates, counts) framed in Frost with raised Haze 8px inside (R-9, R-10). Same padding as `.pr-resin-haze`, while interactive elements use `.pr-resin-haze`. `.count` sizes it for a 20px circle or compact pill filled to its own edge.",
+      "partial": {
+        ".pr-frost-haze": "Static frame: Frost glass with raised Haze inset `--pr-haze-inset`."
+      }
+    },
+    {
       "id": "stone",
       "name": "Stone label backing",
       "materials": ["Stone"],
@@ -104,12 +115,13 @@
     {
       "id": "dialog",
       "name": "Dialog",
-      "materials": ["Haze", "Mirage"],
+      "materials": ["Resin", "Haze", "Mirage"],
       "class": ".pr-dialog",
-      "use": "A Haze decision surface over a Mirage scrim, with the float shadow. Modality, focus and dismissal are the product's. The surface does not scroll: `.pr-dialog-body`, worn with `.pr-scroll-frost`, scrolls inside it, so the title stays in view and the edge fade does not dissolve the surface. `position: fixed` is for a native `<dialog>`; on any other element the host positions it.",
-      "also": [".pr-dialog-body"],
+      "use": "A Resin frame (panel radius 34px, padding 16px, float shadow, `--pr-dialog-rim`) over the product's overlay, holding a `.pr-dialog-reading` Haze surface (18px radius) with actions on Resin 16px below. Without `.pr-dialog-reading`, the dialog draws one Haze pad 16px inside (`::after`) so 3.x markup stays readable. `.pr-dialog-body`, worn with `.pr-scroll-frost`, scrolls inside `.pr-dialog-reading`. `position: fixed` is for a native `<dialog>`; on any other element the host positions it.",
+      "also": [".pr-dialog-reading", ".pr-dialog-body"],
       "partial": {
-        ".pr-dialog-body": "A part: the scrolling body inside the dialog's Haze surface, which carries the material; the body adds the scroll contract."
+        ".pr-dialog-reading": "A part: the Haze reading surface inside the dialog's Resin frame, holding header and scrolling body at 18px radius.",
+        ".pr-dialog-body": "A part: the scrolling body inside `.pr-dialog-reading`, which adds the scroll contract."
       }
     },
     {

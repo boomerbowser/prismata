@@ -254,7 +254,7 @@
     {
       "id": "command-palette",
       "name": "Command palette",
-      "anatomy": "A Mirage-backed overlay with a search field, grouped results and keyboard hints.",
+      "anatomy": "An overlay from the product's option holding a Resin frame, a Haze reading surface, a dipped search well, raised Haze highlighted rows, and keyboard hints.",
       "states": [
         "closed",
         "open",
@@ -262,13 +262,13 @@
         "empty",
         "loading"
       ],
-      "material": "Mirage scrim, Haze decision surface, Resin field shell",
+      "material": "Product's overlay; Resin frame, Haze reading surface, dipped well search field, raised Haze highlighted row",
       "surface": [
         "mirage",
         "dialog",
         "field"
       ],
-      "geometry": "Content radius; results list inset 8px",
+      "geometry": "Panel radius (34px) and 16px padding on the Resin frame; 18px radius on the Haze reading surface; dipped search well and raised Haze highlighted row",
       "semantics": "Modal dialog with a combobox; aria-activedescendant for the highlighted result",
       "prismata": "Overlay material, result row treatment, keyboard hint styling",
       "product": "The command registry, search, modality, focus containment and focus return",

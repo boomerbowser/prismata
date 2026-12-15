@@ -125,6 +125,22 @@
       }
     },
     {
+      "id": "frost-haze",
+      "name": "Static frame",
+      "materials": [
+        "Frost",
+        "Haze"
+      ],
+      "class": ".pr-frost-haze",
+      "also": [
+        ".pr-frost-haze.count"
+      ],
+      "use": "Static information displays (non-interactive tags, labels, board plates, counts) framed in Frost with raised Haze 8px inside (R-9, R-10). Same padding as `.pr-resin-haze`, while interactive elements use `.pr-resin-haze`. `.count` sizes it for a 20px circle or compact pill filled to its own edge.",
+      "partial": {
+        ".pr-frost-haze": "Static frame: Frost glass with raised Haze inset `--pr-haze-inset`."
+      }
+    },
+    {
       "id": "stone",
       "name": "Stone label backing",
       "materials": [
@@ -166,16 +182,19 @@
       "id": "dialog",
       "name": "Dialog",
       "materials": [
+        "Resin",
         "Haze",
         "Mirage"
       ],
       "class": ".pr-dialog",
-      "use": "A Haze decision surface over a Mirage scrim, with the float shadow. Modality, focus and dismissal are the product's. The surface does not scroll: `.pr-dialog-body`, worn with `.pr-scroll-frost`, scrolls inside it, so the title stays in view and the edge fade does not dissolve the surface. `position: fixed` is for a native `<dialog>`; on any other element the host positions it.",
+      "use": "A Resin frame (panel radius 34px, padding 16px, float shadow, `--pr-dialog-rim`) over the product's overlay, holding a `.pr-dialog-reading` Haze surface (18px radius) with actions on Resin 16px below. Without `.pr-dialog-reading`, the dialog draws one Haze pad 16px inside (`::after`) so 3.x markup stays readable. `.pr-dialog-body`, worn with `.pr-scroll-frost`, scrolls inside `.pr-dialog-reading`. `position: fixed` is for a native `<dialog>`; on any other element the host positions it.",
       "also": [
+        ".pr-dialog-reading",
         ".pr-dialog-body"
       ],
       "partial": {
-        ".pr-dialog-body": "A part: the scrolling body inside the dialog's Haze surface, which carries the material; the body adds the scroll contract."
+        ".pr-dialog-reading": "A part: the Haze reading surface inside the dialog's Resin frame, holding header and scrolling body at 18px radius.",
+        ".pr-dialog-body": "A part: the scrolling body inside `.pr-dialog-reading`, which adds the scroll contract."
       }
     },
     {
@@ -882,7 +901,7 @@
         {
           "id": "command-palette",
           "name": "Command palette",
-          "anatomy": "A Mirage-backed overlay with a search field, grouped results and keyboard hints.",
+          "anatomy": "An overlay from the product's option holding a Resin frame, a Haze reading surface, a dipped search well, raised Haze highlighted rows, and keyboard hints.",
           "states": [
             "closed",
             "open",
@@ -890,13 +909,13 @@
             "empty",
             "loading"
           ],
-          "material": "Mirage scrim, Haze decision surface, Resin field shell",
+          "material": "Product's overlay; Resin frame, Haze reading surface, dipped well search field, raised Haze highlighted row",
           "surface": [
             "mirage",
             "dialog",
             "field"
           ],
-          "geometry": "Content radius; results list inset 8px",
+          "geometry": "Panel radius (34px) and 16px padding on the Resin frame; 18px radius on the Haze reading surface; dipped search well and raised Haze highlighted row",
           "semantics": "Modal dialog with a combobox; aria-activedescendant for the highlighted result",
           "prismata": "Overlay material, result row treatment, keyboard hint styling",
           "product": "The command registry, search, modality, focus containment and focus return",
@@ -4240,19 +4259,19 @@
         {
           "id": "dialog",
           "name": "Dialog",
-          "anatomy": "A Mirage scrim, a Haze decision surface, a title, body and named actions.",
+          "anatomy": "A Resin frame over the product's overlay, a Haze reading surface holding title and body, and actions on Resin 16px below.",
           "states": [
             "closed",
             "opening",
             "open",
             "closing"
           ],
-          "material": "Mirage scrim; 80% feathered Haze surface above it",
+          "material": "Product's overlay; Resin frame (float shadow, dialog rim) with Haze reading surface inside",
           "surface": [
             "dialog",
             "mirage"
           ],
-          "geometry": "Panel radius (the content radius plus 6px), as .pr-dialog draws it; 12px minimum from content to the feathered edge",
+          "geometry": "Panel radius (34px) and 16px padding on the Resin frame; 18px radius on the Haze reading surface with actions 16px below",
           "semantics": "Real modal semantics with a named dialog, focus containment, Escape, and focus return to the trigger",
           "prismata": "Scrim, surface, entrance and exit motion, elevation",
           "product": "Modality, focus management, the decision itself and its consequences",
