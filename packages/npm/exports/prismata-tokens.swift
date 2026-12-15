@@ -21,6 +21,8 @@ public enum PrismataToken {
     public static let materialMirageFallback = "0.64"
     public static let materialPlasticInactiveLight = "#f1f1f3"
     public static let materialPlasticInactiveDark = "#202126"
+    public static let materialGlassBrightnessLight = "1.06"
+    public static let materialGlassBrightnessDark = "0.96"
     public static let feedbackLightSuccessInk = "#046E38"
     public static let feedbackLightSuccessSurface = "#BCF0D0"
     public static let feedbackLightSuccessSymbol = "✓"

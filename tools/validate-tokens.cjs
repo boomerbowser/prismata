@@ -60,15 +60,19 @@ for(const palette of Object.keys(D.palettes))for(const mode of ['light','dark'])
    check('Content supporting text over RGB corner',C.resolve(config,mode)['--pr-content-muted'],bg,4.5,{palette,mode,backdrop,alpha,kind:'content-composite'});
    check('Authored content over RGB corner',C.resolve(config,mode)['--pr-content-own-text'],over(p.contentOwnSurface||p.primarySoft,backdrop,alpha),4.5,{palette,mode,backdrop,alpha,kind:'content-composite'});
   }
+  const brightness = D.material.glassBrightness[mode];
+  const shiftedBackdrop = '#' + [1, 3, 5].map((i) => Math.max(0, Math.min(255, Math.round(parseInt(backdrop.slice(i, i + 2), 16) + ((brightness - 1) / 2) * 255))).toString(16).padStart(2, '0')).join('');
+  for(const under of [backdrop, shiftedBackdrop]) {
   // Context light remains beneath Haze; RGB-corner bounds include every palette gradient. Resin controls: 20% body, inset 80% Haze, with the brightest optical highlight under the protective reading fill.
   for(const [label,base,ink] of [['Neutral',p.surface,p.text],['Selected',p.contentOwnSurface||p.primarySoft,C.resolve(config,mode)['--pr-content-own-text']]])for(const sheen of [0,.19]){
-   const resin=over(p.surface,backdrop,.2),light=over('#ffffff',resin,sheen),background=over(base,light,.79);
+   const resin=over(p.surface,under,.2),light=over('#ffffff',resin,sheen),background=over(base,light,.79);
    check(label+' Resin/Haze control label',ink,background,4.5,{palette,mode,backdrop,sheen,kind:'control-composite'});
   }
   for(const tint of [D.material.glassOpacity]) {
-   const glass=over(p.surface,backdrop,tint);
+   const glass=over(p.surface,under,tint);
    // Upper optical sheen can add up to 23% white behind the mode-specific label veil.
    for(const labelDelta of [0,-.01])for(const sheen of [0,.23]){const body=over('#ffffff',glass,sheen);const label=over(p.surface,body,(mode==='dark'?D.material.labelVeilDark:D.material.labelVeil)+labelDelta);check('Protected glass label over RGB corner',p.text,label,4.5,{palette,mode,backdrop,tint,sheen,labelDelta,kind:'label-composite'});}
+  }
   }
  }
  const m=mode==='dark'?.29:.24,n=mode==='dark'?.23:.19;

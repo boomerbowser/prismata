@@ -21,6 +21,8 @@ object PrismataToken {
     const val materialMirageFallback = "0.64"
     const val materialPlasticInactiveLight = "#f1f1f3"
     const val materialPlasticInactiveDark = "#202126"
+    const val materialGlassBrightnessLight = "1.06"
+    const val materialGlassBrightnessDark = "0.96"
     const val feedbackLightSuccessInk = "#046E38"
     const val feedbackLightSuccessSurface = "#BCF0D0"
     const val feedbackLightSuccessSymbol = "✓"
