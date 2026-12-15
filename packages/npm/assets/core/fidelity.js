@@ -214,73 +214,288 @@
     return !scope || scope.getAttribute(ATTRIBUTE) !== 'lite';
   }
 
-  /* ---------- the Liquid Glass lens (full tier, DOM) ---------- */
+  /* ---------- measured glass refraction (bend) ---------- */
 
-  /* The lens's numbers, in one place. The SVG filter below reads them, and
-     tools/build-surface-recipes.cjs publishes them in surface-recipes.json
-     (`fidelity.full.lens`) so a native port (Metal, AGSL, WGSL) builds the same
-     lens rather than reading this file.
-
-       band         how far in from the boundary the lens acts, as a fraction of
-                    the short side, clamped to [min, max] px
-       falloff      the displacement's weight across the band, t from the edge
-                    (0) to the band's inner end (1): (1 - t)^2
-       displacement the largest offset, as a multiple of the band
-       dispersion   red, green and blue offsets relative to the largest; the
-                    spread is what splits light at the rim
-       rimExponent  the band's weight is raised to this power before it masks
-                    the lensed image, so detail fades into the interior early
-       rimSoftness  the blur, px, of the image the rim lenses
-       interior     the interior is the material's own blur, so a label reads
-                    exactly as in baseline */
-  const LENS = Object.freeze({
-    band: Object.freeze({ fraction: 0.3, min: 4, max: 16 }),
-    falloff: '(1 - t)^2',
-    displacement: 1.25,
-    dispersion: Object.freeze([1, 1.06, 1.12]),
-    rimExponent: 2.2,
-    rimSoftness: 2.6,
-    interior: 'var(--pr-resin-blur)',
+  const BEND = Object.freeze({
+    resin: Object.freeze([
+      Object.freeze({ shortSide: 24, strength: 27, band: 3.25, falloff: 2.5, softness: 2 }),
+      Object.freeze({ shortSide: 32, strength: 26, band: 3.75, falloff: 2.5, softness: 2.5 }),
+      Object.freeze({ shortSide: 44, strength: 23, band: 4.75, falloff: 2.25, softness: 3.5 }),
+      Object.freeze({ shortSide: 56, strength: 22.5, band: 6.25, falloff: 2.5, softness: 4 }),
+      Object.freeze({ shortSide: 72, strength: 21, band: 7.5, falloff: 2.25, softness: 5 }),
+      Object.freeze({ shortSide: 96, strength: 21, band: 8.25, falloff: 2.25, softness: 6 }),
+      Object.freeze({ shortSide: 300, strength: 21, band: 8.5, falloff: 2.25, softness: 7.5 }),
+    ]),
+    frost: Object.freeze([
+      Object.freeze({ shortSide: 24, strength: 34.75, band: 3.75, falloff: 1.75, softness: 3 }),
+      Object.freeze({ shortSide: 32, strength: 37.5, band: 6.5, falloff: 2.875, softness: 3.5 }),
+      Object.freeze({ shortSide: 44, strength: 35, band: 8.25, falloff: 2.625, softness: 4.5 }),
+      Object.freeze({ shortSide: 56, strength: 34, band: 9.5, falloff: 2.375, softness: 6 }),
+      Object.freeze({ shortSide: 72, strength: 32.75, band: 11.75, falloff: 2.25, softness: 7.5 }),
+      Object.freeze({ shortSide: 96, strength: 32.5, band: 12.75, falloff: 2.125, softness: 8.5 }),
+      Object.freeze({ shortSide: 300, strength: 32.5, band: 13.75, falloff: 2.2, softness: 9.5 }),
+    ]),
   });
 
-  /* Edge lensing, as the shader manifest's optical model describes it: the
-     displacement is concentrated in a band just inside the boundary and falls
-     off steeply, so the centre stays optically clear. Each pixel of the map
-     points inward along the surface normal, scaled by (1 - t)^2 across the
-     band. Encoded for feDisplacementMap: 0.5 is no displacement. */
-  function lensMap(width, height, radius, band) {
-    const w = Math.max(1, Math.round(width));
-    const h = Math.max(1, Math.round(height));
-    const r = Math.min(radius, w / 2, h / 2);
-    const canvas = document.createElement('canvas');
-    canvas.width = w; canvas.height = h;
-    const ctx = canvas.getContext('2d');
-    const img = ctx.createImageData(w, h);
-    const hx = w / 2 - r; const hy = h / 2 - r;
-    for (let y = 0; y < h; y++) {
-      for (let x = 0; x < w; x++) {
-        const px = x + 0.5 - w / 2; const py = y + 0.5 - h / 2;
-        const qx = Math.abs(px) - hx; const qy = Math.abs(py) - hy;
-        let nx; let ny; let d;
-        if (qx > 0 && qy > 0) {
-          const len = Math.hypot(qx, qy) || 1;
-          d = len - r; nx = Math.sign(px) * qx / len; ny = Math.sign(py) * qy / len;
-        } else if (qx > qy) {
-          d = qx - r; nx = Math.sign(px); ny = 0;
-        } else {
-          d = qy - r; nx = 0; ny = Math.sign(py);
-        }
-        const t = Math.min(1, Math.max(0, -d / band));
-        const m = d > 0 ? 0 : (1 - t) * (1 - t);
-        const i = (y * w + x) * 4;
-        img.data[i] = Math.round((0.5 - nx * m * 0.5) * 255);
-        img.data[i + 1] = Math.round((0.5 - ny * m * 0.5) * 255);
-        img.data[i + 2] = Math.round(m * 255); /* the band's weight, used as the rim mask */
-        img.data[i + 3] = 255;
+  function bendParams(material, shortSide) {
+    const table = BEND[material === 'frost' ? 'frost' : 'resin'];
+    if (shortSide <= table[0].shortSide) return table[0];
+    const last = table[table.length - 1];
+    if (shortSide >= last.shortSide) return last;
+    for (let i = 0; i < table.length - 1; i++) {
+      const a = table[i];
+      const b = table[i + 1];
+      if (shortSide <= b.shortSide) {
+        const t = (shortSide - a.shortSide) / (b.shortSide - a.shortSide);
+        return {
+          shortSide,
+          strength: a.strength + (b.strength - a.strength) * t,
+          band: a.band + (b.band - a.band) * t,
+          falloff: a.falloff + (b.falloff - a.falloff) * t,
+          softness: a.softness + (b.softness - a.softness) * t,
+        };
       }
     }
-    ctx.putImageData(img, 0, 0);
-    return canvas.toDataURL('image/png');
+    return last;
+  }
+
+  function roundedRectSd(x, y, w, h, r) {
+    const qx = Math.abs(x - w * 0.5) - (w * 0.5 - r);
+    const qy = Math.abs(y - h * 0.5) - (h * 0.5 - r);
+    return qx > 0 && qy > 0 ? Math.hypot(qx, qy) - r : Math.max(qx, qy) - r;
+  }
+
+  /* Acklam's rational approximation for the inverse standard normal CDF. */
+  function invNormCdf(p) {
+    if (p <= 0) return -5;
+    if (p >= 1) return 5;
+    const a1 = -3.969683028665376e+01; const a2 = 2.209460984245205e+02;
+    const a3 = -2.759285104469687e+02; const a4 = 1.383577518672690e+02;
+    const a5 = -3.066479806614716e+01; const a6 = 2.506628277459239e+00;
+    const b1 = -5.447609879822406e+01; const b2 = 1.615858368580409e+02;
+    const b3 = -1.556989798598866e+02; const b4 = 6.680131188771972e+01;
+    const b5 = -1.328068155288572e+01;
+    const c1 = -7.784894002430293e-03; const c2 = -3.223964580411365e-01;
+    const c3 = -2.400758277161838e+00; const c4 = -2.549732539343734e+00;
+    const c5 = 4.374664141464968e+00; const c6 = 2.938163982698783e+00;
+    const d1 = 7.784695709041462e-03; const d2 = 3.224671290700398e-01;
+    const d3 = 2.445134137142996e+00; const d4 = 3.754408661907416e+00;
+    const pLow = 0.02425;
+    if (p < pLow) {
+      const q = Math.sqrt(-2 * Math.log(p));
+      return (((((c1 * q + c2) * q + c3) * q + c4) * q + c5) * q + c6)
+        / ((((d1 * q + d2) * q + d3) * q + d4) * q + 1);
+    }
+    if (p <= 1 - pLow) {
+      const q = p - 0.5; const r = q * q;
+      return ((((((a1 * r + a2) * r + a3) * r + a4) * r + a5) * r + a6) * q)
+        / (((((b1 * r + b2) * r + b3) * r + b4) * r + b5) * r + 1);
+    }
+    const q = Math.sqrt(-2 * Math.log(1 - p));
+    return -(((((c1 * q + c2) * q + c3) * q + c4) * q + c5) * q + c6)
+      / ((((d1 * q + d2) * q + d3) * q + d4) * q + 1);
+  }
+
+  const blurCache = new Map();
+  function cornerBlurField(w, h, r, band, sg) {
+    if (sg <= 0) return null;
+    const pad = Math.ceil(sg * 3) + 2;
+    const reachEdge = r + band + Math.ceil(sg * 3) + 2;
+    const fullW = w <= 2 * reachEdge;
+    const fullH = h <= 2 * reachEdge;
+    const spanX = fullW ? Math.ceil(w) : Math.ceil(reachEdge);
+    const spanY = fullH ? Math.ceil(h) : Math.ceil(reachEdge);
+    const key = `${fullW ? w : 0}|${fullH ? h : 0}|${r.toFixed(2)}|${sg.toFixed(2)}|${spanX}|${spanY}`;
+    const hit = blurCache.get(key);
+    if (hit) { blurCache.delete(key); blurCache.set(key, hit); return hit; }
+    const W = spanX + 2 * pad;
+    const H = spanY + 2 * pad;
+    const al = new Float32Array(W * H);
+    for (let b = 0; b < H; b++) {
+      const Y = b + 0.5 - pad;
+      for (let a = 0; a < W; a++) {
+        const X = a + 0.5 - pad;
+        al[b * W + a] = Math.max(0, Math.min(1, 0.5 - roundedRectSd(X, Y, w, h, r)));
+      }
+    }
+    const g = new Float32Array(2 * pad + 1);
+    let total = 0;
+    const inv2s2 = 1 / (2 * sg * sg);
+    for (let z = -pad; z <= pad; z++) { const v = Math.exp(-z * z * inv2s2); g[z + pad] = v; total += v; }
+    const invTotal = 1 / total;
+    for (let i = 0; i < g.length; i++) g[i] *= invTotal;
+    const T = new Float32Array(W * H);
+    for (let b = 0; b < H; b++) {
+      const row = b * W;
+      for (let a = 0; a < W; a++) {
+        let v = 0;
+        for (let z = -pad; z <= pad; z++) {
+          const x = a + z < 0 ? 0 : a + z >= W ? W - 1 : a + z;
+          v += al[row + x] * g[z + pad];
+        }
+        T[row + a] = v;
+      }
+    }
+    for (let a = 0; a < W; a++) {
+      for (let b = 0; b < H; b++) {
+        let v = 0;
+        for (let z = -pad; z <= pad; z++) {
+          const y = b + z < 0 ? 0 : b + z >= H ? H - 1 : b + z;
+          v += T[y * W + a] * g[z + pad];
+        }
+        al[b * W + a] = v;
+      }
+    }
+    const entry = { al, W, H, pad, spanX, spanY, fullW, fullH };
+    if (blurCache.size >= 64) blurCache.delete(blurCache.keys().next().value);
+    blurCache.set(key, entry);
+    return entry;
+  }
+
+  function bendDepthAndMag(x, y, w, h, r, p, field) {
+    const qx = Math.abs(x - w * 0.5) - (w * 0.5 - r);
+    const qy = Math.abs(y - h * 0.5) - (h * 0.5 - r);
+    const raw = -(qx > 0 && qy > 0 ? Math.hypot(qx, qy) - r : Math.max(qx, qy) - r);
+    const sg = p.softness;
+    if (raw <= 0 || raw > 30 || raw > p.band + 3 * sg + 1) return 0;
+    let depth = raw;
+    if (field) {
+      const mx = field.fullW ? x : (x <= w * 0.5 ? x : w - x);
+      const my = field.fullH ? y : (y <= h * 0.5 ? y : h - y);
+      const straightX = !field.fullW && mx > r + 3 * sg;
+      const straightY = !field.fullH && my > r + 3 * sg;
+      if (!(straightX && !field.fullH && my < p.band) && !(straightY && !field.fullW && mx < p.band)) {
+        const fx = Math.max(0, Math.min(field.W - 2, mx - 0.5 + field.pad));
+        const fy = Math.max(0, Math.min(field.H - 2, my - 0.5 + field.pad));
+        const x0 = fx | 0; const y0 = fy | 0;
+        const tx = fx - x0; const ty = fy - y0;
+        const idx = y0 * field.W + x0;
+        const v = (field.al[idx] * (1 - tx) + field.al[idx + 1] * tx) * (1 - ty)
+          + (field.al[idx + field.W] * (1 - tx) + field.al[idx + field.W + 1] * tx) * ty;
+        depth = Math.max(-1.5, sg * invNormCdf(v < 0.00001 ? 0.00001 : v > 0.99999 ? 0.99999 : v));
+      }
+    }
+    if (depth >= p.band) return 0;
+    return p.strength * Math.pow(1 - depth / p.band, p.falloff);
+  }
+
+  function bendVector(x, y, w, h, r, p, field) {
+    const mag = bendDepthAndMag(x, y, w, h, r, p, field);
+    if (mag === 0) return { dx: 0, dy: 0 };
+    const ax = 0.5 - x / w;
+    const ay = 0.5 - y / h;
+    const len = Math.hypot(ax, ay);
+    if (len < 1e-9) return { dx: 0, dy: 0 };
+    return { dx: mag * (ax / len), dy: mag * (ay / len) };
+  }
+
+  function normalizeShape(shape) {
+    const w = Math.max(1, Number(shape && shape.width) || 1);
+    const h = Math.max(1, Number(shape && shape.height) || 1);
+    const r = Math.min(Math.max(0, Number(shape && shape.radius) || 0), w * 0.5, h * 0.5);
+    const material = shape && shape.material === 'frost' ? 'frost' : 'resin';
+    return { w, h, r, material };
+  }
+
+  function bendAt(x, y, shape) {
+    const { w, h, r, material } = normalizeShape(shape);
+    const p = bendParams(material, Math.min(w, h));
+    const field = cornerBlurField(w, h, r, p.band, p.softness);
+    return bendVector(x, y, w, h, r, p, field);
+  }
+
+  const LITTLE_ENDIAN = (new Uint8Array(new Uint32Array([0x04030201]).buffer))[0] === 1;
+
+  function bendMap(shape) {
+    const { w: rawW, h: rawH, r: rawR, material } = normalizeShape(shape);
+    const w = Math.max(1, Math.round(rawW));
+    const h = Math.max(1, Math.round(rawH));
+    const r = Math.min(rawR, w * 0.5, h * 0.5);
+    const p = bendParams(material, Math.min(w, h));
+    const field = cornerBlurField(w, h, r, p.band, p.softness);
+    const data = new Uint8ClampedArray(w * h * 4);
+    if (LITTLE_ENDIAN) new Uint32Array(data.buffer).fill(0xff808080);
+    else for (let i = 0; i < data.length; i += 4) { data[i] = 128; data[i + 1] = 128; data[i + 2] = 128; data[i + 3] = 255; }
+
+    /* A rounded rectangle is 4-fold symmetric about (w/2, h/2): evaluate depth & magnitude on one
+       quadrant only (mirroring mag to the 3 symmetric pixels) and trace tight perimeter strips. */
+    const sg = p.softness;
+    const cornerBand = Math.ceil(Math.min(Math.max(w, h), p.band + 3 * sg + 1));
+    const sideBand = field && (field.fullW || field.fullH) ? cornerBand : Math.ceil(Math.min(30, p.band));
+    const halfW = (w + 1) >> 1;
+    const halfH = (h + 1) >> 1;
+    const cxEnd = field && !field.fullW && !field.fullH ? Math.min(halfW, Math.ceil(r + 3 * sg + 2)) : halfW;
+    const cyEnd = field && !field.fullW && !field.fullH ? Math.min(halfH, Math.ceil(r + 3 * sg + 2)) : Math.min(halfH, cornerBand);
+    const invW = 1 / w; const invH = 1 / h;
+
+    const maxPx = 4 * (cxEnd * cyEnd + Math.max(0, halfW - cxEnd) * sideBand + Math.max(0, halfH - cyEnd) * sideBand);
+    const cap = Math.min(w * h, Math.max(64, maxPx));
+    const hitOff = new Int32Array(cap);
+    const hitDx = new Float32Array(cap);
+    const hitDy = new Float32Array(cap);
+    let count = 0;
+    let maxAbs = 1;
+
+    const emit4 = (x, y, mag) => {
+      const mx = w - 1 - x; const my = h - 1 - y;
+      const push = (px, py) => {
+        const ax = 0.5 - (px + 0.5) * invW;
+        const ay = 0.5 - (py + 0.5) * invH;
+        const len = Math.hypot(ax, ay);
+        if (len < 1e-9) return;
+        const dx = mag * (ax / len); const dy = mag * (ay / len);
+        const adx = dx < 0 ? -dx : dx; const ady = dy < 0 ? -dy : dy;
+        if (adx > maxAbs) maxAbs = adx;
+        if (ady > maxAbs) maxAbs = ady;
+        hitOff[count] = (py * w + px) * 4;
+        hitDx[count] = dx; hitDy[count] = dy;
+        count++;
+      };
+      push(x, y);
+      if (mx !== x) push(mx, y);
+      if (my !== y) {
+        push(x, my);
+        if (mx !== x) push(mx, my);
+      }
+    };
+
+    for (let y = 0; y < cyEnd; y++) {
+      for (let x = 0; x < cxEnd; x++) {
+        const mag = bendDepthAndMag(x + 0.5, y + 0.5, w, h, r, p, field);
+        if (mag !== 0) emit4(x, y, mag);
+      }
+    }
+    if (halfW > cxEnd) {
+      const yLimit = Math.min(halfH, sideBand);
+      for (let y = 0; y < yLimit; y++) {
+        const d = y + 0.5;
+        if (d < p.band) {
+          const mag = p.strength * Math.pow(1 - d / p.band, p.falloff);
+          for (let x = cxEnd; x < halfW; x++) emit4(x, y, mag);
+        }
+      }
+    }
+    if (halfH > cyEnd) {
+      const xLimit = Math.min(halfW, sideBand);
+      for (let x = 0; x < xLimit; x++) {
+        const d = x + 0.5;
+        if (d < p.band) {
+          const mag = p.strength * Math.pow(1 - d / p.band, p.falloff);
+          for (let y = cyEnd; y < halfH; y++) emit4(x, y, mag);
+        }
+      }
+    }
+
+    const reach = Math.max(1, Math.ceil(maxAbs));
+    const inv2Reach = 255 / (2 * reach);
+    for (let i = 0; i < count; i++) {
+      const off = hitOff[i];
+      const rx = Math.round(127.5 + hitDx[i] * inv2Reach);
+      const ry = Math.round(127.5 + hitDy[i] * inv2Reach);
+      data[off] = rx < 0 ? 0 : rx > 255 ? 255 : rx;
+      data[off + 1] = ry < 0 ? 0 : ry > 255 ? 255 : ry;
+    }
+    return { width: w, height: h, reach, data };
   }
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -320,8 +535,14 @@
     const sigma = Math.max(0, Math.round(blur));
     const id = `pr-lens-${w}x${h}r${r}b${sigma}`;
     if (filters.has(id)) return id;
-    const band = Math.max(LENS.band.min, Math.min(LENS.band.max, Math.min(w, h) * LENS.band.fraction));
-    const scale = band * LENS.displacement;
+    const map = bendMap({ width: w, height: h, radius: r, material: 'resin' });
+    const canvas = document.createElement('canvas');
+    canvas.width = map.width; canvas.height = map.height;
+    const ctx = canvas.getContext('2d');
+    const img = ctx.createImageData(map.width, map.height);
+    img.data.set(map.data);
+    ctx.putImageData(img, 0, 0);
+    const scale = map.reach;
     const f = document.createElementNS(SVG_NS, 'filter');
     f.setAttribute('id', id);
     f.setAttribute('x', '0'); f.setAttribute('y', '0');
@@ -334,34 +555,20 @@
       for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
       f.appendChild(el);
     };
-    add('feImage', { href: lensMap(w, h, r, band), x: 0, y: 0, width: w, height: h, preserveAspectRatio: 'none', result: 'map' });
+    add('feImage', { href: canvas.toDataURL('image/png'), x: 0, y: 0, width: w, height: h, preserveAspectRatio: 'none', result: 'map' });
     /* The backdrop Chromium hands the filter is partly transparent at the
        element's edge. Splitting a partly transparent image into channels and
        adding them back darkens it, so the split runs on an opaque copy and the
        original alpha is restored at the end. */
     add('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: sigma, edgeMode: 'duplicate', result: 'interior' });
-    add('feColorMatrix', { in: 'map', type: 'matrix', values: '0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0', result: 'bandwide' });
-    /* The rim shows lensed detail only in its outer part: the band's weight is
-       raised to the power 2.2, so detail fades into the interior's blur well
-       before the band ends. With the full band, a line crossing the rim stopped
-       at the blur as a visible bead (seen in Chrome on 28 November 2026). */
-    const thin = document.createElementNS(SVG_NS, 'feComponentTransfer');
-    thin.setAttribute('in', 'bandwide'); thin.setAttribute('result', 'band');
-    const fa = document.createElementNS(SVG_NS, 'feFuncA');
-    fa.setAttribute('type', 'gamma'); fa.setAttribute('amplitude', '1'); fa.setAttribute('exponent', String(LENS.rimExponent)); fa.setAttribute('offset', '0');
-    thin.appendChild(fa); f.appendChild(thin);
-    add('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: LENS.rimSoftness, edgeMode: 'duplicate', result: 'soft' });
-    add('feColorMatrix', { in: 'soft', type: 'matrix', values: '1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1', result: 'opaque' });
-    const channels = [['r', LENS.dispersion[0], '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1'], ['g', LENS.dispersion[1], '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 0 1'], ['b', LENS.dispersion[2], '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 0 1']];
-    for (const [c, k, matrix] of channels) {
-      add('feDisplacementMap', { in: 'opaque', in2: 'map', scale: (scale * k).toFixed(2), xChannelSelector: 'R', yChannelSelector: 'G', result: `d${c}` });
+    add('feColorMatrix', { in: 'SourceGraphic', type: 'matrix', values: '1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1', result: 'opaque' });
+    for (const [c, k, matrix] of [['r', 1, '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1'], ['g', 1.06, '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 0 1'], ['b', 1.12, '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 0 1']]) {
+      add('feDisplacementMap', { in: 'opaque', in2: 'map', scale: (2 * scale * k).toFixed(2), xChannelSelector: 'R', yChannelSelector: 'G', result: `d${c}` });
       add('feColorMatrix', { in: `d${c}`, type: 'matrix', values: matrix, result: c });
     }
     add('feComposite', { in: 'r', in2: 'g', operator: 'arithmetic', k1: 0, k2: 1, k3: 1, k4: 0, result: 'rg' });
     add('feComposite', { in: 'rg', in2: 'b', operator: 'arithmetic', k1: 0, k2: 1, k3: 1, k4: 0, result: 'rgb' });
-    add('feComposite', { in: 'rgb', in2: 'band', operator: 'in', result: 'rim' });
-    add('feComposite', { in: 'rim', in2: 'interior', operator: 'over', result: 'glass' });
-    add('feComposite', { in: 'glass', in2: 'SourceGraphic', operator: 'in' });
+    add('feComposite', { in: 'rgb', in2: 'SourceGraphic', operator: 'in' });
     lensDefs().appendChild(f);
     filters.set(id, f);
     return id;
@@ -561,6 +768,6 @@
     resolveFidelity, ruleMatches, matchesValue,
     collectSignals, collectSignalsSync,
     applyFidelity, allowsShaders,
-    lensMap, lensSupported, enhance, LENS,
+    lensSupported, enhance, BEND, bendAt, bendMap,
   };
 });

@@ -48,8 +48,12 @@ const MODE_ROLES = {
 const MATERIAL_ROLES = {
   acrylicBlur: ['frost.diffusion', 'dimension', 'Frost backdrop diffusion'],
   acrylicSaturation: ['frost.saturation', 'number', 'Frost backdrop saturation, percent'],
+  frostDistortion: ['frost.distortion', 'number', 'Frost glass distortion'],
+  frostDepth: ['frost.depth', 'number', 'Frost glass depth'],
   glassBlur: ['resin.diffusion', 'dimension', 'Resin backdrop diffusion'],
   glassSaturation: ['resin.saturation', 'number', 'Resin backdrop saturation, percent'],
+  resinDistortion: ['resin.distortion', 'number', 'Resin glass distortion'],
+  resinDepth: ['resin.depth', 'number', 'Resin glass depth'],
   glassOpacity: ['resin.fill', 'number', 'Resin fill opacity, fixed by the material contract'],
   grainOpacity: ['frost.grain', 'number', 'Frost grain opacity'],
   labelVeil: ['stone.fill.light', 'number', 'Stone label backing, light mode'],

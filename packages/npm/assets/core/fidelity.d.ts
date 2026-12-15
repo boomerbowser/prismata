@@ -84,20 +84,27 @@ export function collectSignalsSync(): FidelitySignals;
 export function applyFidelity(element: Element, tier: FidelityTier): void;
 /** False inside a lite scope: a shader harness asks this before attaching. */
 export function allowsShaders(element: Element): boolean;
+export type Glass = 'resin' | 'frost';
+export interface Shape {
+  width: number;
+  height: number;
+  radius: number;
+  material: Glass;
+}
+export interface BendRow {
+  readonly shortSide: number;
+  readonly strength: number;
+  readonly band: number;
+  readonly falloff: number;
+  readonly softness: number;
+}
+export const BEND: Readonly<Record<Glass, readonly BendRow[]>>;
+/** Glass refraction offset in points: where the pixel is taken from, minus where it is drawn. */
+export function bendAt(x: number, y: number, shape: Shape): { dx: number; dy: number };
+/** Displacement texture for one shape (red and green, 128 is no move). */
+export function bendMap(shape: Shape): { width: number; height: number; reach: number; data: Uint8ClampedArray };
 /** Whether the Liquid Glass lens can run here (Chromium only). */
 export function lensSupported(): boolean;
-/** The displacement map for one surface, as a PNG data URL. */
-export function lensMap(width: number, height: number, radius: number, band: number): string;
-/** The lens's parameters, as surface-recipes.json publishes them for native ports. */
-export const LENS: {
-  readonly band: { readonly fraction: number; readonly min: number; readonly max: number };
-  readonly falloff: string;
-  readonly displacement: number;
-  readonly dispersion: readonly [number, number, number];
-  readonly rimExponent: number;
-  readonly rimSoftness: number;
-  readonly interior: string;
-};
 /** Run a scope's tier: lite aligns the frozen atmosphere, full lenses Resin and
  *  tracks the specular highlight. Returns a function that undoes it. */
 export function enhance(scope: Element): () => void;
@@ -107,6 +114,6 @@ declare const fidelity: {
   resolveFidelity: typeof resolveFidelity; ruleMatches: typeof ruleMatches; matchesValue: typeof matchesValue;
   collectSignals: typeof collectSignals; collectSignalsSync: typeof collectSignalsSync;
   applyFidelity: typeof applyFidelity; allowsShaders: typeof allowsShaders;
-  lensMap: typeof lensMap; LENS: typeof LENS; lensSupported: typeof lensSupported; enhance: typeof enhance;
+  BEND: typeof BEND; bendAt: typeof bendAt; bendMap: typeof bendMap; lensSupported: typeof lensSupported; enhance: typeof enhance;
 };
 export default fidelity;

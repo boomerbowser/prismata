@@ -738,8 +738,12 @@
   "material": {
     "acrylicBlur": 40,
     "acrylicSaturation": 125,
+    "frostDistortion": 0.5,
+    "frostDepth": 0.5,
     "glassBlur": 6,
     "glassSaturation": 165,
+    "resinDistortion": 0.3,
+    "resinDepth": 0.3,
     "glassOpacity": 0.2,
     "grainOpacity": 0.045,
     "labelVeil": 0.55,

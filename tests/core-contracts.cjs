@@ -1392,16 +1392,14 @@ check('fidelity: the stylesheet keeps every tier inside the layer it overrides',
   }
 });
 
-check('fidelity: the Liquid Glass lens is edge lensing, clear at the centre', () => {
-  /* lensMap needs a canvas, so the profile is checked through the same
-     arithmetic: (1 - t)^2 across the band, zero beyond it. */
-  const weight = (inside, band) => { const t = Math.min(1, Math.max(0, inside / band)); return (1 - t) * (1 - t); };
-  assert.equal(weight(0, 16), 1);
-  assert.equal(weight(16, 16), 0);
-  assert.ok(weight(4, 16) > weight(8, 16) && weight(8, 16) > weight(12, 16));
+check('fidelity: BEND direction, falloff and sRGB filter interpolation', () => {
+  assert.ok(Array.isArray(fidelity.BEND.resin) && fidelity.BEND.resin.length === 7);
+  assert.ok(Array.isArray(fidelity.BEND.frost) && fidelity.BEND.frost.length === 7);
+  const edge = fidelity.bendAt(150, 1, { width: 300, height: 300, radius: 26, material: 'resin' });
+  assert.ok(edge.dy > 10 && Math.abs(edge.dx) < 1e-6);
+  assert.deepEqual(fidelity.bendAt(150, 150, { width: 300, height: 300, radius: 26, material: 'resin' }), { dx: 0, dy: 0 });
   const source = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/core/fidelity.js'), 'utf8');
-  assert.ok(source.includes('(1 - t) * (1 - t)'), 'lensMap no longer uses the (1 - t)^2 rim profile');
-  assert.ok(/color-interpolation-filters', 'sRGB'/.test(source), 'the lens filter must interpolate in sRGB or the map is re-encoded');
+  assert.ok(/color-interpolation-filters', 'sRGB'/.test(source), 'the bend filter must interpolate in sRGB or the map is re-encoded');
 });
 
 check('the shader manifest declares every uniform the shaders read', () => {
@@ -1487,7 +1485,7 @@ check('recipes: atmosphere styles and fidelity tiers are published as variants',
       if (rt) assert.equal(rt.declarations.background, 'var(--pr-surface)', `${s.id} ${tier} under reduced transparency`);
     }
   }
-  assert.deepEqual(recipes.fidelity.full.lens, JSON.parse(JSON.stringify(fidelity.LENS)));
+  assert.deepEqual(recipes.fidelity.baseline.bend, JSON.parse(JSON.stringify(fidelity.BEND)));
 });
 
 check('palettes: a grey brand gets neutral grounds, and the brand colour is kept as decoration', () => {
