@@ -23,3 +23,13 @@ Answers look like `38A, 39A, 40A, 41A, 42A`. Recommendation is listed first (**A
 ### P-42. Next step after answers
 - **A (Recommended):** Write the task-by-task Stage 3 implementation plan (`2026-12-15-states-and-neumorphism-plan.md`) on this branch for approval before editing code on `realign/states`, keeping an independent `research` review subagent before opening the implementation PR into `next`.
 - **B:** Skip a separate written plan and start implementing Stage 3 directly on `realign/states` from the approved design, with a review subagent before PR.
+
+## Meridian's answers to P-38 to P-42 (15 December 2026)
+
+> 38A, 39A, 40A, 41A, 42A
+
+- **P-38 A.** Publish neutral state derivation recipes, the 1,008-state family map, and default-elevation resolved layer arrays (`8` palettes × `2` modes) in `packages/npm/tokens/states.json`, while `packages/npm/assets/prismata.js` resolves CSS `--pr-*` tokens dynamically across `elevation` (`60–150`).
+- **P-39 A.** Canonical `<span class="pr-button-face">` paints the full dome gradient and inner `face-shadow` above `::before` and below labels, with a shell-level `convex` dome fallback for bare `.pr-button` markup.
+- **P-40 A.** Support both native/ARIA selectors and the universal `[data-prismata-state="rest|convex|dipped|selected|held|quiet|raised|lift"]` attribute backed by `stateFamilyFor()` in `packages/npm/assets/core/state.js`.
+- **P-41 A.** Apply the `R-44 1A` `1.6×` dark boost to authored `graphite` and `fog`, plus generated neutral brand palettes (`oklch chroma ≤ 0.03`).
+- **P-42 A.** Write the task-by-task Stage 3 implementation plan (`2026-12-15-states-and-neumorphism-plan.md`) on `design/states` for Meridian's approval before editing code on `realign/states` (keeping an independent `research` review subagent before opening the implementation PR into `next`).

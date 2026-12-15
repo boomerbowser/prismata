@@ -1,6 +1,6 @@
 # Design: states and neumorphism (realignment, stage 3)
 
-15 December 2026. Drawn directly from `baseline/record/seed.json`, `baseline/record/state-map.md`, `baseline/handoff/01-changes.md` (§172–473), `baseline/handoff/02-mechanisms.md` (§2–10), `baseline/handoff/reference/*.css`, and `proposals/2026-12-13-realignment-plan.md` (§331–338).
+15 December 2026. **Approved by Meridian on 15 December 2026 (`38A, 39A, 40A, 41A, 42A`).** Plan follows in [2026-12-15-states-and-neumorphism-plan.md](2026-12-15-states-and-neumorphism-plan.md). Drawn directly from `baseline/record/seed.json`, `baseline/record/state-map.md`, `baseline/handoff/01-changes.md` (§172–473), `baseline/handoff/02-mechanisms.md` (§2–10), `baseline/handoff/reference/*.css`, and `proposals/2026-12-13-realignment-plan.md` (§331–338).
 
 Questions for Meridian: [2026-12-15-states-and-neumorphism-questions.md](2026-12-15-states-and-neumorphism-questions.md).
 
