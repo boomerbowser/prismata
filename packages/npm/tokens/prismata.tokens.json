@@ -3048,6 +3048,18 @@
           "$type": "color",
           "$value": "#202126"
         }
+      },
+      "glassBrightness": {
+        "light": {
+          "$type": "number",
+          "$value": 1.06,
+          "$description": "Sketch Glass brightness for Frost and Resin in light mode: adds (value - 1) / 2 to each channel"
+        },
+        "dark": {
+          "$type": "number",
+          "$value": 0.96,
+          "$description": "Sketch Glass brightness for Frost and Resin in dark mode: adds (value - 1) / 2 to each channel"
+        }
       }
     },
     "duration": {
@@ -3481,6 +3493,18 @@
             "$value": "{primitive.material.plasticInactive.dark}",
             "$description": "Plastic neutral fallback, inactive window"
           }
+        }
+      },
+      "glassBrightness": {
+        "light": {
+          "$type": "number",
+          "$value": "{primitive.material.glassBrightness.light}",
+          "$description": "Glass brightness in light mode; Sketch adds (value - 1) / 2 to each channel"
+        },
+        "dark": {
+          "$type": "number",
+          "$value": "{primitive.material.glassBrightness.dark}",
+          "$description": "Glass brightness in dark mode; Sketch adds (value - 1) / 2 to each channel"
         }
       }
     },

@@ -141,6 +141,7 @@
   --pr-acrylic-saturation: 125%;
   --pr-glass-saturation: 165%;
   --pr-grain-opacity: 0.045;
+  --pr-glass-brightness: 1.06;
   --pr-edge: rgba(111, 95, 160, 0.25);
   --pr-rim: rgba(255,255,255,.85);
   --pr-shadow-contact: rgba(83, 35, 120, .15);
@@ -329,6 +330,7 @@
   --pr-acrylic-saturation: 125%;
   --pr-glass-saturation: 165%;
   --pr-grain-opacity: 0.045;
+  --pr-glass-brightness: 1.06;
   --pr-edge: rgba(111, 95, 160, 0.25);
   --pr-rim: rgba(255,255,255,.85);
   --pr-shadow-contact: rgba(83, 35, 120, .15);
@@ -517,6 +519,7 @@
   --pr-acrylic-saturation: 125%;
   --pr-glass-saturation: 165%;
   --pr-grain-opacity: 0.045;
+  --pr-glass-brightness: 0.96;
   --pr-edge: rgba(155, 142, 200, 0.34);
   --pr-rim: rgba(255,255,255,.17);
   --pr-shadow-contact: rgba(70, 26, 91, .50);

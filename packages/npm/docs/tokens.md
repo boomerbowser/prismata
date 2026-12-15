@@ -24,7 +24,7 @@ component out of every theme, mode and palette change made at the semantic tier.
 
 Raw values. A component never references a primitive directly: a primitive is what a semantic token points at, so the meaning can be re-pointed without editing every use site.
 
-628 tokens.
+630 tokens.
 
 ### Primitive · palette
 
@@ -638,6 +638,8 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.material.mirageFallbackOpacity` | number | `0.64` | None |
 | `primitive.material.plasticInactive.light` | color | `#f1f1f3` | None |
 | `primitive.material.plasticInactive.dark` | color | `#202126` | None |
+| `primitive.material.glassBrightness.light` | number | `1.06` | Sketch Glass brightness for Frost and Resin in light mode: adds (value - 1) / 2 to each channel |
+| `primitive.material.glassBrightness.dark` | number | `0.96` | Sketch Glass brightness for Frost and Resin in dark mode: adds (value - 1) / 2 to each channel |
 
 ### Primitive · duration
 
@@ -688,7 +690,7 @@ Raw values. A component never references a primitive directly: a primitive is wh
 
 What a value means: the surface a card sits on, the duration a control settles over. Components consume this tier and nothing below it.
 
-114 tokens.
+116 tokens.
 
 ### Semantic · material
 
@@ -713,6 +715,8 @@ What a value means: the surface a card sits on, the duration a control settles o
 | `semantic.material.mirage.fallback` | number | `{primitive.material.mirageFallbackOpacity}` | Mirage opacity without backdrop filtering |
 | `semantic.material.plastic.inactive.light` | color | `{primitive.material.plasticInactive.light}` | Plastic neutral fallback, inactive window |
 | `semantic.material.plastic.inactive.dark` | color | `{primitive.material.plasticInactive.dark}` | Plastic neutral fallback, inactive window |
+| `semantic.material.glassBrightness.light` | number | `{primitive.material.glassBrightness.light}` | Glass brightness in light mode; Sketch adds (value - 1) / 2 to each channel |
+| `semantic.material.glassBrightness.dark` | number | `{primitive.material.glassBrightness.dark}` | Glass brightness in dark mode; Sketch adds (value - 1) / 2 to each channel |
 
 ### Semantic · feedback
 

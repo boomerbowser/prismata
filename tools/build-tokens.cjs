@@ -128,6 +128,9 @@ function migrate() {
   for (const [mode, value] of Object.entries(m.micaInactive)) {
     set(out.primitive, `material.plasticInactive.${mode}`, leaf('color', value));
   }
+  for (const [mode, value] of Object.entries(m.glassBrightness)) {
+    set(out.primitive, `material.glassBrightness.${mode}`, leaf('number', value));
+  }
 
   const mo = flat.motion;
   for (const key of ['press', 'state', 'spatial', 'exit', 'material', 'liquid', 'flow', 'departure', 'maxDuration']) {
@@ -151,6 +154,10 @@ function migrate() {
     leaf('color', '{primitive.material.plasticInactive.light}', 'Plastic neutral fallback, inactive window'));
   set(out.semantic, 'material.plastic.inactive.dark',
     leaf('color', '{primitive.material.plasticInactive.dark}', 'Plastic neutral fallback, inactive window'));
+  set(out.semantic, 'material.glassBrightness.light',
+    leaf('number', '{primitive.material.glassBrightness.light}', 'Glass brightness in light mode; Sketch adds (value - 1) / 2 to each channel'));
+  set(out.semantic, 'material.glassBrightness.dark',
+    leaf('number', '{primitive.material.glassBrightness.dark}', 'Glass brightness in dark mode; Sketch adds (value - 1) / 2 to each channel'));
 
   /* semantic: feedback pairs, independent of any brand palette */
   for (const [mode, statuses] of Object.entries(flat.status)) {
@@ -452,6 +459,10 @@ function buildFlat(tokens) {
   flat.material.micaInactive = {
     light: p.material.plasticInactive.light.$value,
     dark: p.material.plasticInactive.dark.$value,
+  };
+  flat.material.glassBrightness = {
+    light: p.material.glassBrightness.light.$value,
+    dark: p.material.glassBrightness.dark.$value,
   };
 
   flat.elevation = {};

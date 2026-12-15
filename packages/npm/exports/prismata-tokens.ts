@@ -21,6 +21,8 @@ export const prismataTokens = {
   "material.mirage.fallback": "0.64",
   "material.plastic.inactive.light": "#f1f1f3",
   "material.plastic.inactive.dark": "#202126",
+  "material.glassBrightness.light": "1.06",
+  "material.glassBrightness.dark": "0.96",
   "feedback.light.success.ink": "#046E38",
   "feedback.light.success.surface": "#BCF0D0",
   "feedback.light.success.symbol": "✓",

@@ -4,6 +4,7 @@
     { "path": "elevation.*", "ruling": "R-29, R-34", "why": "The resting shadows are data in the record, so that dark mode can have its own edges." },
     { "path": "palettes.*", "ruling": "R-33", "why": "Eight palettes drawn by one rule. Amethyst leaves; Ember, Graphite and Fog are new; every colour changes. Chart colours are values in the record." },
     { "path": "status.*", "ruling": "R-30", "why": "Signal colours: strong inks on light surfaces, deep surfaces in dark mode, one set for every palette." },
-    { "path": "material.glassBlur", "ruling": "R-1", "why": "Resin's blur is 6, so that detail behind the glass survives." }
+    { "path": "material.glassBlur", "ruling": "R-1", "why": "Resin's blur is 6, so that detail behind the glass survives." },
+    { "path": "material.glassBrightness.*", "ruling": "B-4", "why": "Glass brightness on Frost and Resin: 1.06 in light mode, 0.96 in dark; Sketch adds (value - 1) / 2 to each channel." }
   ]
 }

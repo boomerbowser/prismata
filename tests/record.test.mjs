@@ -84,9 +84,9 @@ test('an entry without a ruling or a reason is refused', () => {
 test('the gauge reads core and the record, and says what it does not carry', async () => {
   const { distance } = await import('../tools/check-record.mjs');
   const d = distance();
-  assert.equal(d.total, 1184); // 8 palettes x 2 modes x (61 colours + 5 shadows + 8 material values)
+  assert.equal(d.total, 1216); // 8 palettes x 2 modes x (61 colours + 5 shadows + 10 material values)
   assert.equal(d.matched + d.misses.length, d.total);
-  assert.deepEqual(d.notCarried.map((n) => n.stage), [2, 2, 2]);
+  assert.deepEqual(d.notCarried.map((n) => n.stage), [2, 2]);
 });
 
 const PALETTES = ['prism', 'fuchsia', 'ember', 'ion', 'harbor', 'cobalt', 'graphite', 'fog'];
@@ -153,4 +153,11 @@ test("the signal colours are the baseline's, and the same in every palette", () 
 test("Resin's blur is 6, in the theme and where the fidelity runtime falls back", () => {
   assert.equal(theme({})['--pr-resin-blur'], '6px');
   assert.doesNotMatch(read('packages/npm/assets/core/fidelity.js'), /\|\| 20\b/);
+});
+
+test('glass brightness is 1.06 light, 0.96 dark, and 1 with reduced transparency', () => {
+  assert.equal(theme({}, 'light')['--pr-glass-brightness'], '1.06');
+  assert.equal(theme({}, 'dark')['--pr-glass-brightness'], '0.96');
+  assert.equal(theme({ reduced: true }, 'light')['--pr-glass-brightness'], '1');
+  assert.equal(theme({ reduced: true }, 'dark')['--pr-glass-brightness'], '1');
 });

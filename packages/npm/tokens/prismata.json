@@ -756,6 +756,10 @@
     "micaInactive": {
       "light": "#f1f1f3",
       "dark": "#202126"
+    },
+    "glassBrightness": {
+      "light": 1.06,
+      "dark": 0.96
     }
   },
   "elevation": {

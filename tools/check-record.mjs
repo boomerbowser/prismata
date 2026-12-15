@@ -18,7 +18,6 @@ const ROOT = resolve(import.meta.dirname, '..');
 const read = (file) => readFileSync(resolve(ROOT, file), 'utf8');
 
 const NOT_CARRIED = [
-  { what: 'glass brightness (Frost and Resin)', stage: 2 },
   { what: 'refraction (Frost and Resin)', stage: 2 },
   { what: 'the five Mirage overlays', stage: 2 },
 ];
@@ -101,6 +100,13 @@ export function distance() {
             return { value, same: near(value, expected, 0.001) };
           });
         }
+      }
+      for (const material of ['frost', 'resin']) {
+        const expected = want.materials[material].glass.brightness;
+        compare(`${material} glass brightness`, expected, () => {
+          const value = parseFloat(env['--pr-glass-brightness']);
+          return { value, same: near(value, expected, 0.001) };
+        });
       }
     }
   }
