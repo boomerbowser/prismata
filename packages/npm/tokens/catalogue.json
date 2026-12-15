@@ -167,14 +167,26 @@
       }
     },
     {
-      "id": "mirage",
+      "id": "overlay",
       "name": "Overlay",
+      "materials": [],
+      "class": ".pr-overlay",
+      "also": [
+        ".pr-dialog::backdrop"
+      ],
+      "use": "The overlay layer behind a modal, drawer, or scrim. Carries no material of its own; instead renders whichever of the five Mirage-family options (`glimmer` default, `reverie`, `oasis`, `aura`, `sky`) is chosen in `data-prismata-overlay`, falling back to accessible `0.88` over canvas paints under reduced transparency or the opaque setting."
+    },
+    {
+      "id": "mirage",
+      "name": "Overlay (deprecated alias)",
+      "deprecated": true,
+      "aliasOf": "overlay",
       "materials": [],
       "class": ".pr-mirage",
       "also": [
         ".pr-dialog::backdrop"
       ],
-      "use": "The overlay layer behind a modal, drawer, or scrim. Carries no material of its own; instead renders whichever of the five Mirage-family options (`glimmer` default, `reverie`, `oasis`, `aura`, `sky`) is chosen in `data-prismata-overlay`, falling back to accessible `0.88` over canvas paints under reduced transparency or the opaque setting."
+      "use": "Deprecated alias for `overlay` (`.pr-overlay`). Kept so 3.x markup and consumers reading surface id `mirage` continue to resolve the same overlay recipe."
     },
     {
       "id": "dialog",
@@ -908,7 +920,7 @@
           ],
           "material": "Product's overlay; Resin frame, Haze reading surface, dipped well search field, raised Haze highlighted row",
           "surface": [
-            "mirage",
+            "overlay",
             "dialog",
             "field"
           ],
@@ -4048,7 +4060,7 @@
           ],
           "material": "The product's overlay at region scope",
           "surface": [
-            "mirage"
+            "overlay"
           ],
           "geometry": "Inherits the region's radius",
           "semantics": "Blocked content is inert; focus does not enter it; the reason is announced",
@@ -4157,7 +4169,7 @@
           "material": "Frost step panel over the product's overlay",
           "surface": [
             "frost",
-            "mirage"
+            "overlay"
           ],
           "geometry": "Panel keeps panel radius; the highlight follows the target's own radius.",
           "semantics": "Focus moves to each step; the sequence is escapable and its position is announced.",
@@ -4266,15 +4278,15 @@
           "material": "Product's overlay; Resin frame (float shadow, dialog rim) with Haze reading surface inside",
           "surface": [
             "dialog",
-            "mirage"
+            "overlay"
           ],
           "geometry": "Panel radius (34px) and 16px padding on the Resin frame; 18px radius on the Haze reading surface with actions 16px below",
           "semantics": "Real modal semantics with a named dialog, focus containment, Escape, and focus return to the trigger",
           "prismata": "Scrim, surface, entrance and exit motion, elevation",
           "product": "Modality, focus management, the decision itself and its consequences",
           "motion": [
-            "mirage",
-            "mirage-out",
+            "overlay",
+            "overlay-out",
             "dismiss"
           ],
           "parity": [
@@ -4295,7 +4307,7 @@
           "material": "The product's overlay and a Frost panel",
           "surface": [
             "frost",
-            "mirage"
+            "overlay"
           ],
           "geometry": "Panel radius on the inner edges only",
           "semantics": "Dialog semantics when modal; a complementary region when not. Modality must be real, not implied.",
@@ -4459,15 +4471,15 @@
           ],
           "material": "One of the five overlay options (`glimmer`, `reverie`, `oasis`, `aura`, `sky`)",
           "surface": [
-            "mirage"
+            "overlay"
           ],
           "geometry": "Full viewport, or region-scoped for a local overlay",
           "semantics": "Content beneath is inert; the scrim is not a focus target; clicking it dismisses only when dismissal is safe",
           "prismata": "The five overlay recipes and their accessible fallbacks",
           "product": "Inertness, dismissal policy and stack order",
           "motion": [
-            "mirage",
-            "mirage-out"
+            "overlay",
+            "overlay-out"
           ],
           "parity": [
             "mui:Backdrop",
@@ -6109,7 +6121,7 @@
           "material": "Thumbnails are Haze; the viewer sits on the product's overlay",
           "surface": [
             "haze",
-            "mirage"
+            "overlay"
           ],
           "geometry": "Thumbnails keep the content radius; the viewer is full-bleed within the scrim.",
           "semantics": "The viewer is a dialog: focus is contained, Escape closes, and arrows move between items with position announced.",
@@ -6136,7 +6148,7 @@
           ],
           "material": "The product's overlay; the item sits above it",
           "surface": [
-            "mirage"
+            "overlay"
           ],
           "geometry": "The item keeps its own aspect; the scrim is full-bleed.",
           "semantics": "A dialog. Zoom and pan are keyboard reachable, and closing returns focus to the thumbnail.",
@@ -6330,7 +6342,7 @@
           "material": "Haze thumbnails; the product's overlay when enlarged",
           "surface": [
             "haze",
-            "mirage"
+            "overlay"
           ],
           "geometry": "Thumbnails keep the content radius; the viewer is full-bleed within the scrim.",
           "semantics": "Arrow keys move between items with position announced; zoom is keyboard reachable.",
@@ -7508,7 +7520,7 @@
           "material": "Frost panel over the product's overlay",
           "surface": [
             "frost",
-            "mirage"
+            "overlay"
           ],
           "geometry": "Panel radius; the highlight follows the target radius.",
           "semantics": "Escapable at every step; progress announced; focus moves with the step.",

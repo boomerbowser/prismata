@@ -405,6 +405,15 @@ Light focused by a curved surface concentrates into bright curves. The curvature
 
 Frost refracts colour, not shape. At 40px of diffusion nothing sharp survives the material, so the three channels sample the same field at slightly separated points and resolve into a slow warm-to-cool wander across the surface rather than a visible fringe. Resin, at 20px, keeps detail and disperses sharply at its rim instead: the diffusion radius decides which behaviour is correct, not taste. Turning Resin down does not produce Frost, it produces weak Resin.
 
+#### `overlay-flow`
+
+- **Material**: overlay
+- **Signatures**: iris
+- **Blend mode**: `screen`
+- **Degrades to**: The existing clip-path ellipse reveal.
+
+An overlay washes across a scene as a curved front. A flow field advects the front so its edge is organic rather than a geometric ellipse.
+
 #### `mirage-flow`
 
 - **Material**: mirage
@@ -412,7 +421,7 @@ Frost refracts colour, not shape. At 40px of diffusion nothing sharp survives th
 - **Blend mode**: `screen`
 - **Degrades to**: The existing clip-path ellipse reveal.
 
-An overlay washes across a scene as a curved front. A flow field advects the front so its edge is organic rather than a geometric ellipse.
+Deprecated alias for `overlay-flow`. An overlay washes across a scene as a curved front. A flow field advects the front so its edge is organic rather than a geometric ellipse.
 
 ### Compositing
 

@@ -248,6 +248,7 @@
       '--pr-scrollbar-frost-thumb':s.reduced?p.text:rgba(p.text,0.55),
       '--pr-scrollbar-resin-thumb':s.reduced?p.primary:rgba(p.primary,0.80),
       '--pr-scrollbar-track':s.reduced?p.surfaceAlt:rgba(p.outline,0.12),
+      '--pr-overlay-dim':rgba(data.material.mirageColor,data.material.mirageOpacity),
       '--pr-mirage-fill':rgba(data.material.mirageColor,data.material.mirageOpacity),
       '--pr-label-fill':s.reduced?p.surface:rgba(p.surface,dark?data.material.labelVeilDark:data.material.labelVeil),
       '--pr-acrylic-blur':s.reduced?'0px':data.material.acrylicBlur+'px','--pr-glass-blur':s.reduced?'0px':data.material.glassBlur+'px',

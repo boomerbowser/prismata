@@ -123,8 +123,15 @@ test('surfaces.stacking matches seed.hierarchy and mirage surface is named Overl
     never: seed.hierarchy.banned,
     framing: seed.hierarchy.framing,
   });
-  const ov = surfaces.surfaces.find((s) => s.id === 'mirage');
+  const ov = surfaces.surfaces.find((s) => s.id === 'overlay');
   assert.ok(ov);
   assert.equal(ov.name, 'Overlay');
+  assert.equal(ov.class, '.pr-overlay');
   assert.deepEqual(ov.materials, []);
+  const alias = surfaces.surfaces.find((s) => s.id === 'mirage');
+  assert.ok(alias);
+  assert.equal(alias.deprecated, true);
+  assert.equal(alias.aliasOf, 'overlay');
+  assert.equal(alias.class, '.pr-mirage');
+  assert.deepEqual(alias.materials, []);
 });

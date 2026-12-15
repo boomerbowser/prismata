@@ -39,13 +39,15 @@
     resin: 'liquid',
     haze: 'material',
     stone: 'material',
+    overlay: 'flow',
+    'overlay-out': 'departure',
     mirage: 'flow',
     'mirage-out': 'departure',
     dismiss: 'departure',
   };
 
   /** Presets that read as leaving rather than arriving, and so use the exit easing. */
-  const EXITING = new Set(['dismiss', 'mirage-out']);
+  const EXITING = new Set(['dismiss', 'overlay-out', 'mirage-out']);
 
   /** Which travel token a preset moves by. */
   const TRAVEL_ROLE = { resin: 'floating', dismiss: 'exit' };
@@ -93,18 +95,19 @@
       keyframes: [],
     };
 
-    if (name === 'mirage' || name === 'mirage-out') {
+    if (name === 'overlay' || name === 'overlay-out' || name === 'mirage' || name === 'mirage-out') {
       const origin = ORIGINS[from] || ORIGINS.left;
+      const entering = name === 'overlay' || name === 'mirage';
       if (softFlow) {
         const start = { opacity: 0, '--pr-flow-reach': '0%' };
         const end = { opacity: 1, '--pr-flow-reach': '100%' };
-        result.keyframes = name === 'mirage' ? [start, end] : [end, start];
+        result.keyframes = entering ? [start, end] : [end, start];
         return result;
       }
       const start = { opacity: 0, clipPath: `ellipse(0% 35% at ${origin})` };
       const middle = { opacity: 0.8, clipPath: `ellipse(70% 95% at ${origin})`, offset: 0.58 };
       const end = { opacity: 1, clipPath: `ellipse(150% 150% at ${origin})` };
-      result.keyframes = name === 'mirage' ? [start, middle, end] : [end, start];
+      result.keyframes = entering ? [start, middle, end] : [end, start];
       return result;
     }
 

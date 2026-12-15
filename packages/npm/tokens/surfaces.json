@@ -139,12 +139,22 @@
       }
     },
     {
-      "id": "mirage",
+      "id": "overlay",
       "name": "Overlay",
+      "materials": [],
+      "class": ".pr-overlay",
+      "also": [".pr-dialog::backdrop"],
+      "use": "The overlay layer behind a modal, drawer, or scrim. Carries no material of its own; instead renders whichever of the five Mirage-family options (`glimmer` default, `reverie`, `oasis`, `aura`, `sky`) is chosen in `data-prismata-overlay`, falling back to accessible `0.88` over canvas paints under reduced transparency or the opaque setting."
+    },
+    {
+      "id": "mirage",
+      "name": "Overlay (deprecated alias)",
+      "deprecated": true,
+      "aliasOf": "overlay",
       "materials": [],
       "class": ".pr-mirage",
       "also": [".pr-dialog::backdrop"],
-      "use": "The overlay layer behind a modal, drawer, or scrim. Carries no material of its own; instead renders whichever of the five Mirage-family options (`glimmer` default, `reverie`, `oasis`, `aura`, `sky`) is chosen in `data-prismata-overlay`, falling back to accessible `0.88` over canvas paints under reduced transparency or the opaque setting."
+      "use": "Deprecated alias for `overlay` (`.pr-overlay`). Kept so 3.x markup and consumers reading surface id `mirage` continue to resolve the same overlay recipe."
     },
     {
       "id": "dialog",
