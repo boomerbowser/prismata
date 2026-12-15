@@ -172,6 +172,30 @@ Shadow colors adapt to mode. The elevation control scales offsets and blur from 
 
 In dark mode a shadow in the palette's own shade would be lighter than the ground and glow beneath the surface. So the shadows there are the canvas taken 70% toward black, and the edge lines carry the palette: the upper one is its decorative light taken 25% toward white, and a floating control's lower one is its companion.
 
+## States on the material (4.0)
+
+States bend the material and leave the floating elevation alone. The four button lists
+(rest, hover, pressed, loading) are derived from the float for the elevation setting:
+outer layers scale from 60% to 150% with it and inner layers keep their depth. They share
+one geometry per slot, the unused slots transparent, so a state change is animated layer
+by layer. Every derived colour is mixed in encoded sRGB, as the record mixes it.
+
+Dark mode has five refinements of its own (R-44):
+
+- **1A.** In Graphite and Fog, and in a generated palette whose light primary has OKLCH
+  chroma at or below 0.03 (P-41 A), the shell's and the face's light and shade layers in
+  the hover, pressed, convex, dipped and selected states are 1.6 times as strong, at most 1.
+- **2A.** A 7% white wash lies over the quiet and danger buttons' faces.
+- **3A.** The danger boundary stays red over hover's lights.
+- **4A.** Resin's two inner lights take the palette's light, the decorative colour 25%
+  toward white, in place of white; so do the shell's top light and the outlined choice box.
+- **5A.** Skeleton bone is lifted 12% toward the text.
+
+No resting control draws white in dark. A field is a dipped well on a Resin shell at rest
+(9A); a range track is a dipped `primary-soft` well with the value over it, and its thumb a
+Resin shell. In the `full` tier the pointer light is drawn over a state's own images; the
+`lite` tier keeps every state effect and drops only live backdrop blur.
+
 ## Fallbacks
 
 Reduce transparency replaces supporting materials with opaque content surfaces, removes grain/blur, and restores a visible outline. CSS also honors reduced-transparency preferences where supported and falls back when backdrop filtering is unavailable. Reduced motion removes movement; forced colors use system colors and borders. None of these modes hides essential content.
