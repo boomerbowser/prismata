@@ -833,38 +833,40 @@ check('every surface publishes its recipe as token references, and the file is c
   const recipe = (id) => recipes.find((r) => r.id === id);
   const coat = ':is(button,a.pr-button,.pr-control,.pr-field-shell,.pr-resin-haze,.pr-status)';
 
-  /* The planes paint on the element itself. */
+  /* Panel planes paint glass on ::before; group and field paint on the element itself. */
   const planes = {
-    resin: { fill: ':is(.pr-resin,.pr-glass)', blur: ':is(.pr-resin,.pr-glass)', radius: ':is(.pr-resin,.pr-glass)' },
-    frost: { fill: ':is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass)', blur: ':is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass)', radius: ':is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass)' },
-    dock: { fill: '.pr-dock {', blur: '.pr-dock {', radius: '.pr-dock {' },
+    resin: { fill: ':is(.pr-resin,.pr-glass)::before', blur: ':is(.pr-resin,.pr-glass)::before', radius: ':is(.pr-resin,.pr-glass)' },
+    frost: { fill: ':is(.pr-frost,.pr-acrylic)::before', blur: ':is(.pr-frost,.pr-acrylic)::before', radius: ':is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass)' },
+    dock: { fill: '.pr-dock::before {', blur: '.pr-dock::before {', radius: '.pr-dock {' },
     group: { fill: '.pr-group {', blur: '.pr-group {', radius: '.pr-group {' },
     field: { fill: coat, blur: coat, radius: '.pr-field-shell {' },
   };
   for (const [id, where] of Object.entries(planes)) {
     const r = recipe(id);
     for (const field of ['fill', 'blur', 'radius']) assert.ok(r[field] !== null, `${id}: ${field} did not resolve`);
-    assert.equal(r.fill, decl(where.fill, 'background'), `${id}: fill`);
+    const fillVal = id === 'group' || id === 'field' ? decl(where.fill, 'background') : decl(where.fill, 'background-color');
+    assert.equal(r.fill, fillVal, `${id}: fill`);
     assert.equal(r.blur, blurOf(decl(where.blur, 'backdrop-filter')), `${id}: blur`);
     assert.equal(r.radius, decl(where.radius, 'border-radius'), `${id}: radius`);
   }
 
   /* Haze and Stone are feathered paint: the element is transparent and the
-     fill is on an isolated ::before, which is the layer a platform reproduces. */
+     fill is on an isolated pseudo-element (::after on dock, ::before elsewhere),
+     which is the layer a platform reproduces. */
   const feathered = {
-    haze: { layer: ':is(.pr-haze,.pr-surface)::before,.pr-well::before,.pr-bubble::before,.pr-content-fill::before,.pr-dialog::before', radius: ':is(.pr-haze,.pr-surface)' },
-    stone: { layer: '.pr-stone::before,.pr-dock-inner::before', radius: null },
-    dock: { layer: '.pr-dock::before {', radius: '.pr-dock {' },
-    group: { layer: '.pr-group::before {', radius: '.pr-group {' },
-    field: { layer: coat + '::before', radius: '.pr-field-shell {' },
+    haze: { layer: ':is(.pr-haze,.pr-surface)::before,.pr-well::before,.pr-bubble::before,.pr-content-fill::before,.pr-dialog::before', radius: ':is(.pr-haze,.pr-surface)', pseudo: '::before' },
+    stone: { layer: '.pr-stone::before,.pr-dock-inner::before', radius: null, pseudo: '::before' },
+    dock: { layer: '.pr-dock::after {', radius: '.pr-dock {', pseudo: '::after' },
+    group: { layer: '.pr-group::before {', radius: '.pr-group {', pseudo: '::before' },
+    field: { layer: coat + '::before', radius: '.pr-field-shell {', pseudo: '::before' },
   };
   for (const [id, where] of Object.entries(feathered)) {
     const r = recipe(id);
     assert.ok(r.haze, `${id}: no feathered paint layer`);
-    assert.equal(r.haze.layer, '::before', `${id}: the feathered paint is not on ::before`);
+    assert.equal(r.haze.layer, where.pseudo, `${id}: the feathered paint is not on ${where.pseudo}`);
     assert.equal(r.haze.fill, decl(where.layer, 'background'), `${id}: feathered fill`);
     assert.equal(r.haze.feather, blurOf(decl(where.layer, 'filter')), `${id}: feather`);
-    assert.equal(r.layers['::before'].background, r.haze.fill, `${id}: layer and haze disagree`);
+    assert.equal(r.layers[where.pseudo].background, r.haze.fill, `${id}: layer and haze disagree`);
     if (where.radius) assert.equal(r.radius, decl(where.radius, 'border-radius'), `${id}: radius`);
   }
   assert.equal(recipe('haze').fill, 'transparent', 'haze: the element itself must not paint the reading fill');
@@ -875,7 +877,7 @@ check('every surface publishes its recipe as token references, and the file is c
 
   /* The adaptations come through as overrides. */
   assert.equal(recipe('resin').fallbacks.opaque.declarations.background, 'var(--pr-surface)', 'resin: opaque fallback');
-  assert.equal(recipe('resin').fallbacks.reducedTransparency.declarations['backdrop-filter'], 'none', 'resin: reduced transparency');
+  assert.equal(recipe('resin').fallbacks.reducedTransparency.layers['::before']['backdrop-filter'], 'none', 'resin: reduced transparency');
   assert.equal(recipe('haze').fallbacks.forcedColors.layers['::before'].display, 'none', 'haze: forced colours drop the feathered layer');
 });
 
@@ -926,8 +928,10 @@ check('the material variants resolve to their recipes in every mode', () => {
 
   /* Frost. */
   assert.equal(of('frost', '.pr-frost.pane').radius, 'var(--pr-radius)', '.pr-frost.pane: content radius');
-  assert.equal(of('frost', '.pr-frost.flat').layers['::before'].display, 'none', '.pr-frost.flat: no grain');
+  assert.equal(of('frost', '.pr-frost.flat').layers['::before']['background-image'], 'none', '.pr-frost.flat: no grain');
+  assert.notEqual(of('frost', '.pr-frost.flat').layers['::before'].display, 'none', '.pr-frost.flat: ::before keeps the glass');
   assert.notEqual(base('frost').layers['::before'].display, 'none', 'frost: the base panel lost its grain');
+  assert.match(base('frost').layers['::before']['background-image'] || '', /grain-overlay\.svg/, 'frost: pre-faded grain overlay on ::before');
   const docked = of('frost', '.pr-frost.docked');
   assert.deepEqual([docked.rim, docked.radius, docked.shadow], ['0', '0', 'none'], '.pr-frost.docked: no rim, radius or shadow');
   const sheet = of('frost', '.pr-frost.sheet');
@@ -943,8 +947,10 @@ check('the material variants resolve to their recipes in every mode', () => {
 
   /* Resin. */
   const flat = of('resin', '.pr-resin.flat');
+  assert.equal(flat.layers['::before']['background-image'], 'none', '.pr-resin.flat: no sheen on ::before');
+  assert.notEqual(flat.layers['::before'].display, 'none', '.pr-resin.flat: ::before keeps the glass');
+  assert.equal(flat.layers['::after'].display, 'none', '.pr-resin.flat: no sheen on ::after');
   for (const layer of ['::before', '::after']) {
-    assert.equal(flat.layers[layer].display, 'none', `.pr-resin.flat: no sheen on ${layer}`);
     assert.notEqual(base('resin').layers[layer].display, 'none', `resin: the base plane lost its sheen on ${layer}`);
   }
   const divider = of('resin', '.pr-resin.divider');
@@ -990,6 +996,29 @@ check('the material variants resolve to their recipes in every mode', () => {
     assert.ok(!reset.includes(v), `${v} has a rule in the reset layer`);
   }
   assert.match(reset, /@media\(forced-colors:active\)\{:is\(\.pr-resin,\.pr-glass\)\.divider\{background:CanvasText!important\}\}/, 'the divider has no forced-colours rule beside the base one');
+});
+
+/* Task 3: Frost's and Resin's glass (fill + backdrop-filter) sits on ::before beside content,
+   not on the panel element itself, in the base recipes and every variant. */
+check('Frost and Resin panels paint glass on ::before, not on the panel element', () => {
+  const recipes = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '../packages/npm/tokens/surface-recipes.json'), 'utf8')).surfaces;
+  const base = (id) => recipes.find((x) => x.id === id);
+  const of = (id, sel) => base(id).also[sel];
+  const targets = [
+    base('frost'),
+    ...['.pr-frost.bar', '.pr-frost.pane', '.pr-frost.flat', '.pr-frost.docked', '.pr-frost.sheet', '.pr-frost.reading'].map((s) => of('frost', s)),
+    base('resin'),
+    base('resin-panel'),
+    ...['.pr-resin.transport', '.pr-resin.flat', '.pr-resin.divider'].map((s) => of('resin', s)),
+    base('dock'),
+    base('table'),
+  ];
+  for (const r of targets) {
+    assert.equal(r.extras['backdrop-filter'], undefined, `${r.selector}: panel element still carries backdrop-filter`);
+    assert.ok(r.layers['::before'] && /blur\(/.test(r.layers['::before']['backdrop-filter'] || ''), `${r.selector}: ::before carries no backdrop-filter`);
+  }
+  assert.ok(!/:is\(\.pr-resin,\.pr-glass,\.pr-resin-haze\)\s*:is\(button,a\.pr-button,\.pr-button,\.pr-control\)/.test(stylesheetCode), 'P-35 A: controls on Resin must keep their glass');
+  assert.match(stylesheetCode, /:is\(\.pr-resin,\.pr-glass,\.pr-resin-haze,\.pr-dock,\.pr-table-scroll\)\s*:is\(\.pr-resin,\.pr-glass,\.pr-dock,\.pr-table-scroll\)::before/, 'nested Resin plane must strip its backdrop-filter');
 });
 
 

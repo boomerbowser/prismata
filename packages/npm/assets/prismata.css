@@ -24,9 +24,9 @@
    inactive window below. */
 :is(.pr-plastic,.pr-foundation){--pr-atmosphere-image:radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse at 96% 88%,var(--pr-atmosphere-two),transparent 63%);background-color:var(--pr-canvas);background-image:var(--pr-atmosphere-image);isolation:isolate}
 :is(.pr-haze,.pr-surface){background:var(--pr-surface);border:1px solid var(--pr-edge);border-radius:var(--pr-radius);box-shadow:var(--pr-shadow-content);color:var(--pr-text)}
-:is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass){position:relative;isolation:isolate;border:1px solid var(--pr-rim);background:var(--pr-frost-fill);box-shadow:var(--pr-shadow-panel);border-radius:calc(var(--pr-radius) + 6px);-webkit-backdrop-filter:blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation));backdrop-filter:blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation))}
-:is(.pr-frost,.pr-acrylic):before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;opacity:var(--pr-grain-opacity);background-image:url('grain.svg')}
-:is(.pr-resin,.pr-glass){background:var(--pr-resin-fill);border-radius:999px;box-shadow:var(--pr-shadow-float);-webkit-backdrop-filter:blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation));backdrop-filter:blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))}
+:is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass){position:relative;isolation:isolate;border:1px solid var(--pr-rim);box-shadow:var(--pr-shadow-panel);border-radius:calc(var(--pr-radius) + 6px)}
+:is(.pr-frost,.pr-acrylic)::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;background-color:var(--pr-frost-fill);background-image:url('grain-overlay.svg');-webkit-backdrop-filter:blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation));backdrop-filter:blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation))}
+:is(.pr-resin,.pr-glass){border-radius:999px;box-shadow:var(--pr-shadow-float)}
 .pr-well{background:var(--pr-surface);border-radius:calc(var(--pr-radius) - 7px);color:var(--pr-text);border:1px solid var(--pr-edge)}
 .pr-button{min-height:48px;padding:15px 24px;border-radius:999px;border:1px solid transparent;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;line-height:1.3}
 /* The button vocabulary is five names, and each names a colour role Prismata
@@ -58,18 +58,18 @@
    weight alone, and the component layer sets text-decoration:none. */
 .pr-dock button[aria-pressed=true]{background:var(--pr-primary);color:var(--pr-on-primary);box-shadow:0 2px 5px #0002}.pr-dock button:hover:not([aria-pressed=true]){background:var(--pr-surface)}
 .pr-dialog{border:1px solid var(--pr-outline);background:var(--pr-surface);color:var(--pr-text);padding:30px;border-radius:calc(var(--pr-radius) + 6px);width:min(560px,calc(100% - 32px));box-shadow:var(--pr-shadow-float);max-height:85dvh;overflow:auto;overflow-x:hidden}.pr-dialog::backdrop,.pr-mirage{background:var(--pr-mirage-fill);-webkit-backdrop-filter:blur(var(--pr-mirage-blur)) saturate(var(--pr-mirage-saturation)) brightness(var(--pr-mirage-brightness));backdrop-filter:blur(var(--pr-mirage-blur)) saturate(var(--pr-mirage-saturation)) brightness(var(--pr-mirage-brightness))}.pr-dialog header{display:flex;justify-content:space-between;align-items:start;gap:20px}.pr-dialog h2{font-size:26px}.pr-dialog footer{display:flex;gap:10px;justify-content:flex-end;margin-top:24px}.pr-dialog pre{max-height:300px;overflow:auto}
-[data-effects=opaque] :is(.pr-frost,.pr-acrylic),[data-effects=opaque] :is(.pr-resin,.pr-glass){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--pr-surface);border-color:var(--pr-outline)}[data-effects=opaque] :is(.pr-frost,.pr-acrylic):before{display:none}
-@supports not (backdrop-filter:blur(1px)){:is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass){background:var(--pr-surface);border-color:var(--pr-outline)}}
-@media(prefers-reduced-transparency:reduce){:is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass){background:var(--pr-surface);-webkit-backdrop-filter:none;backdrop-filter:none}:is(.pr-frost,.pr-acrylic):before{display:none}}
+[data-effects=opaque] :is(.pr-frost,.pr-acrylic),[data-effects=opaque] :is(.pr-resin,.pr-glass){background:var(--pr-surface);border-color:var(--pr-outline)}[data-effects=opaque] :is(.pr-frost,.pr-acrylic)::before{display:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+@supports not (backdrop-filter:blur(1px)){:is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass){background:var(--pr-surface);border-color:var(--pr-outline)}:is(.pr-frost,.pr-acrylic)::before,:is(.pr-resin,.pr-glass)::before,:is(.pr-resin,.pr-glass)::after{display:none}}
+@media(prefers-reduced-transparency:reduce){:is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass){background:var(--pr-surface)}:is(.pr-frost,.pr-acrylic)::before{display:none;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}button:active:not(:disabled){transform:none}}
-@media(forced-colors:active){:is(.pr-plastic,.pr-foundation),:is(.pr-haze,.pr-surface),.pr-bubble,:is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass),.pr-well,.pr-dock-inner{background:Canvas!important;color:CanvasText!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid CanvasText}:is(.pr-frost,.pr-acrylic):before{display:none}.pr-button,.pr-status{forced-color-adjust:auto;border:1px solid ButtonText}.pr-dock button[aria-pressed=true]{outline:2px solid Highlight}button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline-color:Highlight}}
+@media(forced-colors:active){:is(.pr-plastic,.pr-foundation),:is(.pr-haze,.pr-surface),.pr-bubble,:is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass),.pr-well,.pr-dock-inner{background:Canvas!important;color:CanvasText!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid CanvasText}:is(.pr-frost,.pr-acrylic)::before{display:none;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.pr-button,.pr-status{forced-color-adjust:auto;border:1px solid ButtonText}.pr-dock button[aria-pressed=true]{outline:2px solid Highlight}button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline-color:Highlight}}
 
 /* Smooth optical body and illuminated rim distinguish Glass from grainy Acrylic. */
-:is(.pr-resin,.pr-glass)::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:linear-gradient(145deg,rgba(255,255,255,.23),transparent 32%,transparent 69%,rgba(255,255,255,.10))}
+:is(.pr-resin,.pr-glass)::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background-color:var(--pr-resin-fill);background-image:linear-gradient(145deg,rgba(255,255,255,.23),transparent 32%,transparent 69%,rgba(255,255,255,.10));-webkit-backdrop-filter:blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation));backdrop-filter:blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))}
 :is(.pr-resin,.pr-glass)::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 1px 1px 1px rgba(255,255,255,.72),inset -1px -1px 1px rgba(255,255,255,.28)}
-[data-effects=opaque] :is(.pr-resin,.pr-glass)::before,[data-effects=opaque] :is(.pr-resin,.pr-glass)::after{display:none}
-@media(prefers-reduced-transparency:reduce){:is(.pr-resin,.pr-glass)::before,:is(.pr-resin,.pr-glass)::after{display:none}}
-@media(forced-colors:active){:is(.pr-resin,.pr-glass)::before,:is(.pr-resin,.pr-glass)::after{display:none}}
+[data-effects=opaque] :is(.pr-resin,.pr-glass)::before,[data-effects=opaque] :is(.pr-resin,.pr-glass)::after{display:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+@media(prefers-reduced-transparency:reduce){:is(.pr-resin,.pr-glass)::before,:is(.pr-resin,.pr-glass)::after{display:none;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(forced-colors:active){:is(.pr-resin,.pr-glass)::before,:is(.pr-resin,.pr-glass)::after{display:none;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 /* The Resin divider (2.7.0) is a line the pointer holds; in forced colours it is drawn in CanvasText, not erased to Canvas. */
 @media(forced-colors:active){:is(.pr-resin,.pr-glass).divider{background:CanvasText!important}}
 
@@ -495,15 +495,12 @@ span.pr-field-shell :is(input,select,textarea):focus-visible {
 :is(.pr-resin,.pr-glass,.pr-resin-haze) :is(.pr-haze,.pr-surface,.pr-well,.pr-content-fill) {
     box-shadow: inset 0 1px 2px var(--pr-shadow-contact),inset 0 -1px 0 var(--pr-rim);
 }
-:is(.pr-resin,.pr-glass,.pr-resin-haze) :is(button,a.pr-button,.pr-button,.pr-control) {
+/* Controls keep their own glass on Resin (P-35 A), because the panel's glass
+   sits on ::before beside them. Only a Resin plane inside another Resin plane
+   gives up its backdrop filter. */
+:is(.pr-resin,.pr-glass,.pr-resin-haze,.pr-dock,.pr-table-scroll) :is(.pr-resin,.pr-glass,.pr-dock,.pr-table-scroll)::before {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    /* backdrop-filter creates a stacking context, and these controls paint
-     their fill on a ::before at z-index -1 that relies on it. Without the
-     filter that pseudo-element escapes to the nearest ancestor context and
-     paints behind the button's own background instead of above it. Isolation
-     restores the containment without restoring the second blur. */
-    isolation: isolate;
 }
 .pr-indicator {
     position: absolute;
@@ -948,7 +945,6 @@ input[type=file]::file-selector-button {
 .pr-dock {
     position:relative;
     isolation:isolate;
-    background:var(--pr-resin-fill);
     border:1px solid var(--pr-rim);
     /* Concentric with the pills inside it: half a 52px button, plus the 9px
        padding and the 1px border. A one-row dock is 72px tall, so this is
@@ -958,11 +954,20 @@ input[type=file]::file-selector-button {
     border-radius:calc(26px + 9px + 1px);
     padding:9px;
     gap:4px;
-    box-shadow:var(--pr-shadow-float);
+    box-shadow:var(--pr-shadow-float)
+}
+.pr-dock::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    z-index:-2;
+    pointer-events:none;
+    background-color:var(--pr-resin-fill);
     -webkit-backdrop-filter:blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation));
     backdrop-filter:blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))
 }
-.pr-dock::before {
+.pr-dock::after {
     content:'';
     position:absolute;
     inset:var(--pr-haze-inset);
@@ -998,7 +1003,10 @@ input[type=file]::file-selector-button {
     padding-inline-start:24px
 }
 [data-effects=opaque] .pr-dock {
-    background:var(--pr-surface);
+    background:var(--pr-surface)
+}
+[data-effects=opaque] .pr-dock::before {
+    display:none;
     -webkit-backdrop-filter:none;
     backdrop-filter:none
 }
@@ -1036,12 +1044,20 @@ span.pr-status>span {
     max-width:100%;
     border:1px solid var(--pr-rim);
     border-radius:var(--pr-radius);
-    background:var(--pr-resin-fill);
-    box-shadow:var(--pr-shadow-content);
+    box-shadow:var(--pr-shadow-content)
+}
+.pr-table-scroll::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    z-index:-2;
+    pointer-events:none;
+    border-radius:inherit;
+    background-color:var(--pr-resin-fill);
     -webkit-backdrop-filter:blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation));
     backdrop-filter:blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation))
 }
-.pr-table-scroll::before {
+.pr-table-scroll::after {
     content:'';
     position:absolute;
     inset:6px;
@@ -1107,12 +1123,13 @@ span.pr-status>span {
     color:var(--pr-muted)
 }
 [data-effects=opaque] .pr-table-scroll {
-    background:var(--pr-surface);
+    background:var(--pr-surface)
+}
+[data-effects=opaque] .pr-table-scroll::before,
+[data-effects=opaque] .pr-table-scroll::after {
+    display:none;
     -webkit-backdrop-filter:none;
     backdrop-filter:none
-}
-[data-effects=opaque] .pr-table-scroll::before {
-    display:none
 }
 
 @media (max-width:600px) {
@@ -1154,12 +1171,13 @@ input:is([type=checkbox],[type=radio])::after {
 .pr-dock {
     background:Canvas;
     border:1px solid ButtonText;
-    box-shadow:none;
+    box-shadow:none
+}
+.pr-dock::before,
+.pr-dock::after {
+    display:none;
     -webkit-backdrop-filter:none;
     backdrop-filter:none
-}
-.pr-dock::before {
-    display:none
 }
 .pr-dock button:is([aria-pressed=true],[aria-selected=true]) {
     background:Canvas;
@@ -1189,12 +1207,13 @@ span.pr-status>span {
 .pr-table-scroll {
     background:Canvas;
     border:1px solid CanvasText;
-    box-shadow:none;
+    box-shadow:none
+}
+.pr-table-scroll::before,
+.pr-table-scroll::after {
+    display:none;
     -webkit-backdrop-filter:none;
     backdrop-filter:none
-}
-.pr-table-scroll::before {
-    display:none
 }
 .pr-table :is(th,td) {
     border-bottom:1px solid CanvasText
@@ -1208,17 +1227,21 @@ span.pr-status>span {
 
 @media (prefers-reduced-transparency:reduce) {
 .pr-dock {
-    background:var(--pr-surface);
+    background:var(--pr-surface)
+}
+.pr-dock::before {
+    display:none;
     -webkit-backdrop-filter:none;
     backdrop-filter:none
 }
 .pr-table-scroll {
-    background:var(--pr-surface);
+    background:var(--pr-surface)
+}
+.pr-table-scroll::before,
+.pr-table-scroll::after {
+    display:none;
     -webkit-backdrop-filter:none;
     backdrop-filter:none
-}
-.pr-table-scroll::before {
-    display:none
 }
 }
 }
@@ -2002,7 +2025,7 @@ dialog.pr-dialog:has(> .pr-dialog-body):not([open]) {
    shows the grain as noise behind them; the fill, rim, blur and shadow are
    unchanged. */
 :is(.pr-frost,.pr-acrylic).flat::before {
-    display: none;
+    background-image: none;
 }
 
 /* Frost, docked. A pane docked to the edges of the window, such as an app bar
@@ -2061,7 +2084,9 @@ dialog.pr-dialog:has(> .pr-dialog-body):not([open]) {
 /* Resin, flat. No sheen. A Resin plane that is a mark rather than a control,
    such as a stepper's or a timeline's marker: the fill,
    rim, blur and float shadow, without the optical highlight layers. */
-:is(.pr-resin,.pr-glass).flat::before,
+:is(.pr-resin,.pr-glass).flat::before {
+    background-image: none;
+}
 :is(.pr-resin,.pr-glass).flat::after {
     display: none;
 }
@@ -2075,18 +2100,26 @@ dialog.pr-dialog:has(> .pr-dialog-body):not([open]) {
     border: 0;
     box-shadow: none;
 }
-:is(.pr-resin,.pr-glass).divider::before,
+:is(.pr-resin,.pr-glass).divider::before {
+    background-image: none;
+}
 :is(.pr-resin,.pr-glass).divider::after {
     display: none;
 }
 [data-effects=opaque] :is(.pr-resin,.pr-glass).divider {
     background: var(--pr-outline);
+}
+[data-effects=opaque] :is(.pr-resin,.pr-glass).divider::before {
+    display: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
 }
 @media (prefers-reduced-transparency:reduce) {
 :is(.pr-resin,.pr-glass).divider {
     background: var(--pr-outline);
+}
+:is(.pr-resin,.pr-glass).divider::before {
+    display: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
 }
@@ -2094,6 +2127,9 @@ dialog.pr-dialog:has(> .pr-dialog-body):not([open]) {
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
 :is(.pr-resin,.pr-glass).divider {
     background: var(--pr-outline);
+}
+:is(.pr-resin,.pr-glass).divider::before {
+    display: none;
 }
 }
 /* Forced colours: the divider is drawn in CanvasText. That rule sits in the
