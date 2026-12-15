@@ -2794,3 +2794,7 @@ verbatim:
   each pull request.
 - **Merging (37A):** pull request 28 merges into `main` once checks pass, and stage 2's pull requests
   merge the same way once checks pass.
+
+**Task 1 confirmation (2026-12-14):** Meridian confirmed the 10 exported `Overlay / <name> / accessible / Prism / <Mode>` boards and retired MF-1 (`baseline/proposals/overlays-without-blur`, including its companion page `artifact/index.html`) verbatim:
+
+> 1. Yes. 2. Yes

@@ -21,21 +21,29 @@ Resin and Frost bend what is behind them:
 
 These are the parameters of Sketch's Glass effect, which the baseline is drawn with.
 
-- **The web:** CSS `backdrop-filter` blurs but cannot refract. Core already ships WebGL
-  shaders (`core/assets/shaders/`) and a fidelity tier (`prismata-fidelity.css`). Two
-  routes:
-  - a backdrop shader at the baseline tier;
-  - an SVG displacement filter in `backdrop-filter: url(…)`, which only Chromium supports.
-
-  Where neither is available, the material falls back to blur only and stays legible.
+- **Measured (13 December 2026):** `record/measurements/2026-12-13-glass-refraction.json`
+  measures Sketch 2026.3.1's Glass at 2× over position-encoded images:
+  - **Direction:** toward the shape's centre `(0.5 - x/w, 0.5 - y/h)`, within 0.7°.
+  - **Profile:** `A * (1 - t)^2.25`, `t = depth / band`, narrowing below short side ~80pt:
+    Resin `A = 21`, `band = min(8.5, 0.107 * shortSide)` (softness 0..6pt); Frost
+    `A = 33`, `band = min(13.75, 0.175 * shortSide)` (softness 4..8pt). Corners pull up
+    to ~1.3× by reading depth from a blurred copy of the shape.
+  - **Brightness & saturation:** Sketch adds `(b - 1) / 2` to each channel; CSS
+    `contrast(1/b) brightness(b)` reproduces that sum.
+- **The web:** CSS `backdrop-filter` blurs (`blur()`) and adjusts brightness/saturation,
+  using the fitted SVG displacement filter (`backdrop-filter: var(--pr-bend)` via
+  `feDisplacementMap` + `feColorMatrix`) in Chromium on every tier except `lite`
+  (`baseline` and `full`; `full` adds chromatic dispersion `[1, 1.06, 1.12]` and the
+  pointer-tracking specular highlight). Safari, Firefox, and `lite` (or pages without
+  `enhance()`) keep blur and colour (or frozen atmosphere in `lite`) and stay legible.
+  (No separate backdrop shader route: the web uses the SVG filter and CSS filters.)
 - **Native:**
-  - SwiftUI and AppKit: the system glass material, or a Metal shader.
-  - Compose: a `RenderEffect` with an AGSL shader.
+  - SwiftUI and AppKit: the system glass material, or a Metal shader built from `BEND`
+    (`surface-recipes.json`).
+  - Compose: a `RenderEffect` with an AGSL shader built from `BEND`.
   - Rust: Vello (chosen in the Rust library's S-05).
-- **Not yet measured:** how Sketch's distortion and depth translate into a shader's
-  displacement. The first platform to build refraction measures it against the
-  baseline's exports, and the tolerance is ruled under B-7. Until then, match by eye
-  against `exports/review/`, and record what was matched.
+- **Tolerance:** under B-7, web conformance compares Chromium renders against Sketch's
+  conformance scenes (`record/measurements/2026-12-13-glass-refraction.json`).
 
 ## 2. State recipes (spec'd elevations)
 
