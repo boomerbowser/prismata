@@ -38,7 +38,6 @@ for (const [needle, why] of [
   [`${m.contentFeather}px`, 'Haze feather'],
   [pct(m.labelVeil), 'Stone fill, light mode'],
   [pct(m.labelVeilDark), 'Stone fill, dark mode'],
-  [`${m.mirageBlur}px`, 'Mirage diffusion'],
 ]) expect('materials.md', needle, why);
 
 /* Engine versions, stated in two chapters. */

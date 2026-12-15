@@ -63,10 +63,6 @@ const MATERIAL_ROLES = {
   stoneFeather: ['stone.feather', 'dimension', 'Stone feathered perimeter'],
   mirageColor: ['mirage.colour', 'color', 'Mirage scrim colour'],
   mirageOpacity: ['mirage.opacity', 'number', 'Mirage scrim opacity'],
-  mirageBlur: ['mirage.diffusion', 'dimension', 'Mirage chromatic diffusion'],
-  mirageSaturation: ['mirage.saturation', 'number', 'Mirage saturation, percent'],
-  mirageBrightness: ['mirage.brightness', 'number', 'Mirage brightness, percent'],
-  mirageFallbackOpacity: ['mirage.fallback', 'number', 'Mirage opacity without backdrop filtering'],
 };
 
 const leaf = ($type, $value, $description) =>
@@ -415,7 +411,7 @@ function buildFlat(tokens) {
   const meta = tokens.$meta;
   const flat = { version: meta.version, name: meta.system, basis: meta.basis, default: {} };
 
-  for (const key of ['palette', 'mode']) flat.default[key] = tokens.semantic.default[key].$value;
+  for (const key of ['palette', 'mode', 'overlay']) flat.default[key] = tokens.semantic.default[key].$value;
   for (const key of ['atmosphere', 'translucency', 'elevation', 'radius']) {
     flat.default[key] = tokens.semantic.range[key].$value;
   }
@@ -468,6 +464,14 @@ function buildFlat(tokens) {
     light: p.material.glassBrightness.light.$value,
     dark: p.material.glassBrightness.dark.$value,
   };
+  const projectGroup = (node) => Object.fromEntries(
+    Object.entries(node)
+      .filter(([key]) => !key.startsWith('$'))
+      .map(([key, child]) => [
+        key,
+        '$value' in child ? deref(tokens, child.$value) : projectGroup(child),
+      ]));
+  flat.overlay = projectGroup(tokens.semantic.overlay);
 
   flat.elevation = {};
   for (const [level, modes] of Object.entries(p.elevation)) {

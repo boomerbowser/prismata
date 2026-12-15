@@ -83,9 +83,13 @@
    browser cannot filter. A full-viewport blur is the single most expensive
    thing Prismata draws. */
 :where([data-prismata-fidelity=lite]) .pr-dialog::backdrop,
-:where([data-prismata-fidelity=lite]) .pr-mirage {
-  -webkit-backdrop-filter: none; backdrop-filter: none;
-  background: var(--pr-mirage-fallback-fill);
+:where([data-prismata-fidelity=lite]) .pr-mirage::before {
+  --_p-glimmer: var(--pr-overlay-glimmer-accessible);
+  --_p-reverie: var(--pr-overlay-reverie-accessible);
+  --_b-glimmer: none;
+  --_b-reverie: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 /* Accessibility outranks lite. resolveFidelity() returns baseline under

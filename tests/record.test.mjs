@@ -84,9 +84,9 @@ test('an entry without a ruling or a reason is refused', () => {
 test('the gauge reads core and the record, and says what it does not carry', async () => {
   const { distance } = await import('../tools/check-record.mjs');
   const d = distance();
-  assert.equal(d.total, 1280); // 8 palettes x 2 modes x (61 colours + 5 shadows + 14 material values)
+  assert.equal(d.total, 1424); // 8 palettes x 2 modes x (60 colours + 5 shadows + 14 material values + 10 overlays)
   assert.equal(d.matched + d.misses.length, d.total);
-  assert.deepEqual(d.notCarried.map((n) => n.stage), [2]);
+  assert.deepEqual(d.notCarried, []);
 });
 
 const PALETTES = ['prism', 'fuchsia', 'ember', 'ion', 'harbor', 'cobalt', 'graphite', 'fog'];

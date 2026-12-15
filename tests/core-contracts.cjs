@@ -962,10 +962,12 @@ check('the material variants resolve to their recipes in every mode', () => {
   assert.equal(fb(divider, 'forcedColors').declarations.background, 'CanvasText', '.pr-resin.divider: forced colours');
   assert.equal(fb(base('resin'), 'forcedColors').declarations.background, 'Canvas', 'resin: the base forced-colours route moved');
 
-  /* Mirage and the dialog backdrop give way in opaque mode as in reduced transparency. */
-  assert.equal(fb(base('mirage'), 'opaque').declarations.background, 'var(--pr-mirage-fallback-fill)', 'mirage: opaque');
-  assert.equal(fb(base('mirage'), 'opaque').declarations['backdrop-filter'], 'none', 'mirage: opaque drops the backdrop');
-  assert.equal(fb(base('dialog'), 'opaque').layers['::backdrop'].background, 'var(--pr-mirage-fallback-fill)', 'dialog: opaque backdrop');
+  /* Mirage and the dialog backdrop give way to accessible overlay paints in opaque mode as in reduced transparency. */
+  assert.equal(fb(base('mirage'), 'opaque').layers['::before']['--_p-glimmer'], 'var(--pr-overlay-glimmer-accessible)', 'mirage: opaque glimmer accessible');
+  assert.equal(fb(base('mirage'), 'opaque').layers['::before']['--_p-reverie'], 'var(--pr-overlay-reverie-accessible)', 'mirage: opaque reverie accessible');
+  assert.equal(fb(base('mirage'), 'opaque').layers['::before']['backdrop-filter'], 'none', 'mirage: opaque drops the backdrop');
+  assert.equal(fb(base('dialog'), 'opaque').layers['::backdrop']['--_p-glimmer'], 'var(--pr-overlay-glimmer-accessible)', 'dialog: opaque backdrop');
+  assert.equal(fb(base('dialog'), 'opaque').layers['::backdrop']['backdrop-filter'], 'none', 'dialog: opaque drops backdrop filter');
 
   /* The choice box as a class (2.8.0): the native box's recipe on any element,
      its outlined variant, and an opaque and reduced-transparency route for both

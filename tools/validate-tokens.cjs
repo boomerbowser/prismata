@@ -99,12 +99,10 @@ for(const mode of ['light','dark'])for(const name of ['success','attention','dan
 assert.deepEqual(Object.keys(D.materials),['plastic','frost','resin','haze','stone','mirage']);
 for(const mode of ['light','dark']){const t=C.resolve({},mode);assert.equal(t['--pr-stone-fill'],t['--pr-label-fill']);assert.equal(t['--pr-stone-feather'],'1.95px');assert.equal(t['--pr-haze-fill'],t['--pr-content-fill']);assert.equal(t['--pr-resin-fill'],t['--pr-glass-fill']);}
 assert.equal(C.resolve({reduced:true})['--pr-stone-feather'],'0px');
-assert.equal(C.resolve({reduced:true})['--pr-mirage-blur'],'0px');
-assert.equal(C.resolve()['--pr-mirage-blur'],'28px');
-assert.equal(C.resolve()['--pr-mirage-saturation'],'165%');
-assert.equal(C.resolve()['--pr-mirage-brightness'],'88%');
-assert.equal(C.resolve({reduced:true})['--pr-mirage-saturation'],'100%');
-assert.equal(C.resolve({reduced:true})['--pr-mirage-fill'],C.resolve()['--pr-mirage-fallback-fill']);
+assert.equal(C.resolve()['--pr-mirage-fill'],'rgba(17, 21, 37, 0.38)');
+assert.equal(C.resolve({reduced:true})['--pr-mirage-fill'],'rgba(17, 21, 37, 0.38)');
+for(const name of ['glimmer','reverie','oasis','aura','sky'])assert.equal(C.resolve({reduced:true})[`--pr-overlay-${name}`],C.resolve()[`--pr-overlay-${name}-accessible`]);
+assert.equal(C.resolve({reduced:true})['--pr-overlay-grain'],'none');
 assert.equal(C.resolve()['--pr-press'],'120ms');
 assert.equal(C.resolve()['--pr-spatial'],'293.33ms');
 assert.equal(C.resolve({reduceMotion:true})['--pr-spatial'],'0ms');
