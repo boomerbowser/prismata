@@ -215,7 +215,8 @@
       "prismata": "Marker geometry, connector, state treatment",
       "product": "Step validation and whether steps are navigable",
       "motion": [
-        "selection"
+        "selection",
+        "raise-complete"
       ],
       "parity": [
         "mantine:Stepper",

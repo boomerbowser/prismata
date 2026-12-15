@@ -25,7 +25,9 @@
       "motion": [
         "overlay",
         "overlay-out",
-        "dismiss"
+        "dismiss",
+        "dialog-in",
+        "dialog-out"
       ],
       "parity": [
         "mantine:Modal",
@@ -137,7 +139,8 @@
       "product": "Content, dismissal and focus policy",
       "motion": [
         "popover-in",
-        "popover-out"
+        "popover-out",
+        "popover-reposition"
       ],
       "parity": [
         "mantine:Popover",
@@ -165,7 +168,8 @@
       "product": "Preview content and delay tuning",
       "motion": [
         "popover-in",
-        "popover-out"
+        "popover-out",
+        "popover-reposition"
       ],
       "parity": [
         "mantine:HoverCard",
@@ -267,7 +271,8 @@
       "product": "Content, bounds and persistence",
       "motion": [
         "drawer-in",
-        "drawer-out"
+        "drawer-out",
+        "window-resize"
       ],
       "parity": [
         "mantine:FloatingWindow"

@@ -73,3 +73,59 @@ test('R-7: entering and leaving loading keep their confirmed milliseconds (0 to 
     assert.ok(!new RegExp(`pr-loading-ring[^{]*\\{[^}]*${track} var\\(--pr-(spatial|state|press|exit)\\)`).test(flatCss), `the loading ${track} track does not follow a small token`);
   }
 });
+
+/* ---- Tasks 3 and 4: the recipes, as the record rules them (R-45, MD-43, MA-1, NM-2, 19A, R-7) ---- */
+
+const recipes = () => json('packages/npm/tokens/motion-recipes.json').recipes;
+const sync = createRequire(import.meta.url)('../tools/sync-motion.cjs');
+
+test('every recipe is the record\'s: 60 ruled, 7 added (MA-1, all kept, R-51 3a), and entering and leaving loading', () => {
+  const current = json('packages/npm/tokens/motion-recipes.json');
+  assert.deepEqual(sync.differences(current, sync.ruled(current)), [], 'tools/sync-motion.cjs finds no difference');
+  const ids = recipes().map((r) => r.id);
+  assert.equal(ids.length, MP.ruledCount + 2, `${MP.ruledCount} ruled recipes and the two loading ones`);
+  for (const a of MP.added) assert.ok(ids.includes(a.id), `${a.id} is a recipe`);
+  for (const c of MP.computed) assert.equal(recipes().find((r) => r.id === c.id).duration, c.R.duration, `${c.id} lasts ${c.R.duration}ms`);
+});
+
+test('MD-43: the eleven redrawn recipes keep their volume in every keyframe', () => {
+  const area = (t) => [...(t || '').matchAll(/scale\(\s*([\d.]+)\s*,\s*([\d.]+)\s*\)/g)].map((m) => Number(m[1]) * Number(m[2]));
+  for (const id of MP.awaitingRedesign.ids) {
+    const r = recipes().find((x) => x.id === id);
+    for (const k of r.keyframes) for (const a of area(k.transform)) assert.ok(Math.abs(a - 1) <= 0.005, `${id}: ${k.transform}`);
+    assert.ok(!r.keyframes.some((k) => /scale\(\s*[\d.]+\s*\)/.test(k.transform || '')), `${id} has no uniform scale (D-43)`);
+  }
+});
+
+test('19A: menu, popover, tooltip and toast are Frost, as their catalogue says; NM-2 tracks beside the keyframes (P-43 A)', () => {
+  for (const [id, material] of Object.entries(seed.neumorphicMotion.ruled.drawnAs)) assert.equal(recipes().find((r) => r.id === id).material, material, id);
+  for (const r of recipes()) {
+    if (!r.tracks) continue;
+    for (const key of Object.keys(r.tracks)) assert.ok(['bend', 'depth', 'groove', 'tint'].includes(key), `${r.id} track ${key}`);
+    for (const key of ['bend', 'depth', 'tint']) if (r.tracks[key]) assert.equal(r.tracks[key].length, r.keyframes.length, `${r.id} ${key} has a value per keyframe`);
+    if (seed.neumorphicMotion.ruled.faceless.includes(r.id)) assert.ok(!r.tracks.bend, `${r.id} is faceless: no bend`);
+  }
+  const press = recipes().find((r) => r.id === 'press');
+  assert.deepEqual(press.tracks.bend.map((b) => b.state), ['rest', 'dipped', 'convex', 'rest'], 'press dips, swings past rest, settles');
+  const menu = recipes().find((r) => r.id === 'menu-in');
+  assert.equal(menu.tracks.depth.at(-1), seed.neumorphicMotion.ruled.restLevel.frost, 'an arriving Frost menu settles at the panel level');
+  for (const id of ['activity-turn', 'activity-travel', 'skeleton-sweep']) assert.equal(recipes().find((r) => r.id === id).tracks.groove, 'dipped', `${id} runs in the dip`);
+});
+
+test('R-7: entering and leaving loading are three parts each, 340 and 380ms long', () => {
+  const L = values.control.states.loading.transitions;
+  for (const [id, way] of [['loading-in', 'enter'], ['loading-out', 'exit']]) {
+    const r = recipes().find((x) => x.id === id);
+    assert.deepEqual(r.parts.map((p) => p.part), L[way].tracks.map((t) => t.part), `${id} parts`);
+    assert.ok(Math.abs(r.duration - L[way].frames.at(-1)) <= 47, `${id} lasts ${r.duration}ms, near ${L[way].frames.at(-1)}ms`);
+  }
+});
+
+test('every added recipe has a component that plays it', () => {
+  const dir = resolve(ROOT, 'packages/npm/tokens/catalogue');
+  const claims = new Set();
+  for (const f of ['01-layout.json', '02-navigation.json', '03-actions.json', '04-inputs.json', '05-data-display.json', '06-feedback.json', '07-overlays.json'].filter((f) => { try { readFileSync(resolve(dir, f)); return true; } catch { return false; } })) {
+    for (const c of json(`packages/npm/tokens/catalogue/${f}`).components) for (const id of c.motion || []) claims.add(id);
+  }
+  for (const id of [...MP.added.map((a) => a.id), 'loading-in', 'loading-out']) assert.ok(claims.has(id), `${id} is claimed`);
+});

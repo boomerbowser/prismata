@@ -45,11 +45,14 @@ function fit(durationMs, zeta) {
   const seconds = targetMs / 1000;
   const guessOmega = -Math.log(spring.REST_DISPLACEMENT) / (zeta * seconds);
 
-  const make = (omega) => ({
-    stiffness: Number((omega * omega).toFixed(4)),
-    damping: Number((2 * zeta * omega).toFixed(4)),
-    mass: 1,
-  });
+  /* Rounded to four places; a critically damped spring's damping is rounded up,
+     so rounding can never leave it a hair under critical (ratio 1), where it
+     would pass its destination by a rounding error. */
+  const make = (omega) => {
+    const stiffness = Number((omega * omega).toFixed(4));
+    const damping = zeta >= 1 ? Math.ceil(2 * zeta * Math.sqrt(stiffness) * 1e4) / 1e4 : Number((2 * zeta * omega).toFixed(4));
+    return { stiffness, damping, mass: 1 };
+  };
 
   let low = guessOmega * 0.2;
   let high = guessOmega * 5;

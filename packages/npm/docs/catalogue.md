@@ -401,7 +401,7 @@ Ordered steps with a connector, each showing its own completion state.
 <tr><th scope="row">Semantics</th><td>Ordered list; the current step carries aria-current="step"; state is announced in text, not by colour</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Marker geometry, connector, state treatment</td></tr>
 <tr><th scope="row">Product owns</th><td>Step validation and whether steps are navigable</td></tr>
-<tr><th scope="row">Motion</th><td><code>selection</code></td></tr>
+<tr><th scope="row">Motion</th><td><code>selection</code>, <code>raise-complete</code></td></tr>
 <tr><th scope="row">Parity</th><td>mantine:Stepper · mui:Stepper · antd:Steps</td></tr>
 </tbody></table></div>
 
@@ -568,7 +568,7 @@ Resin shell, 8px-inset Haze reading fill, directional optical sheen, label and o
 <tr><th scope="row">Semantics</th><td>Native button. A disabled button must not be the only explanation of unavailability.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, pill geometry, optical pressure, focus ring, variant hierarchy</td></tr>
 <tr><th scope="row">Product owns</th><td>The action itself, progress reporting and error recovery</td></tr>
-<tr><th scope="row">Motion</th><td><code>press</code>, <code>hover</code></td></tr>
+<tr><th scope="row">Motion</th><td><code>press</code>, <code>hover</code>, <code>release</code>, <code>hover-out</code>, <code>loading-in</code>, <code>loading-out</code></td></tr>
 <tr><th scope="row">Parity</th><td>mantine:Button · mui:Button · antd:Button</td></tr>
 </tbody></table></div>
 
@@ -584,7 +584,7 @@ Square-ratio Resin shell containing a single 24px icon.
 <tr><th scope="row">Semantics</th><td>Requires an accessible name; the icon itself is aria-hidden. Toggles use aria-pressed.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, geometry, target floor, focus ring</td></tr>
 <tr><th scope="row">Product owns</th><td>The action and the accessible name</td></tr>
-<tr><th scope="row">Motion</th><td><code>press</code>, <code>icon-turn</code></td></tr>
+<tr><th scope="row">Motion</th><td><code>press</code>, <code>icon-turn</code>, <code>release</code>, <code>loading-in</code>, <code>loading-out</code></td></tr>
 <tr><th scope="row">Parity</th><td>mantine:ActionIcon · mui:IconButton · antd:Button</td></tr>
 </tbody></table></div>
 
@@ -1735,7 +1735,7 @@ Ordered events on a connector with per-event markers.
 <tr><th scope="row">Semantics</th><td>Ordered list; the current item carries aria-current</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Marker and connector treatment, state appearance</td></tr>
 <tr><th scope="row">Product owns</th><td>Events and their ordering</td></tr>
-<tr><th scope="row">Motion</th><td><code>list-in</code></td></tr>
+<tr><th scope="row">Motion</th><td><code>list-in</code>, <code>raise-complete</code></td></tr>
 <tr><th scope="row">Parity</th><td>mantine:Timeline · mui:Timeline · antd:Timeline</td></tr>
 </tbody></table></div>
 
@@ -2383,7 +2383,7 @@ A Resin frame over the product's overlay, a Haze reading surface holding title a
 <tr><th scope="row">Semantics</th><td>Real modal semantics with a named dialog, focus containment, Escape, and focus return to the trigger</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Scrim, surface, entrance and exit motion, elevation</td></tr>
 <tr><th scope="row">Product owns</th><td>Modality, focus management, the decision itself and its consequences</td></tr>
-<tr><th scope="row">Motion</th><td><code>overlay</code>, <code>overlay-out</code>, <code>dismiss</code></td></tr>
+<tr><th scope="row">Motion</th><td><code>overlay</code>, <code>overlay-out</code>, <code>dismiss</code>, <code>dialog-in</code>, <code>dialog-out</code></td></tr>
 <tr><th scope="row">Parity</th><td>mantine:Modal · mui:Dialog · antd:Modal</td></tr>
 </tbody></table></div>
 
@@ -2447,7 +2447,7 @@ An anchored Frost surface holding arbitrary content, with optional arrow.
 <tr><th scope="row">Semantics</th><td>The trigger carries aria-expanded and aria-controls; focus moves in for interactive content</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Surface, arrow, positioning behaviour</td></tr>
 <tr><th scope="row">Product owns</th><td>Content, dismissal and focus policy</td></tr>
-<tr><th scope="row">Motion</th><td><code>popover-in</code>, <code>popover-out</code></td></tr>
+<tr><th scope="row">Motion</th><td><code>popover-in</code>, <code>popover-out</code>, <code>popover-reposition</code></td></tr>
 <tr><th scope="row">Parity</th><td>mantine:Popover · mui:Popover · antd:Popover</td></tr>
 </tbody></table></div>
 
@@ -2463,7 +2463,7 @@ A popover that opens on hover or focus after a delay, showing preview content.
 <tr><th scope="row">Semantics</th><td>Must also open on keyboard focus; never contains the only route to an action</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Surface, open and close delays</td></tr>
 <tr><th scope="row">Product owns</th><td>Preview content and delay tuning</td></tr>
-<tr><th scope="row">Motion</th><td><code>popover-in</code>, <code>popover-out</code></td></tr>
+<tr><th scope="row">Motion</th><td><code>popover-in</code>, <code>popover-out</code>, <code>popover-reposition</code></td></tr>
 <tr><th scope="row">Parity</th><td>mantine:HoverCard · mui:— · antd:Popover</td></tr>
 </tbody></table></div>
 
@@ -2526,7 +2526,7 @@ A draggable, resizable panel that stays within the viewport.
 <tr><th scope="row">Semantics</th><td>role="dialog" when modal-like; focus is trapped only when it is modal.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, elevation, drag and resize motion</td></tr>
 <tr><th scope="row">Product owns</th><td>Content, bounds and persistence</td></tr>
-<tr><th scope="row">Motion</th><td><code>drawer-in</code>, <code>drawer-out</code></td></tr>
+<tr><th scope="row">Motion</th><td><code>drawer-in</code>, <code>drawer-out</code>, <code>window-resize</code></td></tr>
 <tr><th scope="row">Parity</th><td>mantine:FloatingWindow</td></tr>
 </tbody></table></div>
 
@@ -4536,7 +4536,7 @@ A guided first-run sequence with progress.
 <tr><th scope="row">Semantics</th><td>Escapable at every step; progress announced; focus moves with the step.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Panel and scrim materials, step motion, focus management</td></tr>
 <tr><th scope="row">Product owns</th><td>The steps and their copy</td></tr>
-<tr><th scope="row">Motion</th><td><code>page-in</code>, <code>page-out</code></td></tr>
+<tr><th scope="row">Motion</th><td><code>page-in</code>, <code>page-out</code>, <code>raise-complete</code></td></tr>
 <tr><th scope="row">Parity</th><td>antd:Tour</td></tr>
 </tbody></table></div>
 
