@@ -133,3 +133,10 @@ What each A said when it was approved (the full questions are at the end of the 
   for Meridian's approval, and it is carried out before any pre-release. That plan is not
   approved by this answer.
 - **P-14 A.** Claude carries this plan out in this session, with no other agents.
+
+## Meridian's words of 13 December 2026
+
+| Asked | Meridian's answer, verbatim | What it covers |
+|---|---|---|
+| "Shall I merge core's pull request 22 (the plan and your recorded answers) into `main` once its check passes, and then carry on with the restructure?" | "Yes, merge 22 and carry on with the restructure" | Core #22, merged as `5ede543`, and the plan's next tasks up to its second stop. |
+| "Shall I merge core's pull request 23 into `next` and Rust's pull request 18 into `main`?" | "Yes, merge both" | Those two, merged as `c825dce` and `0d2e53b`. Plan 2 is finished. |
