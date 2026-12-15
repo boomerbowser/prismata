@@ -5020,7 +5020,7 @@
       "reduced": "Every part takes its end value at once (core: present the final semantic state immediately).",
       "material": "resin",
       "signature": "pressure",
-      "timing": "departure",
+      "timing": "touch",
       "parts": [
         {
           "part": "ring",
@@ -5041,7 +5041,6 @@
           "easing": "settle"
         }
       ],
-      "arrival": "loading-in",
       "spring": {
         "stiffness": 1114.445,
         "damping": 44.066,

@@ -1271,14 +1271,19 @@
       "T-2": {
         "title": "Long enough to see",
         "rule": "No stretch between two keyframes is shorter than 160ms, so the deepest point of a press comes 160ms in, not 107ms.",
-        "floorMs": "160ms"
+        "floorMs": 160
       },
       "T-3": {
         "title": "Deep enough to see",
         "rule": "no squash past the 12% ceiling unless core's own is already deeper: copy-confirm stops at 12%",
         "floor": 0.04,
         "pressFloor": 0.08,
-        "ceiling": 0.12
+        "ceiling": 0.12,
+        "deeperIn322": {
+          "switch-on": 0.2383,
+          "switch-off": 0.2383,
+          "resin-confluence": 0.4647
+        }
       },
       "T-4": {
         "title": "Leaving is quicker than arriving",

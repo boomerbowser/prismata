@@ -129,3 +129,28 @@ test('every added recipe has a component that plays it', () => {
   }
   for (const id of [...MP.added.map((a) => a.id), 'loading-in', 'loading-out']) assert.ok(claims.has(id), `${id} is claimed`);
 });
+
+/* ---- Task 5: T-1 to T-5 enforced (P-45 A), each with a planted fault ---- */
+
+const { checkTimingRules } = createRequire(import.meta.url)('../tools/motion-rules.cjs');
+const RULES = () => flat().motion.timingRules;
+const plant = (edit) => { const list = structuredClone(recipes()); edit(list, (id) => list.find((r) => r.id === id)); return checkTimingRules(list, RULES()).map((f) => f.rule); };
+
+test('the ruled recipes meet T-1 to T-5, and validate-motion fails the build on any finding', () => {
+  assert.deepEqual(checkTimingRules(recipes(), RULES()), []);
+  const src = readFileSync(resolve(ROOT, 'tools/validate-motion.cjs'), 'utf8');
+  assert.ok(/checkTimingRules\(/.test(src), 'validate-motion runs the rules');
+});
+
+test('a planted fault is caught by each rule', () => {
+  assert.ok(plant((_, r) => { r('press').delay = 40; }).includes('T-1'), 'T-1: a delayed start');
+  assert.ok(!plant((_, r) => { r('loading-in').parts.find((p) => p.part === 'ring').delay = 120; }).includes('T-1'), 'T-1 allows a staged part');
+  assert.ok(plant((_, r) => { r('press').duration = 300; }).includes('T-2'), 'T-2: keyframes under 160ms apart');
+  assert.ok(plant((_, r) => { r('press').keyframes[1].transform = 'scale(1.05,0.9524)'; }).includes('T-3'), 'T-3: a press under 8%');
+  assert.ok(plant((_, r) => { r('hover').keyframes[1].transform = 'scale(1.02,0.9804)'; }).includes('T-3'), 'T-3: a swell under 4%');
+  assert.ok(plant((_, r) => { r('copy-confirm').keyframes[1].transform = 'scale(1.15,0.8696)'; }).includes('T-3'), 'T-3: past 12%');
+  assert.ok(plant((_, r) => { r('switch-on').keyframes.forEach((k) => { if (k.transform) k.transform = k.transform.replace(/scale\([^)]*\)/, 'scale(1.3,0.7692)'); }); }).includes('T-3'), 'T-3: deeper than 3.2.2 was');
+  assert.ok(plant((_, r) => { r('menu-out').duration = r('menu-in').duration * 0.6; }).includes('T-4'), 'T-4: quicker than two thirds');
+  assert.ok(plant((_, r) => { r('menu-out').duration = r('menu-in').duration * 1.1; }).includes('T-4'), 'T-4: longer than its arrival');
+  assert.ok(plant((list) => { for (const x of list) if (x.timing === 'touch') x.duration = 3000; }).includes('T-5'), 'T-5: touches slower than arrivals');
+});

@@ -4039,6 +4039,21 @@
           "ceiling": {
             "$type": "number",
             "$value": 0.12
+          },
+          "deeperIn322": {
+            "$description": "Recipes core 3.2.2 already squashed past the ceiling; 6A keeps them at that depth and no deeper.",
+            "switch-on": {
+              "$type": "number",
+              "$value": 0.2383
+            },
+            "switch-off": {
+              "$type": "number",
+              "$value": 0.2383
+            },
+            "resin-confluence": {
+              "$type": "number",
+              "$value": 0.4647
+            }
           }
         },
         "T-4": {

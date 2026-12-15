@@ -102,9 +102,10 @@ function ruled(current) {
         ? 'A button taking aria-busy: the slot for the ring opens before the label, the press settles into the held dip, and the ring fades in.'
         : 'A button leaving aria-busy: the ring fades first, then the slot closes and the button rises back to rest.',
       reduced: 'Every part takes its end value at once (core: present the final semantic state immediately).',
-      material: 'resin', signature: byId.get('press').signature, timing: way === 'enter' ? 'touch' : 'departure', parts,
+      /* A state change answering a touch, not an arrival and its departure: R-7 confirms
+         leaving (380ms) longer than entering (340ms), which T-4 would refuse a departure. */
+      material: 'resin', signature: byId.get('press').signature, timing: 'touch', parts,
     };
-    if (way === 'exit') next.arrival = 'loading-in';
     if (prior.spring) next.spring = prior.spring;
     out.push(next);
   }

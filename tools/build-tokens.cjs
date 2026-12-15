@@ -495,7 +495,8 @@ function buildFlat(tokens) {
   const ruleValues = (node) => JSON.parse(JSON.stringify(node, (key, value) => {
     if (key.startsWith('$')) return undefined;
     if (value && typeof value === 'object' && !Array.isArray(value)) {
-      if ('$value' in value) return value.$value;
+      /* A duration is written "160ms" in the DTCG file; the flat file states milliseconds, as motion does. */
+      if ('$value' in value) return value.$type === 'duration' ? unms(value.$value) : value.$value;
       if ('value' in value) return value.value;
     }
     return value;
