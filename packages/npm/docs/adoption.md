@@ -208,6 +208,27 @@ Render the field shells in your component framework: a bare `<input>` cannot car
 
 Five components, the interaction surface and a further 75 rules moved from it into `assets/prismata.css`. The site keeps what is its own: its switches, its segmented controls and its colour swatches. What remains of `controls.css` is not exportable. It styles bare elements, and exporting it made a 32px chip render 50px tall in Prismata React (D-9). `tools/verify-package.cjs` fails a tarball that contains it.
 
+## Upgrading to the 4.0 states
+
+- **Selected buttons are no longer filled with the primary.** A button or control with
+  `aria-pressed`, `aria-selected` or `aria-checked` set to `true` is dipped, with the
+  `primary-soft` tint over its pad and its label in its own ink. A product rule that set
+  the selected label to `--pr-on-primary` should be removed.
+- **Checkboxes and radios** are a Resin box with a dipped well, tinted when on, with the
+  mark in `on-primary-soft`. `.pr-choice` draws the same well; the component's own mark sits
+  above it.
+- **The face** is optional markup: `<span class="pr-button-face">` around a button's label.
+- **Loading**: `<span class="pr-loading-ring" aria-hidden="true">` as a button's first child,
+  and `.icon-only` on a button with a glyph and no label.
+- **The skeleton**: `.pr-skeleton` around `.pr-skeleton-item` shapes, each with
+  `--pr-shape-left`.
+- **New exports**: `@prismata/core/states` (`tokens/states.json`) and `STATE_FAMILIES` and
+  `stateFamilyFor` in `@prismata/core/core/state`. New tokens include the button state
+  lists (`--pr-button-{default,hover,pressed,loading}-shadow` and their offsets and light
+  opacities), `--pr-button-hover-convex`, `--pr-button-hover-face`, `--pr-selected-tint`,
+  `--pr-skeleton-bone`, `--pr-skeleton-band`, `--pr-shell-rim-light` and the loading ring and
+  track delays; `prismata.d.ts` documents each one.
+
 ## Upgrading from 3.x (overlays, frames and elevations)
 
 - **Overlays (`data-prismata-overlay`).** Set `data-prismata-overlay="glimmer|reverie|oasis|aura|sky"` on `<html>` or any scope (default `glimmer`), or pass `{ overlay }` to `Prismata.normalize` / `exportCSS`. Under reduced transparency or `[data-effects=opaque]`, every overlay takes its `-accessible` `0.88` over canvas paint (Sky keeps its atmosphere at `0.88`). Frost panels (`.pr-frost` / `dialog.pr-frost`) never sit on `reverie` and fall back to `glimmer` (R-21).

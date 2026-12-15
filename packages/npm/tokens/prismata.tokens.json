@@ -4702,6 +4702,809 @@
         "$value": "8px",
         "$description": "Stroke of a circular progress ring, and of the gauge arc that the catalogue says matches it. One value so the two cannot drift: a gauge is a progress ring that has been told what it is measuring."
       }
+    },
+    "progressBar": {
+      "stillSegment": {
+        "width": {
+          "$type": "number",
+          "$value": 0.4,
+          "$description": "Width of the still indeterminate segment, as a fraction of the track (R-13)"
+        },
+        "centre": {
+          "$type": "number",
+          "$value": 0.5,
+          "$description": "Centre of the still segment, as a fraction of the track (R-13); touches neither end, so it does not read as measured progress"
+        }
+      }
+    }
+  },
+  "control": {
+    "$description": "Neutral state inputs of the Sketch baseline's controls, in the seed's own keys. Roles are palette roles; a layer's alpha is the Sketch layer's, and 'toward' mixes the role toward black or white by 'amount'.",
+    "states": {
+      "hover": {
+        "source": "motion.js hover light, frame at offset .48",
+        "sheenPosition": 0.4,
+        "lightOpacity": 1,
+        "translateY": -1,
+        "elevation": {
+          "base": "float",
+          "outer": {},
+          "inner": {
+            "alphaScale": 1.2
+          },
+          "add": {
+            "light": [
+              {
+                "role": "rim",
+                "x": -3,
+                "y": -4,
+                "blur": 12,
+                "alpha": 0.8
+              },
+              {
+                "role": "rim",
+                "inner": true,
+                "x": 0,
+                "y": 4,
+                "blur": 10,
+                "alpha": 0.7
+              },
+              {
+                "role": "shadow-contact",
+                "inner": true,
+                "x": 0,
+                "y": -4,
+                "blur": 10,
+                "alpha": 0.3
+              },
+              {
+                "role": "companion",
+                "inner": true,
+                "x": 3,
+                "y": 2,
+                "blur": 7,
+                "alpha": 0.24
+              },
+              {
+                "role": "decorative",
+                "inner": true,
+                "x": -3,
+                "y": -3,
+                "blur": 7,
+                "alpha": 0.28
+              }
+            ],
+            "dark": [
+              {
+                "role": "primary",
+                "x": -3,
+                "y": -4,
+                "blur": 12,
+                "alpha": 0.14
+              },
+              {
+                "role": "decorative",
+                "inner": true,
+                "x": 0,
+                "y": 4,
+                "blur": 10,
+                "alpha": 0.6
+              },
+              {
+                "role": "companion",
+                "inner": true,
+                "x": 3,
+                "y": 2,
+                "blur": 7,
+                "alpha": 0.6
+              },
+              {
+                "role": "canvas",
+                "toward": "black",
+                "amount": 0.7,
+                "inner": true,
+                "x": 0,
+                "y": -4,
+                "blur": 10,
+                "alpha": 0.85
+              },
+              {
+                "role": "decorative",
+                "toward": "black",
+                "amount": 0.8,
+                "inner": true,
+                "x": -3,
+                "y": -3,
+                "blur": 7,
+                "alpha": 0.5
+              }
+            ]
+          }
+        },
+        "convex": {
+          "angle": 180,
+          "light": {
+            "from": {
+              "role": "rim",
+              "alpha": 0.34
+            },
+            "to": {
+              "role": "shadow-contact",
+              "alpha": 0.16
+            }
+          },
+          "dark": {
+            "from": {
+              "role": "decorative",
+              "alpha": 0.22
+            },
+            "to": {
+              "role": "canvas",
+              "toward": "black",
+              "amount": 0.7,
+              "alpha": 0.5
+            }
+          }
+        },
+        "face": {
+          "angle": 180,
+          "light": {
+            "stops": [
+              {
+                "at": 0,
+                "role": "rim",
+                "alpha": 0.26
+              },
+              {
+                "at": 0.42,
+                "role": "rim",
+                "alpha": 0
+              },
+              {
+                "at": 1,
+                "role": "shadow-contact",
+                "alpha": 0.2
+              }
+            ],
+            "inner": [
+              {
+                "role": "rim",
+                "inner": true,
+                "x": 0,
+                "y": 5,
+                "blur": 12,
+                "alpha": 0.5
+              },
+              {
+                "role": "shadow-contact",
+                "inner": true,
+                "x": 0,
+                "y": -5,
+                "blur": 12,
+                "alpha": 0.24
+              }
+            ]
+          },
+          "dark": {
+            "stops": [
+              {
+                "at": 0,
+                "role": "decorative",
+                "alpha": 0.34
+              },
+              {
+                "at": 0.42,
+                "role": "decorative",
+                "alpha": 0
+              },
+              {
+                "at": 1,
+                "role": "decorative",
+                "toward": "black",
+                "amount": 0.8,
+                "alpha": 0.55
+              }
+            ],
+            "inner": [
+              {
+                "role": "decorative",
+                "inner": true,
+                "x": 0,
+                "y": 5,
+                "blur": 12,
+                "alpha": 0.5
+              },
+              {
+                "role": "companion",
+                "inner": true,
+                "x": 4,
+                "y": 3,
+                "blur": 9,
+                "alpha": 0.3
+              },
+              {
+                "role": "canvas",
+                "toward": "black",
+                "amount": 0.7,
+                "inner": true,
+                "x": 0,
+                "y": -5,
+                "blur": 12,
+                "alpha": 0.65
+              }
+            ]
+          }
+        }
+      },
+      "pressed": {
+        "source": "prismata.css button:active",
+        "translateY": 2,
+        "lightOpacity": 0.4,
+        "elevation": {
+          "base": "float",
+          "outer": {
+            "keep": [
+              0
+            ],
+            "yScale": 0.2,
+            "blurScale": 0.22
+          },
+          "inner": {
+            "keep": [
+              1
+            ]
+          },
+          "add": {
+            "light": [
+              {
+                "role": "shadow-contact",
+                "inner": true,
+                "x": 0,
+                "y": 4,
+                "blur": 8,
+                "alpha": 0.3
+              },
+              {
+                "role": "decorative",
+                "inner": true,
+                "x": 2,
+                "y": 2,
+                "blur": 5,
+                "alpha": 0.38
+              },
+              {
+                "role": "companion",
+                "inner": true,
+                "x": -2,
+                "y": -1,
+                "blur": 5,
+                "alpha": 0.32
+              }
+            ],
+            "dark": [
+              {
+                "role": "decorative",
+                "toward": "black",
+                "amount": 0.8,
+                "inner": true,
+                "x": 0,
+                "y": 4,
+                "blur": 8,
+                "alpha": 0.7
+              },
+              {
+                "role": "canvas",
+                "toward": "black",
+                "amount": 0.7,
+                "inner": true,
+                "x": 2,
+                "y": 2,
+                "blur": 5,
+                "alpha": 0.35
+              },
+              {
+                "role": "companion",
+                "inner": true,
+                "x": -2,
+                "y": -2,
+                "blur": 6,
+                "alpha": 0.6
+              },
+              {
+                "role": "decorative",
+                "inner": true,
+                "x": 0,
+                "y": -3,
+                "blur": 6,
+                "alpha": 0.4
+              }
+            ]
+          }
+        },
+        "padSqueeze": 1
+      },
+      "focus": {
+        "source": "prismata.css :focus-visible outline + --pr-focus-ring",
+        "ring": "focus"
+      },
+      "disabled": {
+        "opacity": 0.55
+      },
+      "loading": {
+        "undesigned": false,
+        "note": "components.md listed loading as specification only; Prismata React has no loading state",
+        "translateY": 0,
+        "lightOpacity": 0.5,
+        "elevation": {
+          "base": "float",
+          "outer": {},
+          "inner": {},
+          "add": {
+            "light": [
+              {
+                "role": "shadow-contact",
+                "inner": true,
+                "x": 0,
+                "y": 3,
+                "blur": 6,
+                "alpha": 0.24
+              }
+            ],
+            "dark": [
+              {
+                "role": "canvas",
+                "toward": "black",
+                "amount": 0.5,
+                "inner": true,
+                "x": 0,
+                "y": 3,
+                "blur": 6,
+                "alpha": 0.7
+              }
+            ]
+          }
+        },
+        "progress": {
+          "size": 16,
+          "stroke": 2,
+          "gap": 9,
+          "position": "leading",
+          "track": {
+            "role": "edge"
+          },
+          "arc": [
+            [
+              0,
+              "decorative",
+              0
+            ],
+            [
+              0.55,
+              "decorative",
+              1
+            ],
+            [
+              1,
+              "companion",
+              1
+            ]
+          ],
+          "frames": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "inkOn": {
+            "primary": "on-primary",
+            "secondary": "on-secondary"
+          },
+          "inkNote": "on tinted pads (primary, secondary) the ring takes the label's ink: a comet of that ink on a track of it at 28%; elsewhere the prismatic decorative-to-companion comet on an edge track",
+          "inkTrackAlpha": 0.28
+        },
+        "sweep": null,
+        "motion": {
+          "ring": "one turn per 1200ms (motion.flow), linear",
+          "period": 1200,
+          "reducedMotion": "the ring holds still and shows its static arc; nothing else changes"
+        },
+        "a11y": "aria-busy=true; stays enabled-looking and keeps its label, so it does not read as disabled; activation is ignored while loading",
+        "transitions": {
+          "enter": {
+            "from": "pressed",
+            "frames": [
+              0,
+              80,
+              160,
+              240,
+              340
+            ],
+            "tracks": [
+              {
+                "part": "width",
+                "delay": 0,
+                "duration": "spatial",
+                "easing": "enter"
+              },
+              {
+                "part": "shape",
+                "delay": 0,
+                "duration": "state",
+                "easing": "settle"
+              },
+              {
+                "part": "ring",
+                "delay": 120,
+                "duration": "press",
+                "easing": "enter"
+              }
+            ]
+          },
+          "exit": {
+            "to": "default",
+            "frames": [
+              0,
+              80,
+              160,
+              240,
+              380
+            ],
+            "tracks": [
+              {
+                "part": "ring",
+                "delay": 0,
+                "duration": "exit",
+                "easing": "exit"
+              },
+              {
+                "part": "width",
+                "delay": 80,
+                "duration": "spatial",
+                "easing": "settle"
+              },
+              {
+                "part": "shape",
+                "delay": 80,
+                "duration": "state",
+                "easing": "settle"
+              }
+            ]
+          },
+          "parts": {
+            "width": "the space for the ring and its gap (25pt) opens or closes; the label slides by half of it, the button stays centred",
+            "shape": "the dip, the sheen and the offset move between the two states (pressed or default, and loading)",
+            "ring": "the ring fades in or out; it turns from the moment the work starts"
+          },
+          "delay": "none: loading shows when the work starts (core: a loader starts when the work starts; visual clocks never delay the action)",
+          "minimum": "none: loading ends when the work resolves (core: no inference from animation completion); the 160ms exit fade softens a quick one",
+          "reducedMotion": "every part takes its end value at once (core: present the final semantic state immediately)"
+        }
+      }
+    },
+    "selectedTint": {
+      "role": "primary-soft",
+      "alpha": {
+        "light": 0.85,
+        "dark": 1
+      },
+      "on": "the face, over the dipped shell; for a well (checkbox, radio, switch) over the well",
+      "states": [
+        "selected",
+        "selected-row",
+        "current",
+        "checked",
+        "checked-item",
+        "on",
+        "toggled"
+      ]
+    },
+    "darkProposals": {
+      "q9": {
+        "title": "Hover and selected in Graphite and Fog",
+        "palettes": [
+          "graphite",
+          "fog",
+          "prism"
+        ],
+        "boost": 1.6,
+        "what": "the shell’s and face’s light and shade layers at 1.6 times their strength, so a bulge and a dip are told apart by more than the direction of the light; drawn with the tint at 100% (23A)",
+        "neutralRule": {
+          "space": "oklch",
+          "chromaMax": 0.03,
+          "of": "the palette's light primary",
+          "palettes": [
+            "graphite",
+            "fog"
+          ],
+          "generated": "a generated brand palette whose light primary has OKLCH chroma at or below chromaMax counts as neutral and takes the boost too",
+          "ruling": "P-41 A",
+          "clamp": "alpha at most 1"
+        }
+      },
+      "q10": {
+        "title": "Room for shade on quiet and danger buttons",
+        "palettes": [
+          "ion",
+          "cobalt",
+          "prism"
+        ],
+        "lift": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "alpha": 0.07
+        },
+        "what": "a white wash at 7% over the resting face, so a hover’s shade has somewhere darker to go"
+      },
+      "q14": {
+        "title": "A danger button keeps its red on hover",
+        "palettes": [
+          "ion",
+          "cobalt",
+          "prism"
+        ],
+        "rim": "danger-ink",
+        "what": "the red boundary drawn over the hover’s inner lights, 1pt inside the shell"
+      },
+      "q11": {
+        "title": "Resin’s inner rim lights in the palette’s light",
+        "palettes": [
+          "prism",
+          "ember",
+          "ion",
+          "graphite"
+        ],
+        "lit": {
+          "role": "decorative",
+          "toward": "white",
+          "amount": 0.25
+        },
+        "what": "the two white inner lights take the palette’s light (the colour DK-2 gives raised Haze), at the same strength"
+      },
+      "q13": {
+        "title": "A stronger skeleton, its sweep checked in every palette",
+        "palettes": [
+          "prism",
+          "fuchsia",
+          "ember",
+          "ion",
+          "harbor",
+          "cobalt",
+          "graphite",
+          "fog"
+        ],
+        "bone": {
+          "role": "text",
+          "amount": 0.12
+        },
+        "sweep": [
+          [
+            0,
+            "decorative",
+            0
+          ],
+          [
+            0.3,
+            "decorative",
+            0.22
+          ],
+          [
+            0.5,
+            "glow",
+            0.3
+          ],
+          [
+            0.7,
+            "decorative",
+            0.22
+          ],
+          [
+            1,
+            "decorative",
+            0
+          ]
+        ],
+        "what": "the bone mixed 12% toward the text colour; the sweep in the palette’s light and glow only (its companion colour, olive in Ion, made it read brown)"
+      },
+      "ruled": {
+        "id": "R-44",
+        "q9": {
+          "answer": "1A",
+          "mode": "dark",
+          "palettes": [
+            "graphite",
+            "fog"
+          ],
+          "boost": 1.6,
+          "families": [
+            "convex",
+            "dipped",
+            "selected"
+          ],
+          "buttonStates": [
+            "hover",
+            "pressed"
+          ],
+          "what": "the shell's and face's light and shade layers at 1.6 times their strength, in Graphite and Fog only"
+        },
+        "q10": {
+          "answer": "2A",
+          "mode": "dark",
+          "variants": [
+            "quiet",
+            "danger"
+          ],
+          "lift": {
+            "rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 0.07
+          },
+          "what": "a white wash at 7% over the face of quiet and danger buttons, every palette"
+        },
+        "q14": {
+          "answer": "3A",
+          "mode": "dark",
+          "variant": "danger",
+          "state": "hover",
+          "rim": "danger-ink",
+          "what": "the red boundary drawn over the hover's inner lights, every palette; light is unchanged",
+          "departure": "core lets the hover's coloured inner lights cover the danger boundary"
+        },
+        "q11": {
+          "answer": "4A",
+          "mode": "dark",
+          "lit": {
+            "role": "decorative",
+            "toward": "white",
+            "amount": 0.25
+          },
+          "what": "Resin's two inner lights take the palette's light, every palette; Graphite's light is grey by design"
+        },
+        "q13": {
+          "answer": "5A",
+          "mode": "dark",
+          "bone": {
+            "role": "text",
+            "amount": 0.12
+          },
+          "sweep": [
+            [
+              0,
+              "decorative",
+              0
+            ],
+            [
+              0.3,
+              "decorative",
+              0.22
+            ],
+            [
+              0.5,
+              "glow",
+              0.3
+            ],
+            [
+              0.7,
+              "decorative",
+              0.22
+            ],
+            [
+              1,
+              "decorative",
+              0
+            ]
+          ],
+          "what": "the bone 12% toward the text colour; the sweep in the palette's light and glow only"
+        }
+      }
+    },
+    "skeleton": {
+      "fill": "surface-alt",
+      "glint": {
+        "width": 0.4,
+        "span": "one band crosses the whole skeleton group, not each shape, so the shapes light in turn as one light passes",
+        "travel": "enters beyond the group's leading edge and leaves beyond its trailing edge, so the restart is never seen",
+        "frames": [
+          150,
+          450,
+          750,
+          1050
+        ],
+        "centre": "the band's centre, as a fraction of the group's width, runs linearly from -width/2 to 1 + width/2 over the period",
+        "light": {
+          "stops": [
+            [
+              0,
+              "decorative",
+              0
+            ],
+            [
+              0.3,
+              "decorative",
+              0.22
+            ],
+            [
+              0.5,
+              "glow",
+              0.3
+            ],
+            [
+              0.7,
+              "companion",
+              0.22
+            ],
+            [
+              1,
+              "companion",
+              0
+            ]
+          ]
+        },
+        "dark": {
+          "stops": [
+            [
+              0,
+              "decorative",
+              0
+            ],
+            [
+              0.3,
+              "decorative",
+              0.22
+            ],
+            [
+              0.5,
+              "glow",
+              0.3
+            ],
+            [
+              0.7,
+              "decorative",
+              0.22
+            ],
+            [
+              1,
+              "decorative",
+              0
+            ]
+          ],
+          "note": "R-44 5A: the palette's light and glow only; core's companion colour made Ion read brown"
+        }
+      },
+      "motion": {
+        "recipe": "skeleton-sweep",
+        "period": 1200,
+        "easing": "linear",
+        "reducedMotion": "no glint: the static fill (core)",
+        "resolve": "skeleton-resolve (core, unchanged)"
+      },
+      "a11y": "aria-hidden; a live region announces what is loading (core)",
+      "period": 1200,
+      "bone": {
+        "light": {
+          "role": "surface-alt"
+        },
+        "dark": {
+          "role": "surface-alt",
+          "toward": "text",
+          "amount": 0.12,
+          "ruling": "R-44 5A"
+        }
+      }
+    }
+  },
+  "light": {
+    "resinInnerLight": {
+      "x": 1,
+      "y": 1,
+      "blur": 1,
+      "lit": 0.72,
+      "shade": 0.28
     }
   },
   "$deprecated": {

@@ -421,7 +421,9 @@ function rulesReaching(css, prop) {
        reading pad, and `border-radius: inherit` there is how the pad follows
        the control's radius. */
     if (/::(before|after|placeholder|selection|marker|backdrop)/.test(selector)) continue;
-    const reaches = /pr-button/.test(selector) || /(?<![\w.#-])button(?![\w-])/.test(selector);
+    /* `.pr-button-face` is the span inside a button, not the button: the class
+       name has to end where `pr-button` does. */
+    const reaches = /pr-button(?![\w-])/.test(selector) || /(?<![\w.#-])button(?![\w-])/.test(selector);
     if (!reaches) continue;
     const decl = new RegExp(`(?:^|;)\\s*${prop}\\s*:([^;]*)`).exec(match[2]);
     if (decl) out.push({ selector, value: decl[1].trim().split(/\s+/)[0] });
@@ -1031,7 +1033,9 @@ check('the material variants resolve to their recipes in every mode', () => {
   for (const k of ['fill', 'blur', 'rim', 'shadow', 'radius']) assert.equal(box[k], nativeBox[k], `.pr-choice: ${k} is not the native box's`);
   assert.equal(of('choice', '.pr-choice.radio').radius, '50%', '.pr-choice.radio: round');
   const outline = of('choice', '.pr-choice.outline');
-  assert.deepEqual([outline.fill, outline.rim, outline.shadow], ['var(--pr-resin-fill)', '1px solid var(--pr-outline)', 'inset 0 2px 1px var(--pr-rim)'], '.pr-choice.outline');
+  /* Its one rim is the float's top inner light (Stage 3: white in light, the
+     palette's light in dark, R-34 and R-44 4A); 3.x drew white in both. */
+  assert.deepEqual([outline.fill, outline.rim, outline.shadow], ['var(--pr-resin-fill)', '1px solid var(--pr-outline)', 'inset 0 2px 1px var(--pr-shell-rim-light,var(--pr-rim))'], '.pr-choice.outline');
   for (const r of [nativeBox, box, outline]) {
     for (const mode of ['opaque', 'reducedTransparency']) {
       assert.equal(fb(r, mode).declarations.background, 'var(--pr-surface)', `${r.selector}: ${mode} gives the surface`);
@@ -1871,6 +1875,20 @@ check('Task 14: overlay code names match deprecated mirage aliases', () => {
   const prismataDts = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.d.ts'), 'utf8');
   assert.ok(prismataDts.includes('--pr-overlay-dim'), 'prismata.d.ts missing --pr-overlay-dim');
   assert.ok(/@deprecated[\s\S]*--pr-mirage-fill/.test(prismataDts), 'prismata.d.ts must mark --pr-mirage-fill @deprecated');
+});
+
+/* Task 4: the portable state artifact is an export, and the family lookup is part of the headless core. */
+check('the state families and their lookup are exported by core/state, and ./states ships the artifact', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'packages/npm/package.json'), 'utf8'));
+  assert.equal(pkg.exports['./states'], './tokens/states.json');
+  assert.equal(state.STATE_FAMILIES.length, 10);
+  assert.equal(typeof state.stateFamilyFor, 'function');
+  const dts = fs.readFileSync(path.join(__dirname, '..', 'packages/npm/assets/core/state.d.ts'), 'utf8');
+  for (const name of ['STATE_FAMILIES', 'STATE_NAME_DEFAULTS', 'COMPONENT_STATE_OVERRIDES', 'stateFamilyFor']) {
+    assert.ok(dts.includes(name), `${name} is typed`);
+  }
 });
 
 /* -------------------------------------------------------------- report */

@@ -884,7 +884,7 @@ What a value means: the surface a card sits on, the duration a control settles o
 
 Values that belong to one component family and would be wrong to reuse elsewhere. This tier exists so a component can be specific without inventing a private constant.
 
-59 tokens.
+61 tokens.
 
 ### Component · action
 
@@ -1044,6 +1044,13 @@ Values that belong to one component family and would be wrong to reuse elsewhere
 | Token | Type | Value | Meaning |
 | --- | --- | --- | --- |
 | `component.progress.ringStroke` | dimension | `8px` | Stroke of a circular progress ring, and of the gauge arc that the catalogue says matches it. One value so the two cannot drift: a gauge is a progress ring that has been told what it is measuring. |
+
+### Component · progressBar
+
+| Token | Type | Value | Meaning |
+| --- | --- | --- | --- |
+| `component.progressBar.stillSegment.width` | number | `0.4` | Width of the still indeterminate segment, as a fraction of the track (R-13) |
+| `component.progressBar.stillSegment.centre` | number | `0.5` | Centre of the still segment, as a fraction of the track (R-13); touches neither end, so it does not read as measured progress |
 
 ## Deprecations
 

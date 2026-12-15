@@ -15,6 +15,16 @@
     { "path": "material.mirageBlur", "ruling": "R-17", "why": "Core's darkened Mirage blur is scrapped." },
     { "path": "material.mirageSaturation", "ruling": "R-17", "why": "Core's darkened Mirage saturation is scrapped." },
     { "path": "material.mirageBrightness", "ruling": "R-17", "why": "Core's darkened Mirage brightness is scrapped." },
-    { "path": "material.mirageFallbackOpacity", "ruling": "R-17, R-60", "why": "Mirage fallback opacity is replaced by per-overlay accessible fills at 0.88." }
+    { "path": "material.mirageFallbackOpacity", "ruling": "R-17, R-60", "why": "Mirage fallback opacity is replaced by per-overlay accessible fills at 0.88." },
+    { "path": "control.states.hover.*", "ruling": "R-3, R-6", "why": "Hover is a convex bulge: translateY -1, light at 100%, inner shell layers 1.2 times, added rim and shade layers, a convex gradient and a face (angle, light, dark) for the bulge; recipes in the record's roles, not one palette's colours." },
+    { "path": "control.states.pressed.*", "ruling": "R-3, R-6, R-48", "why": "Pressed is a concave dip: translateY 2, light at 40%, the outer layer kept at a fifth of its offset, added inner layers, and a 1px pad squeeze." },
+    { "path": "control.states.loading.*", "ruling": "R-6, R-8, R-11, R-12, R-13, R-50", "why": "Loading (held) keeps the float elevation with a shallow inner dip and light at 50%; a 25pt slot (16pt ring, 9pt gap) opens in three tracks, the ring turns once per 1200ms (R-11), shows a partial arc under reduced motion (R-12), and an icon-only control centres the ring (R-50)." },
+    { "path": "control.states.focus.*", "ruling": "R-3", "why": "Focus state of the button, as the record draws it." },
+    { "path": "control.states.disabled.*", "ruling": "R-3", "why": "Disabled state of the button, as the record draws it." },
+    { "path": "control.selectedTint.*", "ruling": "R-31, R-39", "why": "The selected tint is primary-soft at 85% in light and 100% in dark, over the dipped face (R-31; 18A and 23A, R-39)." },
+    { "path": "control.darkProposals.*", "ruling": "R-44", "why": "The five dark-mode refinements, 1A to 5A: 1.6 times light and shade layers in Graphite and Fog with the P-41 A neutral rule; a 7% white wash on quiet and danger; Resin's inner lights in the palette's light (decorative 25% toward white); the skeleton bone 12% toward text with its sweep; the danger boundary kept on hover." },
+    { "path": "control.skeleton.*", "ruling": "R-8, R-44", "why": "The skeleton glint is a 40% wide band across the whole group over 1200ms, five stops, light and dark; the dark bone is mixed 12% toward text (R-44 5A)." },
+    { "path": "light.resinInnerLight.*", "ruling": "R-44", "why": "Resin's two inner lights as the record draws them (lit 0.72 at +1, shade 0.28 at -1); dark mode takes the palette's light by R-44 4A." },
+    { "path": "component.progressBar.*", "ruling": "R-13", "why": "The still indeterminate segment: 40% wide, centred at 50%, so that it touches neither end of the track." }
   ]
 }

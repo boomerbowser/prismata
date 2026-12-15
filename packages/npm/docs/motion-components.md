@@ -29,6 +29,16 @@ All interaction surfaces use a 20% Resin body, visible illuminated rim and an in
 
 The same formula applies to display labels, tags, badges and keyboard caps. Use `.pr-resin-haze` for these shells; `.pr-tag` adds compact label geometry. **Tooltips, toasts, menus, dropdowns, flyouts and popovers are Frost** (`.pr-frost`), at Meridian's direction (R15e): they open over content, so they are intermediate panels, and their reading content sits on Haze inside them. This does not change large persistent Frost panels, Plastic foundations, Haze reading areas, or the standalone Stone material. Plain prose and ordinary form-label text do not need their own material container. Native OS option popups and file choosers retain platform drawing; the in-app menu and select trigger use Prismata.
 
+## Held, loading and the skeleton
+
+Loading never waits for an animation: the ring shows when the work starts and the button
+returns when it resolves. The slot opens and closes on its own track, so the label slides
+by half of 25px and the button stays centred. The skeleton is one sweep on the group, not
+one per shape; a library that draws natively draws one gradient across the group and clips
+it to the shapes. Reduced motion holds every loader still: the ring at its rest rotation
+(R-12), an indeterminate bar on a centred segment 40% of its track (R-13), the skeleton on
+its bone.
+
 ## Component coverage and composition
 
 | Component family | Recipes / composition | Required semantics and state |

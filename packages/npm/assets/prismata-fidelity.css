@@ -150,12 +150,16 @@
  * specular highlight that follows the pointer on controls. Nothing is drawn at
  * rest. fidelity.js marks controls for the highlight with data-pr-light. */
 
-:where([data-prismata-fidelity=full]) :is(button,a.pr-button,.pr-control)[data-pr-light][data-pr-light] {
-  background-image: radial-gradient(circle at var(--pr-light-x, 50%) var(--pr-light-y, 0%), rgb(255 255 255 / calc(var(--pr-light) * var(--pr-rim-light, .85))), transparent 55%);
+/* The light lies over the state's own images (the convex shell, the face on a
+ * segment, a wash, the selected tint), which prismata.css publishes as
+ * --pr-state-image and --pr-pad-image; the repeated attribute puts these rules
+ * above every state rule, so the state draws and the light is not lost. */
+:where([data-prismata-fidelity=full]) :is(button,a.pr-button,.pr-control)[data-pr-light][data-pr-light][data-pr-light][data-pr-light][data-pr-light] {
+  background-image: radial-gradient(circle at var(--pr-light-x, 50%) var(--pr-light-y, 0%), rgb(255 255 255 / calc(var(--pr-light) * var(--pr-rim-light, .85))), transparent 55%), var(--pr-state-image, none);
 }
-:where([data-prismata-fidelity=full]) :where([data-prismata-mode=dark]) :is(button,a.pr-button,.pr-control)[data-pr-light]::before,
-:where([data-prismata-fidelity=full])[data-prismata-mode=dark] :is(button,a.pr-button,.pr-control)[data-pr-light]::before {
-  background-image: radial-gradient(circle at var(--pr-light-x, 50%) var(--pr-light-y, 0%), rgb(255 255 255 / calc(var(--pr-light) * var(--pr-specular))), transparent 70%);
+:where([data-prismata-fidelity=full]) :where([data-prismata-mode=dark]) :is(button,a.pr-button,.pr-control)[data-pr-light][data-pr-light][data-pr-light][data-pr-light][data-pr-light]::before,
+:where([data-prismata-fidelity=full])[data-prismata-mode=dark] :is(button,a.pr-button,.pr-control)[data-pr-light][data-pr-light][data-pr-light][data-pr-light][data-pr-light]::before {
+  background-image: radial-gradient(circle at var(--pr-light-x, 50%) var(--pr-light-y, 0%), rgb(255 255 255 / calc(var(--pr-light) * var(--pr-specular))), transparent 70%), var(--pr-pad-image, none);
 }
 :where([data-prismata-fidelity=full]) :where([data-prismata-mode=dark]) [data-pr-light],
 :where([data-prismata-fidelity=full])[data-prismata-mode=dark] [data-pr-light] { --pr-specular: .22; --pr-rim-light: .5; }
@@ -166,11 +170,11 @@
 
 /* Accessibility outranks full. fidelity.js does not bend or light under these
    settings, and these rules cover a setting that changes after it ran. */
-[data-effects=opaque] [data-pr-light][data-pr-light][data-pr-light] { background-image: none; }
-[data-effects=opaque] :is(button,a.pr-button,.pr-control)[data-pr-light]::before { background-image: none; }
+[data-effects=opaque] [data-pr-light][data-pr-light][data-pr-light][data-pr-light][data-pr-light][data-pr-light] { background-image: var(--pr-state-image, none); }
+[data-effects=opaque] :is(button,a.pr-button,.pr-control)[data-pr-light][data-pr-light][data-pr-light][data-pr-light][data-pr-light]::before { background-image: var(--pr-pad-image, none); }
 @media (prefers-reduced-transparency: reduce) {
-  :where([data-prismata-fidelity]) [data-pr-light][data-pr-light] { background-image: none; }
-  :where([data-prismata-fidelity]) :is(button,a.pr-button,.pr-control)[data-pr-light]::before { background-image: none; }
+  :where([data-prismata-fidelity]) [data-pr-light][data-pr-light][data-pr-light][data-pr-light][data-pr-light][data-pr-light] { background-image: var(--pr-state-image, none); }
+  :where([data-prismata-fidelity]) :is(button,a.pr-button,.pr-control)[data-pr-light][data-pr-light][data-pr-light][data-pr-light][data-pr-light]::before { background-image: var(--pr-pad-image, none); }
 }
 @media (forced-colors: active) {
   :where([data-prismata-fidelity]) [data-pr-light][data-pr-light] { background-image: none !important; }
