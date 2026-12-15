@@ -188,7 +188,13 @@
        by the motion speed, and none at all with reduced motion, where every part
        takes its end value at once. */
     for(const way of ['enter','exit'])for(const tr of K.loading.transitions[way].tracks)
-      out[`--pr-loading-${way}-${tr.part}-delay`]=(s.reduceMotion?0:Math.round(Math.min(data.motion.maxDuration,tr.delay/s.motionSpeed)*100)/100)+'ms';
+    {
+      const t=v=>(s.reduceMotion?0:Math.round(Math.min(data.motion.maxDuration,v/s.motionSpeed)*100)/100)+'ms';
+      out[`--pr-loading-${way}-${tr.part}-delay`]=t(tr.delay);
+      /* R-7: each track's own confirmed length, so loading stays 340 and 380ms
+         when the small timing tokens double (R-42). */
+      out[`--pr-loading-${way}-${tr.part}-duration`]=t(tr.ms!=null?tr.ms:data.motion[tr.duration]);
+    }
     /* An indeterminate bar held still (R-13): 40% of its track, centred. */
     const still=data.component.progressBar.stillSegment;
     out['--pr-progress-still-width']=fmt(still.width*100)+'%';

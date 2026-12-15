@@ -490,6 +490,17 @@ function buildFlat(tokens) {
     flat.motion[key] = unms(p.duration[key].$value);
   }
   flat.motion.maxTravel = unpx(p.distance.maxTravel.$value);
+  /* The timing rules T-1 to T-5 (R-45), carried whole: the bounds a platform's
+     own recipes are checked against, each number as its bare value. */
+  const ruleValues = (node) => JSON.parse(JSON.stringify(node, (key, value) => {
+    if (key.startsWith('$')) return undefined;
+    if (value && typeof value === 'object' && !Array.isArray(value)) {
+      if ('$value' in value) return value.$value;
+      if ('value' in value) return value.value;
+    }
+    return value;
+  }));
+  if (tokens.semantic.motion.timingRules) flat.motion.timingRules = ruleValues(tokens.semantic.motion.timingRules);
   flat.motion.travelPolicy = p.distance.$travelPolicy;
 
   flat.typography = {
@@ -550,7 +561,9 @@ function platformExports(tokens) {
   fs.mkdirSync(EXPORTS, { recursive: true });
   const rows = [];
   const walk = (node, trail) => {
-    if (node && typeof node === 'object' && '$value' in node) {
+    /* Prose in a group (a rule's title and wording) is not a token. */
+    if (!node || typeof node !== 'object') return;
+    if ('$value' in node) {
       rows.push([trail.join('.'), deref(tokens, node.$value), node.$type]);
       return;
     }
