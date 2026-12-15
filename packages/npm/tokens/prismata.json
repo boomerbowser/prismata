@@ -5,6 +5,7 @@
   "default": {
     "palette": "prism",
     "mode": "light",
+    "overlay": "glimmer",
     "atmosphere": 90,
     "translucency": 35,
     "elevation": 125,
@@ -753,10 +754,6 @@
     "stoneFeather": 1.95,
     "mirageColor": "#111525",
     "mirageOpacity": 0.38,
-    "mirageBlur": 28,
-    "mirageSaturation": 165,
-    "mirageBrightness": 88,
-    "mirageFallbackOpacity": 0.64,
     "micaInactive": {
       "light": "#f1f1f3",
       "dark": "#202126"
@@ -764,6 +761,37 @@
     "glassBrightness": {
       "light": 1.06,
       "dark": 0.96
+    }
+  },
+  "overlay": {
+    "glimmer": {
+      "base": "resin",
+      "fill": "resin-fill",
+      "dim": 0.5,
+      "opacity": 1
+    },
+    "reverie": {
+      "base": "frost",
+      "fill": "frost-fill",
+      "grain": true,
+      "opacity": 1
+    },
+    "oasis": {
+      "base": "haze",
+      "fill": "haze-fill",
+      "opacity": 0.85
+    },
+    "aura": {
+      "base": "stone",
+      "fill": "stone-fill",
+      "opacity": 1
+    },
+    "sky": {
+      "base": "plastic",
+      "opacity": 0.88
+    },
+    "accessible": {
+      "opacity": 0.88
     }
   },
   "elevation": {

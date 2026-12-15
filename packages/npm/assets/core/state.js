@@ -53,5 +53,15 @@
     return Math.max(0, Math.min(100, ratio));
   }
 
-  return { resolveIndicator, resolveFieldState, rangeProgress, INDICATOR_ORDER };
+  /* Overlay selection. Unknown options fall back to Glimmer; a Frost panel
+     never sits on Reverie (R-21), so it falls back to Glimmer too. */
+  const OVERLAYS = ['glimmer', 'reverie', 'oasis', 'aura', 'sky'];
+
+  function overlayFor(overlay, panel) {
+    const choice = typeof overlay === 'string' && OVERLAYS.includes(overlay) ? overlay : 'glimmer';
+    if (choice === 'reverie' && (panel === 'frost' || panel === 'acrylic')) return 'glimmer';
+    return choice;
+  }
+
+  return { resolveIndicator, resolveFieldState, rangeProgress, INDICATOR_ORDER, OVERLAYS, overlayFor };
 });

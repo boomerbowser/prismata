@@ -3039,22 +3039,6 @@
         "$type": "number",
         "$value": 0.38
       },
-      "mirageBlur": {
-        "$type": "dimension",
-        "$value": "28px"
-      },
-      "mirageSaturation": {
-        "$type": "number",
-        "$value": 165
-      },
-      "mirageBrightness": {
-        "$type": "number",
-        "$value": 88
-      },
-      "mirageFallbackOpacity": {
-        "$type": "number",
-        "$value": 0.64
-      },
       "plasticInactive": {
         "light": {
           "$type": "color",
@@ -3495,26 +3479,6 @@
           "$type": "number",
           "$value": "{primitive.material.mirageOpacity}",
           "$description": "Mirage scrim opacity"
-        },
-        "diffusion": {
-          "$type": "dimension",
-          "$value": "{primitive.material.mirageBlur}",
-          "$description": "Mirage chromatic diffusion"
-        },
-        "saturation": {
-          "$type": "number",
-          "$value": "{primitive.material.mirageSaturation}",
-          "$description": "Mirage saturation, percent"
-        },
-        "brightness": {
-          "$type": "number",
-          "$value": "{primitive.material.mirageBrightness}",
-          "$description": "Mirage brightness, percent"
-        },
-        "fallback": {
-          "$type": "number",
-          "$value": "{primitive.material.mirageFallbackOpacity}",
-          "$description": "Mirage opacity without backdrop filtering"
         }
       },
       "plastic": {
@@ -4052,6 +4016,93 @@
       "reduceMotion": {
         "$type": "boolean",
         "$value": false
+      },
+      "overlay": {
+        "$type": "string",
+        "$value": "glimmer"
+      }
+    },
+    "overlay": {
+      "$description": "The five overlays (R-20) and their accessible opacity (R-60).",
+      "glimmer": {
+        "base": {
+          "$type": "string",
+          "$value": "resin"
+        },
+        "fill": {
+          "$type": "string",
+          "$value": "resin-fill"
+        },
+        "dim": {
+          "$type": "number",
+          "$value": 0.5
+        },
+        "opacity": {
+          "$type": "number",
+          "$value": 1
+        }
+      },
+      "reverie": {
+        "base": {
+          "$type": "string",
+          "$value": "frost"
+        },
+        "fill": {
+          "$type": "string",
+          "$value": "frost-fill"
+        },
+        "grain": {
+          "$type": "boolean",
+          "$value": true
+        },
+        "opacity": {
+          "$type": "number",
+          "$value": 1
+        }
+      },
+      "oasis": {
+        "base": {
+          "$type": "string",
+          "$value": "haze"
+        },
+        "fill": {
+          "$type": "string",
+          "$value": "haze-fill"
+        },
+        "opacity": {
+          "$type": "number",
+          "$value": 0.85
+        }
+      },
+      "aura": {
+        "base": {
+          "$type": "string",
+          "$value": "stone"
+        },
+        "fill": {
+          "$type": "string",
+          "$value": "stone-fill"
+        },
+        "opacity": {
+          "$type": "number",
+          "$value": 1
+        }
+      },
+      "sky": {
+        "base": {
+          "$type": "string",
+          "$value": "plastic"
+        },
+        "opacity": {
+          "$type": "number",
+          "$value": 0.88
+        }
+      },
+      "accessible": {
+        "opacity": {
+          "$type": "number",
+          "$value": 0.88
+        }
       }
     }
   },

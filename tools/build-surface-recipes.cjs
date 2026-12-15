@@ -770,8 +770,21 @@ function missingFor(materials, recipe) {
   const missing = [];
   const allLayers = Object.values(recipe.layers);
   const paints = (v) => v && !TRANSPARENT.has(v);
+  const hasBlurRef = (map, val, seen = new Set()) => {
+    if (!val || typeof val !== 'string') return false;
+    if (/blur\(/.test(val)) return true;
+    for (const m of val.matchAll(/var\(\s*(--_[-\w]+)/g)) {
+      if (!seen.has(m[1]) && map[m[1]]) {
+        seen.add(m[1]);
+        if (hasBlurRef(map, map[m[1]], seen)) return true;
+      }
+    }
+    return false;
+  };
   const anyFill = paints(recipe.fill) || allLayers.some((d) => paints(d.background) || paints(d['background-color']));
-  const anyBlur = recipe.blur !== null || allLayers.some((d) => d['backdrop-filter'] && /blur\(/.test(d['backdrop-filter']));
+  const anyBlur = recipe.blur !== null
+    || allLayers.some((d) => d['backdrop-filter'] && hasBlurRef(d, d['backdrop-filter']))
+    || (recipe.extras && Object.keys(recipe.extras).some((k) => k.startsWith('--_f-') && hasBlurRef(recipe.extras, recipe.extras[k])));
   const needs = new Set(materials);
   if (['Frost', 'Resin', 'Mirage', 'Plastic'].some((m) => needs.has(m)) && !anyFill) missing.push('fill');
   if (['Frost', 'Resin', 'Mirage'].some((m) => needs.has(m)) && !anyBlur) missing.push('blur');

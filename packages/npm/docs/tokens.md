@@ -24,7 +24,7 @@ component out of every theme, mode and palette change made at the semantic tier.
 
 Raw values. A component never references a primitive directly: a primitive is what a semantic token points at, so the meaning can be re-pointed without editing every use site.
 
-634 tokens.
+630 tokens.
 
 ### Primitive · palette
 
@@ -636,10 +636,6 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.material.stoneFeather` | dimension | `1.95px` | None |
 | `primitive.material.mirageColor` | color | `#111525` | None |
 | `primitive.material.mirageOpacity` | number | `0.38` | None |
-| `primitive.material.mirageBlur` | dimension | `28px` | None |
-| `primitive.material.mirageSaturation` | number | `165` | None |
-| `primitive.material.mirageBrightness` | number | `88` | None |
-| `primitive.material.mirageFallbackOpacity` | number | `0.64` | None |
 | `primitive.material.plasticInactive.light` | color | `#f1f1f3` | None |
 | `primitive.material.plasticInactive.dark` | color | `#202126` | None |
 | `primitive.material.glassBrightness.light` | number | `1.06` | Sketch Glass brightness for Frost and Resin in light mode: adds (value - 1) / 2 to each channel |
@@ -694,7 +690,7 @@ Raw values. A component never references a primitive directly: a primitive is wh
 
 What a value means: the surface a card sits on, the duration a control settles over. Components consume this tier and nothing below it.
 
-120 tokens.
+134 tokens.
 
 ### Semantic · material
 
@@ -717,10 +713,6 @@ What a value means: the surface a card sits on, the duration a control settles o
 | `semantic.material.haze.feather` | dimension | `{primitive.material.contentFeather}` | Haze feathered perimeter |
 | `semantic.material.mirage.colour` | color | `{primitive.material.mirageColor}` | Mirage scrim colour |
 | `semantic.material.mirage.opacity` | number | `{primitive.material.mirageOpacity}` | Mirage scrim opacity |
-| `semantic.material.mirage.diffusion` | dimension | `{primitive.material.mirageBlur}` | Mirage chromatic diffusion |
-| `semantic.material.mirage.saturation` | number | `{primitive.material.mirageSaturation}` | Mirage saturation, percent |
-| `semantic.material.mirage.brightness` | number | `{primitive.material.mirageBrightness}` | Mirage brightness, percent |
-| `semantic.material.mirage.fallback` | number | `{primitive.material.mirageFallbackOpacity}` | Mirage opacity without backdrop filtering |
 | `semantic.material.plastic.inactive.light` | color | `{primitive.material.plasticInactive.light}` | Plastic neutral fallback, inactive window |
 | `semantic.material.plastic.inactive.dark` | color | `{primitive.material.plasticInactive.dark}` | Plastic neutral fallback, inactive window |
 | `semantic.material.glassBrightness.light` | number | `{primitive.material.glassBrightness.light}` | Glass brightness in light mode; Sketch adds (value - 1) / 2 to each channel |
@@ -860,6 +852,29 @@ What a value means: the surface a card sits on, the duration a control settles o
 | `semantic.default.font` | string | `manrope` | None |
 | `semantic.default.reduced` | boolean | `false` | None |
 | `semantic.default.reduceMotion` | boolean | `false` | None |
+| `semantic.default.overlay` | string | `glimmer` | None |
+
+### Semantic · overlay
+
+| Token | Type | Value | Meaning |
+| --- | --- | --- | --- |
+| `semantic.overlay.glimmer.base` | string | `resin` | None |
+| `semantic.overlay.glimmer.fill` | string | `resin-fill` | None |
+| `semantic.overlay.glimmer.dim` | number | `0.5` | None |
+| `semantic.overlay.glimmer.opacity` | number | `1` | None |
+| `semantic.overlay.reverie.base` | string | `frost` | None |
+| `semantic.overlay.reverie.fill` | string | `frost-fill` | None |
+| `semantic.overlay.reverie.grain` | boolean | `true` | None |
+| `semantic.overlay.reverie.opacity` | number | `1` | None |
+| `semantic.overlay.oasis.base` | string | `haze` | None |
+| `semantic.overlay.oasis.fill` | string | `haze-fill` | None |
+| `semantic.overlay.oasis.opacity` | number | `0.85` | None |
+| `semantic.overlay.aura.base` | string | `stone` | None |
+| `semantic.overlay.aura.fill` | string | `stone-fill` | None |
+| `semantic.overlay.aura.opacity` | number | `1` | None |
+| `semantic.overlay.sky.base` | string | `plastic` | None |
+| `semantic.overlay.sky.opacity` | number | `0.88` | None |
+| `semantic.overlay.accessible.opacity` | number | `0.88` | None |
 
 ## Component tokens
 

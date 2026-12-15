@@ -9,6 +9,12 @@
     { "path": "material.resinDepth", "ruling": "R-1, R-2", "why": "Resin refraction depth (0.3)." },
     { "path": "material.frostDistortion", "ruling": "R-1", "why": "Frost refraction distortion (0.5)." },
     { "path": "material.frostDepth", "ruling": "R-1", "why": "Frost refraction depth (0.5)." },
-    { "path": "material.glassBrightness.*", "ruling": "B-4", "why": "Glass brightness on Frost and Resin: 1.06 in light mode, 0.96 in dark; Sketch adds (value - 1) / 2 to each channel." }
+    { "path": "material.glassBrightness.*", "ruling": "B-4", "why": "Glass brightness on Frost and Resin: 1.06 in light mode, 0.96 in dark; Sketch adds (value - 1) / 2 to each channel." },
+    { "path": "default.overlay", "ruling": "R-14", "why": "Default overlay option is Glimmer." },
+    { "path": "overlay.*", "ruling": "R-14, R-20, R-60", "why": "The five Mirage overlays and their 0.88 accessible opacity replace the darkened scrim." },
+    { "path": "material.mirageBlur", "ruling": "R-17", "why": "Core's darkened Mirage blur is scrapped." },
+    { "path": "material.mirageSaturation", "ruling": "R-17", "why": "Core's darkened Mirage saturation is scrapped." },
+    { "path": "material.mirageBrightness", "ruling": "R-17", "why": "Core's darkened Mirage brightness is scrapped." },
+    { "path": "material.mirageFallbackOpacity", "ruling": "R-17, R-60", "why": "Mirage fallback opacity is replaced by per-overlay accessible fills at 0.88." }
   ]
 }

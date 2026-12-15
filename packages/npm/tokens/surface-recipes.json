@@ -4273,9 +4273,9 @@
       ],
       "kind": "class",
       "selector": ".pr-mirage",
-      "fill": "var(--pr-mirage-fill)",
-      "blur": "var(--pr-mirage-blur)",
-      "saturation": "var(--pr-mirage-saturation)",
+      "fill": "transparent",
+      "blur": null,
+      "saturation": null,
       "rim": null,
       "shadow": null,
       "radius": null,
@@ -4283,51 +4283,128 @@
       "haze": null,
       "feather": null,
       "extras": {
-        "backdrop-filter": "blur(var(--pr-mirage-blur)) saturate(var(--pr-mirage-saturation)) brightness(var(--pr-mirage-brightness))"
+        "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
+        "isolation": "isolate",
+        "position": "relative"
       },
-      "layers": {},
+      "layers": {
+        "::before": {
+          "--_aura": "var(--pr-overlay-is-aura) var(--_p-aura)",
+          "--_b-glimmer": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
+          "--_b-reverie": "blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
+          "--_f-glimmer": "var(--pr-overlay-is-glimmer) var(--_b-glimmer)",
+          "--_f-reverie": "var(--pr-overlay-is-reverie) var(--_b-reverie)",
+          "--_glimmer": "var(--pr-overlay-is-glimmer) var(--_p-glimmer)",
+          "--_oasis": "var(--pr-overlay-is-oasis) var(--_p-oasis)",
+          "--_p-aura": "var(--pr-overlay-aura)",
+          "--_p-glimmer": "var(--pr-overlay-glimmer)",
+          "--_p-oasis": "var(--pr-overlay-oasis)",
+          "--_p-reverie": "var(--pr-overlay-grain,url('grain-overlay.svg')) var(--pr-overlay-reverie)",
+          "--_p-sky": "var(--pr-atmosphere-image) var(--pr-canvas)",
+          "--_reverie": "var(--pr-overlay-is-reverie) var(--_p-reverie)",
+          "--_sky": "var(--pr-overlay-is-sky) var(--_p-sky)",
+          "--_sky-op": "var(--pr-overlay-is-sky) .88",
+          "-webkit-backdrop-filter": "var(--_f-reverie,var(--_f-glimmer,none))",
+          "backdrop-filter": "var(--_f-reverie,var(--_f-glimmer,none))",
+          "background": "var(--_reverie,var(--_oasis,var(--_aura,var(--_sky,var(--_glimmer)))))",
+          "border-radius": "inherit",
+          "content": "''",
+          "inset": "0",
+          "opacity": "var(--_sky-op,1)",
+          "pointer-events": "none",
+          "position": "absolute",
+          "z-index": "-1"
+        }
+      },
       "fallbacks": {
         "opaque": {
-          "declarations": {
-            "-webkit-backdrop-filter": "none",
-            "backdrop-filter": "none",
-            "background": "var(--pr-mirage-fallback-fill)"
+          "layers": {
+            "::before": {
+              "--_b-glimmer": "none",
+              "--_b-reverie": "none",
+              "--_p-aura": "var(--pr-overlay-aura-accessible)",
+              "--_p-glimmer": "var(--pr-overlay-glimmer-accessible)",
+              "--_p-oasis": "var(--pr-overlay-oasis-accessible)",
+              "--_p-reverie": "var(--pr-overlay-reverie-accessible)",
+              "--_p-sky": "var(--pr-atmosphere-image) var(--pr-canvas)",
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none"
+            }
           }
         },
         "reducedTransparency": {
-          "declarations": {
-            "-webkit-backdrop-filter": "none",
-            "backdrop-filter": "none",
-            "background": "var(--pr-mirage-fallback-fill)"
+          "layers": {
+            "::before": {
+              "--_b-glimmer": "none",
+              "--_b-reverie": "none",
+              "--_p-aura": "var(--pr-overlay-aura-accessible)",
+              "--_p-glimmer": "var(--pr-overlay-glimmer-accessible)",
+              "--_p-oasis": "var(--pr-overlay-oasis-accessible)",
+              "--_p-reverie": "var(--pr-overlay-reverie-accessible)",
+              "--_p-sky": "var(--pr-atmosphere-image) var(--pr-canvas)",
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none"
+            }
           }
         },
         "forcedColors": {
-          "declarations": {
-            "-webkit-backdrop-filter": "none",
-            "backdrop-filter": "none",
-            "background": "var(--pr-mirage-fallback-fill)"
+          "layers": {
+            "::before": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
+              "background": "Canvas",
+              "opacity": ".88"
+            }
           }
         },
         "noBackdropFilter": {
-          "declarations": {
-            "background": "var(--pr-mirage-fallback-fill)"
+          "layers": {
+            "::before": {
+              "--_b-glimmer": "none",
+              "--_b-reverie": "none",
+              "--_p-glimmer": "var(--pr-overlay-glimmer-accessible)",
+              "--_p-reverie": "var(--pr-overlay-reverie-accessible)",
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none"
+            }
           }
         }
       },
       "conditions": {},
       "variants": {
         "atmosphere": {
-          "horizon": null,
-          "spotlight": null,
-          "mesh": null,
-          "still": null
+          "horizon": {
+            "declarations": {
+              "--pr-atmosphere-image": "radial-gradient(ellipse 80% 38% at 50% 0%,var(--pr-atmosphere-glow),transparent 72%),linear-gradient(168deg,var(--pr-atmosphere-one),transparent 52%),linear-gradient(348deg,var(--pr-atmosphere-two),transparent 58%)"
+            }
+          },
+          "spotlight": {
+            "declarations": {
+              "--pr-atmosphere-image": "radial-gradient(ellipse 52% 46% at 50% 32%,var(--pr-atmosphere-glow),transparent 70%),radial-gradient(ellipse 96% 58% at 50% 112%,var(--pr-atmosphere-one),transparent 70%)"
+            }
+          },
+          "mesh": {
+            "declarations": {
+              "--pr-atmosphere-image": "radial-gradient(ellipse 62% 56% at 0% 0%,var(--pr-atmosphere-one),transparent 70%),radial-gradient(ellipse 62% 56% at 100% 0%,var(--pr-atmosphere-glow),transparent 70%),radial-gradient(ellipse 62% 56% at 0% 100%,var(--pr-atmosphere-two),transparent 70%),radial-gradient(ellipse 62% 56% at 100% 100%,var(--pr-atmosphere-one),transparent 70%)"
+            }
+          },
+          "still": {
+            "declarations": {
+              "--pr-atmosphere-image": "none"
+            }
+          }
         },
         "fidelity": {
           "lite": {
-            "declarations": {
-              "-webkit-backdrop-filter": "none",
-              "backdrop-filter": "none",
-              "background": "var(--pr-mirage-fallback-fill)"
+            "layers": {
+              "::before": {
+                "--_b-glimmer": "none",
+                "--_b-reverie": "none",
+                "--_p-glimmer": "var(--pr-overlay-glimmer-accessible)",
+                "--_p-reverie": "var(--pr-overlay-reverie-accessible)",
+                "-webkit-backdrop-filter": "none",
+                "backdrop-filter": "none"
+              }
             }
           },
           "full": null
@@ -4339,9 +4416,9 @@
       "also": {
         ".pr-dialog::backdrop": {
           "selector": ".pr-dialog::backdrop",
-          "fill": "var(--pr-mirage-fill)",
-          "blur": "var(--pr-mirage-blur)",
-          "saturation": "var(--pr-mirage-saturation)",
+          "fill": "var(--_reverie,var(--_oasis,var(--_aura,var(--_sky,var(--_glimmer)))))",
+          "blur": null,
+          "saturation": null,
           "rim": null,
           "shadow": null,
           "radius": null,
@@ -4349,51 +4426,105 @@
           "haze": null,
           "feather": null,
           "extras": {
-            "backdrop-filter": "blur(var(--pr-mirage-blur)) saturate(var(--pr-mirage-saturation)) brightness(var(--pr-mirage-brightness))"
+            "--_aura": "var(--pr-overlay-is-aura) var(--_p-aura)",
+            "--_b-glimmer": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
+            "--_b-reverie": "blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
+            "--_f-glimmer": "var(--pr-overlay-is-glimmer) var(--_b-glimmer)",
+            "--_f-reverie": "var(--pr-overlay-is-reverie) var(--_b-reverie)",
+            "--_glimmer": "var(--pr-overlay-is-glimmer) var(--_p-glimmer)",
+            "--_oasis": "var(--pr-overlay-is-oasis) var(--_p-oasis)",
+            "--_p-aura": "var(--pr-overlay-aura)",
+            "--_p-glimmer": "var(--pr-overlay-glimmer)",
+            "--_p-oasis": "var(--pr-overlay-oasis)",
+            "--_p-reverie": "var(--pr-overlay-grain,url('grain-overlay.svg')) var(--pr-overlay-reverie)",
+            "--_p-sky": "var(--pr-atmosphere-image) var(--pr-canvas)",
+            "--_reverie": "var(--pr-overlay-is-reverie) var(--_p-reverie)",
+            "--_sky": "var(--pr-overlay-is-sky) var(--_p-sky)",
+            "--_sky-filter": "var(--pr-overlay-is-sky) opacity(.88)",
+            "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
+            "backdrop-filter": "var(--_f-reverie,var(--_f-glimmer,none))",
+            "filter": "var(--_sky-filter,none)"
           },
           "layers": {},
           "fallbacks": {
             "opaque": {
               "declarations": {
+                "--_b-glimmer": "none",
+                "--_b-reverie": "none",
+                "--_p-aura": "var(--pr-overlay-aura-accessible)",
+                "--_p-glimmer": "var(--pr-overlay-glimmer-accessible)",
+                "--_p-oasis": "var(--pr-overlay-oasis-accessible)",
+                "--_p-reverie": "var(--pr-overlay-reverie-accessible)",
+                "--_p-sky": "var(--pr-atmosphere-image) var(--pr-canvas)",
                 "-webkit-backdrop-filter": "none",
-                "backdrop-filter": "none",
-                "background": "var(--pr-mirage-fallback-fill)"
+                "backdrop-filter": "none"
               }
             },
             "reducedTransparency": {
               "declarations": {
+                "--_b-glimmer": "none",
+                "--_b-reverie": "none",
+                "--_p-aura": "var(--pr-overlay-aura-accessible)",
+                "--_p-glimmer": "var(--pr-overlay-glimmer-accessible)",
+                "--_p-oasis": "var(--pr-overlay-oasis-accessible)",
+                "--_p-reverie": "var(--pr-overlay-reverie-accessible)",
+                "--_p-sky": "var(--pr-atmosphere-image) var(--pr-canvas)",
                 "-webkit-backdrop-filter": "none",
-                "backdrop-filter": "none",
-                "background": "var(--pr-mirage-fallback-fill)"
+                "backdrop-filter": "none"
               }
             },
             "forcedColors": {
               "declarations": {
                 "-webkit-backdrop-filter": "none",
                 "backdrop-filter": "none",
-                "background": "var(--pr-mirage-fallback-fill)"
+                "background": "Canvas",
+                "filter": "opacity(.88)"
               }
             },
             "noBackdropFilter": {
               "declarations": {
-                "background": "var(--pr-mirage-fallback-fill)"
+                "--_b-glimmer": "none",
+                "--_b-reverie": "none",
+                "--_p-glimmer": "var(--pr-overlay-glimmer-accessible)",
+                "--_p-reverie": "var(--pr-overlay-reverie-accessible)",
+                "-webkit-backdrop-filter": "none",
+                "backdrop-filter": "none"
               }
             }
           },
           "conditions": {},
           "variants": {
             "atmosphere": {
-              "horizon": null,
-              "spotlight": null,
-              "mesh": null,
-              "still": null
+              "horizon": {
+                "declarations": {
+                  "--pr-atmosphere-image": "radial-gradient(ellipse 80% 38% at 50% 0%,var(--pr-atmosphere-glow),transparent 72%),linear-gradient(168deg,var(--pr-atmosphere-one),transparent 52%),linear-gradient(348deg,var(--pr-atmosphere-two),transparent 58%)"
+                }
+              },
+              "spotlight": {
+                "declarations": {
+                  "--pr-atmosphere-image": "radial-gradient(ellipse 52% 46% at 50% 32%,var(--pr-atmosphere-glow),transparent 70%),radial-gradient(ellipse 96% 58% at 50% 112%,var(--pr-atmosphere-one),transparent 70%)"
+                }
+              },
+              "mesh": {
+                "declarations": {
+                  "--pr-atmosphere-image": "radial-gradient(ellipse 62% 56% at 0% 0%,var(--pr-atmosphere-one),transparent 70%),radial-gradient(ellipse 62% 56% at 100% 0%,var(--pr-atmosphere-glow),transparent 70%),radial-gradient(ellipse 62% 56% at 0% 100%,var(--pr-atmosphere-two),transparent 70%),radial-gradient(ellipse 62% 56% at 100% 100%,var(--pr-atmosphere-one),transparent 70%)"
+                }
+              },
+              "still": {
+                "declarations": {
+                  "--pr-atmosphere-image": "none"
+                }
+              }
             },
             "fidelity": {
               "lite": {
                 "declarations": {
+                  "--_b-glimmer": "none",
+                  "--_b-reverie": "none",
+                  "--_p-glimmer": "var(--pr-overlay-glimmer-accessible)",
+                  "--_p-reverie": "var(--pr-overlay-reverie-accessible)",
                   "-webkit-backdrop-filter": "none",
-                  "backdrop-filter": "none",
-                  "background": "var(--pr-mirage-fallback-fill)"
+                  "backdrop-filter": "none"
                 }
               },
               "full": null
@@ -4405,11 +4536,30 @@
         }
       },
       "tokens": [
-        "--pr-mirage-blur",
-        "--pr-mirage-brightness",
-        "--pr-mirage-fallback-fill",
-        "--pr-mirage-fill",
-        "--pr-mirage-saturation"
+        "--pr-atmosphere-glow",
+        "--pr-atmosphere-image",
+        "--pr-atmosphere-one",
+        "--pr-atmosphere-two",
+        "--pr-canvas",
+        "--pr-frost-blur",
+        "--pr-frost-saturation",
+        "--pr-glass-brightness",
+        "--pr-overlay-aura",
+        "--pr-overlay-aura-accessible",
+        "--pr-overlay-glimmer",
+        "--pr-overlay-glimmer-accessible",
+        "--pr-overlay-grain",
+        "--pr-overlay-is-aura",
+        "--pr-overlay-is-glimmer",
+        "--pr-overlay-is-oasis",
+        "--pr-overlay-is-reverie",
+        "--pr-overlay-is-sky",
+        "--pr-overlay-oasis",
+        "--pr-overlay-oasis-accessible",
+        "--pr-overlay-reverie",
+        "--pr-overlay-reverie-accessible",
+        "--pr-resin-blur",
+        "--pr-resin-saturation"
       ]
     },
     {
@@ -4452,9 +4602,26 @@
       },
       "layers": {
         "::backdrop": {
-          "-webkit-backdrop-filter": "blur(var(--pr-mirage-blur)) saturate(var(--pr-mirage-saturation)) brightness(var(--pr-mirage-brightness))",
-          "backdrop-filter": "blur(var(--pr-mirage-blur)) saturate(var(--pr-mirage-saturation)) brightness(var(--pr-mirage-brightness))",
-          "background": "var(--pr-mirage-fill)"
+          "--_aura": "var(--pr-overlay-is-aura) var(--_p-aura)",
+          "--_b-glimmer": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
+          "--_b-reverie": "blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
+          "--_f-glimmer": "var(--pr-overlay-is-glimmer) var(--_b-glimmer)",
+          "--_f-reverie": "var(--pr-overlay-is-reverie) var(--_b-reverie)",
+          "--_glimmer": "var(--pr-overlay-is-glimmer) var(--_p-glimmer)",
+          "--_oasis": "var(--pr-overlay-is-oasis) var(--_p-oasis)",
+          "--_p-aura": "var(--pr-overlay-aura)",
+          "--_p-glimmer": "var(--pr-overlay-glimmer)",
+          "--_p-oasis": "var(--pr-overlay-oasis)",
+          "--_p-reverie": "var(--pr-overlay-grain,url('grain-overlay.svg')) var(--pr-overlay-reverie)",
+          "--_p-sky": "var(--pr-atmosphere-image) var(--pr-canvas)",
+          "--_reverie": "var(--pr-overlay-is-reverie) var(--_p-reverie)",
+          "--_sky": "var(--pr-overlay-is-sky) var(--_p-sky)",
+          "--_sky-filter": "var(--pr-overlay-is-sky) opacity(.88)",
+          "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
+          "-webkit-backdrop-filter": "var(--_f-reverie,var(--_f-glimmer,none))",
+          "backdrop-filter": "var(--_f-reverie,var(--_f-glimmer,none))",
+          "background": "var(--_reverie,var(--_oasis,var(--_aura,var(--_sky,var(--_glimmer)))))",
+          "filter": "var(--_sky-filter,none)"
         },
         "::before": {
           "background": "var(--pr-haze-fill)",
@@ -4472,9 +4639,15 @@
         "opaque": {
           "layers": {
             "::backdrop": {
+              "--_b-glimmer": "none",
+              "--_b-reverie": "none",
+              "--_p-aura": "var(--pr-overlay-aura-accessible)",
+              "--_p-glimmer": "var(--pr-overlay-glimmer-accessible)",
+              "--_p-oasis": "var(--pr-overlay-oasis-accessible)",
+              "--_p-reverie": "var(--pr-overlay-reverie-accessible)",
+              "--_p-sky": "var(--pr-atmosphere-image) var(--pr-canvas)",
               "-webkit-backdrop-filter": "none",
-              "backdrop-filter": "none",
-              "background": "var(--pr-mirage-fallback-fill)"
+              "backdrop-filter": "none"
             },
             "::before": {
               "background": "var(--pr-surface)",
@@ -4485,9 +4658,15 @@
         "reducedTransparency": {
           "layers": {
             "::backdrop": {
+              "--_b-glimmer": "none",
+              "--_b-reverie": "none",
+              "--_p-aura": "var(--pr-overlay-aura-accessible)",
+              "--_p-glimmer": "var(--pr-overlay-glimmer-accessible)",
+              "--_p-oasis": "var(--pr-overlay-oasis-accessible)",
+              "--_p-reverie": "var(--pr-overlay-reverie-accessible)",
+              "--_p-sky": "var(--pr-atmosphere-image) var(--pr-canvas)",
               "-webkit-backdrop-filter": "none",
-              "backdrop-filter": "none",
-              "background": "var(--pr-mirage-fallback-fill)"
+              "backdrop-filter": "none"
             },
             "::before": {
               "background": "var(--pr-surface)",
@@ -4506,7 +4685,8 @@
             "::backdrop": {
               "-webkit-backdrop-filter": "none",
               "backdrop-filter": "none",
-              "background": "var(--pr-mirage-fallback-fill)"
+              "background": "Canvas",
+              "filter": "opacity(.88)"
             },
             "::before": {
               "display": "none"
@@ -4516,7 +4696,12 @@
         "noBackdropFilter": {
           "layers": {
             "::backdrop": {
-              "background": "var(--pr-mirage-fallback-fill)"
+              "--_b-glimmer": "none",
+              "--_b-reverie": "none",
+              "--_p-glimmer": "var(--pr-overlay-glimmer-accessible)",
+              "--_p-reverie": "var(--pr-overlay-reverie-accessible)",
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none"
             }
           }
         }
@@ -4553,10 +4738,34 @@
       },
       "variants": {
         "atmosphere": {
-          "horizon": null,
-          "spotlight": null,
-          "mesh": null,
-          "still": null
+          "horizon": {
+            "layers": {
+              "::backdrop": {
+                "--pr-atmosphere-image": "radial-gradient(ellipse 80% 38% at 50% 0%,var(--pr-atmosphere-glow),transparent 72%),linear-gradient(168deg,var(--pr-atmosphere-one),transparent 52%),linear-gradient(348deg,var(--pr-atmosphere-two),transparent 58%)"
+              }
+            }
+          },
+          "spotlight": {
+            "layers": {
+              "::backdrop": {
+                "--pr-atmosphere-image": "radial-gradient(ellipse 52% 46% at 50% 32%,var(--pr-atmosphere-glow),transparent 70%),radial-gradient(ellipse 96% 58% at 50% 112%,var(--pr-atmosphere-one),transparent 70%)"
+              }
+            }
+          },
+          "mesh": {
+            "layers": {
+              "::backdrop": {
+                "--pr-atmosphere-image": "radial-gradient(ellipse 62% 56% at 0% 0%,var(--pr-atmosphere-one),transparent 70%),radial-gradient(ellipse 62% 56% at 100% 0%,var(--pr-atmosphere-glow),transparent 70%),radial-gradient(ellipse 62% 56% at 0% 100%,var(--pr-atmosphere-two),transparent 70%),radial-gradient(ellipse 62% 56% at 100% 100%,var(--pr-atmosphere-one),transparent 70%)"
+              }
+            }
+          },
+          "still": {
+            "layers": {
+              "::backdrop": {
+                "--pr-atmosphere-image": "none"
+              }
+            }
+          }
         },
         "fidelity": {
           "lite": {
@@ -4565,9 +4774,12 @@
             },
             "layers": {
               "::backdrop": {
+                "--_b-glimmer": "none",
+                "--_b-reverie": "none",
+                "--_p-glimmer": "var(--pr-overlay-glimmer-accessible)",
+                "--_p-reverie": "var(--pr-overlay-reverie-accessible)",
                 "-webkit-backdrop-filter": "none",
-                "backdrop-filter": "none",
-                "background": "var(--pr-mirage-fallback-fill)"
+                "backdrop-filter": "none"
               }
             }
           },
@@ -4631,15 +4843,34 @@
         }
       },
       "tokens": [
+        "--pr-atmosphere-glow",
+        "--pr-atmosphere-image",
+        "--pr-atmosphere-one",
+        "--pr-atmosphere-two",
+        "--pr-canvas",
+        "--pr-frost-blur",
+        "--pr-frost-saturation",
+        "--pr-glass-brightness",
         "--pr-haze-feather",
         "--pr-haze-fill",
-        "--pr-mirage-blur",
-        "--pr-mirage-brightness",
-        "--pr-mirage-fallback-fill",
-        "--pr-mirage-fill",
-        "--pr-mirage-saturation",
         "--pr-outline",
+        "--pr-overlay-aura",
+        "--pr-overlay-aura-accessible",
+        "--pr-overlay-glimmer",
+        "--pr-overlay-glimmer-accessible",
+        "--pr-overlay-grain",
+        "--pr-overlay-is-aura",
+        "--pr-overlay-is-glimmer",
+        "--pr-overlay-is-oasis",
+        "--pr-overlay-is-reverie",
+        "--pr-overlay-is-sky",
+        "--pr-overlay-oasis",
+        "--pr-overlay-oasis-accessible",
+        "--pr-overlay-reverie",
+        "--pr-overlay-reverie-accessible",
         "--pr-radius",
+        "--pr-resin-blur",
+        "--pr-resin-saturation",
         "--pr-rim",
         "--pr-scrollbar-frost-thumb",
         "--pr-scrollbar-inset",

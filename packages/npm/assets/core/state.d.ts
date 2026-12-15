@@ -16,10 +16,20 @@ export function rangeProgress(value: number, min: number, max: number): number;
 
 export const INDICATOR_ORDER: readonly IndicatorKind[];
 
+export type Overlay = 'glimmer' | 'reverie' | 'oasis' | 'aura' | 'sky';
+
+export const OVERLAYS: readonly Overlay[];
+
+/** Which overlay applies; unknown options default to glimmer, and a Frost panel
+ *  never sits on Reverie (R-21). */
+export function overlayFor(overlay?: string, panel?: 'frost' | string): Overlay;
+
 declare const state: {
   resolveIndicator: typeof resolveIndicator;
   resolveFieldState: typeof resolveFieldState;
   rangeProgress: typeof rangeProgress;
   INDICATOR_ORDER: typeof INDICATOR_ORDER;
+  OVERLAYS: typeof OVERLAYS;
+  overlayFor: typeof overlayFor;
 };
 export default state;

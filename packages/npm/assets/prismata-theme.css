@@ -131,10 +131,6 @@
   --pr-scrollbar-resin-thumb: rgba(124, 79, 216, 0.8);
   --pr-scrollbar-track: rgba(111, 95, 160, 0.12);
   --pr-mirage-fill: rgba(17, 21, 37, 0.38);
-  --pr-mirage-blur: 28px;
-  --pr-mirage-saturation: 165%;
-  --pr-mirage-brightness: 88%;
-  --pr-mirage-fallback-fill: rgba(17, 21, 37, 0.64);
   --pr-label-fill: rgba(254, 254, 255, 0.55);
   --pr-acrylic-blur: 40px;
   --pr-glass-blur: 6px;
@@ -194,6 +190,25 @@
   --pr-haze-feather: 1.95px;
   --pr-haze-own-fill: rgba(214, 206, 248, 0.8);
   --pr-stone-fill: rgba(254, 254, 255, 0.55);
+  --pr-overlay-glimmer: linear-gradient(rgba(254, 254, 255, 0.2), rgba(254, 254, 255, 0.2)), rgba(17, 21, 37, 0.19);
+  --pr-overlay-glimmer-accessible: rgba(214, 213, 222, 0.88);
+  --pr-overlay-reverie: rgba(254, 254, 255, 0.45);
+  --pr-overlay-reverie-accessible: rgba(251, 250, 255, 0.88);
+  --pr-overlay-oasis: rgba(254, 254, 255, 0.68);
+  --pr-overlay-oasis-accessible: rgba(253, 252, 255, 0.88);
+  --pr-overlay-aura: rgba(254, 254, 255, 0.55);
+  --pr-overlay-aura-accessible: rgba(251, 250, 255, 0.88);
+  --pr-overlay-sky: var(--pr-atmosphere-image) #F8F6FF;
+  --pr-overlay-sky-accessible: var(--pr-atmosphere-image) #F8F6FF;
+  --pr-overlay-grain: initial;
+}
+:root:not([data-prismata-overlay]) {
+  --pr-overlay-name: glimmer;
+  --pr-overlay-is-glimmer: ;
+  --pr-overlay-is-reverie: initial;
+  --pr-overlay-is-oasis: initial;
+  --pr-overlay-is-aura: initial;
+  --pr-overlay-is-sky: initial;
 }
 :root[data-prismata-mode="light"] {
   color-scheme: light;
@@ -324,10 +339,6 @@
   --pr-scrollbar-resin-thumb: rgba(124, 79, 216, 0.8);
   --pr-scrollbar-track: rgba(111, 95, 160, 0.12);
   --pr-mirage-fill: rgba(17, 21, 37, 0.38);
-  --pr-mirage-blur: 28px;
-  --pr-mirage-saturation: 165%;
-  --pr-mirage-brightness: 88%;
-  --pr-mirage-fallback-fill: rgba(17, 21, 37, 0.64);
   --pr-label-fill: rgba(254, 254, 255, 0.55);
   --pr-acrylic-blur: 40px;
   --pr-glass-blur: 6px;
@@ -387,6 +398,17 @@
   --pr-haze-feather: 1.95px;
   --pr-haze-own-fill: rgba(214, 206, 248, 0.8);
   --pr-stone-fill: rgba(254, 254, 255, 0.55);
+  --pr-overlay-glimmer: linear-gradient(rgba(254, 254, 255, 0.2), rgba(254, 254, 255, 0.2)), rgba(17, 21, 37, 0.19);
+  --pr-overlay-glimmer-accessible: rgba(214, 213, 222, 0.88);
+  --pr-overlay-reverie: rgba(254, 254, 255, 0.45);
+  --pr-overlay-reverie-accessible: rgba(251, 250, 255, 0.88);
+  --pr-overlay-oasis: rgba(254, 254, 255, 0.68);
+  --pr-overlay-oasis-accessible: rgba(253, 252, 255, 0.88);
+  --pr-overlay-aura: rgba(254, 254, 255, 0.55);
+  --pr-overlay-aura-accessible: rgba(251, 250, 255, 0.88);
+  --pr-overlay-sky: var(--pr-atmosphere-image) #F8F6FF;
+  --pr-overlay-sky-accessible: var(--pr-atmosphere-image) #F8F6FF;
+  --pr-overlay-grain: initial;
 }
 :root[data-prismata-mode="dark"] {
   color-scheme: dark;
@@ -517,10 +539,6 @@
   --pr-scrollbar-resin-thumb: rgba(184, 165, 249, 0.8);
   --pr-scrollbar-track: rgba(155, 142, 200, 0.12);
   --pr-mirage-fill: rgba(17, 21, 37, 0.38);
-  --pr-mirage-blur: 28px;
-  --pr-mirage-saturation: 165%;
-  --pr-mirage-brightness: 88%;
-  --pr-mirage-fallback-fill: rgba(17, 21, 37, 0.64);
   --pr-label-fill: rgba(26, 22, 41, 0.6);
   --pr-acrylic-blur: 40px;
   --pr-glass-blur: 6px;
@@ -580,4 +598,15 @@
   --pr-haze-feather: 1.95px;
   --pr-haze-own-fill: rgba(50, 32, 90, 0.8);
   --pr-stone-fill: rgba(26, 22, 41, 0.6);
+  --pr-overlay-glimmer: linear-gradient(rgba(26, 22, 41, 0.2), rgba(26, 22, 41, 0.2)), rgba(17, 21, 37, 0.19);
+  --pr-overlay-glimmer-accessible: rgba(18, 15, 33, 0.88);
+  --pr-overlay-reverie: rgba(26, 22, 41, 0.45);
+  --pr-overlay-reverie-accessible: rgba(21, 17, 34, 0.88);
+  --pr-overlay-oasis: rgba(26, 22, 41, 0.68);
+  --pr-overlay-oasis-accessible: rgba(24, 20, 39, 0.88);
+  --pr-overlay-aura: rgba(26, 22, 41, 0.6);
+  --pr-overlay-aura-accessible: rgba(22, 18, 36, 0.88);
+  --pr-overlay-sky: var(--pr-atmosphere-image) #100C1D;
+  --pr-overlay-sky-accessible: var(--pr-atmosphere-image) #100C1D;
+  --pr-overlay-grain: initial;
 }

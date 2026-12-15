@@ -25,6 +25,7 @@ Use these settings as Prismata’s recommended starting point across products:
 | Font | `manrope` | None |
 | Reduced | `false` | None |
 | Reduce motion | `false` | None |
+| Overlay | `glimmer` | None |
 <!-- /generated:defaults -->
 
 The canonical tokens, generated theme and playground’s **Reset** action use these values. Saved user preferences remain customizable. Frost’s existing recipe adds 10 percentage points to its base tint, so the recommended 35% base produces a 45% surface fill. Resin remains fixed at 20% fill opacity; opaque accessibility fallbacks take precedence.
@@ -76,7 +77,7 @@ these are the values that technique uses.
 | **Resin** | 6px blur, 165% saturation | fixed 20% fill, both modes |
 | **Haze** | 80% content fill | 1.95px feather |
 | **Stone** | 55% light / 60% dark | 1.95px feather |
-| **Mirage** | 28px blur, 165% saturation, 88% brightness | #111525 at 38%; 64% without backdrop filtering |
+| **Mirage (overlays)** | Five options (Glimmer default, Reverie, Oasis, Aura, Sky) | #111525 at 38% (half dims Glimmer); 88% over canvas without blur |
 <!-- /generated:material-recipes -->
 
 ## Haze: integrated reading surfaces
