@@ -916,6 +916,7 @@
         if (r.type === 'attributes') {
           if (r.attributeName === 'open' && r.target instanceof Element && r.target.matches('dialog.pr-dialog')) {
             considerDialog(r.target);
+            consider(r.target);
             continue;
           }
           if (r.attributeName === 'data-prismata-overlay') { overlayChanged = true; continue; }
