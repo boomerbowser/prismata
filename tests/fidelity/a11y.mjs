@@ -35,10 +35,20 @@ async function render(file, tier, setting) {
   const cdp = await page.context().newCDPSession(page);
   await settings[setting](page, cdp);
   await page.goto(`${pathToFileURL(path.join(here, file)).href}?tier=${tier}`);
+  /* Hold every [data-force] element in its pseudo-class (states.html holds hover
+     and press), so the settings are tested on the states, not only at rest. */
+  await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
+  const { root: doc } = await cdp.send('DOM.getDocument', { depth: -1 });
+  const { nodeIds } = await cdp.send('DOM.querySelectorAll', { nodeId: doc.nodeId, selector: '[data-force]' });
+  for (const nodeId of nodeIds) {
+    const { attributes } = await cdp.send('DOM.getAttributes', { nodeId });
+    await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: attributes[attributes.indexOf('data-force') + 1].split(',') });
+  }
   await page.waitForTimeout(600);
-  /* Infinite animations (a loading ring, an indeterminate bar) are cancelled to
-     their first frame, so two loads compare the tier and not the moment. */
-  const png = (await page.screenshot({ animations: 'disabled' })).toString('base64');
+  /* On states.html the infinite animations (a loading ring, an indeterminate bar,
+     the skeleton's sweep) are cancelled to their first frame, so two loads compare
+     the tier and not the moment. The other pages have none. */
+  const png = (await page.screenshot(file === 'states.html' ? { animations: 'disabled' } : {})).toString('base64');
   await page.close();
   return png;
 }

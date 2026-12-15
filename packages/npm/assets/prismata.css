@@ -614,7 +614,8 @@ span.pr-field-shell:has([aria-invalid=true])::after {
 }
 span.pr-field-shell :is(input,select,textarea):focus-visible {
     outline: 0;
-    box-shadow: none;
+    /* The well stays a well while it is focused (9A); the ring is the shell's. */
+    box-shadow: var(--pr-shadow-dipped);
 }
 :is(.pr-resin,.pr-glass,.pr-resin-haze) :is(.pr-haze,.pr-surface,.pr-well,.pr-content-fill) {
     box-shadow: inset 0 1px 2px var(--pr-shadow-contact),inset 0 -1px 0 var(--pr-rim);
@@ -1165,39 +1166,69 @@ span.pr-field-shell::after {
  * This replaces the opaque primary fill a selected button had. The tint is
  * crisp, as Sketch draws it over the feathered pad.
  *
- * The exclusions are in :where(), so they add nothing to the specificity, which
- * ties with hover's and comes after it: a selected control does not bulge. A
+ * The recipes that take the coat off are excluded in :where(), adding nothing;
+ * the two :not() bring the specificity to hover's and press's, (0,4,1), and
+ * the rules come after them, so a selected control neither bulges nor travels
+ * further, and a held one stays held. A
  * dock, a navigation entry and a toggle set with a placed pill keep their own
  * selection, and a swatch takes no tint (16A). */
-:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,[data-swatch],.pr-swatch,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *)) {
+:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *)) {
     transform:translateY(var(--pr-button-pressed-offset,2px));
     box-shadow:var(--pr-button-pressed-shadow);
     background-image:none;
     --pr-state-image:none
 }
-:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,[data-swatch],.pr-swatch,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *))::after {
+:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *))::after {
     opacity:var(--pr-button-pressed-light-opacity,0.4);
     background-position:100% 0
 }
-:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,[data-swatch],.pr-swatch,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *))::before {
-    inset:calc(var(--pr-haze-inset) + var(--pr-button-pressed-pad-squeeze,1px));
+:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *))::before {
+    /* Sketch lays the tint at the pad's own inset, 8px, crisp, over the
+       squeezed and feathered pad; the tint covers that pad, so this draws the
+       tint and the Haze under it as one crisp layer at 8px. */
+    inset:var(--pr-haze-inset);
     background:linear-gradient(var(--pr-selected-tint),var(--pr-selected-tint)),var(--pr-haze-fill);
     --pr-pad-image:linear-gradient(var(--pr-selected-tint),var(--pr-selected-tint));
     filter:none
 }
-:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,[data-swatch],.pr-swatch,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *)) .pr-button-face::before {
+:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *)) .pr-button-face::before {
     opacity:0
 }
-/* A selected segment stays on the group's plane: the dip and the tint. */
-.pr-group > :is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,[data-swatch],.pr-swatch)) {
-    transform:none;
-    box-shadow:var(--pr-shadow-dipped)
+/* A tinted variant's label sat on its own colour; over the tint it takes the
+ * text, as the neutral label does. */
+.pr-button:is(.primary,.secondary):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]) {
+    color:var(--pr-text)
 }
-.pr-group > :is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,[data-swatch],.pr-swatch))::after {
+/* A selected segment stays on the plane (Sketch, segmentedCell): the dipped
+ * recipe's inner layers and the tint over them, 4px inside the segment with a
+ * pill's ends, and the label in on-primary-soft. */
+.pr-group > :is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)) {
+    transform:none;
+    box-shadow:none;
+    color:var(--pr-on-primary-soft)
+}
+.pr-group > :is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle))::after {
     opacity:var(--pr-button-default-light-opacity,1)
 }
-.pr-group > :is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,[data-swatch],.pr-swatch))::before {
-    inset:var(--pr-haze-inset)
+.pr-group > :is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle))::before {
+    inset:4px;
+    border-radius:999px;
+    background:transparent;
+    filter:none;
+    box-shadow:inset 0 0 0 99px var(--pr-selected-tint),var(--pr-shadow-dipped);
+    --pr-pad-image:none
+}
+/* A toggle set's moving pill (D-37) is that same patch: 4px inside the
+ * segment (a transparent 4px border, so its inner layers start there), the
+ * dip under the tint, and the selected label in on-primary-soft. The dock's
+ * pill keeps its own colour. */
+.pr-group > .pr-indicator.pill {
+    border:4px solid transparent;
+    background:transparent;
+    box-shadow:inset 0 0 0 99px var(--pr-selected-tint),var(--pr-shadow-dipped)
+}
+.pr-group:has(> .pr-indicator.pill[data-placed]) > :is([aria-pressed=true],[aria-selected=true],[aria-checked=true]) {
+    color:var(--pr-on-primary-soft)
 }
 /* 16A: a selected swatch dips (the dipped recipe's inner layers over its
  * colour) and takes a 2px primary ring 2px outside it; no tint. Sketch, swatchAt. */
@@ -1496,6 +1527,33 @@ html[data-motion=reduce] :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag
 }
 .pr-button-face::before {
     display:none
+}
+/* Forced colours drops gradients, so the states that are drawn with them say
+ * themselves in the user's own system colours instead (accessibility.md,
+ * forced colours): a selected control by the Highlight ring inside its edge,
+ * never a fill; the ring by a CanvasText arc; an indeterminate bar by a
+ * CanvasText track and a Highlight segment; skeleton shapes in GrayText. */
+:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(.pr-dock *) {
+    background:Canvas;
+    color:CanvasText;
+    outline:2px solid Highlight;
+    outline-offset:-3px
+}
+.pr-loading-ring {
+    background:none;
+    -webkit-mask:none;
+    mask:none;
+    border:2px solid CanvasText;
+    border-block-start-color:transparent
+}
+.pr-progress {
+    outline:1px solid CanvasText
+}
+.pr-progress::before {
+    background:Highlight
+}
+:is(.pr-skeleton,[data-prismata-skeleton]) .pr-skeleton-item {
+    background:GrayText
 }
 }
 :is(button[aria-pressed=true],button[aria-selected=true],button[aria-checked=true]) {

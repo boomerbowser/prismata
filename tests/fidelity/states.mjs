@@ -3,6 +3,8 @@
  *   node tests/fidelity/states.mjs            every check, every palette and mode
  *   STATES_OUT=/some/dir node tests/fidelity/states.mjs
  *                                             also writes a 2x picture per palette and mode
+ *   STATES_PICTURES=1 node tests/fidelity/states.mjs
+ *                                             rewrites the two pictures kept here
  *
  * Renders states.html in Chromium (Metal ANGLE, device scale 2) with hover and
  * press held through CDP, and checks what a string contract cannot: geometry,
@@ -60,6 +62,19 @@ async function render(query, { context = {}, media, shot } = {}) {
 
 /* Runs in the page. */
 function measure() {
+  /* The label's contrast over what lies under it on a selected control: the
+     tint over the Haze pad over the canvas, composited as the page draws them. */
+  const parse = (c) => { const n = c.match(/[\d.]+/g).map(Number); return { r: n[0], g: n[1], b: n[2], a: n.length > 3 ? n[3] : 1 }; };
+  const over = (top, under) => ({ r: top.r * top.a + under.r * (1 - top.a), g: top.g * top.a + under.g * (1 - top.a), b: top.b * top.a + under.b * (1 - top.a), a: 1 });
+  const lum = ({ r, g, b }) => [r, g, b].map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const colourOf = (expr) => { const i = document.createElement('i'); i.style.color = expr; document.body.append(i); const c = getComputedStyle(i).color; i.remove(); return parse(c); };
+  function labelContrast(el) {
+    if (!el.matches('[aria-pressed=true]')) return 99;
+    const ground = over(colourOf('var(--pr-selected-tint)'), over(colourOf('var(--pr-haze-fill)'), colourOf('var(--pr-canvas)')));
+    const ink = parse(getComputedStyle(el).color);
+    const [a, b] = [lum(ink), lum(ground)].sort((x, y) => y - x);
+    return (a + 0.05) / (b + 0.05);
+  }
   const px = (v) => parseFloat(v) || 0;
   const rect = (el) => { const b = el.getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height }; };
   const style = (el, pseudo) => getComputedStyle(el, pseudo);
@@ -69,7 +84,7 @@ function measure() {
   for (const n of ['--pr-haze-inset', '--pr-loading-ring-slot', '--pr-loading-ring-still-rotation', '--pr-state-quiet-opacity']) tok[n] = tokens.getPropertyValue(n).trim();
   /* A token's colour as computed styles print it. */
   const probe = document.createElement('i'); document.body.append(probe);
-  for (const n of ['--pr-selected-tint', '--pr-surface', '--pr-skeleton-bone']) { probe.style.color = `var(${n})`; tok[`${n}-computed`] = getComputedStyle(probe).color; }
+  for (const n of ['--pr-selected-tint', '--pr-surface', '--pr-skeleton-bone', '--pr-text', '--pr-on-primary-soft']) { probe.style.color = `var(${n})`; tok[`${n}-computed`] = getComputedStyle(probe).color; }
   probe.remove();
   res.tok = tok;
   res.el = {};
@@ -77,9 +92,9 @@ function measure() {
     if (el.children.length > 3 && !el.matches('.pr-group')) continue;
     const cs = style(el), before = style(el, '::before'), after = style(el, '::after');
     const o = {
-      rect: rect(el), animationName: cs.animationName, bgPosX: px(cs.backgroundPositionX), bgSizeX: px(cs.backgroundSize), transform: cs.transform, boxShadow: cs.boxShadow, backgroundImage: cs.backgroundImage, backgroundColor: cs.backgroundColor, opacity: cs.opacity, outline: cs.outlineWidth,
+      rect: rect(el), color: cs.color, labelContrast: labelContrast(el), animationName: cs.animationName, bgPosX: px(cs.backgroundPositionX), bgSizeX: px(cs.backgroundSize), transform: cs.transform, boxShadow: cs.boxShadow, backgroundImage: cs.backgroundImage, backgroundColor: cs.backgroundColor, opacity: cs.opacity, outline: cs.outlineWidth,
       position: cs.position, transitionDuration: cs.transitionDuration, transitionDelay: cs.transitionDelay,
-      before: { inset: before.inset, top: px(before.top), left: px(before.left), boxShadow: before.boxShadow, backgroundImage: before.backgroundImage, width: px(before.width), animationName: before.animationName, transform: before.transform },
+      before: { content: before.content, inset: before.inset, top: px(before.top), left: px(before.left), boxShadow: before.boxShadow, backgroundImage: before.backgroundImage, width: px(before.width), animationName: before.animationName, transform: before.transform },
       after: { opacity: after.opacity, backgroundPosition: after.backgroundPosition, boxShadow: after.boxShadow, backgroundColor: after.backgroundColor, backgroundImage: after.backgroundImage },
       kids: [...el.children].map((k) => ({ cls: typeof k.className === 'string' ? k.className : '', rect: rect(k), opacity: style(k).opacity, animationName: style(k).animationName, transform: style(k).transform })),
     };
@@ -162,6 +177,28 @@ function checkButtons(where, { m }, P) {
 function checkSelectedAndLeftovers(where, { m }, mode) {
   const E = m.el, tint = m.tok['--pr-selected-tint-computed'];
   /* The selected face: the pressed shell and the tint over the pad. */
+  /* Selected ties with hover and press and comes after them: a hovered selected
+     control is drawn as a resting selected one (it neither bulges nor lifts). */
+  for (const k of ['transform', 'boxShadow']) if (E['btn-on-hover'][k] !== E['btn-on'][k]) fail(where, `a hovered selected button changes its ${k}`);
+  /* full's pointer light comes on under the pointer, as it does on every lit
+     control; what must not appear is hover's convex shell. */
+  if (/linear-gradient/.test(E['btn-on-hover'].backgroundImage)) fail(where, 'a hovered selected button takes the convex shell');
+  if (!/ full$/.test(where) && E['btn-on-hover'].backgroundImage !== E['btn-on'].backgroundImage) fail(where, 'a hovered selected button changes its image');
+  if (E['btn-on-hover'].dome.opacity !== '0') fail(where, 'a hovered selected button shows the face');
+  /* Sketch lays the tint crisp at the pad's own 8px inset. */
+  for (const id of ['chip-on', 'btn-on']) if (E[id].before.inset !== m.tok['--pr-haze-inset']) fail(where, `${id}'s tint is at ${E[id].before.inset}, not the pad's ${m.tok['--pr-haze-inset']}`);
+  /* A tinted variant's label takes the text over the tint, and reads. */
+  if (E['btn-primary-on'].color !== m.tok['--pr-text-computed']) fail(where, `a selected primary label is ${E['btn-primary-on'].color}, not the text`);
+  if (E['btn-primary-on'].labelContrast < 4.5) fail(where, `a selected primary label is ${E['btn-primary-on'].labelContrast.toFixed(2)}:1 over its tint`);
+  if (E['btn-on'].labelContrast < 4.5) fail(where, `a selected label is ${E['btn-on'].labelContrast.toFixed(2)}:1 over its tint`);
+  /* A selected segment (segmentedCell): the patch 4px in, tint over dip, on-primary-soft label. */
+  const seg = E['g-1'];
+  if (seg.before.inset !== '4px' || !seg.before.boxShadow.startsWith(`${tint} 0px 0px 0px 99px inset`)) fail(where, `a selected segment's patch is ${seg.before.inset}, ${seg.before.boxShadow.slice(0, 50)}`);
+  if (seg.color !== m.tok['--pr-on-primary-soft-computed']) fail(where, `a selected segment's label is ${seg.color}`);
+  /* A focused field keeps its well (9A). */
+  if (!E['field-focus-input'].boxShadow.includes('inset')) fail(where, 'a focused field loses its dipped well');
+  /* A switch keeps its own drawing: no choice-box well. */
+  for (const id of ['switch', 'switch-on']) if (E[id].before.content !== 'none' && E[id].before.content !== 'normal') fail(where, `${id} takes the choice box's well (${E[id].before.content})`);
   for (const id of ['chip-on', 'btn-on']) {
     if (ty(E[id].transform) !== 2) fail(where, `${id} is not dipped 2px (${E[id].transform})`);
     if (E[id].boxShadow !== E['b-pressed-bare'].boxShadow) fail(where, `${id} does not take the pressed shadow`);
@@ -170,7 +207,7 @@ function checkSelectedAndLeftovers(where, { m }, mode) {
   if (E['chip'].before.backgroundImage.includes(tint)) fail(where, 'an unselected chip is tinted');
   /* A selected segment stays on the plane, dipped and tinted. */
   if (ty(E['g-1'].transform) !== 0 || outer(E['g-1'].boxShadow).length) fail(where, 'a selected segment leaves the plane');
-  if (!E['g-1'].before.backgroundImage.includes(tint)) fail(where, 'a selected segment is not tinted');
+
   /* 16A: a swatch dips and is ringed, and takes no tint. */
   const sw = E['swatch'];
   if (sw.outline !== '2px') fail(where, `the selected swatch's ring is ${sw.outline}`);
@@ -251,7 +288,9 @@ let renders = 0;
 for (const palette of PALETTES) {
   for (const mode of MODES) {
     const where = `${palette} ${mode}`;
-    const shot = out ? path.join(out, `states-${palette}-${mode}.png`) : palette === 'prism' ? path.join(here, `states-${mode}.png`) : undefined;
+    /* The kept pictures are rewritten only on request (STATES_PICTURES=1), since
+       the ring and the sweep make every run's frame a little different. */
+    const shot = out ? path.join(out, `states-${palette}-${mode}.png`) : palette === 'prism' && process.env.STATES_PICTURES ? path.join(here, `states-${mode}.png`) : undefined;
     const r = await render(`palette=${palette}&mode=${mode}`, { shot });
     renders++;
     for (const e of r.errors) fail(where, `page error: ${e}`);
