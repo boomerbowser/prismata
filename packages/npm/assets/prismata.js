@@ -43,6 +43,144 @@
     if(typeof source.reduceMotion==='boolean')state.reduceMotion=source.reduceMotion;
     return state;
   }
+  /* ---- Stage 3: the states of a control, resolved from the record's neutral recipes ----
+     `data.control` carries no colour, only roles, offsets and scales (baseline/record/values.json,
+     from seed.json). This turns them into the custom properties a palette, a mode and the
+     elevation setting draw. Nothing here names a palette's colour. */
+
+  /* Chroma of an sRGB hex colour in OKLCH (Ottosson), inline so this file stays a standalone
+     browser script. The neutral rule of P-41 A reads the light primary's chroma with it. */
+  function chromaOf(hex){
+    const [r,g,b]=rgb(hex).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+    const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),n=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+    return Math.hypot(1.9779984951*l-2.4285922050*m+.4505937099*n,.0259040371*l+.7827717662*m-.8086757660*n);
+  }
+  /* `[r,g,b]` and alpha of a resolved colour: a hex, or an `rgb()`/`rgba()` with or without spaces. */
+  function parseColour(css){
+    if(css[0]==='#')return {rgb:rgb(css),alpha:1};
+    const n=css.slice(css.indexOf('(')+1,-1).split(',').map(Number);
+    return {rgb:n.slice(0,3),alpha:n.length>3?n[3]:1};
+  }
+  /* A colour moved toward a target in encoded sRGB (B-6), rounded per channel as the record's
+     own mix is. */
+  const mixRgb=(base,target,amount)=>base.map((v,i)=>Math.round(v+(target[i]-v)*amount));
+  const fmt=n=>Number(n.toFixed(4));
+  const rgbaOf=(c,alpha)=>`rgba(${c[0]}, ${c[1]}, ${c[2]}, ${fmt(alpha)})`;
+  const px=n=>n===0?'0':fmt(n)+'px';
+  function stateTokens(s,mode,p,tokens,e,layerInk){
+    const dark=mode==='dark',ctl=data.control,ruled=ctl.darkProposals.ruled,out={};
+    const eDefault=data.default.elevation/100;
+    const roleRgb=role=>parseColour(tokens['--pr-'+role]).rgb;
+    const roleColour=role=>parseColour(tokens['--pr-'+role]);
+    /* A palette role, optionally moved toward black, white or another role: the record's "ink". */
+    const inkOf=ink=>{
+      const base=roleRgb(ink.role);
+      if(!ink.toward)return base;
+      return mixRgb(base,ink.toward==='black'?[0,0,0]:ink.toward==='white'?[255,255,255]:roleRgb(ink.toward),ink.amount);
+    };
+    const forMode=v=>v&&typeof v==='object'&&!Array.isArray(v)&&('light' in v||'dark' in v)?v[mode]:v;
+    const scaleOf=v=>v==null?1:forMode(v);
+    /* R-44 1A (P-41 A): Graphite and Fog, and any generated palette whose light primary has
+       OKLCH chroma at or below the rule's limit, draw dark hover and pressed at 1.6 times. */
+    const q9=ruled.q9;
+    const entry=typeof s.palette==='object'?s.palette:data.palettes[s.palette];
+    const neutral=dark&&(typeof s.palette==='string'?q9.palettes.includes(s.palette):chromaOf(entry.modes.light.primary)<=ctl.darkProposals.q9.neutralRule.chromaMax);
+    const boost=(layers,state)=>neutral&&(state==='face'||q9.buttonStates.includes(state))?layers.map(l=>({...l,alpha:Math.min(1,l.alpha*q9.boost)})):layers;
+    /* One state's shadows, as the record's stateElevation(): the base elevation's layers, the
+       outer ones scaled with the elevation setting and the inner ones fixed, then the layers
+       the state adds. An added outer layer is written at the default elevation, so it scales
+       by the setting relative to that. */
+    const layersOf=spec=>{
+      const base=data.elevation[spec.base][mode].map(l=>({inner:!!l.inner,x:l.x||0,y:l.y,blur:l.blur,...(c=>({rgb:c.rgb,alpha:c.alpha}))(parseColour(layerInk(l.ink)))}));
+      const list=[];
+      for(const inner of [false,true]){
+        const rule=(inner?spec.inner:spec.outer)||{};
+        base.filter(l=>l.inner===inner).forEach((l,i)=>{
+          if(rule.keep&&!rule.keep.includes(i))return;
+          const alpha=Math.min(1,l.alpha*scaleOf(rule.alphaScale));
+          list.push(inner?{...l,alpha}:{inner,x:l.x*e,y:l.y*e*(rule.yScale||1),blur:l.blur*e*(rule.blurScale||1),rgb:l.rgb,alpha});
+        });
+      }
+      for(const l of (forMode(spec.add)||[])){
+        const k=l.inner?1:e/eDefault;
+        list.push({inner:!!l.inner,x:l.x*k,y:l.y*k,blur:l.blur*k,rgb:inkOf(l),alpha:forMode(l.alpha)});
+      }
+      return list;
+    };
+    const layerCss=l=>`${l.inner?'inset ':''}${px(l.x)} ${px(l.y)} ${px(l.blur)} ${rgbaOf(l.rgb,l.alpha)}`;
+    /* CSS animates two box-shadow lists layer by layer. The four states are put on one list of
+       slots, a slot being a geometry (inset, x, y, blur); a state with no layer for a slot gets
+       a transparent twin of another state's. Each list keeps its own painting order. */
+    const geometry=l=>[l.inner?1:0,fmt(l.x),fmt(l.y),fmt(l.blur)].join('|');
+    const align=lists=>{
+      const slots=[];
+      for(const list of lists){
+        const seen={};let at=-1;
+        for(const l of list){
+          const id=geometry(l)+'#'+(seen[geometry(l)]=(seen[geometry(l)]||0)+1);
+          let i=slots.findIndex(x=>x.id===id);
+          if(i<0){slots.splice(at+1,0,{id,twin:{...l,alpha:0}});i=at+1;}
+          at=Math.max(at,i);
+        }
+      }
+      return lists.map(list=>{
+        const seen={},byId=new Map();
+        for(const l of list)byId.set(geometry(l)+'#'+(seen[geometry(l)]=(seen[geometry(l)]||0)+1),l);
+        return slots.map(x=>byId.get(x.id)||x.twin);
+      });
+    };
+    const K=ctl.states;
+    const states=['default','hover','pressed','loading'];
+    const specs={default:{base:'float'},hover:K.hover.elevation,pressed:K.pressed.elevation,loading:K.loading.elevation};
+    const aligned=align(states.map(st=>boost(layersOf(specs[st]),st)));
+    states.forEach((st,k)=>{
+      const S=K[st]||{};
+      out[`--pr-button-${st}-shadow`]=aligned[k].map(layerCss).join(', ');
+      out[`--pr-button-${st}-offset`]=`${fmt(S.translateY||0)}px`;
+      out[`--pr-button-${st}-light-opacity`]=String(S.lightOpacity==null?1:S.lightOpacity);
+    });
+    out['--pr-button-pressed-pad-squeeze']=`${K.pressed.padSqueeze}px`;
+    /* Hover's convex shell, and the bulge across the pad (the face), whose edges are inner layers. */
+    const stopCss=(st,at)=>`${rgbaOf(inkOf(st),forMode(st.alpha))} ${fmt(at*100)}%`;
+    const convex=forMode(K.hover.convex);
+    out['--pr-button-hover-convex']=`linear-gradient(${K.hover.convex.angle}deg, ${stopCss(convex.from,0)}, ${stopCss(convex.to,1)})`;
+    const face=K.hover.face[mode];
+    out['--pr-button-hover-face']=`linear-gradient(${K.hover.face.angle}deg, ${face.stops.map(st=>stopCss(st,st.at)).join(', ')})`;
+    out['--pr-button-hover-face-shadow']=boost(face.inner.map(l=>({inner:true,x:l.x,y:l.y,blur:l.blur,rgb:inkOf(l),alpha:l.alpha})),'face').map(layerCss).join(', ');
+    /* R-44 2A, 3A and 4A. */
+    out['--pr-quiet-dark-wash']=dark?rgbaOf(ruled.q10.lift.rgb,ruled.q10.lift.alpha):'transparent';
+    out['--pr-button-danger-hover-rim']=dark?tokens['--pr-'+ruled.q14.rim]:'initial';
+    const lit=dark?inkOf(ruled.q11.lit):[255,255,255];
+    out['--pr-resin-inner-light']=`rgb(${lit.join(', ')})`;
+    /* The selected face's tint (R-31, R-39). */
+    out['--pr-selected-tint']=rgbaOf(roleRgb(ctl.selectedTint.role),ctl.selectedTint.alpha[mode]);
+    /* The skeleton: its bone (R-44 5A) and the band that crosses the group (R-8). */
+    const bone=ctl.skeleton.bone[mode];
+    out['--pr-skeleton-bone']=bone.toward?`rgb(${inkOf(bone).join(', ')})`:tokens['--pr-'+bone.role];
+    const glint=ctl.skeleton.glint[mode].stops;
+    out['--pr-skeleton-glint']=`linear-gradient(90deg, ${glint.map(([at,role,a])=>`${rgbaOf(roleRgb(role),a)} ${fmt(at*100)}%`).join(', ')})`;
+    out['--pr-skeleton-glint-width']=fmt(ctl.skeleton.glint.width*100)+'%';
+    /* The loading ring (R-6, R-12): the prismatic comet on an edge track, or on a tinted pad
+       a comet of the label's ink on a track of it. */
+    const P=K.loading.progress;
+    const comet=rgbOf=>`conic-gradient(${P.arc.map(([at,role,a])=>`${rgbaOf(rgbOf(role),a)} ${fmt(at*100)}%`).join(', ')})`;
+    out['--pr-loading-ring-arc-ink']=comet(roleRgb);
+    const track=roleColour(P.track.role);
+    out['--pr-loading-ring-track-ink']=rgbaOf(track.rgb,track.alpha);
+    for(const [variant,ink] of Object.entries(P.inkOn)){
+      out[`--pr-loading-ring-${variant}-arc-ink`]=comet(()=>roleRgb(ink));
+      out[`--pr-loading-ring-${variant}-track-ink`]=rgbaOf(roleRgb(ink),P.inkTrackAlpha);
+    }
+    out['--pr-loading-ring-tinted-track']=out['--pr-loading-ring-primary-track-ink'];
+    out['--pr-loading-ring-size']=P.size+'px';out['--pr-loading-ring-stroke']=P.stroke+'px';out['--pr-loading-ring-gap']=P.gap+'px';
+    out['--pr-loading-ring-slot']=(P.size+P.gap)+'px';
+    out['--pr-loading-ring-still-rotation']=P.frames[0]+'deg';
+    /* An indeterminate bar held still (R-13): 40% of its track, centred. */
+    const still=data.component.progressBar.stillSegment;
+    out['--pr-progress-still-width']=fmt(still.width*100)+'%';
+    out['--pr-progress-still-left']=fmt((still.centre-still.width/2)*100)+'%';
+    return out;
+  }
   function resolve(value={},mode='light'){
     const s=normalize(value);mode=mode==='dark'?'dark':'light';const p=(typeof s.palette==='object'?s.palette:data.palettes[s.palette]).modes[mode];const e=s.elevation/100;const tint=s.translucency/100;const dark=mode==='dark';
     const ms=duration=>(s.reduceMotion?0:Math.round(Math.min(data.motion.maxDuration,duration/s.motionSpeed)*100)/100)+'ms';
@@ -321,6 +459,7 @@
       tokens['--pr-overlay-'+name+'-accessible']=accessibleOverlays[name];
     }
     tokens['--pr-overlay-grain']=s.reduced?'none':'initial';
+    Object.assign(tokens,stateTokens(s,mode,p,tokens,e,layerInk));
     return tokens;
   }
   function exportCSS(value={}){

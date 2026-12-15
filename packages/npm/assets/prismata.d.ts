@@ -31,11 +31,69 @@ export interface PrismataDeprecatedTokenMap {
   '--pr-mirage-fill': string;
 }
 
+/** The custom properties of a control's states (Stage 3: states and neumorphism), resolved from the record's neutral recipes for a palette, a mode and the elevation setting (60 to 150). */
+export interface PrismataStateTokenMap {
+  /** A box-shadow list for each of the four states. The lists share one geometry per index (inset, x, y, blur): a layer a state does not draw is a transparent twin of another state's, so a CSS `box-shadow` transition never pops a layer. Outer layers scale with `elevation`; inner layers are fixed. In dark Graphite, Fog and a generated palette whose light primary has OKLCH chroma of 0.03 or less, hover and pressed carry the R-44 1A boost (1.6 times the alpha, at most 1). */
+  '--pr-button-default-shadow': string;
+  '--pr-button-default-offset': string;
+  '--pr-button-default-light-opacity': string;
+  '--pr-button-hover-shadow': string;
+  '--pr-button-hover-offset': string;
+  '--pr-button-hover-light-opacity': string;
+  /** Hover's convex shell: a vertical gradient, lit top and shaded bottom. */
+  '--pr-button-hover-convex': string;
+  /** Hover's bulge above the pad and under the label (`.pr-button-face`): a gradient, and its inner edges. */
+  '--pr-button-hover-face': string;
+  '--pr-button-hover-face-shadow': string;
+  '--pr-button-pressed-shadow': string;
+  '--pr-button-pressed-offset': string;
+  '--pr-button-pressed-light-opacity': string;
+  /** How far the pad's inset grows when pressed. */
+  '--pr-button-pressed-pad-squeeze': string;
+  '--pr-button-loading-shadow': string;
+  '--pr-button-loading-offset': string;
+  '--pr-button-loading-light-opacity': string;
+  /** R-44 3A: the red boundary a danger button keeps on hover in dark; `initial` (guaranteed-invalid) in light, where nothing changes. */
+  '--pr-button-danger-hover-rim': string;
+  /** R-44 4A: the colour of Resin's two inner lights. White in light; the palette's decorative colour 25% toward white in dark. */
+  '--pr-resin-inner-light': string;
+  /** R-44 2A: a 7% white wash over quiet and danger faces in dark; `transparent` in light. */
+  '--pr-quiet-dark-wash': string;
+  /** R-31, R-39: the primary-soft tint of a selected face, 85% in light and 100% in dark. */
+  '--pr-selected-tint': string;
+  /** The skeleton's bone: surface-alt, and in dark (R-44 5A) 12% toward the text colour. */
+  '--pr-skeleton-bone': string;
+  /** The skeleton's glint, one band across the whole group: a 90deg gradient of five stops. */
+  '--pr-skeleton-glint': string;
+  /** The band's width as a share of the group. */
+  '--pr-skeleton-glint-width': string;
+  /** The loading ring's comet on an edge track (a conic gradient, and the track's colour). */
+  '--pr-loading-ring-arc-ink': string;
+  '--pr-loading-ring-track-ink': string;
+  /** On primary and secondary pads the ring takes the label's ink: a comet of it on a track of it at 28%. */
+  '--pr-loading-ring-primary-arc-ink': string;
+  '--pr-loading-ring-primary-track-ink': string;
+  '--pr-loading-ring-secondary-arc-ink': string;
+  '--pr-loading-ring-secondary-track-ink': string;
+  /** The tinted-pad track (on-primary at 28%); the same as `--pr-loading-ring-primary-track-ink`. */
+  '--pr-loading-ring-tinted-track': string;
+  '--pr-loading-ring-size': string;
+  '--pr-loading-ring-stroke': string;
+  '--pr-loading-ring-gap': string;
+  /** The room a ring opens before the label: its size and its gap. */
+  '--pr-loading-ring-slot': string;
+  /** R-12: the rotation a ring holds still at under reduced motion. */
+  '--pr-loading-ring-still-rotation': string;
+  /** R-13: an indeterminate bar held still is this wide, from this far along, centred. */
+  '--pr-progress-still-width': string;
+  '--pr-progress-still-left': string;
+}
+
 /** Every `--pr-*` custom property for a configuration in a mode. */
 export function resolve(
   value?: PrismataConfiguration,
   mode?: 'light' | 'dark',
-): Record<string, string> & PrismataDeprecatedTokenMap;
+): Record<string, string> & PrismataDeprecatedTokenMap & PrismataStateTokenMap;
 
 export function contrast(a: string, b: string): number;
 export function exportCSS(value?: PrismataConfiguration): string;
