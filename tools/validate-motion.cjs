@@ -115,5 +115,9 @@ for(const name of ['motion','gsap']){
    website, from this library's recipes, and are checked in prismata-preview
    where they are produced. This library guarantees the recipe data and the
    versions it declares, which is everything above. */
-const result={recipes:ids.size,categories:new Set(data.recipes.map(r=>r.category)).size,engines:pkg.dependencies,staticContracts:'passed'};
+/* T-1 to T-5 (R-45), against the published bounds; any finding fails the build (P-45 A). */
+const {checkTimingRules}=require('./motion-rules.cjs');
+const timing=checkTimingRules(data.recipes,JSON.parse(fs.readFileSync('packages/npm/tokens/prismata.json','utf8')).motion.timingRules);
+assert.deepEqual(timing.map(f=>f.message),[],'the motion recipes break the timing rules');
+const result={recipes:ids.size,timingRules:'T-1 to T-5 passed',categories:new Set(data.recipes.map(r=>r.category)).size,engines:pkg.dependencies,staticContracts:'passed'};
 fs.writeFileSync('validation/motion-static-checks.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

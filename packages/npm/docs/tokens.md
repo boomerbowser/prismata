@@ -694,7 +694,7 @@ Raw values. A component never references a primitive directly: a primitive is wh
 
 What a value means: the surface a card sits on, the duration a control settles over. Components consume this tier and nothing below it.
 
-140 tokens.
+143 tokens.
 
 ### Semantic · material
 
@@ -786,6 +786,9 @@ What a value means: the surface a card sits on, the duration a control settles o
 | `semantic.motion.timingRules.T-3.floor` | number | `0.04` | None |
 | `semantic.motion.timingRules.T-3.pressFloor` | number | `0.08` | None |
 | `semantic.motion.timingRules.T-3.ceiling` | number | `0.12` | None |
+| `semantic.motion.timingRules.T-3.deeperIn322.switch-on` | number | `0.2383` | None |
+| `semantic.motion.timingRules.T-3.deeperIn322.switch-off` | number | `0.2383` | None |
+| `semantic.motion.timingRules.T-3.deeperIn322.resin-confluence` | number | `0.4647` | None |
 | `semantic.motion.timingRules.T-4.from` | number | `0.6666666666666666` | None |
 | `semantic.motion.timingRules.T-4.to` | number | `1` | None |
 
