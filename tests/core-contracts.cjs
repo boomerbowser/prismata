@@ -421,7 +421,9 @@ function rulesReaching(css, prop) {
        reading pad, and `border-radius: inherit` there is how the pad follows
        the control's radius. */
     if (/::(before|after|placeholder|selection|marker|backdrop)/.test(selector)) continue;
-    const reaches = /pr-button/.test(selector) || /(?<![\w.#-])button(?![\w-])/.test(selector);
+    /* `.pr-button-face` is the span inside a button, not the button: the class
+       name has to end where `pr-button` does. */
+    const reaches = /pr-button(?![\w-])/.test(selector) || /(?<![\w.#-])button(?![\w-])/.test(selector);
     if (!reaches) continue;
     const decl = new RegExp(`(?:^|;)\\s*${prop}\\s*:([^;]*)`).exec(match[2]);
     if (decl) out.push({ selector, value: decl[1].trim().split(/\s+/)[0] });
