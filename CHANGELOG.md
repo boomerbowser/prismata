@@ -38,6 +38,7 @@ spacing remain to come.
 - **3.x dialogs**: `.pr-dialog` is now a Resin frame (34px radius, 16px padding, `--pr-dialog-rim`, float shadow). Move headings and scrolling `.pr-dialog-body` into `.pr-dialog-reading` (Haze, 18px radius), leaving actions on Resin 16px below. Legacy dialogs without `.pr-dialog-reading` receive an automatic 16px-inset Haze pad (`::after`) so existing markup remains readable.
 - **`.pr-haze.raised`**: now reads `--pr-shadow-raised` (with R-38 palette lights in dark mode) rather than borrowing `--pr-shadow-float`.
 - **`data-pr-lens`**: replaced by `data-pr-bend` (and `data-pr-overlay-bend` on open modal dialogs).
+- **Panel `::before` backdrop isolation**: moving `backdrop-filter` onto `::before` on `.pr-frost`, `.pr-resin`, `.pr-dock`, and `.pr-table-scroll` means `position: fixed` descendants inside those panels now position against the viewport rather than the panel.
 
 ### Changed
 

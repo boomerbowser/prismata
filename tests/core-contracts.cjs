@@ -1468,6 +1468,8 @@ check('fidelity: bend SVG filter stages, accessibility guards, and full-without-
   const opaqueIdx = sheet.indexOf('[data-effects=opaque] [data-pr-bend][data-pr-bend]');
   const rtIdx = sheet.indexOf('@media (prefers-reduced-transparency:reduce)', bendIdx);
   const fcIdx = sheet.indexOf('@media (forced-colors:active)', bendIdx);
+  assert.ok(!sheet.includes('[data-pr-bend][data-pr-bend]:is('), '[data-pr-bend] rules must use :where() so live a11y/lite overrides win on specificity');
+  assert.ok(sheet.includes(':where(.pr-overlay,.pr-mirage)[data-pr-bend][data-pr-bend]::before'), 'overlay [data-pr-bend] rule must wrap overlay selector in :where()');
   assert.ok(bendIdx > 0 && ovBendIdx > bendIdx && opaqueIdx > ovBendIdx && rtIdx > opaqueIdx && fcIdx > rtIdx, 'a11y overrides must follow [data-pr-bend] and overlay bend rules');
   assert.ok(/setProperty\('--pr-overlay-bend',\s*val\)/.test(source) || /setProperty\('--pr-overlay-bend'/.test(source), 'dialog backdrop bend must set --pr-overlay-bend');
 
