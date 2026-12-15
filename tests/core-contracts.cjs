@@ -1873,6 +1873,20 @@ check('Task 14: overlay code names match deprecated mirage aliases', () => {
   assert.ok(/@deprecated[\s\S]*--pr-mirage-fill/.test(prismataDts), 'prismata.d.ts must mark --pr-mirage-fill @deprecated');
 });
 
+/* Task 4: the portable state artifact is an export, and the family lookup is part of the headless core. */
+check('the state families and their lookup are exported by core/state, and ./states ships the artifact', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'packages/npm/package.json'), 'utf8'));
+  assert.equal(pkg.exports['./states'], './tokens/states.json');
+  assert.equal(state.STATE_FAMILIES.length, 10);
+  assert.equal(typeof state.stateFamilyFor, 'function');
+  const dts = fs.readFileSync(path.join(__dirname, '..', 'packages/npm/assets/core/state.d.ts'), 'utf8');
+  for (const name of ['STATE_FAMILIES', 'STATE_NAME_DEFAULTS', 'COMPONENT_STATE_OVERRIDES', 'stateFamilyFor']) {
+    assert.ok(dts.includes(name), `${name} is typed`);
+  }
+});
+
 /* -------------------------------------------------------------- report */
 
 const failures = results.filter((r) => r.status === 'fail');

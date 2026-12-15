@@ -29,6 +29,8 @@ run('tools/build-catalogue.cjs');
    validated and the stylesheet, and write them as token references for the
    platform libraries. */
 run('tools/build-surface-recipes.cjs');
+/* The portable state data: families, per-component state map, neutral recipes and resolved layers. */
+run('tools/build-states.cjs');
 
 /* The browser reads the tokens as a script rather than fetching JSON, so the
    flat file is wrapped. It is generated rather than committed by hand because

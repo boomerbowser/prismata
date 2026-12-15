@@ -226,3 +226,113 @@ test('prismata.js stays a standalone browser script and every state token is doc
   assert.ok(names.length >= 30, `${names.length} state tokens`);
   for (const name of names) assert.ok(dts.includes(`'${name}'`), `${name} is in prismata.d.ts`);
 });
+
+/* Task 4 (P-38 A, P-40 A): the portable state artifact and the 1,008-state family lookup. */
+const stateCore = createRequire(import.meta.url)('../packages/npm/assets/core/state.js');
+const FAMILIES = ['rest', 'convex', 'dipped', 'held', 'quiet', 'signal', 'focus', 'lift', 'content', 'raised'];
+
+test('STATE_FAMILIES lists the ten families, in the record\'s order', () => {
+  assert.deepEqual([...stateCore.STATE_FAMILIES], FAMILIES);
+  assert.deepEqual(Object.keys(seed.stateFamilies.families), FAMILIES);
+});
+
+test('stateFamilyFor reproduces every (component, state) pair of the record (1,008 catalogue states plus the 4 added ones)', () => {
+  let n = 0;
+  const wrong = [];
+  for (const c of seed.stateMap) {
+    for (const [name, family] of Object.entries(c.states)) {
+      n += 1;
+      const got = stateCore.stateFamilyFor(c.id, name);
+      if (got !== family) wrong.push(`${c.id}.${name}: ${got} != ${family}`);
+    }
+  }
+  assert.equal(n, seed.catalogueCounts.states + seed.catalogueCounts.addedStates);
+  assert.equal(n, 1012);
+  assert.deepEqual(wrong, []);
+});
+
+test('component overrides win over the name defaults', () => {
+  const f = stateCore.stateFamilyFor;
+  assert.equal(f('tour', 'active'), 'rest');
+  assert.equal(f('onboarding-block', 'active'), 'dipped');
+  assert.equal(f('dialog', 'open'), 'rest');
+  assert.equal(f('select', 'open'), 'dipped');
+  assert.equal(f('stepper', 'complete'), 'raised');
+  assert.equal(f('pin-input', 'complete'), 'content');
+  assert.equal(f('slider', 'dragging'), 'dipped');
+  assert.equal(f('sortable-list', 'dragging'), 'lift');
+  assert.equal(f('drawer', 'dragging'), 'content');
+});
+
+test('general state names fall back to their family, whatever the component', () => {
+  const f = stateCore.stateFamilyFor;
+  assert.equal(f('no-such-component', 'hover'), 'convex');
+  assert.equal(f('no-such-component', 'pressed'), 'dipped');
+  assert.equal(f('no-such-component', 'loading'), 'held');
+  assert.equal(f('no-such-component', 'disabled'), 'quiet');
+  assert.equal(f('no-such-component', 'focus-visible'), 'focus');
+  assert.equal(f('no-such-component', 'error'), 'signal');
+  assert.equal(f('no-such-component', 'default'), 'rest');
+  assert.equal(f('no-such-component', 'dragging'), 'lift');
+  assert.equal(f(undefined, 'hover'), 'convex');
+  assert.equal(f('button', 'never-heard-of-it'), 'content');
+  assert.deepEqual(Object.keys(stateCore.STATE_NAME_DEFAULTS).length > 100, true);
+  assert.ok(Object.values(stateCore.STATE_NAME_DEFAULTS).every((v) => FAMILIES.includes(v)));
+  for (const [id, byState] of Object.entries(stateCore.COMPONENT_STATE_OVERRIDES)) {
+    for (const family of Object.values(byState)) assert.ok(FAMILIES.includes(family), `${id}: ${family}`);
+  }
+});
+
+test('tokens/states.json carries the record: families, 284 components, 1,012 states (1,008 + 4 added), neutral recipes', () => {
+  const doc = json('packages/npm/tokens/states.json');
+  assert.deepEqual(doc.stateFamilies, seed.stateFamilies);
+  assert.equal(doc.components.length, 284);
+  assert.deepEqual(doc.components, seed.stateMap);
+  assert.equal(doc.components.reduce((n, c) => n + Object.keys(c.states).length, 0), 1012);
+  assert.deepEqual(doc.recipes.control.states, seed.control.states);
+  assert.deepEqual(doc.recipes.control.selectedTint, seed.selectedTint);
+  assert.deepEqual(doc.recipes.control.darkProposals, seed.darkProposals);
+  assert.deepEqual(doc.recipes.skeleton, seed.skeleton);
+  assert.deepEqual(doc.recipes.progressBar, seed.progressBar);
+  assert.ok(doc.recipes.progressBar.stillSegment, 'the still segment is kept');
+  assert.equal(JSON.stringify(doc).includes('generatedAt'), false, 'no timestamp');
+});
+
+test('tokens/states.json resolves default-elevation layers for 8 palettes x 2 modes', () => {
+  const doc = json('packages/npm/tokens/states.json');
+  const palettes = Object.keys(flat().palettes);
+  assert.equal(palettes.length, 8);
+  assert.deepEqual(Object.keys(doc.resolved).sort(), [...palettes].sort());
+  for (const palette of palettes) {
+    for (const mode of ['light', 'dark']) {
+      const entry = doc.resolved[palette][mode];
+      const t = core.resolve({ palette }, mode);
+      for (const name of ['default', 'hover', 'pressed', 'loading']) {
+        const s = entry[name];
+        assert.equal(s.shadow, t[`--pr-button-${name}-shadow`], `${palette} ${mode} ${name} css`);
+        assert.ok(s.layers.length >= 6, `${palette} ${mode} ${name} layers`);
+        for (const l of s.layers) {
+          assert.equal(typeof l.inset, 'boolean');
+          assert.equal(l.rgba.length, 4);
+          assert.ok(l.rgba.every((v) => Number.isFinite(v)));
+          assert.ok(['x', 'y', 'blur', 'spread'].every((k) => Number.isFinite(l[k])));
+        }
+        assert.equal(s.offset, t[`--pr-button-${name}-offset`]);
+        assert.equal(s.lightOpacity, Number(t[`--pr-button-${name}-light-opacity`]));
+      }
+      assert.equal(entry.hover.convex, t['--pr-button-hover-convex']);
+      assert.equal(entry.hover.face, t['--pr-button-hover-face']);
+      assert.equal(entry.hover.faceShadow, t['--pr-button-hover-face-shadow']);
+      assert.equal(entry.selectedTint, t['--pr-selected-tint']);
+      assert.equal(entry.skeleton.bone, t['--pr-skeleton-bone']);
+      assert.equal(entry.skeleton.glint, t['--pr-skeleton-glint']);
+      assert.equal(entry.quietDarkWash, t['--pr-quiet-dark-wash']);
+    }
+  }
+});
+
+test('tokens/states.json is rebuilt identically by tools/build-states.cjs', () => {
+  const before = read('packages/npm/tokens/states.json');
+  const out = createRequire(import.meta.url)('../tools/build-states.cjs').build();
+  assert.equal(JSON.stringify(out, null, 2) + '\n', before);
+});

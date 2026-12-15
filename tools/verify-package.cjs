@@ -131,6 +131,13 @@ for (const [name, target] of Object.entries(manifest.exports ?? {})) {
   }
 }
 
+/* The portable state data is part of the library: SwiftUI, Compose and Rust read it because they
+   cannot run prismata.js. It must be exported and shipped. */
+if (manifest.exports?.['./states'] !== './tokens/states.json') {
+  failures.push('exports["./states"] must be ./tokens/states.json, the portable state artifact');
+}
+if (!present.has('tokens/states.json')) failures.push('tokens/states.json is not in the tarball');
+
 /* A shipped file can still fail to export, and the difference is invisible
    from inside the repository. `"./shaders/": "./assets/shaders/"` shipped
    every shader, satisfied the loop above, and still answered

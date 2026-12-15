@@ -24,6 +24,7 @@
   "exports": {
     ".": "./exports/prismata-tokens.ts",
     "./tokens": "./tokens/prismata.tokens.json",
+    "./states": "./tokens/states.json",
     "./css": "./assets/prismata.css",
     "./theme": "./assets/prismata-theme.css",
     "./fidelity": "./assets/prismata-fidelity.css",
