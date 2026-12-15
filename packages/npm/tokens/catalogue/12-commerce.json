@@ -173,7 +173,7 @@
         "zoomed",
         "focus-visible"
       ],
-      "material": "Haze thumbnails; Mirage scrim when enlarged",
+      "material": "Haze thumbnails; the product's overlay when enlarged",
       "surface": [
         "haze",
         "mirage"

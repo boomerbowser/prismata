@@ -418,7 +418,7 @@
         "complete",
         "skipped"
       ],
-      "material": "Frost panel over a Mirage scrim",
+      "material": "Frost panel over the product's overlay",
       "surface": [
         "frost",
         "mirage"

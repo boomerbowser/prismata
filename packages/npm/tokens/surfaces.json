@@ -1,6 +1,40 @@
 {
   "$description": "Prismata's surface vocabulary: the closed set of material compositions a component may be made of, and the prismata.css recipe that implements each. Every catalogue entry names one or more of these in its `surface` field. tools/build-catalogue.cjs refuses an entry naming a surface not listed here, and refuses a surface whose `class` does not exist in packages/npm/assets/prismata.css, so a component cannot be specified in a material Prismata has not published a recipe for.",
   "$rule": "The vocabulary is kept small. A component that seems to need a new surface almost always needs one of these on a different element. A new entry here is a new material composition for every platform library, so it is added together with a recipe, a fallback for reduced transparency and forced colours, a contract row in docs/components.md and a changelog entry.",
+  "stacking": {
+    "allowed": [
+      ["Frost", "Plastic"],
+      ["Resin", "Plastic"],
+      ["Resin", "Frost"],
+      ["Haze", "Resin"],
+      ["Stone", "Resin"],
+      ["Frost", "Resin"]
+    ],
+    "conditional": [
+      {
+        "pair": ["Haze", "Frost"],
+        "requires": "hazeRaised",
+        "andWhere": "frostAsFrame",
+        "draw": "Haze raised",
+        "label": "raised, as frame"
+      },
+      {
+        "pair": ["Stone", "Frost"],
+        "where": "frostAsFrame",
+        "draw": "Stone",
+        "label": "Frost as frame"
+      }
+    ],
+    "never": [
+      ["Haze", "Plastic"],
+      ["Stone", "Plastic"]
+    ],
+    "framing": {
+      "interactive": "Resin",
+      "static": "Frost",
+      "rule": "Haze or Stone with nothing it may sit on gets its own frame: Resin if it is interactive, Frost if it is not. Never Plastic: Haze and Stone never sit on Plastic."
+    }
+  },
   "surfaces": [
     {
       "id": "plastic",
@@ -106,11 +140,11 @@
     },
     {
       "id": "mirage",
-      "name": "Mirage scrim",
-      "materials": ["Mirage"],
+      "name": "Overlay",
+      "materials": [],
       "class": ".pr-mirage",
       "also": [".pr-dialog::backdrop"],
-      "use": "The chromatic diffusion of the real scene behind a modal. Never a content surface; the decision surface above it is Haze. The opaque setting draws it as the flat fallback fill, as reduced transparency does (2.7.0)."
+      "use": "The overlay layer behind a modal, drawer, or scrim. Carries no material of its own; instead renders whichever of the five Mirage-family options (`glimmer` default, `reverie`, `oasis`, `aura`, `sky`) is chosen in `data-prismata-overlay`, falling back to accessible `0.88` over canvas paints under reduced transparency or the opaque setting."
     },
     {
       "id": "dialog",
