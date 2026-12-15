@@ -2,7 +2,7 @@
  *
  *   node tests/fidelity/a11y.mjs
  *
- * Renders bench.html and showcase.html in Chromium under reduced transparency,
+ * Renders bench.html, showcase.html, glass.html, overlays.html and states.html in Chromium under reduced transparency,
  * the opaque effects setting and forced colours, once per tier, and requires
  * the full and lite renders to match baseline pixel for pixel (a channel sum
  * difference above 6 counts as a different pixel). The tier attribute is set
@@ -36,7 +36,9 @@ async function render(file, tier, setting) {
   await settings[setting](page, cdp);
   await page.goto(`${pathToFileURL(path.join(here, file)).href}?tier=${tier}`);
   await page.waitForTimeout(600);
-  const png = (await page.screenshot()).toString('base64');
+  /* Infinite animations (a loading ring, an indeterminate bar) are cancelled to
+     their first frame, so two loads compare the tier and not the moment. */
+  const png = (await page.screenshot({ animations: 'disabled' })).toString('base64');
   await page.close();
   return png;
 }
@@ -53,7 +55,7 @@ const differing = (a, b) => comparer.evaluate(async ([a, b]) => {
 }, [a, b]);
 
 let failures = 0;
-for (const file of ['bench.html', 'showcase.html', 'glass.html', 'overlays.html']) {
+for (const file of ['bench.html', 'showcase.html', 'glass.html', 'overlays.html', 'states.html']) {
   for (const setting of Object.keys(settings)) {
     const baseline = await render(file, 'baseline', setting);
     for (const tier of ['full', 'lite']) {

@@ -66,17 +66,21 @@ function measure() {
   const tokens = getComputedStyle(document.documentElement);
   const res = { token: (n) => tokens.getPropertyValue(n).trim() };
   const tok = {};
-  for (const n of ['--pr-haze-inset', '--pr-loading-ring-slot', '--pr-loading-ring-still-rotation']) tok[n] = tokens.getPropertyValue(n).trim();
+  for (const n of ['--pr-haze-inset', '--pr-loading-ring-slot', '--pr-loading-ring-still-rotation', '--pr-state-quiet-opacity']) tok[n] = tokens.getPropertyValue(n).trim();
+  /* A token's colour as computed styles print it. */
+  const probe = document.createElement('i'); document.body.append(probe);
+  for (const n of ['--pr-selected-tint', '--pr-surface']) { probe.style.color = `var(${n})`; tok[`${n}-computed`] = getComputedStyle(probe).color; }
+  probe.remove();
   res.tok = tok;
   res.el = {};
   for (const el of document.querySelectorAll('main [id]')) {
     if (el.children.length > 3 && !el.matches('.pr-group')) continue;
     const cs = style(el), before = style(el, '::before'), after = style(el, '::after');
     const o = {
-      rect: rect(el), transform: cs.transform, boxShadow: cs.boxShadow, backgroundImage: cs.backgroundImage,
+      rect: rect(el), transform: cs.transform, boxShadow: cs.boxShadow, backgroundImage: cs.backgroundImage, backgroundColor: cs.backgroundColor, opacity: cs.opacity, outline: cs.outlineWidth,
       position: cs.position, transitionDuration: cs.transitionDuration, transitionDelay: cs.transitionDelay,
       before: { inset: before.inset, top: px(before.top), left: px(before.left), boxShadow: before.boxShadow, backgroundImage: before.backgroundImage, width: px(before.width), animationName: before.animationName, transform: before.transform },
-      after: { opacity: after.opacity, backgroundPosition: after.backgroundPosition },
+      after: { opacity: after.opacity, backgroundPosition: after.backgroundPosition, boxShadow: after.boxShadow, backgroundColor: after.backgroundColor, backgroundImage: after.backgroundImage },
       kids: [...el.children].map((k) => ({ cls: typeof k.className === 'string' ? k.className : '', rect: rect(k), opacity: style(k).opacity, animationName: style(k).animationName, transform: style(k).transform })),
     };
     /* The pad: the button's ::before, resolved against its padding box. */
@@ -154,6 +158,52 @@ function checkButtons(where, { m }, P) {
   if (E['b-danger-hover'].boxShadow === E['b-danger'].boxShadow) fail(where, 'danger hover has the resting shadow');
 }
 
+/* Stage 3, task 7. */
+function checkSelectedAndLeftovers(where, { m }, mode) {
+  const E = m.el, tint = m.tok['--pr-selected-tint-computed'];
+  /* The selected face: the pressed shell and the tint over the pad. */
+  for (const id of ['chip-on', 'btn-on']) {
+    if (ty(E[id].transform) !== 2) fail(where, `${id} is not dipped 2px (${E[id].transform})`);
+    if (E[id].boxShadow !== E['b-pressed-bare'].boxShadow) fail(where, `${id} does not take the pressed shadow`);
+    if (!E[id].before.backgroundImage.includes(tint)) fail(where, `${id}'s pad has no selected tint (${E[id].before.backgroundImage.slice(0, 80)})`);
+  }
+  if (E['chip'].before.backgroundImage.includes(tint)) fail(where, 'an unselected chip is tinted');
+  /* A selected segment stays on the plane, dipped and tinted. */
+  if (ty(E['g-1'].transform) !== 0 || outer(E['g-1'].boxShadow).length) fail(where, 'a selected segment leaves the plane');
+  if (!E['g-1'].before.backgroundImage.includes(tint)) fail(where, 'a selected segment is not tinted');
+  /* 16A: a swatch dips and is ringed, and takes no tint. */
+  const sw = E['swatch'];
+  if (sw.outline !== '2px') fail(where, `the selected swatch's ring is ${sw.outline}`);
+  if (!visible(sw.boxShadow).length || outer(sw.boxShadow).length) fail(where, 'the selected swatch does not dip');
+  if (sw.backgroundImage.includes(tint) || sw.before.backgroundImage.includes(tint)) fail(where, 'the swatch is tinted');
+  /* The choice boxes: the tint lies first, over the well's dip, when on. */
+  for (const id of ['check-on', 'check-mixed', 'radio-on']) {
+    if (E[id].after.backgroundColor !== tint) fail(where, `${id}'s well is not tinted (${E[id].after.backgroundColor})`);
+    if (!E[id].before.boxShadow.includes('inset')) fail(where, `${id}'s well does not dip under the tint`);
+  }
+  for (const id of ['check-mixed', 'radio-on']) if (!/gradient/.test(E[id].after.backgroundImage)) fail(where, `${id} has no mark over its tint`);
+  for (const id of ['check', 'radio']) if (E[id].after.backgroundColor === tint) fail(where, `${id} is tinted while off`);
+  for (const id of ['choice-on', 'choice-radio-on']) if (!E[id].before.boxShadow.startsWith(`${tint} 0px 0px 0px 99px inset`)) fail(where, `${id}'s well is not tinted`);
+  /* R-34, R-44 4A: in dark no resting control draws a white light. */
+  if (mode === 'dark') {
+    const white = /rgba?\(255, 255, 255/;
+    for (const id of ['check', 'check-on', 'radio', 'choice', 'choice-outline', 'field', 'resin', 'chip', 'b-rest']) {
+      const o = E[id];
+      for (const [part, sh] of [['', o.boxShadow], ['::after', o.after.boxShadow], ['::before', o.before.boxShadow]]) {
+        if (white.test(sh)) fail(where, `${id}${part} draws white in dark: ${sh.slice(0, 90)}`);
+      }
+    }
+  }
+  /* P-40 A: the attribute draws the family as the native state draws it. */
+  const same = [['u-rest', 'b-rest'], ['u-convex', 'b-hover-bare'], ['u-dipped', 'b-pressed-bare'], ['u-selected', 'b-pressed-bare'], ['u-held', 'l-busy']];
+  for (const [u, b] of same) if (E[u].boxShadow !== E[b].boxShadow) fail(where, `${u}'s shadow is not ${b}'s`);
+  if (ty(E['u-convex'].transform) !== -1 || ty(E['u-dipped'].transform) !== 2 || ty(E['u-raised'].transform) !== -1) fail(where, 'the state attribute does not move the control as its family does');
+  if (E['u-quiet'].opacity !== m.tok['--pr-state-quiet-opacity']) fail(where, `quiet is ${E['u-quiet'].opacity}`);
+  if (E['u-raised'].backgroundImage === 'none') fail(where, 'raised has no face');
+  if (E['u-lift'].backgroundColor !== m.tok['--pr-surface-computed']) fail(where, `lift is not the opaque surface (${E['u-lift'].backgroundColor})`);
+  if (!E['u-selected'].before.backgroundImage.includes(tint)) fail(where, 'the selected attribute is not tinted');
+}
+
 function checkReduced(where, { m }) {
   const E = m.el;
   const ring = E['l-busy'].kids[0];
@@ -188,6 +238,7 @@ for (const palette of PALETTES) {
     renders++;
     for (const e of r.errors) fail(where, `page error: ${e}`);
     checkButtons(where, r, { dippedLayers: dippedLayers(mode) });
+    checkSelectedAndLeftovers(where, r, mode);
   }
 }
 for (const tier of ['lite', 'full']) {
@@ -197,6 +248,14 @@ for (const tier of ['lite', 'full']) {
     renders++;
     for (const e of r.errors) fail(where, `page error: ${e}`);
     checkButtons(where, r, { dippedLayers: dippedLayers(mode) });
+    checkSelectedAndLeftovers(where, r, mode);
+    /* full's pointer light lies over the state's images, never in their place. */
+    if (tier === 'full') {
+      for (const id of ['b-hover', 'b-quiet', 'u-convex', 'u-raised']) {
+        const bi = r.m.el[id].backgroundImage;
+        if (!/radial-gradient/.test(bi) || !/linear-gradient/.test(bi)) fail(where, `${id} loses its state image or the light under full: ${bi.slice(0, 90)}`);
+      }
+    }
   }
 }
 for (const elevation of [60, 150]) {
