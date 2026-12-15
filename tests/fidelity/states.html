@@ -82,6 +82,8 @@
     <button class="pr-control" id="chip" aria-pressed="false">Chip</button>
     <button class="pr-control" id="chip-on" aria-pressed="true">Chip, selected</button>
     <button class="pr-button" id="btn-on" aria-pressed="true"><span class="pr-button-face">Toggled</span></button>
+    <button class="pr-button" id="btn-on-hover" aria-pressed="true" data-force="hover"><span class="pr-button-face">Toggled, hovered</span></button>
+    <button class="pr-button primary" id="btn-primary-on" aria-pressed="true"><span class="pr-button-face">Primary, toggled</span></button>
     <span class="pr-choice" id="choice" role="checkbox" aria-checked="false" aria-label="Choice"></span>
     <span class="pr-choice" id="choice-on" role="checkbox" aria-checked="true" aria-label="Choice, on"></span>
     <span class="pr-choice radio" id="choice-radio-on" role="radio" aria-checked="true" aria-label="Radio, on"></span>
@@ -91,6 +93,8 @@
     <label><input type="checkbox" id="check-mixed"> Mixed</label>
     <label><input type="radio" name="r" id="radio"> Radio</label>
     <label><input type="radio" name="r" id="radio-on" checked> On</label>
+    <label><input type="checkbox" role="switch" id="switch"> Switch</label>
+    <label><input type="checkbox" role="switch" id="switch-on" checked> Switch, on</label>
     <button class="pr-swatch" id="swatch" data-swatch aria-pressed="true" aria-label="Swatch" style="width:36px;height:36px;border:0;border-radius:10px;background:var(--pr-decorative)"></button>
   </div>
 
@@ -109,6 +113,7 @@
   <h2>Fields, ranges, wells (dark leftovers)</h2>
   <div class="row" id="fields">
     <span class="pr-field-shell field" id="field"><input aria-label="Field" placeholder="Field"></span>
+    <span class="pr-field-shell field" id="field-focus"><input id="field-focus-input" aria-label="Focused field" placeholder="Focused" data-force="focus,focus-visible"></span>
     <input type="range" id="range" aria-label="Range" value="40">
     <div class="pr-resin" id="resin" style="padding:18px 24px">Resin</div>
   </div>
