@@ -3,7 +3,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { createRequire } from 'node:module';
+import vm from 'node:vm';
 import { toTokenSource } from '../generators/values.mjs';
+import { stateDistance, expectedState } from '../tools/check-record.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const read = (file) => readFileSync(resolve(ROOT, file), 'utf8');
@@ -92,4 +95,134 @@ test('every addition is in the change list with a ruling', () => {
   }
   const rulings = changes.filter((c) => c.path.startsWith('control.')).map((c) => c.ruling).join(' ');
   for (const r of ['R-3', 'R-6', 'R-8', 'R-11', 'R-12', 'R-13', 'R-31', 'R-39', 'R-44', 'R-50']) assert.ok(rulings.includes(r), r);
+});
+
+
+/* The dynamic state resolver: prismata.js turns the neutral recipes above into per-palette, per-mode, per-elevation state tokens. */
+const core = createRequire(import.meta.url)('../packages/npm/assets/prismata.js');
+const PALETTES = Object.keys(flat().palettes);
+const MODES = ['light', 'dark'];
+const STATES = ['default', 'hover', 'pressed', 'loading'];
+const shadowList = (css) => css.split(/,(?![^(]*\))/).map((part) => {
+  const m = /^\s*(inset\s+)?(\S+)\s+(\S+)\s+(\S+)\s+rgba\(([^)]*)\)\s*$/.exec(part);
+  assert.ok(m, `a shadow layer: ${part}`);
+  const [r, g, b, a] = m[5].split(',').map(Number);
+  return { inner: !!m[1], x: parseFloat(m[2]), y: parseFloat(m[3]), blur: parseFloat(m[4]), rgb: [r, g, b], alpha: a };
+});
+const geometry = (l) => [l.inner, l.x, l.y, l.blur].join('|');
+
+test("every state value in the baseline's record is carried: 0 misses, 8 palettes x 2 modes", () => {
+  const { misses, total, matched } = stateDistance();
+  assert.deepEqual(misses.slice(0, 5), []);
+  assert.equal(matched, total);
+  assert.equal(total, 8 * 2 * 31, `${total} state values compared`);
+});
+
+test('state shadows are aligned: default, hover, pressed and loading share one geometry per index, padded with transparent twins', () => {
+  for (const palette of PALETTES) for (const mode of MODES) for (const elevation of [60, 125, 150]) {
+    const t = core.resolve({ palette, elevation }, mode);
+    const lists = STATES.map((st) => shadowList(t[`--pr-button-${st}-shadow`]));
+    const where = `${palette} ${mode} e${elevation}`;
+    for (const list of lists) {
+      assert.equal(list.length, lists[0].length, `${where}: equal length`);
+      list.forEach((l, i) => assert.equal(geometry(l), geometry(lists[0][i]), `${where}: slot ${i}`));
+    }
+    lists.forEach((list, k) => {
+      list.forEach((l, i) => {
+        assert.ok(lists.some((o) => o[i].alpha > 0), `${where}: slot ${i} is drawn by some state`);
+        if (l.alpha === 0) assert.ok(lists.some((o) => o[i].alpha > 0), `${where} ${STATES[k]}: a twin of slot ${i}`);
+      });
+    });
+    // a state draws exactly the layers the record gives it, in the record's own order within inner and outer
+    STATES.forEach((st, k) => {
+      const S = values.control.states[st] || {};
+      const record = seed.palettes[palette][mode];
+      if (elevation !== 125) return;
+      const want = expectedState(record, mode, S.elevation, 1);
+      const drawn = lists[k].filter((l) => l.alpha > 0);
+      assert.equal(drawn.length, want.length, `${where} ${st}: drawn layers`);
+      for (const inner of [false, true]) {
+        const order = (xs) => xs.filter((l) => l.inner === inner).map((l) => [l.x, l.y, l.blur].map((v) => Math.round(v * 100) / 100).join('|'));
+        const wantOrder = want.filter((l) => l.inner === inner).map((l) => [l.x, l.y, l.blur].map((v) => Math.round(v * 100) / 100).join('|'));
+        const gotOrder = order(drawn);
+        assert.deepEqual(gotOrder.slice().sort(), wantOrder.slice().sort(), `${where} ${st}: ${inner ? 'inner' : 'outer'} layers`);
+        if (palette === 'prism') {
+          assert.deepEqual(gotOrder, wantOrder, `${where} ${st}: ${inner ? 'inner' : 'outer'} painting order`);
+        }
+      }
+    });
+  }
+});
+
+test('outer state shadows scale with the elevation setting, 60 to 150, and inner layers stay fixed', () => {
+  for (const palette of ['prism', 'graphite']) for (const mode of MODES) {
+    const lo = core.resolve({ palette, elevation: 60 }, mode), hi = core.resolve({ palette, elevation: 150 }, mode);
+    for (const st of STATES) {
+      const a = shadowList(lo[`--pr-button-${st}-shadow`]), b = shadowList(hi[`--pr-button-${st}-shadow`]);
+      a.forEach((l, i) => {
+        const h = b[i], tag = `${palette} ${mode} ${st} slot ${i}`;
+        assert.equal(l.inner, h.inner, tag);
+        assert.deepEqual(l.alpha, h.alpha, `${tag}: alpha does not scale`);
+        if (l.inner) { assert.equal(l.x, h.x, tag); assert.equal(l.y, h.y, tag); assert.equal(l.blur, h.blur, tag); }
+        else if (l.y !== 0 || l.blur !== 0 || l.x !== 0) {
+          assert.ok(Math.abs(h.y / l.y - 2.5) < 0.02 || l.y === 0, `${tag}: y ${l.y} -> ${h.y}`);
+          assert.ok(Math.abs(h.blur / l.blur - 2.5) < 0.02, `${tag}: blur ${l.blur} -> ${h.blur}`);
+        }
+      });
+    }
+    for (const part of ['face-shadow']) assert.equal(lo[`--pr-button-hover-${part}`], hi[`--pr-button-hover-${part}`], 'the face edges are inner layers: fixed');
+    assert.equal(lo['--pr-button-hover-convex'], hi['--pr-button-hover-convex']);
+    assert.equal(lo['--pr-button-pressed-offset'], hi['--pr-button-pressed-offset']);
+  }
+});
+
+test('R-44 1A: dark Graphite, Fog and neutral generated palettes take the 1.6x boost, clamped at 1; nothing else does', () => {
+  const alphas = (t, st) => shadowList(t[`--pr-button-${st}-shadow`]).map((l) => l.alpha);
+  const prism = core.resolve({ palette: 'prism' }, 'dark');
+  for (const palette of ['graphite', 'fog']) {
+    const t = core.resolve({ palette }, 'dark');
+    for (const st of ['hover', 'pressed']) assert.ok(alphas(t, st).some((a) => a >= 0.88), `${palette} ${st} is boosted`);
+    for (const st of ['default', 'loading']) assert.deepEqual(alphas(t, st).filter(Boolean).every((a) => a <= 0.7), true, `${palette} ${st} is not`);
+    assert.ok(alphas(t, 'hover').every((a) => a <= 1), 'clamped');
+    assert.ok(alphas(t, 'hover').includes(1), 'the 0.85 inner light clamps at 1');
+    assert.ok(alphas(core.resolve({ palette }, 'light'), 'hover').every((a) => a <= 1 && a !== 0.88), 'light is not boosted');
+  }
+  assert.ok(alphas(prism, 'hover').every((a) => a <= 1) && !alphas(prism, 'hover').some((a) => Math.abs(a - 0.88) < 0.001), 'Prism is not boosted');
+  const grey = structuredClone(flat().palettes.graphite);
+  for (const m of MODES) grey.modes[m].primary = m === 'light' ? '#808285' : '#c8cacd';
+  const brand = structuredClone(flat().palettes.prism);
+  const boosted = core.resolve({ palette: grey }, 'dark'), plain = core.resolve({ palette: brand }, 'dark');
+  assert.ok(alphas(boosted, 'hover').some((a) => Math.abs(a - 0.88) < 0.001), 'a generated palette with light-primary chroma <= 0.03 is neutral');
+  assert.ok(!alphas(plain, 'hover').some((a) => Math.abs(a - 0.88) < 0.001), 'a chromatic generated palette is not');
+  assert.ok(!alphas(core.resolve({ palette: grey }, 'light'), 'hover').some((a) => Math.abs(a - 0.88) < 0.001), 'light is never boosted');
+  assert.ok(alphas(boosted, 'default').every((a) => a <= 0.6) && alphas(boosted, 'loading').every((a) => a <= 0.7), 'default and loading are never boosted');
+});
+
+test('R-44 2A to 5A and the stage 3 colour tokens follow the mode', () => {
+  const l = core.resolve({ palette: 'ion' }, 'light'), d = core.resolve({ palette: 'ion' }, 'dark');
+  assert.equal(l['--pr-quiet-dark-wash'], 'transparent');
+  assert.equal(d['--pr-quiet-dark-wash'], 'rgba(255, 255, 255, 0.07)');
+  assert.equal(l['--pr-resin-inner-light'], 'rgb(255, 255, 255)');
+  assert.notEqual(d['--pr-resin-inner-light'], 'rgb(255, 255, 255)');
+  assert.equal(l['--pr-button-danger-hover-rim'], 'initial');
+  assert.equal(d['--pr-button-danger-hover-rim'], flat().status.dark.danger.ink);
+  assert.ok(/, 0\.85\)$/.test(l['--pr-selected-tint']) && /, 1\)$/.test(d['--pr-selected-tint']));
+  assert.equal(l['--pr-skeleton-bone'], flat().palettes.ion.modes.light.surfaceAlt);
+  assert.notEqual(d['--pr-skeleton-bone'], flat().palettes.ion.modes.dark.surfaceAlt);
+  assert.notEqual(l['--pr-skeleton-glint'], d['--pr-skeleton-glint']);
+  assert.equal(core.resolve({}, 'light')['--pr-progress-still-width'], '40%');
+  assert.equal(core.resolve({}, 'light')['--pr-progress-still-left'], '30%');
+});
+
+test('prismata.js stays a standalone browser script and every state token is documented in prismata.d.ts', () => {
+  const source = read('packages/npm/assets/prismata.js');
+  const context = { window: { PRISMATA_TOKENS: flat() }, console };
+  context.globalThis = context.window;
+  vm.runInNewContext(source, context);
+  const browser = context.window.Prismata.resolve({ palette: 'graphite' }, 'dark');
+  assert.equal(JSON.stringify(browser), JSON.stringify(core.resolve({ palette: 'graphite' }, 'dark')));
+  const dts = read('packages/npm/assets/prismata.d.ts');
+  const names = Object.keys(browser).filter((k) => /^--pr-(button-(default|hover|pressed|loading|danger)|resin-inner-light|quiet-dark-wash|selected-tint|skeleton|loading-ring|progress-still)/.test(k));
+  assert.ok(names.length >= 30, `${names.length} state tokens`);
+  for (const name of names) assert.ok(dts.includes(`'${name}'`), `${name} is in prismata.d.ts`);
 });
