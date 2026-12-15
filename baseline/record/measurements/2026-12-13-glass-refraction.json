@@ -1,0 +1,125 @@
+{
+ "what": "How far Sketch's Glass moves what is behind it, measured on 13 December 2026 for the stage 2 design. Evidence only: the tolerance for a platform is Meridian's to rule at web conformance (B-7, answer 6A).",
+ "sketch": "2026.3.1",
+ "method": "A picture whose colours encode position was put behind Glass (blur 0, saturation 1, brightness 1, specular off, no chromatic aberration) and exported at 2x. Each value is how far inward, in points, the point drawn at that depth was taken from. Depths are 0.25pt, 0.75pt, 1.25pt and so on from the edge, at the middle of the side.",
+ "findings": {
+  "direction": "Toward the centre of the shape, measured in shape units: at x, y in a shape of width w and height h, the pull points along (0.5 - x/w, 0.5 - y/h). Within 0.7 degrees on average, in every size and both materials. At the middle of a side this is the same as the edge's normal, which is how a first reading got it wrong.",
+  "corners": "The pull is up to about 1.3 times as strong in a corner as at the same depth on a side. Reading the depth from a copy of the shape blurred by a little reproduces it: Resin 0 up to 56pt short side, 4pt from 72 to 160, 6pt at 300; Frost 4pt at 44, 7pt at 96 to 120, 8pt at 300 (tried in steps of 1 to 2pt). The mean error in the corner is then 0.3 to 0.9pt.",
+  "blur": "The blur does not change the amounts.",
+  "depthZero": "With depth 0 the band shrinks to about 3pt; with distortion 0 nothing moves.",
+  "shortSide": "The band narrows on shapes whose short side is under about 80pt."
+ },
+ "fit": {
+  "formula": "size on a side = A * (1 - t)^2.25, t = depth into the shape / band; corners and direction as in findings",
+  "resin": {
+   "distortion": 0.3,
+   "depth": 0.3,
+   "A": 21,
+   "band": "min(8.5, 0.107 * short side)"
+  },
+  "frost": {
+   "distortion": 0.5,
+   "depth": 0.5,
+   "A": 33,
+   "band": "min(13.75, 0.175 * short side)"
+  },
+  "worstRms": "0.26pt with each size fitted on its own; with the one formula, within 1.4pt from 44pt up and up to 4.3pt under that, at the very edge"
+ },
+ "colour": {
+  "brightness": "Sketch adds (brightness - 1) / 2 to each channel (0 to 1); CSS brightness() multiplies. contrast(1/b) brightness(b) is the same sum in CSS.",
+  "saturation": "Sketch weighs the channels 0.299, 0.587, 0.114; CSS saturate() uses 0.213, 0.715, 0.072."
+ },
+ "comparison": {
+  "unit": "mean difference from Sketch's drawing, levels of 255, over seven shapes (six Resin, one Frost) with their fills, Prism colours, in Chromium 153. Sides and corners are the outer 10pt.",
+  "rows": {
+   "core today": {
+    "light": {
+     "outer 10pt": "4.0 to 4.9",
+     "inside": "3.6 to 4.6"
+    },
+    "dark": {
+     "outer 10pt": "3.1 to 6.9",
+     "inside": "3.1 to 5.2"
+    }
+   },
+   "colour only, no bend": {
+    "light": {
+     "outer 10pt": "1.1 to 3.7",
+     "inside": "0.4 to 1.5"
+    },
+    "dark": {
+     "outer 10pt": "1.1 to 5.3",
+     "inside": "0.6 to 2.1"
+    }
+   },
+   "colour and bend": {
+    "light": {
+     "sides": "0.3 to 0.9",
+     "corners": "0.4 to 0.7",
+     "inside": "0.3 to 0.5"
+    },
+    "dark": {
+     "sides": "0.4 to 1.1",
+     "corners": "0.5 to 0.9",
+     "inside": "0.3 to 0.5"
+    }
+   }
+  },
+  "oneButton": "With a line of the test picture exactly along its top edge, one button measures 3.1 in light and 2.3 in dark. Moved 7pt down, off the line, it measures 0.4. The rows above use the moved one."
+ },
+ "cost": {
+  "tool": "core's tools/bench-fidelity.mjs, milliseconds a frame, lower is better",
+  "new bend, on Resin and Frost": {
+   "no graphics chip (SwiftShader), three sets of runs": "72.9 to 75.9 without, 78.3 to 87.6 with: 7 to 15% slower",
+   "Apple M2 Pro": "60 frames a second with and without"
+  },
+  "today's `full` lens, Resin only": {
+   "no graphics chip (SwiftShader)": "72.2 without, 148.8 with: half the speed"
+  }
+ },
+ "secondLook": {
+  "wholeWindow": "A dialog's ::backdrop bent over the whole window, something moving behind it, Apple M2 Pro, double resolution: 1440 by 900, 0 late frames of 240; 2560 by 1440, 68 late of 240, 20.2ms a frame on average. Blur alone had none late in either."
+ },
+ "notMeasured": [
+  "Safari and Firefox: neither could be tested here",
+  "phones",
+  "overlapping surfaces"
+ ],
+ "profiles": {
+  "0.3": {
+   "24": [19.42, 13.92, 8.08, 3.58, 1.42, 0.58, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08],
+   "32": [19.42, 14.58, 9.75, 5.25, 2.75, 0.92, 0.42, 0.25, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08],
+   "44": [19.06, 15.58, 11.75, 8.25, 5.42, 2.92, 1.75, 0.92, 0.42, 0.25, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08],
+   "56": [18.42, 15.92, 13.08, 9.92, 7.42, 5.25, 3.42, 2.25, 1.42, 0.92, 0.42, 0.25, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08],
+   "72": [18.42, 16.25, 14.08, 11.92, 9.42, 7.58, 5.75, 4.25, 3.08, 1.92, 1.42, 0.92, 0.42, 0.25, 0.08, 0.25, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08],
+   "96": [18.42, 16.58, 14.42, 12.58, 10.42, 8.58, 6.75, 5.25, 4.08, 2.92, 2.08, 1.58, 1.08, 0.58, 0.42, 0.25, 0.08, 0.25, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08],
+   "120": [18.42, 16.58, 14.42, 12.58, 10.42, 8.58, 6.75, 5.25, 4.08, 2.92, 2.08, 1.58, 1.08, 0.58, 0.42, 0.25, 0.08, 0.25, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08],
+   "160": [18.42, 16.58, 14.75, 12.58, 10.42, 8.58, 7.08, 5.58, 4.08, 2.92, 2.08, 1.58, 1.08, 0.58, 0.42, 0.25, 0.08, 0.25, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08],
+   "300": [18.42, 16.58, 14.75, 12.58, 10.75, 8.92, 7.08, 5.58, 4.08, 2.92, 2.42, 1.58, 1.08, 0.92, 0.42, 0.58, 0.42, 0.25, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08],
+   "430": [18.42, 16.58, 14.75, 12.92, 10.75, 8.92, 7.08, 5.58, 4.08, 3.08, 2.42, 1.58, 1.08, 0.92, 0.42, 0.58, 0.42, 0.25, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08]
+  },
+  "0.5": {
+   "44": [30.42, 26.92, 23.08, 19.25, 15.42, 11.92, 9.08, 6.58, 4.75, 3.25, 2.08, 1.58, 1.08, 0.58, 0.42, 0.25, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08],
+   "96": [30.08, 27.92, 26.08, 23.92, 21.75, 19.58, 17.75, 15.58, 13.75, 11.92, 10.08, 8.58, 7.42, 5.92, 5.08, 4.25, 3.42, 2.92, 2.25, 1.75, 1.42, 0.92, 0.75, 0.58, 0.42, 0.58, 0.42, 0.25, 0.08, 0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08],
+   "120": [30.08, 28.03, 26.08, 23.92, 22.08, 19.92, 18.08, 15.92, 14.08, 12.25, 10.42, 8.92, 7.42, 6.25, 5.42, 4.58, 3.75, 2.92, 2.42, 1.92, 1.42, 0.92, 1.08, 0.75, 0.42, 0.58, 0.42, 0.25, 0.08, 0.25, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08],
+   "300": [30.08, 28.25, 26.42, 24.58, 22.42, 20.58, 18.42, 16.58, 14.54, 12.92, 11.08, 9.58, 8.08, 6.92, 5.75, 4.92, 4.08, 3.25, 2.42, 1.92, 1.42, 1.25, 1.08, 0.92, 0.75, 0.58, 0.42, 0.25, 0.08, 0.25, 0.08, 0.25, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08],
+   "430": [30.08, 28.25, 26.42, 24.58, 22.42, 20.58, 18.42, 16.58, 14.42, 12.92, 11.08, 9.92, 8.42, 6.92, 5.75, 4.92, 3.75, 3.25, 2.75, 2.25, 1.75, 1.58, 1.08, 0.92, 0.42, 0.58, 0.42, 0.25, 0.42, 0.25, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08, 0.08, -0.08]
+  }
+ },
+ "glassOnGlass": {
+  "unit": "as comparison, over a Resin button on a panel",
+  "panel's glass on the panel, button stripped of its glass (core today on Resin)": {
+   "on Resin": "light 5.4 to 6.9, dark 11.7 to 13.9",
+   "on Frost": "light 2.9, dark 4.7"
+  },
+  "panel's glass on the panel, button keeps its own (core today on Frost)": {
+   "on Resin": "light 15.9 to 21.2, dark 27.4 to 35.7",
+   "on Frost": "light 0, dark 3.7"
+  },
+  "panel's glass on a layer beside the button": {
+   "on Resin": "light 0.3 to 0.5, dark 0.5 to 0.8",
+   "on Frost": "light 0, dark 0 to 0.2"
+  },
+  "why": "In a browser an element with a backdrop filter is the limit of what glass inside it can see."
+ }
+}
