@@ -596,13 +596,30 @@
     return isChromium && CSS.supports('backdrop-filter', 'url(#a)');
   }
 
-  const PANEL_SURFACES = '.pr-frost, .pr-acrylic, .pr-resin, .pr-glass, .pr-dock, .pr-table-scroll';
+  const PANEL_SURFACES = '.pr-frost, .pr-acrylic, .pr-resin, .pr-glass, .pr-dock, .pr-table-scroll, .pr-mirage';
   const CONTROL_SURFACES = 'button, a.pr-button, .pr-control, .pr-field-shell, .pr-resin-haze, .pr-status, .pr-group, .pr-choice, input[type=checkbox], input[type=radio]';
   const BEND_SURFACES = `${PANEL_SURFACES}, ${CONTROL_SURFACES}`;
   const LIGHT_CONTROLS = 'button, a.pr-button, .pr-control, .pr-field-shell, .pr-resin-haze, .pr-status, .pr-resin, .pr-glass, .pr-dock, .pr-group, .pr-choice.outline';
 
+  function overlayMaterial(element) {
+    const style = getComputedStyle(element);
+    const name = (style.getPropertyValue('--pr-overlay-name') || '').trim() || 'glimmer';
+    if (name === 'glimmer') return 'resin';
+    if (name !== 'reverie') return null;
+    if (element.matches('dialog')) {
+      return element.matches('.pr-frost, .pr-acrylic') ? 'resin' : 'frost';
+    }
+    return element.querySelector(':scope > .pr-frost, :scope > .pr-acrylic') ? 'resin' : 'frost';
+  }
+
   function hasLiveBackdrop(element) {
     if (element.hasAttribute('data-pr-bend')) return true;
+    if (element.matches('.pr-mirage')) {
+      if (!overlayMaterial(element)) return false;
+      const before = getComputedStyle(element, '::before');
+      const bf = before.backdropFilter || before.webkitBackdropFilter;
+      return !!bf && bf !== 'none';
+    }
     if (element.matches(PANEL_SURFACES)) {
       const before = getComputedStyle(element, '::before');
       if (before.content && before.content !== 'none' && before.display !== 'none') {
@@ -623,30 +640,62 @@
     return raw.endsWith('%') ? num / 100 : num;
   }
 
-  function bend(element, disperse) {
-    if (element.closest && element.closest('[data-effects=opaque]')) { unbend(element); return false; }
-    const style = getComputedStyle(element);
-    if (!hasLiveBackdrop(element)) { unbend(element); return false; }
-    const box = element.getBoundingClientRect();
-    if (box.width < 8 || box.height < 8) return false;
-    const isFrost = element.matches('.pr-frost, .pr-acrylic');
-    const material = isFrost ? 'frost' : 'resin';
-    const blur = readPropFloat(style, isFrost ? '--pr-frost-blur' : '--pr-resin-blur', isFrost ? 40 : 6);
+  function applyShapeBend(material, width, height, radius, style, disperse, setFilter) {
+    if (width < 8 || height < 8) return false;
+    const blur = readPropFloat(style, material === 'frost' ? '--pr-frost-blur' : '--pr-resin-blur', material === 'frost' ? 40 : 6);
     if (blur <= 0) return false;
-    let sat = readPropFloat(style, isFrost ? '--pr-frost-saturation' : '--pr-resin-saturation', isFrost ? 1.25 : 1.65);
+    let sat = readPropFloat(style, material === 'frost' ? '--pr-frost-saturation' : '--pr-resin-saturation', material === 'frost' ? 1.25 : 1.65);
     if (sat > 10) sat /= 100;
     const bri = readPropFloat(style, '--pr-glass-brightness', 1);
-    const radius = parseFloat(style.borderTopLeftRadius) || 0;
-    /* Build the new filter before swapping --pr-bend on resize. */
-    const id = bendFilter(box.width, box.height, radius, material, sat, bri, disperse);
-    element.style.setProperty('--pr-bend', `blur(${blur}px) url(#${id})`);
-    element.setAttribute('data-pr-bend', '');
+    const id = bendFilter(width, height, radius, material, sat, bri, disperse);
+    setFilter(`blur(${blur}px) url(#${id})`);
     return true;
+  }
+
+  function bend(element, disperse) {
+    if (element.closest && element.closest('[data-effects=opaque]')) { unbend(element); return false; }
+    if (!hasLiveBackdrop(element)) { unbend(element); return false; }
+    const box = element.getBoundingClientRect();
+    const style = getComputedStyle(element);
+    const material = element.matches('.pr-mirage')
+      ? overlayMaterial(element)
+      : (element.matches('.pr-frost, .pr-acrylic') ? 'frost' : 'resin');
+    if (!material) { unbend(element); return false; }
+    const radius = parseFloat(style.borderTopLeftRadius) || 0;
+    return applyShapeBend(material, box.width, box.height, radius, style, disperse, (val) => {
+      element.style.setProperty('--pr-bend', val);
+      element.setAttribute('data-pr-bend', '');
+    });
   }
 
   function unbend(element) {
     element.style.removeProperty('--pr-bend');
     element.removeAttribute('data-pr-bend');
+  }
+
+  function unbendDialog(dialog) {
+    dialog.style.removeProperty('--pr-overlay-bend');
+    dialog.removeAttribute('data-pr-overlay-bend');
+  }
+
+  function bendDialog(dialog, disperse) {
+    if (!dialog.hasAttribute('open') || (dialog.closest && dialog.closest('[data-effects=opaque]'))) {
+      unbendDialog(dialog);
+      return false;
+    }
+    const material = overlayMaterial(dialog);
+    if (!material) { unbendDialog(dialog); return false; }
+    const w = window.innerWidth || document.documentElement.clientWidth || 0;
+    const h = window.innerHeight || document.documentElement.clientHeight || 0;
+    const style = getComputedStyle(dialog);
+    if (!applyShapeBend(material, w, h, 0, style, disperse, (val) => {
+      dialog.style.setProperty('--pr-overlay-bend', val);
+      dialog.setAttribute('data-pr-overlay-bend', '');
+    })) {
+      unbendDialog(dialog);
+      return false;
+    }
+    return true;
   }
 
   function light(element) {
@@ -776,6 +825,7 @@
 
     const tracked = new Set();
     const active = new Set();
+    const dialogs = new Set();
     const nearViewport = (el) => {
       const b = el.getBoundingClientRect();
       const vw = window.innerWidth || 1440; const vh = window.innerHeight || 900;
@@ -812,7 +862,15 @@
       }, { rootMargin: '200px' })
       : null;
 
+    const considerDialog = (el) => {
+      if (!bending || !el.matches || !el.matches('dialog.pr-dialog')) return;
+      dialogs.add(el);
+      if (el.hasAttribute('open')) bendDialog(el, useDispersion);
+      else unbendDialog(el);
+    };
+
     const consider = (el) => {
+      considerDialog(el);
       if (tracked.has(el) || !el.matches(BEND_SURFACES)) return;
       if (el.closest && el.closest('[data-effects=opaque]')) return;
       if (!hasLiveBackdrop(el)) return;
@@ -829,20 +887,52 @@
       if (!root || root.nodeType !== 1) return;
       consider(root);
       for (const el of root.querySelectorAll(BEND_SURFACES)) consider(el);
+      for (const d of root.querySelectorAll('dialog.pr-dialog')) considerDialog(d);
     };
     sweep(scope);
 
+    const onWindowResize = () => {
+      if (!bending) return;
+      for (const d of dialogs) {
+        if (!d.isConnected) { dialogs.delete(d); continue; }
+        if (d.hasAttribute('open')) bendDialog(d, useDispersion);
+      }
+    };
+    if (bending) window.addEventListener('resize', onWindowResize, { passive: true });
+
+    const refreshAll = () => {
+      for (const el of [...active]) bend(el, useDispersion);
+      for (const el of [...tracked]) {
+        if (!active.has(el) && el.matches('.pr-mirage') && hasLiveBackdrop(el) && (!io || nearViewport(el))) activate(el);
+      }
+      for (const el of scope.querySelectorAll('.pr-mirage')) consider(el);
+      for (const d of dialogs) if (d.isConnected) bendDialog(d, useDispersion);
+    };
+
     const mutations = new MutationObserver((records) => {
+      let overlayChanged = false;
       for (const r of records) {
         if (r.type === 'attributes') {
+          if (r.attributeName === 'open' && r.target instanceof Element && r.target.matches('dialog.pr-dialog')) {
+            considerDialog(r.target);
+            continue;
+          }
+          if (r.attributeName === 'data-prismata-overlay') { overlayChanged = true; continue; }
           for (const el of [...tracked]) {
             if (el.closest && el.closest('[data-effects=opaque]')) unenhance(el);
+          }
+          for (const d of dialogs) {
+            if (d.closest && d.closest('[data-effects=opaque]')) unbendDialog(d);
           }
           continue;
         }
         for (const n of r.addedNodes) sweep(n);
         for (const n of r.removedNodes) {
           if (n.nodeType !== 1) continue;
+          for (const d of [n, ...n.querySelectorAll('dialog.pr-dialog')]) {
+            dialogs.delete(d);
+            unbendDialog(d);
+          }
           for (const el of [n, ...n.querySelectorAll('[data-pr-bend], [data-pr-light]')]) {
             tracked.delete(el);
             active.delete(el);
@@ -851,20 +941,24 @@
           }
         }
       }
+      if (overlayChanged && bending) refreshAll();
     });
-    mutations.observe(scope, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-effects'] });
+    mutations.observe(scope, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-effects', 'open', 'data-prismata-overlay'] });
     if (document.documentElement !== scope) {
-      mutations.observe(document.documentElement, { attributes: true, attributeFilter: ['data-effects'] });
+      mutations.observe(document.documentElement, { attributes: true, attributeFilter: ['data-effects', 'data-prismata-overlay'] });
     }
 
     return () => {
+      if (bending) window.removeEventListener('resize', onWindowResize);
       stopSpecular();
       mutations.disconnect();
       if (io) io.disconnect();
       resize.disconnect();
       for (const el of tracked) unenhance(el);
+      for (const d of dialogs) unbendDialog(d);
       tracked.clear();
       active.clear();
+      dialogs.clear();
     };
   }
 

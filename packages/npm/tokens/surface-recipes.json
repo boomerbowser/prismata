@@ -3002,6 +3002,8 @@
             "fidelity": {
               "lite": {
                 "declarations": {
+                  "--_b-glimmer": "none",
+                  "--_b-reverie": "none",
                   "-webkit-backdrop-filter": "none",
                   "backdrop-filter": "none"
                 }
@@ -3127,6 +3129,8 @@
             "fidelity": {
               "lite": {
                 "declarations": {
+                  "--_b-glimmer": "none",
+                  "--_b-reverie": "none",
                   "-webkit-backdrop-filter": "none",
                   "backdrop-filter": "none"
                 }
@@ -3258,6 +3262,8 @@
             "fidelity": {
               "lite": {
                 "declarations": {
+                  "--_b-glimmer": "none",
+                  "--_b-reverie": "none",
                   "-webkit-backdrop-filter": "none",
                   "backdrop-filter": "none"
                 }
@@ -3405,6 +3411,8 @@
         "fidelity": {
           "lite": {
             "declarations": {
+              "--_b-glimmer": "none",
+              "--_b-reverie": "none",
               "-webkit-backdrop-filter": "none",
               "backdrop-filter": "none"
             }
@@ -3585,6 +3593,8 @@
             "fidelity": {
               "lite": {
                 "declarations": {
+                  "--_b-glimmer": "none",
+                  "--_b-reverie": "none",
                   "-webkit-backdrop-filter": "none",
                   "backdrop-filter": "none"
                 }
@@ -3727,6 +3737,8 @@
         "fidelity": {
           "lite": {
             "declarations": {
+              "--_b-glimmer": "none",
+              "--_b-reverie": "none",
               "-webkit-backdrop-filter": "none",
               "backdrop-filter": "none"
             }
@@ -3906,6 +3918,8 @@
             "fidelity": {
               "lite": {
                 "declarations": {
+                  "--_b-glimmer": "none",
+                  "--_b-reverie": "none",
                   "-webkit-backdrop-filter": "none",
                   "backdrop-filter": "none"
                 }
@@ -5120,6 +5134,8 @@
         "fidelity": {
           "lite": {
             "declarations": {
+              "--_b-glimmer": "none",
+              "--_b-reverie": "none",
               "-webkit-backdrop-filter": "none",
               "backdrop-filter": "none"
             }
@@ -5937,6 +5953,8 @@
         "fidelity": {
           "lite": {
             "declarations": {
+              "--_b-glimmer": "none",
+              "--_b-reverie": "none",
               "-webkit-backdrop-filter": "none",
               "backdrop-filter": "none"
             }
@@ -6032,6 +6050,8 @@
             "fidelity": {
               "lite": {
                 "declarations": {
+                  "--_b-glimmer": "none",
+                  "--_b-reverie": "none",
                   "-webkit-backdrop-filter": "none",
                   "backdrop-filter": "none"
                 }
@@ -6331,6 +6351,8 @@
             "fidelity": {
               "lite": {
                 "declarations": {
+                  "--_b-glimmer": "none",
+                  "--_b-reverie": "none",
                   "-webkit-backdrop-filter": "none",
                   "backdrop-filter": "none"
                 }
@@ -6433,6 +6455,8 @@
             "fidelity": {
               "lite": {
                 "declarations": {
+                  "--_b-glimmer": "none",
+                  "--_b-reverie": "none",
                   "-webkit-backdrop-filter": "none",
                   "backdrop-filter": "none"
                 }
@@ -6546,6 +6570,8 @@
             "fidelity": {
               "lite": {
                 "declarations": {
+                  "--_b-glimmer": "none",
+                  "--_b-reverie": "none",
                   "-webkit-backdrop-filter": "none",
                   "backdrop-filter": "none"
                 }
@@ -6739,6 +6765,8 @@
             "fidelity": {
               "lite": {
                 "declarations": {
+                  "--_b-glimmer": "none",
+                  "--_b-reverie": "none",
                   "-webkit-backdrop-filter": "none",
                   "backdrop-filter": "none"
                 }
@@ -6814,6 +6842,8 @@
             "fidelity": {
               "lite": {
                 "declarations": {
+                  "--_b-glimmer": "none",
+                  "--_b-reverie": "none",
                   "-webkit-backdrop-filter": "none",
                   "backdrop-filter": "none"
                 }
@@ -6889,6 +6919,8 @@
             "fidelity": {
               "lite": {
                 "declarations": {
+                  "--_b-glimmer": "none",
+                  "--_b-reverie": "none",
                   "-webkit-backdrop-filter": "none",
                   "backdrop-filter": "none"
                 }
