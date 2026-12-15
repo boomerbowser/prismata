@@ -529,7 +529,7 @@ console.log(`checked ${counts.nesting} framed elements on nested Frost`);
 // tools/measure-overlay-contrast.cjs --min-dark 3.)
 {
   const R = seed.overlays.separation.darkRim; let n = 0;
-  const boards = pages.flatMap((pg) => pg.layers).filter((a) => /^Overlay( picking)? \/ /.test(a.name));
+  const boards = pages.flatMap((pg) => pg.layers).filter((a) => /^Overlay( picking)? \/ /.test(a.name) && !/ \/ accessible \/ /.test(a.name));
   const dialogs = (l, acc) => { for (const c of l.layers || []) { if (c.name === 'Dialog') acc.push(c); else dialogs(c, acc); } return acc; };
   for (const a of boards) {
     const mode = a.name.split(' / ').pop().trim().toLowerCase(), D = dialogs(a, []);
@@ -539,6 +539,54 @@ console.log(`checked ${counts.nesting} framed elements on nested Frost`);
       if (!bd || !near(bd.color.alpha, want, 0.004)) fails.push(`${a.name}: dialog rim ${bd && bd.color.alpha} want ${want} (R-26)`); }
   }
   console.log(`checked ${n} dialog rims over overlays`);
+}
+// R-60 (24A): accessible overlay boards (without blur / less transparency) — fill, 0.88 opacity, and opaque dialog.
+{
+  const acc = seed.overlays.accessible;
+  const boards = pages.flatMap((pg) => pg.layers).filter((a) => /^Overlay \/ [^/]+ \/ accessible \/ [^/]+ \/ [^/]+$/.test(a.name));
+  const ownColour = (T, O) => {
+    let c = T.colours.canvas.rgb.slice();
+    const over = (r, a) => { c = c.map((v, i) => v * (1 - a) + r[i] * a); };
+    if (O.dim) { const d = T.colours['mirage-fill']; over(d.rgb, d.alpha * O.dim); }
+    if (O.fill) { const f = T.colours[O.fill]; over(f.rgb, f.alpha); }
+    return c.map((v) => Math.round(v));
+  };
+  let n = 0;
+  for (const a of boards) {
+    const [, oname, , pal, mode] = a.name.split(' / ');
+    const p = pal.toLowerCase(), m = mode.toLowerCase(), T = seed.palettes[p] && seed.palettes[p][m];
+    const O = seed.explorations.overlays.find((o) => o.name === oname);
+    if (!T || !O) { fails.push(`${a.name}: unknown palette/overlay`); continue; }
+    n++;
+    const ov = (a.layers || []).find((l) => l.name === `${O.name} without blur`);
+    if (!ov || !ov.style) { fails.push(`${a.name}: missing ${O.name} without blur`); continue; }
+    if ((ov.style.blurs || []).some((b) => b.isEnabled)) fails.push(`${a.name}: accessible overlay must not blur (R-60)`);
+    const fills = (ov.style.fills || []).filter((f) => f.isEnabled);
+    const layerOp = ov.style.contextSettings ? ov.style.contextSettings.opacity : 1;
+    if (O.base === 'plastic') {
+      if (!fills.some((f) => f.fillType === 1)) fails.push(`${a.name}: Sky accessible missing atmosphere`);
+      if (!near(layerOp, acc.opacity, 0.004)) fails.push(`${a.name}: opacity ${layerOp} want ${acc.opacity} (R-60)`);
+    } else {
+      const f = fills.find((x) => x.fillType === 0), wantRgb = ownColour(T, O);
+      if (!f) fails.push(`${a.name}: missing solid fill`);
+      else {
+        const gotRgb = toRgb(f.color), effOp = f.color.alpha * layerOp;
+        if (gotRgb.some((v, i) => Math.abs(v - wantRgb[i]) > 1)) fails.push(`${a.name}: fill ${gotRgb} want ${wantRgb} (R-60)`);
+        if (!near(effOp, acc.opacity, 0.004)) fails.push(`${a.name}: opacity ${effOp} want ${acc.opacity} (R-60)`);
+      }
+    }
+    const dlg = (a.layers || []).find((l) => l.name === 'Dialog, opaque');
+    if (!dlg || !dlg.style) { fails.push(`${a.name}: missing Dialog, opaque (R-60)`); continue; }
+    const df = (dlg.style.fills || []).find((f) => f.fillType === 0 && f.isEnabled), surf = T.colours.surface;
+    if (!df || toRgb(df.color).some((v, i) => Math.abs(v - surf.rgb[i]) > 1) || !near(df.color.alpha, surf.alpha, 0.004)) fails.push(`${a.name}: opaque dialog fill is not surface`);
+    const db = (dlg.style.borders || []).find((b) => b.isEnabled), outl = T.colours.outline;
+    if (!db || !near(db.thickness, 1, 0.01) || toRgb(db.color).some((v, i) => Math.abs(v - outl.rgb[i]) > 1) || !near(db.color.alpha, outl.alpha, 0.004)) fails.push(`${a.name}: opaque dialog border is not outline`);
+    const wantSh = T.elevation.float.filter((l) => !l.inner);
+    const gotSh = (dlg.style.shadows || []).filter((s) => s.isEnabled);
+    if (gotSh.length !== wantSh.length || (dlg.style.innerShadows || []).some((s) => s.isEnabled)) fails.push(`${a.name}: opaque dialog shadows want ${wantSh.length} outer, 0 inner`);
+  }
+  if (boards.length !== seed.explorations.overlays.length * 2) fails.push(`accessible overlay boards: ${boards.length} want ${seed.explorations.overlays.length * 2}`);
+  console.log(`checked ${n} accessible overlay boards (R-60)`);
 }
 // R-53 (2A): the rim's 3:1 itself, read from the pixels at every 4pt along each dark dialog's edge
 { const r = checkDialogRim(FILE, pages, seed, fails, process.env.TMPDIR); console.log(`checked ${r.dialogs} dark dialog rims over overlays at ${r.points} points along their edges, lowest ${r.lowest ? r.lowest.v.toFixed(2) + ':1' : 'none'} (R-26, R-53)`); }

@@ -5558,6 +5558,42 @@
    "meridian": "1C, 2A, 3A, 4A, 5A, 6A, 7A, 8A, 9A, 10A, 11A",
    "question": "Is the brief's first line the approval of the baseline? (REVIEW.md, 2026-12-08, R-58)",
    "set": {}
+  },
+  {
+   "id": "R-60",
+   "date": "2026-12-13",
+   "scope": "record",
+   "status": "ruled (stage 2 design): 24A accessible overlays keep each overlay's own colour over the canvas at 0.88 opacity; 26B full keeps its extras outside the approved look; 27B whole-window overlays bend at the window edge.",
+   "meridian": "23: Mirage is an overlay option. There is no \"Mirage option\" aside from accessible variants of the Mirage overlay option. 24A. 25A. 26B. 27B. Keep in mind we'd prefer as few compromises as possible between the new baseline and the platforms its rendered on.",
+   "question": "proposals/2026-12-13-materials-and-overlays-questions.md (P-23 to P-27)",
+   "set": {
+    "overlays.accessible": {
+     "value": {
+      "opacity": 0.88,
+      "rule": "Without blur, or with less transparency, an overlay is its own colour over the canvas at this opacity. Sky is its atmosphere. Oasis and Aura change only for less transparency."
+     },
+     "core": "mirage-fallback-fill (one dark scrim for every overlay)",
+     "why": "Meridian, 24A (MF-1): each overlay keeps its own colour at 88% when blur is off or less transparency is requested."
+    }
+   }
+  },
+  {
+   "id": "R-61",
+   "date": "2026-12-13",
+   "scope": "record",
+   "status": "ruled (stage 2 design approved, P-32 A): 29B Mirage is the family name only and the five overlays keep their names and are called overlays; 30A one setting overlay at any level; 31A glass bends on weak devices too except in lite.",
+   "meridian": "29B but only refer to Mirage as the family name and when you need to describe the overlays call them overlays and not Mirage as it will confuse human members of our team. 30A. 31A. 32A",
+   "question": "proposals/2026-12-13-materials-and-overlays-questions.md (P-29 to P-32)",
+   "set": {}
+  },
+  {
+   "id": "R-62",
+   "date": "2026-12-14",
+   "scope": "record",
+   "status": "ruled (stage 2 plan approved): 33A Task 3 included; 34A new code names say overlay with old names kept as deprecated aliases; 35A controls keep glass on Resin; 36A separate review agent before each PR; 37A PR #28 and stage 2 PRs merge once checks pass.",
+   "meridian": "33A, 34A, 35A, 36A, 37A",
+   "question": "proposals/2026-12-13-materials-and-overlays-questions.md (P-33 to P-37)",
+   "set": {}
   }
  ]
 }
