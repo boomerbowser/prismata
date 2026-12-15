@@ -34,15 +34,17 @@ Every component is made of one or more of these surfaces. Its Surface row names 
 | --- | --- | --- | --- | --- |
 | <a id="surface-plastic"></a>**Plastic foundation** `plastic` | Plastic | <code>.pr-plastic</code> | 6 | The root scene or window. One contextual, opaque foundation per view; never a component. |
 | <a id="surface-frost"></a>**Frost panel** `frost` | Frost | <code>.pr-frost</code> | 47 | Intermediate task frames and every transient surface that opens over content: side panels, drawers, sheets and app bars, and menus, popovers, tooltips and toasts (R15e). Reading content inside it sits on Haze. `.pr-frost.bar` is a transient overlay shaped as a row of controls, a pill with 4px padding: the selection toolbar over highlighted text. `.pane` takes the content radius, for a pane beside content: a navigation rail, a filter panel, a workspace pane. `.flat` drops the grain. `.docked` is a pane docked to the window's edges, with no rim, radius or shadow: an app bar, a sidebar. `.sheet` slides over content from an edge, with the `--pr-edge` rim, the content radius and the float shadow: a drawer. `.reading` holds a Haze reading fill on `::after`, inset by `--pr-frost-reading-inset` (default `--pr-haze-inset`): a toast, a popover. `.flat` composes with `.pane`, `.docked` and `.sheet` (2.7.0). |
-| <a id="surface-haze"></a>**Haze reading surface** `haze` | Haze | <code>.pr-haze</code> | 85 | Anything read: cards, rows, panels, wells, forms, messages, decisions. 80% fill, 1.95px feather on an isolated paint layer, crisp foreground. `.pr-well` is the same recipe recessed into a Frost or Resin frame. `.pr-haze.overlay` is the recessed overlay: a transient overlay opened inside a pane that is already lifted, drawn as a flat Haze fill with the `--pr-edge` rim and the content shadow, so it can be told from the pane it sits in. `.inset` is a reading card with no border box, its fill inset by `--pr-haze-inset` and no shadow under it: an alert, a result, a product card. `.flush` is the same card filled to its own edge: a thumbnail, a slide, a chart node. `.flat` is the fill on the element itself, with no feather and no layer: a list or accordion row. `.flat.sunken` falls back to the alternate surface instead of the surface: a placeholder. `.raised` gives the fill the float shadow: a command palette (2.7.0). |
-| <a id="surface-resin"></a>**Resin plane** `resin` | Resin | <code>.pr-resin</code> | 13 | One floating Resin plane with no reading fill of its own, pill-shaped unless it is a panel: a player's transport bar, a pinned element, a Resin handle over imagery or between regions. Controls inside it lose their own backdrop filter, because Resin never contains Resin. A plane whose controls are labels to be read holds a Haze fill as well, and is a dock. `.pr-resin.transport` is the media transport: the pill with 4px block and 12px inline padding around its 48px controls (58px tall with its rim), with tabular time readouts, wrapping to a second row in a player narrower than 420px. `.pr-media` is the stage it sits on (the content radius, the letterbox, `--pr-media-aspect` and `--pr-media-fit`), and `.pr-media-bar` is the region inset 12px, or the safe area in full screen, that holds the transport. `.flat` drops the sheen layers, for a plane that is a mark rather than a control: a step or timeline marker. `.divider` is the handle between resizable regions: the Resin fill and blur only, with no rim, shadow or sheen, falling back to the outline colour (2.7.0). |
+| <a id="surface-haze"></a>**Haze reading surface** `haze` | Haze | <code>.pr-haze</code> | 85 | Anything read: cards, rows, panels, wells, forms, messages, decisions. 80% fill, 1.95px feather on an isolated paint layer, crisp foreground. `.pr-well` is the same recipe recessed into a Frost or Resin frame. `.pr-haze.overlay` is the recessed overlay: a transient overlay opened inside a pane that is already lifted, drawn as a flat Haze fill with the `--pr-edge` rim and the content shadow, so it can be told from the pane it sits in. `.inset` is a reading card with no border box, its fill inset by `--pr-haze-inset` and no shadow under it: an alert, a result, a product card. `.flush` is the same card filled to its own edge: a thumbnail, a slide, a chart node. `.flat` is the fill on the element itself, with no feather and no layer: a list or accordion row. `.flat.sunken` falls back to the alternate surface instead of the surface: a placeholder. `.raised` gives raised elevation; `.dipped` sinks inward with inner layers only. |
+| <a id="surface-resin"></a>**Resin plane** `resin` | Resin | <code>.pr-resin</code> | 13 | One floating Resin plane with no reading fill of its own, pill-shaped unless it is a panel: a player's transport bar, a pinned element, a Resin handle over imagery or between regions. Its glass sits on `::before` beside its content so controls inside it keep their own glass (P-35 A), while a nested Resin plane still loses its backdrop filter. A plane whose controls are labels to be read holds a Haze fill as well, and is a dock. `.pr-resin.transport` is the media transport: the pill with 4px block and 12px inline padding around its 48px controls (58px tall with its rim), with tabular time readouts, wrapping to a second row in a player narrower than 420px. `.pr-media` is the stage it sits on (the content radius, the letterbox, `--pr-media-aspect` and `--pr-media-fit`), and `.pr-media-bar` is the region inset 12px, or the safe area in full screen, that holds the transport. `.flat` drops the sheen layers, for a plane that is a mark rather than a control: a step or timeline marker. `.divider` is the handle between resizable regions: the Resin fill and blur only, with no rim, shadow or sheen, falling back to the outline colour (2.7.0). |
 | <a id="surface-resin-panel"></a>**Resin panel** `resin-panel` | Resin | <code>.pr-resin.panel</code> | 1 | The Resin plane with the content radius instead of the pill, for a floating control plane that is a rectangle: a floating window, a media control bar wider than it is tall. Same fill, rim, blur and float shadow; only the geometry changes. |
 | <a id="surface-control"></a>**Resin control** `control` | Resin + Haze | <code>.pr-button</code> | 16 | An action: a Resin shell with the 8px-inset Haze reading pad and the optical sheen. Pill geometry with `.pr-button`, which coats a `button` or an `a`; `.pr-control` coats any element. `.primary` tints the pad, `.quiet` removes it, `.danger` adds the destructive boundary. Selected state is the primary pad plus label weight 800. |
 | <a id="surface-field"></a>**Field shell** `field` | Resin + Haze | <code>.pr-field-shell</code> | 28 | The Resin surround of a native text entry, with the Haze well the value is read on and the circular field-state badge. The native control keeps its functional boundary and semantics. `.pr-editor` is the editable surface inside a rich text field: the shared prose vocabulary (headings, lists, checklists, marks, insertions and deletions) with the primary caret and a 28% primary selection, distinct from the primary-soft highlight (D-34). `.pr-editor-toolbar` is its toolbar, above the text on a fine pointer and below it, clear of the touch keyboard, on a coarse one. `.block` is the shell as a block that fills its row, for a field laid out in a form (2.7.0). |
 | <a id="surface-compact"></a>**Compact display** `compact` | Resin + Haze | <code>.pr-resin-haze</code> | 5 | Small information displays that sit on content: tags, badges, labels, keyboard caps. A Resin shell with the inset Haze pad, 18px radius. Not for anything that opens. Transient overlays are Frost. `.count` is the size for a count: a 20px circle that grows to a pill, filled to its own edge, with no block padding. |
+| <a id="surface-frost-haze"></a>**Static frame** `frost-haze` | Frost + Haze | <code>.pr-frost-haze</code> | 0 | Static information displays (non-interactive tags, labels, board plates, counts) framed in Frost with raised Haze 8px inside (R-9, R-10). Same padding as `.pr-resin-haze`, while interactive elements use `.pr-resin-haze`. `.count` sizes it for a 20px circle or compact pill filled to its own edge. |
 | <a id="surface-stone"></a>**Stone label backing** `stone` | Stone | <code>.pr-stone</code> | 3 | A label over an unknown or moving backdrop: a caption on media, a status bar over a scene. 55% light / 60% dark fill, feathered like Haze, crisp text. `.pr-media-caption` is a caption cue rendered by the library: the Stone backing on a box above the transport, never under it. `.large`, `.larger` and `.solid` are the reader's caption style: a cue 1.25 or 1.5 times the size, and a cue on the opaque surface. `::cue` on a `.pr-media` video is the flat fill for the browser's own renderer, which follows the reader's system caption settings. |
-| <a id="surface-mirage"></a>**Mirage scrim** `mirage` | Mirage | <code>.pr-mirage</code> | 10 | The chromatic diffusion of the real scene behind a modal. Never a content surface; the decision surface above it is Haze. The opaque setting draws it as the flat fallback fill, as reduced transparency does (2.7.0). |
-| <a id="surface-dialog"></a>**Dialog** `dialog` | Haze + Mirage | <code>.pr-dialog</code> | 2 | A Haze decision surface over a Mirage scrim, with the float shadow. Modality, focus and dismissal are the product's. The surface does not scroll: `.pr-dialog-body`, worn with `.pr-scroll-frost`, scrolls inside it, so the title stays in view and the edge fade does not dissolve the surface. `position: fixed` is for a native `&lt;dialog&gt;`; on any other element the host positions it. |
+| <a id="surface-overlay"></a>**Overlay** `overlay` | None | <code>.pr-overlay</code> | 10 | The overlay layer behind a modal, drawer, or scrim. Carries no material of its own; instead renders whichever of the five Mirage-family options (`glimmer` default, `reverie`, `oasis`, `aura`, `sky`) is chosen in `data-prismata-overlay`, falling back to accessible `0.88` over canvas paints under reduced transparency or the opaque setting. |
+| <a id="surface-mirage"></a>**Overlay (deprecated alias)** `mirage` | None | <code>.pr-mirage</code> | 0 | Deprecated alias for `overlay` (`.pr-overlay`). Kept so 3.x markup and consumers reading surface id `mirage` continue to resolve the same overlay recipe. |
+| <a id="surface-dialog"></a>**Dialog** `dialog` | Resin + Haze | <code>.pr-dialog</code> | 2 | A Resin frame (panel radius 34px, padding 16px, float shadow, `--pr-dialog-rim`) over the product's overlay, holding a `.pr-dialog-reading` Haze surface (18px radius) with actions on Resin 16px below. Without `.pr-dialog-reading`, the dialog draws one Haze pad 16px inside (`::after`) so 3.x markup stays readable. `.pr-dialog-body`, worn with `.pr-scroll-frost`, scrolls inside `.pr-dialog-reading`. `position: fixed` is for a native `&lt;dialog&gt;`; on any other element the host positions it. |
 | <a id="surface-indicator"></a>**Indicator** `indicator` | Haze | <code>.pr-indicator</code> | 1 | A 20px informational circle painting Haze on an isolated layer, or, as `.pr-indicator.pill`, the primary fill that travels behind the selected segment of a strip (D-37): tabs, a segmented control, the dock, bottom navigation or a toggle button group. The circle is Haze rather than Resin, because it sits on a surface that is often already translucent. Neither is ever the only mark of a selection: the selected segment keeps its label weight, and the circle never marks one at all. |
 | <a id="surface-status"></a>**Status badge** `status` | Resin + Haze | <code>.pr-status</code> | 1 | The semantic ink and surface pair behind a symbol, with words beside it. Status colours are independent of the palette and are never redefined by it. |
 | <a id="surface-bubble"></a>**Authored bubble** `bubble` | Haze | <code>.pr-bubble</code> | 1 | A Haze message surface with a directional tight corner. `.own` uses the palette's own-content pair. |
@@ -423,13 +425,13 @@ An icon-only control that discloses navigation on narrow viewports.
 
 ### Command palette
 
-A Mirage-backed overlay with a search field, grouped results and keyboard hints.
+An overlay from the product's option holding a Resin frame, a Haze reading surface, a dipped search well, raised Haze highlighted rows, and keyboard hints.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>closed, open, searching, empty, loading</td></tr>
-<tr><th scope="row">Material</th><td>Mirage scrim, Haze decision surface, Resin field shell</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-mirage">Mirage scrim</a> → <a href="#surface-dialog">Dialog</a> → <a href="#surface-field">Field shell</a></td></tr>
-<tr><th scope="row">Geometry</th><td>Content radius; results list inset 8px</td></tr>
+<tr><th scope="row">Material</th><td>Product's overlay; Resin frame, Haze reading surface, dipped well search field, raised Haze highlighted row</td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-overlay">Overlay</a> → <a href="#surface-dialog">Dialog</a> → <a href="#surface-field">Field shell</a></td></tr>
+<tr><th scope="row">Geometry</th><td>Panel radius (34px) and 16px padding on the Resin frame; 18px radius on the Haze reading surface; dipped search well and raised Haze highlighted row</td></tr>
 <tr><th scope="row">Semantics</th><td>Modal dialog with a combobox; aria-activedescendant for the highlighted result</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Overlay material, result row treatment, keyboard hint styling</td></tr>
 <tr><th scope="row">Product owns</th><td>The command registry, search, modality, focus containment and focus return</td></tr>
@@ -2242,8 +2244,8 @@ A scrim over a region with a centred activity mark, blocking interaction.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>hidden, visible</td></tr>
-<tr><th scope="row">Material</th><td>Mirage at region scope</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-mirage">Mirage scrim</a></td></tr>
+<tr><th scope="row">Material</th><td>The product's overlay at region scope</td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-overlay">Overlay</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Inherits the region's radius</td></tr>
 <tr><th scope="row">Semantics</th><td>Blocked content is inert; focus does not enter it; the reason is announced</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Scrim, mark placement, inert treatment</td></tr>
@@ -2307,8 +2309,8 @@ A sequence of steps that points at parts of the interface.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>hidden, active, focus-visible</td></tr>
-<tr><th scope="row">Material</th><td>Frost step panel over a Mirage scrim</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-mirage">Mirage scrim</a></td></tr>
+<tr><th scope="row">Material</th><td>Frost step panel over the product's overlay</td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-overlay">Overlay</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Panel keeps panel radius; the highlight follows the target's own radius.</td></tr>
 <tr><th scope="row">Semantics</th><td>Focus moves to each step; the sequence is escapable and its position is announced.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Panel and scrim material, step motion, focus management</td></tr>
@@ -2371,28 +2373,28 @@ Surfaces that sit above the scene. Prismata supplies the material and the separa
 
 ### Dialog
 
-A Mirage scrim, a Haze decision surface, a title, body and named actions.
+A Resin frame over the product's overlay, a Haze reading surface holding title and body, and actions on Resin 16px below.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>closed, opening, open, closing</td></tr>
-<tr><th scope="row">Material</th><td>Mirage scrim; 80% feathered Haze surface above it</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-dialog">Dialog</a> → <a href="#surface-mirage">Mirage scrim</a></td></tr>
-<tr><th scope="row">Geometry</th><td>Panel radius (the content radius plus 6px), as .pr-dialog draws it; 12px minimum from content to the feathered edge</td></tr>
+<tr><th scope="row">Material</th><td>Product's overlay; Resin frame (float shadow, dialog rim) with Haze reading surface inside</td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-dialog">Dialog</a> → <a href="#surface-overlay">Overlay</a></td></tr>
+<tr><th scope="row">Geometry</th><td>Panel radius (34px) and 16px padding on the Resin frame; 18px radius on the Haze reading surface with actions 16px below</td></tr>
 <tr><th scope="row">Semantics</th><td>Real modal semantics with a named dialog, focus containment, Escape, and focus return to the trigger</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Scrim, surface, entrance and exit motion, elevation</td></tr>
 <tr><th scope="row">Product owns</th><td>Modality, focus management, the decision itself and its consequences</td></tr>
-<tr><th scope="row">Motion</th><td><code>mirage</code>, <code>mirage-out</code>, <code>dismiss</code></td></tr>
+<tr><th scope="row">Motion</th><td><code>overlay</code>, <code>overlay-out</code>, <code>dismiss</code></td></tr>
 <tr><th scope="row">Parity</th><td>mantine:Modal · mui:Dialog · antd:Modal</td></tr>
 </tbody></table></div>
 
 ### Drawer
 
-An edge-anchored panel over a Mirage scrim, with a label and a close control.
+An edge-anchored panel over the product's overlay, with a label and a close control.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>closed, open, dragging</td></tr>
-<tr><th scope="row">Material</th><td>Mirage scrim and a Frost panel</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-mirage">Mirage scrim</a></td></tr>
+<tr><th scope="row">Material</th><td>The product's overlay and a Frost panel</td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-overlay">Overlay</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Panel radius on the inner edges only</td></tr>
 <tr><th scope="row">Semantics</th><td>Dialog semantics when modal; a complementary region when not. Modality must be real, not implied.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Panel material, edge geometry, entrance direction</td></tr>
@@ -2483,17 +2485,17 @@ Short supplemental text on a small Frost surface, anchored to its trigger.
 
 ### Scrim
 
-The Mirage layer separating an overlay from the scene beneath it.
+The overlay layer separating a modal from the scene beneath it.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>hidden, visible</td></tr>
-<tr><th scope="row">Material</th><td>Mirage: chromatic diffusion of the real scene beneath</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-mirage">Mirage scrim</a></td></tr>
+<tr><th scope="row">Material</th><td>One of the five overlay options (`glimmer`, `reverie`, `oasis`, `aura`, `sky`)</td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-overlay">Overlay</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Full viewport, or region-scoped for a local overlay</td></tr>
 <tr><th scope="row">Semantics</th><td>Content beneath is inert; the scrim is not a focus target; clicking it dismisses only when dismissal is safe</td></tr>
-<tr><th scope="row">Prismata supplies</th><td>The complete Mirage recipe and its reduced-transparency fallback</td></tr>
+<tr><th scope="row">Prismata supplies</th><td>The five overlay recipes and their accessible fallbacks</td></tr>
 <tr><th scope="row">Product owns</th><td>Inertness, dismissal policy and stack order</td></tr>
-<tr><th scope="row">Motion</th><td><code>mirage</code>, <code>mirage-out</code></td></tr>
+<tr><th scope="row">Motion</th><td><code>overlay</code>, <code>overlay-out</code></td></tr>
 <tr><th scope="row">Parity</th><td>mui:Backdrop · mantine:Overlay · antd:—</td></tr>
 </tbody></table></div>
 
@@ -3615,8 +3617,8 @@ A set of media with a full-screen viewer.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, open, focus-visible</td></tr>
-<tr><th scope="row">Material</th><td>Thumbnails are Haze; the viewer sits on a Mirage scrim</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a> → <a href="#surface-mirage">Mirage scrim</a></td></tr>
+<tr><th scope="row">Material</th><td>Thumbnails are Haze; the viewer sits on the product's overlay</td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a> → <a href="#surface-overlay">Overlay</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Thumbnails keep the content radius; the viewer is full-bleed within the scrim.</td></tr>
 <tr><th scope="row">Semantics</th><td>The viewer is a dialog: focus is contained, Escape closes, and arrows move between items with position announced.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Scrim material, thumbnail material, the transition between thumbnail and viewer</td></tr>
@@ -3631,8 +3633,8 @@ A single media item enlarged over a scrim.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>hidden, open, focus-visible</td></tr>
-<tr><th scope="row">Material</th><td>Mirage scrim; the item sits above it</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-mirage">Mirage scrim</a></td></tr>
+<tr><th scope="row">Material</th><td>The product's overlay; the item sits above it</td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-overlay">Overlay</a></td></tr>
 <tr><th scope="row">Geometry</th><td>The item keeps its own aspect; the scrim is full-bleed.</td></tr>
 <tr><th scope="row">Semantics</th><td>A dialog. Zoom and pan are keyboard reachable, and closing returns focus to the thumbnail.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Scrim material, the open and close motion</td></tr>
@@ -3760,8 +3762,8 @@ Product media with thumbnails and zoom.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, zoomed, focus-visible</td></tr>
-<tr><th scope="row">Material</th><td>Haze thumbnails; Mirage scrim when enlarged</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a> → <a href="#surface-mirage">Mirage scrim</a></td></tr>
+<tr><th scope="row">Material</th><td>Haze thumbnails; the product's overlay when enlarged</td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a> → <a href="#surface-overlay">Overlay</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Thumbnails keep the content radius; the viewer is full-bleed within the scrim.</td></tr>
 <tr><th scope="row">Semantics</th><td>Arrow keys move between items with position announced; zoom is keyboard reachable.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Scrim and thumbnail materials, the transition into the viewer</td></tr>
@@ -4528,8 +4530,8 @@ A guided first-run sequence with progress.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, active, complete, skipped</td></tr>
-<tr><th scope="row">Material</th><td>Frost panel over a Mirage scrim</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-mirage">Mirage scrim</a></td></tr>
+<tr><th scope="row">Material</th><td>Frost panel over the product's overlay</td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-overlay">Overlay</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Panel radius; the highlight follows the target radius.</td></tr>
 <tr><th scope="row">Semantics</th><td>Escapable at every step; progress announced; focus moves with the step.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Panel and scrim materials, step motion, focus management</td></tr>

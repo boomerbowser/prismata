@@ -103,14 +103,28 @@
       "ambient": true
     },
     {
-      "id": "mirage-flow",
-      "file": "mirage-flow.frag",
-      "material": "mirage",
+      "id": "overlay-flow",
+      "file": "overlay-flow.frag",
+      "material": "overlay",
       "signatures": [
         "iris"
       ],
       "blend": "screen",
-      "claim": "Mirage washes across a scene as a curved front. A flow field advects the front so its edge is organic rather than a geometric ellipse.",
+      "claim": "An overlay washes across a scene as a curved front. A flow field advects the front so its edge is organic rather than a geometric ellipse.",
+      "degradesTo": "The existing clip-path ellipse reveal.",
+      "ambient": false
+    },
+    {
+      "id": "mirage-flow",
+      "file": "mirage-flow.frag",
+      "material": "mirage",
+      "deprecated": true,
+      "aliasOf": "overlay-flow",
+      "signatures": [
+        "iris"
+      ],
+      "blend": "screen",
+      "claim": "Deprecated alias for `overlay-flow`. An overlay washes across a scene as a curved front. A flow field advects the front so its edge is organic rather than a geometric ellipse.",
       "degradesTo": "The existing clip-path ellipse reveal.",
       "ambient": false
     }

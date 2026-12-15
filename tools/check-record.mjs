@@ -17,11 +17,17 @@ import { resolve } from 'node:path';
 const ROOT = resolve(import.meta.dirname, '..');
 const read = (file) => readFileSync(resolve(ROOT, file), 'utf8');
 
-const NOT_CARRIED = [
-  { what: 'glass brightness (Frost and Resin)', stage: 2 },
-  { what: 'refraction (Frost and Resin)', stage: 2 },
-  { what: 'the five Mirage overlays', stage: 2 },
-];
+const NOT_CARRIED = [];
+const RETIRED_ROLES = {
+  'mirage-fallback-fill': 'R-60 (replaced by --pr-overlay-<name>-accessible)',
+};
+const ownOverlayColour = (want, spec) => {
+  let c = want.colours.canvas.rgb.slice();
+  const over = (rgb, a) => { c = c.map((v, i) => v * (1 - a) + rgb[i] * a); };
+  if (spec.dim) { const d = want.colours['mirage-fill']; over(d.rgb, d.alpha * spec.dim); }
+  if (spec.fill) { const f = want.colours[spec.fill]; over(f.rgb, f.alpha); }
+  return c.map((v) => Math.round(v));
+};
 const MATERIALS = {
   frost: { diffusion: 'frost-blur', saturation: 'frost-saturation', grain: 'grain-opacity' },
   resin: { diffusion: 'resin-blur', saturation: 'resin-saturation' },
@@ -84,6 +90,7 @@ export function distance() {
         if (!got.same) misses.push({ where: `${palette} ${mode} ${what}`, core: got.value, record: expected });
       };
       for (const [role, c] of Object.entries(want.colours)) {
+        if (role in RETIRED_ROLES) continue;
         compare(role, c.sketch, () => ({ value: env[`--pr-${role}`], same: sameColour(colour(env[`--pr-${role}`], env), [...c.rgb, c.alpha]) }));
       }
       for (const level of ['content', 'panel', 'float', 'focus', 'hazeInResin']) {
@@ -92,6 +99,46 @@ export function distance() {
           return { value: css, same: sameLayers(layers(css, env), want.elevation[level]) };
         });
       }
+      const inkRgb = (s) => {
+        const base = want.colours[s.role].rgb;
+        if (!s.toward) return base;
+        const target = s.toward === 'white' ? [255, 255, 255] : [0, 0, 0];
+        return base.map((v, i) => Math.round(v + (target[i] - v) * s.amount));
+      };
+      const raisedSpec = record.hazeRaised;
+      const darkSpec = record.darkRaised;
+      const raisedExp = want.elevation[mode === 'dark' ? darkSpec.base : raisedSpec.base]
+        .filter((l) => !l.inner)
+        .map((l) => ({
+          inner: false,
+          x: l.x,
+          y: l.y * raisedSpec.outer.yScale,
+          blur: l.blur * raisedSpec.outer.blurScale,
+          spread: l.spread,
+          colour: { rgb: l.colour.rgb, alpha: l.colour.alpha * raisedSpec.outer.alphaScale[mode] },
+        }));
+      for (const l of raisedSpec.add[mode]) {
+        const spec = (mode === 'dark' && l.role === 'rim' && !l.inner)
+          ? { ...darkSpec.rim, x: l.x, y: l.y, blur: l.blur, alpha: l.alpha }
+          : l;
+        raisedExp.push({ inner: !!l.inner, x: spec.x, y: spec.y, blur: spec.blur, spread: 0, colour: { rgb: inkRgb(spec), alpha: spec.alpha } });
+      }
+      compare('elevation raised', `${raisedExp.length} layers`, () => {
+        const css = env['--pr-shadow-raised'];
+        return { value: css, same: sameLayers(layers(css, env), raisedExp) };
+      });
+      const dippedExp = record.dipped.recipe[mode].map((l) => ({
+        inner: !!l.inner,
+        x: l.x,
+        y: l.y,
+        blur: l.blur,
+        spread: 0,
+        colour: { rgb: inkRgb(l), alpha: l.alpha },
+      }));
+      compare('elevation dipped', `${dippedExp.length} layers`, () => {
+        const css = env['--pr-shadow-dipped'];
+        return { value: css, same: sameLayers(layers(css, env), dippedExp) };
+      });
       for (const [material, values] of Object.entries(MATERIALS)) {
         for (const [key, property] of Object.entries(values)) {
           const expected = want.materials[material][key];
@@ -102,6 +149,72 @@ export function distance() {
           });
         }
       }
+      for (const material of ['frost', 'resin']) {
+        for (const prop of ['brightness', 'distortion', 'depth']) {
+          const expected = want.materials[material].glass[prop];
+          const cssName = prop === 'brightness' ? '--pr-glass-brightness' : `--pr-${material}-${prop}`;
+          compare(`${material} glass ${prop}`, expected, () => {
+            const value = parseFloat(env[cssName]);
+            return { value, same: near(value, expected, 0.001) };
+          });
+        }
+      }
+      const overlaySpecs = Object.fromEntries(record.explorations.overlays.map((o) => [o.name.toLowerCase(), o]));
+      const accAlpha = record.overlays.accessible.opacity;
+      compare('overlay glimmer', want.colours['resin-fill'].sketch, () => {
+        const css = env['--pr-overlay-glimmer'];
+        const m = /^linear-gradient\((rgba?\([^)]+\)),\s*(rgba?\([^)]+\))\),\s*(rgba?\([^)]+\))$/.exec(css);
+        if (!m || m[1] !== m[2]) return { value: css, same: false };
+        const top = want.colours['resin-fill'], bot = want.colours['mirage-fill'];
+        return {
+          value: css,
+          same: sameColour(colour(m[1], env), [...top.rgb, top.alpha])
+            && sameColour(colour(m[3], env), [...bot.rgb, bot.alpha * overlaySpecs.glimmer.dim]),
+        };
+      });
+      compare('overlay reverie', want.colours['frost-fill'].sketch, () => ({
+        value: env['--pr-overlay-reverie'],
+        same: sameColour(colour(env['--pr-overlay-reverie'], env), [...want.colours['frost-fill'].rgb, want.colours['frost-fill'].alpha]),
+      }));
+      compare('overlay oasis', want.colours['haze-fill'].sketch, () => ({
+        value: env['--pr-overlay-oasis'],
+        same: sameColour(colour(env['--pr-overlay-oasis'], env), [...want.colours['haze-fill'].rgb, want.colours['haze-fill'].alpha * overlaySpecs.oasis.opacity]),
+      }));
+      compare('overlay aura', want.colours['stone-fill'].sketch, () => ({
+        value: env['--pr-overlay-aura'],
+        same: sameColour(colour(env['--pr-overlay-aura'], env), [...want.colours['stone-fill'].rgb, want.colours['stone-fill'].alpha]),
+      }));
+      compare('overlay sky', `var(--pr-atmosphere-image) ${want.colours.canvas.sketch}`, () => {
+        const css = env['--pr-overlay-sky'];
+        const prefix = 'var(--pr-atmosphere-image) ';
+        return {
+          value: css,
+          same: css.startsWith(prefix) && sameColour(colour(css.slice(prefix.length), env), [...want.colours.canvas.rgb, want.colours.canvas.alpha]),
+        };
+      });
+      for (const name of ['glimmer', 'reverie', 'oasis', 'aura']) {
+        const wantRgb = ownOverlayColour(want, overlaySpecs[name]);
+        compare(`overlay ${name} accessible`, `rgba(${wantRgb.join(', ')}, ${accAlpha})`, () => ({
+          value: env[`--pr-overlay-${name}-accessible`],
+          same: sameColour(colour(env[`--pr-overlay-${name}-accessible`], env), [...wantRgb, accAlpha]),
+        }));
+      }
+      compare('overlay sky accessible', `var(--pr-atmosphere-image) ${want.colours.canvas.sketch}`, () => {
+        const css = env['--pr-overlay-sky-accessible'];
+        const prefix = 'var(--pr-atmosphere-image) ';
+        return {
+          value: css,
+          same: css.startsWith(prefix) && sameColour(colour(css.slice(prefix.length), env), [...want.colours.canvas.rgb, want.colours.canvas.alpha]),
+        };
+      });
+      const darkRim = record.overlays.separation.darkRim;
+      const wantRim = mode === 'dark'
+        ? [...want.colours[darkRim.role].rgb, darkRim.alpha]
+        : [...want.colours.rim.rgb, want.colours.rim.alpha];
+      compare('dialog rim', `rgba(${wantRim.slice(0, 3).join(', ')}, ${wantRim[3]})`, () => ({
+        value: env['--pr-dialog-rim'],
+        same: sameColour(colour(env['--pr-dialog-rim'], env), wantRim),
+      }));
     }
   }
   return { total, matched: total - misses.length, misses, notCarried: NOT_CARRIED };

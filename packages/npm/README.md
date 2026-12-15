@@ -44,10 +44,10 @@ change the palette. They do not change this order.
 |---|---|
 | Plastic | The opaque foundation, tinted by the palette. |
 | Frost | The intermediate panel: 40px blur, tint and fine grain. |
-| Resin | The floating control plane: 20px blur, a fixed 20% fill and a defined rim. |
+| Resin | The floating control plane: 6px blur, a fixed 20% fill and a defined rim. |
 | Haze | The reading surface: an 80% fill with a 1.95px feathered edge and crisp text. |
 | Stone | Label backing: 55% in light mode, 60% in dark, feathered like Haze. |
-| Mirage | The scrim behind a modal. |
+| Overlays (Mirage family) | Five options (`glimmer` default, `reverie`, `oasis`, `aura`, `sky`) separating modals and drawers. |
 
 Recommended defaults: colour atmosphere 90%, Frost base tint 35%, elevation 125%,
 corner radius 28px. Feathering applies to an isolated paint layer only. Text,
@@ -72,7 +72,7 @@ icons, hit areas and focus rings are never blurred.
 | `@prismata/core/icons` | The icon manifest. There are 1022 icons on a 24px grid. |
 | `@prismata/core/shaders/*` | The optical layer's shader sources and their manifest. |
 | `@prismata/core/catalogue` | The component catalogue: 284 components in 14 categories. |
-| `@prismata/core/surfaces` | The 23 surfaces a component can be made of, each with its recipe. |
+| `@prismata/core/surfaces` | The 24 surfaces a component can be made of, each with its recipe. |
 | `@prismata/core/docs/*` | The eleven specification chapters, as Markdown. |
 
 `motion` and `gsap` are dependencies of this package. A consumer bundles them as

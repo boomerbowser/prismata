@@ -2723,3 +2723,78 @@ What it settles at once: the two colour changes are not made. Resin's scrollbar 
 own contrast table (`tools/palette-design.mjs`) and pass there. They missed only in core's older
 sweep, which measures the thumb on `surfaceAlt` (2.95 to 2.96 in light Harbor, Ion and Fog) and
 the text over pure yellow and white (4.14 to 4.44). No document is rebuilt.
+
+## 2026-12-13 — What an overlay looks like without blur (MF-1, a proposal)
+
+Meridian, in answer to "Shall I start the design for stage 2, materials and Mirage?":
+
+> Please proceed
+
+The baseline never drew the five options for a device that cannot blur, or for a person who asks for
+less transparency. MF-1 draws three ways in Sketch, in Prism, light and dark, beside the options as
+ruled: each option's own colour at 88% (recommended), the same colour solid, and today's one dark
+scrim. Every colour is from the record. Its opaque dialog follows core's other opaque surfaces and is
+not a ruled drawing.
+
+- Where: `proposals/overlays-without-blur/` (`draw.mjs` draws it; the `.sketch` file and the pictures are
+  kept out of git).
+- Asked as P-24, in core's `proposals/2026-12-13-materials-and-overlays-questions.md`.
+- Nothing in the record or the ten documents changes until it is ruled.
+
+## 2026-12-13 — Overlays, and as few compromises as possible (R-60)
+
+Meridian on the design for stage 2 (core's `proposals/2026-12-13-materials-and-overlays-questions.md`,
+P-23 to P-27), verbatim:
+
+> 23: Mirage is an overlay option. There is no "Mirage option" aside from accessible variants of the Mirage overlay option. 24A. 25A. 26B. 27B. Keep in mind we'd prefer as few compromises as possible between the new baseline and the platforms its rendered on.
+
+- **MF-1 is ruled, 24A:** without blur, each overlay option keeps its own colour at 88%. It is not yet
+  in the record or the documents; that is stage 2's work.
+- **27B:** an overlay over the whole window bends at the window's edge, as drawn.
+- **25A:** the glass bends wherever the browser can draw it and the device is not weak. The weak-device
+  part is asked again as P-31, because the cost it was answered on was wrong.
+- **26B:** `full` keeps its colour fringes and its highlight, described as outside the approved look.
+- **The words:** Mirage is an overlay option, and "Mirage option" is not a term. It was Claude's, used in
+  this file, the record and the handoff since R-17. Earlier entries stay as written.
+- **Open:** which overlay is called Mirage (P-29; R-20 confirmed Glimmer for the one built from Resin,
+  and the words above read as if that one is Mirage), and whether a product has one setting or two
+  (P-30). No name changes until P-29 is answered.
+- **As few compromises as possible** is said of every platform. A platform draws the baseline, and where
+  it cannot, the difference is listed with its size.
+
+## 2026-12-13 — The five overlays keep their names, and are called overlays (R-61)
+
+Meridian, in answer to P-29 to P-32 (core's `proposals/2026-12-13-materials-and-overlays-questions.md`),
+verbatim:
+
+> 29B but only refer to Mirage as the family name and when you need to describe the overlays call them overlays and not Mirage as it will confuse human members of our team. 30A. 31A. 32A
+
+- **Names (29B):** Glimmer (the default), Reverie, Oasis, Aura and Sky stand, as R-20 confirmed them.
+- **Words:** Mirage is the family's name only. The overlays are called overlays, in every document,
+  caption, name and reply.
+- **One setting (30A):** `overlay`, at any level; the nearest one wins.
+- **Weak devices (31A):** the glass bends on them too, wherever the browser can draw it, except in
+  `lite`. This replaces that part of 25A in R-60.
+- **The stage 2 design is approved (32A).** Its plan is not, and nothing is built.
+
+## 2026-12-14 — Stage 2 plan approved; code names and controls on Resin (R-62)
+
+Meridian, in answer to P-33 to P-37 (core's `proposals/2026-12-13-materials-and-overlays-questions.md`),
+verbatim:
+
+> 33A, 34A, 35A, 36A, 37A
+
+- **Plan approved (33A):** the stage 2 plan (`proposals/2026-12-13-materials-and-overlays-plan.md`) is
+  approved, Task 3 included.
+- **Code names (34A):** new names say `overlay` (Task 14 runs before Task 13), while old names stay
+  working as deprecated aliases.
+- **Controls on Resin (35A):** controls keep their glass when sitting on Resin (matching the Sketch
+  baseline); one Resin panel still never sits on another.
+- **Review (36A):** built in this session, with a separate review agent checking finished work before
+  each pull request.
+- **Merging (37A):** pull request 28 merges into `main` once checks pass, and stage 2's pull requests
+  merge the same way once checks pass.
+
+**Task 1 confirmation (2026-12-14):** Meridian confirmed the 10 exported `Overlay / <name> / accessible / Prism / <Mode>` boards and retired MF-1 (`baseline/proposals/overlays-without-blur`, including its companion page `artifact/index.html`) verbatim:
+
+> 1. Yes. 2. Yes

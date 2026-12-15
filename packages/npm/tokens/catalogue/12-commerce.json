@@ -173,10 +173,10 @@
         "zoomed",
         "focus-visible"
       ],
-      "material": "Haze thumbnails; Mirage scrim when enlarged",
+      "material": "Haze thumbnails; the product's overlay when enlarged",
       "surface": [
         "haze",
-        "mirage"
+        "overlay"
       ],
       "geometry": "Thumbnails keep the content radius; the viewer is full-bleed within the scrim.",
       "semantics": "Arrow keys move between items with position announced; zoom is keyboard reachable.",

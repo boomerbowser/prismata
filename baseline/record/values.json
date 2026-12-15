@@ -2989,6 +2989,22 @@
         "$type": "number",
         "value": 165
       },
+      "frostDistortion": {
+        "$type": "number",
+        "value": 0.5
+      },
+      "frostDepth": {
+        "$type": "number",
+        "value": 0.5
+      },
+      "resinDistortion": {
+        "$type": "number",
+        "value": 0.3
+      },
+      "resinDepth": {
+        "$type": "number",
+        "value": 0.3
+      },
       "glassOpacity": {
         "$type": "number",
         "value": 0.2
@@ -3027,23 +3043,6 @@
         "$type": "number",
         "value": 0.38
       },
-      "mirageBlur": {
-        "$type": "dimension",
-        "value": 28,
-        "unit": "pt"
-      },
-      "mirageSaturation": {
-        "$type": "number",
-        "value": 165
-      },
-      "mirageBrightness": {
-        "$type": "number",
-        "value": 88
-      },
-      "mirageFallbackOpacity": {
-        "$type": "number",
-        "value": 0.64
-      },
       "plasticInactive": {
         "light": {
           "$type": "color",
@@ -3052,6 +3051,18 @@
         "dark": {
           "$type": "color",
           "value": "#202126"
+        }
+      },
+      "glassBrightness": {
+        "light": {
+          "$type": "number",
+          "value": 1.06,
+          "$description": "Sketch Glass brightness for Frost and Resin in light mode: adds (value - 1) / 2 to each channel"
+        },
+        "dark": {
+          "$type": "number",
+          "value": 0.96,
+          "$description": "Sketch Glass brightness for Frost and Resin in dark mode: adds (value - 1) / 2 to each channel"
         }
       }
     },
@@ -3388,6 +3399,267 @@
           ],
           "$description": "Float: Resin at rest, dark mode"
         }
+      },
+      "raised": {
+        "light": {
+          "$type": "shadow",
+          "value": [
+            {
+              "inner": false,
+              "y": 2.5,
+              "blur": 3.45,
+              "ink": {
+                "role": "contact",
+                "strength": 1.9
+              }
+            },
+            {
+              "inner": false,
+              "y": 8.75,
+              "blur": 17.25,
+              "ink": {
+                "role": "cast",
+                "strength": 1.9
+              }
+            },
+            {
+              "inner": false,
+              "y": -3.2,
+              "blur": 8,
+              "ink": {
+                "role": "highlight",
+                "alpha": 0.9
+              }
+            },
+            {
+              "inner": false,
+              "x": -4,
+              "y": 8,
+              "blur": 14.4,
+              "ink": {
+                "role": "decorative",
+                "alpha": 0.16
+              }
+            },
+            {
+              "inner": false,
+              "x": 4,
+              "y": 8,
+              "blur": 14.4,
+              "ink": {
+                "role": "companion",
+                "alpha": 0.16
+              }
+            },
+            {
+              "inner": true,
+              "y": 1,
+              "blur": 1,
+              "ink": {
+                "role": "highlight",
+                "alpha": 0.9
+              }
+            }
+          ],
+          "$description": "Raised: Haze and Stone raised elevation, light mode (R-27)"
+        },
+        "dark": {
+          "$type": "shadow",
+          "value": [
+            {
+              "inner": false,
+              "y": 2.5,
+              "blur": 3.45,
+              "ink": {
+                "role": "canvas",
+                "toward": "black",
+                "amount": 0.7,
+                "alpha": 0.275
+              }
+            },
+            {
+              "inner": false,
+              "y": 8.75,
+              "blur": 17.25,
+              "ink": {
+                "role": "canvas",
+                "toward": "black",
+                "amount": 0.7,
+                "alpha": 0.3
+              }
+            },
+            {
+              "inner": false,
+              "y": -3.2,
+              "blur": 8,
+              "ink": {
+                "role": "decorative",
+                "toward": "white",
+                "amount": 0.25,
+                "alpha": 0.26
+              }
+            },
+            {
+              "inner": false,
+              "x": -4,
+              "y": -4.8,
+              "blur": 12.8,
+              "ink": {
+                "role": "decorative",
+                "alpha": 0.2
+              }
+            },
+            {
+              "inner": false,
+              "x": 4,
+              "y": -4.8,
+              "blur": 12.8,
+              "ink": {
+                "role": "companion",
+                "alpha": 0.16
+              }
+            },
+            {
+              "inner": false,
+              "y": 8,
+              "blur": 16,
+              "ink": {
+                "role": "canvas",
+                "toward": "black",
+                "amount": 0.7,
+                "alpha": 0.8
+              }
+            },
+            {
+              "inner": true,
+              "y": 1,
+              "blur": 1,
+              "ink": {
+                "role": "decorative",
+                "toward": "white",
+                "amount": 0.25,
+                "alpha": 0.4
+              }
+            },
+            {
+              "inner": true,
+              "y": -2,
+              "blur": 4,
+              "ink": {
+                "role": "canvas",
+                "toward": "black",
+                "amount": 0.7,
+                "alpha": 0.35
+              }
+            }
+          ],
+          "$description": "Raised: Haze and Stone raised elevation, dark mode (R-27, R-38)"
+        }
+      },
+      "dipped": {
+        "light": {
+          "$type": "shadow",
+          "value": [
+            {
+              "inner": true,
+              "y": 4,
+              "blur": 8,
+              "ink": {
+                "role": "contact",
+                "alpha": 0.3
+              }
+            },
+            {
+              "inner": true,
+              "x": 2,
+              "y": 2,
+              "blur": 5,
+              "ink": {
+                "role": "decorative",
+                "alpha": 0.38
+              }
+            },
+            {
+              "inner": true,
+              "x": -2,
+              "y": -1,
+              "blur": 5,
+              "ink": {
+                "role": "companion",
+                "alpha": 0.32
+              }
+            },
+            {
+              "inner": true,
+              "y": 3,
+              "blur": 5,
+              "ink": {
+                "role": "decorative",
+                "toward": "black",
+                "amount": 0.45,
+                "alpha": 0.55
+              }
+            },
+            {
+              "inner": true,
+              "y": -2,
+              "blur": 3,
+              "ink": {
+                "role": "highlight",
+                "alpha": 0.7
+              }
+            }
+          ],
+          "$description": "Dipped: Haze and Stone dipped elevation, light mode (R-25, R-27)"
+        },
+        "dark": {
+          "$type": "shadow",
+          "value": [
+            {
+              "inner": true,
+              "y": 4,
+              "blur": 8,
+              "ink": {
+                "role": "decorative",
+                "toward": "black",
+                "amount": 0.8,
+                "alpha": 0.7
+              }
+            },
+            {
+              "inner": true,
+              "x": 2,
+              "y": 2,
+              "blur": 5,
+              "ink": {
+                "role": "canvas",
+                "toward": "black",
+                "amount": 0.7,
+                "alpha": 0.35
+              }
+            },
+            {
+              "inner": true,
+              "x": -2,
+              "y": -2,
+              "blur": 6,
+              "ink": {
+                "role": "companion",
+                "alpha": 0.6
+              }
+            },
+            {
+              "inner": true,
+              "y": -3,
+              "blur": 6,
+              "ink": {
+                "role": "decorative",
+                "alpha": 0.4
+              }
+            }
+          ],
+          "$description": "Dipped: Haze and Stone dipped elevation, dark mode (R-25, R-27)"
+        }
       }
     }
   },
@@ -3408,6 +3680,16 @@
           "$type": "number",
           "value": "{primitive.material.grainOpacity}",
           "$description": "Frost grain opacity"
+        },
+        "distortion": {
+          "$type": "number",
+          "value": "{primitive.material.frostDistortion}",
+          "$description": "Frost glass distortion"
+        },
+        "depth": {
+          "$type": "number",
+          "value": "{primitive.material.frostDepth}",
+          "$description": "Frost glass depth"
         }
       },
       "resin": {
@@ -3425,6 +3707,16 @@
           "$type": "number",
           "value": "{primitive.material.glassOpacity}",
           "$description": "Resin fill opacity, fixed by the material contract"
+        },
+        "distortion": {
+          "$type": "number",
+          "value": "{primitive.material.resinDistortion}",
+          "$description": "Resin glass distortion"
+        },
+        "depth": {
+          "$type": "number",
+          "value": "{primitive.material.resinDepth}",
+          "$description": "Resin glass depth"
         }
       },
       "stone": {
@@ -3462,32 +3754,12 @@
         "colour": {
           "$type": "color",
           "value": "{primitive.material.mirageColor}",
-          "$description": "Mirage scrim colour"
+          "$description": "Overlay dim colour for the Mirage family (half dims Glimmer)"
         },
         "opacity": {
           "$type": "number",
           "value": "{primitive.material.mirageOpacity}",
-          "$description": "Mirage scrim opacity"
-        },
-        "diffusion": {
-          "$type": "dimension",
-          "value": "{primitive.material.mirageBlur}",
-          "$description": "Mirage chromatic diffusion"
-        },
-        "saturation": {
-          "$type": "number",
-          "value": "{primitive.material.mirageSaturation}",
-          "$description": "Mirage saturation, percent"
-        },
-        "brightness": {
-          "$type": "number",
-          "value": "{primitive.material.mirageBrightness}",
-          "$description": "Mirage brightness, percent"
-        },
-        "fallback": {
-          "$type": "number",
-          "value": "{primitive.material.mirageFallbackOpacity}",
-          "$description": "Mirage opacity without backdrop filtering"
+          "$description": "Overlay dim opacity for the Mirage family (half dims Glimmer)"
         }
       },
       "plastic": {
@@ -3502,6 +3774,18 @@
             "value": "{primitive.material.plasticInactive.dark}",
             "$description": "Plastic neutral fallback, inactive window"
           }
+        }
+      },
+      "glassBrightness": {
+        "light": {
+          "$type": "number",
+          "value": "{primitive.material.glassBrightness.light}",
+          "$description": "Glass brightness in light mode; Sketch adds (value - 1) / 2 to each channel"
+        },
+        "dark": {
+          "$type": "number",
+          "value": "{primitive.material.glassBrightness.dark}",
+          "$description": "Glass brightness in dark mode; Sketch adds (value - 1) / 2 to each channel"
         }
       }
     },
@@ -4027,6 +4311,93 @@
       "reduceMotion": {
         "$type": "boolean",
         "value": false
+      },
+      "overlay": {
+        "$type": "string",
+        "value": "glimmer"
+      }
+    },
+    "overlay": {
+      "$description": "The five overlays (R-20) and their accessible opacity (R-60).",
+      "glimmer": {
+        "base": {
+          "$type": "string",
+          "value": "resin"
+        },
+        "fill": {
+          "$type": "string",
+          "value": "resin-fill"
+        },
+        "dim": {
+          "$type": "number",
+          "value": 0.5
+        },
+        "opacity": {
+          "$type": "number",
+          "value": 1
+        }
+      },
+      "reverie": {
+        "base": {
+          "$type": "string",
+          "value": "frost"
+        },
+        "fill": {
+          "$type": "string",
+          "value": "frost-fill"
+        },
+        "grain": {
+          "$type": "boolean",
+          "value": true
+        },
+        "opacity": {
+          "$type": "number",
+          "value": 1
+        }
+      },
+      "oasis": {
+        "base": {
+          "$type": "string",
+          "value": "haze"
+        },
+        "fill": {
+          "$type": "string",
+          "value": "haze-fill"
+        },
+        "opacity": {
+          "$type": "number",
+          "value": 0.85
+        }
+      },
+      "aura": {
+        "base": {
+          "$type": "string",
+          "value": "stone"
+        },
+        "fill": {
+          "$type": "string",
+          "value": "stone-fill"
+        },
+        "opacity": {
+          "$type": "number",
+          "value": 1
+        }
+      },
+      "sky": {
+        "base": {
+          "$type": "string",
+          "value": "plastic"
+        },
+        "opacity": {
+          "$type": "number",
+          "value": 0.88
+        }
+      },
+      "accessible": {
+        "opacity": {
+          "$type": "number",
+          "value": 0.88
+        }
       }
     }
   },

@@ -28,15 +28,14 @@ test('an unknown unit is refused', () => {
 
 const flat = () => json('packages/npm/tokens/prismata.json');
 const { resolve: theme, exportCSS } = createRequire(import.meta.url)('../packages/npm/assets/prismata.js');
-const lengths = (shadow) => shadow.split(/,\s*(?![^(]*\))/).map((layer) => ({
-  inner: layer.startsWith('inset'),
-  y: Number(/^(?:inset )?0 (-?[\d.]+)/.exec(layer)[1]),
-  blur: Number(/^(?:inset )?0 \S+ ([\d.]+)/.exec(layer)[1]),
-}));
+const lengths = (shadow) => shadow.split(/,\s*(?![^(]*\))/).map((layer) => {
+  const m = /^(?:inset )?(-?[\d.]+)(?:px)? (-?[\d.]+)(?:px)? ([\d.]+)/.exec(layer);
+  return { inner: layer.startsWith('inset'), x: Number(m[1]), y: Number(m[2]), blur: Number(m[3]) };
+});
 
 test('the resting shadows are data, for each level and mode', () => {
   const { elevation } = flat();
-  assert.deepEqual(Object.keys(elevation), ['content', 'panel', 'float']);
+  assert.deepEqual(Object.keys(elevation), ['content', 'panel', 'float', 'raised', 'dipped']);
   for (const level of Object.values(elevation)) {
     for (const mode of ['light', 'dark']) {
       for (const layer of level[mode]) {
@@ -84,9 +83,9 @@ test('an entry without a ruling or a reason is refused', () => {
 test('the gauge reads core and the record, and says what it does not carry', async () => {
   const { distance } = await import('../tools/check-record.mjs');
   const d = distance();
-  assert.equal(d.total, 1184); // 8 palettes x 2 modes x (61 colours + 5 shadows + 8 material values)
+  assert.equal(d.total, 1472); // 8 palettes x 2 modes x (60 colours + 7 shadows + 14 material values + 10 overlays + 1 dialog rim)
   assert.equal(d.matched + d.misses.length, d.total);
-  assert.deepEqual(d.notCarried.map((n) => n.stage), [2, 2, 2]);
+  assert.deepEqual(d.notCarried, []);
 });
 
 const PALETTES = ['prism', 'fuchsia', 'ember', 'ion', 'harbor', 'cobalt', 'graphite', 'fog'];
@@ -153,4 +152,99 @@ test("the signal colours are the baseline's, and the same in every palette", () 
 test("Resin's blur is 6, in the theme and where the fidelity runtime falls back", () => {
   assert.equal(theme({})['--pr-resin-blur'], '6px');
   assert.doesNotMatch(read('packages/npm/assets/core/fidelity.js'), /\|\| 20\b/);
+});
+
+test('glass brightness is 1.06 light, 0.96 dark, and 1 with reduced transparency', () => {
+  assert.equal(theme({}, 'light')['--pr-glass-brightness'], '1.06');
+  assert.equal(theme({}, 'dark')['--pr-glass-brightness'], '0.96');
+  assert.equal(theme({ reduced: true }, 'light')['--pr-glass-brightness'], '1');
+  assert.equal(theme({ reduced: true }, 'dark')['--pr-glass-brightness'], '1');
+});
+
+test('raised and dipped elevations resolve to the baseline record across every palette and mode', () => {
+  const seed = json('baseline/record/seed.json');
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const colourOf = (modeData, s) => {
+    const base = modeData.colours[s.role].rgb;
+    if (!s.toward) return base;
+    const target = s.toward === 'white' ? [255, 255, 255] : [0, 0, 0];
+    return mix(base, target, s.amount);
+  };
+  const parseCssLayers = (css) => css.split(/,\s*(?![^(]*\))/).map((part) => {
+    const inner = /^inset\b/.test(part);
+    const m = /^(.*?)rgba?\(([^)]+)\)\s*$/.exec(part.replace(/^inset\s+/, '').trim());
+    const [x, y, blur = 0] = m[1].trim().split(/\s+/).map(parseFloat);
+    const [r, g, b, a = 1] = m[2].split(',').map(Number);
+    return { inner, x, y, blur, rgb: [r, g, b], alpha: a };
+  });
+  for (const palette of PALETTES) {
+    for (const mode of ['light', 'dark']) {
+      const resolved = theme({ palette }, mode);
+      const want = seed.palettes[palette][mode];
+
+      // Check existing four levels remain identical
+      for (const level of ['content', 'panel', 'float']) {
+        const got = parseCssLayers(resolved[`--pr-shadow-${level}`]);
+        const exp = want.elevation[level];
+        assert.equal(got.length, exp.length, `${palette} ${mode} ${level}`);
+        got.forEach((l, i) => {
+          assert.equal(l.inner, exp[i].inner);
+          assert.ok(Math.abs(l.y - exp[i].y) < 0.01 && Math.abs(l.blur - exp[i].blur) < 0.01);
+          assert.ok(l.rgb.every((c, ci) => Math.abs(c - exp[i].colour.rgb[ci]) <= 1));
+          assert.ok(Math.abs(l.alpha - exp[i].colour.alpha) <= 0.002);
+        });
+      }
+
+      // Check raised
+      const h = seed.hazeRaised;
+      const dr = seed.darkRaised;
+      const base = want.elevation[mode === 'dark' ? dr.base : h.base].filter((l) => !l.inner);
+      const alphaScale = h.outer.alphaScale[mode];
+      const raisedExp = base.map((l) => ({
+        inner: false,
+        x: l.x,
+        y: l.y * h.outer.yScale,
+        blur: l.blur * h.outer.blurScale,
+        rgb: l.colour.rgb,
+        alpha: l.colour.alpha * alphaScale,
+      }));
+      const rawAdd = h.add[mode].map((l) => (mode === 'dark' && l.role === 'rim' && !l.inner)
+        ? { ...dr.rim, x: l.x, y: l.y, blur: l.blur, alpha: l.alpha }
+        : l);
+      for (const l of rawAdd) {
+        raisedExp.push({ inner: !!l.inner, x: l.x, y: l.y, blur: l.blur, rgb: colourOf(want, l), alpha: l.alpha });
+      }
+      const gotRaised = parseCssLayers(resolved['--pr-shadow-raised']);
+      assert.equal(gotRaised.length, raisedExp.length, `${palette} ${mode} raised length`);
+      gotRaised.forEach((l, i) => {
+        const e = raisedExp[i];
+        assert.equal(l.inner, e.inner, `${palette} ${mode} raised[${i}] inner`);
+        assert.ok(Math.abs(l.x - e.x) < 0.01 && Math.abs(l.y - e.y) < 0.01 && Math.abs(l.blur - e.blur) < 0.01,
+          `${palette} ${mode} raised[${i}] geom got (${l.x},${l.y},${l.blur}) want (${e.x},${e.y},${e.blur})`);
+        assert.ok(l.rgb.every((c, ci) => Math.abs(c - e.rgb[ci]) <= 1),
+          `${palette} ${mode} raised[${i}] rgb got ${l.rgb} want ${e.rgb}`);
+        assert.ok(Math.abs(l.alpha - e.alpha) <= 0.002, `${palette} ${mode} raised[${i}] alpha`);
+      });
+
+      // Check dipped
+      const dippedExp = seed.dipped.recipe[mode].map((l) => ({
+        inner: !!l.inner,
+        x: l.x,
+        y: l.y,
+        blur: l.blur,
+        rgb: colourOf(want, l),
+        alpha: l.alpha,
+      }));
+      const gotDipped = parseCssLayers(resolved['--pr-shadow-dipped']);
+      assert.equal(gotDipped.length, dippedExp.length, `${palette} ${mode} dipped length`);
+      gotDipped.forEach((l, i) => {
+        const e = dippedExp[i];
+        assert.equal(l.inner, e.inner);
+        assert.ok(Math.abs(l.x - e.x) < 0.01 && Math.abs(l.y - e.y) < 0.01 && Math.abs(l.blur - e.blur) < 0.01);
+        assert.ok(l.rgb.every((c, ci) => Math.abs(c - e.rgb[ci]) <= 1),
+          `${palette} ${mode} dipped[${i}] rgb got ${l.rgb} want ${e.rgb}`);
+        assert.ok(Math.abs(l.alpha - e.alpha) <= 0.002);
+      });
+    }
+  }
 });

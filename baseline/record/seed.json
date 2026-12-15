@@ -24360,6 +24360,18 @@
    "key": "neumorphicMotion.status",
    "value": "ruled: direction confirmed (M-5), tracks and rules ruled (NM-2), rolled out to the ruled motion (R-42, R-45) at batch 8.",
    "why": "the status still read \"not rolled out to any recipe\""
+  },
+  {
+   "id": "R-60",
+   "status": "ruled (stage 2 design): 24A accessible overlays keep each overlay's own colour over the canvas at 0.88 opacity; 26B full keeps its extras outside the approved look; 27B whole-window overlays bend at the window edge.",
+   "date": "2026-12-13",
+   "key": "overlays.accessible",
+   "value": {
+    "opacity": 0.88,
+    "rule": "Without blur, or with less transparency, an overlay is its own colour over the canvas at this opacity. Sky is its atmosphere. Oasis and Aura change only for less transparency."
+   },
+   "core": "mirage-fallback-fill (one dark scrim for every overlay)",
+   "why": "Meridian, 24A (MF-1): each overlay keeps its own colour at 88% when blur is off or less transparency is requested."
   }
  ],
  "explorations": {
@@ -24538,7 +24550,7 @@
    "rule": "The product picks a default overlay from the family. A single use (one dialog, drawer, region or other overlay) may pick another. Prismata does not fix an overlay per component kind.",
    "spelling": "for the team's plan (a property, a class, a token)",
    "default": "resin",
-   "defaultRule": "Until a product picks its own default, every overlay is Glimmer (Mirage built from Resin; formerly Resin backdrop)",
+   "defaultRule": "Until a product picks its own default, every overlay is Glimmer",
    "frostPanelsOnReverie": {
     "allowed": false,
     "fallback": "resin",
@@ -24623,6 +24635,10 @@
     "rule": "2A: the dark rim of every dialog over an overlay is at least 3:1 at every 4pt along its four straight edges (corners left out), against the overlay 4pt outside",
     "tool": "tools/check-dialog-rim.mjs, run by tools/check.mjs"
    }
+  },
+  "accessible": {
+   "opacity": 0.88,
+   "rule": "Without blur, or with less transparency, an overlay is its own colour over the canvas at this opacity. Sky is its atmosphere. Oasis and Aura change only for less transparency."
   },
   "scrappedOverlays": [
    {

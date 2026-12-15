@@ -17,7 +17,7 @@ The live table checks ten defined solid color pairs per palette/mode. It does no
 - Forms: persistent label, associated instructions/errors, native semantics, no placeholder-only labeling, useful validation.
 - Text: support 200% text enlargement and applicable 400% zoom/reflow; do not hide overflow to mask failures.
 - Touch: preserve target-size requirements and spacing; prefer 44px targets for primary actions.
-- Motion/effects: honor reduced-motion, reduced-transparency where supported, explicit opaque mode and forced colors.
+- Motion/effects: honor reduced-motion, reduced-transparency where supported, explicit opaque mode and forced colors. Under reduced transparency or `[data-effects=opaque]`, all five overlays (the Mirage family) resolve to `--pr-overlay-<name>-accessible` (`0.88` over `canvas`, with Sky keeping its atmosphere at `0.88`) and drop backdrop filtering; in forced colors they paint `Canvas` at `0.88`; without backdrop filtering or in `lite`, Glimmer and Reverie use their accessible paints. Dark dialog rims use `--pr-dialog-rim` (white at `0.4` in dark mode) to maintain at least 3:1 contrast against every overlay across all eight palettes (R-53).
 - Structure: meaningful landmarks/headings, list/table semantics, accessible names and visible state cues.
 - RTL/localization: mirrored directional geometry, logical ordering, long translations and native reading direction.
 
@@ -154,19 +154,19 @@ meaning when a product re-themes. See [Color](colors.html#status).
 
 <!-- generated:contrast -->
 
-3,120 contrast cases are computed across all eight palettes in both
+4,144 contrast cases are computed across all eight palettes in both
 modes, including bounded composites: Resin and Haze control labels are checked with the
 optical sheen beneath the protective fill, against content composites and RGB-corner
 backdrops with the fixed Resin fill.
 
 | Measure | Result |
 |---|---|
-| Cases computed | 3,120 |
+| Cases computed | 4,144 |
 | Failures | 0 |
 | Under their floor, as the Sketch baseline draws them | 7 |
 | Lowest result of any kind | 2.95:1 |
 | Lowest normal-text result | 4.14:1 |
-| Checks run | 2026-12-13 |
+| Checks run | 2026-12-15 |
 
 Normal text is held to 4.5:1. Essential non-text (focus rings, control boundaries,
 indicator lines) is held to the separate 3:1 threshold that applies to those elements.

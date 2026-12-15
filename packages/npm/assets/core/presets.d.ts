@@ -6,9 +6,14 @@
  * rather than copy the keyframes it produces.
  */
 
+/** @deprecated Use `'overlay'` and `'overlay-out'`. */
+export type PrismataDeprecatedPresetName = 'mirage' | 'mirage-out';
+
 export type PrismataPresetName =
   | 'plastic' | 'frost' | 'resin' | 'haze' | 'stone'
-  | 'mirage' | 'mirage-out' | 'dismiss';
+  | 'overlay' | 'overlay-out'
+  | PrismataDeprecatedPresetName
+  | 'dismiss';
 
 export type PrismataFlowDirection = 'left' | 'right' | 'top' | 'bottom';
 

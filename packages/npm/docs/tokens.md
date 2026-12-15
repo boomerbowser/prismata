@@ -24,7 +24,7 @@ component out of every theme, mode and palette change made at the semantic tier.
 
 Raw values. A component never references a primitive directly: a primitive is what a semantic token points at, so the meaning can be re-pointed without editing every use site.
 
-628 tokens.
+634 tokens.
 
 ### Primitive · palette
 
@@ -623,6 +623,10 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.material.acrylicSaturation` | number | `125` | None |
 | `primitive.material.glassBlur` | dimension | `6px` | None |
 | `primitive.material.glassSaturation` | number | `165` | None |
+| `primitive.material.frostDistortion` | number | `0.5` | None |
+| `primitive.material.frostDepth` | number | `0.5` | None |
+| `primitive.material.resinDistortion` | number | `0.3` | None |
+| `primitive.material.resinDepth` | number | `0.3` | None |
 | `primitive.material.glassOpacity` | number | `0.2` | None |
 | `primitive.material.grainOpacity` | number | `0.045` | None |
 | `primitive.material.labelVeil` | number | `0.55` | None |
@@ -632,12 +636,10 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.material.stoneFeather` | dimension | `1.95px` | None |
 | `primitive.material.mirageColor` | color | `#111525` | None |
 | `primitive.material.mirageOpacity` | number | `0.38` | None |
-| `primitive.material.mirageBlur` | dimension | `28px` | None |
-| `primitive.material.mirageSaturation` | number | `165` | None |
-| `primitive.material.mirageBrightness` | number | `88` | None |
-| `primitive.material.mirageFallbackOpacity` | number | `0.64` | None |
 | `primitive.material.plasticInactive.light` | color | `#f1f1f3` | None |
 | `primitive.material.plasticInactive.dark` | color | `#202126` | None |
+| `primitive.material.glassBrightness.light` | number | `1.06` | Sketch Glass brightness for Frost and Resin in light mode: adds (value - 1) / 2 to each channel |
+| `primitive.material.glassBrightness.dark` | number | `0.96` | Sketch Glass brightness for Frost and Resin in dark mode: adds (value - 1) / 2 to each channel |
 
 ### Primitive · duration
 
@@ -683,12 +685,16 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.elevation.panel.dark` | shadow | `[{"inner":true,"y":1,"blur":0,"ink":{"role":"decorative","toward":"white","amount":0.25,"alpha":0.3}},{"inner":false,"y":3,"blur":5,"ink":{"role":"canvas","toward":"black","amount":0.7,"alpha":0.55}},{"inner":false,"y":14,"blur":28,"ink":{"role":"canvas","toward":"black","amount":0.7,"alpha":0.6}}]` | Panel: Frost at rest, dark mode |
 | `primitive.elevation.float.light` | shadow | `[{"inner":true,"y":2,"blur":1,"ink":{"role":"highlight"}},{"inner":true,"y":-1,"blur":1,"ink":{"role":"highlight"}},{"inner":false,"y":4,"blur":7.2,"ink":{"role":"contact"}},{"inner":false,"y":12.8,"blur":24,"ink":{"role":"cast"}}]` | Float: Resin at rest, light mode |
 | `primitive.elevation.float.dark` | shadow | `[{"inner":true,"y":2,"blur":1,"ink":{"role":"decorative","toward":"white","amount":0.25,"alpha":0.3}},{"inner":true,"y":-1,"blur":1,"ink":{"role":"companion","alpha":0.22}},{"inner":false,"y":4,"blur":7.2,"ink":{"role":"canvas","toward":"black","amount":0.7,"alpha":0.55}},{"inner":false,"y":12.8,"blur":24,"ink":{"role":"canvas","toward":"black","amount":0.7,"alpha":0.6}}]` | Float: Resin at rest, dark mode |
+| `primitive.elevation.raised.light` | shadow | `[{"inner":false,"y":2.5,"blur":3.45,"ink":{"role":"contact","strength":1.9}},{"inner":false,"y":8.75,"blur":17.25,"ink":{"role":"cast","strength":1.9}},{"inner":false,"y":-3.2,"blur":8,"ink":{"role":"highlight","alpha":0.9}},{"inner":false,"x":-4,"y":8,"blur":14.4,"ink":{"role":"decorative","alpha":0.16}},{"inner":false,"x":4,"y":8,"blur":14.4,"ink":{"role":"companion","alpha":0.16}},{"inner":true,"y":1,"blur":1,"ink":{"role":"highlight","alpha":0.9}}]` | Raised: Haze and Stone raised elevation, light mode (R-27) |
+| `primitive.elevation.raised.dark` | shadow | `[{"inner":false,"y":2.5,"blur":3.45,"ink":{"role":"canvas","toward":"black","amount":0.7,"alpha":0.275}},{"inner":false,"y":8.75,"blur":17.25,"ink":{"role":"canvas","toward":"black","amount":0.7,"alpha":0.3}},{"inner":false,"y":-3.2,"blur":8,"ink":{"role":"decorative","toward":"white","amount":0.25,"alpha":0.26}},{"inner":false,"x":-4,"y":-4.8,"blur":12.8,"ink":{"role":"decorative","alpha":0.2}},{"inner":false,"x":4,"y":-4.8,"blur":12.8,"ink":{"role":"companion","alpha":0.16}},{"inner":false,"y":8,"blur":16,"ink":{"role":"canvas","toward":"black","amount":0.7,"alpha":0.8}},{"inner":true,"y":1,"blur":1,"ink":{"role":"decorative","toward":"white","amount":0.25,"alpha":0.4}},{"inner":true,"y":-2,"blur":4,"ink":{"role":"canvas","toward":"black","amount":0.7,"alpha":0.35}}]` | Raised: Haze and Stone raised elevation, dark mode (R-27, R-38) |
+| `primitive.elevation.dipped.light` | shadow | `[{"inner":true,"y":4,"blur":8,"ink":{"role":"contact","alpha":0.3}},{"inner":true,"x":2,"y":2,"blur":5,"ink":{"role":"decorative","alpha":0.38}},{"inner":true,"x":-2,"y":-1,"blur":5,"ink":{"role":"companion","alpha":0.32}},{"inner":true,"y":3,"blur":5,"ink":{"role":"decorative","toward":"black","amount":0.45,"alpha":0.55}},{"inner":true,"y":-2,"blur":3,"ink":{"role":"highlight","alpha":0.7}}]` | Dipped: Haze and Stone dipped elevation, light mode (R-25, R-27) |
+| `primitive.elevation.dipped.dark` | shadow | `[{"inner":true,"y":4,"blur":8,"ink":{"role":"decorative","toward":"black","amount":0.8,"alpha":0.7}},{"inner":true,"x":2,"y":2,"blur":5,"ink":{"role":"canvas","toward":"black","amount":0.7,"alpha":0.35}},{"inner":true,"x":-2,"y":-2,"blur":6,"ink":{"role":"companion","alpha":0.6}},{"inner":true,"y":-3,"blur":6,"ink":{"role":"decorative","alpha":0.4}}]` | Dipped: Haze and Stone dipped elevation, dark mode (R-25, R-27) |
 
 ## Semantic tokens
 
 What a value means: the surface a card sits on, the duration a control settles over. Components consume this tier and nothing below it.
 
-114 tokens.
+134 tokens.
 
 ### Semantic · material
 
@@ -697,22 +703,24 @@ What a value means: the surface a card sits on, the duration a control settles o
 | `semantic.material.frost.diffusion` | dimension | `{primitive.material.acrylicBlur}` | Frost backdrop diffusion |
 | `semantic.material.frost.saturation` | number | `{primitive.material.acrylicSaturation}` | Frost backdrop saturation, percent |
 | `semantic.material.frost.grain` | number | `{primitive.material.grainOpacity}` | Frost grain opacity |
+| `semantic.material.frost.distortion` | number | `{primitive.material.frostDistortion}` | Frost glass distortion |
+| `semantic.material.frost.depth` | number | `{primitive.material.frostDepth}` | Frost glass depth |
 | `semantic.material.resin.diffusion` | dimension | `{primitive.material.glassBlur}` | Resin backdrop diffusion |
 | `semantic.material.resin.saturation` | number | `{primitive.material.glassSaturation}` | Resin backdrop saturation, percent |
 | `semantic.material.resin.fill` | number | `{primitive.material.glassOpacity}` | Resin fill opacity, fixed by the material contract |
+| `semantic.material.resin.distortion` | number | `{primitive.material.resinDistortion}` | Resin glass distortion |
+| `semantic.material.resin.depth` | number | `{primitive.material.resinDepth}` | Resin glass depth |
 | `semantic.material.stone.fill.light` | number | `{primitive.material.labelVeil}` | Stone label backing, light mode |
 | `semantic.material.stone.fill.dark` | number | `{primitive.material.labelVeilDark}` | Stone label backing, dark mode |
 | `semantic.material.stone.feather` | dimension | `{primitive.material.stoneFeather}` | Stone feathered perimeter |
 | `semantic.material.haze.fill` | number | `{primitive.material.contentOpacity}` | Haze content fill opacity |
 | `semantic.material.haze.feather` | dimension | `{primitive.material.contentFeather}` | Haze feathered perimeter |
-| `semantic.material.mirage.colour` | color | `{primitive.material.mirageColor}` | Mirage scrim colour |
-| `semantic.material.mirage.opacity` | number | `{primitive.material.mirageOpacity}` | Mirage scrim opacity |
-| `semantic.material.mirage.diffusion` | dimension | `{primitive.material.mirageBlur}` | Mirage chromatic diffusion |
-| `semantic.material.mirage.saturation` | number | `{primitive.material.mirageSaturation}` | Mirage saturation, percent |
-| `semantic.material.mirage.brightness` | number | `{primitive.material.mirageBrightness}` | Mirage brightness, percent |
-| `semantic.material.mirage.fallback` | number | `{primitive.material.mirageFallbackOpacity}` | Mirage opacity without backdrop filtering |
+| `semantic.material.mirage.colour` | color | `{primitive.material.mirageColor}` | Overlay dim colour for the Mirage family (half dims Glimmer) |
+| `semantic.material.mirage.opacity` | number | `{primitive.material.mirageOpacity}` | Overlay dim opacity for the Mirage family (half dims Glimmer) |
 | `semantic.material.plastic.inactive.light` | color | `{primitive.material.plasticInactive.light}` | Plastic neutral fallback, inactive window |
 | `semantic.material.plastic.inactive.dark` | color | `{primitive.material.plasticInactive.dark}` | Plastic neutral fallback, inactive window |
+| `semantic.material.glassBrightness.light` | number | `{primitive.material.glassBrightness.light}` | Glass brightness in light mode; Sketch adds (value - 1) / 2 to each channel |
+| `semantic.material.glassBrightness.dark` | number | `{primitive.material.glassBrightness.dark}` | Glass brightness in dark mode; Sketch adds (value - 1) / 2 to each channel |
 
 ### Semantic · feedback
 
@@ -848,6 +856,29 @@ What a value means: the surface a card sits on, the duration a control settles o
 | `semantic.default.font` | string | `manrope` | None |
 | `semantic.default.reduced` | boolean | `false` | None |
 | `semantic.default.reduceMotion` | boolean | `false` | None |
+| `semantic.default.overlay` | string | `glimmer` | None |
+
+### Semantic · overlay
+
+| Token | Type | Value | Meaning |
+| --- | --- | --- | --- |
+| `semantic.overlay.glimmer.base` | string | `resin` | None |
+| `semantic.overlay.glimmer.fill` | string | `resin-fill` | None |
+| `semantic.overlay.glimmer.dim` | number | `0.5` | None |
+| `semantic.overlay.glimmer.opacity` | number | `1` | None |
+| `semantic.overlay.reverie.base` | string | `frost` | None |
+| `semantic.overlay.reverie.fill` | string | `frost-fill` | None |
+| `semantic.overlay.reverie.grain` | boolean | `true` | None |
+| `semantic.overlay.reverie.opacity` | number | `1` | None |
+| `semantic.overlay.oasis.base` | string | `haze` | None |
+| `semantic.overlay.oasis.fill` | string | `haze-fill` | None |
+| `semantic.overlay.oasis.opacity` | number | `0.85` | None |
+| `semantic.overlay.aura.base` | string | `stone` | None |
+| `semantic.overlay.aura.fill` | string | `stone-fill` | None |
+| `semantic.overlay.aura.opacity` | number | `1` | None |
+| `semantic.overlay.sky.base` | string | `plastic` | None |
+| `semantic.overlay.sky.opacity` | number | `0.88` | None |
+| `semantic.overlay.accessible.opacity` | number | `0.88` | None |
 
 ## Component tokens
 
