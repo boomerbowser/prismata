@@ -157,3 +157,13 @@ your rulings. The work on core's 4.0 reads them from `main`.
 - **A (recommended, with 33A).** Yes, into `main`, once its check passes.
 - **B.** Not yet.
 - **Z.** In your own words.
+
+## Meridian's answers to P-33 to P-37 (14 December 2026)
+
+> 33A, 34A, 35A, 36A, 37A
+
+- **P-33 A.** The stage 2 plan is approved, Task 3 included.
+- **P-34 A.** Code names say `overlay` (Task 14 runs before Task 13), while keeping the old names working as deprecated aliases.
+- **P-35 A.** Controls keep their glass when sitting on Resin (matching the Sketch baseline); one Resin panel still never sits on another.
+- **P-36 A.** Built in this session, with one separate review agent checking the finished work before each pull request.
+- **P-37 A.** Merge pull request 28 into `main` once its checks pass, and handle stage 2's pull requests the same way once checks pass.

@@ -2776,3 +2776,21 @@ verbatim:
 - **Weak devices (31A):** the glass bends on them too, wherever the browser can draw it, except in
   `lite`. This replaces that part of 25A in R-60.
 - **The stage 2 design is approved (32A).** Its plan is not, and nothing is built.
+
+## 2026-12-14 — Stage 2 plan approved; code names and controls on Resin (R-62)
+
+Meridian, in answer to P-33 to P-37 (core's `proposals/2026-12-13-materials-and-overlays-questions.md`),
+verbatim:
+
+> 33A, 34A, 35A, 36A, 37A
+
+- **Plan approved (33A):** the stage 2 plan (`proposals/2026-12-13-materials-and-overlays-plan.md`) is
+  approved, Task 3 included.
+- **Code names (34A):** new names say `overlay` (Task 14 runs before Task 13), while old names stay
+  working as deprecated aliases.
+- **Controls on Resin (35A):** controls keep their glass when sitting on Resin (matching the Sketch
+  baseline); one Resin panel still never sits on another.
+- **Review (36A):** built in this session, with a separate review agent checking finished work before
+  each pull request.
+- **Merging (37A):** pull request 28 merges into `main` once checks pass, and stage 2's pull requests
+  merge the same way once checks pass.
