@@ -26,9 +26,9 @@ exactly what is lost. After this version, these are all the differences on the w
 
 | Difference | Why | Size |
 |---|---|---|
-| Glass is blurred and coloured but not bent in browsers that cannot draw it (25A) | Confirmed in Chromium (`tests/fidelity/glass.mjs`, `overlays.html`); Safari and Firefox untested | The edge only: the outer 9pt of Resin, 14pt of Frost |
+| Glass is blurred and coloured but not bent in browsers that cannot draw it (25A) | Confirmed in Chromium (desktop Metal + Pixel 6 Pro Android Mali-G78). Safari (WebKit) does not support SVG `url()` in `backdrop-filter`. Firefox 162 renders simple `feColorMatrix` `url(#red)` on Android, but drops `backdrop-filter` (removing blur too) on `feImage` + `feDisplacementMap`, so bend stays off in Firefox and Safari to preserve blur | The edge only: the outer 9pt of Resin, 14pt of Frost |
 | The same wherever a product or a device uses `lite` | `lite` has no blur to bend (31A) | The same |
-| Phones | Untested (awaiting Pixel cable check) | Unknown |
+| Phones | Tested on Pixel 6 Pro (Chrome 159, Mali-G78, 3.5× DPR): glass matches Sketch (`0.63`–`1.21` outer, `0.00`–`0.83` nested buttons); scrolling bench holds `99.8%` of unbent frame time (`70.89ms` / `16.25 fps` bent vs `70.73ms` / `14.17 fps` unbent; `lite` `17.32ms` / `57.67 fps`) | Same as desktop Chromium (`0.63`–`1.21` outer); ~0% extra scroll cost over unbent blur |
 | No bend where a product loads core's stylesheet without its script | CSS alone cannot make the bend | The edge only |
 | A rim not exactly Sketch's, where it does bend | Not fully explained. A line running along an edge shows it most (`0.4` to `1.0` outer levels); open 2× Metal dialog runs at `245–273 fps` (`1440×900`) and `70–72 fps` (`2560×1440`) | `0.38` to `1.01` outer (`0.29`–`0.49` inside) over 7 shapes; `0.00`–`0.78` nested; `0.32`–`1.21` mean across 10 light/dark overlays |
 | Colours a little less exact without the bend | CSS weighs the colour channels differently from Sketch | `0.4` to `2.1` levels inside |

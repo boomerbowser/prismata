@@ -585,9 +585,11 @@
     return id;
   }
 
-  /* Chromium is the only engine that applies an SVG filter through
-     backdrop-filter. Elsewhere a url() would make the whole declaration
-     invalid and remove the blur, so bend is never offered there. */
+  /* Chromium is the only engine that applies Prismata's feImage + feDisplacementMap
+     SVG filter through backdrop-filter cleanly. WebKit/Safari ignores url() in
+     backdrop-filter, and Firefox 162 renders simple feColorMatrix filters on Android
+     but drops backdrop-filter (including blur) when given feImage + feDisplacementMap,
+     so bend stays Chromium-only to preserve blurred glass elsewhere. */
   function bendSupported() {
     if (typeof window === 'undefined' || !window.CSS || !CSS.supports) return false;
     const brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
