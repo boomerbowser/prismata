@@ -152,6 +152,13 @@
     out['--pr-button-danger-hover-rim']=dark?tokens['--pr-'+ruled.q14.rim]:'initial';
     const lit=dark?inkOf(ruled.q11.lit):[255,255,255];
     out['--pr-resin-inner-light']=`rgb(${lit.join(', ')})`;
+    /* The shell's top inner light, as the float draws it: white in light, the
+       palette's light in dark (R-34, R-44 4A). A box that draws one rim of its
+       own (the outlined choice box) takes this instead of the white rim. */
+    const topLight=data.elevation.float[mode].find(l=>l.inner);
+    out['--pr-shell-rim-light']=(c=>rgbaOf(c.rgb,c.alpha))(parseColour(layerInk(topLight.ink)));
+    /* Quiet: the material stays, the contrast and the light drop (the disabled opacity). */
+    out['--pr-state-quiet-opacity']=String(K.disabled.opacity);
     /* The selected face's tint (R-31, R-39). */
     out['--pr-selected-tint']=rgbaOf(roleRgb(ctl.selectedTint.role),ctl.selectedTint.alpha[mode]);
     /* The skeleton: its bone (R-44 5A) and the band that crosses the group (R-8). */

@@ -1194,6 +1194,7 @@
           "states": [
             "default",
             "hover",
+            "pressed",
             "focus",
             "disabled"
           ],
@@ -1281,6 +1282,7 @@
             "idle",
             "copied",
             "hover",
+            "pressed",
             "focus",
             "error"
           ],
@@ -1875,6 +1877,7 @@
             "partial",
             "filled",
             "hover",
+            "pressed",
             "focus",
             "read-only"
           ],
@@ -2163,7 +2166,8 @@
             "selected",
             "uploading",
             "error",
-            "disabled"
+            "disabled",
+            "pressed"
           ],
           "material": "Resin action, Haze file rows",
           "surface": [

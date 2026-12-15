@@ -2045,7 +2045,7 @@
       "layers": {
         "::after": {
           "border-radius": "inherit",
-          "box-shadow": "inset 1px 1px 1px rgba(255,255,255,.72),inset -1px -1px 1px rgba(255,255,255,.28)",
+          "box-shadow": "inset 1px 1px 1px color-mix(in srgb,var(--pr-resin-inner-light,#fff) 72%,transparent),inset -1px -1px 1px color-mix(in srgb,var(--pr-resin-inner-light,#fff) 28%,transparent)",
           "content": "''",
           "inset": "0",
           "pointer-events": "none",
@@ -2219,7 +2219,7 @@
           "layers": {
             "::after": {
               "border-radius": "inherit",
-              "box-shadow": "inset 1px 1px 1px rgba(255,255,255,.72),inset -1px -1px 1px rgba(255,255,255,.28)",
+              "box-shadow": "inset 1px 1px 1px color-mix(in srgb,var(--pr-resin-inner-light,#fff) 72%,transparent),inset -1px -1px 1px color-mix(in srgb,var(--pr-resin-inner-light,#fff) 28%,transparent)",
               "content": "''",
               "inset": "0",
               "pointer-events": "none",
@@ -2395,7 +2395,7 @@
           "layers": {
             "::after": {
               "border-radius": "inherit",
-              "box-shadow": "inset 1px 1px 1px rgba(255,255,255,.72),inset -1px -1px 1px rgba(255,255,255,.28)",
+              "box-shadow": "inset 1px 1px 1px color-mix(in srgb,var(--pr-resin-inner-light,#fff) 72%,transparent),inset -1px -1px 1px color-mix(in srgb,var(--pr-resin-inner-light,#fff) 28%,transparent)",
               "content": "''",
               "display": "none",
               "inset": "0",
@@ -2558,7 +2558,7 @@
           "layers": {
             "::after": {
               "border-radius": "inherit",
-              "box-shadow": "inset 1px 1px 1px rgba(255,255,255,.72),inset -1px -1px 1px rgba(255,255,255,.28)",
+              "box-shadow": "inset 1px 1px 1px color-mix(in srgb,var(--pr-resin-inner-light,#fff) 72%,transparent),inset -1px -1px 1px color-mix(in srgb,var(--pr-resin-inner-light,#fff) 28%,transparent)",
               "content": "''",
               "display": "none",
               "inset": "0",
@@ -2725,6 +2725,7 @@
         "--pr-radius",
         "--pr-resin-blur",
         "--pr-resin-fill",
+        "--pr-resin-inner-light",
         "--pr-resin-saturation",
         "--pr-rim",
         "--pr-shadow-float",
@@ -2759,7 +2760,7 @@
       "layers": {
         "::after": {
           "border-radius": "inherit",
-          "box-shadow": "inset 1px 1px 1px rgba(255,255,255,.72),inset -1px -1px 1px rgba(255,255,255,.28)",
+          "box-shadow": "inset 1px 1px 1px color-mix(in srgb,var(--pr-resin-inner-light,#fff) 72%,transparent),inset -1px -1px 1px color-mix(in srgb,var(--pr-resin-inner-light,#fff) 28%,transparent)",
           "content": "''",
           "inset": "0",
           "pointer-events": "none",
@@ -2922,6 +2923,7 @@
         "--pr-radius",
         "--pr-resin-blur",
         "--pr-resin-fill",
+        "--pr-resin-inner-light",
         "--pr-resin-saturation",
         "--pr-rim",
         "--pr-shadow-float",
@@ -3439,7 +3441,7 @@
           "background-position": "100% 0",
           "background-size": "220% 100%,100% 100%,100% 100%",
           "border-radius": "inherit",
-          "box-shadow": "inset 0 2px 1px var(--pr-rim),inset 0 -1px 1px var(--pr-rim)",
+          "box-shadow": "none",
           "content": "''",
           "inset": "0",
           "pointer-events": "none",
@@ -3621,7 +3623,7 @@
               "background-position": "100% 0",
               "background-size": "220% 100%,100% 100%,100% 100%",
               "border-radius": "inherit",
-              "box-shadow": "inset 0 2px 1px var(--pr-rim),inset 0 -1px 1px var(--pr-rim)",
+              "box-shadow": "none",
               "content": "''",
               "inset": "0",
               "pointer-events": "none",
@@ -3769,7 +3771,7 @@
           "background-position": "100% 0",
           "background-size": "220% 100%,100% 100%,100% 100%",
           "border-radius": "inherit",
-          "box-shadow": "inset 0 2px 1px var(--pr-rim),inset 0 -1px 1px var(--pr-rim)",
+          "box-shadow": "none",
           "content": "''",
           "inset": "0",
           "pointer-events": "none",
@@ -3950,7 +3952,7 @@
               "background-position": "100% 0",
               "background-size": "220% 100%,100% 100%,100% 100%",
               "border-radius": "inherit",
-              "box-shadow": "inset 0 2px 1px var(--pr-rim),inset 0 -1px 1px var(--pr-rim)",
+              "box-shadow": "none",
               "content": "''",
               "inset": "0",
               "pointer-events": "none",
@@ -6223,7 +6225,7 @@
           "background-position": "100% 0",
           "background-size": "220% 100%,100% 100%,100% 100%",
           "border-radius": "inherit",
-          "box-shadow": "inset 0 2px 1px var(--pr-rim),inset 0 -1px 1px var(--pr-rim)",
+          "box-shadow": "none",
           "content": "''",
           "inset": "0",
           "pointer-events": "none",
@@ -7441,7 +7443,7 @@
           "blur": "var(--pr-resin-blur)",
           "saturation": "var(--pr-resin-saturation)",
           "rim": "1px solid var(--pr-rim)",
-          "shadow": "inset 0 2px 2px var(--pr-rim),0 2px 3px var(--pr-control-edge),0 5px 10px var(--pr-shadow-contact)",
+          "shadow": "var(--pr-shadow-float)",
           "radius": "var(--pr-choice-box-radius, 9px)",
           "padding": null,
           "haze": null,
@@ -7461,13 +7463,28 @@
           },
           "layers": {
             "::after": {
-              "background": "var(--pr-surface)",
-              "border": "2px solid var(--pr-primary)",
-              "border-radius": "4px",
+              "background": "transparent",
+              "border": "0",
+              "border-radius": "calc(var(--pr-choice-box-radius,9px) - 3px)",
+              "box-shadow": "none",
               "box-sizing": "border-box",
               "content": "''",
-              "height": "14px",
-              "width": "14px"
+              "grid-area": "1/1",
+              "height": "calc(100% - 4px)",
+              "pointer-events": "none",
+              "width": "calc(100% - 4px)"
+            },
+            "::before": {
+              "background": "var(--pr-haze-fill)",
+              "border": "0",
+              "border-radius": "calc(var(--pr-choice-box-radius,9px) - 3px)",
+              "box-shadow": "var(--pr-shadow-dipped)",
+              "box-sizing": "border-box",
+              "content": "''",
+              "grid-area": "1/1",
+              "height": "calc(100% - 4px)",
+              "pointer-events": "none",
+              "width": "calc(100% - 4px)"
             }
           },
           "fallbacks": {
@@ -7534,7 +7551,7 @@
               "layer": null,
               "property": "box-shadow",
               "value": "none",
-              "by": "inset 0 2px 2px var(--pr-rim),0 2px 3px var(--pr-control-edge),0 5px 10px var(--pr-shadow-contact)"
+              "by": "var(--pr-shadow-float)"
             }
           ],
           "diagnostics": [],
@@ -7545,7 +7562,7 @@
           "blur": "var(--pr-resin-blur)",
           "saturation": "var(--pr-resin-saturation)",
           "rim": "1px solid var(--pr-rim)",
-          "shadow": "inset 0 2px 2px var(--pr-rim),0 2px 3px var(--pr-control-edge),0 5px 10px var(--pr-shadow-contact)",
+          "shadow": "var(--pr-shadow-float)",
           "radius": "50%",
           "padding": null,
           "haze": null,
@@ -7565,13 +7582,28 @@
           },
           "layers": {
             "::after": {
-              "background": "var(--pr-surface)",
-              "border": "2px solid var(--pr-primary)",
+              "background": "transparent",
+              "border": "0",
               "border-radius": "50%",
+              "box-shadow": "none",
               "box-sizing": "border-box",
               "content": "''",
-              "height": "14px",
-              "width": "14px"
+              "grid-area": "1/1",
+              "height": "calc(100% - 4px)",
+              "pointer-events": "none",
+              "width": "calc(100% - 4px)"
+            },
+            "::before": {
+              "background": "var(--pr-haze-fill)",
+              "border": "0",
+              "border-radius": "50%",
+              "box-shadow": "var(--pr-shadow-dipped)",
+              "box-sizing": "border-box",
+              "content": "''",
+              "grid-area": "1/1",
+              "height": "calc(100% - 4px)",
+              "pointer-events": "none",
+              "width": "calc(100% - 4px)"
             }
           },
           "fallbacks": {
@@ -7638,7 +7670,7 @@
               "layer": null,
               "property": "box-shadow",
               "value": "none",
-              "by": "inset 0 2px 2px var(--pr-rim),0 2px 3px var(--pr-control-edge),0 5px 10px var(--pr-shadow-contact)"
+              "by": "var(--pr-shadow-float)"
             }
           ],
           "diagnostics": [],
@@ -7652,7 +7684,7 @@
           "blur": "var(--pr-resin-blur)",
           "saturation": "var(--pr-resin-saturation)",
           "rim": "1px solid var(--pr-rim)",
-          "shadow": "inset 0 2px 2px var(--pr-rim),0 2px 3px var(--pr-control-edge),0 5px 10px var(--pr-shadow-contact)",
+          "shadow": "var(--pr-shadow-float)",
           "radius": "999px",
           "padding": null,
           "haze": null,
@@ -7753,7 +7785,7 @@
               "layer": null,
               "property": "box-shadow",
               "value": "none",
-              "by": "inset 0 2px 2px var(--pr-rim),0 2px 3px var(--pr-control-edge),0 5px 10px var(--pr-shadow-contact)"
+              "by": "var(--pr-shadow-float)"
             }
           ],
           "diagnostics": [],
@@ -7785,10 +7817,10 @@
               "height": "8px"
             },
             "::-moz-range-thumb": {
-              "background": "radial-gradient(circle,var(--pr-primary) 0 3px,var(--pr-surface) 3.5px 7px,transparent 8px),linear-gradient(135deg,var(--pr-control-light),var(--pr-control-color)),var(--pr-resin-fill)",
-              "border": "2px solid var(--pr-rim)",
+              "background": "linear-gradient(135deg,var(--pr-control-light),var(--pr-control-color)),var(--pr-resin-fill)",
+              "border": "1px solid var(--pr-rim)",
               "border-radius": "50%",
-              "box-shadow": "inset 0 2px 1px var(--pr-rim),0 2px 4px var(--pr-control-edge),0 5px 10px var(--pr-shadow-cast)",
+              "box-shadow": "var(--pr-shadow-float)",
               "height": "26px",
               "width": "26px"
             },
@@ -7796,22 +7828,22 @@
               "background": "var(--pr-primary-soft)",
               "border": "0",
               "border-radius": "99px",
-              "box-shadow": "0 -1px 0 var(--pr-rim),0 2px 4px var(--pr-control-edge)",
+              "box-shadow": "var(--pr-shadow-dipped)",
               "height": "8px"
             },
             "::-webkit-slider-runnable-track": {
               "background": "linear-gradient(to right,var(--pr-primary) 0 var(--pr-range-progress),var(--pr-primary-soft) var(--pr-range-progress) 100%)",
               "border": "0",
               "border-radius": "99px",
-              "box-shadow": "0 -1px 0 var(--pr-rim),0 2px 4px var(--pr-control-edge)",
+              "box-shadow": "var(--pr-shadow-dipped)",
               "height": "8px"
             },
             "::-webkit-slider-thumb": {
               "appearance": "none",
-              "background": "radial-gradient(circle,var(--pr-primary) 0 3px,var(--pr-surface) 3.5px 7px,transparent 8px),linear-gradient(135deg,var(--pr-control-light),var(--pr-control-color)),var(--pr-resin-fill)",
-              "border": "2px solid var(--pr-rim)",
+              "background": "linear-gradient(135deg,var(--pr-control-light),var(--pr-control-color)),var(--pr-resin-fill)",
+              "border": "1px solid var(--pr-rim)",
               "border-radius": "50%",
-              "box-shadow": "inset 0 2px 1px var(--pr-rim),0 2px 4px var(--pr-control-edge),0 5px 10px var(--pr-shadow-cast)",
+              "box-shadow": "var(--pr-shadow-float)",
               "height": "26px",
               "margin-top": "-9px",
               "width": "26px"
@@ -7869,7 +7901,7 @@
           "blur": "var(--pr-resin-blur)",
           "saturation": "var(--pr-resin-saturation)",
           "rim": "1px solid var(--pr-rim)",
-          "shadow": "inset 0 2px 2px var(--pr-rim),0 2px 3px var(--pr-control-edge),0 5px 10px var(--pr-shadow-contact)",
+          "shadow": "var(--pr-shadow-float)",
           "radius": "var(--pr-choice-box-radius, 9px)",
           "padding": null,
           "haze": null,
@@ -7880,11 +7912,23 @@
             "display": "inline-grid",
             "flex": "none",
             "height": "var(--pr-choice-box-size, 26px)",
+            "isolation": "isolate",
             "place-items": "center",
             "position": "relative",
             "width": "var(--pr-choice-box-size, 26px)"
           },
-          "layers": {},
+          "layers": {
+            "::before": {
+              "background": "var(--pr-haze-fill)",
+              "border-radius": "calc(var(--pr-choice-box-radius, 9px) - 3px)",
+              "box-shadow": "var(--pr-shadow-dipped)",
+              "content": "''",
+              "inset": "2px",
+              "pointer-events": "none",
+              "position": "absolute",
+              "z-index": "-1"
+            }
+          },
           "fallbacks": {
             "opaque": {
               "declarations": {
@@ -7946,7 +7990,7 @@
           "blur": "var(--pr-resin-blur)",
           "saturation": "var(--pr-resin-saturation)",
           "rim": "1px solid var(--pr-rim)",
-          "shadow": "inset 0 2px 2px var(--pr-rim),0 2px 3px var(--pr-control-edge),0 5px 10px var(--pr-shadow-contact)",
+          "shadow": "var(--pr-shadow-float)",
           "radius": "50%",
           "padding": null,
           "haze": null,
@@ -7957,11 +8001,23 @@
             "display": "inline-grid",
             "flex": "none",
             "height": "var(--pr-choice-box-size, 26px)",
+            "isolation": "isolate",
             "place-items": "center",
             "position": "relative",
             "width": "var(--pr-choice-box-size, 26px)"
           },
-          "layers": {},
+          "layers": {
+            "::before": {
+              "background": "var(--pr-haze-fill)",
+              "border-radius": "50%",
+              "box-shadow": "var(--pr-shadow-dipped)",
+              "content": "''",
+              "inset": "2px",
+              "pointer-events": "none",
+              "position": "absolute",
+              "z-index": "-1"
+            }
+          },
           "fallbacks": {
             "opaque": {
               "declarations": {
@@ -8023,7 +8079,7 @@
           "blur": "var(--pr-resin-blur)",
           "saturation": "var(--pr-resin-saturation)",
           "rim": "1px solid var(--pr-outline)",
-          "shadow": "inset 0 2px 1px var(--pr-rim)",
+          "shadow": "inset 0 2px 1px var(--pr-shell-rim-light,var(--pr-rim))",
           "radius": "var(--pr-choice-box-radius, 9px)",
           "padding": null,
           "haze": null,
@@ -8034,11 +8090,23 @@
             "display": "inline-grid",
             "flex": "none",
             "height": "var(--pr-choice-box-size, 26px)",
+            "isolation": "isolate",
             "place-items": "center",
             "position": "relative",
             "width": "var(--pr-choice-box-size, 26px)"
           },
-          "layers": {},
+          "layers": {
+            "::before": {
+              "background": "var(--pr-haze-fill)",
+              "border-radius": "calc(var(--pr-choice-box-radius, 9px) - 3px)",
+              "box-shadow": "var(--pr-shadow-dipped)",
+              "content": "''",
+              "inset": "2px",
+              "pointer-events": "none",
+              "position": "absolute",
+              "z-index": "-1"
+            }
+          },
           "fallbacks": {
             "opaque": {
               "declarations": {
@@ -8105,6 +8173,7 @@
         "--pr-control-light",
         "--pr-ease-settle",
         "--pr-glass-brightness",
+        "--pr-haze-fill",
         "--pr-outline",
         "--pr-primary",
         "--pr-primary-soft",
@@ -8113,8 +8182,10 @@
         "--pr-resin-fill",
         "--pr-resin-saturation",
         "--pr-rim",
-        "--pr-shadow-cast",
         "--pr-shadow-contact",
+        "--pr-shadow-dipped",
+        "--pr-shadow-float",
+        "--pr-shell-rim-light",
         "--pr-state",
         "--pr-surface",
         "--pr-switch-track-height",

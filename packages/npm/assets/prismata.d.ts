@@ -87,6 +87,10 @@ export interface PrismataStateTokenMap {
   /** R-13: an indeterminate bar held still is this wide, from this far along, centred. */
   '--pr-progress-still-width': string;
   '--pr-progress-still-left': string;
+  /** The shell's top inner light as the float draws it: white in light, the palette's light in dark (R-34, R-44 4A). */
+  '--pr-shell-rim-light': string;
+  /** The quiet family's opacity: the disabled state's, from the record. */
+  '--pr-state-quiet-opacity': string;
   /** The loading transition's three tracks (02-mechanisms §7): each track's delay,
    *  divided by the motion speed and 0ms with reduced motion. Entering (from pressed). */
   '--pr-loading-enter-width-delay': string;

@@ -54,7 +54,7 @@
   <div class="row" style="margin-top:14px">
     <button class="pr-button wide" id="b-wide-hover" data-force="hover"><span class="pr-button-face">Stretched hover</span></button>
     <div class="pr-group" id="group">
-      <button class="pr-button" id="g-1">One</button>
+      <button class="pr-button" id="g-1" aria-pressed="true">One</button>
       <button class="pr-button" id="g-2" data-force="hover">Two</button>
       <button class="pr-button" id="g-3" data-force="active">Three</button>
     </div>
@@ -79,17 +79,19 @@
 
   <h2>Selected (dipped, tinted) and swatches</h2>
   <div class="row" id="selected">
-    <button class="pr-chip" id="chip" aria-selected="false">Chip</button>
-    <button class="pr-chip" id="chip-on" aria-selected="true">Chip, selected</button>
-    <div class="pr-choice" id="choice" role="radio" aria-checked="false">Choice</div>
-    <div class="pr-choice" id="choice-on" role="radio" aria-checked="true">Choice, selected</div>
-    <div class="pr-choice outline" id="choice-outline" role="radio" aria-checked="false">Outline</div>
+    <button class="pr-control" id="chip" aria-pressed="false">Chip</button>
+    <button class="pr-control" id="chip-on" aria-pressed="true">Chip, selected</button>
+    <button class="pr-button" id="btn-on" aria-pressed="true"><span class="pr-button-face">Toggled</span></button>
+    <span class="pr-choice" id="choice" role="checkbox" aria-checked="false" aria-label="Choice"></span>
+    <span class="pr-choice" id="choice-on" role="checkbox" aria-checked="true" aria-label="Choice, on"></span>
+    <span class="pr-choice radio" id="choice-radio-on" role="radio" aria-checked="true" aria-label="Radio, on"></span>
+    <span class="pr-choice outline" id="choice-outline" role="checkbox" aria-checked="false" aria-label="Outline"></span>
     <label><input type="checkbox" id="check"> Check</label>
     <label><input type="checkbox" id="check-on" checked> Checked</label>
     <label><input type="checkbox" id="check-mixed"> Mixed</label>
     <label><input type="radio" name="r" id="radio"> Radio</label>
     <label><input type="radio" name="r" id="radio-on" checked> On</label>
-    <button class="pr-swatch" id="swatch" data-swatch aria-selected="true" aria-label="Swatch" style="--pr-swatch:var(--pr-decorative)"></button>
+    <button class="pr-swatch" id="swatch" data-swatch aria-pressed="true" aria-label="Swatch" style="width:36px;height:36px;border:0;border-radius:10px;background:var(--pr-decorative)"></button>
   </div>
 
   <h2>Universal state attribute</h2>

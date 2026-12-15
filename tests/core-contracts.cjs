@@ -1033,7 +1033,9 @@ check('the material variants resolve to their recipes in every mode', () => {
   for (const k of ['fill', 'blur', 'rim', 'shadow', 'radius']) assert.equal(box[k], nativeBox[k], `.pr-choice: ${k} is not the native box's`);
   assert.equal(of('choice', '.pr-choice.radio').radius, '50%', '.pr-choice.radio: round');
   const outline = of('choice', '.pr-choice.outline');
-  assert.deepEqual([outline.fill, outline.rim, outline.shadow], ['var(--pr-resin-fill)', '1px solid var(--pr-outline)', 'inset 0 2px 1px var(--pr-rim)'], '.pr-choice.outline');
+  /* Its one rim is the float's top inner light (Stage 3: white in light, the
+     palette's light in dark, R-34 and R-44 4A); 3.x drew white in both. */
+  assert.deepEqual([outline.fill, outline.rim, outline.shadow], ['var(--pr-resin-fill)', '1px solid var(--pr-outline)', 'inset 0 2px 1px var(--pr-shell-rim-light,var(--pr-rim))'], '.pr-choice.outline');
   for (const r of [nativeBox, box, outline]) {
     for (const mode of ['opaque', 'reducedTransparency']) {
       assert.equal(fb(r, mode).declarations.background, 'var(--pr-surface)', `${r.selector}: ${mode} gives the surface`);

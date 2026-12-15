@@ -1,7 +1,7 @@
 /* Stage 3 (states and neumorphism): the neutral state inputs are data in the record, and reach the tokens. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import vm from 'node:vm';
@@ -13,6 +13,7 @@ const read = (file) => readFileSync(resolve(ROOT, file), 'utf8');
 const json = (file) => JSON.parse(read(file));
 const values = json('baseline/record/values.json');
 const seed = json('baseline/record/seed.json');
+const readdirCatalogue = () => readdirSync(resolve(ROOT, 'packages/npm/tokens/catalogue')).filter((f) => f.endsWith('.json')).flatMap((f) => json(`packages/npm/tokens/catalogue/${f}`).components || []);
 const published = () => json('packages/npm/tokens/prismata.tokens.json');
 const flat = () => json('packages/npm/tokens/prismata.json');
 
@@ -222,7 +223,7 @@ test('prismata.js stays a standalone browser script and every state token is doc
   const browser = context.window.Prismata.resolve({ palette: 'graphite' }, 'dark');
   assert.equal(JSON.stringify(browser), JSON.stringify(core.resolve({ palette: 'graphite' }, 'dark')));
   const dts = read('packages/npm/assets/prismata.d.ts');
-  const names = Object.keys(browser).filter((k) => /^--pr-(button-(default|hover|pressed|loading|danger)|resin-inner-light|quiet-dark-wash|selected-tint|skeleton|loading-ring|loading-(enter|exit)-|progress-still)/.test(k));
+  const names = Object.keys(browser).filter((k) => /^--pr-(button-(default|hover|pressed|loading|danger)|resin-inner-light|shell-rim-light|state-quiet|quiet-dark-wash|selected-tint|skeleton|loading-ring|loading-(enter|exit)-|progress-still)/.test(k));
   assert.ok(names.length >= 30, `${names.length} state tokens`);
   for (const name of names) assert.ok(dts.includes(`'${name}'`), `${name} is in prismata.d.ts`);
 });
@@ -506,4 +507,71 @@ test('R-12: reduced motion holds the ring still at its rest rotation; R-13: an i
   assert.ok(/prefers-reduced-motion:reduce\)\{[^@]*\.pr-progress\[role=progressbar\]:not\(\[aria-valuenow\]\)::before\{animation:none;left:var\(--pr-progress-still-left,30%\);width:var\(--pr-progress-still-width,40%\)/.test(css), 'still segment');
   assert.equal(values.component.progressBar.stillSegment.width.value, 0.4);
   assert.equal(values.component.progressBar.stillSegment.centre.value, 0.5);
+});
+
+/* ---- Task 7: selected tint, Stage 1 dark leftovers, [data-prismata-state], passive raised, dipped pressed ---- */
+
+test('R-48 19A: button-group, copy-button, rating and file-input take the dipped pressed state, in the record\'s order', () => {
+  const catalogue = readdirCatalogue();
+  for (const id of ['button-group', 'copy-button', 'rating', 'file-input']) {
+    const entry = catalogue.find((c) => c.id === id);
+    assert.deepEqual(entry.states, Object.keys(seed.stateMap.find((c) => c.id === id).states), id);
+  }
+});
+
+const SELECTED = /\[aria-(pressed|selected|checked)=true\]|\[data-prismata-state=selected\]/;
+test('the selected face (R-31, R-39): the dipped shell, and primary-soft at 85% light, 100% dark over the pad, under the label', () => {
+  const rules = cssRules(COMPONENT);
+  for (const mode of ['light', 'dark']) assert.equal(core.resolve({ palette: 'prism' }, mode)['--pr-selected-tint'].endsWith(`${values.control.selectedTint.alpha[mode]})`), true, mode);
+  const shell = rules.find((r) => SELECTED.test(r.selector) && /button|pr-control/.test(r.selector) && !/::/.test(r.selector) && r.body.includes('box-shadow:var(--pr-button-pressed-shadow') && r.body.includes('transform:translateY(var(--pr-button-pressed-offset'));
+  assert.ok(shell, 'a selected control is the pressed shell');
+  const tint = rules.find((r) => SELECTED.test(r.selector) && /::before$/.test(r.selector) && r.body.includes('var(--pr-selected-tint)') && r.body.includes('var(--pr-haze-fill)'));
+  assert.ok(tint, 'the tint lies over the pad');
+  assert.ok(/:not\([^)]*\[data-swatch\],\.pr-swatch/.test(tint.selector), 'swatches take no tint (16A)');
+  assert.ok(!rules.some((r) => SELECTED.test(r.selector) && /::before$/.test(r.selector) && r.body.includes('background:var(--pr-primary)')), 'no opaque primary fill on a selected face');
+  assert.ok(ruleWith(rules, /:is\(\.pr-swatch,\[data-swatch\]\)/, 'box-shadow:var(--pr-shadow-dipped)', 'outline:2pxsolidvar(--pr-primary)'), 'a selected swatch dips and takes the 2px primary ring');
+});
+
+test('the choice box (checkbox, radio, .pr-choice) as Sketch draws it: a Resin shell at rest, a dipped Haze well 3px in, the tint and an on-primary-soft mark when on', () => {
+  const rules = cssRules(COMPONENT);
+  assert.ok(ruleWith(rules, /^input:is\(\[type=checkbox\],\[type=radio\]\)$/, 'box-shadow:var(--pr-shadow-float)'), 'native box rests on the float');
+  assert.ok(ruleWith(rules, /^\.pr-choice$/, 'box-shadow:var(--pr-shadow-float)'), 'class box rests on the float');
+  const well = ruleWith(rules, /input:is\(\[type=checkbox\],\[type=radio\]\):not\(\[role=switch\]\)::before$/, 'background:var(--pr-haze-fill)', 'box-shadow:var(--pr-shadow-dipped)');
+  assert.ok(well, 'native well');
+  assert.ok(ruleWith(rules, /^\.pr-choice::before$/, 'background:var(--pr-haze-fill)', 'box-shadow:var(--pr-shadow-dipped)'), 'class well');
+  for (const sel of [/input\[type=checkbox\]:not\(\[role=switch\]\):checked::after$/, /input\[type=checkbox\]:not\(\[role=switch\]\):indeterminate::after$/, /input\[type=radio\]:checked::after$/, /\.pr-choice:is\(\[aria-checked=true\],\[aria-checked=mixed\],\[aria-selected=true\]\)::before$/]) {
+    assert.ok(ruleWith(rules, sel, 'var(--pr-selected-tint)'), `${sel} is tinted`);
+  }
+  assert.ok(ruleWith(rules, /input\[type=checkbox\]:not\(\[role=switch\]\):checked::after$/, 'color:var(--pr-on-primary-soft)'), 'check mark ink');
+  assert.ok(ruleWith(rules, /input\[type=radio\]:checked::after$/, 'var(--pr-on-primary-soft)'), 'radio dot ink');
+  const native = read(COMPONENT).replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.ok(!/input\[type=checkbox\]:checked::after\s*\{[^}]*background:\s*var\(--pr-primary\)/.test(native), 'no opaque primary check');
+});
+
+test('Stage 1 dark leftovers: Resin\'s inner lights take --pr-resin-inner-light (R-44 4A); shells, fields and ranges rest on the record\'s float and dipped lists', () => {
+  const css = read(COMPONENT).replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.ok(!/:is\(\.pr-resin,\.pr-glass\)::after\{[^}]*rgba\(255,255,255/.test(css.replace(/\s+/g, '')), 'no white inner light on Resin');
+  assert.ok(/:is\(\.pr-resin,\.pr-glass\)::after\{[^}]*color-mix\(insrgb,var\(--pr-resin-inner-light(,#fff)?\)72%,transparent\)[^}]*color-mix\(insrgb,var\(--pr-resin-inner-light(,#fff)?\)28%,transparent\)/.test(css.replace(/\s+/g, '')), 'lit 0.72 and shade 0.28 of the palette light');
+  const rules = cssRules(COMPONENT);
+  assert.ok(ruleWith(rules, /^\.pr-field-shell$/, 'box-shadow:var(--pr-shadow-float)'), 'the field shell rests on the float');
+  assert.ok(!rules.some((r) => /^\.pr-field-shell$/.test(r.selector) && r.body.includes('--pr-control-edge')), 'no hand-written field shadow');
+  assert.ok(ruleWith(rules, /^\.pr-field-shell :is\(input,select,textarea\)$/, 'box-shadow:var(--pr-shadow-dipped)'), 'the field is a dipped well at rest (9A)');
+  assert.ok(ruleWith(rules, /^input\[type=range\]::-webkit-slider-runnable-track$/, 'box-shadow:var(--pr-shadow-dipped)'), 'the track is a dipped well');
+  assert.ok(ruleWith(rules, /^input\[type=range\]::-webkit-slider-thumb$/, 'box-shadow:var(--pr-shadow-float)', 'border:1pxsolidvar(--pr-rim)'), 'the thumb is a Resin shell at rest');
+  assert.ok(ruleWith(rules, /^input\[type=range\]::-moz-range-thumb$/, 'box-shadow:var(--pr-shadow-float)'), 'Firefox thumb');
+});
+
+test('P-40 A: [data-prismata-state] draws each family on any control, and raised is the face and a 1px lift at rest (R-35, R-51 2a)', () => {
+  const rules = cssRules(COMPONENT);
+  const st = (name, ...needles) => assert.ok(rules.some((r) => r.selector.includes(`[data-prismata-state=${name}]`) && needles.every((n) => r.body.includes(n))), `${name}: ${needles.join(' ')}`);
+  st('rest', 'box-shadow:var(--pr-button-default-shadow');
+  st('convex', 'box-shadow:var(--pr-button-hover-shadow', 'background-image:var(--pr-button-hover-convex', 'transform:translateY(var(--pr-button-hover-offset');
+  st('dipped', 'box-shadow:var(--pr-button-pressed-shadow', 'transform:translateY(var(--pr-button-pressed-offset');
+  st('selected', 'box-shadow:var(--pr-button-pressed-shadow');
+  st('held', 'box-shadow:var(--pr-button-loading-shadow');
+  st('quiet', 'opacity:var(--pr-state-quiet-opacity');
+  assert.equal(core.resolve({}, 'light')['--pr-state-quiet-opacity'], String(seed.control.states.disabled.opacity));
+  st('raised', 'transform:translateY(var(--pr-button-hover-offset,-1px))');
+  st('lift', 'background:var(--pr-surface)', 'box-shadow:var(--pr-shadow-float)');
+  assert.ok(rules.some((r) => r.selector.includes('[data-prismata-state=raised]') && r.body.includes('background-image:var(--pr-button-hover-face)')), 'a raised control without a face span still takes the face');
 });
