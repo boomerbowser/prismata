@@ -26,6 +26,12 @@ spacing remain to come.
 - **Measured edge refraction (`BEND`)** in `assets/core/fidelity.js` (`bendAt`, `bendMap`,
   `bendSupported()`) with `--pr-glass-brightness` (`1.06` light, `0.96` dark) on Frost/Resin
   panels, controls, overlays, and open native `<dialog>` backdrops (`--pr-overlay-bend`).
+- **Neutral state inputs as data** (Stage 3): `control.states` (hover, pressed, loading, with their
+  elevation layers, offsets, light opacity, pad squeeze, convex gradient and face), `control.selectedTint`
+  (primary-soft, 85% light / 100% dark), `control.darkProposals` (R-44 1A to 5A, with the P-41 A neutral
+  rule), `control.skeleton` (40% glint, light and dark, 1200ms), `component.progressBar.stillSegment`
+  (R-13) and `light.resinInnerLight`, in `prismata.tokens.json` and `prismata.json` (R-3, R-6, R-8,
+  R-11 to R-13, R-31, R-39, R-44, R-50).
 
 ### Removed
 
