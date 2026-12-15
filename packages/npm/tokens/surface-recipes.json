@@ -4043,6 +4043,405 @@
       ]
     },
     {
+      "id": "frost-haze",
+      "name": "Static frame",
+      "materials": [
+        "Frost",
+        "Haze"
+      ],
+      "kind": "class",
+      "selector": ".pr-frost-haze",
+      "fill": "transparent",
+      "blur": "var(--pr-frost-blur)",
+      "saturation": "var(--pr-frost-saturation)",
+      "rim": "1px solid var(--pr-rim)",
+      "shadow": "var(--pr-shadow-panel)",
+      "radius": "18px",
+      "padding": "17px 24px",
+      "haze": {
+        "layer": "::after",
+        "inset": "var(--pr-haze-inset)",
+        "fill": "var(--pr-haze-fill)",
+        "feather": "var(--pr-haze-feather)",
+        "radius": "inherit"
+      },
+      "feather": "var(--pr-haze-feather)",
+      "extras": {
+        "color": "var(--pr-text)",
+        "isolation": "isolate",
+        "line-height": "1.5",
+        "position": "relative"
+      },
+      "layers": {
+        "::after": {
+          "background": "var(--pr-haze-fill)",
+          "border-radius": "inherit",
+          "box-shadow": "var(--pr-shadow-raised)",
+          "content": "''",
+          "filter": "blur(var(--pr-haze-feather))",
+          "inset": "var(--pr-haze-inset)",
+          "pointer-events": "none",
+          "position": "absolute",
+          "z-index": "-1"
+        },
+        "::before": {
+          "-webkit-backdrop-filter": "blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
+          "backdrop-filter": "blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
+          "background-color": "var(--pr-frost-fill)",
+          "background-image": "url('grain-overlay.svg')",
+          "border-radius": "inherit",
+          "content": "''",
+          "inset": "0",
+          "pointer-events": "none",
+          "position": "absolute",
+          "z-index": "-2"
+        }
+      },
+      "fallbacks": {
+        "opaque": {
+          "declarations": {
+            "background": "var(--pr-surface)",
+            "border-color": "var(--pr-outline)"
+          },
+          "layers": {
+            "::after": {
+              "background": "var(--pr-surface)",
+              "filter": "none"
+            },
+            "::before": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
+              "display": "none"
+            }
+          }
+        },
+        "reducedTransparency": {
+          "declarations": {
+            "background": "var(--pr-surface)",
+            "border-color": "var(--pr-outline)"
+          },
+          "layers": {
+            "::after": {
+              "background": "var(--pr-surface)",
+              "filter": "none"
+            },
+            "::before": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
+              "display": "none"
+            }
+          }
+        },
+        "forcedColors": {
+          "declarations": {
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none",
+            "background": "Canvas",
+            "border": "1px solid CanvasText",
+            "box-shadow": "none",
+            "color": "CanvasText"
+          },
+          "layers": {
+            "::after": {
+              "display": "none"
+            },
+            "::before": {
+              "display": "none"
+            }
+          }
+        },
+        "noBackdropFilter": {
+          "declarations": {
+            "background": "var(--pr-surface)",
+            "border-color": "var(--pr-outline)"
+          },
+          "layers": {
+            "::after": {
+              "background": "var(--pr-surface)",
+              "filter": "none"
+            },
+            "::before": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
+              "display": "none"
+            }
+          }
+        }
+      },
+      "conditions": {},
+      "variants": {
+        "atmosphere": {
+          "horizon": null,
+          "spotlight": null,
+          "mesh": null,
+          "still": null
+        },
+        "fidelity": {
+          "lite": {
+            "declarations": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
+              "background-color": "var(--pr-atmosphere-base, var(--pr-canvas))",
+              "background-image": "linear-gradient(var(--pr-frost-fill), var(--pr-frost-fill)), var(--pr-atmosphere-image, none)",
+              "background-position": "calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px))",
+              "background-size": "var(--pr-lite-w, 100vw) var(--pr-lite-h, 100vh)"
+            },
+            "layers": {
+              "::before": {
+                "-webkit-backdrop-filter": "none",
+                "backdrop-filter": "none",
+                "background-color": "transparent",
+                "background-image": "none"
+              }
+            },
+            "conditions": {
+              "@media (forced-colors:active)": {
+                "declarations": {
+                  "background-image": "none"
+                }
+              },
+              "@media (prefers-reduced-transparency:reduce)": {
+                "declarations": {
+                  "background": "var(--pr-surface)"
+                }
+              }
+            }
+          },
+          "full": {
+            "conditions": {
+              "@media (forced-colors:active)": {
+                "declarations": {
+                  "background-image": "none"
+                }
+              },
+              "@media (prefers-reduced-transparency:reduce)": {
+                "declarations": {
+                  "background": "var(--pr-surface)"
+                }
+              }
+            }
+          }
+        }
+      },
+      "shadowed": [],
+      "diagnostics": [],
+      "missing": [],
+      "also": {
+        ".pr-frost-haze.count": {
+          "selector": ".pr-frost-haze.count",
+          "fill": "transparent",
+          "blur": "var(--pr-frost-blur)",
+          "saturation": "var(--pr-frost-saturation)",
+          "rim": "1px solid var(--pr-rim)",
+          "shadow": "var(--pr-shadow-panel)",
+          "radius": "999px",
+          "padding": "0 4px",
+          "haze": {
+            "layer": "::after",
+            "inset": "0",
+            "fill": "var(--pr-haze-fill)",
+            "feather": "var(--pr-haze-feather)",
+            "radius": "inherit"
+          },
+          "feather": "var(--pr-haze-feather)",
+          "extras": {
+            "align-items": "center",
+            "box-sizing": "border-box",
+            "color": "var(--pr-text)",
+            "display": "inline-flex",
+            "font-size": "var(--pr-text-caption-size, 13px)",
+            "font-variant-numeric": "tabular-nums",
+            "font-weight": "700",
+            "isolation": "isolate",
+            "justify-content": "center",
+            "line-height": "1",
+            "min-height": "20px",
+            "min-width": "20px",
+            "position": "relative",
+            "white-space": "nowrap"
+          },
+          "layers": {
+            "::after": {
+              "background": "var(--pr-haze-fill)",
+              "border-radius": "inherit",
+              "box-shadow": "var(--pr-shadow-raised)",
+              "content": "''",
+              "filter": "blur(var(--pr-haze-feather))",
+              "inset": "0",
+              "pointer-events": "none",
+              "position": "absolute",
+              "z-index": "-1"
+            },
+            "::before": {
+              "-webkit-backdrop-filter": "blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
+              "backdrop-filter": "blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
+              "background-color": "var(--pr-frost-fill)",
+              "background-image": "url('grain-overlay.svg')",
+              "border-radius": "inherit",
+              "content": "''",
+              "inset": "0",
+              "pointer-events": "none",
+              "position": "absolute",
+              "z-index": "-2"
+            }
+          },
+          "fallbacks": {
+            "opaque": {
+              "declarations": {
+                "background": "var(--pr-surface)",
+                "border-color": "var(--pr-outline)"
+              },
+              "layers": {
+                "::after": {
+                  "background": "var(--pr-surface)",
+                  "filter": "none"
+                },
+                "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
+                  "display": "none"
+                }
+              }
+            },
+            "reducedTransparency": {
+              "declarations": {
+                "background": "var(--pr-surface)",
+                "border-color": "var(--pr-outline)"
+              },
+              "layers": {
+                "::after": {
+                  "background": "var(--pr-surface)",
+                  "filter": "none"
+                },
+                "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
+                  "display": "none"
+                }
+              }
+            },
+            "forcedColors": {
+              "declarations": {
+                "-webkit-backdrop-filter": "none",
+                "backdrop-filter": "none",
+                "background": "Canvas",
+                "border": "1px solid CanvasText",
+                "box-shadow": "none",
+                "color": "CanvasText"
+              },
+              "layers": {
+                "::after": {
+                  "display": "none"
+                },
+                "::before": {
+                  "display": "none"
+                }
+              }
+            },
+            "noBackdropFilter": {
+              "declarations": {
+                "background": "var(--pr-surface)",
+                "border-color": "var(--pr-outline)"
+              },
+              "layers": {
+                "::after": {
+                  "background": "var(--pr-surface)",
+                  "filter": "none"
+                },
+                "::before": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
+                  "display": "none"
+                }
+              }
+            }
+          },
+          "conditions": {},
+          "variants": {
+            "atmosphere": {
+              "horizon": null,
+              "spotlight": null,
+              "mesh": null,
+              "still": null
+            },
+            "fidelity": {
+              "lite": {
+                "declarations": {
+                  "-webkit-backdrop-filter": "none",
+                  "backdrop-filter": "none",
+                  "background-color": "var(--pr-atmosphere-base, var(--pr-canvas))",
+                  "background-image": "linear-gradient(var(--pr-frost-fill), var(--pr-frost-fill)), var(--pr-atmosphere-image, none)",
+                  "background-position": "calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px))",
+                  "background-size": "var(--pr-lite-w, 100vw) var(--pr-lite-h, 100vh)"
+                },
+                "layers": {
+                  "::before": {
+                    "-webkit-backdrop-filter": "none",
+                    "backdrop-filter": "none",
+                    "background-color": "transparent",
+                    "background-image": "none"
+                  }
+                },
+                "conditions": {
+                  "@media (forced-colors:active)": {
+                    "declarations": {
+                      "background-image": "none"
+                    }
+                  },
+                  "@media (prefers-reduced-transparency:reduce)": {
+                    "declarations": {
+                      "background": "var(--pr-surface)"
+                    }
+                  }
+                }
+              },
+              "full": {
+                "conditions": {
+                  "@media (forced-colors:active)": {
+                    "declarations": {
+                      "background-image": "none"
+                    }
+                  },
+                  "@media (prefers-reduced-transparency:reduce)": {
+                    "declarations": {
+                      "background": "var(--pr-surface)"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "shadowed": [],
+          "diagnostics": [],
+          "missing": []
+        }
+      },
+      "why": "Static frame: Frost glass with raised Haze inset `--pr-haze-inset`.",
+      "tokens": [
+        "--pr-atmosphere-base",
+        "--pr-atmosphere-image",
+        "--pr-canvas",
+        "--pr-frost-blur",
+        "--pr-frost-fill",
+        "--pr-frost-saturation",
+        "--pr-glass-brightness",
+        "--pr-haze-feather",
+        "--pr-haze-fill",
+        "--pr-haze-inset",
+        "--pr-lite-h",
+        "--pr-lite-w",
+        "--pr-lite-x",
+        "--pr-lite-y",
+        "--pr-outline",
+        "--pr-rim",
+        "--pr-shadow-panel",
+        "--pr-shadow-raised",
+        "--pr-surface",
+        "--pr-text",
+        "--pr-text-caption-size"
+      ]
+    },
+    {
       "id": "stone",
       "name": "Stone label backing",
       "materials": [
@@ -4850,24 +5249,25 @@
       "id": "dialog",
       "name": "Dialog",
       "materials": [
+        "Resin",
         "Haze",
         "Mirage"
       ],
       "kind": "class",
       "selector": ".pr-dialog",
       "fill": "transparent",
-      "blur": null,
-      "saturation": null,
-      "rim": "1px solid var(--pr-rim)",
-      "shadow": "none",
+      "blur": "var(--pr-resin-blur)",
+      "saturation": "var(--pr-resin-saturation)",
+      "rim": "1px solid var(--pr-dialog-rim)",
+      "shadow": "var(--pr-shadow-float)",
       "radius": "calc(var(--pr-radius) + 6px)",
-      "padding": "30px",
+      "padding": "16px",
       "haze": {
-        "layer": "::before",
-        "inset": "0",
+        "layer": "::after",
+        "inset": "16px",
         "fill": "var(--pr-haze-fill)",
         "feather": "var(--pr-haze-feather)",
-        "radius": "inherit"
+        "radius": "18px"
       },
       "feather": "var(--pr-haze-feather)",
       "extras": {
@@ -4885,6 +5285,17 @@
         "width": "min(560px,calc(100% - 32px))"
       },
       "layers": {
+        "::after": {
+          "background": "var(--pr-haze-fill)",
+          "border-radius": "18px",
+          "box-shadow": "none",
+          "content": "''",
+          "filter": "blur(var(--pr-haze-feather))",
+          "inset": "16px",
+          "pointer-events": "none",
+          "position": "absolute",
+          "z-index": "-1"
+        },
         "::backdrop": {
           "--_aura": "var(--pr-overlay-is-aura) var(--_p-aura)",
           "--_b-glimmer": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
@@ -4908,20 +5319,30 @@
           "filter": "var(--_sky-filter,none)"
         },
         "::before": {
-          "background": "var(--pr-haze-fill)",
+          "-webkit-backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
+          "backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
+          "background-color": "var(--pr-resin-fill)",
+          "background-image": "linear-gradient(145deg,rgba(255,255,255,.23),transparent 32%,transparent 69%,rgba(255,255,255,.10))",
           "border-radius": "inherit",
-          "box-shadow": "var(--pr-shadow-float)",
           "content": "''",
-          "filter": "blur(var(--pr-haze-feather))",
           "inset": "0",
           "pointer-events": "none",
           "position": "absolute",
-          "z-index": "-1"
+          "z-index": "-2"
         }
       },
       "fallbacks": {
         "opaque": {
+          "declarations": {
+            "background": "var(--pr-surface)",
+            "border-color": "var(--pr-outline)"
+          },
           "layers": {
+            "::after": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
+              "display": "none"
+            },
             "::backdrop": {
               "--_b-glimmer": "none",
               "--_b-reverie": "none",
@@ -4934,13 +5355,23 @@
               "backdrop-filter": "none"
             },
             "::before": {
-              "background": "var(--pr-surface)",
-              "filter": "none"
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
+              "display": "none"
             }
           }
         },
         "reducedTransparency": {
+          "declarations": {
+            "background": "var(--pr-surface)",
+            "border-color": "var(--pr-outline)"
+          },
           "layers": {
+            "::after": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
+              "display": "none"
+            },
             "::backdrop": {
               "--_b-glimmer": "none",
               "--_b-reverie": "none",
@@ -4953,19 +5384,26 @@
               "backdrop-filter": "none"
             },
             "::before": {
-              "background": "var(--pr-surface)",
-              "filter": "none"
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
+              "display": "none"
             }
           }
         },
         "forcedColors": {
           "declarations": {
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none",
             "background": "Canvas",
             "border": "1px solid CanvasText",
+            "box-shadow": "none",
             "color": "CanvasText",
             "scrollbar-color": "CanvasText Canvas"
           },
           "layers": {
+            "::after": {
+              "display": "none"
+            },
             "::backdrop": {
               "-webkit-backdrop-filter": "none",
               "backdrop-filter": "none",
@@ -4978,7 +5416,16 @@
           }
         },
         "noBackdropFilter": {
+          "declarations": {
+            "background": "var(--pr-surface)",
+            "border-color": "var(--pr-outline)"
+          },
           "layers": {
+            "::after": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
+              "display": "none"
+            },
             "::backdrop": {
               "--_b-glimmer": "none",
               "--_b-reverie": "none",
@@ -4986,6 +5433,11 @@
               "--_p-reverie": "var(--pr-overlay-reverie-accessible)",
               "-webkit-backdrop-filter": "none",
               "backdrop-filter": "none"
+            },
+            "::before": {
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
+              "display": "none"
             }
           }
         }
@@ -5054,7 +5506,12 @@
         "fidelity": {
           "lite": {
             "declarations": {
-              "--pr-lite-under": "linear-gradient(transparent, transparent)"
+              "-webkit-backdrop-filter": "none",
+              "backdrop-filter": "none",
+              "background-color": "transparent",
+              "background-image": "linear-gradient(var(--pr-resin-fill), var(--pr-resin-fill)), var(--pr-lite-under, var(--pr-atmosphere-image, none), linear-gradient(var(--pr-atmosphere-base, var(--pr-canvas)), var(--pr-atmosphere-base, var(--pr-canvas))))",
+              "background-position": "calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px))",
+              "background-size": "var(--pr-lite-w, 100vw) var(--pr-lite-h, 100vh)"
             },
             "layers": {
               "::backdrop": {
@@ -5064,18 +5521,143 @@
                 "--_p-reverie": "var(--pr-overlay-reverie-accessible)",
                 "-webkit-backdrop-filter": "none",
                 "backdrop-filter": "none"
+              },
+              "::before": {
+                "-webkit-backdrop-filter": "none",
+                "backdrop-filter": "none",
+                "background-color": "transparent"
+              }
+            },
+            "conditions": {
+              "@media (forced-colors:active)": {
+                "declarations": {
+                  "background-image": "none"
+                }
+              },
+              "@media (prefers-reduced-transparency:reduce)": {
+                "declarations": {
+                  "background": "var(--pr-surface)"
+                }
               }
             }
           },
-          "full": null
+          "full": {
+            "conditions": {
+              "@media (forced-colors:active)": {
+                "declarations": {
+                  "background-image": "none"
+                }
+              },
+              "@media (prefers-reduced-transparency:reduce)": {
+                "declarations": {
+                  "background": "var(--pr-surface)"
+                }
+              }
+            }
+          }
         }
       },
       "shadowed": [],
-      "diagnostics": [
-        "rim composed from the border shorthand (1px solid var(--pr-outline)) and border-color (var(--pr-rim)), which cascades after it"
-      ],
+      "diagnostics": [],
       "missing": [],
       "also": {
+        ".pr-dialog-reading": {
+          "selector": ".pr-dialog-reading",
+          "fill": "transparent",
+          "blur": null,
+          "saturation": null,
+          "rim": null,
+          "shadow": null,
+          "radius": "18px",
+          "padding": "20px",
+          "haze": {
+            "layer": "::before",
+            "inset": "0",
+            "fill": "var(--pr-haze-fill)",
+            "feather": "var(--pr-haze-feather)",
+            "radius": "inherit"
+          },
+          "feather": "var(--pr-haze-feather)",
+          "extras": {
+            "color": "var(--pr-text)",
+            "display": "flex",
+            "flex-direction": "column",
+            "isolation": "isolate",
+            "min-height": "0",
+            "position": "relative"
+          },
+          "layers": {
+            "::before": {
+              "background": "var(--pr-haze-fill)",
+              "border-radius": "inherit",
+              "box-shadow": "none",
+              "content": "''",
+              "filter": "blur(var(--pr-haze-feather))",
+              "inset": "0",
+              "pointer-events": "none",
+              "position": "absolute",
+              "z-index": "-1"
+            }
+          },
+          "fallbacks": {
+            "opaque": {
+              "layers": {
+                "::before": {
+                  "background": "var(--pr-surface)",
+                  "filter": "none"
+                }
+              }
+            },
+            "reducedTransparency": {
+              "layers": {
+                "::before": {
+                  "background": "var(--pr-surface)",
+                  "filter": "none"
+                }
+              }
+            },
+            "forcedColors": {
+              "declarations": {
+                "background": "Canvas",
+                "border": "1px solid CanvasText",
+                "box-shadow": "none",
+                "color": "CanvasText"
+              },
+              "layers": {
+                "::before": {
+                  "display": "none"
+                }
+              }
+            },
+            "noBackdropFilter": {
+              "layers": {
+                "::before": {
+                  "background": "var(--pr-surface)",
+                  "filter": "none"
+                }
+              }
+            }
+          },
+          "conditions": {},
+          "variants": {
+            "atmosphere": {
+              "horizon": null,
+              "spotlight": null,
+              "mesh": null,
+              "still": null
+            },
+            "fidelity": {
+              "lite": null,
+              "full": null
+            }
+          },
+          "shadowed": [],
+          "diagnostics": [],
+          "missing": [
+            "blur"
+          ],
+          "why": "A part: the Haze reading surface inside the dialog's Resin frame, holding header and scrolling body at 18px radius."
+        },
         ".pr-dialog-body": {
           "selector": ".pr-dialog-body",
           "fill": null,
@@ -5123,20 +5705,27 @@
             "haze",
             "radius"
           ],
-          "why": "A part: the scrolling body inside the dialog's Haze surface, which carries the material; the body adds the scroll contract."
+          "why": "A part: the scrolling body inside `.pr-dialog-reading`, which adds the scroll contract."
         }
       },
       "tokens": [
+        "--pr-atmosphere-base",
         "--pr-atmosphere-glow",
         "--pr-atmosphere-image",
         "--pr-atmosphere-one",
         "--pr-atmosphere-two",
         "--pr-canvas",
+        "--pr-dialog-rim",
         "--pr-frost-blur",
         "--pr-frost-saturation",
         "--pr-glass-brightness",
         "--pr-haze-feather",
         "--pr-haze-fill",
+        "--pr-lite-h",
+        "--pr-lite-under",
+        "--pr-lite-w",
+        "--pr-lite-x",
+        "--pr-lite-y",
         "--pr-outline",
         "--pr-overlay-aura",
         "--pr-overlay-aura-accessible",
@@ -5154,8 +5743,8 @@
         "--pr-overlay-reverie-accessible",
         "--pr-radius",
         "--pr-resin-blur",
+        "--pr-resin-fill",
         "--pr-resin-saturation",
-        "--pr-rim",
         "--pr-scrollbar-frost-thumb",
         "--pr-scrollbar-inset",
         "--pr-scrollbar-thumb-min",

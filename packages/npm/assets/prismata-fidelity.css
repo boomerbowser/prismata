@@ -58,14 +58,15 @@
    paint; on Plastic, or anywhere unmarked, a Resin plane paints the frozen
    atmosphere itself so content behind it stays hidden. */
 :where([data-prismata-fidelity=lite]) :is(.pr-plastic,.pr-foundation) { --pr-lite-under: initial; }
-:where([data-prismata-fidelity=lite]) :is(.pr-frost,.pr-acrylic,.pr-haze,.pr-surface,.pr-well,.pr-bubble,.pr-content-fill,.pr-dialog) {
+:where([data-prismata-fidelity=lite]) :is(.pr-frost,.pr-acrylic,.pr-haze,.pr-surface,.pr-well,.pr-bubble,.pr-content-fill) {
   --pr-lite-under: linear-gradient(transparent, transparent);
 }
 
 /* Resin planes: the surfaces large enough to float over content. */
 :where([data-prismata-fidelity=lite]) :is(.pr-resin,.pr-glass),
 :where([data-prismata-fidelity=lite]) .pr-dock,
-:where([data-prismata-fidelity=lite]) .pr-table-scroll {
+:where([data-prismata-fidelity=lite]) .pr-table-scroll,
+:where([data-prismata-fidelity=lite]) .pr-dialog {
   -webkit-backdrop-filter: none; backdrop-filter: none;
   background-color: transparent;
   background-image:
@@ -74,7 +75,7 @@
   background-size: var(--pr-lite-w, 100vw) var(--pr-lite-h, 100vh);
   background-position: calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px));
 }
-:where([data-prismata-fidelity=lite]) :is(.pr-frost,.pr-acrylic,.pr-resin,.pr-glass,.pr-dock,.pr-table-scroll)::before {
+:where([data-prismata-fidelity=lite]) :is(.pr-frost,.pr-acrylic,.pr-resin,.pr-glass,.pr-dock,.pr-table-scroll,.pr-dialog)::before {
   -webkit-backdrop-filter: none; backdrop-filter: none;
   background-color: transparent;
 }
@@ -103,7 +104,8 @@
   :where([data-prismata-fidelity]) :is(.pr-frost,.pr-acrylic),
   :where([data-prismata-fidelity]) :is(.pr-resin,.pr-glass):not(.pr-dock-inner),
   :where([data-prismata-fidelity]) .pr-dock,
-  :where([data-prismata-fidelity]) .pr-table-scroll { background: var(--pr-surface); }
+  :where([data-prismata-fidelity]) .pr-table-scroll,
+  :where([data-prismata-fidelity]) .pr-dialog { background: var(--pr-surface); }
   :where([data-prismata-fidelity]) .pr-dock-inner:is(.pr-resin,.pr-glass) { background: transparent; }
 }
 
@@ -124,6 +126,21 @@
   --_b-glimmer: none;
   --_b-reverie: none;
   -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+:where([data-prismata-fidelity=lite]) .pr-frost-haze {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  background-color: var(--pr-atmosphere-base, var(--pr-canvas));
+  background-image: linear-gradient(var(--pr-frost-fill), var(--pr-frost-fill)), var(--pr-atmosphere-image, none);
+  background-size: var(--pr-lite-w, 100vw) var(--pr-lite-h, 100vh);
+  background-position: calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px));
+}
+:where([data-prismata-fidelity=lite]) .pr-frost-haze::before {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  background-color: transparent;
+  background-image: none;
+}
+@media (prefers-reduced-transparency: reduce) {
+  :where([data-prismata-fidelity]) .pr-frost-haze { background: var(--pr-surface); }
 }
 
 /* ======================================================================
@@ -158,7 +175,7 @@
 @media (forced-colors: active) {
   :where([data-prismata-fidelity]) [data-pr-light][data-pr-light] { background-image: none !important; }
   :where([data-prismata-fidelity]) :is(button,a.pr-button,.pr-control)[data-pr-light]::before { background-image: none !important; }
-  :where([data-prismata-fidelity]) :is(.pr-frost,.pr-acrylic,.pr-resin,.pr-glass,.pr-dock,.pr-table-scroll) { background-image: none !important; }
+  :where([data-prismata-fidelity]) :is(.pr-frost,.pr-acrylic,.pr-resin,.pr-glass,.pr-dock,.pr-table-scroll,.pr-dialog,.pr-frost-haze) { background-image: none !important; }
 }
 
 }

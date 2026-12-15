@@ -854,7 +854,7 @@ check('every surface publishes its recipe as token references, and the file is c
      fill is on an isolated pseudo-element (::after on dock, ::before elsewhere),
      which is the layer a platform reproduces. */
   const feathered = {
-    haze: { layer: ':is(.pr-haze,.pr-surface)::before,.pr-well::before,.pr-bubble::before,.pr-content-fill::before,.pr-dialog::before', radius: ':is(.pr-haze,.pr-surface)', pseudo: '::before' },
+    haze: { layer: ':is(.pr-haze,.pr-surface)::before,.pr-well::before,.pr-bubble::before,.pr-content-fill::before', radius: ':is(.pr-haze,.pr-surface)', pseudo: '::before' },
     stone: { layer: '.pr-stone::before,.pr-dock-inner::before', radius: null, pseudo: '::before' },
     dock: { layer: '.pr-dock::after {', radius: '.pr-dock {', pseudo: '::after' },
     group: { layer: '.pr-group::before {', radius: '.pr-group {', pseudo: '::before' },
@@ -972,6 +972,48 @@ check('the material variants resolve to their recipes in every mode', () => {
   }
   assert.equal(fb(divider, 'forcedColors').declarations.background, 'CanvasText', '.pr-resin.divider: forced colours');
   assert.equal(fb(base('resin'), 'forcedColors').declarations.background, 'Canvas', 'resin: the base forced-colours route moved');
+
+  /* Task 10: .pr-frost-haze + .count, and Resin .pr-dialog + .pr-dialog-reading + 3.x fallback Haze pad. */
+  const fh = base('frost-haze');
+  assert.equal(fh.layers['::before']['background-color'], 'var(--pr-frost-fill)', '.pr-frost-haze: Frost glass on ::before');
+  assert.match(fh.layers['::before']['backdrop-filter'] || '', /blur\(var\(--pr-frost-blur\)\)/, '.pr-frost-haze: Frost blur on ::before');
+  assert.equal(fh.layers['::after'].background, 'var(--pr-haze-fill)', '.pr-frost-haze: Haze on ::after');
+  assert.equal(fh.layers['::after'].inset, 'var(--pr-haze-inset)', '.pr-frost-haze: 8pt inset');
+  assert.equal(fh.layers['::after']['box-shadow'], 'var(--pr-shadow-raised)', '.pr-frost-haze: raised Haze shadow');
+  assert.equal(of('frost-haze', '.pr-frost-haze.count').layers['::after'].inset, '0', '.pr-frost-haze.count: inset 0');
+
+  const dlg = base('dialog');
+  assert.equal(dlg.rim, '1px solid var(--pr-dialog-rim)', '.pr-dialog: R-53 rim');
+  assert.equal(dlg.padding, '16px', '.pr-dialog: 16px padding');
+  assert.equal(dlg.radius, 'calc(var(--pr-radius) + 6px)', '.pr-dialog: 34px radius');
+  assert.equal(dlg.shadow, 'var(--pr-shadow-float)', '.pr-dialog: float shadow');
+  assert.equal(dlg.layers['::before']['background-color'], 'var(--pr-resin-fill)', '.pr-dialog: Resin glass on ::before');
+  assert.equal(dlg.layers['::after'].background, 'var(--pr-haze-fill)', '.pr-dialog: 3.x fallback Haze pad on ::after');
+  assert.equal(dlg.layers['::after'].inset, '16px', '.pr-dialog: fallback Haze pad 16px inside');
+  assert.equal(dlg.layers['::after']['box-shadow'], 'none', '.pr-dialog: fallback Haze has no outer shadow');
+  const dlgReading = of('dialog', '.pr-dialog-reading');
+  assert.equal(dlgReading.radius, '18px', '.pr-dialog-reading: 18px radius');
+  assert.equal(dlgReading.layers['::before'].background, 'var(--pr-haze-fill)', '.pr-dialog-reading: Haze on ::before');
+  assert.equal(dlgReading.layers['::before']['box-shadow'], 'none', '.pr-dialog-reading: Haze has no outer shadow');
+  for (const mode of ['opaque', 'reducedTransparency', 'noBackdropFilter']) {
+    const f = fb(dlg, mode);
+    assert.equal(f.declarations.background, 'var(--pr-surface)', `.pr-dialog ${mode}: opaque surface`);
+    assert.equal(f.declarations['border-color'], 'var(--pr-outline)', `.pr-dialog ${mode}: outline border`);
+    assert.equal(f.layers['::before'].display, 'none', `.pr-dialog ${mode}: drops glass ::before`);
+    assert.equal(f.layers['::after'].display, 'none', `.pr-dialog ${mode}: drops fallback Haze ::after`);
+    assert.equal(fb(dlgReading, mode).layers['::before'].background, 'var(--pr-surface)', `.pr-dialog-reading ${mode}: opaque surface`);
+  }
+  const dlgFc = fb(dlg, 'forcedColors');
+  assert.equal(dlgFc.declarations.background, 'Canvas', '.pr-dialog forcedColors: Canvas');
+  assert.equal(dlgFc.declarations.border, '1px solid CanvasText', '.pr-dialog forcedColors: CanvasText border');
+  assert.equal(dlgFc.declarations['box-shadow'], 'none', '.pr-dialog forcedColors: no shadow');
+  assert.equal(dlgFc.layers['::before'].display, 'none', '.pr-dialog forcedColors: drops ::before');
+  assert.equal(dlgFc.layers['::after'].display, 'none', '.pr-dialog forcedColors: drops ::after');
+  const readFc = fb(dlgReading, 'forcedColors');
+  assert.equal(readFc.declarations.background, 'Canvas', '.pr-dialog-reading forcedColors: Canvas');
+  assert.equal(readFc.declarations.border, '1px solid CanvasText', '.pr-dialog-reading forcedColors: CanvasText border');
+  assert.equal(readFc.layers['::before'].display, 'none', '.pr-dialog-reading forcedColors: drops ::before');
+  assert.match(stylesheetCode, /\.pr-dialog:has\(> \.pr-dialog-reading\)::after\s*\{/, 'dialog with reading part hides fallback Haze pad');
 
   /* Mirage and the dialog backdrop give way to accessible overlay paints in opaque mode as in reduced transparency. */
   assert.equal(fb(base('mirage'), 'opaque').layers['::before']['--_p-glimmer'], 'var(--pr-overlay-glimmer-accessible)', 'mirage: opaque glimmer accessible');
@@ -1400,7 +1442,7 @@ check('fidelity: the stylesheet keeps every tier inside the layer it overrides',
     assert.equal(sheet.slice(m.index - 7, m.index), ':where(', `an unscoped tier selector near ${sheet.slice(m.index, m.index + 60)}`);
   }
   /* Lite removes the live blur from every surface prismata.css blurs. */
-  for (const surface of ['.pr-frost', '.pr-resin', '.pr-dock', '.pr-table-scroll', '.pr-mirage', 'button', '.pr-choice', '.pr-group']) {
+  for (const surface of ['.pr-frost', '.pr-resin', '.pr-dock', '.pr-table-scroll', '.pr-frost-haze', '.pr-dialog', '.pr-mirage', 'button', '.pr-choice', '.pr-group']) {
     assert.ok(sheet.includes(surface), `prismata-fidelity.css does not handle ${surface}`);
   }
 });

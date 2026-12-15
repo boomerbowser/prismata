@@ -596,7 +596,7 @@
     return isChromium && CSS.supports('backdrop-filter', 'url(#a)');
   }
 
-  const PANEL_SURFACES = '.pr-frost, .pr-acrylic, .pr-resin, .pr-glass, .pr-dock, .pr-table-scroll, .pr-mirage';
+  const PANEL_SURFACES = '.pr-frost, .pr-acrylic, .pr-resin, .pr-glass, .pr-dock, .pr-table-scroll, .pr-frost-haze, .pr-dialog, .pr-mirage';
   const CONTROL_SURFACES = 'button, a.pr-button, .pr-control, .pr-field-shell, .pr-resin-haze, .pr-status, .pr-group, .pr-choice, input[type=checkbox], input[type=radio]';
   const BEND_SURFACES = `${PANEL_SURFACES}, ${CONTROL_SURFACES}`;
   const LIGHT_CONTROLS = 'button, a.pr-button, .pr-control, .pr-field-shell, .pr-resin-haze, .pr-status, .pr-resin, .pr-glass, .pr-dock, .pr-group, .pr-choice.outline';
@@ -659,7 +659,7 @@
     const style = getComputedStyle(element);
     const material = element.matches('.pr-mirage')
       ? overlayMaterial(element)
-      : (element.matches('.pr-frost, .pr-acrylic') ? 'frost' : 'resin');
+      : (element.matches('.pr-frost, .pr-acrylic, .pr-frost-haze') ? 'frost' : 'resin');
     if (!material) { unbend(element); return false; }
     const radius = parseFloat(style.borderTopLeftRadius) || 0;
     return applyShapeBend(material, box.width, box.height, radius, style, disperse, (val) => {
@@ -739,7 +739,7 @@
   /* ---------- the frozen atmosphere (lite tier, DOM) ---------- */
 
   /* The surfaces lite paints from Plastic's atmosphere. */
-  const FROZEN = '.pr-frost, .pr-acrylic, .pr-resin, .pr-glass, .pr-dock, .pr-table-scroll, .pr-group';
+  const FROZEN = '.pr-frost, .pr-acrylic, .pr-resin, .pr-glass, .pr-dock, .pr-table-scroll, .pr-frost-haze, .pr-dialog, .pr-group';
   const PLASTIC = '.pr-plastic, .pr-foundation';
 
   /* Size each frozen surface's copy of the atmosphere to its Plastic and offset
