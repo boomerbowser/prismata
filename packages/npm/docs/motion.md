@@ -26,6 +26,18 @@ Haze and Stone retain zero component translation for their material signatures: 
 
 The legacy `maxTravel: 50` token bounds the six compact material presets. Larger recipes define their own travel and bypass that compact clamp. `layout()` uses the measured displacement up to the viewport diagonal, and `{extended:false}` is available for a compact crossfade. Motion still respects the user speed factor, five-second duration ceiling, cancellation and reduced motion.
 
+## State transitions (4.0)
+
+A state change runs on tracks, each with its own delay, duration token and easing (R-11).
+Loading enters from pressed: the slot's width over `spatial` with `enter`, the shape
+(shadows, travel, light, pad) over `state` with `settle`, and the ring's opacity after 120ms
+over `press` with `enter`. It leaves to rest with the ring first, over `exit`, then the
+width and the shape after 80ms. The delays are tokens too (`--pr-loading-enter-ring-delay`
+and its five siblings), divided by the motion speed like the durations and 0ms with reduced
+motion. The ring turns once per `flow` (1200ms), linear, and the skeleton's band crosses
+its group once per `flow`. Hover's 1px lift and the press's 2px travel are the states'
+own; `motion.css` times them and stills them under reduced motion.
+
 ## Material signatures
 
 | Material | Movement | Light and perimeter | Preview use |

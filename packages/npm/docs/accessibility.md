@@ -92,10 +92,16 @@ shader layer. It resolves to zero displacement regardless of the recipe's spring
 
 The three continuous indicators are the one place the contract applies differently,
 because what they report is a state that lasts: work that is pending. Under reduced motion
-the movement goes and the whole track or fill stays, static. A segment frozen part of the
-way along is never shown, because it would report a measurement nobody took. The text
-beside the indicator still says what is loading. With or without reduced motion, a
+the movement goes and a still frame stays. A loading ring holds its partial arc at its rest
+rotation (R-12). An indeterminate bar holds a segment 40% of its track wide, centred,
+touching neither end, so it never reads as progress made (R-13). A skeleton keeps its bone
+and loses its band. The loading transition's tracks take their end values at once. The
+text beside the indicator still says what is loading. With or without reduced motion, a
 continuous indicator stops when the work resolves; none of them repeats at rest.
+
+The states keep their meaning under reduced motion: a pressed or selected control is still
+dipped and tinted, and a held button still holds; only the travel goes. Hover is drawn only
+where the pointer can hover, so a tap on a touch screen never leaves a control lifted.
 
 ## Reduced transparency
 

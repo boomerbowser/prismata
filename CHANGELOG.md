@@ -33,6 +33,38 @@ spacing remain to come.
   (R-13) and `light.resinInnerLight`, in `prismata.tokens.json` and `prismata.json` (R-3, R-6, R-8,
   R-11 to R-13, R-31, R-39, R-44, R-50).
 
+- **The states, drawn on the material** (Stage 3; R-3, R-6, R-8, R-11 to R-13, R-28, R-31, R-34,
+  R-35, R-39, R-40, R-44 1A to 5A, R-48 19A, R-50, R-51 2a; P-38 A to P-41 A). The resolver writes
+  the four button state lists for every palette, mode and elevation (outer layers scaled, inner
+  ones fixed, aligned slot by slot so a change is animated layer by layer), the convex shell and
+  the face, the selected tint, the dark wash, danger rim and inner light, the skeleton's bone and
+  band, the loading ring's inks, and each loading track's delay. Hover lifts 1px and domes, with
+  the face across the whole shell (`.pr-button-face`, P-39 A); pressed travels 2px and squeezes
+  the pad 1px; `aria-busy` holds with a 25px ring slot opened on three tracks, centred with no
+  gap on `.icon-only` (R-50); a group's segments stay on its plane. Selected controls are dipped
+  with `primary-soft` over the pad (85% light, 100% dark); swatches dip and take a ring (16A).
+  `[data-prismata-state]` draws rest, convex, dipped, selected, held, quiet, raised and lift on
+  any control; raised is the face and a 1px lift at rest. The skeleton is bone with one 40% band
+  across the group. Reduced motion holds the ring at rest (R-12), an indeterminate bar on a
+  centred 40% segment (R-13), and the skeleton on its bone.
+- **`@prismata/core/states`** (`tokens/states.json`): the ten families, the family of each of the
+  1,012 catalogue states, the neutral recipes and the resolved layers for every palette and mode
+  (P-38 A); and `STATE_FAMILIES` and `stateFamilyFor` in `@prismata/core/core/state` (P-40 A).
+- **`pressed`** for `button-group`, `copy-button`, `rating` and `file-input` (R-48 19A).
+
+### Changed
+
+- **Selected buttons and controls are no longer filled with the primary**: they are dipped and
+  tinted, and the label keeps its ink (R-31, R-39, R-40).
+- **Checkboxes, radios and `.pr-choice`** are a Resin box on the float with a dipped well, tinted
+  with an `on-primary-soft` mark when on; **fields** rest on the float with a dipped field (9A);
+  **range** tracks are dipped wells and thumbs Resin shells. No resting control draws white in
+  dark (R-34, R-44 4A).
+- **Reduced motion's still frames** follow R-12 and R-13 (a ring at its rest arc, a centred 40%
+  segment) where 3.x showed the whole track.
+- **The `full` tier's pointer light** is drawn over a state's own images instead of replacing
+  them.
+
 ### Removed
 
 - **Amethyst** (R-33). A stored choice of it falls back to the default, Prism.
