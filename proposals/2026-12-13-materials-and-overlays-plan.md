@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Not approved.** 13 December 2026, Claude. Nothing here starts before Meridian approves it (P-33).
+**Status: approved 14 December 2026 (P-33 A to P-37 A).** Task 3 is included (P-33 A), Task 14 runs before Task 13 (P-34 A), controls keep their glass on Resin (P-35 A), a separate review agent checks finished work before each pull request (P-36 A), and pull request 28 plus stage 2's pull requests merge once checks pass (P-37 A).
 
 **Goal:** core on `next` draws the baseline's glass, its five overlays, its raised and dipped Haze and
 Stone, and its dialog, and a check holds core to each.
