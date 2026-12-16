@@ -32,7 +32,10 @@
       "parity": [
         "mantine:Modal",
         "mui:Dialog",
-        "antd:Modal"
+        "antd:Modal",
+        "hig:Alerts",
+        "material3:Dialogs",
+        "fluent:Dialog"
       ]
     },
     {
@@ -60,7 +63,10 @@
       "parity": [
         "mantine:Drawer",
         "mui:Drawer",
-        "antd:Drawer"
+        "antd:Drawer",
+        "hig:Sheets",
+        "material3:Side sheets",
+        "fluent:Drawer"
       ]
     },
     {
@@ -90,7 +96,10 @@
       "parity": [
         "mantine:Menu",
         "mui:Menu",
-        "antd:Dropdown"
+        "antd:Dropdown",
+        "hig:Menus",
+        "material3:Menus",
+        "fluent:Menu"
       ]
     },
     {
@@ -116,7 +125,10 @@
       "parity": [
         "mantine:Menu",
         "mui:Menu",
-        "antd:Dropdown"
+        "antd:Dropdown",
+        "hig:Context menus",
+        "material3:Menus",
+        "fluent:Menu"
       ]
     },
     {
@@ -145,7 +157,9 @@
       "parity": [
         "mantine:Popover",
         "mui:Popover",
-        "antd:Popover"
+        "antd:Popover",
+        "hig:Popovers",
+        "fluent:Popover"
       ]
     },
     {
@@ -200,7 +214,10 @@
       "parity": [
         "mantine:Tooltip",
         "mui:Tooltip",
-        "antd:Tooltip"
+        "antd:Tooltip",
+        "hig:Help tags",
+        "material3:Tooltips",
+        "fluent:Tooltip"
       ]
     },
     {
@@ -275,7 +292,8 @@
         "window-resize"
       ],
       "parity": [
-        "mantine:FloatingWindow"
+        "mantine:FloatingWindow",
+        "hig:Windows"
       ]
     },
     {

@@ -30,7 +30,10 @@
       "parity": [
         "mantine:Card",
         "mui:Card",
-        "antd:Card"
+        "antd:Card",
+        "hig:Boxes",
+        "material3:Cards",
+        "fluent:Card"
       ],
       "note": "A card-shaped button keeps the content radius rather than the action pill, so its artwork is not clipped."
     },
@@ -61,7 +64,9 @@
       "parity": [
         "mantine:Table",
         "mui:Table",
-        "antd:Table"
+        "antd:Table",
+        "hig:Lists and tables",
+        "fluent:Table"
       ]
     },
     {
@@ -92,7 +97,9 @@
       "parity": [
         "mui:DataGrid",
         "antd:Table",
-        "mantine:DataTable"
+        "mantine:DataTable",
+        "hig:Lists and tables",
+        "fluent:DataGrid"
       ]
     },
     {
@@ -122,7 +129,10 @@
       "parity": [
         "mantine:List",
         "mui:List",
-        "antd:List"
+        "antd:List",
+        "hig:Lists and tables",
+        "material3:Lists",
+        "fluent:List"
       ]
     },
     {
@@ -169,7 +179,8 @@
       "parity": [
         "mantine:Avatar",
         "mui:Avatar",
-        "antd:Avatar"
+        "antd:Avatar",
+        "fluent:Avatar"
       ]
     },
     {
@@ -191,7 +202,8 @@
       "parity": [
         "mantine:Avatar.Group",
         "mui:AvatarGroup",
-        "antd:Avatar.Group"
+        "antd:Avatar.Group",
+        "fluent:AvatarGroup"
       ]
     },
     {
@@ -220,7 +232,9 @@
       "parity": [
         "mantine:Indicator",
         "mui:Badge",
-        "antd:Badge"
+        "antd:Badge",
+        "material3:Badges",
+        "fluent:Badge"
       ]
     },
     {
@@ -305,7 +319,9 @@
       "parity": [
         "mantine:Image",
         "mui:—",
-        "antd:Image"
+        "antd:Image",
+        "hig:Image views",
+        "fluent:Image"
       ],
       "partOf": "card"
     },
@@ -363,7 +379,9 @@
       "parity": [
         "mantine:Accordion",
         "mui:Accordion",
-        "antd:Collapse"
+        "antd:Collapse",
+        "hig:Disclosure controls",
+        "fluent:Accordion"
       ]
     },
     {
@@ -390,7 +408,9 @@
       "parity": [
         "mantine:Collapse",
         "mui:Collapse",
-        "antd:—"
+        "antd:—",
+        "hig:Disclosure controls",
+        "fluent:Accordion"
       ]
     },
     {
@@ -444,7 +464,10 @@
       "parity": [
         "mantine:Carousel",
         "mui:—",
-        "antd:Carousel"
+        "antd:Carousel",
+        "hig:Page controls",
+        "material3:Carousel",
+        "fluent:Carousel"
       ]
     },
     {

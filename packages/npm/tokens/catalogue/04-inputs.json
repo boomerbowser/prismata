@@ -32,7 +32,10 @@
       "parity": [
         "mantine:TextInput",
         "mui:TextField",
-        "antd:Input"
+        "antd:Input",
+        "hig:Text fields",
+        "material3:Text fields",
+        "fluent:Input"
       ]
     },
     {
@@ -62,7 +65,10 @@
       "parity": [
         "mantine:Textarea",
         "mui:TextField",
-        "antd:Input.TextArea"
+        "antd:Input.TextArea",
+        "hig:Text fields",
+        "material3:Text fields",
+        "fluent:Textarea"
       ]
     },
     {
@@ -93,7 +99,9 @@
       "parity": [
         "mantine:NumberInput",
         "mui:TextField",
-        "antd:InputNumber"
+        "antd:InputNumber",
+        "hig:Steppers",
+        "fluent:SpinButton"
       ]
     },
     {
@@ -153,7 +161,10 @@
       "parity": [
         "mantine:TextInput",
         "mui:TextField",
-        "antd:Input.Search"
+        "antd:Input.Search",
+        "hig:Search fields",
+        "material3:Search",
+        "fluent:SearchBox"
       ]
     },
     {
@@ -187,7 +198,10 @@
       "parity": [
         "mantine:NativeSelect",
         "mui:Select",
-        "antd:Select"
+        "antd:Select",
+        "hig:Pop-up buttons",
+        "material3:Menus",
+        "fluent:Dropdown"
       ]
     },
     {
@@ -220,7 +234,9 @@
       "parity": [
         "mantine:Autocomplete",
         "mui:Autocomplete",
-        "antd:AutoComplete"
+        "antd:AutoComplete",
+        "hig:Combo boxes",
+        "fluent:Combobox"
       ]
     },
     {
@@ -288,7 +304,10 @@
       "parity": [
         "mantine:Checkbox",
         "mui:Checkbox",
-        "antd:Checkbox"
+        "antd:Checkbox",
+        "hig:Toggles",
+        "material3:Checkbox",
+        "fluent:Checkbox"
       ],
       "note": "The checked mark is a check glyph. That is the control's own semantics (a validated, entered value), not a selection badge placed over a focused item."
     },
@@ -341,7 +360,9 @@
       "parity": [
         "mantine:Radio",
         "mui:Radio",
-        "antd:Radio"
+        "antd:Radio",
+        "material3:Radio button",
+        "fluent:RadioGroup"
       ]
     },
     {
@@ -364,7 +385,9 @@
       "parity": [
         "mantine:Radio.Group",
         "mui:RadioGroup",
-        "antd:Radio.Group"
+        "antd:Radio.Group",
+        "material3:Radio button",
+        "fluent:RadioGroup"
       ]
     },
     {
@@ -393,7 +416,10 @@
       "parity": [
         "mantine:Switch",
         "mui:Switch",
-        "antd:Switch"
+        "antd:Switch",
+        "hig:Toggles",
+        "material3:Switch",
+        "fluent:Switch"
       ]
     },
     {
@@ -421,7 +447,10 @@
       "parity": [
         "mantine:Slider",
         "mui:Slider",
-        "antd:Slider"
+        "antd:Slider",
+        "hig:Sliders",
+        "material3:Slider",
+        "fluent:Slider"
       ]
     },
     {
@@ -477,7 +506,10 @@
       "parity": [
         "mantine:SegmentedControl",
         "mui:ToggleButtonGroup",
-        "antd:Segmented"
+        "antd:Segmented",
+        "hig:Segmented controls",
+        "material3:Segmented buttons",
+        "fluent:TabList"
       ]
     },
     {
@@ -507,7 +539,9 @@
       "parity": [
         "mantine:Rating",
         "mui:Rating",
-        "antd:Rate"
+        "antd:Rate",
+        "hig:Rating indicators",
+        "fluent:Rating"
       ]
     },
     {
@@ -602,7 +636,9 @@
       "parity": [
         "mantine:Chip",
         "mui:Chip",
-        "antd:Tag"
+        "antd:Tag",
+        "material3:Chips",
+        "fluent:Tag"
       ]
     },
     {
@@ -632,7 +668,9 @@
       "parity": [
         "mantine:ColorInput",
         "mui:—",
-        "antd:ColorPicker"
+        "antd:ColorPicker",
+        "hig:Color wells",
+        "fluent:ColorPicker"
       ]
     },
     {
@@ -700,7 +738,10 @@
       "parity": [
         "mantine:DatePicker",
         "mui:DateCalendar",
-        "antd:DatePicker"
+        "antd:DatePicker",
+        "hig:Pickers",
+        "material3:Date pickers",
+        "fluent:DatePicker"
       ]
     },
     {
@@ -766,7 +807,10 @@
       "parity": [
         "mantine:TimeInput",
         "mui:TimePicker",
-        "antd:TimePicker"
+        "antd:TimePicker",
+        "hig:Pickers",
+        "material3:Time pickers",
+        "fluent:TimePicker"
       ]
     },
     {
@@ -852,7 +896,8 @@
       "parity": [
         "mantine:Input.Wrapper",
         "mui:FormControl",
-        "antd:Form.Item"
+        "antd:Form.Item",
+        "fluent:Field"
       ]
     },
     {
@@ -1463,7 +1508,9 @@
       ],
       "parity": [
         "react-aria:TokenField",
-        "mantine:PillsInput"
+        "mantine:PillsInput",
+        "hig:Token fields",
+        "fluent:TagPicker"
       ]
     },
     {

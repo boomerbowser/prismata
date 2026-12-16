@@ -498,7 +498,9 @@
           "parity": [
             "mantine:Divider",
             "mui:Divider",
-            "antd:Divider"
+            "antd:Divider",
+            "material3:Divider",
+            "fluent:Divider"
           ]
         },
         {
@@ -542,7 +544,8 @@
           "parity": [
             "mantine:ScrollArea",
             "mui:Box",
-            "antd:—"
+            "antd:—",
+            "hig:Scroll views"
           ]
         },
         {
@@ -606,7 +609,10 @@
           "product": "Which actions appear, scroll behaviour, routing",
           "parity": [
             "mui:AppBar",
-            "antd:Layout.Header"
+            "antd:Layout.Header",
+            "hig:Navigation bars",
+            "material3:Top app bar",
+            "fluent:Toolbar"
           ]
         },
         {
@@ -681,7 +687,8 @@
           "parity": [
             "mantine:Anchor",
             "mui:Link",
-            "antd:Typography.Link"
+            "antd:Typography.Link",
+            "fluent:Link"
           ]
         },
         {
@@ -736,7 +743,10 @@
           "parity": [
             "mantine:NavLink",
             "mui:Drawer",
-            "antd:Menu"
+            "antd:Menu",
+            "hig:Sidebars",
+            "material3:Navigation rail",
+            "fluent:Nav"
           ]
         },
         {
@@ -790,7 +800,8 @@
           "parity": [
             "mantine:Breadcrumbs",
             "mui:Breadcrumbs",
-            "antd:Breadcrumb"
+            "antd:Breadcrumb",
+            "fluent:Breadcrumb"
           ]
         },
         {
@@ -819,7 +830,10 @@
           "parity": [
             "mantine:Tabs",
             "mui:Tabs",
-            "antd:Tabs"
+            "antd:Tabs",
+            "hig:Tab bars",
+            "material3:Tabs",
+            "fluent:TabList"
           ]
         },
         {
@@ -965,7 +979,9 @@
           "parity": [
             "mantine:Tree",
             "mui:TreeView",
-            "antd:Tree"
+            "antd:Tree",
+            "hig:Outline views",
+            "fluent:Tree"
           ],
           "partOf": "nav-rail"
         },
@@ -1013,7 +1029,10 @@
             "selection-travel"
           ],
           "parity": [
-            "mui:BottomNavigation"
+            "mui:BottomNavigation",
+            "hig:Tab bars",
+            "material3:Navigation bar",
+            "fluent:TabList"
           ]
         },
         {
@@ -1040,7 +1059,10 @@
           ],
           "parity": [
             "primereact:navigationmenu",
-            "antd:Menu"
+            "antd:Menu",
+            "hig:Sidebars",
+            "material3:Navigation drawer",
+            "fluent:Nav"
           ]
         },
         {
@@ -1161,7 +1183,10 @@
           "parity": [
             "mantine:Button",
             "mui:Button",
-            "antd:Button"
+            "antd:Button",
+            "hig:Buttons",
+            "material3:Common buttons",
+            "fluent:Button"
           ]
         },
         {
@@ -1194,7 +1219,10 @@
           "parity": [
             "mantine:ActionIcon",
             "mui:IconButton",
-            "antd:Button"
+            "antd:Button",
+            "hig:Buttons",
+            "material3:Icon buttons",
+            "fluent:Button"
           ]
         },
         {
@@ -1223,7 +1251,9 @@
           "parity": [
             "mantine:Button.Group",
             "mui:ButtonGroup",
-            "antd:Space.Compact"
+            "antd:Space.Compact",
+            "material3:Button groups",
+            "fluent:Toolbar"
           ]
         },
         {
@@ -1252,7 +1282,10 @@
           "parity": [
             "antd:Dropdown.Button",
             "mui:ButtonGroup",
-            "mantine:Menu"
+            "mantine:Menu",
+            "hig:Pull-down buttons",
+            "material3:Split button",
+            "fluent:SplitButton"
           ],
           "note": "The menu the disclosure opens is the product's child, a menu entry of its own. The split button owns the two segments and the disclosure; menu-in and menu-out are played by the menu the product renders, not by the button."
         },
@@ -1281,7 +1314,9 @@
           "parity": [
             "mui:Fab",
             "mantine:—",
-            "antd:FloatButton"
+            "antd:FloatButton",
+            "material3:FAB",
+            "fluent:CompoundButton"
           ]
         },
         {
@@ -1430,7 +1465,10 @@
           "parity": [
             "mantine:TextInput",
             "mui:TextField",
-            "antd:Input"
+            "antd:Input",
+            "hig:Text fields",
+            "material3:Text fields",
+            "fluent:Input"
           ]
         },
         {
@@ -1460,7 +1498,10 @@
           "parity": [
             "mantine:Textarea",
             "mui:TextField",
-            "antd:Input.TextArea"
+            "antd:Input.TextArea",
+            "hig:Text fields",
+            "material3:Text fields",
+            "fluent:Textarea"
           ]
         },
         {
@@ -1491,7 +1532,9 @@
           "parity": [
             "mantine:NumberInput",
             "mui:TextField",
-            "antd:InputNumber"
+            "antd:InputNumber",
+            "hig:Steppers",
+            "fluent:SpinButton"
           ]
         },
         {
@@ -1551,7 +1594,10 @@
           "parity": [
             "mantine:TextInput",
             "mui:TextField",
-            "antd:Input.Search"
+            "antd:Input.Search",
+            "hig:Search fields",
+            "material3:Search",
+            "fluent:SearchBox"
           ]
         },
         {
@@ -1585,7 +1631,10 @@
           "parity": [
             "mantine:NativeSelect",
             "mui:Select",
-            "antd:Select"
+            "antd:Select",
+            "hig:Pop-up buttons",
+            "material3:Menus",
+            "fluent:Dropdown"
           ]
         },
         {
@@ -1618,7 +1667,9 @@
           "parity": [
             "mantine:Autocomplete",
             "mui:Autocomplete",
-            "antd:AutoComplete"
+            "antd:AutoComplete",
+            "hig:Combo boxes",
+            "fluent:Combobox"
           ]
         },
         {
@@ -1686,7 +1737,10 @@
           "parity": [
             "mantine:Checkbox",
             "mui:Checkbox",
-            "antd:Checkbox"
+            "antd:Checkbox",
+            "hig:Toggles",
+            "material3:Checkbox",
+            "fluent:Checkbox"
           ],
           "note": "The checked mark is a check glyph. That is the control's own semantics (a validated, entered value), not a selection badge placed over a focused item."
         },
@@ -1739,7 +1793,9 @@
           "parity": [
             "mantine:Radio",
             "mui:Radio",
-            "antd:Radio"
+            "antd:Radio",
+            "material3:Radio button",
+            "fluent:RadioGroup"
           ]
         },
         {
@@ -1762,7 +1818,9 @@
           "parity": [
             "mantine:Radio.Group",
             "mui:RadioGroup",
-            "antd:Radio.Group"
+            "antd:Radio.Group",
+            "material3:Radio button",
+            "fluent:RadioGroup"
           ]
         },
         {
@@ -1791,7 +1849,10 @@
           "parity": [
             "mantine:Switch",
             "mui:Switch",
-            "antd:Switch"
+            "antd:Switch",
+            "hig:Toggles",
+            "material3:Switch",
+            "fluent:Switch"
           ]
         },
         {
@@ -1819,7 +1880,10 @@
           "parity": [
             "mantine:Slider",
             "mui:Slider",
-            "antd:Slider"
+            "antd:Slider",
+            "hig:Sliders",
+            "material3:Slider",
+            "fluent:Slider"
           ]
         },
         {
@@ -1875,7 +1939,10 @@
           "parity": [
             "mantine:SegmentedControl",
             "mui:ToggleButtonGroup",
-            "antd:Segmented"
+            "antd:Segmented",
+            "hig:Segmented controls",
+            "material3:Segmented buttons",
+            "fluent:TabList"
           ]
         },
         {
@@ -1905,7 +1972,9 @@
           "parity": [
             "mantine:Rating",
             "mui:Rating",
-            "antd:Rate"
+            "antd:Rate",
+            "hig:Rating indicators",
+            "fluent:Rating"
           ]
         },
         {
@@ -2000,7 +2069,9 @@
           "parity": [
             "mantine:Chip",
             "mui:Chip",
-            "antd:Tag"
+            "antd:Tag",
+            "material3:Chips",
+            "fluent:Tag"
           ]
         },
         {
@@ -2030,7 +2101,9 @@
           "parity": [
             "mantine:ColorInput",
             "mui:—",
-            "antd:ColorPicker"
+            "antd:ColorPicker",
+            "hig:Color wells",
+            "fluent:ColorPicker"
           ]
         },
         {
@@ -2098,7 +2171,10 @@
           "parity": [
             "mantine:DatePicker",
             "mui:DateCalendar",
-            "antd:DatePicker"
+            "antd:DatePicker",
+            "hig:Pickers",
+            "material3:Date pickers",
+            "fluent:DatePicker"
           ]
         },
         {
@@ -2164,7 +2240,10 @@
           "parity": [
             "mantine:TimeInput",
             "mui:TimePicker",
-            "antd:TimePicker"
+            "antd:TimePicker",
+            "hig:Pickers",
+            "material3:Time pickers",
+            "fluent:TimePicker"
           ]
         },
         {
@@ -2250,7 +2329,8 @@
           "parity": [
             "mantine:Input.Wrapper",
             "mui:FormControl",
-            "antd:Form.Item"
+            "antd:Form.Item",
+            "fluent:Field"
           ]
         },
         {
@@ -2861,7 +2941,9 @@
           ],
           "parity": [
             "react-aria:TokenField",
-            "mantine:PillsInput"
+            "mantine:PillsInput",
+            "hig:Token fields",
+            "fluent:TagPicker"
           ]
         },
         {
@@ -2958,7 +3040,10 @@
           "parity": [
             "mantine:Card",
             "mui:Card",
-            "antd:Card"
+            "antd:Card",
+            "hig:Boxes",
+            "material3:Cards",
+            "fluent:Card"
           ],
           "note": "A card-shaped button keeps the content radius rather than the action pill, so its artwork is not clipped."
         },
@@ -2989,7 +3074,9 @@
           "parity": [
             "mantine:Table",
             "mui:Table",
-            "antd:Table"
+            "antd:Table",
+            "hig:Lists and tables",
+            "fluent:Table"
           ]
         },
         {
@@ -3020,7 +3107,9 @@
           "parity": [
             "mui:DataGrid",
             "antd:Table",
-            "mantine:DataTable"
+            "mantine:DataTable",
+            "hig:Lists and tables",
+            "fluent:DataGrid"
           ]
         },
         {
@@ -3050,7 +3139,10 @@
           "parity": [
             "mantine:List",
             "mui:List",
-            "antd:List"
+            "antd:List",
+            "hig:Lists and tables",
+            "material3:Lists",
+            "fluent:List"
           ]
         },
         {
@@ -3097,7 +3189,8 @@
           "parity": [
             "mantine:Avatar",
             "mui:Avatar",
-            "antd:Avatar"
+            "antd:Avatar",
+            "fluent:Avatar"
           ]
         },
         {
@@ -3119,7 +3212,8 @@
           "parity": [
             "mantine:Avatar.Group",
             "mui:AvatarGroup",
-            "antd:Avatar.Group"
+            "antd:Avatar.Group",
+            "fluent:AvatarGroup"
           ]
         },
         {
@@ -3148,7 +3242,9 @@
           "parity": [
             "mantine:Indicator",
             "mui:Badge",
-            "antd:Badge"
+            "antd:Badge",
+            "material3:Badges",
+            "fluent:Badge"
           ]
         },
         {
@@ -3233,7 +3329,9 @@
           "parity": [
             "mantine:Image",
             "mui:—",
-            "antd:Image"
+            "antd:Image",
+            "hig:Image views",
+            "fluent:Image"
           ],
           "partOf": "card"
         },
@@ -3291,7 +3389,9 @@
           "parity": [
             "mantine:Accordion",
             "mui:Accordion",
-            "antd:Collapse"
+            "antd:Collapse",
+            "hig:Disclosure controls",
+            "fluent:Accordion"
           ]
         },
         {
@@ -3318,7 +3418,9 @@
           "parity": [
             "mantine:Collapse",
             "mui:Collapse",
-            "antd:—"
+            "antd:—",
+            "hig:Disclosure controls",
+            "fluent:Accordion"
           ]
         },
         {
@@ -3372,7 +3474,10 @@
           "parity": [
             "mantine:Carousel",
             "mui:—",
-            "antd:Carousel"
+            "antd:Carousel",
+            "hig:Page controls",
+            "material3:Carousel",
+            "fluent:Carousel"
           ]
         },
         {
@@ -3902,7 +4007,9 @@
           "parity": [
             "mantine:Alert",
             "mui:Alert",
-            "antd:Alert"
+            "antd:Alert",
+            "hig:Alerts",
+            "fluent:MessageBar"
           ]
         },
         {
@@ -3932,7 +4039,9 @@
           "parity": [
             "mantine:Notifications",
             "mui:Snackbar",
-            "antd:message"
+            "antd:message",
+            "material3:Snackbar",
+            "fluent:Toast"
           ]
         },
         {
@@ -3989,7 +4098,10 @@
           "parity": [
             "mantine:Progress",
             "mui:LinearProgress",
-            "antd:Progress"
+            "antd:Progress",
+            "hig:Progress indicators",
+            "material3:Progress indicators",
+            "fluent:ProgressBar"
           ]
         },
         {
@@ -4042,7 +4154,10 @@
           "parity": [
             "mantine:Loader",
             "mui:CircularProgress",
-            "antd:Spin"
+            "antd:Spin",
+            "hig:Progress indicators",
+            "material3:Loading indicator",
+            "fluent:Spinner"
           ]
         },
         {
@@ -4068,7 +4183,8 @@
           "parity": [
             "mantine:Skeleton",
             "mui:Skeleton",
-            "antd:Skeleton"
+            "antd:Skeleton",
+            "fluent:Skeleton"
           ],
           "note": "A skeleton must match the real layout. One that resolves into a different shape is a worse experience than a spinner."
         },
@@ -4277,7 +4393,9 @@
           ],
           "parity": [
             "antd:Alert.Banner",
-            "mantine:Notification"
+            "mantine:Notification",
+            "material3:Banner",
+            "fluent:MessageBar"
           ]
         }
       ]
@@ -4316,7 +4434,10 @@
           "parity": [
             "mantine:Modal",
             "mui:Dialog",
-            "antd:Modal"
+            "antd:Modal",
+            "hig:Alerts",
+            "material3:Dialogs",
+            "fluent:Dialog"
           ]
         },
         {
@@ -4344,7 +4465,10 @@
           "parity": [
             "mantine:Drawer",
             "mui:Drawer",
-            "antd:Drawer"
+            "antd:Drawer",
+            "hig:Sheets",
+            "material3:Side sheets",
+            "fluent:Drawer"
           ]
         },
         {
@@ -4374,7 +4498,10 @@
           "parity": [
             "mantine:Menu",
             "mui:Menu",
-            "antd:Dropdown"
+            "antd:Dropdown",
+            "hig:Menus",
+            "material3:Menus",
+            "fluent:Menu"
           ]
         },
         {
@@ -4400,7 +4527,10 @@
           "parity": [
             "mantine:Menu",
             "mui:Menu",
-            "antd:Dropdown"
+            "antd:Dropdown",
+            "hig:Context menus",
+            "material3:Menus",
+            "fluent:Menu"
           ]
         },
         {
@@ -4429,7 +4559,9 @@
           "parity": [
             "mantine:Popover",
             "mui:Popover",
-            "antd:Popover"
+            "antd:Popover",
+            "hig:Popovers",
+            "fluent:Popover"
           ]
         },
         {
@@ -4484,7 +4616,10 @@
           "parity": [
             "mantine:Tooltip",
             "mui:Tooltip",
-            "antd:Tooltip"
+            "antd:Tooltip",
+            "hig:Help tags",
+            "material3:Tooltips",
+            "fluent:Tooltip"
           ]
         },
         {
@@ -4559,7 +4694,8 @@
             "window-resize"
           ],
           "parity": [
-            "mantine:FloatingWindow"
+            "mantine:FloatingWindow",
+            "hig:Windows"
           ]
         },
         {
@@ -5450,7 +5586,10 @@
           "product": "Which controls, and their order",
           "parity": [
             "react-aria:Toolbar",
-            "mui:Toolbar"
+            "mui:Toolbar",
+            "hig:Toolbars",
+            "material3:Bottom app bar",
+            "fluent:Toolbar"
           ]
         },
         {
@@ -5544,7 +5683,8 @@
           ],
           "parity": [
             "mui-x-charts:BarChart",
-            "primereact:chart"
+            "primereact:chart",
+            "hig:Charts"
           ]
         },
         {
@@ -5569,7 +5709,8 @@
             "mark-in"
           ],
           "parity": [
-            "mui-x-charts:LineChart"
+            "mui-x-charts:LineChart",
+            "hig:Charts"
           ]
         },
         {
@@ -5724,7 +5865,8 @@
           "prismata": "Arc geometry, threshold colour from status tokens",
           "product": "Value, range, thresholds",
           "parity": [
-            "mui-x-charts:Gauge"
+            "mui-x-charts:Gauge",
+            "hig:Gauges"
           ]
         },
         {
@@ -6902,7 +7044,8 @@
           ],
           "parity": [
             "primereact:splitter",
-            "antd:Splitter"
+            "antd:Splitter",
+            "hig:Split views"
           ]
         },
         {

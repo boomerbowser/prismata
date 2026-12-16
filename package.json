@@ -9,7 +9,7 @@
     "build:catalogue": "node tools/build-catalogue.cjs",
     "build:icons": "node tools/build-icons.cjs",
     "build:licences": "node tools/sync-licences.cjs",
-    "test": "node tools/build-library.mjs && node tests/core-contracts.cjs && node tools/validate-tokens.cjs && node tools/check-record.mjs && node tools/check-spacing.cjs && node tools/sync-motion.cjs && node tools/validate-motion.cjs && node tools/validate-docs.cjs && node tools/validate-stacking.cjs && node tools/verify-package.cjs && node --test tests/playwright-from.test.mjs tests/layout.test.mjs tests/baseline-core.test.mjs tests/record.test.mjs tests/bend.test.mjs tests/overlays.test.mjs tests/words.test.mjs tests/states.test.mjs tests/motion.test.mjs tests/spacing-atmosphere.test.mjs tests/framing.test.mjs",
+    "test": "node tools/build-library.mjs && node tests/core-contracts.cjs && node tools/validate-tokens.cjs && node tools/check-record.mjs && node tools/check-spacing.cjs && node tools/sync-motion.cjs && node tools/validate-motion.cjs && node tools/validate-docs.cjs && node tools/validate-stacking.cjs && node tools/validate-platforms.cjs && node tools/verify-package.cjs && node --test tests/playwright-from.test.mjs tests/layout.test.mjs tests/baseline-core.test.mjs tests/record.test.mjs tests/bend.test.mjs tests/overlays.test.mjs tests/words.test.mjs tests/states.test.mjs tests/motion.test.mjs tests/spacing-atmosphere.test.mjs tests/framing.test.mjs tests/platforms.test.mjs",
     "validate:docs": "node tools/validate-docs.cjs",
     "verify:package": "node tools/verify-package.cjs"
   },

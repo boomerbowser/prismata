@@ -4,7 +4,10 @@
   "benchmarks": [
     "mantine",
     "mui",
-    "antd"
+    "antd",
+    "hig",
+    "material3",
+    "fluent"
   ],
   "platforms": [
     "web",
