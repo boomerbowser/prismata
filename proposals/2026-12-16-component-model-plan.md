@@ -1,6 +1,10 @@
 # Plan: Prismata's component model, built one category at a time
 
-**Status: plan, waiting for Meridian's approval. Nothing is built yet.**
+**Status: approved 16 December 2026, with CM-1A, CM-2A, CM-3A and CM-4A.**
+
+> Approve, all A
+
+Meridian, 16 December 2026, answering this plan and its four questions.
 
 > All recommended
 
