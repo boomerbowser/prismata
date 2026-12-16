@@ -293,6 +293,11 @@ if (record.darkEdge && record.darkEdge.ruled) {
   if (P19) for (const c of record.components) if (P19.ids.includes(c.id) && !c.states.includes('pressed')) { const i = c.states.indexOf('hover'); c.states = i < 0 ? c.states.concat(['pressed']) : c.states.slice(0, i + 1).concat(['pressed'], c.states.slice(i + 1)); c.addedStates = ['pressed']; }
   const S = JSON.parse(fs.readFileSync(path.join(T, 'surfaces.json'), 'utf8'));
   record.surfaces = { rule: S.$rule, list: S.surfaces };
+  // CM-1A (Meridian, 16 December 2026, "Approve, all A"): the surface id `mirage` is `overlay`.
+  // R-61: "overlay" is the word for the thing and Mirage is only the family's name. Core 4.0
+  // names it `overlay` (`.pr-overlay`) and keeps `mirage` (`.pr-mirage`) as a deprecated alias.
+  for (const s of record.surfaces.list) if (s.id === 'mirage') Object.assign(s, { id: 'overlay', name: 'Overlay', class: '.pr-overlay', renamedFrom: 'mirage' });
+  for (const c of record.components) c.surface = (c.surface || []).map((id) => (id === 'mirage' ? 'overlay' : id));
   const MR = JSON.parse(fs.readFileSync(path.join(T, 'motion-recipes.json'), 'utf8'));
   record.motion.recipes = MR.recipes;
   const SF = record.stateFamilies, byState = {};

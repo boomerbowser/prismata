@@ -104,13 +104,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   const args = process.argv.slice(2);
   const files = args.filter((x) => !x.startsWith('--') && !/^\d+$/.test(x));
   const li = args.indexOf('--limit'); const limit = li >= 0 ? Number(args[li + 1]) : 40;
-  if (files.length !== 2) { console.error('usage: node tools/compare-builds.mjs <before.sketch> <after.sketch> [--limit N] [--json]'); process.exit(2); }
-  const { compared, diffs } = compareBuilds(files[0], files[1]);
-  if (args.includes('--json')) console.log(JSON.stringify({ compared, diffs }, null, 1));
+  // process.exitCode, never process.exit(): a pipe is then written to the end before the process ends
+  if (files.length !== 2) { console.error('usage: node tools/compare-builds.mjs <before.sketch> <after.sketch> [--limit N] [--json]'); process.exitCode = 2; }
   else {
-    for (const d of diffs.slice(0, limit)) console.log(`${d.at}: ${d.before === undefined ? '(none)' : d.before} -> ${d.after === undefined ? '(none)' : d.after}`);
-    if (diffs.length > limit) console.log(`… and ${diffs.length - limit} more`);
-    console.log(diffs.length ? `DIFFERENT: ${diffs.length} of ${compared} values differ` : `SAME: ${compared} values, value for value`);
+    const { compared, diffs } = compareBuilds(files[0], files[1]);
+    if (args.includes('--json')) console.log(JSON.stringify({ compared, diffs }, null, 1));
+    else {
+      for (const d of diffs.slice(0, limit)) console.log(`${d.at}: ${d.before === undefined ? '(none)' : d.before} -> ${d.after === undefined ? '(none)' : d.after}`);
+      if (diffs.length > limit) console.log(`… and ${diffs.length - limit} more`);
+      console.log(diffs.length ? `DIFFERENT: ${diffs.length} of ${compared} values differ` : `SAME: ${compared} values, value for value`);
+    }
+    process.exitCode = diffs.length ? 1 : 0;
   }
-  process.exit(diffs.length ? 1 : 0);
 }

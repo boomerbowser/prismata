@@ -37081,7 +37081,7 @@
    ],
    "material": "Mirage scrim, Haze decision surface, Resin field shell",
    "surface": [
-    "mirage",
+    "overlay",
     "dialog",
     "field"
    ],
@@ -39179,7 +39179,7 @@
    ],
    "material": "Mirage at region scope",
    "surface": [
-    "mirage"
+    "overlay"
    ],
    "geometry": "Inherits the region's radius"
   },
@@ -39253,7 +39253,7 @@
    "material": "Frost step panel over a Mirage scrim",
    "surface": [
     "frost",
-    "mirage"
+    "overlay"
    ],
    "geometry": "Panel keeps panel radius; the highlight follows the target's own radius."
   },
@@ -39322,7 +39322,7 @@
    "material": "Mirage scrim; 80% feathered Haze surface above it",
    "surface": [
     "dialog",
-    "mirage"
+    "overlay"
    ],
    "geometry": "Panel radius (the content radius plus 6px), as .pr-dialog draws it; 12px minimum from content to the feathered edge"
   },
@@ -39340,7 +39340,7 @@
    "material": "Mirage scrim and a Frost panel",
    "surface": [
     "frost",
-    "mirage"
+    "overlay"
    ],
    "geometry": "Panel radius on the inner edges only"
   },
@@ -39444,7 +39444,7 @@
    ],
    "material": "Mirage: chromatic diffusion of the real scene beneath",
    "surface": [
-    "mirage"
+    "overlay"
    ],
    "geometry": "Full viewport, or region-scoped for a local overlay"
   },
@@ -40682,7 +40682,7 @@
    "material": "Thumbnails are Haze; the viewer sits on a Mirage scrim",
    "surface": [
     "haze",
-    "mirage"
+    "overlay"
    ],
    "geometry": "Thumbnails keep the content radius; the viewer is full-bleed within the scrim."
   },
@@ -40699,7 +40699,7 @@
    ],
    "material": "Mirage scrim; the item sits above it",
    "surface": [
-    "mirage"
+    "overlay"
    ],
    "geometry": "The item keeps its own aspect; the scrim is full-bleed."
   },
@@ -40835,7 +40835,7 @@
    "material": "Haze thumbnails; Mirage scrim when enlarged",
    "surface": [
     "haze",
-    "mirage"
+    "overlay"
    ],
    "geometry": "Thumbnails keep the content radius; the viewer is full-bleed within the scrim."
   },
@@ -41694,7 +41694,7 @@
    "material": "Frost panel over a Mirage scrim",
    "surface": [
     "frost",
-    "mirage"
+    "overlay"
    ],
    "geometry": "Panel radius; the highlight follows the target radius."
   },
@@ -41886,16 +41886,17 @@
     }
    },
    {
-    "id": "mirage",
-    "name": "Mirage scrim",
+    "id": "overlay",
+    "name": "Overlay",
     "materials": [
      "Mirage"
     ],
-    "class": ".pr-mirage",
+    "class": ".pr-overlay",
     "also": [
      ".pr-dialog::backdrop"
     ],
-    "use": "The chromatic diffusion of the real scene behind a modal. Never a content surface; the decision surface above it is Haze. The opaque setting draws it as the flat fallback fill, as reduced transparency does (2.7.0)."
+    "use": "The chromatic diffusion of the real scene behind a modal. Never a content surface; the decision surface above it is Haze. The opaque setting draws it as the flat fallback fill, as reduced transparency does (2.7.0).",
+    "renamedFrom": "mirage"
    },
    {
     "id": "dialog",
