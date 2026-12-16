@@ -4595,7 +4595,7 @@ function surfaceCell(g, id, v, p, m, x, y) {
   if (id === 'field') return sub(g, v === '.pr-editor' ? 'textarea' : 'text-input', 'filled', p, m, x, y);
   if (id === 'compact') { if (v === '.pr-resin-haze.count') return sub(g, 'badge', 'count', p, m, x, y); if (v === '.pr-tag') return sub(g, 'chip', 'default', p, m, x, y); kbdCap(g, p, m, x, y, '⌘', 44); return kbdCap(g, p, m, x + 44 + F.beside, y, 'K', 44); }
   if (id === 'stone') return stoneVariant(g, p, m, v, x, y);
-  if (id === 'mirage') return sub(g, 'scrim', 'visible', p, m, x, y);
+  if (id === 'overlay') return sub(g, 'scrim', 'visible', p, m, x, y); // CM-1A: the surface id was `mirage`
   if (id === 'dialog') return sub(g, 'dialog', 'open', p, m, x, y);
   if (id === 'indicator') return sub(g, 'indicator', 'busy', p, m, x, y);
   if (id === 'status') return sub(g, 'status-badge', 'success', p, m, x, y);
