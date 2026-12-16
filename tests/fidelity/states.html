@@ -116,6 +116,7 @@
     <span class="pr-field-shell field" id="field-focus"><input id="field-focus-input" aria-label="Focused field" placeholder="Focused" data-force="focus,focus-visible"></span>
     <input type="range" id="range" aria-label="Range" value="40">
     <div class="pr-resin" id="resin" style="padding:18px 24px">Resin</div>
+    <div id="atm-scope" data-prismata-atmosphere-scope style="--pr-atmosphere-level:0.5"><i id="atm-probe" style="color:var(--pr-decorative);background:var(--pr-atmosphere-one)">Scoped at 50</i></div>
   </div>
 
   <h2>Skeleton</h2>
@@ -132,6 +133,8 @@
   const tier = q.get('tier');
   const config = { palette };
   if (q.has('elevation')) config.elevation = Number(q.get('elevation'));
+  if (q.has('density')) config.density = q.get('density');
+  if (q.has('atmosphere')) config.atmosphere = Number(q.get('atmosphere'));
   document.documentElement.setAttribute('data-prismata-mode', mode);
   if (q.get('motion') === 'reduce') document.documentElement.setAttribute('data-motion', 'reduce');
   for (const [k, v] of Object.entries(Prismata.resolve(config, mode))) {
