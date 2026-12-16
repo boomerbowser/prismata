@@ -80,7 +80,7 @@ and the defect that led to the rule, are in
 
 ## Reduced motion
 
-`prefers-reduced-motion: reduce` is honoured by every one of the 60 motion recipes. Each
+`prefers-reduced-motion: reduce` is honoured by every one of the 69 motion recipes. Each
 recipe declares its own `reduced` behaviour, and motion is not switched off globally,
 because "no animation" and "no *movement*" are different requirements.
 

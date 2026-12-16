@@ -645,10 +645,10 @@ Raw values. A component never references a primitive directly: a primitive is wh
 
 | Token | Type | Value | Meaning |
 | --- | --- | --- | --- |
-| `primitive.duration.press` | duration | `120ms` | None |
-| `primitive.duration.state` | duration | `213.33ms` | None |
-| `primitive.duration.spatial` | duration | `293.33ms` | None |
-| `primitive.duration.exit` | duration | `160ms` | None |
+| `primitive.duration.press` | duration | `240ms` | None |
+| `primitive.duration.state` | duration | `426.67ms` | None |
+| `primitive.duration.spatial` | duration | `586.67ms` | None |
+| `primitive.duration.exit` | duration | `320ms` | None |
 | `primitive.duration.material` | duration | `1000ms` | None |
 | `primitive.duration.liquid` | duration | `1400ms` | None |
 | `primitive.duration.flow` | duration | `1200ms` | None |
@@ -694,7 +694,7 @@ Raw values. A component never references a primitive directly: a primitive is wh
 
 What a value means: the surface a card sits on, the duration a control settles over. Components consume this tier and nothing below it.
 
-134 tokens.
+143 tokens.
 
 ### Semantic · material
 
@@ -782,6 +782,15 @@ What a value means: the surface a card sits on, the duration a control settles o
 | `semantic.motion.travel.depth` | dimension | `{primitive.distance.depth}` | None |
 | `semantic.motion.travel.feather` | dimension | `{primitive.distance.feather}` | None |
 | `semantic.motion.travel.max` | dimension | `{primitive.distance.maxTravel}` | None |
+| `semantic.motion.timingRules.T-2.floorMs` | duration | `160ms` | None |
+| `semantic.motion.timingRules.T-3.floor` | number | `0.04` | None |
+| `semantic.motion.timingRules.T-3.pressFloor` | number | `0.08` | None |
+| `semantic.motion.timingRules.T-3.ceiling` | number | `0.12` | None |
+| `semantic.motion.timingRules.T-3.deeperIn322.switch-on` | number | `0.2383` | None |
+| `semantic.motion.timingRules.T-3.deeperIn322.switch-off` | number | `0.2383` | None |
+| `semantic.motion.timingRules.T-3.deeperIn322.resin-confluence` | number | `0.4647` | None |
+| `semantic.motion.timingRules.T-4.from` | number | `0.6666666666666666` | None |
+| `semantic.motion.timingRules.T-4.to` | number | `1` | None |
 
 ### Semantic · typography
 

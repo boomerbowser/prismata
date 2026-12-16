@@ -871,7 +871,8 @@
           "prismata": "Marker geometry, connector, state treatment",
           "product": "Step validation and whether steps are navigable",
           "motion": [
-            "selection"
+            "selection",
+            "raise-complete"
           ],
           "parity": [
             "mantine:Stepper",
@@ -1149,7 +1150,11 @@
           "product": "The action itself, progress reporting and error recovery",
           "motion": [
             "press",
-            "hover"
+            "hover",
+            "release",
+            "hover-out",
+            "loading-in",
+            "loading-out"
           ],
           "parity": [
             "mantine:Button",
@@ -1179,7 +1184,10 @@
           "product": "The action and the accessible name",
           "motion": [
             "press",
-            "icon-turn"
+            "icon-turn",
+            "release",
+            "loading-in",
+            "loading-out"
           ],
           "parity": [
             "mantine:ActionIcon",
@@ -3244,7 +3252,8 @@
           "prismata": "Marker and connector treatment, state appearance",
           "product": "Events and their ordering",
           "motion": [
-            "list-in"
+            "list-in",
+            "raise-complete"
           ],
           "parity": [
             "mantine:Timeline",
@@ -4291,7 +4300,9 @@
           "motion": [
             "overlay",
             "overlay-out",
-            "dismiss"
+            "dismiss",
+            "dialog-in",
+            "dialog-out"
           ],
           "parity": [
             "mantine:Modal",
@@ -4403,7 +4414,8 @@
           "product": "Content, dismissal and focus policy",
           "motion": [
             "popover-in",
-            "popover-out"
+            "popover-out",
+            "popover-reposition"
           ],
           "parity": [
             "mantine:Popover",
@@ -4431,7 +4443,8 @@
           "product": "Preview content and delay tuning",
           "motion": [
             "popover-in",
-            "popover-out"
+            "popover-out",
+            "popover-reposition"
           ],
           "parity": [
             "mantine:HoverCard",
@@ -4533,7 +4546,8 @@
           "product": "Content, bounds and persistence",
           "motion": [
             "drawer-in",
-            "drawer-out"
+            "drawer-out",
+            "window-resize"
           ],
           "parity": [
             "mantine:FloatingWindow"
@@ -7532,7 +7546,8 @@
           "product": "The steps and their copy",
           "motion": [
             "page-in",
-            "page-out"
+            "page-out",
+            "raise-complete"
           ],
           "parity": [
             "antd:Tour"

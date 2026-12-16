@@ -41,6 +41,29 @@
     }
     if(signature==='inertia'||signature==='refraction')animations.push(PrismataEngines.frames(element,[{boxShadow:getComputedStyle(element).boxShadow},{boxShadow:'0 25px 42px rgba(8,12,30,.3)',offset:.55},{boxShadow:getComputedStyle(element).boxShadow}],{...options,engine:'GSAP'}));
   }
+  /* NM-2 (P-44 A): the material moves with the movement. The record's tracks become a
+     box-shadow per keyframe (presets.materialFrames, from the resolved lists, aligned so
+     the shadow animates continuously) and, where a recipe tints, the tint on the pad.
+     They run beside the keyframes with the same timing; when they end the state's own
+     CSS takes over. Reduced motion is instant before this is reached, and the lite tier
+     (low power) leaves the shading where the state puts it. */
+  function materialTracks(element,recipe,opts,animations){
+    const P=root.PrismataCore&&root.PrismataCore.presets;
+    if(!recipe.tracks||!P||typeof P.materialFrames!=='function')return;
+    if(document.documentElement.dataset.prismataFidelity==='lite')return;
+    const css=getComputedStyle(document.documentElement),v=name=>css.getPropertyValue(name).trim();
+    const shadows={rest:v('--pr-button-default-shadow')||v('--pr-shadow-float'),convex:v('--pr-button-hover-shadow'),dipped:v('--pr-button-pressed-shadow'),content:v('--pr-shadow-content'),panel:v('--pr-shadow-panel'),float:v('--pr-shadow-float')};
+    const frames=P.materialFrames(recipe,shadows);
+    if(!frames)return;
+    try{
+      if(recipe.tracks.bend||recipe.tracks.depth)animations.push(PrismataEngines.frames(element,frames.map(f=>({offset:f.offset,boxShadow:f.boxShadow})),opts));
+      if(recipe.tracks.tint){
+        const tint=P.parseShadow(`0 0 0 ${v('--pr-selected-tint')}`)[0].rgba;
+        const at=k=>`rgba(${tint[0]}, ${tint[1]}, ${tint[2]}, ${Number((tint[3]*k).toFixed(4))})`;
+        animations.push(PrismataEngines.frames(element,frames.map(f=>({offset:f.offset,backgroundImage:`linear-gradient(${at(f.tint)},${at(f.tint)})`})),{...opts,pseudoElement:'::before'}));
+      }
+    }catch{/* A material track is the state's shading in motion; the movement and the state still happen without it. */}
+  }
   function runComponent(element,name,frames,base,engine,options={}){
     if(!(element instanceof Element))throw new TypeError('PrismataMotion requires an element');
     /* `once` coalesces repeats of the same recipe on the same element. A continuous
@@ -70,6 +93,7 @@
        repeat with it, and a feathered edge that ripples for as long as something is
        loading is ambient motion. */
     if(!recipe.loop)opticalLayers(element,recipe,opts,animations);
+    if(!recipe.loop)materialTracks(element,recipe,opts,animations);
     active.set(element,animations);element.dataset.prMotionState='running';
     return Promise.all(animations.map(animation=>animation.finished.then(()=>true,error=>{if(error.name!=='AbortError')throw error;return false;}))).then(results=>{
       const status=results.every(Boolean)?'finished':'cancelled';

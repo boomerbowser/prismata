@@ -52,8 +52,9 @@ for(const recipe of data.recipes){
     assert(Number.isInteger(maxMarks)&&maxMarks>1, recipe.id+' stagger.maxMarks must be a whole number above 1');
     /* The whole sequence is the transition somebody waits through, so the last
        mark to arrive is held to the same ceiling as a single one. */
-    assert(step*(maxMarks-1)+recipe.duration<=2000,
-      recipe.id+' staggers '+maxMarks+' marks at '+step+'ms: the last arrives at '+(step*(maxMarks-1)+recipe.duration)+'ms, past the 2000ms ceiling');
+    const MAXD=JSON.parse(fs.readFileSync('packages/npm/tokens/prismata.json','utf8')).motion.maxDuration;
+    assert(step*(maxMarks-1)+recipe.duration<=MAXD,
+      recipe.id+' staggers '+maxMarks+' marks at '+step+'ms: the last arrives at '+(step*(maxMarks-1)+recipe.duration)+'ms, past the '+MAXD+'ms ceiling');
   }
   if (travelling) {
     /* Exempt from the spring contract only. Every other rule below still
@@ -80,7 +81,11 @@ assert(!ids.has(recipe.id),'Duplicate recipe '+recipe.id);ids.add(recipe.id);/* 
    that travels a full perimeter at that speed reads as a spinner instead of
    light moving over a surface. A travelling recipe declares itself and gets
    the wider bound. */
-const ceiling = recipe.loop && recipe.direction === 'normal' ? 8000 : 2000;
+/* R-42 (with R-45) made every recipe twice as long, and the ruled page-in
+   runs 2100ms: 3.x's 2000ms bound changes with the baseline, to the published
+   ceiling every animation answers to (motion.maxDuration). */
+const MAX=JSON.parse(fs.readFileSync('packages/npm/tokens/prismata.json','utf8')).motion.maxDuration;
+const ceiling = recipe.loop && recipe.direction === 'normal' ? 8000 : MAX;
 assert(recipe.duration>0&&recipe.duration<=ceiling,
   recipe.id+' duration '+recipe.duration+'ms exceeds the '+ceiling+'ms limit for its kind');assert(['Motion','GSAP'].includes(recipe.engine));assert(recipe.use&&recipe.reduced&&recipe.material&&recipe.signature);assert(recipe.keyframes.length>=2);for(const frame of recipe.keyframes){for(const match of (frame.transform||'').matchAll(/translate[XYZ]?\((-?[\d.]+)px/g))assert(Math.abs(Number(match[1]))<=50||recipe.travelException,recipe.id+' requires a documented large-travel exception');}}
 /* The engine versions exist in three places and all three have to agree.
@@ -110,5 +115,9 @@ for(const name of ['motion','gsap']){
    website, from this library's recipes, and are checked in prismata-preview
    where they are produced. This library guarantees the recipe data and the
    versions it declares, which is everything above. */
-const result={recipes:ids.size,categories:new Set(data.recipes.map(r=>r.category)).size,engines:pkg.dependencies,staticContracts:'passed'};
+/* T-1 to T-5 (R-45), against the published bounds; any finding fails the build (P-45 A). */
+const {checkTimingRules}=require('./motion-rules.cjs');
+const timing=checkTimingRules(data.recipes,JSON.parse(fs.readFileSync('packages/npm/tokens/prismata.json','utf8')).motion.timingRules);
+assert.deepEqual(timing.map(f=>f.message),[],'the motion recipes break the timing rules');
+const result={recipes:ids.size,timingRules:'T-1 to T-5 passed',categories:new Set(data.recipes.map(r=>r.category)).size,engines:pkg.dependencies,staticContracts:'passed'};
 fs.writeFileSync('validation/motion-static-checks.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

@@ -1240,10 +1240,10 @@
     }
   },
   "motion": {
-    "press": 120,
-    "state": 213.33,
-    "spatial": 293.33,
-    "exit": 160,
+    "press": 240,
+    "state": 426.67,
+    "spatial": 586.67,
+    "exit": 320,
     "easing": {
       "enter": "cubic-bezier(0.22, 0.65, 0.22, 1)",
       "settle": "cubic-bezier(0.2, 0, 0.2, 1)",
@@ -1263,6 +1263,40 @@
     "departure": 650,
     "maxDuration": 5000,
     "maxTravel": 50,
+    "timingRules": {
+      "T-1": {
+        "title": "Starts at once",
+        "rule": "The movement begins with the touch or click, and the action itself never waits for it."
+      },
+      "T-2": {
+        "title": "Long enough to see",
+        "rule": "No stretch between two keyframes is shorter than 160ms, so the deepest point of a press comes 160ms in, not 107ms.",
+        "floorMs": 160
+      },
+      "T-3": {
+        "title": "Deep enough to see",
+        "rule": "no squash past the 12% ceiling unless core's own is already deeper: copy-confirm stops at 12%",
+        "floor": 0.04,
+        "pressFloor": 0.08,
+        "ceiling": 0.12,
+        "deeperIn322": {
+          "switch-on": 0.2383,
+          "switch-off": 0.2383,
+          "resin-confluence": 0.4647
+        }
+      },
+      "T-4": {
+        "title": "Leaving is quicker than arriving",
+        "rule": "a departure is never longer than its arrival, nor quicker than two thirds of it",
+        "from": 0.6666666666666666,
+        "to": 1,
+        "round": "up, to the whole millisecond, so it is never quicker"
+      },
+      "T-5": {
+        "title": "Length follows intention",
+        "rule": "A touch is answered soonest, an arrival takes longer and a material composition the longest. A passive swell such as hover may be slow, because nothing waits on it."
+      }
+    },
     "travelPolicy": {
       "ordinaryRange": [
         5,
@@ -1827,19 +1861,22 @@
                 "part": "width",
                 "delay": 0,
                 "duration": "spatial",
-                "easing": "enter"
+                "easing": "enter",
+                "ms": 293.33
               },
               {
                 "part": "shape",
                 "delay": 0,
                 "duration": "state",
-                "easing": "settle"
+                "easing": "settle",
+                "ms": 213.33
               },
               {
                 "part": "ring",
                 "delay": 120,
                 "duration": "press",
-                "easing": "enter"
+                "easing": "enter",
+                "ms": 120
               }
             ]
           },
@@ -1857,19 +1894,22 @@
                 "part": "ring",
                 "delay": 0,
                 "duration": "exit",
-                "easing": "exit"
+                "easing": "exit",
+                "ms": 160
               },
               {
                 "part": "width",
                 "delay": 80,
                 "duration": "spatial",
-                "easing": "settle"
+                "easing": "settle",
+                "ms": 293.33
               },
               {
                 "part": "shape",
                 "delay": 80,
                 "duration": "state",
-                "easing": "settle"
+                "easing": "settle",
+                "ms": 213.33
               }
             ]
           },

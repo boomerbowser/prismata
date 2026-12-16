@@ -51,8 +51,20 @@ spacing remain to come.
   1,012 catalogue states, the neutral recipes and the resolved layers for every palette and mode
   (P-38 A); and `STATE_FAMILIES` and `stateFamilyFor` in `@prismata/core/core/state` (P-40 A).
 - **`pressed`** for `button-group`, `copy-button`, `rating` and `file-input` (R-48 19A).
+- **Motion as the baseline rules it** (Stage 4; R-42, R-45, MD-43, MA-1, NM-2, R-7, 19A): 67 recipes
+  from the record (`tools/sync-motion.cjs` keeps them so), each twice as long and deep, eleven
+  redrawn to keep their volume and seven added (`release`, `hover-out`, `raise-complete`,
+  `dialog-in`, `dialog-out`, `popover-reposition`, `window-resize`); menus, popovers, tooltips
+  and toasts move as Frost; material `tracks` (bend, depth, tint, groove) and a part-way frame on
+  each recipe, played by the runtime through `presets.materialFrames` (P-43 A, P-44 A);
+  `loading-in` and `loading-out` with R-7's three parts; the timing rules T-1 to T-5 as data
+  (`motion.timingRules`) and enforced (P-45 A).
 
 ### Changed
+
+- **The small timing tokens are twice as long** (R-42): press 240ms, state 426.67ms, spatial
+  586.67ms, exit 320ms. Compositions, loops, the modal departure and the travel distances keep
+  theirs. Loading keeps R-7's 340 and 380ms through its own track tokens.
 
 - **Selected buttons and controls are no longer filled with the primary**: they are dipped and
   tinted, and the label keeps its ink (R-31, R-39, R-40).
