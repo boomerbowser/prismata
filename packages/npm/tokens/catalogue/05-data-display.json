@@ -17,7 +17,7 @@
       ],
       "material": "Haze, 80% fill with a 1.95px feathered perimeter",
       "surface": [
-        "haze"
+        "compact"
       ],
       "geometry": "Content radius; at least 12px between content and the feathered edge",
       "semantics": "An article when it is content or a button when the whole card acts, never both.",
@@ -108,7 +108,7 @@
       ],
       "material": "Haze rows on the surrounding surface",
       "surface": [
-        "haze"
+        "compact"
       ],
       "geometry": "Content radius on rows; separators are hairlines",
       "semantics": "Real list semantics; interactive rows are buttons or links, not clickable divs",
@@ -135,7 +135,7 @@
       ],
       "material": "Haze panel when grouped",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Content radius; term column aligned to the 4px rhythm",
       "semantics": "Real definition-list semantics so term and value stay associated",
@@ -279,7 +279,8 @@
         "mui:Badge",
         "antd:Badge"
       ],
-      "note": "Selection resolves to label weight, not a badge. A check mark is not in this vocabulary."
+      "note": "Selection resolves to label weight, not a badge. A check mark is not in this vocabulary.",
+      "partOf": "tabs"
     },
     {
       "id": "image",
@@ -305,7 +306,8 @@
         "mantine:Image",
         "mui:—",
         "antd:Image"
-      ]
+      ],
+      "partOf": "card"
     },
     {
       "id": "timeline",
@@ -348,7 +350,7 @@
       ],
       "material": "Haze rows; expanded content shares the row surface",
       "surface": [
-        "haze"
+        "compact"
       ],
       "geometry": "Content radius; header meets 44px",
       "semantics": "Header is a button with aria-expanded and aria-controls; content is not hidden from search when collapsed unless intended",
@@ -470,7 +472,8 @@
         "antd:Statistic",
         "mantine:—",
         "mui:—"
-      ]
+      ],
+      "partOf": "stat-card"
     },
     {
       "id": "code",
@@ -550,6 +553,7 @@
       ],
       "material": "Haze; own messages use the primary-container pair",
       "surface": [
+        "frost",
         "bubble"
       ],
       "geometry": "6/22/22/22px incoming, 22/6/22/22px own, mirrored for right-to-left",
@@ -588,7 +592,8 @@
         "mui:—",
         "mantine:—",
         "antd:Image"
-      ]
+      ],
+      "partOf": "image"
     },
     {
       "id": "calendar",
@@ -632,7 +637,7 @@
       ],
       "material": "Haze item fills on the surrounding material",
       "surface": [
-        "haze"
+        "compact"
       ],
       "geometry": "Item radius is the content radius; layout switches at a declared breakpoint.",
       "semantics": "A list; the layout switch is a control with a pressed state, not a hidden toggle.",
@@ -656,7 +661,7 @@
       ],
       "material": "Haze caption bars over the image",
       "surface": [
-        "haze"
+        "compact"
       ],
       "geometry": "Uniform gap; caption bars keep the content radius at the bottom corners.",
       "semantics": "A list; each image needs an accessible name or is marked decorative.",
@@ -682,7 +687,7 @@
       ],
       "material": "Haze nodes on the surrounding material",
       "surface": [
-        "haze"
+        "compact"
       ],
       "geometry": "Nodes keep the content radius; connectors use the rim colour.",
       "semantics": "A tree; collapse state is announced, and the chart is navigable by keyboard.",
@@ -770,7 +775,7 @@
       ],
       "material": "Haze fill with a crisp glyph",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Offset from the corner; never clipped by its host.",
       "semantics": "Labels its host rather than standing alone; decorative badges are hidden from assistive technology.",
@@ -806,7 +811,8 @@
       ],
       "parity": [
         "react-aria:NavigationTree"
-      ]
+      ],
+      "partOf": "nav-rail"
     },
     {
       "id": "resizable-table",
@@ -846,7 +852,7 @@
       ],
       "material": "Haze content fill on the surrounding material",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "The figure and its trend are one readable sentence, not a number beside an arrow.",
@@ -872,7 +878,7 @@
       ],
       "material": "Haze content fill on the surrounding material",
       "surface": [
-        "haze"
+        "compact"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Target attainment is stated in words as well as shown.",
@@ -933,7 +939,8 @@
       ],
       "parity": [
         "antd:Tag"
-      ]
+      ],
+      "partOf": "stat-card"
     }
   ]
 }

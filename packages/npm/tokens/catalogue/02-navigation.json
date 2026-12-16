@@ -310,7 +310,8 @@
         "mantine:Tree",
         "mui:TreeView",
         "antd:Tree"
-      ]
+      ],
+      "partOf": "nav-rail"
     },
     {
       "id": "affix",
@@ -408,7 +409,8 @@
       ],
       "parity": [
         "mantine:TableOfContents"
-      ]
+      ],
+      "partOf": "nav-rail"
     },
     {
       "id": "menubar",
