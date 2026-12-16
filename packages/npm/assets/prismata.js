@@ -276,6 +276,11 @@
       '--pr-atmosphere-glow':rgba(p0.glow,coreLevel/100*(dark?.18:.14)),
       /* P-46 A: the level, the share of chroma light and shade keep, and the colours at 100, so a
          product can scope another level in plain CSS (prismata.css, where relative colour is supported). */
+      /* The spacing floors for the density (R-41, R-46), small controls' values, and the field
+         rim (R-50): what prismata.css clamps to (P-47 A). */
+      ...Object.fromEntries(Object.entries(data.floors[s.density]).filter(([,v])=>typeof v==='number').map(([k,v])=>['--pr-floor-'+camelToKebab(k),v+'px'])),
+      ...Object.fromEntries(Object.entries(data.floors[s.density].small).map(([k,v])=>['--pr-floor-small-'+camelToKebab(k),v+'px'])),
+      '--pr-field-rim':data.floors.fieldRim[s.density]+'px',
       '--pr-atmosphere-level':String(level/100),'--pr-atmosphere-hue':String(Math.max(level/100,atm.floor)),
       '--pr-decorative-base':p0.decorative,'--pr-companion-base':p0.companion,'--pr-glow-base':p0.glow,
       '--pr-atmosphere-one-base':rgba(p0.decorative,atm.coreFactor*(dark?.29:.24)),

@@ -118,3 +118,28 @@ test('P-46 A: the resolver publishes the level and the base colours, and prismat
   for (const role of ['atmosphere-one', 'atmosphere-two', 'atmosphere-glow']) assert.ok(css.includes(`--pr-${role}:rgb(fromvar(--pr-${role}-base)rgb/calc(alpha*var(--pr-atmosphere-level)))`), `${role} takes the level's alpha`);
   assert.ok(css.includes('--pr-atmosphere-hue:max(var(--pr-atmosphere-level),0.5)'), 'the hue keeps max(level, floor)');
 });
+
+/* ---- Task 3: the floors at work (P-47 A): CSS clamps, and a build check that fails under a floor (S-13) ---- */
+
+const spacing = createRequire(import.meta.url)('../tools/check-spacing.cjs');
+const recipesNow = () => json('packages/npm/tokens/surface-recipes.json');
+
+test('S-13: every surface meets its floor at both densities, and the field rim is exactly R-50\'s', () => {
+  assert.deepEqual(spacing.checkSpacing(recipesNow(), flat().floors), []);
+  for (const density of ['comfortable', 'compact']) {
+    const t = core.resolve({ density }, 'light');
+    assert.equal(t['--pr-field-rim'], `${flat().floors.fieldRim[density]}px`, `${density} rim`);
+    assert.equal(t['--pr-floor-text-edge'], `${flat().floors[density].textEdge}px`, `${density} text edge`);
+    assert.equal(t['--pr-floor-small-text-edge'], `${flat().floors[density].small.textEdge}px`, `${density} small text edge`);
+  }
+});
+
+test('S-13: a planted fault fails the check: a surface under its floor, a wrong rim, a surface with no named measure', () => {
+  const plant = (id, padding) => { const r = structuredClone(recipesNow()); const s = r.surfaces.find((x) => x.id === id); if (s) s.padding = padding; else r.surfaces.push({ id, padding }); return spacing.checkSpacing(r, flat().floors); };
+  assert.ok(plant('bubble', '14px 18px').some((f) => /bubble/.test(f)), 'a bubble whose text is 18px from its side');
+  assert.ok(plant('field', '8px').some((f) => /field/.test(f)), 'the 3.x 8px field rim');
+  assert.ok(plant('dock', '9px').some((f) => /dock/.test(f)), 'a dock 9px around its destinations');
+  assert.ok(plant('status', '10px 8px').some((f) => /status/.test(f)), 'a small control under its small floor');
+  assert.ok(plant('new-surface', '4px').some((f) => /new-surface/.test(f)), 'a surface nobody has classified');
+  assert.ok(readFileSync(resolve(ROOT, 'package.json'), 'utf8').includes('node tools/check-spacing.cjs'), 'npm test runs it');
+});
