@@ -274,6 +274,13 @@
          glow carried by the foundation, at the intensity the active scheme's atmosphere
          setting asks for: the base glow of the primary plus the scheme's tint. */
       '--pr-atmosphere-glow':rgba(p0.glow,coreLevel/100*(dark?.18:.14)),
+      /* P-46 A: the level, the share of chroma light and shade keep, and the colours at 100, so a
+         product can scope another level in plain CSS (prismata.css, where relative colour is supported). */
+      '--pr-atmosphere-level':String(level/100),'--pr-atmosphere-hue':String(Math.max(level/100,atm.floor)),
+      '--pr-decorative-base':p0.decorative,'--pr-companion-base':p0.companion,'--pr-glow-base':p0.glow,
+      '--pr-atmosphere-one-base':rgba(p0.decorative,atm.coreFactor*(dark?.29:.24)),
+      '--pr-atmosphere-two-base':rgba(p0.companion,atm.coreFactor*(dark?.23:.19)),
+      '--pr-atmosphere-glow-base':rgba(p0.glow,atm.coreFactor*(dark?.18:.14)),
       '--pr-acrylic-fill':s.reduced?p.surface:rgba(p.surface,Math.min(.94,tint+.1)),
       '--pr-glass-fill':s.reduced?p.surface:rgba(p.surface,data.material.glassOpacity),
       '--pr-content-fill':s.reduced?p.surface:rgba(p.surface,data.material.contentOpacity),

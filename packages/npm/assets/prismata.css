@@ -944,6 +944,24 @@ span.pr-field-shell::after {
     filter:none
 }
 
+/* Colour atmosphere in plain CSS (P-46 A). The resolver writes every level exactly, light,
+ * backdrop and shade (R-52, R-54). A product that sets another level in CSS alone marks the
+ * scope and sets --pr-atmosphere-level (0.15 to 1) there; where relative colour is supported,
+ * the light roles keep their OKLCH lightness and max(level, 0.5) of their chroma, and the
+ * backdrop's glows take the level's share of their alpha. The shadows' shading is a list
+ * this cannot redraw; it stays as resolved. */
+@supports (color: oklch(from red l c h)) {
+[data-prismata-atmosphere-scope] {
+    --pr-atmosphere-hue:max(var(--pr-atmosphere-level),0.5);
+    --pr-decorative:oklch(from var(--pr-decorative-base) l calc(c * var(--pr-atmosphere-hue)) h);
+    --pr-companion:oklch(from var(--pr-companion-base) l calc(c * var(--pr-atmosphere-hue)) h);
+    --pr-glow:oklch(from var(--pr-glow-base) l calc(c * var(--pr-atmosphere-hue)) h);
+    --pr-atmosphere-one:rgb(from var(--pr-atmosphere-one-base) r g b / calc(alpha * var(--pr-atmosphere-level)));
+    --pr-atmosphere-two:rgb(from var(--pr-atmosphere-two-base) r g b / calc(alpha * var(--pr-atmosphere-level)));
+    --pr-atmosphere-glow:rgb(from var(--pr-atmosphere-glow-base) r g b / calc(alpha * var(--pr-atmosphere-level)))
+}
+}
+
 /* A state's images, published so the full tier's pointer light (prismata-
  * fidelity.css) is drawn over them rather than in their place. Not inherited:
  * a control inside a hovered one does not take its dome. */
