@@ -35,7 +35,7 @@
       ],
       "material": "Surface fill when visible",
       "surface": [
-        "haze"
+        "compact"
       ],
       "geometry": "Pill; appears at the top-left inset",
       "semantics": "First focusable element in the document; its target must be focusable",
@@ -218,7 +218,7 @@
       ],
       "material": "Haze quiet zone",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Quiet zone preserved; contrast fixed regardless of palette.",
       "semantics": "Carries a text alternative with the encoded value.",
@@ -501,7 +501,10 @@
       "product": "Which controls, and their order",
       "parity": [
         "react-aria:Toolbar",
-        "mui:Toolbar"
+        "mui:Toolbar",
+        "hig:Toolbars",
+        "material3:Bottom app bar",
+        "fluent:Toolbar"
       ]
     },
     {

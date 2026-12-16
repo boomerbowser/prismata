@@ -33,14 +33,14 @@ Every component is made of one or more of these surfaces. Its Surface row names 
 | Surface | Materials | Recipe | Components | Use |
 | --- | --- | --- | --- | --- |
 | <a id="surface-plastic"></a>**Plastic foundation** `plastic` | Plastic | <code>.pr-plastic</code> | 6 | The root scene or window. One contextual, opaque foundation per view; never a component. |
-| <a id="surface-frost"></a>**Frost panel** `frost` | Frost | <code>.pr-frost</code> | 47 | Intermediate task frames and every transient surface that opens over content: side panels, drawers, sheets and app bars, and menus, popovers, tooltips and toasts (R15e). Reading content inside it sits on Haze. `.pr-frost.bar` is a transient overlay shaped as a row of controls, a pill with 4px padding: the selection toolbar over highlighted text. `.pane` takes the content radius, for a pane beside content: a navigation rail, a filter panel, a workspace pane. `.flat` drops the grain. `.docked` is a pane docked to the window's edges, with no rim, radius or shadow: an app bar, a sidebar. `.sheet` slides over content from an edge, with the `--pr-edge` rim, the content radius and the float shadow: a drawer. `.reading` holds a Haze reading fill on `::after`, inset by `--pr-frost-reading-inset` (default `--pr-haze-inset`): a toast, a popover. `.flat` composes with `.pane`, `.docked` and `.sheet` (2.7.0). |
-| <a id="surface-haze"></a>**Haze reading surface** `haze` | Haze | <code>.pr-haze</code> | 85 | Anything read: cards, rows, panels, wells, forms, messages, decisions. 80% fill, 1.95px feather on an isolated paint layer, crisp foreground. `.pr-well` is the same recipe recessed into a Frost or Resin frame. `.pr-haze.overlay` is the recessed overlay: a transient overlay opened inside a pane that is already lifted, drawn as a flat Haze fill with the `--pr-edge` rim and the content shadow, so it can be told from the pane it sits in. `.inset` is a reading card with no border box, its fill inset by `--pr-haze-inset` and no shadow under it: an alert, a result, a product card. `.flush` is the same card filled to its own edge: a thumbnail, a slide, a chart node. `.flat` is the fill on the element itself, with no feather and no layer: a list or accordion row. `.flat.sunken` falls back to the alternate surface instead of the surface: a placeholder. `.raised` gives raised elevation; `.dipped` sinks inward with inner layers only. |
+| <a id="surface-frost"></a>**Frost panel** `frost` | Frost | <code>.pr-frost</code> | 49 | Intermediate task frames and every transient surface that opens over content: side panels, drawers, sheets and app bars, and menus, popovers, tooltips and toasts (R15e). Reading content inside it sits on Haze. `.pr-frost.bar` is a transient overlay shaped as a row of controls, a pill with 4px padding: the selection toolbar over highlighted text. `.pane` takes the content radius, for a pane beside content: a navigation rail, a filter panel, a workspace pane. `.flat` drops the grain. `.docked` is a pane docked to the window's edges, with no rim, radius or shadow: an app bar, a sidebar. `.sheet` slides over content from an edge, with the `--pr-edge` rim, the content radius and the float shadow: a drawer. `.reading` holds a Haze reading fill on `::after`, inset by `--pr-frost-reading-inset` (default `--pr-haze-inset`): a toast, a popover. `.flat` composes with `.pane`, `.docked` and `.sheet` (2.7.0). |
+| <a id="surface-haze"></a>**Haze reading surface** `haze` | Haze | <code>.pr-haze</code> | 43 | Anything read: cards, rows, panels, wells, forms, messages, decisions. 80% fill, 1.95px feather on an isolated paint layer, crisp foreground. `.pr-well` is the same recipe recessed into a Frost or Resin frame. `.pr-haze.overlay` is the recessed overlay: a transient overlay opened inside a pane that is already lifted, drawn as a flat Haze fill with the `--pr-edge` rim and the content shadow, so it can be told from the pane it sits in. `.inset` is a reading card with no border box, its fill inset by `--pr-haze-inset` and no shadow under it: an alert, a result, a product card. `.flush` is the same card filled to its own edge: a thumbnail, a slide, a chart node. `.flat` is the fill on the element itself, with no feather and no layer: a list or accordion row. `.flat.sunken` falls back to the alternate surface instead of the surface: a placeholder. `.raised` gives raised elevation; `.dipped` sinks inward with inner layers only. |
 | <a id="surface-resin"></a>**Resin plane** `resin` | Resin | <code>.pr-resin</code> | 13 | One floating Resin plane with no reading fill of its own, pill-shaped unless it is a panel: a player's transport bar, a pinned element, a Resin handle over imagery or between regions. Its glass sits on `::before` beside its content so controls inside it keep their own glass (P-35 A), while a nested Resin plane still loses its backdrop filter. A plane whose controls are labels to be read holds a Haze fill as well, and is a dock. `.pr-resin.transport` is the media transport: the pill with 4px block and 12px inline padding around its 48px controls (58px tall with its rim), with tabular time readouts, wrapping to a second row in a player narrower than 420px. `.pr-media` is the stage it sits on (the content radius, the letterbox, `--pr-media-aspect` and `--pr-media-fit`), and `.pr-media-bar` is the region inset 12px, or the safe area in full screen, that holds the transport. `.flat` drops the sheen layers, for a plane that is a mark rather than a control: a step or timeline marker. `.divider` is the handle between resizable regions: the Resin fill and blur only, with no rim, shadow or sheen, falling back to the outline colour (2.7.0). |
 | <a id="surface-resin-panel"></a>**Resin panel** `resin-panel` | Resin | <code>.pr-resin.panel</code> | 1 | The Resin plane with the content radius instead of the pill, for a floating control plane that is a rectangle: a floating window, a media control bar wider than it is tall. Same fill, rim, blur and float shadow; only the geometry changes. |
 | <a id="surface-control"></a>**Resin control** `control` | Resin + Haze | <code>.pr-button</code> | 16 | An action: a Resin shell with the 8px-inset Haze reading pad and the optical sheen. Pill geometry with `.pr-button`, which coats a `button` or an `a`; `.pr-control` coats any element. `.primary` tints the pad, `.quiet` removes it, `.danger` adds the destructive boundary. Selected state is the primary pad plus label weight 800. |
 | <a id="surface-field"></a>**Field shell** `field` | Resin + Haze | <code>.pr-field-shell</code> | 28 | The Resin surround of a native text entry, with the Haze well the value is read on and the circular field-state badge. The native control keeps its functional boundary and semantics. `.pr-editor` is the editable surface inside a rich text field: the shared prose vocabulary (headings, lists, checklists, marks, insertions and deletions) with the primary caret and a 28% primary selection, distinct from the primary-soft highlight (D-34). `.pr-editor-toolbar` is its toolbar, above the text on a fine pointer and below it, clear of the touch keyboard, on a coarse one. `.block` is the shell as a block that fills its row, for a field laid out in a form (2.7.0). |
-| <a id="surface-compact"></a>**Compact display** `compact` | Resin + Haze | <code>.pr-resin-haze</code> | 5 | Small information displays that sit on content: tags, badges, labels, keyboard caps. A Resin shell with the inset Haze pad, 18px radius. Not for anything that opens. Transient overlays are Frost. `.count` is the size for a count: a 20px circle that grows to a pill, filled to its own edge, with no block padding. |
-| <a id="surface-frost-haze"></a>**Static frame** `frost-haze` | Frost + Haze | <code>.pr-frost-haze</code> | 0 | Static information displays (non-interactive tags, labels, board plates, counts) framed in Frost with raised Haze 8px inside (R-9, R-10). Same padding as `.pr-resin-haze`, while interactive elements use `.pr-resin-haze`. `.count` sizes it for a 20px circle or compact pill filled to its own edge. |
+| <a id="surface-compact"></a>**Compact display** `compact` | Resin + Haze | <code>.pr-resin-haze</code> | 26 | Small information displays that sit on content: tags, badges, labels, keyboard caps. A Resin shell with the inset Haze pad, 18px radius. Not for anything that opens. Transient overlays are Frost. `.count` is the size for a count: a 20px circle that grows to a pill, filled to its own edge, with no block padding. |
+| <a id="surface-frost-haze"></a>**Static frame** `frost-haze` | Frost + Haze | <code>.pr-frost-haze</code> | 21 | Static information displays (non-interactive tags, labels, board plates, counts) framed in Frost with raised Haze 8px inside (R-9, R-10). Same padding as `.pr-resin-haze`, while interactive elements use `.pr-resin-haze`. `.count` sizes it for a 20px circle or compact pill filled to its own edge. |
 | <a id="surface-stone"></a>**Stone label backing** `stone` | Stone | <code>.pr-stone</code> | 3 | A label over an unknown or moving backdrop: a caption on media, a status bar over a scene. 55% light / 60% dark fill, feathered like Haze, crisp text. `.pr-media-caption` is a caption cue rendered by the library: the Stone backing on a box above the transport, never under it. `.large`, `.larger` and `.solid` are the reader's caption style: a cue 1.25 or 1.5 times the size, and a cue on the opaque surface. `::cue` on a `.pr-media` video is the flat fill for the browser's own renderer, which follows the reader's system caption settings. |
 | <a id="surface-overlay"></a>**Overlay** `overlay` | None | <code>.pr-overlay</code> | 10 | The overlay layer behind a modal, drawer, or scrim. Carries no material of its own; instead renders whichever of the five Mirage-family options (`glimmer` default, `reverie`, `oasis`, `aura`, `sky`) is chosen in `data-prismata-overlay`, falling back to accessible `0.88` over canvas paints under reduced transparency or the opaque setting. |
 | <a id="surface-mirage"></a>**Overlay (deprecated alias)** `mirage` | None | <code>.pr-mirage</code> | 0 | Deprecated alias for `overlay` (`.pr-overlay`). Kept so 3.x markup and consumers reading surface id `mirage` continue to resolve the same overlay recipe. |
@@ -164,7 +164,7 @@ A hairline rule, optionally with a centred or leading label.
 <tr><th scope="row">Semantics</th><td>role=separator with an accessible name when labelled; decorative dividers are aria-hidden</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Rule colour and label treatment</td></tr>
 <tr><th scope="row">Product owns</th><td>Placement and label text</td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Divider · mui:Divider · antd:Divider</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Divider · mui:Divider · antd:Divider · material3:Divider · fluent:Divider</td></tr>
 </tbody></table></div>
 
 ### Aspect ratio
@@ -194,7 +194,7 @@ A bounded scrolling region with a Prismata scrollbar and edge fades.
 <tr><th scope="row">Semantics</th><td>Keyboard scrollable; must be focusable when it is the only way to reach content</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Scrollbar appearance, edge fade, reduced-motion behaviour</td></tr>
 <tr><th scope="row">Product owns</th><td>What scrolls and how far</td></tr>
-<tr><th scope="row">Parity</th><td>mantine:ScrollArea · mui:Box · antd:—</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:ScrollArea · mui:Box · antd:— · hig:Scroll views</td></tr>
 </tbody></table></div>
 
 ### Center
@@ -239,7 +239,7 @@ A Frost band across the top of a view, holding a title, navigation affordances a
 <tr><th scope="row">Semantics</th><td>role="banner" unless nested; the title is the page heading or labels one.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, elevation on scroll, action geometry</td></tr>
 <tr><th scope="row">Product owns</th><td>Which actions appear, scroll behaviour, routing</td></tr>
-<tr><th scope="row">Parity</th><td>mui:AppBar · antd:Layout.Header</td></tr>
+<tr><th scope="row">Parity</th><td>mui:AppBar · antd:Layout.Header · hig:Navigation bars · material3:Top app bar · fluent:Toolbar</td></tr>
 </tbody></table></div>
 
 ### Masonry
@@ -288,7 +288,7 @@ Inline text link with an offset underline.
 <tr><th scope="row">Semantics</th><td>Native anchor with an href. A link that acts is a button, not a link.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Colour, underline offset, focus ring</td></tr>
 <tr><th scope="row">Product owns</th><td>Destination and external-link disclosure</td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Anchor · mui:Link · antd:Typography.Link</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Anchor · mui:Link · antd:Typography.Link · fluent:Link</td></tr>
 </tbody></table></div>
 
 ### Nav link
@@ -320,7 +320,7 @@ A vertical Frost panel of nav links, collapsible to icons.
 <tr><th scope="row">Prismata supplies</th><td>Panel material, collapse geometry, active treatment</td></tr>
 <tr><th scope="row">Product owns</th><td>Destination list, routing, collapse persistence</td></tr>
 <tr><th scope="row">Motion</th><td><code>selection</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:NavLink · mui:Drawer · antd:Menu</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:NavLink · mui:Drawer · antd:Menu · hig:Sidebars · material3:Navigation rail · fluent:Nav</td></tr>
 </tbody></table></div>
 
 ### Destination dock
@@ -354,7 +354,7 @@ Ordered trail of anchors with a separator, collapsing in the middle when space i
 <tr><th scope="row">Prismata supplies</th><td>Separator, collapse behaviour, current treatment</td></tr>
 <tr><th scope="row">Product owns</th><td>The trail and its destinations</td></tr>
 <tr><th scope="row">Motion</th><td><code>breadcrumb</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Breadcrumbs · mui:Breadcrumbs · antd:Breadcrumb</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Breadcrumbs · mui:Breadcrumbs · antd:Breadcrumb · fluent:Breadcrumb</td></tr>
 </tbody></table></div>
 
 ### Tabs
@@ -370,7 +370,7 @@ A Resin tab strip with a selected tab and an associated panel.
 <tr><th scope="row">Prismata supplies</th><td>Strip material, label weight for the selected tab, focus ring</td></tr>
 <tr><th scope="row">Product owns</th><td>The roving tabindex implementation and panel content</td></tr>
 <tr><th scope="row">Motion</th><td><code>tab-in</code>, <code>selection-travel</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Tabs · mui:Tabs · antd:Tabs</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Tabs · mui:Tabs · antd:Tabs · hig:Tab bars · material3:Tabs · fluent:TabList</td></tr>
 </tbody></table></div>
 
 ### Pagination
@@ -452,7 +452,7 @@ Nested disclosure rows with indentation guides and expand controls.
 <tr><th scope="row">Prismata supplies</th><td>Row treatment, indentation guides, label weight for the selected row</td></tr>
 <tr><th scope="row">Product owns</th><td>The keyboard navigation implementation, data and lazy loading</td></tr>
 <tr><th scope="row">Motion</th><td><code>accordion-in</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Tree · mui:TreeView · antd:Tree</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Tree · mui:TreeView · antd:Tree · hig:Outline views · fluent:Tree</td></tr>
 </tbody></table></div>
 
 ### Affix
@@ -483,7 +483,7 @@ A Resin destination group pinned to the bottom of a narrow view.
 <tr><th scope="row">Prismata supplies</th><td>Material, geometry, selection by label weight with the pill behind it, safe-area inset</td></tr>
 <tr><th scope="row">Product owns</th><td>Destinations and routing</td></tr>
 <tr><th scope="row">Motion</th><td><code>selection-travel</code></td></tr>
-<tr><th scope="row">Parity</th><td>mui:BottomNavigation</td></tr>
+<tr><th scope="row">Parity</th><td>mui:BottomNavigation · hig:Tab bars · material3:Navigation bar · fluent:TabList</td></tr>
 </tbody></table></div>
 
 ### Navigation menu
@@ -499,7 +499,7 @@ A horizontal menu whose items open rich panels beneath them.
 <tr><th scope="row">Prismata supplies</th><td>Panel material, motion, focus handling</td></tr>
 <tr><th scope="row">Product owns</th><td>Menu structure and content</td></tr>
 <tr><th scope="row">Motion</th><td><code>menu-in</code>, <code>menu-out</code></td></tr>
-<tr><th scope="row">Parity</th><td>primereact:navigationmenu · antd:Menu</td></tr>
+<tr><th scope="row">Parity</th><td>primereact:navigationmenu · antd:Menu · hig:Sidebars · material3:Navigation drawer · fluent:Nav</td></tr>
 </tbody></table></div>
 
 ### Table of contents
@@ -569,7 +569,7 @@ Resin shell, 8px-inset Haze reading fill, directional optical sheen, label and o
 <tr><th scope="row">Prismata supplies</th><td>Material, pill geometry, optical pressure, focus ring, variant hierarchy</td></tr>
 <tr><th scope="row">Product owns</th><td>The action itself, progress reporting and error recovery</td></tr>
 <tr><th scope="row">Motion</th><td><code>press</code>, <code>hover</code>, <code>release</code>, <code>hover-out</code>, <code>loading-in</code>, <code>loading-out</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Button · mui:Button · antd:Button</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Button · mui:Button · antd:Button · hig:Buttons · material3:Common buttons · fluent:Button</td></tr>
 </tbody></table></div>
 
 ### Icon button
@@ -585,7 +585,7 @@ Square-ratio Resin shell containing a single 24px icon.
 <tr><th scope="row">Prismata supplies</th><td>Material, geometry, target floor, focus ring</td></tr>
 <tr><th scope="row">Product owns</th><td>The action and the accessible name</td></tr>
 <tr><th scope="row">Motion</th><td><code>press</code>, <code>icon-turn</code>, <code>release</code>, <code>loading-in</code>, <code>loading-out</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:ActionIcon · mui:IconButton · antd:Button</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:ActionIcon · mui:IconButton · antd:Button · hig:Buttons · material3:Icon buttons · fluent:Button</td></tr>
 </tbody></table></div>
 
 ### Button group
@@ -601,7 +601,7 @@ Adjacent actions sharing one Resin plane with internal hairlines.
 <tr><th scope="row">Prismata supplies</th><td>The shared plane and interior separation; as a toggle set, the pill behind the pressed button</td></tr>
 <tr><th scope="row">Product owns</th><td>Which actions are grouped</td></tr>
 <tr><th scope="row">Motion</th><td><code>press</code>, <code>selection-travel</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Button.Group · mui:ButtonGroup · antd:Space.Compact</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Button.Group · mui:ButtonGroup · antd:Space.Compact · material3:Button groups · fluent:Toolbar</td></tr>
 </tbody></table></div>
 
 ### Split button
@@ -617,7 +617,7 @@ A default action and an adjacent disclosure that opens related actions.
 <tr><th scope="row">Prismata supplies</th><td>Shared plane, separation, menu material</td></tr>
 <tr><th scope="row">Product owns</th><td>The default action, the menu contents and menu keyboard behaviour</td></tr>
 <tr><th scope="row">Motion</th><td><code>menu-in</code>, <code>menu-out</code></td></tr>
-<tr><th scope="row">Parity</th><td>antd:Dropdown.Button · mui:ButtonGroup · mantine:Menu</td></tr>
+<tr><th scope="row">Parity</th><td>antd:Dropdown.Button · mui:ButtonGroup · mantine:Menu · hig:Pull-down buttons · material3:Split button · fluent:SplitButton</td></tr>
 </tbody></table></div>
 
 > The menu the disclosure opens is the product's child, a menu entry of its own. The split button owns the two segments and the disclosure; menu-in and menu-out are played by the menu the product renders, not by the button.
@@ -635,7 +635,7 @@ A persistent circular Resin action floating above content.
 <tr><th scope="row">Prismata supplies</th><td>Material, elevation, extend behaviour, safe-area offset</td></tr>
 <tr><th scope="row">Product owns</th><td>The action and when it is present</td></tr>
 <tr><th scope="row">Motion</th><td><code>press</code></td></tr>
-<tr><th scope="row">Parity</th><td>mui:Fab · mantine:— · antd:FloatButton</td></tr>
+<tr><th scope="row">Parity</th><td>mui:Fab · mantine:— · antd:FloatButton · material3:FAB · fluent:CompoundButton</td></tr>
 </tbody></table></div>
 
 ### Copy button
@@ -721,7 +721,7 @@ Visible label, Resin field shell with an inset Haze well, the native control, a 
 <tr><th scope="row">Prismata supplies</th><td>Shell material, badge vocabulary (hollow circle idle, filled focused, asterisk required, exclamation invalid), focus ring</td></tr>
 <tr><th scope="row">Product owns</th><td>Validation rules, error copy and submission</td></tr>
 <tr><th scope="row">Motion</th><td><code>field-focus</code>, <code>field-invalid</code>, <code>field-valid</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:TextInput · mui:TextField · antd:Input</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:TextInput · mui:TextField · antd:Input · hig:Text fields · material3:Text fields · fluent:Input</td></tr>
 </tbody></table></div>
 
 ### Textarea
@@ -737,7 +737,7 @@ Text input anatomy with a multi-line well and an optional resize affordance.
 <tr><th scope="row">Prismata supplies</th><td>Shell material, badge placement at the well's top edge, focus ring</td></tr>
 <tr><th scope="row">Product owns</th><td>Autosize policy, character limits and validation</td></tr>
 <tr><th scope="row">Motion</th><td><code>field-focus</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Textarea · mui:TextField · antd:Input.TextArea</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Textarea · mui:TextField · antd:Input.TextArea · hig:Text fields · material3:Text fields · fluent:Textarea</td></tr>
 </tbody></table></div>
 
 ### Number input
@@ -753,7 +753,7 @@ Text input anatomy with increment and decrement controls.
 <tr><th scope="row">Prismata supplies</th><td>Shell, stepper treatment, at-bound states</td></tr>
 <tr><th scope="row">Product owns</th><td>Step size, precision, clamping and locale formatting</td></tr>
 <tr><th scope="row">Motion</th><td><code>field-focus</code>, <code>field-invalid</code>, <code>field-valid</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:NumberInput · mui:TextField · antd:InputNumber</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:NumberInput · mui:TextField · antd:InputNumber · hig:Steppers · fluent:SpinButton</td></tr>
 </tbody></table></div>
 
 ### Password input
@@ -785,7 +785,7 @@ Text input anatomy with a leading search icon and a clear control.
 <tr><th scope="row">Prismata supplies</th><td>Shell, icon placement, clear affordance, loading treatment</td></tr>
 <tr><th scope="row">Product owns</th><td>Debounce, the query and result rendering</td></tr>
 <tr><th scope="row">Motion</th><td><code>field-focus</code>, <code>field-invalid</code>, <code>field-valid</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:TextInput · mui:TextField · antd:Input.Search</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:TextInput · mui:TextField · antd:Input.Search · hig:Search fields · material3:Search · fluent:SearchBox</td></tr>
 </tbody></table></div>
 
 ### Select
@@ -801,7 +801,7 @@ Labelled Resin shell containing a native select, with the platform disclosure pr
 <tr><th scope="row">Prismata supplies</th><td>Shell material, badge placement clear of the disclosure, focus ring</td></tr>
 <tr><th scope="row">Product owns</th><td>Options, grouping and change handling</td></tr>
 <tr><th scope="row">Motion</th><td><code>field-focus</code>, <code>field-invalid</code>, <code>field-valid</code>, <code>menu-in</code>, <code>menu-out</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:NativeSelect · mui:Select · antd:Select</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:NativeSelect · mui:Select · antd:Select · hig:Pop-up buttons · material3:Menus · fluent:Dropdown</td></tr>
 </tbody></table></div>
 
 ### Combobox
@@ -817,7 +817,7 @@ A text field with a filtered popover list, keyboard highlight and optional creat
 <tr><th scope="row">Prismata supplies</th><td>Field and popover material, row treatment, label weight for selection, empty and loading appearance</td></tr>
 <tr><th scope="row">Product owns</th><td>The accessible combobox implementation, filtering and async loading</td></tr>
 <tr><th scope="row">Motion</th><td><code>popover-in</code>, <code>popover-out</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Autocomplete · mui:Autocomplete · antd:AutoComplete</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Autocomplete · mui:Autocomplete · antd:AutoComplete · hig:Combo boxes · fluent:Combobox</td></tr>
 </tbody></table></div>
 
 ### Multi select
@@ -849,7 +849,7 @@ A luminous Resin box with a contained contrast-bearing mark, plus its label.
 <tr><th scope="row">Prismata supplies</th><td>Box material, the contained mark, focus ring</td></tr>
 <tr><th scope="row">Product owns</th><td>Grouping semantics and validation</td></tr>
 <tr><th scope="row">Motion</th><td><code>check</code>, <code>check-off</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Checkbox · mui:Checkbox · antd:Checkbox</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Checkbox · mui:Checkbox · antd:Checkbox · hig:Toggles · material3:Checkbox · fluent:Checkbox</td></tr>
 </tbody></table></div>
 
 > The checked mark is a check glyph. That is the control's own semantics (a validated, entered value), not a selection badge placed over a focused item.
@@ -882,7 +882,7 @@ A circular Resin control with a contained centre mark, plus its label.
 <tr><th scope="row">Prismata supplies</th><td>Circle material, contained centre mark, focus ring</td></tr>
 <tr><th scope="row">Product owns</th><td>Group naming and validation</td></tr>
 <tr><th scope="row">Motion</th><td><code>check</code>, <code>check-off</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Radio · mui:Radio · antd:Radio</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Radio · mui:Radio · antd:Radio · material3:Radio button · fluent:RadioGroup</td></tr>
 </tbody></table></div>
 
 ### Radio group
@@ -897,7 +897,7 @@ A labelled fieldset of mutually exclusive options.
 <tr><th scope="row">Semantics</th><td>fieldset and legend, or role=radiogroup with an accessible name</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Grouping rhythm and error association</td></tr>
 <tr><th scope="row">Product owns</th><td>Validation and default selection</td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Radio.Group · mui:RadioGroup · antd:Radio.Group</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Radio.Group · mui:RadioGroup · antd:Radio.Group · material3:Radio button · fluent:RadioGroup</td></tr>
 </tbody></table></div>
 
 ### Switch
@@ -913,7 +913,7 @@ A Resin track with a contrast-bearing thumb that moves between two ends.
 <tr><th scope="row">Prismata supplies</th><td>Track and thumb material, travel, focus ring on the track</td></tr>
 <tr><th scope="row">Product owns</th><td>What toggling does and whether it is immediate or deferred</td></tr>
 <tr><th scope="row">Motion</th><td><code>switch-on</code>, <code>switch-off</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Switch · mui:Switch · antd:Switch</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Switch · mui:Switch · antd:Switch · hig:Toggles · material3:Switch · fluent:Switch</td></tr>
 </tbody></table></div>
 
 ### Slider
@@ -929,7 +929,7 @@ A value-driven track with a marked glass thumb, optional ticks and a visible val
 <tr><th scope="row">Prismata supplies</th><td>Track fill, thumb material, tick treatment, RTL mirroring</td></tr>
 <tr><th scope="row">Product owns</th><td>Step, bounds and what the value drives</td></tr>
 <tr><th scope="row">Motion</th><td><code>slider-step</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Slider · mui:Slider · antd:Slider</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Slider · mui:Slider · antd:Slider · hig:Sliders · material3:Slider · fluent:Slider</td></tr>
 </tbody></table></div>
 
 ### Range slider
@@ -961,7 +961,7 @@ A pill strip of mutually exclusive options sharing one Resin plane.
 <tr><th scope="row">Prismata supplies</th><td>Shared plane, label weight for the selected segment, focus ring</td></tr>
 <tr><th scope="row">Product owns</th><td>Options and change handling</td></tr>
 <tr><th scope="row">Motion</th><td><code>selection-travel</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:SegmentedControl · mui:ToggleButtonGroup · antd:Segmented</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:SegmentedControl · mui:ToggleButtonGroup · antd:Segmented · hig:Segmented controls · material3:Segmented buttons · fluent:TabList</td></tr>
 </tbody></table></div>
 
 ### Rating
@@ -977,7 +977,7 @@ An ordered set of symbols expressing a score, with optional fractional fill.
 <tr><th scope="row">Prismata supplies</th><td>Symbol treatment and fractional fill</td></tr>
 <tr><th scope="row">Product owns</th><td>Scale, precision and what the score means</td></tr>
 <tr><th scope="row">Motion</th><td><code>selection</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Rating · mui:Rating · antd:Rate</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Rating · mui:Rating · antd:Rate · hig:Rating indicators · fluent:Rating</td></tr>
 </tbody></table></div>
 
 ### PIN input
@@ -1025,7 +1025,7 @@ A compact pill representing a value, filter or selection, optionally removable.
 <tr><th scope="row">Prismata supplies</th><td>Pill geometry, selected treatment, remove affordance</td></tr>
 <tr><th scope="row">Product owns</th><td>What the chip filters or represents</td></tr>
 <tr><th scope="row">Motion</th><td><code>selection</code>, <code>press</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Chip · mui:Chip · antd:Tag</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Chip · mui:Chip · antd:Tag · material3:Chips · fluent:Tag</td></tr>
 </tbody></table></div>
 
 ### Colour input
@@ -1041,7 +1041,7 @@ A field shell with a colour swatch, a text value and an optional picker surface.
 <tr><th scope="row">Prismata supplies</th><td>Swatch treatment, picker surface material</td></tr>
 <tr><th scope="row">Product owns</th><td>Colour space, format and the picker implementation</td></tr>
 <tr><th scope="row">Motion</th><td><code>field-focus</code>, <code>field-invalid</code>, <code>field-valid</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:ColorInput · mui:— · antd:ColorPicker</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:ColorInput · mui:— · antd:ColorPicker · hig:Color wells · fluent:ColorPicker</td></tr>
 </tbody></table></div>
 
 ### Date input
@@ -1073,7 +1073,7 @@ A calendar surface with month navigation, a day grid and today and selected trea
 <tr><th scope="row">Prismata supplies</th><td>Surface, cell geometry, selection and range treatment</td></tr>
 <tr><th scope="row">Product owns</th><td>Date arithmetic, locale, disabled ranges and the grid keyboard implementation</td></tr>
 <tr><th scope="row">Motion</th><td><code>field-focus</code>, <code>field-invalid</code>, <code>field-valid</code>, <code>menu-in</code>, <code>menu-out</code>, <code>selection</code>, <code>page-in</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:DatePicker · mui:DateCalendar · antd:DatePicker</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:DatePicker · mui:DateCalendar · antd:DatePicker · hig:Pickers · material3:Date pickers · fluent:DatePicker</td></tr>
 </tbody></table></div>
 
 ### Date range picker
@@ -1105,7 +1105,7 @@ A field shell with hour, minute and optional period segments.
 <tr><th scope="row">Prismata supplies</th><td>Shell and segment treatment</td></tr>
 <tr><th scope="row">Product owns</th><td>Locale, 12- or 24-hour policy and validation</td></tr>
 <tr><th scope="row">Motion</th><td><code>field-focus</code>, <code>field-invalid</code>, <code>field-valid</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:TimeInput · mui:TimePicker · antd:TimePicker</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:TimeInput · mui:TimePicker · antd:TimePicker · hig:Pickers · material3:Time pickers · fluent:TimePicker</td></tr>
 </tbody></table></div>
 
 ### File input
@@ -1133,7 +1133,7 @@ A bounded region accepting dragged files, with idle, hovering and rejecting stat
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>idle, accepting, rejecting, uploading, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Haze surface with a dashed edge at rest, primary-soft while accepting</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; minimum 120px height</td></tr>
 <tr><th scope="row">Semantics</th><td>Must have a keyboard-reachable file action; drag and drop is never the only route</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Surface, edge treatment and state appearance</td></tr>
@@ -1154,7 +1154,7 @@ The wrapper binding a label, control, helper text and error message together.
 <tr><th scope="row">Semantics</th><td>Programmatic association through label, aria-describedby and aria-invalid. Errors are text, never colour alone.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Rhythm, label and helper treatment, error appearance</td></tr>
 <tr><th scope="row">Product owns</th><td>Validation timing, error copy and submission</td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Input.Wrapper · mui:FormControl · antd:Form.Item</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Input.Wrapper · mui:FormControl · antd:Form.Item · fluent:Field</td></tr>
 </tbody></table></div>
 
 ### Fieldset
@@ -1164,7 +1164,7 @@ A named group of related fields with an optional description.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, disabled, invalid</td></tr>
 <tr><th scope="row">Material</th><td>Optional Haze panel for visually grouped sections</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius when a surface is used</td></tr>
 <tr><th scope="row">Semantics</th><td>Native fieldset and legend; disabling the set disables its controls</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Grouping rhythm and optional panel treatment</td></tr>
@@ -1506,7 +1506,7 @@ A text field whose committed values become removable tokens.
 <tr><th scope="row">Prismata supplies</th><td>Token material, add and remove motion, focus return after removal</td></tr>
 <tr><th scope="row">Product owns</th><td>What may be tokenised, and duplicate policy</td></tr>
 <tr><th scope="row">Motion</th><td><code>field-focus</code>, <code>field-invalid</code>, <code>field-valid</code>, <code>list-in</code>, <code>list-out</code></td></tr>
-<tr><th scope="row">Parity</th><td>react-aria:TokenField · mantine:PillsInput</td></tr>
+<tr><th scope="row">Parity</th><td>react-aria:TokenField · mantine:PillsInput · hig:Token fields · fluent:TagPicker</td></tr>
 </tbody></table></div>
 
 ### Upload
@@ -1532,7 +1532,7 @@ A drop target that accepts files by drag, paste or browse.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>idle, drag-over, uploading, rejected, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Haze fill with a dashed rim</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; the whole zone is a 44px-plus target.</td></tr>
 <tr><th scope="row">Semantics</th><td>Dragging is never the only route: the zone is also a button, and paste works. Rejections say why.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Drag-over material change, rejection surface, motion on drop</td></tr>
@@ -1552,13 +1552,13 @@ A Haze content surface with optional media, header, body and action row.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, interactive, hover, focus, selected, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Haze, 80% fill with a 1.95px feathered perimeter</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; at least 12px between content and the feathered edge</td></tr>
 <tr><th scope="row">Semantics</th><td>An article when it is content or a button when the whole card acts, never both.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Fill, feather, elevation, interactive treatment</td></tr>
 <tr><th scope="row">Product owns</th><td>Content and what an interactive card does</td></tr>
 <tr><th scope="row">Motion</th><td><code>list-in</code>, <code>list-out</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Card · mui:Card · antd:Card</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Card · mui:Card · antd:Card · hig:Boxes · material3:Cards · fluent:Card</td></tr>
 </tbody></table></div>
 
 > A card-shaped button keeps the content radius rather than the action pill, so its artwork is not clipped.
@@ -1576,7 +1576,7 @@ A Resin-rimmed shell over Haze, a sticky header band, hairline row separators an
 <tr><th scope="row">Prismata supplies</th><td>Shell, header band, separators, sticky behaviour, reduced-effect fallbacks</td></tr>
 <tr><th scope="row">Product owns</th><td>Data, sorting, pagination and selection behaviour</td></tr>
 <tr><th scope="row">Motion</th><td><code>list-in</code>, <code>list-out</code>, <code>highlight</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Table · mui:Table · antd:Table</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Table · mui:Table · antd:Table · hig:Lists and tables · fluent:Table</td></tr>
 </tbody></table></div>
 
 ### Data table
@@ -1592,7 +1592,7 @@ Table anatomy with sorting, filtering, selection, column sizing and pagination.
 <tr><th scope="row">Prismata supplies</th><td>All Table treatment plus sort, filter and selection appearance</td></tr>
 <tr><th scope="row">Product owns</th><td>The data layer, virtualisation, and the sorting and filtering implementation</td></tr>
 <tr><th scope="row">Motion</th><td><code>list-in</code>, <code>highlight</code></td></tr>
-<tr><th scope="row">Parity</th><td>mui:DataGrid · antd:Table · mantine:DataTable</td></tr>
+<tr><th scope="row">Parity</th><td>mui:DataGrid · antd:Table · mantine:DataTable · hig:Lists and tables · fluent:DataGrid</td></tr>
 </tbody></table></div>
 
 ### List
@@ -1602,13 +1602,13 @@ Ordered or unordered rows with optional leading media and trailing actions.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, hover, focus, selected, empty</td></tr>
 <tr><th scope="row">Material</th><td>Haze rows on the surrounding surface</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius on rows; separators are hairlines</td></tr>
 <tr><th scope="row">Semantics</th><td>Real list semantics; interactive rows are buttons or links, not clickable divs</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Row treatment, separators, label weight for the selected row</td></tr>
 <tr><th scope="row">Product owns</th><td>Content, virtualisation and row actions</td></tr>
 <tr><th scope="row">Motion</th><td><code>list-in</code>, <code>list-out</code>, <code>reorder</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:List · mui:List · antd:List</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:List · mui:List · antd:List · hig:Lists and tables · material3:Lists · fluent:List</td></tr>
 </tbody></table></div>
 
 ### Description list
@@ -1618,7 +1618,7 @@ Term and value pairs in a two-column or stacked arrangement.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, empty</td></tr>
 <tr><th scope="row">Material</th><td>Haze panel when grouped</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; term column aligned to the 4px rhythm</td></tr>
 <tr><th scope="row">Semantics</th><td>Real definition-list semantics so term and value stay associated</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Pair rhythm and panel treatment</td></tr>
@@ -1638,7 +1638,7 @@ A circular image, initials or icon, with an optional status indicator.
 <tr><th scope="row">Semantics</th><td>Decorative avatars are aria-hidden; identifying avatars carry the person's name</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Shape, ring, fallback treatment</td></tr>
 <tr><th scope="row">Product owns</th><td>Real identity, image loading and the fallback source</td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Avatar · mui:Avatar · antd:Avatar</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Avatar · mui:Avatar · antd:Avatar · fluent:Avatar</td></tr>
 </tbody></table></div>
 
 ### Avatar group
@@ -1653,7 +1653,7 @@ Overlapping avatars with an overflow count.
 <tr><th scope="row">Semantics</th><td>The group has one accessible name; the overflow count is announced, not implied</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Overlap, stacking order, overflow treatment</td></tr>
 <tr><th scope="row">Product owns</th><td>Who is shown and the overflow threshold</td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Avatar.Group · mui:AvatarGroup · antd:Avatar.Group</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Avatar.Group · mui:AvatarGroup · antd:Avatar.Group · fluent:AvatarGroup</td></tr>
 </tbody></table></div>
 
 ### Badge
@@ -1669,7 +1669,7 @@ A small count or label attached to a host element.
 <tr><th scope="row">Prismata supplies</th><td>Shell, placement, overflow formatting</td></tr>
 <tr><th scope="row">Product owns</th><td>The count and when it is meaningful</td></tr>
 <tr><th scope="row">Motion</th><td><code>highlight</code>, <code>attention</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Indicator · mui:Badge · antd:Badge</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Indicator · mui:Badge · antd:Badge · material3:Badges · fluent:Badge</td></tr>
 </tbody></table></div>
 
 ### Status badge
@@ -1720,7 +1720,7 @@ Media with a reserved ratio, a loading placeholder and a failure fallback.
 <tr><th scope="row">Prismata supplies</th><td>Placeholder, fallback and radius treatment</td></tr>
 <tr><th scope="row">Product owns</th><td>Sources, sizing and alt text</td></tr>
 <tr><th scope="row">Motion</th><td><code>media-in</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Image · mui:— · antd:Image</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Image · mui:— · antd:Image · hig:Image views · fluent:Image</td></tr>
 </tbody></table></div>
 
 ### Timeline
@@ -1746,13 +1746,13 @@ Disclosure rows with a header control, a rotating chevron and a content region.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>collapsed, expanded, hover, focus, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Haze rows; expanded content shares the row surface</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; header meets 44px</td></tr>
 <tr><th scope="row">Semantics</th><td>Header is a button with aria-expanded and aria-controls; content is not hidden from search when collapsed unless intended</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Row treatment, chevron rotation, expansion appearance</td></tr>
 <tr><th scope="row">Product owns</th><td>Single or multiple expansion policy and content</td></tr>
 <tr><th scope="row">Motion</th><td><code>accordion-in</code>, <code>accordion-out</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Accordion · mui:Accordion · antd:Collapse</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Accordion · mui:Accordion · antd:Collapse · hig:Disclosure controls · fluent:Accordion</td></tr>
 </tbody></table></div>
 
 ### Collapse
@@ -1768,7 +1768,7 @@ A height transition revealing or hiding a region.
 <tr><th scope="row">Prismata supplies</th><td>Transition timing and reduced-motion behaviour</td></tr>
 <tr><th scope="row">Product owns</th><td>Trigger and content</td></tr>
 <tr><th scope="row">Motion</th><td><code>accordion-in</code>, <code>accordion-out</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Collapse · mui:Collapse · antd:—</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Collapse · mui:Collapse · antd:— · hig:Disclosure controls · fluent:Accordion</td></tr>
 </tbody></table></div>
 
 ### Spoiler
@@ -1800,7 +1800,7 @@ A scrolling track of slides with previous and next controls and position indicat
 <tr><th scope="row">Prismata supplies</th><td>Slide and control treatment, indicator appearance</td></tr>
 <tr><th scope="row">Product owns</th><td>Slides, scroll behaviour and autoplay policy</td></tr>
 <tr><th scope="row">Motion</th><td><code>carousel-next</code>, <code>carousel-previous</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Carousel · mui:— · antd:Carousel</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Carousel · mui:— · antd:Carousel · hig:Page controls · material3:Carousel · fluent:Carousel</td></tr>
 </tbody></table></div>
 
 ### Statistic
@@ -1871,7 +1871,7 @@ A reading surface with one tightened corner indicating authorship or direction.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>incoming, own, grouped, pending, failed</td></tr>
 <tr><th scope="row">Material</th><td>Haze; own messages use the primary-container pair</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-bubble">Authored bubble</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-bubble">Authored bubble</a></td></tr>
 <tr><th scope="row">Geometry</th><td>6/22/22/22px incoming, 22/6/22/22px own, mirrored for right-to-left</td></tr>
 <tr><th scope="row">Semantics</th><td>Author and time are text, not implied by side alone</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Silhouette, corner asymmetry, own and incoming pairs, mirroring</td></tr>
@@ -1921,7 +1921,7 @@ A collection rendered as a list or grid, with sorting and paging.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, loading, empty, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Haze item fills on the surrounding material</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Item radius is the content radius; layout switches at a declared breakpoint.</td></tr>
 <tr><th scope="row">Semantics</th><td>A list; the layout switch is a control with a pressed state, not a hidden toggle.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Item material, layout motion, empty and loading surfaces</td></tr>
@@ -1937,7 +1937,7 @@ A grid of images with optional captions.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Haze caption bars over the image</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Uniform gap; caption bars keep the content radius at the bottom corners.</td></tr>
 <tr><th scope="row">Semantics</th><td>A list; each image needs an accessible name or is marked decorative.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Caption material, focus ring, aspect handling</td></tr>
@@ -1953,7 +1953,7 @@ A hierarchy drawn as connected nodes.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, selected, collapsed, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Haze nodes on the surrounding material</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Nodes keep the content radius; connectors use the rim colour.</td></tr>
 <tr><th scope="row">Semantics</th><td>A tree; collapse state is announced, and the chart is navigable by keyboard.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Node material, connector colour, selection by weight</td></tr>
@@ -2015,7 +2015,7 @@ A badge positioned over the corner of another element.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hidden</td></tr>
 <tr><th scope="row">Material</th><td>Haze fill with a crisp glyph</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Offset from the corner; never clipped by its host.</td></tr>
 <tr><th scope="row">Semantics</th><td>Labels its host rather than standing alone; decorative badges are hidden from assistive technology.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, offset, glyph crispness</td></tr>
@@ -2063,7 +2063,7 @@ A single figure with its label, trend and period.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, loading, empty</td></tr>
 <tr><th scope="row">Material</th><td>Haze content fill on the surrounding material</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>The figure and its trend are one readable sentence, not a number beside an arrow.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, figure typography, trend colour from the status tokens</td></tr>
@@ -2079,7 +2079,7 @@ A stat card with a target and progress toward it.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, on-target, off-target, loading</td></tr>
 <tr><th scope="row">Material</th><td>Haze content fill on the surrounding material</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>Target attainment is stated in words as well as shown.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, progress rendering, status colour</td></tr>
@@ -2131,13 +2131,13 @@ An inline banner with a semantic symbol, a title, body text and optional actions
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>success, attention, danger, info, dismissible</td></tr>
 <tr><th scope="row">Material</th><td>Haze surface with the semantic ink pair on the symbol well</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; 12px minimum from content to the feathered edge</td></tr>
 <tr><th scope="row">Semantics</th><td>role=alert only for genuinely urgent, interrupting content; otherwise a plain region</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Surface, symbol well, semantic pairs, action placement</td></tr>
 <tr><th scope="row">Product owns</th><td>The message, severity and any recovery action</td></tr>
 <tr><th scope="row">Motion</th><td><code>attention</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Alert · mui:Alert · antd:Alert</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Alert · mui:Alert · antd:Alert · hig:Alerts · fluent:MessageBar</td></tr>
 </tbody></table></div>
 
 ### Toast
@@ -2153,7 +2153,7 @@ A transient floating Frost notification with a message and an optional single ac
 <tr><th scope="row">Prismata supplies</th><td>Surface, stacking, entry and exit motion</td></tr>
 <tr><th scope="row">Product owns</th><td>Message, duration policy, queueing and the action</td></tr>
 <tr><th scope="row">Motion</th><td><code>toast-in</code>, <code>toast-out</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Notifications · mui:Snackbar · antd:message</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Notifications · mui:Snackbar · antd:message · material3:Snackbar · fluent:Toast</td></tr>
 </tbody></table></div>
 
 ### Notification
@@ -2185,7 +2185,7 @@ A determinate or indeterminate track showing work in flight.
 <tr><th scope="row">Prismata supplies</th><td>Track, fill, indeterminate motion and reduced-motion fallback</td></tr>
 <tr><th scope="row">Product owns</th><td>Real progress. Never simulate progress for work that is not measurable.</td></tr>
 <tr><th scope="row">Motion</th><td><code>progress-change</code>, <code>activity-travel</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Progress · mui:LinearProgress · antd:Progress</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Progress · mui:LinearProgress · antd:Progress · hig:Progress indicators · material3:Progress indicators · fluent:ProgressBar</td></tr>
 </tbody></table></div>
 
 ### Ring progress
@@ -2217,7 +2217,7 @@ A compact indeterminate activity mark.
 <tr><th scope="row">Prismata supplies</th><td>Mark, motion and reduced-motion fallback</td></tr>
 <tr><th scope="row">Product owns</th><td>When it appears and what it describes</td></tr>
 <tr><th scope="row">Motion</th><td><code>activity-turn</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Loader · mui:CircularProgress · antd:Spin</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Loader · mui:CircularProgress · antd:Spin · hig:Progress indicators · material3:Loading indicator · fluent:Spinner</td></tr>
 </tbody></table></div>
 
 ### Skeleton
@@ -2233,7 +2233,7 @@ Placeholder shapes matching the layout of content that is loading.
 <tr><th scope="row">Prismata supplies</th><td>Fill, sweep, reduced-motion fallback, resolve transition</td></tr>
 <tr><th scope="row">Product owns</th><td>Which shapes match which content</td></tr>
 <tr><th scope="row">Motion</th><td><code>skeleton-resolve</code>, <code>skeleton-sweep</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Skeleton · mui:Skeleton · antd:Skeleton</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Skeleton · mui:Skeleton · antd:Skeleton · fluent:Skeleton</td></tr>
 </tbody></table></div>
 
 > A skeleton must match the real layout. One that resolves into a different shape is a worse experience than a spinner.
@@ -2260,7 +2260,7 @@ An explanation of why a region is empty, with the action that would fill it.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>empty, no-results, error, unauthorised</td></tr>
 <tr><th scope="row">Material</th><td>Haze panel</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; centred within its region</td></tr>
 <tr><th scope="row">Semantics</th><td>Real text; never an illustration alone. No-results and truly-empty are different states and read differently.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Panel, rhythm and action placement</td></tr>
@@ -2276,7 +2276,7 @@ A full-region outcome with a status symbol, title, explanation and next actions.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>success, error, warning, info, not-found, unauthorised</td></tr>
 <tr><th scope="row">Material</th><td>Haze panel with the semantic ink pair on the symbol</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius</td></tr>
 <tr><th scope="row">Semantics</th><td>The outcome is stated in the heading; symbol and colour reinforce it</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Panel, symbol treatment, action row</td></tr>
@@ -2358,13 +2358,13 @@ A full-width message pinned to the top of a region.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>hidden, shown, dismissed, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Haze fill with a status accent</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Full-bleed within its region; the dismiss control is a 44px pill.</td></tr>
 <tr><th scope="row">Semantics</th><td>role="status" for information, role="alert" for urgency. Dismissal returns focus sensibly.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, status colour from the status tokens, entry and exit motion</td></tr>
 <tr><th scope="row">Product owns</th><td>Copy, urgency, and whether it persists</td></tr>
 <tr><th scope="row">Motion</th><td><code>toast-in</code>, <code>toast-out</code>, <code>attention</code></td></tr>
-<tr><th scope="row">Parity</th><td>antd:Alert.Banner · mantine:Notification</td></tr>
+<tr><th scope="row">Parity</th><td>antd:Alert.Banner · mantine:Notification · material3:Banner · fluent:MessageBar</td></tr>
 </tbody></table></div>
 
 ## Overlays
@@ -2384,7 +2384,7 @@ A Resin frame over the product's overlay, a Haze reading surface holding title a
 <tr><th scope="row">Prismata supplies</th><td>Scrim, surface, entrance and exit motion, elevation</td></tr>
 <tr><th scope="row">Product owns</th><td>Modality, focus management, the decision itself and its consequences</td></tr>
 <tr><th scope="row">Motion</th><td><code>overlay</code>, <code>overlay-out</code>, <code>dismiss</code>, <code>dialog-in</code>, <code>dialog-out</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Modal · mui:Dialog · antd:Modal</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Modal · mui:Dialog · antd:Modal · hig:Alerts · material3:Dialogs · fluent:Dialog</td></tr>
 </tbody></table></div>
 
 ### Drawer
@@ -2400,7 +2400,7 @@ An edge-anchored panel over the product's overlay, with a label and a close cont
 <tr><th scope="row">Prismata supplies</th><td>Panel material, edge geometry, entrance direction</td></tr>
 <tr><th scope="row">Product owns</th><td>Modality, focus management and content</td></tr>
 <tr><th scope="row">Motion</th><td><code>drawer-in</code>, <code>drawer-out</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Drawer · mui:Drawer · antd:Drawer</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Drawer · mui:Drawer · antd:Drawer · hig:Sheets · material3:Side sheets · fluent:Drawer</td></tr>
 </tbody></table></div>
 
 ### Menu
@@ -2416,7 +2416,7 @@ A Frost popover of actions, with optional groups, separators and checkable items
 <tr><th scope="row">Prismata supplies</th><td>Surface, row treatment, row geometry, separators</td></tr>
 <tr><th scope="row">Product owns</th><td>The menu implementation, actions and dismissal</td></tr>
 <tr><th scope="row">Motion</th><td><code>menu-in</code>, <code>menu-out</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Menu · mui:Menu · antd:Dropdown</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Menu · mui:Menu · antd:Dropdown · hig:Menus · material3:Menus · fluent:Menu</td></tr>
 </tbody></table></div>
 
 ### Context menu
@@ -2432,7 +2432,7 @@ Menu anatomy opened at a pointer position or from a keyboard context key.
 <tr><th scope="row">Prismata supplies</th><td>Surface and positioning behaviour</td></tr>
 <tr><th scope="row">Product owns</th><td>The actions and the keyboard route</td></tr>
 <tr><th scope="row">Motion</th><td><code>menu-in</code>, <code>menu-out</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Menu · mui:Menu · antd:Dropdown</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Menu · mui:Menu · antd:Dropdown · hig:Context menus · material3:Menus · fluent:Menu</td></tr>
 </tbody></table></div>
 
 ### Popover
@@ -2448,7 +2448,7 @@ An anchored Frost surface holding arbitrary content, with optional arrow.
 <tr><th scope="row">Prismata supplies</th><td>Surface, arrow, positioning behaviour</td></tr>
 <tr><th scope="row">Product owns</th><td>Content, dismissal and focus policy</td></tr>
 <tr><th scope="row">Motion</th><td><code>popover-in</code>, <code>popover-out</code>, <code>popover-reposition</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Popover · mui:Popover · antd:Popover</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Popover · mui:Popover · antd:Popover · hig:Popovers · fluent:Popover</td></tr>
 </tbody></table></div>
 
 ### Hover card
@@ -2480,7 +2480,7 @@ Short supplemental text on a small Frost surface, anchored to its trigger.
 <tr><th scope="row">Prismata supplies</th><td>Surface, delay, placement</td></tr>
 <tr><th scope="row">Product owns</th><td>Content and whether a tooltip is the right disclosure at all</td></tr>
 <tr><th scope="row">Motion</th><td><code>tooltip-in</code>, <code>tooltip-out</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:Tooltip · mui:Tooltip · antd:Tooltip</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:Tooltip · mui:Tooltip · antd:Tooltip · hig:Help tags · material3:Tooltips · fluent:Tooltip</td></tr>
 </tbody></table></div>
 
 ### Scrim
@@ -2527,7 +2527,7 @@ A draggable, resizable panel that stays within the viewport.
 <tr><th scope="row">Prismata supplies</th><td>Material, elevation, drag and resize motion</td></tr>
 <tr><th scope="row">Product owns</th><td>Content, bounds and persistence</td></tr>
 <tr><th scope="row">Motion</th><td><code>drawer-in</code>, <code>drawer-out</code>, <code>window-resize</code></td></tr>
-<tr><th scope="row">Parity</th><td>mantine:FloatingWindow</td></tr>
+<tr><th scope="row">Parity</th><td>mantine:FloatingWindow · hig:Windows</td></tr>
 </tbody></table></div>
 
 ### Overlay arrow
@@ -2586,7 +2586,7 @@ Quoted content with a leading rule and optional attribution.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, attributed</td></tr>
 <tr><th scope="row">Material</th><td>Haze panel when set apart</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; 3px leading rule</td></tr>
 <tr><th scope="row">Semantics</th><td>Real blockquote with cite where the source is known</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Rule, panel and attribution treatment</td></tr>
@@ -2723,7 +2723,7 @@ A multi-line code sample with optional highlighting.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, copied, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Haze fill with a crisp monospace face</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; the copy control is a pill.</td></tr>
 <tr><th scope="row">Semantics</th><td>Focusable and scrollable by keyboard; the language is announced; the copy button says what it copied.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Fill material, the monospace pairing, copy feedback motion</td></tr>
@@ -2832,7 +2832,7 @@ A visually hidden link that appears on focus and jumps to the main region.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>hidden, focused</td></tr>
 <tr><th scope="row">Material</th><td>Surface fill when visible</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Pill; appears at the top-left inset</td></tr>
 <tr><th scope="row">Semantics</th><td>First focusable element in the document; its target must be focusable</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Appearance on focus and placement</td></tr>
@@ -2957,7 +2957,7 @@ Renders a value as a scannable code.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, loading, expired</td></tr>
 <tr><th scope="row">Material</th><td>Haze quiet zone</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Quiet zone preserved; contrast fixed regardless of palette.</td></tr>
 <tr><th scope="row">Semantics</th><td>Carries a text alternative with the encoded value.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Quiet-zone material, contrast floor, status surfaces</td></tr>
@@ -3158,7 +3158,7 @@ A grouped set of controls with one tab stop.
 <tr><th scope="row">Semantics</th><td>role="toolbar": one tab stop, arrows move within, orientation declared.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, grouping geometry, focus ring</td></tr>
 <tr><th scope="row">Product owns</th><td>Which controls, and their order</td></tr>
-<tr><th scope="row">Parity</th><td>react-aria:Toolbar · mui:Toolbar</td></tr>
+<tr><th scope="row">Parity</th><td>react-aria:Toolbar · mui:Toolbar · hig:Toolbars · material3:Bottom app bar · fluent:Toolbar</td></tr>
 </tbody></table></div>
 
 ### Router provider
@@ -3223,7 +3223,7 @@ Categorical values as bars, grouped or stacked.
 <tr><th scope="row">Prismata supplies</th><td>Bar geometry, series colour from the palette, enter motion</td></tr>
 <tr><th scope="row">Product owns</th><td>Data, stacking, axes</td></tr>
 <tr><th scope="row">Motion</th><td><code>mark-in</code></td></tr>
-<tr><th scope="row">Parity</th><td>mui-x-charts:BarChart · primereact:chart</td></tr>
+<tr><th scope="row">Parity</th><td>mui-x-charts:BarChart · primereact:chart · hig:Charts</td></tr>
 </tbody></table></div>
 
 ### Line chart
@@ -3239,7 +3239,7 @@ Continuous values as lines, with optional points.
 <tr><th scope="row">Prismata supplies</th><td>Stroke scale, point geometry, enter motion (mark-in)</td></tr>
 <tr><th scope="row">Product owns</th><td>Data, curve type, axes</td></tr>
 <tr><th scope="row">Motion</th><td><code>mark-in</code></td></tr>
-<tr><th scope="row">Parity</th><td>mui-x-charts:LineChart</td></tr>
+<tr><th scope="row">Parity</th><td>mui-x-charts:LineChart · hig:Charts</td></tr>
 </tbody></table></div>
 
 ### Area chart
@@ -3345,7 +3345,7 @@ A single value against a range, drawn as an arc.
 <tr><th scope="row">Semantics</th><td>role="meter" with a text value.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Arc geometry, threshold colour from status tokens</td></tr>
 <tr><th scope="row">Product owns</th><td>Value, range, thresholds</td></tr>
-<tr><th scope="row">Parity</th><td>mui-x-charts:Gauge</td></tr>
+<tr><th scope="row">Parity</th><td>mui-x-charts:Gauge · hig:Gauges</td></tr>
 </tbody></table></div>
 
 ### Heatmap
@@ -3618,7 +3618,7 @@ A set of media with a full-screen viewer.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, open, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Thumbnails are Haze; the viewer sits on the product's overlay</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a> → <a href="#surface-overlay">Overlay</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a> → <a href="#surface-overlay">Overlay</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Thumbnails keep the content radius; the viewer is full-bleed within the scrim.</td></tr>
 <tr><th scope="row">Semantics</th><td>The viewer is a dialog: focus is contained, Escape closes, and arrows move between items with position announced.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Scrim material, thumbnail material, the transition between thumbnail and viewer</td></tr>
@@ -3747,7 +3747,7 @@ One product: media, name, price, rating and a primary action.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, unavailable</td></tr>
 <tr><th scope="row">Material</th><td>Haze content fill on the surrounding material</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>The whole card is not a link; the name is, and the action is a button. One tab stop each.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, media aspect, action geometry, hover recipe</td></tr>
@@ -3763,7 +3763,7 @@ Product media with thumbnails and zoom.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, zoomed, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Haze thumbnails; the product's overlay when enlarged</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a> → <a href="#surface-overlay">Overlay</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a> → <a href="#surface-overlay">Overlay</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Thumbnails keep the content radius; the viewer is full-bleed within the scrim.</td></tr>
 <tr><th scope="row">Semantics</th><td>Arrow keys move between items with position announced; zoom is keyboard reachable.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Scrim and thumbnail materials, the transition into the viewer</td></tr>
@@ -3779,7 +3779,7 @@ One line of a basket: product, quantity, price, remove.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, updating, removed, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Haze content fill on the surrounding material</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>Removal is announced and undoable; quantity changes announce the new subtotal.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, the update and remove motion</td></tr>
@@ -3795,7 +3795,7 @@ Subtotal, discounts, shipping, tax and total.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, updating, empty</td></tr>
 <tr><th scope="row">Material</th><td>Haze content fill on the surrounding material</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>A description list, so each line is a labelled pair; the total is marked as such.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, figure alignment, the motion of a changing total</td></tr>
@@ -3842,7 +3842,7 @@ Choice among stored or new payment methods.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, selected, invalid, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Haze option fills</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Options keep the content radius; the selected one carries label weight.</td></tr>
 <tr><th scope="row">Semantics</th><td>A radio group. Card fields are never reimplemented: the host supplies its provider element.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Option material, selection, focus ring</td></tr>
@@ -3874,7 +3874,7 @@ A completed or pending order, with items and totals.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, pending, shipped, cancelled</td></tr>
 <tr><th scope="row">Material</th><td>Haze content fill on the surrounding material</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>Status is a word; the status colour reinforces it.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, status tokens</td></tr>
@@ -3889,7 +3889,7 @@ Delivery options with price and estimate.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, selected, unavailable, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Haze option fills</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Options keep the content radius.</td></tr>
 <tr><th scope="row">Semantics</th><td>A radio group; each option states price and estimate together.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Option material, selection weight</td></tr>
@@ -3936,7 +3936,7 @@ One review: rating, title, body, author and date.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, expanded</td></tr>
 <tr><th scope="row">Material</th><td>Haze content fill on the surrounding material</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>The rating is text as well as stars.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, rating rendering, expansion motion</td></tr>
@@ -4101,7 +4101,7 @@ Two resizable regions.
 <tr><th scope="row">Prismata supplies</th><td>Divider material, focus ring</td></tr>
 <tr><th scope="row">Product owns</th><td>Panes and persistence</td></tr>
 <tr><th scope="row">Motion</th><td><code>resize-settle</code></td></tr>
-<tr><th scope="row">Parity</th><td>primereact:splitter · antd:Splitter</td></tr>
+<tr><th scope="row">Parity</th><td>primereact:splitter · antd:Splitter · hig:Split views</td></tr>
 </tbody></table></div>
 
 ### Command bar
@@ -4126,7 +4126,7 @@ Persistent status at the edge of a view.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, busy, error</td></tr>
 <tr><th scope="row">Material</th><td>Stone backing</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-stone">Stone label backing</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-stone">Stone label backing</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Full-bleed; text stays crisp.</td></tr>
 <tr><th scope="row">Semantics</th><td>role="status"; errors escalate to assertive.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, status tokens</td></tr>
@@ -4172,7 +4172,7 @@ A whole view with nothing in it yet.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest</td></tr>
 <tr><th scope="row">Material</th><td>Haze content fill on the surrounding material</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>Says what would be here and offers the action that creates it.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, illustration treatment</td></tr>
@@ -4188,7 +4188,7 @@ A view that failed, with a way forward.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest</td></tr>
 <tr><th scope="row">Material</th><td>Haze content fill on the surrounding material</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>role="alert"; states what failed and what to try, never only a code.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, status tokens</td></tr>
@@ -4220,7 +4220,7 @@ Connectivity lost, with what still works.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, reconnecting</td></tr>
 <tr><th scope="row">Material</th><td>Haze content fill on the surrounding material</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>Announced politely; retry is a real button.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, status tokens</td></tr>
@@ -4236,7 +4236,7 @@ The requested thing does not exist.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest</td></tr>
 <tr><th scope="row">Material</th><td>Haze content fill on the surrounding material</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>States what was not found and offers a route onward.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material</td></tr>
@@ -4252,7 +4252,7 @@ Access is denied or must be granted.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>denied, requesting</td></tr>
 <tr><th scope="row">Material</th><td>Haze content fill on the surrounding material</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>Says which permission and why; the request is a real button.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, status tokens</td></tr>
@@ -4302,7 +4302,7 @@ A chart with its controls, legend and range picker.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, loading, empty, error</td></tr>
 <tr><th scope="row">Material</th><td>Haze panel on the surrounding material</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>The chart carries a table equivalent; controls are real controls.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Panel material, control geometry</td></tr>
@@ -4347,7 +4347,7 @@ Grouped preferences with immediate or deferred save.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, dirty, saving, saved</td></tr>
 <tr><th scope="row">Material</th><td>Haze groups</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>Each group is a labelled region; unsaved changes are announced before navigation.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Group material, the save transition</td></tr>
@@ -4362,7 +4362,7 @@ Sign in, register, reset and verification.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, submitting, error, locked</td></tr>
 <tr><th scope="row">Material</th><td>Haze card on the Plastic foundation</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-plastic">Plastic foundation</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-plastic">Plastic foundation</a> → <a href="#surface-frost-haze">Static frame</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>Real form semantics with autocomplete tokens; failures never reveal which factor was wrong.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Card material, field recipes</td></tr>
@@ -4377,7 +4377,7 @@ Identity, avatar, contact details and account actions.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, editing, saving</td></tr>
 <tr><th scope="row">Material</th><td>Haze content fill on the surrounding material</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>Destructive actions confirm and say what they remove.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, avatar geometry</td></tr>
@@ -4392,7 +4392,7 @@ Chronological events with actors and actions.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, loading, empty, live</td></tr>
 <tr><th scope="row">Material</th><td>Haze rows</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>Live updates are announced politely and never steal focus.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Row material, the insert motion</td></tr>
@@ -4439,7 +4439,7 @@ An ordered, reorderable queue with now-playing state.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, playing, dragging, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Haze rows</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>Reorder works by keyboard; the now-playing row is aria-current.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Row material, the drag lift and settle</td></tr>
@@ -4516,7 +4516,7 @@ Plan comparison with features and a call to action.
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, recommended, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Haze content fill on the surrounding material</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>The recommended plan is stated in words, not only styled.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Card materials, emphasis treatment</td></tr>

@@ -1,0 +1,23 @@
+{
+  "$description": "The platform register for Windows (B-9, baseline-outside-the-web s4.4). materials: each material's technique (prismata | native | native-adjusted | degraded). components: only entries whose availability is not the default, prismata (B-8: native-styled | native-substitute | platform-only | not-applicable), each with its ruling, evidence and the OS it was reviewed for. technologies: platform services used in place of Prismata's own, with what each replaces and its fallback. No entry has been ruled yet, so every material is Prismata's own rendering and nothing differs from the catalogue.",
+  "platform": "windows",
+  "materials": {
+    "plastic": {
+      "technique": "prismata"
+    },
+    "frost": {
+      "technique": "prismata"
+    },
+    "resin": {
+      "technique": "prismata"
+    },
+    "haze": {
+      "technique": "prismata"
+    },
+    "stone": {
+      "technique": "prismata"
+    }
+  },
+  "components": {},
+  "technologies": {}
+}

@@ -120,7 +120,8 @@
       ],
       "parity": [
         "primereact:splitter",
-        "antd:Splitter"
+        "antd:Splitter",
+        "hig:Split views"
       ]
     },
     {
@@ -155,6 +156,7 @@
       ],
       "material": "Stone backing",
       "surface": [
+        "frost",
         "stone"
       ],
       "geometry": "Full-bleed; text stays crisp.",
@@ -220,7 +222,7 @@
       ],
       "material": "Haze content fill on the surrounding material",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Says what would be here and offers the action that creates it.",
@@ -243,7 +245,7 @@
       ],
       "material": "Haze content fill on the surrounding material",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "role=\"alert\"; states what failed and what to try, never only a code.",
@@ -289,7 +291,7 @@
       ],
       "material": "Haze content fill on the surrounding material",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Announced politely; retry is a real button.",
@@ -311,7 +313,7 @@
       ],
       "material": "Haze content fill on the surrounding material",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "States what was not found and offers a route onward.",
@@ -334,7 +336,7 @@
       ],
       "material": "Haze content fill on the surrounding material",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Says which permission and why; the request is a real button.",

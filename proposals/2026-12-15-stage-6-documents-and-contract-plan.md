@@ -2,7 +2,11 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans or subagent-driven-development. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status: proposed 15 December 2026 (awaiting Meridian's approval & answers to P-49 to P-50).**
+**Status: open questions answered 15 December 2026 (`P-49 A`, `P-50 A`); built under the brief's go-ahead to proceed once Stage 5 merged and these were answered.**
+
+> 1A, 2A, 3A
+
+— Meridian, 15 December 2026, answering: 1 (merge PR #35 once its check passes: A), 2 (`P-49`), 3 (`P-50`).
 
 **Goal:** Complete **Stage 6 (M6)**: resolve all remaining unframed Haze/Stone entries in `tools/unframed.json` (`59 -> 0` unexpected unframed components per `R-9`, `R-10`), update every specification chapter and `catalogue/*.json` to `@prismata/core` v4.0 authority, rewrite `libraries/CONTRACT.md` & `libraries/parity.json` with the `B-8` availability vocabulary and `B-11` native platform systems (`HIG`, `Material 3`, `Fluent`), create the `platforms/` register (`B-9`), flip visual authority from historical screenshots to the Sketch baseline (`B-3`), and prepare the first `4.0.0-alpha.1` pre-release tag (`P-16`).
 

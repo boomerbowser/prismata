@@ -61,7 +61,8 @@
       ],
       "parity": [
         "antd:Tag"
-      ]
+      ],
+      "partOf": "product-card"
     },
     {
       "id": "quantity-stepper",
@@ -113,7 +114,8 @@
       ],
       "parity": [
         "mantine:SegmentedControl"
-      ]
+      ],
+      "partOf": "product-card"
     },
     {
       "id": "stock-indicator",
@@ -149,7 +151,7 @@
       ],
       "material": "Haze content fill on the surrounding material",
       "surface": [
-        "haze"
+        "compact"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "The whole card is not a link; the name is, and the action is a button. One tab stop each.",
@@ -175,7 +177,7 @@
       ],
       "material": "Haze thumbnails; the product's overlay when enlarged",
       "surface": [
-        "haze",
+        "compact",
         "overlay"
       ],
       "geometry": "Thumbnails keep the content radius; the viewer is full-bleed within the scrim.",
@@ -202,7 +204,7 @@
       ],
       "material": "Haze content fill on the surrounding material",
       "surface": [
-        "haze"
+        "compact"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Removal is announced and undoable; quantity changes announce the new subtotal.",
@@ -227,7 +229,7 @@
       ],
       "material": "Haze content fill on the surrounding material",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "A description list, so each line is a labelled pair; the total is marked as such.",
@@ -290,7 +292,8 @@
       "parity": [
         "antd:Steps",
         "mui:Stepper"
-      ]
+      ],
+      "partOf": "checkout-block"
     },
     {
       "id": "payment-method",
@@ -304,7 +307,7 @@
       ],
       "material": "Haze option fills",
       "surface": [
-        "haze"
+        "compact"
       ],
       "geometry": "Options keep the content radius; the selected one carries label weight.",
       "semantics": "A radio group. Card fields are never reimplemented: the host supplies its provider element.",
@@ -356,7 +359,7 @@
       ],
       "material": "Haze content fill on the surrounding material",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Status is a word; the status colour reinforces it.",
@@ -378,7 +381,7 @@
       ],
       "material": "Haze option fills",
       "surface": [
-        "haze"
+        "compact"
       ],
       "geometry": "Options keep the content radius.",
       "semantics": "A radio group; each option states price and estimate together.",
@@ -448,7 +451,7 @@
       ],
       "material": "Haze content fill on the surrounding material",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "The rating is text as well as stars.",
@@ -480,7 +483,8 @@
       "product": "How the average is computed",
       "parity": [
         "primereact:rating"
-      ]
+      ],
+      "partOf": "review"
     },
     {
       "id": "filter-panel",

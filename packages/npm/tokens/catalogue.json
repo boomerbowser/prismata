@@ -1,6 +1,6 @@
 {
   "$description": "Prismata component catalogue, combined. Generated from packages/npm/tokens/catalogue/.",
-  "version": "3.2.2",
+  "version": "4.0.0-alpha.1",
   "surfaces": [
     {
       "id": "plastic",
@@ -498,7 +498,9 @@
           "parity": [
             "mantine:Divider",
             "mui:Divider",
-            "antd:Divider"
+            "antd:Divider",
+            "material3:Divider",
+            "fluent:Divider"
           ]
         },
         {
@@ -542,7 +544,8 @@
           "parity": [
             "mantine:ScrollArea",
             "mui:Box",
-            "antd:—"
+            "antd:—",
+            "hig:Scroll views"
           ]
         },
         {
@@ -606,7 +609,10 @@
           "product": "Which actions appear, scroll behaviour, routing",
           "parity": [
             "mui:AppBar",
-            "antd:Layout.Header"
+            "antd:Layout.Header",
+            "hig:Navigation bars",
+            "material3:Top app bar",
+            "fluent:Toolbar"
           ]
         },
         {
@@ -681,7 +687,8 @@
           "parity": [
             "mantine:Anchor",
             "mui:Link",
-            "antd:Typography.Link"
+            "antd:Typography.Link",
+            "fluent:Link"
           ]
         },
         {
@@ -736,7 +743,10 @@
           "parity": [
             "mantine:NavLink",
             "mui:Drawer",
-            "antd:Menu"
+            "antd:Menu",
+            "hig:Sidebars",
+            "material3:Navigation rail",
+            "fluent:Nav"
           ]
         },
         {
@@ -790,7 +800,8 @@
           "parity": [
             "mantine:Breadcrumbs",
             "mui:Breadcrumbs",
-            "antd:Breadcrumb"
+            "antd:Breadcrumb",
+            "fluent:Breadcrumb"
           ]
         },
         {
@@ -819,7 +830,10 @@
           "parity": [
             "mantine:Tabs",
             "mui:Tabs",
-            "antd:Tabs"
+            "antd:Tabs",
+            "hig:Tab bars",
+            "material3:Tabs",
+            "fluent:TabList"
           ]
         },
         {
@@ -965,8 +979,11 @@
           "parity": [
             "mantine:Tree",
             "mui:TreeView",
-            "antd:Tree"
-          ]
+            "antd:Tree",
+            "hig:Outline views",
+            "fluent:Tree"
+          ],
+          "partOf": "nav-rail"
         },
         {
           "id": "affix",
@@ -1012,7 +1029,10 @@
             "selection-travel"
           ],
           "parity": [
-            "mui:BottomNavigation"
+            "mui:BottomNavigation",
+            "hig:Tab bars",
+            "material3:Navigation bar",
+            "fluent:TabList"
           ]
         },
         {
@@ -1039,7 +1059,10 @@
           ],
           "parity": [
             "primereact:navigationmenu",
-            "antd:Menu"
+            "antd:Menu",
+            "hig:Sidebars",
+            "material3:Navigation drawer",
+            "fluent:Nav"
           ]
         },
         {
@@ -1064,7 +1087,8 @@
           ],
           "parity": [
             "mantine:TableOfContents"
-          ]
+          ],
+          "partOf": "nav-rail"
         },
         {
           "id": "menubar",
@@ -1159,7 +1183,10 @@
           "parity": [
             "mantine:Button",
             "mui:Button",
-            "antd:Button"
+            "antd:Button",
+            "hig:Buttons",
+            "material3:Common buttons",
+            "fluent:Button"
           ]
         },
         {
@@ -1192,7 +1219,10 @@
           "parity": [
             "mantine:ActionIcon",
             "mui:IconButton",
-            "antd:Button"
+            "antd:Button",
+            "hig:Buttons",
+            "material3:Icon buttons",
+            "fluent:Button"
           ]
         },
         {
@@ -1221,7 +1251,9 @@
           "parity": [
             "mantine:Button.Group",
             "mui:ButtonGroup",
-            "antd:Space.Compact"
+            "antd:Space.Compact",
+            "material3:Button groups",
+            "fluent:Toolbar"
           ]
         },
         {
@@ -1250,7 +1282,10 @@
           "parity": [
             "antd:Dropdown.Button",
             "mui:ButtonGroup",
-            "mantine:Menu"
+            "mantine:Menu",
+            "hig:Pull-down buttons",
+            "material3:Split button",
+            "fluent:SplitButton"
           ],
           "note": "The menu the disclosure opens is the product's child, a menu entry of its own. The split button owns the two segments and the disclosure; menu-in and menu-out are played by the menu the product renders, not by the button."
         },
@@ -1279,7 +1314,9 @@
           "parity": [
             "mui:Fab",
             "mantine:—",
-            "antd:FloatButton"
+            "antd:FloatButton",
+            "material3:FAB",
+            "fluent:CompoundButton"
           ]
         },
         {
@@ -1428,7 +1465,10 @@
           "parity": [
             "mantine:TextInput",
             "mui:TextField",
-            "antd:Input"
+            "antd:Input",
+            "hig:Text fields",
+            "material3:Text fields",
+            "fluent:Input"
           ]
         },
         {
@@ -1458,7 +1498,10 @@
           "parity": [
             "mantine:Textarea",
             "mui:TextField",
-            "antd:Input.TextArea"
+            "antd:Input.TextArea",
+            "hig:Text fields",
+            "material3:Text fields",
+            "fluent:Textarea"
           ]
         },
         {
@@ -1489,7 +1532,9 @@
           "parity": [
             "mantine:NumberInput",
             "mui:TextField",
-            "antd:InputNumber"
+            "antd:InputNumber",
+            "hig:Steppers",
+            "fluent:SpinButton"
           ]
         },
         {
@@ -1549,7 +1594,10 @@
           "parity": [
             "mantine:TextInput",
             "mui:TextField",
-            "antd:Input.Search"
+            "antd:Input.Search",
+            "hig:Search fields",
+            "material3:Search",
+            "fluent:SearchBox"
           ]
         },
         {
@@ -1583,7 +1631,10 @@
           "parity": [
             "mantine:NativeSelect",
             "mui:Select",
-            "antd:Select"
+            "antd:Select",
+            "hig:Pop-up buttons",
+            "material3:Menus",
+            "fluent:Dropdown"
           ]
         },
         {
@@ -1616,7 +1667,9 @@
           "parity": [
             "mantine:Autocomplete",
             "mui:Autocomplete",
-            "antd:AutoComplete"
+            "antd:AutoComplete",
+            "hig:Combo boxes",
+            "fluent:Combobox"
           ]
         },
         {
@@ -1684,7 +1737,10 @@
           "parity": [
             "mantine:Checkbox",
             "mui:Checkbox",
-            "antd:Checkbox"
+            "antd:Checkbox",
+            "hig:Toggles",
+            "material3:Checkbox",
+            "fluent:Checkbox"
           ],
           "note": "The checked mark is a check glyph. That is the control's own semantics (a validated, entered value), not a selection badge placed over a focused item."
         },
@@ -1737,7 +1793,9 @@
           "parity": [
             "mantine:Radio",
             "mui:Radio",
-            "antd:Radio"
+            "antd:Radio",
+            "material3:Radio button",
+            "fluent:RadioGroup"
           ]
         },
         {
@@ -1760,7 +1818,9 @@
           "parity": [
             "mantine:Radio.Group",
             "mui:RadioGroup",
-            "antd:Radio.Group"
+            "antd:Radio.Group",
+            "material3:Radio button",
+            "fluent:RadioGroup"
           ]
         },
         {
@@ -1789,7 +1849,10 @@
           "parity": [
             "mantine:Switch",
             "mui:Switch",
-            "antd:Switch"
+            "antd:Switch",
+            "hig:Toggles",
+            "material3:Switch",
+            "fluent:Switch"
           ]
         },
         {
@@ -1817,7 +1880,10 @@
           "parity": [
             "mantine:Slider",
             "mui:Slider",
-            "antd:Slider"
+            "antd:Slider",
+            "hig:Sliders",
+            "material3:Slider",
+            "fluent:Slider"
           ]
         },
         {
@@ -1873,7 +1939,10 @@
           "parity": [
             "mantine:SegmentedControl",
             "mui:ToggleButtonGroup",
-            "antd:Segmented"
+            "antd:Segmented",
+            "hig:Segmented controls",
+            "material3:Segmented buttons",
+            "fluent:TabList"
           ]
         },
         {
@@ -1903,7 +1972,9 @@
           "parity": [
             "mantine:Rating",
             "mui:Rating",
-            "antd:Rate"
+            "antd:Rate",
+            "hig:Rating indicators",
+            "fluent:Rating"
           ]
         },
         {
@@ -1998,7 +2069,9 @@
           "parity": [
             "mantine:Chip",
             "mui:Chip",
-            "antd:Tag"
+            "antd:Tag",
+            "material3:Chips",
+            "fluent:Tag"
           ]
         },
         {
@@ -2028,7 +2101,9 @@
           "parity": [
             "mantine:ColorInput",
             "mui:—",
-            "antd:ColorPicker"
+            "antd:ColorPicker",
+            "hig:Color wells",
+            "fluent:ColorPicker"
           ]
         },
         {
@@ -2096,7 +2171,10 @@
           "parity": [
             "mantine:DatePicker",
             "mui:DateCalendar",
-            "antd:DatePicker"
+            "antd:DatePicker",
+            "hig:Pickers",
+            "material3:Date pickers",
+            "fluent:DatePicker"
           ]
         },
         {
@@ -2162,7 +2240,10 @@
           "parity": [
             "mantine:TimeInput",
             "mui:TimePicker",
-            "antd:TimePicker"
+            "antd:TimePicker",
+            "hig:Pickers",
+            "material3:Time pickers",
+            "fluent:TimePicker"
           ]
         },
         {
@@ -2211,7 +2292,7 @@
           ],
           "material": "Haze surface with a dashed edge at rest, primary-soft while accepting",
           "surface": [
-            "haze"
+            "compact"
           ],
           "geometry": "Content radius; minimum 120px height",
           "semantics": "Must have a keyboard-reachable file action; drag and drop is never the only route",
@@ -2248,7 +2329,8 @@
           "parity": [
             "mantine:Input.Wrapper",
             "mui:FormControl",
-            "antd:Form.Item"
+            "antd:Form.Item",
+            "fluent:Field"
           ]
         },
         {
@@ -2262,7 +2344,7 @@
           ],
           "material": "Optional Haze panel for visually grouped sections",
           "surface": [
-            "haze"
+            "frost-haze"
           ],
           "geometry": "Content radius when a surface is used",
           "semantics": "Native fieldset and legend; disabling the set disables its controls",
@@ -2859,7 +2941,9 @@
           ],
           "parity": [
             "react-aria:TokenField",
-            "mantine:PillsInput"
+            "mantine:PillsInput",
+            "hig:Token fields",
+            "fluent:TagPicker"
           ]
         },
         {
@@ -2906,7 +2990,7 @@
           ],
           "material": "Haze fill with a dashed rim",
           "surface": [
-            "haze"
+            "compact"
           ],
           "geometry": "Content radius; the whole zone is a 44px-plus target.",
           "semantics": "Dragging is never the only route: the zone is also a button, and paste works. Rejections say why.",
@@ -2943,7 +3027,7 @@
           ],
           "material": "Haze, 80% fill with a 1.95px feathered perimeter",
           "surface": [
-            "haze"
+            "compact"
           ],
           "geometry": "Content radius; at least 12px between content and the feathered edge",
           "semantics": "An article when it is content or a button when the whole card acts, never both.",
@@ -2956,7 +3040,10 @@
           "parity": [
             "mantine:Card",
             "mui:Card",
-            "antd:Card"
+            "antd:Card",
+            "hig:Boxes",
+            "material3:Cards",
+            "fluent:Card"
           ],
           "note": "A card-shaped button keeps the content radius rather than the action pill, so its artwork is not clipped."
         },
@@ -2987,7 +3074,9 @@
           "parity": [
             "mantine:Table",
             "mui:Table",
-            "antd:Table"
+            "antd:Table",
+            "hig:Lists and tables",
+            "fluent:Table"
           ]
         },
         {
@@ -3018,7 +3107,9 @@
           "parity": [
             "mui:DataGrid",
             "antd:Table",
-            "mantine:DataTable"
+            "mantine:DataTable",
+            "hig:Lists and tables",
+            "fluent:DataGrid"
           ]
         },
         {
@@ -3034,7 +3125,7 @@
           ],
           "material": "Haze rows on the surrounding surface",
           "surface": [
-            "haze"
+            "compact"
           ],
           "geometry": "Content radius on rows; separators are hairlines",
           "semantics": "Real list semantics; interactive rows are buttons or links, not clickable divs",
@@ -3048,7 +3139,10 @@
           "parity": [
             "mantine:List",
             "mui:List",
-            "antd:List"
+            "antd:List",
+            "hig:Lists and tables",
+            "material3:Lists",
+            "fluent:List"
           ]
         },
         {
@@ -3061,7 +3155,7 @@
           ],
           "material": "Haze panel when grouped",
           "surface": [
-            "haze"
+            "frost-haze"
           ],
           "geometry": "Content radius; term column aligned to the 4px rhythm",
           "semantics": "Real definition-list semantics so term and value stay associated",
@@ -3095,7 +3189,8 @@
           "parity": [
             "mantine:Avatar",
             "mui:Avatar",
-            "antd:Avatar"
+            "antd:Avatar",
+            "fluent:Avatar"
           ]
         },
         {
@@ -3117,7 +3212,8 @@
           "parity": [
             "mantine:Avatar.Group",
             "mui:AvatarGroup",
-            "antd:Avatar.Group"
+            "antd:Avatar.Group",
+            "fluent:AvatarGroup"
           ]
         },
         {
@@ -3146,7 +3242,9 @@
           "parity": [
             "mantine:Indicator",
             "mui:Badge",
-            "antd:Badge"
+            "antd:Badge",
+            "material3:Badges",
+            "fluent:Badge"
           ]
         },
         {
@@ -3205,7 +3303,8 @@
             "mui:Badge",
             "antd:Badge"
           ],
-          "note": "Selection resolves to label weight, not a badge. A check mark is not in this vocabulary."
+          "note": "Selection resolves to label weight, not a badge. A check mark is not in this vocabulary.",
+          "partOf": "tabs"
         },
         {
           "id": "image",
@@ -3230,8 +3329,11 @@
           "parity": [
             "mantine:Image",
             "mui:—",
-            "antd:Image"
-          ]
+            "antd:Image",
+            "hig:Image views",
+            "fluent:Image"
+          ],
+          "partOf": "card"
         },
         {
           "id": "timeline",
@@ -3274,7 +3376,7 @@
           ],
           "material": "Haze rows; expanded content shares the row surface",
           "surface": [
-            "haze"
+            "compact"
           ],
           "geometry": "Content radius; header meets 44px",
           "semantics": "Header is a button with aria-expanded and aria-controls; content is not hidden from search when collapsed unless intended",
@@ -3287,7 +3389,9 @@
           "parity": [
             "mantine:Accordion",
             "mui:Accordion",
-            "antd:Collapse"
+            "antd:Collapse",
+            "hig:Disclosure controls",
+            "fluent:Accordion"
           ]
         },
         {
@@ -3314,7 +3418,9 @@
           "parity": [
             "mantine:Collapse",
             "mui:Collapse",
-            "antd:—"
+            "antd:—",
+            "hig:Disclosure controls",
+            "fluent:Accordion"
           ]
         },
         {
@@ -3368,7 +3474,10 @@
           "parity": [
             "mantine:Carousel",
             "mui:—",
-            "antd:Carousel"
+            "antd:Carousel",
+            "hig:Page controls",
+            "material3:Carousel",
+            "fluent:Carousel"
           ]
         },
         {
@@ -3396,7 +3505,8 @@
             "antd:Statistic",
             "mantine:—",
             "mui:—"
-          ]
+          ],
+          "partOf": "stat-card"
         },
         {
           "id": "code",
@@ -3476,6 +3586,7 @@
           ],
           "material": "Haze; own messages use the primary-container pair",
           "surface": [
+            "frost",
             "bubble"
           ],
           "geometry": "6/22/22/22px incoming, 22/6/22/22px own, mirrored for right-to-left",
@@ -3514,7 +3625,8 @@
             "mui:—",
             "mantine:—",
             "antd:Image"
-          ]
+          ],
+          "partOf": "image"
         },
         {
           "id": "calendar",
@@ -3558,7 +3670,7 @@
           ],
           "material": "Haze item fills on the surrounding material",
           "surface": [
-            "haze"
+            "compact"
           ],
           "geometry": "Item radius is the content radius; layout switches at a declared breakpoint.",
           "semantics": "A list; the layout switch is a control with a pressed state, not a hidden toggle.",
@@ -3582,7 +3694,7 @@
           ],
           "material": "Haze caption bars over the image",
           "surface": [
-            "haze"
+            "compact"
           ],
           "geometry": "Uniform gap; caption bars keep the content radius at the bottom corners.",
           "semantics": "A list; each image needs an accessible name or is marked decorative.",
@@ -3608,7 +3720,7 @@
           ],
           "material": "Haze nodes on the surrounding material",
           "surface": [
-            "haze"
+            "compact"
           ],
           "geometry": "Nodes keep the content radius; connectors use the rim colour.",
           "semantics": "A tree; collapse state is announced, and the chart is navigable by keyboard.",
@@ -3696,7 +3808,7 @@
           ],
           "material": "Haze fill with a crisp glyph",
           "surface": [
-            "haze"
+            "frost-haze"
           ],
           "geometry": "Offset from the corner; never clipped by its host.",
           "semantics": "Labels its host rather than standing alone; decorative badges are hidden from assistive technology.",
@@ -3732,7 +3844,8 @@
           ],
           "parity": [
             "react-aria:NavigationTree"
-          ]
+          ],
+          "partOf": "nav-rail"
         },
         {
           "id": "resizable-table",
@@ -3772,7 +3885,7 @@
           ],
           "material": "Haze content fill on the surrounding material",
           "surface": [
-            "haze"
+            "frost-haze"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "The figure and its trend are one readable sentence, not a number beside an arrow.",
@@ -3798,7 +3911,7 @@
           ],
           "material": "Haze content fill on the surrounding material",
           "surface": [
-            "haze"
+            "compact"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Target attainment is stated in words as well as shown.",
@@ -3859,7 +3972,8 @@
           ],
           "parity": [
             "antd:Tag"
-          ]
+          ],
+          "partOf": "stat-card"
         }
       ]
     },
@@ -3881,7 +3995,7 @@
           ],
           "material": "Haze surface with the semantic ink pair on the symbol well",
           "surface": [
-            "haze"
+            "frost-haze"
           ],
           "geometry": "Content radius; 12px minimum from content to the feathered edge",
           "semantics": "role=alert only for genuinely urgent, interrupting content; otherwise a plain region",
@@ -3893,7 +4007,9 @@
           "parity": [
             "mantine:Alert",
             "mui:Alert",
-            "antd:Alert"
+            "antd:Alert",
+            "hig:Alerts",
+            "fluent:MessageBar"
           ]
         },
         {
@@ -3923,7 +4039,9 @@
           "parity": [
             "mantine:Notifications",
             "mui:Snackbar",
-            "antd:message"
+            "antd:message",
+            "material3:Snackbar",
+            "fluent:Toast"
           ]
         },
         {
@@ -3980,7 +4098,10 @@
           "parity": [
             "mantine:Progress",
             "mui:LinearProgress",
-            "antd:Progress"
+            "antd:Progress",
+            "hig:Progress indicators",
+            "material3:Progress indicators",
+            "fluent:ProgressBar"
           ]
         },
         {
@@ -4033,7 +4154,10 @@
           "parity": [
             "mantine:Loader",
             "mui:CircularProgress",
-            "antd:Spin"
+            "antd:Spin",
+            "hig:Progress indicators",
+            "material3:Loading indicator",
+            "fluent:Spinner"
           ]
         },
         {
@@ -4059,7 +4183,8 @@
           "parity": [
             "mantine:Skeleton",
             "mui:Skeleton",
-            "antd:Skeleton"
+            "antd:Skeleton",
+            "fluent:Skeleton"
           ],
           "note": "A skeleton must match the real layout. One that resolves into a different shape is a worse experience than a spinner."
         },
@@ -4097,7 +4222,7 @@
           ],
           "material": "Haze panel",
           "surface": [
-            "haze"
+            "frost-haze"
           ],
           "geometry": "Content radius; centred within its region",
           "semantics": "Real text; never an illustration alone. No-results and truly-empty are different states and read differently.",
@@ -4126,7 +4251,7 @@
           ],
           "material": "Haze panel with the semantic ink pair on the symbol",
           "surface": [
-            "haze"
+            "frost-haze"
           ],
           "geometry": "Content radius",
           "semantics": "The outcome is stated in the heading; symbol and colour reinforce it",
@@ -4255,7 +4380,7 @@
           ],
           "material": "Haze fill with a status accent",
           "surface": [
-            "haze"
+            "compact"
           ],
           "geometry": "Full-bleed within its region; the dismiss control is a 44px pill.",
           "semantics": "role=\"status\" for information, role=\"alert\" for urgency. Dismissal returns focus sensibly.",
@@ -4268,7 +4393,9 @@
           ],
           "parity": [
             "antd:Alert.Banner",
-            "mantine:Notification"
+            "mantine:Notification",
+            "material3:Banner",
+            "fluent:MessageBar"
           ]
         }
       ]
@@ -4307,7 +4434,10 @@
           "parity": [
             "mantine:Modal",
             "mui:Dialog",
-            "antd:Modal"
+            "antd:Modal",
+            "hig:Alerts",
+            "material3:Dialogs",
+            "fluent:Dialog"
           ]
         },
         {
@@ -4335,7 +4465,10 @@
           "parity": [
             "mantine:Drawer",
             "mui:Drawer",
-            "antd:Drawer"
+            "antd:Drawer",
+            "hig:Sheets",
+            "material3:Side sheets",
+            "fluent:Drawer"
           ]
         },
         {
@@ -4365,7 +4498,10 @@
           "parity": [
             "mantine:Menu",
             "mui:Menu",
-            "antd:Dropdown"
+            "antd:Dropdown",
+            "hig:Menus",
+            "material3:Menus",
+            "fluent:Menu"
           ]
         },
         {
@@ -4391,7 +4527,10 @@
           "parity": [
             "mantine:Menu",
             "mui:Menu",
-            "antd:Dropdown"
+            "antd:Dropdown",
+            "hig:Context menus",
+            "material3:Menus",
+            "fluent:Menu"
           ]
         },
         {
@@ -4420,7 +4559,9 @@
           "parity": [
             "mantine:Popover",
             "mui:Popover",
-            "antd:Popover"
+            "antd:Popover",
+            "hig:Popovers",
+            "fluent:Popover"
           ]
         },
         {
@@ -4475,7 +4616,10 @@
           "parity": [
             "mantine:Tooltip",
             "mui:Tooltip",
-            "antd:Tooltip"
+            "antd:Tooltip",
+            "hig:Help tags",
+            "material3:Tooltips",
+            "fluent:Tooltip"
           ]
         },
         {
@@ -4550,7 +4694,8 @@
             "window-resize"
           ],
           "parity": [
-            "mantine:FloatingWindow"
+            "mantine:FloatingWindow",
+            "hig:Windows"
           ]
         },
         {
@@ -4636,7 +4781,7 @@
           ],
           "material": "Haze panel when set apart",
           "surface": [
-            "haze"
+            "frost-haze"
           ],
           "geometry": "Content radius; 3px leading rule",
           "semantics": "Real blockquote with cite where the source is known",
@@ -4713,7 +4858,8 @@
           ],
           "parity": [
             "mantine:Highlight"
-          ]
+          ],
+          "partOf": "card"
         },
         {
           "id": "number-formatter",
@@ -4826,7 +4972,7 @@
           ],
           "material": "Haze fill with a crisp monospace face",
           "surface": [
-            "haze"
+            "compact"
           ],
           "geometry": "Content radius; the copy control is a pill.",
           "semantics": "Focusable and scrollable by keyboard; the language is announced; the copy button says what it copied.",
@@ -4974,7 +5120,7 @@
           ],
           "material": "Surface fill when visible",
           "surface": [
-            "haze"
+            "compact"
           ],
           "geometry": "Pill; appears at the top-left inset",
           "semantics": "First focusable element in the document; its target must be focusable",
@@ -5157,7 +5303,7 @@
           ],
           "material": "Haze quiet zone",
           "surface": [
-            "haze"
+            "frost-haze"
           ],
           "geometry": "Quiet zone preserved; contrast fixed regardless of palette.",
           "semantics": "Carries a text alternative with the encoded value.",
@@ -5440,7 +5586,10 @@
           "product": "Which controls, and their order",
           "parity": [
             "react-aria:Toolbar",
-            "mui:Toolbar"
+            "mui:Toolbar",
+            "hig:Toolbars",
+            "material3:Bottom app bar",
+            "fluent:Toolbar"
           ]
         },
         {
@@ -5508,7 +5657,8 @@
           "product": "Data, scales, formatting",
           "parity": [
             "mui-x-charts:ChartContainer"
-          ]
+          ],
+          "partOf": "analytics-panel"
         },
         {
           "id": "bar-chart",
@@ -5533,7 +5683,8 @@
           ],
           "parity": [
             "mui-x-charts:BarChart",
-            "primereact:chart"
+            "primereact:chart",
+            "hig:Charts"
           ]
         },
         {
@@ -5558,7 +5709,8 @@
             "mark-in"
           ],
           "parity": [
-            "mui-x-charts:LineChart"
+            "mui-x-charts:LineChart",
+            "hig:Charts"
           ]
         },
         {
@@ -5713,7 +5865,8 @@
           "prismata": "Arc geometry, threshold colour from status tokens",
           "product": "Value, range, thresholds",
           "parity": [
-            "mui-x-charts:Gauge"
+            "mui-x-charts:Gauge",
+            "hig:Gauges"
           ]
         },
         {
@@ -5782,7 +5935,8 @@
           ],
           "parity": [
             "mui-x-charts:ChartsLegend"
-          ]
+          ],
+          "partOf": "chart-surface"
         },
         {
           "id": "chart-tooltip",
@@ -6138,7 +6292,7 @@
           ],
           "material": "Thumbnails are Haze; the viewer sits on the product's overlay",
           "surface": [
-            "haze",
+            "compact",
             "overlay"
           ],
           "geometry": "Thumbnails keep the content radius; the viewer is full-bleed within the scrim.",
@@ -6245,7 +6399,8 @@
           ],
           "parity": [
             "antd:Tag"
-          ]
+          ],
+          "partOf": "product-card"
         },
         {
           "id": "quantity-stepper",
@@ -6297,7 +6452,8 @@
           ],
           "parity": [
             "mantine:SegmentedControl"
-          ]
+          ],
+          "partOf": "product-card"
         },
         {
           "id": "stock-indicator",
@@ -6333,7 +6489,7 @@
           ],
           "material": "Haze content fill on the surrounding material",
           "surface": [
-            "haze"
+            "compact"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "The whole card is not a link; the name is, and the action is a button. One tab stop each.",
@@ -6359,7 +6515,7 @@
           ],
           "material": "Haze thumbnails; the product's overlay when enlarged",
           "surface": [
-            "haze",
+            "compact",
             "overlay"
           ],
           "geometry": "Thumbnails keep the content radius; the viewer is full-bleed within the scrim.",
@@ -6386,7 +6542,7 @@
           ],
           "material": "Haze content fill on the surrounding material",
           "surface": [
-            "haze"
+            "compact"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Removal is announced and undoable; quantity changes announce the new subtotal.",
@@ -6411,7 +6567,7 @@
           ],
           "material": "Haze content fill on the surrounding material",
           "surface": [
-            "haze"
+            "frost-haze"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "A description list, so each line is a labelled pair; the total is marked as such.",
@@ -6474,7 +6630,8 @@
           "parity": [
             "antd:Steps",
             "mui:Stepper"
-          ]
+          ],
+          "partOf": "checkout-block"
         },
         {
           "id": "payment-method",
@@ -6488,7 +6645,7 @@
           ],
           "material": "Haze option fills",
           "surface": [
-            "haze"
+            "compact"
           ],
           "geometry": "Options keep the content radius; the selected one carries label weight.",
           "semantics": "A radio group. Card fields are never reimplemented: the host supplies its provider element.",
@@ -6540,7 +6697,7 @@
           ],
           "material": "Haze content fill on the surrounding material",
           "surface": [
-            "haze"
+            "frost-haze"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Status is a word; the status colour reinforces it.",
@@ -6562,7 +6719,7 @@
           ],
           "material": "Haze option fills",
           "surface": [
-            "haze"
+            "compact"
           ],
           "geometry": "Options keep the content radius.",
           "semantics": "A radio group; each option states price and estimate together.",
@@ -6632,7 +6789,7 @@
           ],
           "material": "Haze content fill on the surrounding material",
           "surface": [
-            "haze"
+            "frost-haze"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "The rating is text as well as stars.",
@@ -6664,7 +6821,8 @@
           "product": "How the average is computed",
           "parity": [
             "primereact:rating"
-          ]
+          ],
+          "partOf": "review"
         },
         {
           "id": "filter-panel",
@@ -6886,7 +7044,8 @@
           ],
           "parity": [
             "primereact:splitter",
-            "antd:Splitter"
+            "antd:Splitter",
+            "hig:Split views"
           ]
         },
         {
@@ -6921,6 +7080,7 @@
           ],
           "material": "Stone backing",
           "surface": [
+            "frost",
             "stone"
           ],
           "geometry": "Full-bleed; text stays crisp.",
@@ -6986,7 +7146,7 @@
           ],
           "material": "Haze content fill on the surrounding material",
           "surface": [
-            "haze"
+            "frost-haze"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Says what would be here and offers the action that creates it.",
@@ -7009,7 +7169,7 @@
           ],
           "material": "Haze content fill on the surrounding material",
           "surface": [
-            "haze"
+            "frost-haze"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "role=\"alert\"; states what failed and what to try, never only a code.",
@@ -7055,7 +7215,7 @@
           ],
           "material": "Haze content fill on the surrounding material",
           "surface": [
-            "haze"
+            "frost-haze"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Announced politely; retry is a real button.",
@@ -7077,7 +7237,7 @@
           ],
           "material": "Haze content fill on the surrounding material",
           "surface": [
-            "haze"
+            "frost-haze"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "States what was not found and offers a route onward.",
@@ -7100,7 +7260,7 @@
           ],
           "material": "Haze content fill on the surrounding material",
           "surface": [
-            "haze"
+            "frost-haze"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Says which permission and why; the request is a real button.",
@@ -7177,7 +7337,7 @@
           ],
           "material": "Haze panel on the surrounding material",
           "surface": [
-            "haze"
+            "frost-haze"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "The chart carries a table equivalent; controls are real controls.",
@@ -7248,7 +7408,7 @@
           ],
           "material": "Haze groups",
           "surface": [
-            "haze"
+            "frost-haze"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Each group is a labelled region; unsaved changes are announced before navigation.",
@@ -7271,7 +7431,7 @@
           "material": "Haze card on the Plastic foundation",
           "surface": [
             "plastic",
-            "haze"
+            "frost-haze"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Real form semantics with autocomplete tokens; failures never reveal which factor was wrong.",
@@ -7293,7 +7453,7 @@
           ],
           "material": "Haze content fill on the surrounding material",
           "surface": [
-            "haze"
+            "compact"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Destructive actions confirm and say what they remove.",
@@ -7315,7 +7475,7 @@
           ],
           "material": "Haze rows",
           "surface": [
-            "haze"
+            "frost-haze"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Live updates are announced politely and never steal focus.",
@@ -7395,7 +7555,7 @@
           ],
           "material": "Haze rows",
           "surface": [
-            "haze"
+            "compact"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Reorder works by keyboard; the now-playing row is aria-current.",
@@ -7515,7 +7675,7 @@
           ],
           "material": "Haze content fill on the surrounding material",
           "surface": [
-            "haze"
+            "compact"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "The recommended plan is stated in words, not only styled.",

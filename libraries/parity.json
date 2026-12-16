@@ -4,7 +4,10 @@
   "benchmarks": [
     "mantine",
     "mui",
-    "antd"
+    "antd",
+    "hig",
+    "material3",
+    "fluent"
   ],
   "platforms": [
     "web",
@@ -1250,7 +1253,7 @@
       "name": "Dropzone",
       "category": "inputs",
       "surface": [
-        "haze"
+        "compact"
       ],
       "motion": [
         "drag-pickup",
@@ -1284,7 +1287,7 @@
       "name": "Fieldset",
       "category": "inputs",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "status": {
         "web": "implemented",
@@ -1734,7 +1737,7 @@
       "name": "Upload zone",
       "category": "inputs",
       "surface": [
-        "haze"
+        "compact"
       ],
       "motion": [
         "drag-pickup",
@@ -1753,7 +1756,7 @@
       "name": "Card",
       "category": "data-display",
       "surface": [
-        "haze"
+        "compact"
       ],
       "motion": [
         "list-in",
@@ -1811,7 +1814,7 @@
       "name": "List",
       "category": "data-display",
       "surface": [
-        "haze"
+        "compact"
       ],
       "motion": [
         "list-in",
@@ -1831,7 +1834,7 @@
       "name": "Description list",
       "category": "data-display",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "status": {
         "web": "implemented",
@@ -1966,7 +1969,7 @@
       "name": "Accordion",
       "category": "data-display",
       "surface": [
-        "haze"
+        "compact"
       ],
       "motion": [
         "accordion-in",
@@ -2105,6 +2108,7 @@
       "name": "Authored bubble",
       "category": "data-display",
       "surface": [
+        "frost",
         "bubble"
       ],
       "motion": [
@@ -2161,7 +2165,7 @@
       "name": "Data view",
       "category": "data-display",
       "surface": [
-        "haze"
+        "compact"
       ],
       "motion": [
         "list-in",
@@ -2180,7 +2184,7 @@
       "name": "Image list",
       "category": "data-display",
       "surface": [
-        "haze"
+        "compact"
       ],
       "motion": [
         "media-in"
@@ -2198,7 +2202,7 @@
       "name": "Organization chart",
       "category": "data-display",
       "surface": [
-        "haze"
+        "compact"
       ],
       "motion": [
         "accordion-in"
@@ -2265,7 +2269,7 @@
       "name": "Overlay badge",
       "category": "data-display",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "motion": [
         "attention"
@@ -2321,7 +2325,7 @@
       "name": "Stat card",
       "category": "data-display",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "motion": [
         "highlight"
@@ -2339,7 +2343,7 @@
       "name": "KPI tile",
       "category": "data-display",
       "surface": [
-        "haze"
+        "compact"
       ],
       "motion": [
         "highlight"
@@ -2393,7 +2397,7 @@
       "name": "Alert",
       "category": "feedback",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "motion": [
         "attention"
@@ -2541,7 +2545,7 @@
       "name": "Empty state",
       "category": "feedback",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "motion": [
         "empty-in"
@@ -2559,7 +2563,7 @@
       "name": "Result",
       "category": "feedback",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "motion": [
         "success"
@@ -2653,7 +2657,7 @@
       "name": "Banner",
       "category": "feedback",
       "surface": [
-        "haze"
+        "compact"
       ],
       "motion": [
         "toast-in",
@@ -2914,7 +2918,7 @@
       "name": "Blockquote",
       "category": "typography",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "status": {
         "web": "implemented",
@@ -3055,7 +3059,7 @@
       "name": "Code block",
       "category": "typography",
       "surface": [
-        "haze"
+        "compact"
       ],
       "status": {
         "web": "implemented",
@@ -3160,7 +3164,7 @@
       "name": "Skip link",
       "category": "utility",
       "surface": [
-        "haze"
+        "compact"
       ],
       "status": {
         "web": "implemented",
@@ -3283,7 +3287,7 @@
       "name": "QR code",
       "category": "utility",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "status": {
         "web": "implemented",
@@ -3966,7 +3970,7 @@
       "name": "Gallery",
       "category": "media",
       "surface": [
-        "haze",
+        "compact",
         "overlay"
       ],
       "motion": [
@@ -4105,7 +4109,7 @@
       "name": "Product card",
       "category": "commerce",
       "surface": [
-        "haze"
+        "compact"
       ],
       "motion": [
         "list-in",
@@ -4124,7 +4128,7 @@
       "name": "Product gallery",
       "category": "commerce",
       "surface": [
-        "haze",
+        "compact",
         "overlay"
       ],
       "motion": [
@@ -4144,7 +4148,7 @@
       "name": "Cart item",
       "category": "commerce",
       "surface": [
-        "haze"
+        "compact"
       ],
       "motion": [
         "list-in",
@@ -4163,7 +4167,7 @@
       "name": "Cart summary",
       "category": "commerce",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "status": {
         "web": "implemented",
@@ -4216,7 +4220,7 @@
       "name": "Payment method",
       "category": "commerce",
       "surface": [
-        "haze"
+        "compact"
       ],
       "motion": [
         "selection"
@@ -4254,7 +4258,7 @@
       "name": "Order summary",
       "category": "commerce",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "status": {
         "web": "implemented",
@@ -4269,7 +4273,7 @@
       "name": "Shipping selector",
       "category": "commerce",
       "surface": [
-        "haze"
+        "compact"
       ],
       "motion": [
         "selection"
@@ -4321,7 +4325,7 @@
       "name": "Review",
       "category": "commerce",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "motion": [
         "list-in",
@@ -4528,6 +4532,7 @@
       "name": "Status bar",
       "category": "screens",
       "surface": [
+        "frost",
         "stone"
       ],
       "status": {
@@ -4578,7 +4583,7 @@
       "name": "Empty screen",
       "category": "screens",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "motion": [
         "empty-in"
@@ -4596,7 +4601,7 @@
       "name": "Error screen",
       "category": "screens",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "motion": [
         "page-in"
@@ -4632,7 +4637,7 @@
       "name": "Offline screen",
       "category": "screens",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "motion": [
         "page-in"
@@ -4650,7 +4655,7 @@
       "name": "Not found screen",
       "category": "screens",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "motion": [
         "page-in"
@@ -4668,7 +4673,7 @@
       "name": "Permission screen",
       "category": "screens",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "motion": [
         "page-in"
@@ -4718,7 +4723,7 @@
       "name": "Analytics panel",
       "category": "blocks",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "status": {
         "web": "implemented",
@@ -4764,7 +4769,7 @@
       "name": "Settings block",
       "category": "blocks",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "status": {
         "web": "implemented",
@@ -4780,7 +4785,7 @@
       "category": "blocks",
       "surface": [
         "plastic",
-        "haze"
+        "frost-haze"
       ],
       "status": {
         "web": "implemented",
@@ -4795,7 +4800,7 @@
       "name": "Profile block",
       "category": "blocks",
       "surface": [
-        "haze"
+        "compact"
       ],
       "status": {
         "web": "implemented",
@@ -4810,7 +4815,7 @@
       "name": "Activity feed",
       "category": "blocks",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "motion": [
         "list-in",
@@ -4867,7 +4872,7 @@
       "name": "Playlist block",
       "category": "blocks",
       "surface": [
-        "haze"
+        "compact"
       ],
       "motion": [
         "list-in",
@@ -4953,7 +4958,7 @@
       "name": "Pricing block",
       "category": "blocks",
       "surface": [
-        "haze"
+        "compact"
       ],
       "status": {
         "web": "implemented",

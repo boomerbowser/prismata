@@ -16,7 +16,7 @@
       ],
       "material": "Haze surface with the semantic ink pair on the symbol well",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Content radius; 12px minimum from content to the feathered edge",
       "semantics": "role=alert only for genuinely urgent, interrupting content; otherwise a plain region",
@@ -28,7 +28,9 @@
       "parity": [
         "mantine:Alert",
         "mui:Alert",
-        "antd:Alert"
+        "antd:Alert",
+        "hig:Alerts",
+        "fluent:MessageBar"
       ]
     },
     {
@@ -58,7 +60,9 @@
       "parity": [
         "mantine:Notifications",
         "mui:Snackbar",
-        "antd:message"
+        "antd:message",
+        "material3:Snackbar",
+        "fluent:Toast"
       ]
     },
     {
@@ -115,7 +119,10 @@
       "parity": [
         "mantine:Progress",
         "mui:LinearProgress",
-        "antd:Progress"
+        "antd:Progress",
+        "hig:Progress indicators",
+        "material3:Progress indicators",
+        "fluent:ProgressBar"
       ]
     },
     {
@@ -168,7 +175,10 @@
       "parity": [
         "mantine:Loader",
         "mui:CircularProgress",
-        "antd:Spin"
+        "antd:Spin",
+        "hig:Progress indicators",
+        "material3:Loading indicator",
+        "fluent:Spinner"
       ]
     },
     {
@@ -194,7 +204,8 @@
       "parity": [
         "mantine:Skeleton",
         "mui:Skeleton",
-        "antd:Skeleton"
+        "antd:Skeleton",
+        "fluent:Skeleton"
       ],
       "note": "A skeleton must match the real layout. One that resolves into a different shape is a worse experience than a spinner."
     },
@@ -232,7 +243,7 @@
       ],
       "material": "Haze panel",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Content radius; centred within its region",
       "semantics": "Real text; never an illustration alone. No-results and truly-empty are different states and read differently.",
@@ -261,7 +272,7 @@
       ],
       "material": "Haze panel with the semantic ink pair on the symbol",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Content radius",
       "semantics": "The outcome is stated in the heading; symbol and colour reinforce it",
@@ -390,7 +401,7 @@
       ],
       "material": "Haze fill with a status accent",
       "surface": [
-        "haze"
+        "compact"
       ],
       "geometry": "Full-bleed within its region; the dismiss control is a 44px pill.",
       "semantics": "role=\"status\" for information, role=\"alert\" for urgency. Dismissal returns focus sensibly.",
@@ -403,7 +414,9 @@
       ],
       "parity": [
         "antd:Alert.Banner",
-        "mantine:Notification"
+        "mantine:Notification",
+        "material3:Banner",
+        "fluent:MessageBar"
       ]
     }
   ]

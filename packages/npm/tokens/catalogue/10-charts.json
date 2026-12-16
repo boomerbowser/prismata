@@ -23,7 +23,8 @@
       "product": "Data, scales, formatting",
       "parity": [
         "mui-x-charts:ChartContainer"
-      ]
+      ],
+      "partOf": "analytics-panel"
     },
     {
       "id": "bar-chart",
@@ -48,7 +49,8 @@
       ],
       "parity": [
         "mui-x-charts:BarChart",
-        "primereact:chart"
+        "primereact:chart",
+        "hig:Charts"
       ]
     },
     {
@@ -73,7 +75,8 @@
         "mark-in"
       ],
       "parity": [
-        "mui-x-charts:LineChart"
+        "mui-x-charts:LineChart",
+        "hig:Charts"
       ]
     },
     {
@@ -228,7 +231,8 @@
       "prismata": "Arc geometry, threshold colour from status tokens",
       "product": "Value, range, thresholds",
       "parity": [
-        "mui-x-charts:Gauge"
+        "mui-x-charts:Gauge",
+        "hig:Gauges"
       ]
     },
     {
@@ -297,7 +301,8 @@
       ],
       "parity": [
         "mui-x-charts:ChartsLegend"
-      ]
+      ],
+      "partOf": "chart-surface"
     },
     {
       "id": "chart-tooltip",
