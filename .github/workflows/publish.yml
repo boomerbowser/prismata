@@ -49,10 +49,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      # No registry-url: given one, setup-node writes an .npmrc that authenticates
+      # with NODE_AUTH_TOKEN and sets that to the placeholder XXXXX-XXXXX-XXXXX-XXXXX
+      # when no token is stored. npm then uploads with the placeholder instead of
+      # the Trusted Publishing credential, and the registry answers E404 on the
+      # PUT (v3.2.0 and v4.0.0-alpha.1). npm's default registry is npmjs.org.
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
-          registry-url: 'https://registry.npmjs.org'
       # Runs before anything expensive, because this check decides whether the
       # run may publish at all.
       #
@@ -136,10 +140,7 @@ jobs:
       # A version already on the registry is not published again. That is the
       # first version of a new name, published by hand (above), whose tag still
       # needs the specification bundle and the notice to the followers below.
-      # Trusted Publishing needs npm 11.5.1 or later. Without it npm signs the
-      # provenance through OIDC and then uploads with no credential at all,
-      # which the registry answers with E404 on the PUT: every 3.x publish from
-      # this workflow failed that way and was published by hand.
+      # Trusted Publishing needs npm 11.5.1 or later.
       - name: npm that can publish through OIDC
         run: npm install -g npm@latest && npm --version
 
