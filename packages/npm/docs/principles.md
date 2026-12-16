@@ -42,6 +42,16 @@ Visual continuity does not require every product to look like a messenger. Prese
 5. Every meaningful state is recognizable without perceiving hue.
 6. A fallback keeps the geometry and hierarchy. Reduced effects must not feel like a different product.
 
+## The baseline's standing rules (4.0)
+
+- **The Sketch baseline is the authority** (B-3, R-58). Values come from its record; the web's stylesheet is one platform's way of drawing them.
+- **States bend the material and leave floating elevation alone** (R-3): hover bulges, a press dips, selection is tinted, nothing is scaled or given a drop shadow of its own.
+- **Elevation carries priority** (R-32): the level a surface rests at says how much it matters, and a state may lift it.
+- **Components grow to contain their indicators** (R-6, R-50): a loading ring opens room before the label; nothing is laid over text.
+- **Haze and Stone are framed** (R-9, R-10): in Resin when interactive, in Frost when static, never on Plastic.
+- **Nothing crowds an edge** (R-41, R-46): the spacing floors are minimums a component may exceed and never go under.
+- **Motion is long and deep enough to register** (R-42, R-45), and the material moves with it (NM-2).
+
 ## Typography and reading
 
 Manrope is the shared default, bundled locally under its accompanying SIL Open Font License. System UI is an intentional alternative for platform integration. Do not fetch font services just to render the system.
