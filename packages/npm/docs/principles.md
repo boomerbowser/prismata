@@ -58,9 +58,9 @@ Visual continuity does not require every product to look like a messenger. Prese
 
 > responsive design should be one of Prismata's core tenants, not that it revolves around responsive design but that it considers responsive design one of the pillars of accessible software (with of course the exception of platform-only software) and integrates it in kind
 
-- Every layout Prismata describes works from a phone to a wide desktop. A design is drawn and checked at both ends before it is called done.
-- Prismata does not revolve around responsive design. The materials, the hierarchy and the states stay the same at every size; the layout adapts to them.
-- Software made only for one platform's form factor (a TV app, a watch face, a desktop-only tool) is excepted. It still respects the user's text scaling.
+- Prismata builds responsive design into what it describes, as one of the pillars of accessible software.
+- Prismata does not revolve around responsive design.
+- Platform-only software is the exception.
 
 ## Typography and reading
 
