@@ -1,6 +1,6 @@
 # Component catalogue
 
-Prismata specifies 284 components across 14 categories. Parity is measured against Mantine, Ant Design and MUI, and each entry names the components it corresponds to in them.
+Prismata specifies 284 components across 14 categories. Parity is measured against Mantine, Ant Design and MUI, and against each platform's own system, Apple's HIG, Material 3 and Fluent (B-11); each entry names the components it corresponds to in them.
 
 Prismata specifies appearance: anatomy, states, material, geometry and the semantics a correct implementation must expose. It does not ship focus management, menu keyboard behaviour, date arithmetic or a rich-text engine. Products bring their own accessible primitives and style them with Prismata. Every entry says which parts Prismata supplies and which parts the product owns.
 

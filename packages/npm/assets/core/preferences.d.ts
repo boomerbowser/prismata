@@ -19,9 +19,14 @@ export interface PrismataPaletteEntry {
 /** Plastic's atmosphere recipes (data-prismata-atmosphere). */
 export type PrismataAtmosphereStyle = 'aurora' | 'horizon' | 'spotlight' | 'mesh' | 'still';
 
+/** The five overlays (R-20). */
+export type PrismataOverlay = 'glimmer' | 'reverie' | 'oasis' | 'aura' | 'sky';
+
 export interface PrismataPreferences {
   palette: string | PrismataPaletteEntry;
   atmosphereStyle?: PrismataAtmosphereStyle;
+  /** The overlay (R-20). Glimmer is the default. */
+  overlay?: PrismataOverlay;
   mode: 'light' | 'dark';
   density: 'comfortable' | 'compact';
   font: string;
@@ -53,7 +58,7 @@ export function normalisePreferences(
 export function resolveDuration(base: number, motionSpeed: number, reduceMotion: boolean): number;
 
 export const RANGES: Record<'atmosphere' | 'translucency' | 'elevation' | 'radius' | 'motionSpeed', PrismataRange>;
-export const CHOICES: Record<'palette' | 'mode' | 'density' | 'font', readonly string[]>;
+export const CHOICES: Record<'mode' | 'density' | 'font' | 'overlay', readonly string[]>;
 export const DURATION_CEILING: number;
 export const ATMOSPHERE_STYLES: readonly PrismataAtmosphereStyle[];
 export function isPaletteEntry(value: unknown): value is PrismataPaletteEntry;
