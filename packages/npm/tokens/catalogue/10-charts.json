@@ -49,7 +49,8 @@
       ],
       "parity": [
         "mui-x-charts:BarChart",
-        "primereact:chart"
+        "primereact:chart",
+        "hig:Charts"
       ]
     },
     {
@@ -74,7 +75,8 @@
         "mark-in"
       ],
       "parity": [
-        "mui-x-charts:LineChart"
+        "mui-x-charts:LineChart",
+        "hig:Charts"
       ]
     },
     {
@@ -229,7 +231,8 @@
       "prismata": "Arc geometry, threshold colour from status tokens",
       "product": "Value, range, thresholds",
       "parity": [
-        "mui-x-charts:Gauge"
+        "mui-x-charts:Gauge",
+        "hig:Gauges"
       ]
     },
     {

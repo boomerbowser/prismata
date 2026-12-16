@@ -501,7 +501,10 @@
       "product": "Which controls, and their order",
       "parity": [
         "react-aria:Toolbar",
-        "mui:Toolbar"
+        "mui:Toolbar",
+        "hig:Toolbars",
+        "material3:Bottom app bar",
+        "fluent:Toolbar"
       ]
     },
     {

@@ -25,7 +25,8 @@
       "parity": [
         "mantine:Anchor",
         "mui:Link",
-        "antd:Typography.Link"
+        "antd:Typography.Link",
+        "fluent:Link"
       ]
     },
     {
@@ -80,7 +81,10 @@
       "parity": [
         "mantine:NavLink",
         "mui:Drawer",
-        "antd:Menu"
+        "antd:Menu",
+        "hig:Sidebars",
+        "material3:Navigation rail",
+        "fluent:Nav"
       ]
     },
     {
@@ -134,7 +138,8 @@
       "parity": [
         "mantine:Breadcrumbs",
         "mui:Breadcrumbs",
-        "antd:Breadcrumb"
+        "antd:Breadcrumb",
+        "fluent:Breadcrumb"
       ]
     },
     {
@@ -163,7 +168,10 @@
       "parity": [
         "mantine:Tabs",
         "mui:Tabs",
-        "antd:Tabs"
+        "antd:Tabs",
+        "hig:Tab bars",
+        "material3:Tabs",
+        "fluent:TabList"
       ]
     },
     {
@@ -309,7 +317,9 @@
       "parity": [
         "mantine:Tree",
         "mui:TreeView",
-        "antd:Tree"
+        "antd:Tree",
+        "hig:Outline views",
+        "fluent:Tree"
       ],
       "partOf": "nav-rail"
     },
@@ -357,7 +367,10 @@
         "selection-travel"
       ],
       "parity": [
-        "mui:BottomNavigation"
+        "mui:BottomNavigation",
+        "hig:Tab bars",
+        "material3:Navigation bar",
+        "fluent:TabList"
       ]
     },
     {
@@ -384,7 +397,10 @@
       ],
       "parity": [
         "primereact:navigationmenu",
-        "antd:Menu"
+        "antd:Menu",
+        "hig:Sidebars",
+        "material3:Navigation drawer",
+        "fluent:Nav"
       ]
     },
     {

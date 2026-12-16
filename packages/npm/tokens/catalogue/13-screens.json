@@ -120,7 +120,8 @@
       ],
       "parity": [
         "primereact:splitter",
-        "antd:Splitter"
+        "antd:Splitter",
+        "hig:Split views"
       ]
     },
     {

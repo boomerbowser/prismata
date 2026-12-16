@@ -28,7 +28,9 @@
       "parity": [
         "mantine:Alert",
         "mui:Alert",
-        "antd:Alert"
+        "antd:Alert",
+        "hig:Alerts",
+        "fluent:MessageBar"
       ]
     },
     {
@@ -58,7 +60,9 @@
       "parity": [
         "mantine:Notifications",
         "mui:Snackbar",
-        "antd:message"
+        "antd:message",
+        "material3:Snackbar",
+        "fluent:Toast"
       ]
     },
     {
@@ -115,7 +119,10 @@
       "parity": [
         "mantine:Progress",
         "mui:LinearProgress",
-        "antd:Progress"
+        "antd:Progress",
+        "hig:Progress indicators",
+        "material3:Progress indicators",
+        "fluent:ProgressBar"
       ]
     },
     {
@@ -168,7 +175,10 @@
       "parity": [
         "mantine:Loader",
         "mui:CircularProgress",
-        "antd:Spin"
+        "antd:Spin",
+        "hig:Progress indicators",
+        "material3:Loading indicator",
+        "fluent:Spinner"
       ]
     },
     {
@@ -194,7 +204,8 @@
       "parity": [
         "mantine:Skeleton",
         "mui:Skeleton",
-        "antd:Skeleton"
+        "antd:Skeleton",
+        "fluent:Skeleton"
       ],
       "note": "A skeleton must match the real layout. One that resolves into a different shape is a worse experience than a spinner."
     },
@@ -403,7 +414,9 @@
       ],
       "parity": [
         "antd:Alert.Banner",
-        "mantine:Notification"
+        "mantine:Notification",
+        "material3:Banner",
+        "fluent:MessageBar"
       ]
     }
   ]
