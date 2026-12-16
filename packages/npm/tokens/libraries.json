@@ -1,5 +1,5 @@
 {
-  "$description": "Prismata's component libraries: one per platform in libraries/parity.json, planned or built. The canonical record of which exist, their package and where their documentation is. A library's version is not recorded here, because it is the package's own on its registry: a site that shows it resolves it from the registry when it builds. tests/core-contracts.cjs holds the platforms to parity.json's.",
+  "$description": "Prismata's component libraries: one per platform in libraries/parity.json, planned, in development or built. The canonical record of which exist, their package and where their documentation is. A library's version is not recorded here, because it is the package's own on its registry: a site that shows it resolves it from the registry when it builds. tests/core-contracts.cjs holds the platforms to parity.json's.",
   "libraries": [
     {
       "platform": "web",
@@ -47,13 +47,13 @@
     },
     {
       "platform": "rust",
-      "name": null,
+      "name": "Prismata Rust",
       "framework": "Rust",
-      "status": "planned",
+      "status": "in-development",
       "stage": null,
       "package": null,
       "registry": null,
-      "repository": null,
+      "repository": "https://github.com/boomerbowser/prismata-rust",
       "documentation": null
     }
   ]
