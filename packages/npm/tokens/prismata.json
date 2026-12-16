@@ -1,5 +1,5 @@
 {
-  "version": "3.2.2",
+  "version": "4.0.0-alpha.1",
   "name": "Prismata",
   "basis": "prismata-03-balanced; Meridian Digital design system",
   "default": {

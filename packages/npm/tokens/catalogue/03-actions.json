@@ -34,7 +34,10 @@
       "parity": [
         "mantine:Button",
         "mui:Button",
-        "antd:Button"
+        "antd:Button",
+        "hig:Buttons",
+        "material3:Common buttons",
+        "fluent:Button"
       ]
     },
     {
@@ -67,7 +70,10 @@
       "parity": [
         "mantine:ActionIcon",
         "mui:IconButton",
-        "antd:Button"
+        "antd:Button",
+        "hig:Buttons",
+        "material3:Icon buttons",
+        "fluent:Button"
       ]
     },
     {
@@ -96,7 +102,9 @@
       "parity": [
         "mantine:Button.Group",
         "mui:ButtonGroup",
-        "antd:Space.Compact"
+        "antd:Space.Compact",
+        "material3:Button groups",
+        "fluent:Toolbar"
       ]
     },
     {
@@ -125,7 +133,10 @@
       "parity": [
         "antd:Dropdown.Button",
         "mui:ButtonGroup",
-        "mantine:Menu"
+        "mantine:Menu",
+        "hig:Pull-down buttons",
+        "material3:Split button",
+        "fluent:SplitButton"
       ],
       "note": "The menu the disclosure opens is the product's child, a menu entry of its own. The split button owns the two segments and the disclosure; menu-in and menu-out are played by the menu the product renders, not by the button."
     },
@@ -154,7 +165,9 @@
       "parity": [
         "mui:Fab",
         "mantine:—",
-        "antd:FloatButton"
+        "antd:FloatButton",
+        "material3:FAB",
+        "fluent:CompoundButton"
       ]
     },
     {

@@ -154,7 +154,9 @@
       "parity": [
         "mantine:Divider",
         "mui:Divider",
-        "antd:Divider"
+        "antd:Divider",
+        "material3:Divider",
+        "fluent:Divider"
       ]
     },
     {
@@ -198,7 +200,8 @@
       "parity": [
         "mantine:ScrollArea",
         "mui:Box",
-        "antd:—"
+        "antd:—",
+        "hig:Scroll views"
       ]
     },
     {
@@ -262,7 +265,10 @@
       "product": "Which actions appear, scroll behaviour, routing",
       "parity": [
         "mui:AppBar",
-        "antd:Layout.Header"
+        "antd:Layout.Header",
+        "hig:Navigation bars",
+        "material3:Top app bar",
+        "fluent:Toolbar"
       ]
     },
     {

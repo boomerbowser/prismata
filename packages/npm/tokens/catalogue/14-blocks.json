@@ -60,7 +60,7 @@
       ],
       "material": "Haze panel on the surrounding material",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "The chart carries a table equivalent; controls are real controls.",
@@ -131,7 +131,7 @@
       ],
       "material": "Haze groups",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Each group is a labelled region; unsaved changes are announced before navigation.",
@@ -154,7 +154,7 @@
       "material": "Haze card on the Plastic foundation",
       "surface": [
         "plastic",
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Real form semantics with autocomplete tokens; failures never reveal which factor was wrong.",
@@ -176,7 +176,7 @@
       ],
       "material": "Haze content fill on the surrounding material",
       "surface": [
-        "haze"
+        "compact"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Destructive actions confirm and say what they remove.",
@@ -198,7 +198,7 @@
       ],
       "material": "Haze rows",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Live updates are announced politely and never steal focus.",
@@ -278,7 +278,7 @@
       ],
       "material": "Haze rows",
       "surface": [
-        "haze"
+        "compact"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Reorder works by keyboard; the now-playing row is aria-current.",
@@ -398,7 +398,7 @@
       ],
       "material": "Haze content fill on the surrounding material",
       "surface": [
-        "haze"
+        "compact"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "The recommended plan is stated in words, not only styled.",

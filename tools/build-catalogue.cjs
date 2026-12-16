@@ -37,7 +37,8 @@ const STYLESHEET = path.join(ROOT, 'packages/npm/assets/prismata.css');
 
 /* Libraries Prismata's parity is measured against. Named explicitly so the claim
    is checkable. */
-const BENCHMARKS = ['mantine', 'mui', 'antd'];
+/* B-11: the web libraries stay as coverage evidence, and each platform's own system is added. */
+const BENCHMARKS = ['mantine', 'mui', 'antd', 'hig', 'material3', 'fluent'];
 
 /* Platforms Prismata intends to ship libraries for. `rust` is the desktop
    library for Windows and Linux; libraries/rust/PARITY.md is its guide. */

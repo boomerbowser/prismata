@@ -60,7 +60,7 @@
       ],
       "material": "Haze panel when set apart",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Content radius; 3px leading rule",
       "semantics": "Real blockquote with cite where the source is known",
@@ -137,7 +137,8 @@
       ],
       "parity": [
         "mantine:Highlight"
-      ]
+      ],
+      "partOf": "card"
     },
     {
       "id": "number-formatter",
@@ -250,7 +251,7 @@
       ],
       "material": "Haze fill with a crisp monospace face",
       "surface": [
-        "haze"
+        "compact"
       ],
       "geometry": "Content radius; the copy control is a pill.",
       "semantics": "Focusable and scrollable by keyboard; the language is announced; the copy button says what it copied.",
