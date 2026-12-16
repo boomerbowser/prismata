@@ -3415,7 +3415,7 @@
       "rim": "1px solid var(--pr-rim)",
       "shadow": "var(--pr-shadow-float)",
       "radius": "20px",
-      "padding": "8px",
+      "padding": "calc(var(--pr-field-rim, 12px) - 1px)",
       "haze": {
         "layer": "::before",
         "inset": "var(--pr-haze-inset)",
@@ -3597,7 +3597,7 @@
           "rim": "1px solid var(--pr-rim)",
           "shadow": "var(--pr-shadow-float)",
           "radius": "20px",
-          "padding": "8px",
+          "padding": "calc(var(--pr-field-rim, 12px) - 1px)",
           "haze": {
             "layer": "::before",
             "inset": "var(--pr-haze-inset)",
@@ -3716,6 +3716,7 @@
       "tokens": [
         "--pr-control-color",
         "--pr-control-light",
+        "--pr-field-rim",
         "--pr-glass-brightness",
         "--pr-haze-feather",
         "--pr-haze-fill",
@@ -6195,7 +6196,7 @@
       "rim": "1px solid var(--pr-rim)",
       "shadow": "var(--pr-shadow-float)",
       "radius": "9px",
-      "padding": "10px 14px",
+      "padding": "10px max(14px,var(--pr-floor-small-text-edge,16px))",
       "haze": {
         "layer": "::before",
         "inset": "var(--pr-haze-inset)",
@@ -6320,6 +6321,7 @@
       "tokens": [
         "--pr-control-color",
         "--pr-control-light",
+        "--pr-floor-small-text-edge",
         "--pr-glass-brightness",
         "--pr-haze-feather",
         "--pr-haze-fill",
@@ -6347,7 +6349,7 @@
       "rim": "1px solid transparent",
       "shadow": "none",
       "radius": "6px var(--pr-radius) var(--pr-radius) var(--pr-radius)",
-      "padding": "14px 18px",
+      "padding": "14px max(18px,var(--pr-floor-text-edge,24px))",
       "haze": {
         "layer": "::before",
         "inset": "0",
@@ -6434,6 +6436,7 @@
       "missing": [],
       "tokens": [
         "--pr-edge",
+        "--pr-floor-text-edge",
         "--pr-haze-feather",
         "--pr-haze-fill",
         "--pr-radius",
@@ -6744,8 +6747,8 @@
       "saturation": "var(--pr-resin-saturation)",
       "rim": "1px solid var(--pr-rim)",
       "shadow": "var(--pr-shadow-float)",
-      "radius": "calc(26px + 9px + 1px)",
-      "padding": "9px",
+      "radius": "calc(26px + max(9px,var(--pr-floor-nest,16px)) + 1px)",
+      "padding": "max(9px,var(--pr-floor-nest,16px))",
       "haze": {
         "layer": "::after",
         "inset": "var(--pr-haze-inset)",
@@ -7006,6 +7009,7 @@
         "--pr-atmosphere-base",
         "--pr-atmosphere-image",
         "--pr-canvas",
+        "--pr-floor-nest",
         "--pr-glass-brightness",
         "--pr-haze-feather",
         "--pr-haze-fill",
@@ -7252,7 +7256,7 @@
       "rim": "1px solid transparent",
       "shadow": "none",
       "radius": "999px",
-      "padding": "10px 14px",
+      "padding": "10px max(14px, var(--pr-floor-text-edge, 24px))",
       "haze": null,
       "feather": null,
       "extras": {
@@ -7308,6 +7312,7 @@
       "diagnostics": [],
       "missing": [],
       "tokens": [
+        "--pr-floor-text-edge",
         "--pr-muted"
       ]
     },

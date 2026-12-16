@@ -116,7 +116,7 @@ export const prismataTokens = {
   "breakpoint.lg": "1150px",
   "breakpoint.xl": "1500px",
   "shape.contentRadius": "28px",
-  "range.atmosphere": "90",
+  "range.atmosphere": "100",
   "range.translucency": "35",
   "range.elevation": "125",
   "range.radius": "28",

@@ -339,6 +339,23 @@ as one light passes (R-8). The group takes its width from its container. Give ea
 its offset from the group's start edge as `--pr-shape-left` (0px for a shape at the start).
 Under reduced motion the band goes and the bone stays.
 
+## Spacing floors
+
+Elements never crowd an edge, a corner or each other (R-41, R-46). Each density has floors a component may exceed and never go under:
+
+| Floor | Comfortable | Small control | Compact | Compact small |
+|---|---|---|---|---|
+| Text from the side edges (S-1) | 24pt | 16pt | 12pt | 8pt |
+| Capitals from the top and bottom (S-2) | 16pt | 8pt | 8pt | 4pt |
+| An icon or indicator from every edge (S-3) | 16pt | 8pt | 8pt | 4pt |
+| Clear of a corner's curve (S-4) | 8pt | 8pt | 4pt | 4pt |
+| Neighbours apart (S-5) | 16pt | 8pt | 8pt | 4pt |
+| A surface inside another (S-6) | 16pt | 8pt | 8pt | 4pt |
+| Surfaces beside each other (S-7) | 16pt | 8pt | 8pt | 4pt |
+| A mark inside its well (S-8) | 4pt | 4pt | 2pt | 2pt |
+
+A small control is one under the 44pt target. A developer's settings may add room, never take it away: `prismata.css` clamps its published paddings to the `--pr-floor-*` tokens (P-47 A), and `tools/check-spacing.cjs` fails the build when a published surface is under its floor (S-13). A text field or select sits its well exactly 12pt inside its shell (4pt compact), so a single-line field is 68pt, and its value starts 24pt inside the well (R-50); pickers, files, sliders, choices and popovers keep the nest floor.
+
 ## Selection
 
 **A check mark means validated or informational. It never means "selected".** This is

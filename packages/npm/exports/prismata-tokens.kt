@@ -116,7 +116,7 @@ object PrismataToken {
     const val breakpointLg = "1150px"
     const val breakpointXl = "1500px"
     const val shapeContentRadius = "28px"
-    const val rangeAtmosphere = "90"
+    const val rangeAtmosphere = "100"
     const val rangeTranslucency = "35"
     const val rangeElevation = "125"
     const val rangeRadius = "28"
