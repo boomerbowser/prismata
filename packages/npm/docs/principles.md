@@ -52,6 +52,16 @@ Visual continuity does not require every product to look like a messenger. Prese
 - **Nothing crowds an edge** (R-41, R-46): the spacing floors are minimums a component may exceed and never go under.
 - **Motion is long and deep enough to register** (R-42, R-45), and the material moves with it (NM-2).
 
+## Responsive by design
+
+**Responsive design is one of Prismata's core tenets, as a pillar of accessible software.** Meridian set it on December 16, 2026:
+
+> responsive design should be one of Prismata's core tenants, not that it revolves around responsive design but that it considers responsive design one of the pillars of accessible software (with of course the exception of platform-only software) and integrates it in kind
+
+- Every layout Prismata describes works from a phone to a wide desktop. A design is drawn and checked at both ends before it is called done.
+- Prismata does not revolve around responsive design. The materials, the hierarchy and the states stay the same at every size; the layout adapts to them.
+- Software made only for one platform's form factor (a TV app, a watch face, a desktop-only tool) is excepted. It still respects the user's text scaling.
+
 ## Typography and reading
 
 Manrope is the shared default, bundled locally under its accompanying SIL Open Font License. System UI is an intentional alternative for platform integration. Do not fetch font services just to render the system.

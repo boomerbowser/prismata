@@ -6,6 +6,11 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+### Added
+
+- **Responsive design as a core tenet** in `principles.md`: a pillar of accessible software, with
+  platform-only software excepted (Meridian, 16 December 2026, answer 7A).
+
 ## [4.0.0-alpha.1] - 2026-12-15
 
 The first 4.0 pre-release (P-16, P-50 A), cut at the end of the realignment's stage 6 so the
