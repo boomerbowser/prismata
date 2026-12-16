@@ -23,7 +23,8 @@
       "product": "Data, scales, formatting",
       "parity": [
         "mui-x-charts:ChartContainer"
-      ]
+      ],
+      "partOf": "analytics-panel"
     },
     {
       "id": "bar-chart",
@@ -297,7 +298,8 @@
       ],
       "parity": [
         "mui-x-charts:ChartsLegend"
-      ]
+      ],
+      "partOf": "chart-surface"
     },
     {
       "id": "chart-tooltip",

@@ -16,7 +16,7 @@
       ],
       "material": "Haze surface with the semantic ink pair on the symbol well",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Content radius; 12px minimum from content to the feathered edge",
       "semantics": "role=alert only for genuinely urgent, interrupting content; otherwise a plain region",
@@ -232,7 +232,7 @@
       ],
       "material": "Haze panel",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Content radius; centred within its region",
       "semantics": "Real text; never an illustration alone. No-results and truly-empty are different states and read differently.",
@@ -261,7 +261,7 @@
       ],
       "material": "Haze panel with the semantic ink pair on the symbol",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Content radius",
       "semantics": "The outcome is stated in the heading; symbol and colour reinforce it",
@@ -390,7 +390,7 @@
       ],
       "material": "Haze fill with a status accent",
       "surface": [
-        "haze"
+        "compact"
       ],
       "geometry": "Full-bleed within its region; the dismiss control is a 44px pill.",
       "semantics": "role=\"status\" for information, role=\"alert\" for urgency. Dismissal returns focus sensibly.",

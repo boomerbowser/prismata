@@ -107,7 +107,7 @@
       ],
       "material": "Thumbnails are Haze; the viewer sits on the product's overlay",
       "surface": [
-        "haze",
+        "compact",
         "overlay"
       ],
       "geometry": "Thumbnails keep the content radius; the viewer is full-bleed within the scrim.",

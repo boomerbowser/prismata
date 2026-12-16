@@ -815,7 +815,7 @@
       ],
       "material": "Haze surface with a dashed edge at rest, primary-soft while accepting",
       "surface": [
-        "haze"
+        "compact"
       ],
       "geometry": "Content radius; minimum 120px height",
       "semantics": "Must have a keyboard-reachable file action; drag and drop is never the only route",
@@ -866,7 +866,7 @@
       ],
       "material": "Optional Haze panel for visually grouped sections",
       "surface": [
-        "haze"
+        "frost-haze"
       ],
       "geometry": "Content radius when a surface is used",
       "semantics": "Native fieldset and legend; disabling the set disables its controls",
@@ -1510,7 +1510,7 @@
       ],
       "material": "Haze fill with a dashed rim",
       "surface": [
-        "haze"
+        "compact"
       ],
       "geometry": "Content radius; the whole zone is a 44px-plus target.",
       "semantics": "Dragging is never the only route: the zone is also a button, and paste works. Rejections say why.",
