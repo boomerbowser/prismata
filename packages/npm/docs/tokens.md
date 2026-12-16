@@ -849,7 +849,7 @@ What a value means: the surface a card sits on, the duration a control settles o
 
 | Token | Type | Value | Meaning |
 | --- | --- | --- | --- |
-| `semantic.range.atmosphere` | number | `90` | Default 90; valid range 15-90 |
+| `semantic.range.atmosphere` | number | `100` | Default 100; valid range 15-100 (R-52 3A; 3.x read 15-90, a level x 0.9) |
 | `semantic.range.translucency` | number | `35` | Default 35; valid range 35-85 |
 | `semantic.range.elevation` | number | `125` | Default 125; valid range 60-150 |
 | `semantic.range.radius` | number | `28` | Default 28; valid range 14-28 |
