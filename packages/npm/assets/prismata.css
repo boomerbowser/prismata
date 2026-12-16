@@ -54,7 +54,7 @@
    which can match inside a chip, and the chip's own rim comes from
    --pr-rim. It is kept because the preview carries it and a consumer may
    nest something that reads it. It changes nothing the library renders. */--pr-outline:var(--status-ink)}.pr-status[data-status=success]{--status-surface:var(--pr-success-surface);--status-ink:var(--pr-success-ink)}.pr-status[data-status=attention]{--status-surface:var(--pr-attention-surface);--status-ink:var(--pr-attention-ink)}.pr-status[data-status=danger]{--status-surface:var(--pr-danger-surface);--status-ink:var(--pr-danger-ink)}.pr-status[data-status=info]{--status-surface:var(--pr-info-surface);--status-ink:var(--pr-info-ink)}
-.pr-bubble{background:var(--pr-surface);color:var(--pr-text);border:1px solid var(--pr-edge);border-radius:6px var(--pr-radius) var(--pr-radius) var(--pr-radius);box-shadow:var(--pr-shadow-content);padding:14px 18px;line-height:1.5;font-size:16px}.pr-bubble.own{border-radius:var(--pr-radius) 6px var(--pr-radius) var(--pr-radius);background:var(--pr-primary-soft);color:var(--pr-on-primary-soft)}[dir=rtl] .pr-bubble{border-radius:var(--pr-radius) 6px var(--pr-radius) var(--pr-radius)}[dir=rtl] .pr-bubble.own{border-radius:6px var(--pr-radius) var(--pr-radius) var(--pr-radius)}
+.pr-bubble{background:var(--pr-surface);color:var(--pr-text);border:1px solid var(--pr-edge);border-radius:6px var(--pr-radius) var(--pr-radius) var(--pr-radius);box-shadow:var(--pr-shadow-content);padding:14px max(18px,var(--pr-floor-text-edge,24px));line-height:1.5;font-size:16px}.pr-bubble.own{border-radius:var(--pr-radius) 6px var(--pr-radius) var(--pr-radius);background:var(--pr-primary-soft);color:var(--pr-on-primary-soft)}[dir=rtl] .pr-bubble{border-radius:var(--pr-radius) 6px var(--pr-radius) var(--pr-radius)}[dir=rtl] .pr-bubble.own{border-radius:6px var(--pr-radius) var(--pr-radius) var(--pr-radius)}
 .pr-dock{display:flex;align-items:center;gap:4px;padding:8px;max-width:100%}.pr-dock-inner{display:flex;gap:3px;align-items:center;border-radius:999px;background:var(--pr-label-fill);padding:3px;width:100%}.pr-dock button{min-height:44px;border:0;background:none;padding:10px 17px;border-radius:999px;font-weight:700;white-space:nowrap;color:var(--pr-text)}/* A selected dock label has no underline. Selection is carried by label
    weight alone, and the component layer sets text-decoration:none. */
 .pr-dock button[aria-pressed=true]{background:var(--pr-primary);color:var(--pr-on-primary);box-shadow:0 2px 5px #0002}.pr-dock button:hover:not([aria-pressed=true]){background:var(--pr-surface)}
@@ -428,8 +428,14 @@ dialog.pr-dialog{position:fixed}
     align-items: center;
     min-width: 0;
     border-radius: 20px;
-    padding: 8px;
+    /* R-50: the well sits the field rim (12pt comfortable, 4pt compact) inside the shell's outer
+       edge, so a single-line field is 68pt as Sketch draws it; the rim is measured from outside
+       the 1px boundary. */
+    padding: calc(var(--pr-field-rim, 12px) - 1px);
     vertical-align: middle;
+}
+.pr-field-shell::before {
+    inset: calc(var(--pr-field-rim, 12px) - 1px);
 }
 .pr-field-shell:has(.pr-input) {
     width: 100%;
@@ -438,6 +444,8 @@ dialog.pr-dialog{position:fixed}
     position: relative;
     background: transparent;
     border: 0;
+    /* S-1: the value starts the text-edge floor inside its well. */
+    padding-inline: var(--pr-floor-text-edge, 24px);
     /* 9A: the part that takes input is a dipped well at rest. The Haze under it
        is the shell's pad; the well's inner layers are the dipped recipe's. */
     box-shadow: var(--pr-shadow-dipped);
@@ -476,7 +484,7 @@ dialog.pr-dialog{position:fixed}
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 10px 14px;
+    padding: 10px max(14px, var(--pr-floor-text-edge, 24px));
     border-radius: 99px;
     font-size: 13px;
     font-weight: 700;
@@ -485,7 +493,7 @@ nav a.pr-control {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 10px 14px;
+    padding: 10px max(14px, var(--pr-floor-text-edge, 24px));
     border-radius: 99px;
     min-height: 44px;
     text-decoration: none;
@@ -1702,7 +1710,8 @@ input[type=range]::-moz-range-thumb {
     background:linear-gradient(to left,var(--pr-primary) 0 var(--pr-range-progress),var(--pr-primary-soft) var(--pr-range-progress) 100%)
 }
 .pr-status {
-    padding:10px 14px;
+    /* S-1 for a small control (under 44pt): its text the small text-edge floor from the sides (P-47 A). */
+    padding:10px max(14px,var(--pr-floor-small-text-edge,16px));
     min-height:36px
 }
 input[type=file]::file-selector-button {
@@ -1728,8 +1737,9 @@ input[type=file]::file-selector-button {
        still a full pill; a vertical dock (a column of tabs) keeps corners
        that follow its first and last pill instead of turning into a capsule
        whose ends the selected pill pokes out of (2.10.1). */
-    border-radius:calc(26px + 9px + 1px);
-    padding:9px;
+    border-radius:calc(26px + max(9px,var(--pr-floor-nest,16px)) + 1px);
+    /* S-6: the destinations sit the nest floor inside the plane (Sketch, stripCell; P-47 A). */
+    padding:max(9px,var(--pr-floor-nest,16px));
     gap:4px;
     box-shadow:var(--pr-shadow-float)
 }
@@ -2162,7 +2172,7 @@ span.pr-status>span {
     justify-content: flex-start;
     gap: 10px;
     min-height: 44px;
-    padding: 10px 14px;
+    padding: 10px max(14px, var(--pr-floor-text-edge, 24px));
     border: 1px solid transparent;
     border-radius: 999px;
     background: transparent;
