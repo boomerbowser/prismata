@@ -51,6 +51,14 @@ spacing remain to come.
   1,012 catalogue states, the neutral recipes and the resolved layers for every palette and mode
   (P-38 A); and `STATE_FAMILIES` and `stateFamilyFor` in `@prismata/core/core/state` (P-40 A).
 - **`pressed`** for `button-group`, `copy-button`, `rating` and `file-input` (R-48 19A).
+- **Spacing floors and the field rim** (Stage 5; R-41, R-46, R-50, P-47 A): the floors per density
+  and small controls' values as data and as `--pr-floor-*` tokens, published paddings clamped to
+  them, `tools/check-spacing.cjs` failing the build under a floor (S-13), and a 12pt field rim
+  (4pt compact) for the 22 text fields and selects and the three commerce fields.
+- **Colour atmosphere 15 to 100** (Stage 5; R-52, R-54, P-46 A): every level drawn exactly as the
+  baseline's formula (backdrop alpha, light and shade chroma kept at max(t, 0.5), fixed roles
+  unchanged), checked against `baseline/tools/atmosphere.mjs`; a plain-CSS scope where relative
+  colour is supported.
 - **Motion as the baseline rules it** (Stage 4; R-42, R-45, MD-43, MA-1, NM-2, R-7, 19A): 67 recipes
   from the record (`tools/sync-motion.cjs` keeps them so), each twice as long and deep, eleven
   redrawn to keep their volume and seven added (`release`, `hover-out`, `raise-complete`,
@@ -61,6 +69,9 @@ spacing remain to come.
   (`motion.timingRules`) and enforced (P-45 A).
 
 ### Changed
+
+- **Atmosphere's scale is 15 to 100, default 100** (R-52, P-48 A); 3.x's 15 to 90 read a level as
+  0.9 of it, so 100 is 3.x's default look.
 
 - **The small timing tokens are twice as long** (R-42): press 240ms, state 426.67ms, spatial
   586.67ms, exit 320ms. Compositions, loops, the modal departure and the travel distances keep

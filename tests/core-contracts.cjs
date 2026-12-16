@@ -1118,7 +1118,9 @@ check('a dock is concentric with its pills, so a vertical one is not a capsule',
   const radii = blocks.map((body) => /border-radius\s*:\s*([^;]+)/.exec(body)?.[1]?.trim()).filter(Boolean);
   assert.ok(radii.length > 0, 'the dock declares a radius');
   for (const radius of radii) assert.doesNotMatch(radius, /999px/, `dock radius ${radius} is a capsule`);
-  assert.ok(radii.includes('calc(26px + 9px + 1px)'), 'the dock radius follows its pills, padding and border');
+  /* Stage 5 (S-6, P-47 A): the padding is the nest floor at least, and the radius follows it. */
+  assert.ok(radii.includes('calc(26px + max(9px,var(--pr-floor-nest,16px)) + 1px)'), 'the dock radius follows its pills, padding and border');
+  assert.ok(blocks.some((body) => /padding\s*:\s*max\(9px,var\(--pr-floor-nest,16px\)\)/.test(body)), 'and its padding is the same');
 });
 
 check('every focus ring waits for keyboard modality, and the modality is read from the right keys', () => {
@@ -1211,7 +1213,8 @@ check('a navigation entry marks its current location with a flat dot inside its 
   const start = Number(/inset-inline-start:\s*(\d+)px/.exec(dot)?.[1]);
   const size = Number(/width:\s*(\d+)px/.exec(dot)?.[1]);
   const rest = block(':is(button, a, [role=link], .pr-nav-item).pr-nav-item');
-  const padding = Number(/padding:\s*\d+px\s+(\d+)px/.exec(rest)?.[1]);
+  /* The inline padding is a floor clamp since Stage 5 (S-1): its least value is the first. */
+  const padding = Number(/padding:\s*\d+px\s+(?:max\(\s*)?(\d+)px/.exec(rest)?.[1]);
   assert.ok(start + size < padding, `the dot ends at ${start + size}px and the label starts at ${padding}px`);
   for (const selection of ['[aria-selected', '[aria-pressed']) {
     assert.ok(!selector.includes(selection), `the dot is keyed on ${selection}, which is selection`);

@@ -2,7 +2,11 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans or subagent-driven-development. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status: proposed 15 December 2026 (awaiting Meridian's approval & answers to P-46 to P-48).**
+**Status: open questions answered 15 December 2026 (`P-46 A`, `P-47 A`, `P-48 A`); built under the brief's go-ahead to proceed once Stage 4 merged and these were answered.**
+
+> 1A, 2A, 3A, 4A
+
+— Meridian, 15 December 2026, answering: 1 (merge PR #34 once its check passes: A), 2 (`P-46`), 3 (`P-47`), 4 (`P-48`).
 
 **Goal:** `@prismata/core` on `next` enforces the **8 spacing floors (`S-1`–`S-8`) and 5 rules (`S-9`–`S-13`)** across `comfortable` and `compact` densities plus small controls `< 44pt` (`R-41`, `R-46`), applies the **12pt comfortable / 4pt compact field rim (`R-50`)** across the 22 Text fields & Selects + 3 commerce fields while keeping 16pt on Files/Sliders/Pickers/Choices/Popovers, and moves **Colour Atmosphere `15–100` (default `100`, replacing core `90`)** with OKLab/OKLCH half-chroma clamping into tokens, `prismata.js`, `prismata.css`, and build checks (`R-52`, `R-54`).
 

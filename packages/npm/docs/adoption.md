@@ -208,6 +208,12 @@ Render the field shells in your component framework: a bare `<input>` cannot car
 
 Five components, the interaction surface and a further 75 rules moved from it into `assets/prismata.css`. The site keeps what is its own: its switches, its segmented controls and its colour swatches. What remains of `controls.css` is not exportable. It styles bare elements, and exporting it made a 32px chip render 50px tall in Prismata React (D-9). `tools/verify-package.cjs` fails a tarball that contains it.
 
+## Upgrading to the 4.0 spacing and atmosphere
+
+- **Atmosphere runs 15 to 100, default 100** (R-52, P-48 A). A stored 3.x value of 90 meant what 100 means now; a stored value above 15 reads as the same number on the new scale, so a product that kept 90 sees a slightly lighter atmosphere (90 of 100) and should store 100. Below 100 the palette's light and shades lose chroma and keep their lightness; the fixed roles never change.
+- **Spacing floors** (R-41, R-46): the bubble, navigation entries and links, tags and status take the text-edge floor from their sides, the dock the nest floor around its destinations, and fields the 12pt rim with a 68pt single-line height (R-50). A product that set its own smaller padding on these is clamped up to the floor.
+- **New tokens**: `--pr-floor-*` and `--pr-floor-small-*` for the density, `--pr-field-rim`, `--pr-atmosphere-level`, `--pr-atmosphere-hue` and the `--pr-*-base` colours; `floors` and `atmosphere` in `prismata.json`.
+
 ## Upgrading to the 4.0 states
 
 - **Selected buttons are no longer filled with the primary.** A button or control with

@@ -14,7 +14,7 @@ Use these settings as Prismata’s recommended starting point across products:
 
 | Setting | Recommended default | Valid range |
 |---|---|---|
-| Color atmosphere | 90% | 15% to 90% |
+| Color atmosphere | 100% | 15% to 100% |
 | Frost base tint | 35% | 35% to 85% |
 | Elevation | 125% | 60% to 150% |
 | Corner radius | 28px | 14px to 28px |

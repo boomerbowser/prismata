@@ -116,7 +116,7 @@ public enum PrismataToken {
     public static let breakpointLg = "1150px"
     public static let breakpointXl = "1500px"
     public static let shapeContentRadius = "28px"
-    public static let rangeAtmosphere = "90"
+    public static let rangeAtmosphere = "100"
     public static let rangeTranslucency = "35"
     public static let rangeElevation = "125"
     public static let rangeRadius = "28"
