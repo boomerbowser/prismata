@@ -1,6 +1,7 @@
 # Design: Prismata's component model
 
-**Status: design, waiting for Meridian's approval. No plan is written and nothing is built yet.**
+**Status: approved 16 December 2026 ("All recommended": 1A to 6A). The plan is
+`proposals/2026-12-16-component-model-plan.md`.**
 The decisions it rests on are Meridian's, recorded in
 `baseline/questions/2026-12-16-component-implementation.md` and
 `sites/design-system/design/REVIEW.md` (16 December 2026):
@@ -25,7 +26,8 @@ Counted from the record (`baseline/record/seed.json`, 284 components) and core's
 10 components have a class of their own in `prismata.css` (button, group, dock, table, indicator,
 progress, skeleton, dialog, prose, drag-handle). 175 more are drawn only through a shared surface
 class such as `.pr-field-shell` or `.pr-frost`, which draws the material but not the component's
-parts. 103 name no surface. Nowhere in core is a component's structure written down. It exists
+parts. The other 99 name no surface and have no class (the record lists 103 with no surface;
+four of them, group, progress, skeleton and prose, are among the ten). Nowhere in core is a component's structure written down. It exists
 in one place: the Sketch builder's drawing code (`baseline/PrismataBaseline.sketchplugin`, 515
 functions). One field drawer covers 20 fields; most other components have a drawer of their own.
 A library that wants to know how a switch is built has to read that code or the drawings.
