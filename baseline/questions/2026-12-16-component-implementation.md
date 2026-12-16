@@ -57,3 +57,17 @@ CSS written as data. The web would become the shape every platform copies.
   planned, then built one category at a time with a PR per category.
 - 3B: the site PR waits until core implements all 284; the site is updated to render the model.
 - How the site (Vue) renders the model is groundwork for Prismata Vue, under Prismata Web.
+
+## Answer, 16 December 2026 (to the six questions in the component model design)
+
+> All recommended
+
+- 1A: the model lives in the record; the builder is refactored to draw from it, and all ten
+  documents are rebuilt and compared value for value.
+- 2A: shared patterns are written once and named by the components that use them.
+- 3A: each component carries a neutral role; each platform's register maps it.
+- 4A: core publishes one file per category, its size measured.
+- 5A: a category is done when its model is published, its checks pass, and the site's Vue code
+  shows live web specimens of it.
+- 6A: no new Sketch boards.
+- The design is approved. The plan comes next and waits for approval.
