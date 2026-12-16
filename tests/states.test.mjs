@@ -20,7 +20,10 @@ const flat = () => json('packages/npm/tokens/prismata.json');
 test('control.states carries hover, pressed and loading as the seed draws them', () => {
   const { states } = values.control;
   for (const name of ['hover', 'pressed', 'loading']) {
-    assert.deepEqual(states[name], seed.control.states[name], name);
+    /* R-7: the record also states each loading track's confirmed milliseconds
+       (Stage 4), which the seed names only by token; nothing else differs. */
+    const withoutMs = (x) => JSON.parse(JSON.stringify(x, (k, v) => (k === 'ms' ? undefined : v)));
+    assert.deepEqual(withoutMs(states[name]), seed.control.states[name], name);
     assert.ok(states[name].elevation.add.light.length && states[name].elevation.add.dark.length, name);
   }
   assert.equal(states.hover.translateY, -1);
@@ -425,7 +428,9 @@ const LOADING = values.control.states.loading;
 const trackOf = (list, part) => LOADING.transitions[list].tracks.find((t) => t.part === part);
 const tokenOf = { spatial: '--pr-spatial', state: '--pr-state', press: '--pr-press', exit: '--pr-exit' };
 const delayOf = (way, t) => `var(--pr-loading-${way}-${t.part}-delay,${t.delay}ms)`;
-const listItem = (property, t, way) => `${property} var(${tokenOf[t.duration]}) var(--pr-ease-${t.easing}) ${delayOf(way, t)}`;
+/* Each track's length is its own token, R-7's milliseconds, since Stage 4 doubled the small tokens. */
+const durationOf = (way, t) => `var(--pr-loading-${way}-${t.part}-duration,${t.ms}ms)`;
+const listItem = (property, t, way) => `${property} ${durationOf(way, t)} var(--pr-ease-${t.easing}) ${delayOf(way, t)}`;
 const busy = /\.pr-button\[aria-busy=true\]/;
 
 test('held: a busy button keeps the float, takes the shallow dip and half light, and does not read as disabled', () => {
@@ -472,7 +477,7 @@ test('three tracks: width, shape and ring each take the record\'s delay, duratio
   assert.ok(has(enter, listItem('box-shadow', trackOf('enter', 'shape'), 'enter')), 'enter shape');
   assert.ok(has(exit, listItem('grid-template-columns', trackOf('exit', 'width'), 'exit')), 'exit width');
   assert.ok(has(exit, listItem('box-shadow', trackOf('exit', 'shape'), 'exit')), 'exit shape');
-  const ring = (track, way) => `opacity var(${tokenOf[track.duration]}) var(--pr-ease-${track.easing}) ${delayOf(way, track)}`;
+  const ring = (track, way) => `opacity ${durationOf(way, track)} var(--pr-ease-${track.easing}) ${delayOf(way, track)}`;
   assert.ok(ruleWith(rules, /^\.pr-loading-ring$/, ring(trackOf('exit', 'ring'), 'exit').replace(/\s+/g, '')), 'exit ring on the ring at rest');
   assert.ok(ruleWith(rules, /\.pr-button\[aria-busy=true\] > \.pr-loading-ring$/, 'opacity:1', ring(trackOf('enter', 'ring'), 'enter').replace(/\s+/g, '')), 'enter ring on the busy ring');
 });

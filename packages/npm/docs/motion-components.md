@@ -2,7 +2,7 @@
 
 [Open the live component studies](../motion.html#component-motion) · [Search all recipes](../motion.html#recipe-library) · [Run browser contracts](../motion-contracts.html)
 
-Prismata ships 60 executable component recipes in nine families, the material signatures, overlay withdrawal, a modal dismissal, a measured-layout helper, and the travelling selection pill, which plays `selection-travel` between measured segments. Three of the recipes are continuous indicators of pending work. This is the animation foundation for future component libraries. The demonstration includes real local component behavior, but is not an audited production React, Rust or native component library. No remote operation is represented as implemented.
+Prismata ships 69 executable component recipes in nine families, the material signatures, overlay withdrawal, a modal dismissal, a measured-layout helper, and the travelling selection pill, which plays `selection-travel` between measured segments. Three of the recipes are continuous indicators of pending work. This is the animation foundation for future component libraries. The demonstration includes real local component behavior, but is not an audited production React, Rust or native component library. No remote operation is represented as implemented.
 
 ## Engine responsibilities
 
@@ -81,66 +81,75 @@ Base times below are at 1×; the preview resolves the saved speed at playback. E
 
 | ID | Material / behavior | Engine | Base duration | Intended use |
 |---|---|---|---|---|
-| `press` | resin / pressure | Motion | 320ms | Buttons, icon buttons and segmented controls. Disabled controls never animate. |
-| `hover` | resin / caustic | Motion | 700ms | Fine-pointer affordance only; keyboard focus is immediate. |
-| `selection` | resin / meniscus | Motion | 420ms | Selected chips, radios, toggles and navigation; set selected semantics first. |
-| `selection-travel` | resin / meniscus | Motion | 460ms | The one .pr-indicator.pill behind the selected segment of tabs, a segmented control, the dock, bottom navigation or a toggle button group, moving to the new segment when the choice changes. Set the selected semantics first; selection stays label weight, so the pill is never the only sign of it. Critically damped: a pill that overshoots stands for a moment on a segment nobody chose. |
-| `switch-on` | resin / coalesce | Motion | 460ms | Animate the thumb after its checked state is applied. |
-| `switch-off` | resin / coalesce | Motion | 460ms | Animate the thumb after its unchecked state is applied. |
-| `check` | resin / iris | Motion | 340ms | Checkbox and radio indicators; retain a visible non-color state. |
-| `slider-step` | stone / feather | Motion | 400ms | Range outputs, steppers and scrubber labels; value updates immediately. |
-| `icon-turn` | resin / torsion | Motion | 440ms | Disclosure chevrons; parent expanded state is authoritative. |
-| `copy-confirm` | resin / coalesce | Motion | 540ms | Only after clipboard write succeeds; retain textual confirmation. |
-| `field-focus` | resin / caustic | Motion | 600ms | Supplementary focus response; never animate or delay the actual focus ring. |
-| `field-invalid` | resin / tension | GSAP | 480ms | Single low-amplitude cue with persistent error text; never repeated shaking. |
-| `field-valid` | resin / meniscus | Motion | 550ms | After real local validation; never imply a remote operation succeeded. |
-| `hint-in` | resin / coalesce | Motion | 500ms | Inline help, character guidance and validation details. |
-| `hint-out` | resin / meniscus | Motion | 500ms | Hide the help only after completion; do not remove focused content. |
-| `tab-in` | frost / refraction | Motion | 650ms | Selected tab panels; apply aria-selected and hidden state synchronously. |
-| `page-in` | plastic / inertia | Motion | 1050ms | New local view after routing is committed; preserve focus and history. |
-| `page-out` | plastic / inertia | Motion | 760ms | Departing view only; never postpone route authorization or loading. |
-| `view-push-in` | plastic / inertia | GSAP | 700ms | A view pushed onto a stack. It arrives from the inline-end edge, along the reading direction, so the movement says the stack went forward. Mirror it for a pop, and again for right-to-left. |
-| `view-push-out` | plastic / inertia | GSAP | 700ms | The view a push covered. It travels a fraction of the incoming view's distance and stays behind it, so the two read as one stack rather than two independent slides; it is still there, which is what makes the back gesture legible. |
-| `breadcrumb` | resin / coalesce | Motion | 500ms | New breadcrumb item; current-page semantics stay explicit. |
-| `drawer-in` | frost / refraction | GSAP | 1000ms | Side sheets and inspector panels; establish modality first. |
-| `drawer-out` | frost / refraction | GSAP | 650ms | Keep modal focus contained until dismissal completes. |
-| `menu-in` | resin / coalesce | Motion | 620ms | Dropdowns, selects and command menus; keyboard behavior belongs to the component. |
-| `menu-out` | resin / meniscus | Motion | 380ms | Close menus and restore trigger focus when appropriate. |
-| `tooltip-in` | resin / meniscus | Motion | 420ms | Noninteractive descriptions on focus or hover; Escape dismisses. |
-| `tooltip-out` | resin / meniscus | Motion | 420ms | Pointer and focus must both leave before hiding. |
-| `popover-in` | resin / coalesce | Motion | 620ms | Nonmodal details with outside-click, Escape and focus handling. |
-| `popover-out` | resin / meniscus | Motion | 380ms | Dismiss nonmodal details without trapping focus. |
-| `accordion-in` | haze / feather | Motion | 650ms | Animate visible content after expanding; no scripted height measurement needed. |
-| `accordion-out` | haze / feather | Motion | 650ms | Hide content after completion; return focus first if a child has focus. |
-| `list-in` | haze / feather | Motion | 650ms | Real added messages, table rows, cards and collection items. |
-| `list-out` | haze / feather | Motion | 440ms | Remove after completion; announce the actual change and keep focus valid. |
-| `reorder` | plastic / inertia | GSAP | 500ms | Supplement DOM reordering; use layout() for measured bounded displacement. |
-| `highlight` | haze / feather | Motion | 500ms | A brief update cue paired with actual content or announcement. |
-| `message-in` | haze / feather | Motion | 650ms | Only on a new message; do not replay on virtualized history or steal scroll. |
-| `toast-in` | resin / coalesce | Motion | 650ms | Live status text with a persistent dismiss button. |
-| `toast-out` | resin / meniscus | Motion | 440ms | No timer required; manual dismissal preserves reading time. |
-| `success` | stone / feather | GSAP | 600ms | Use after a successful operation with text and a recognizable mark. |
-| `attention` | stone / feather | Motion | 500ms | Single finite cue for important text; never flash or loop. |
-| `progress-change` | stone / feather | Motion | 500ms | Actual progress is set first; this animation does not fabricate completion. |
-| `skeleton-resolve` | haze / feather | Motion | 650ms | Replace a skeleton only when real data arrives; no endless shimmer. |
-| `empty-in` | resin / coalesce | Motion | 500ms | Shown only when the collection is actually empty. |
-| `media-in` | frost / refraction | Motion | 900ms | After an image decodes or media becomes ready; reserve layout space. |
-| `caption-in` | resin / coalesce | Motion | 500ms | Optional descriptive caption; text remains accessible in reduced motion. |
-| `carousel-next` | frost / refraction | GSAP | 920ms | Explicit next/previous navigation; never autoplay. |
-| `carousel-previous` | frost / refraction | GSAP | 920ms | Maintain item count and keyboard navigation. |
-| `drag-pickup` | resin / tension | Motion | 500ms | Visual lift for a selected movable item; keyboard alternative required. |
-| `drag-settle` | resin / coalesce | GSAP | 640ms | After a valid local move, with undo where data changes. |
-| `resize-settle` | frost / refraction | Motion | 600ms | After measured layout size changes; never animate focus or hide handles. |
+| `press` | resin / pressure | Motion | 640ms | Buttons, icon buttons and segmented controls. Disabled controls never animate. |
+| `hover` | resin / caustic | Motion | 1400ms | Fine-pointer affordance only; keyboard focus is immediate. |
+| `selection` | resin / meniscus | Motion | 840ms | Selected chips, radios, toggles and navigation; set selected semantics first. |
+| `selection-travel` | resin / meniscus | Motion | 920ms | The one .pr-indicator.pill behind the selected segment of tabs, a segmented control, the dock, bottom navigation or a toggle button group, moving to the new segment when the choice changes. Set the selected semantics first; selection stays label weight, so the pill is never the only sign of it. Critically damped: a pill that overshoots stands for a moment on a segment nobody chose. |
+| `switch-on` | resin / coalesce | Motion | 920ms | Animate the thumb after its checked state is applied. |
+| `switch-off` | resin / coalesce | Motion | 920ms | Animate the thumb after its unchecked state is applied. |
+| `check` | resin / iris | Motion | 680ms | Checkbox and radio indicators; retain a visible non-color state. |
+| `slider-step` | stone / feather | Motion | 800ms | Range outputs, steppers and scrubber labels; value updates immediately. |
+| `icon-turn` | resin / torsion | Motion | 880ms | Disclosure chevrons; parent expanded state is authoritative. |
+| `copy-confirm` | resin / coalesce | Motion | 1080ms | Only after clipboard write succeeds; retain textual confirmation. |
+| `field-focus` | resin / caustic | Motion | 1200ms | Supplementary focus response; never animate or delay the actual focus ring. |
+| `field-invalid` | resin / tension | GSAP | 960ms | Single low-amplitude cue with persistent error text; never repeated shaking. |
+| `field-valid` | resin / meniscus | Motion | 1100ms | After real local validation; never imply a remote operation succeeded. |
+| `hint-in` | resin / coalesce | Motion | 1000ms | Inline help, character guidance and validation details. |
+| `hint-out` | resin / meniscus | Motion | 1000ms | Hide the help only after completion; do not remove focused content. |
+| `tab-in` | frost / refraction | Motion | 1300ms | Selected tab panels; apply aria-selected and hidden state synchronously. |
+| `page-in` | plastic / inertia | Motion | 2100ms | New local view after routing is committed; preserve focus and history. |
+| `page-out` | plastic / inertia | Motion | 1520ms | Departing view only; never postpone route authorization or loading. |
+| `view-push-in` | plastic / inertia | GSAP | 1400ms | A view pushed onto a stack. It arrives from the inline-end edge, along the reading direction, so the movement says the stack went forward. Mirror it for a pop, and again for right-to-left. |
+| `view-push-out` | plastic / inertia | GSAP | 1400ms | The view a push covered. It travels a fraction of the incoming view's distance and stays behind it, so the two read as one stack rather than two independent slides; it is still there, which is what makes the back gesture legible. |
+| `breadcrumb` | resin / coalesce | Motion | 1000ms | New breadcrumb item; current-page semantics stay explicit. |
+| `drawer-in` | frost / refraction | GSAP | 2000ms | Side sheets and inspector panels; establish modality first. |
+| `drawer-out` | frost / refraction | GSAP | 1334ms | Keep modal focus contained until dismissal completes. |
+| `menu-in` | frost / coalesce | Motion | 1240ms | Dropdowns, selects and command menus; keyboard behavior belongs to the component. |
+| `menu-out` | frost / meniscus | Motion | 827ms | Close menus and restore trigger focus when appropriate. |
+| `tooltip-in` | frost / meniscus | Motion | 840ms | Noninteractive descriptions on focus or hover; Escape dismisses. |
+| `tooltip-out` | frost / meniscus | Motion | 840ms | Pointer and focus must both leave before hiding. |
+| `popover-in` | frost / coalesce | Motion | 1240ms | Nonmodal details with outside-click, Escape and focus handling. |
+| `popover-out` | frost / meniscus | Motion | 827ms | Dismiss nonmodal details without trapping focus. |
+| `accordion-in` | haze / feather | Motion | 1300ms | Animate visible content after expanding; no scripted height measurement needed. |
+| `accordion-out` | haze / feather | Motion | 1300ms | Hide content after completion; return focus first if a child has focus. |
+| `list-in` | haze / feather | Motion | 1300ms | Real added messages, table rows, cards and collection items. |
+| `list-out` | haze / feather | Motion | 880ms | Remove after completion; announce the actual change and keep focus valid. |
+| `reorder` | plastic / inertia | GSAP | 1000ms | Supplement DOM reordering; use layout() for measured bounded displacement. |
+| `highlight` | haze / feather | Motion | 1000ms | A brief update cue paired with actual content or announcement. |
+| `message-in` | haze / feather | Motion | 1300ms | Only on a new message; do not replay on virtualized history or steal scroll. |
+| `toast-in` | frost / coalesce | Motion | 1300ms | Live status text with a persistent dismiss button. |
+| `toast-out` | frost / meniscus | Motion | 880ms | No timer required; manual dismissal preserves reading time. |
+| `success` | stone / feather | GSAP | 1200ms | Use after a successful operation with text and a recognizable mark. |
+| `attention` | stone / feather | Motion | 1000ms | Single finite cue for important text; never flash or loop. |
+| `progress-change` | stone / feather | Motion | 1000ms | Actual progress is set first; this animation does not fabricate completion. |
+| `skeleton-resolve` | haze / feather | Motion | 1300ms | Replace a skeleton only when real data arrives; no endless shimmer. |
+| `empty-in` | resin / coalesce | Motion | 1000ms | Shown only when the collection is actually empty. |
+| `media-in` | frost / refraction | Motion | 1800ms | After an image decodes or media becomes ready; reserve layout space. |
+| `caption-in` | resin / coalesce | Motion | 1000ms | Optional descriptive caption; text remains accessible in reduced motion. |
+| `carousel-next` | frost / refraction | GSAP | 1840ms | Explicit next/previous navigation; never autoplay. |
+| `carousel-previous` | frost / refraction | GSAP | 1840ms | Maintain item count and keyboard navigation. |
+| `drag-pickup` | resin / tension | Motion | 1000ms | Visual lift for a selected movable item; keyboard alternative required. |
+| `drag-settle` | resin / coalesce | GSAP | 1280ms | After a valid local move, with undo where data changes. |
+| `resize-settle` | frost / refraction | Motion | 1200ms | After measured layout size changes; never animate focus or hide handles. |
 | `resin-confluence` | resin / coalesce | GSAP | 1600ms | Explicit material choreography for a large specimen; replay is a visual study, not an application action. |
 | `frost-unfold` | frost / refraction | GSAP | 1900ms | Explicit material choreography for a large specimen; replay is a visual study, not an application action. |
 | `plastic-settle` | plastic / inertia | GSAP | 1700ms | Explicit material choreography for a large specimen; replay is a visual study, not an application action. |
 | `haze-tide` | haze / feather | GSAP | 1800ms | Explicit material choreography for a large specimen; replay is a visual study, not an application action. |
 | `stone-contour` | stone / feather | GSAP | 1300ms | Explicit material choreography for a large specimen; replay is a visual study, not an application action. |
-| `check-off` | plastic / iris | Motion | 300ms | Checkbox and radio indicators returning to unchecked. Paired with `check`; the iris closes toward the same point it opened from. |
+| `check-off` | plastic / iris | Motion | 600ms | Checkbox and radio indicators returning to unchecked. Paired with `check`; the iris closes toward the same point it opened from. |
 | `activity-turn` | stone / feather | Motion | 1200ms per cycle, while pending | A loader, or an indeterminate progress ring, only while an operation is genuinely pending. Starts when the work starts and stops when it resolves. One period for every continuous indicator, so two in one view never tick against each other. |
 | `activity-travel` | stone / feather | Motion | 1200ms per cycle, while pending | Indeterminate linear progress while an operation is genuinely pending, stopping when it resolves or becomes measurable. |
 | `skeleton-sweep` | haze / feather | Motion | 1200ms per cycle, while pending | A skeleton while its content is genuinely loading, on the Haze fill and never on the text that replaces it. Ends with skeleton-resolve. |
-| `mark-in` | haze / feather | Motion | 500ms | A data mark (a bar, a series, a segment) growing from its baseline when a chart first appears, and not when its data later changes. transform-origin is the baseline. Staggered by index up to 24 marks; past that every mark arrives together, because a sequence nobody can count is decoration. |
+| `mark-in` | haze / feather | Motion | 1000ms | A data mark (a bar, a series, a segment) growing from its baseline when a chart first appears, and not when its data later changes. transform-origin is the baseline. Staggered by index up to 24 marks; past that every mark arrives together, because a sequence nobody can count is decoration. |
+| `release` | resin / pressure | Motion | 520ms | A press held down stays dipped; this is its letting go. Press and release stay one recipe where the press is not held. |
+| `hover-out` | resin / caustic | Motion | 1120ms | The swell settles as slowly as it rose. |
+| `raise-complete` | haze / caustic | Motion | 960ms | A step, event or item that is done takes its raised face (R-35, 21A). |
+| `dialog-in` | resin / coalesce | Motion | 1440ms | A dialog opening over its overlay; focus moves in first. |
+| `dialog-out` | resin / meniscus | Motion | 960ms | A dialog closing; focus returns to what opened it. |
+| `popover-reposition` | frost / coalesce | Motion | 1040ms | An open popover moving to stay beside its anchor. |
+| `window-resize` | frost / refraction | Motion | 1200ms | A floating window settling to its new size after a drag. |
+| `loading-in` | resin / pressure | Motion | 293.33ms | A button taking aria-busy: the slot for the ring opens before the label, the press settles into the held dip, and the ring fades in. |
+| `loading-out` | resin / pressure | Motion | 373.33ms | A button leaving aria-busy: the ring fades first, then the slot closes and the button rises back to rest. |
 <!-- /generated:component-recipes -->
 
 ## Runtime API

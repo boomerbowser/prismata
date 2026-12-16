@@ -98,6 +98,13 @@ export interface PrismataStateTokenMap {
   '--pr-loading-enter-width-delay': string;
   '--pr-loading-enter-shape-delay': string;
   '--pr-loading-enter-ring-delay': string;
+  /** Each track's own length (R-7), divided by the motion speed and 0ms with reduced motion. */
+  '--pr-loading-enter-width-duration': string;
+  '--pr-loading-enter-shape-duration': string;
+  '--pr-loading-enter-ring-duration': string;
+  '--pr-loading-exit-ring-duration': string;
+  '--pr-loading-exit-width-duration': string;
+  '--pr-loading-exit-shape-duration': string;
   /** Leaving (to rest). */
   '--pr-loading-exit-ring-delay': string;
   '--pr-loading-exit-width-delay': string;

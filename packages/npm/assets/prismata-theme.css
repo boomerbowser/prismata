@@ -153,10 +153,10 @@
   --pr-shadow-float: inset 0 2px 1px rgba(255,255,255,.85), inset 0 -1px 1px rgba(255,255,255,.85), 0 5px 9px rgba(83, 35, 120, .15), 0 16px 30px rgba(83, 35, 120, .18);
   --pr-shadow-raised: 0 3.125px 4.3125px rgba(83, 35, 120, 0.285), 0 10.9375px 21.5625px rgba(83, 35, 120, 0.342), 0 -4px 10px rgba(255, 255, 255, 0.9), -5px 10px 18px rgba(136, 75, 246, 0.16), 5px 10px 18px rgba(168, 57, 222, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.9);
   --pr-shadow-dipped: inset 0 4px 8px rgba(83, 35, 120, 0.3), inset 2px 2px 5px rgba(136, 75, 246, 0.38), inset -2px -1px 5px rgba(168, 57, 222, 0.32), inset 0 3px 5px rgba(75, 41, 135, 0.55), inset 0 -2px 3px rgba(255, 255, 255, 0.7);
-  --pr-press: 120ms;
-  --pr-state: 213.33ms;
-  --pr-spatial: 293.33ms;
-  --pr-exit: 160ms;
+  --pr-press: 240ms;
+  --pr-state: 426.67ms;
+  --pr-spatial: 586.67ms;
+  --pr-exit: 320ms;
   --pr-motion-enabled: 1;
   --pr-travel-panel: 24px;
   --pr-travel-floating: 30px;
@@ -244,11 +244,17 @@
   --pr-loading-ring-slot: 25px;
   --pr-loading-ring-still-rotation: 0deg;
   --pr-loading-enter-width-delay: 0ms;
+  --pr-loading-enter-width-duration: 293.33ms;
   --pr-loading-enter-shape-delay: 0ms;
+  --pr-loading-enter-shape-duration: 213.33ms;
   --pr-loading-enter-ring-delay: 120ms;
+  --pr-loading-enter-ring-duration: 120ms;
   --pr-loading-exit-ring-delay: 0ms;
+  --pr-loading-exit-ring-duration: 160ms;
   --pr-loading-exit-width-delay: 80ms;
+  --pr-loading-exit-width-duration: 293.33ms;
   --pr-loading-exit-shape-delay: 80ms;
+  --pr-loading-exit-shape-duration: 213.33ms;
   --pr-progress-still-width: 40%;
   --pr-progress-still-left: 30%;
 }
@@ -411,10 +417,10 @@
   --pr-shadow-float: inset 0 2px 1px rgba(255,255,255,.85), inset 0 -1px 1px rgba(255,255,255,.85), 0 5px 9px rgba(83, 35, 120, .15), 0 16px 30px rgba(83, 35, 120, .18);
   --pr-shadow-raised: 0 3.125px 4.3125px rgba(83, 35, 120, 0.285), 0 10.9375px 21.5625px rgba(83, 35, 120, 0.342), 0 -4px 10px rgba(255, 255, 255, 0.9), -5px 10px 18px rgba(136, 75, 246, 0.16), 5px 10px 18px rgba(168, 57, 222, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.9);
   --pr-shadow-dipped: inset 0 4px 8px rgba(83, 35, 120, 0.3), inset 2px 2px 5px rgba(136, 75, 246, 0.38), inset -2px -1px 5px rgba(168, 57, 222, 0.32), inset 0 3px 5px rgba(75, 41, 135, 0.55), inset 0 -2px 3px rgba(255, 255, 255, 0.7);
-  --pr-press: 120ms;
-  --pr-state: 213.33ms;
-  --pr-spatial: 293.33ms;
-  --pr-exit: 160ms;
+  --pr-press: 240ms;
+  --pr-state: 426.67ms;
+  --pr-spatial: 586.67ms;
+  --pr-exit: 320ms;
   --pr-motion-enabled: 1;
   --pr-travel-panel: 24px;
   --pr-travel-floating: 30px;
@@ -502,11 +508,17 @@
   --pr-loading-ring-slot: 25px;
   --pr-loading-ring-still-rotation: 0deg;
   --pr-loading-enter-width-delay: 0ms;
+  --pr-loading-enter-width-duration: 293.33ms;
   --pr-loading-enter-shape-delay: 0ms;
+  --pr-loading-enter-shape-duration: 213.33ms;
   --pr-loading-enter-ring-delay: 120ms;
+  --pr-loading-enter-ring-duration: 120ms;
   --pr-loading-exit-ring-delay: 0ms;
+  --pr-loading-exit-ring-duration: 160ms;
   --pr-loading-exit-width-delay: 80ms;
+  --pr-loading-exit-width-duration: 293.33ms;
   --pr-loading-exit-shape-delay: 80ms;
+  --pr-loading-exit-shape-duration: 213.33ms;
   --pr-progress-still-width: 40%;
   --pr-progress-still-left: 30%;
 }
@@ -661,10 +673,10 @@
   --pr-shadow-float: inset 0 2px 1px rgba(170, 127, 251, 0.3), inset 0 -1px 1px rgba(175, 65, 228, 0.22), 0 5px 9px rgba(5, 4, 9, 0.55), 0 16px 30px rgba(5, 4, 9, 0.6);
   --pr-shadow-raised: 0 3.125px 4.3125px rgba(5, 4, 9, 0.275), 0 10.9375px 21.5625px rgba(5, 4, 9, 0.3), 0 -4px 10px rgba(170, 127, 251, 0.26), -5px -6px 16px rgba(141, 84, 250, 0.2), 5px -6px 16px rgba(175, 65, 228, 0.16), 0 10px 20px rgba(5, 4, 9, 0.8), inset 0 1px 1px rgba(170, 127, 251, 0.4), inset 0 -2px 4px rgba(5, 4, 9, 0.35);
   --pr-shadow-dipped: inset 0 4px 8px rgba(28, 17, 50, 0.7), inset 2px 2px 5px rgba(5, 4, 9, 0.35), inset -2px -2px 6px rgba(175, 65, 228, 0.6), inset 0 -3px 6px rgba(141, 84, 250, 0.4);
-  --pr-press: 120ms;
-  --pr-state: 213.33ms;
-  --pr-spatial: 293.33ms;
-  --pr-exit: 160ms;
+  --pr-press: 240ms;
+  --pr-state: 426.67ms;
+  --pr-spatial: 586.67ms;
+  --pr-exit: 320ms;
   --pr-motion-enabled: 1;
   --pr-travel-panel: 24px;
   --pr-travel-floating: 30px;
@@ -752,11 +764,17 @@
   --pr-loading-ring-slot: 25px;
   --pr-loading-ring-still-rotation: 0deg;
   --pr-loading-enter-width-delay: 0ms;
+  --pr-loading-enter-width-duration: 293.33ms;
   --pr-loading-enter-shape-delay: 0ms;
+  --pr-loading-enter-shape-duration: 213.33ms;
   --pr-loading-enter-ring-delay: 120ms;
+  --pr-loading-enter-ring-duration: 120ms;
   --pr-loading-exit-ring-delay: 0ms;
+  --pr-loading-exit-ring-duration: 160ms;
   --pr-loading-exit-width-delay: 80ms;
+  --pr-loading-exit-width-duration: 293.33ms;
   --pr-loading-exit-shape-delay: 80ms;
+  --pr-loading-exit-shape-duration: 213.33ms;
   --pr-progress-still-width: 40%;
   --pr-progress-still-left: 30%;
 }

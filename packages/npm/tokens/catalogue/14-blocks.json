@@ -429,7 +429,8 @@
       "product": "The steps and their copy",
       "motion": [
         "page-in",
-        "page-out"
+        "page-out",
+        "raise-complete"
       ],
       "parity": [
         "antd:Tour"

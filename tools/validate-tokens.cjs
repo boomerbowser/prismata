@@ -103,13 +103,14 @@ assert.equal(C.resolve()['--pr-mirage-fill'],'rgba(17, 21, 37, 0.38)');
 assert.equal(C.resolve({reduced:true})['--pr-mirage-fill'],'rgba(17, 21, 37, 0.38)');
 for(const name of ['glimmer','reverie','oasis','aura','sky'])assert.equal(C.resolve({reduced:true})[`--pr-overlay-${name}`],C.resolve()[`--pr-overlay-${name}-accessible`]);
 assert.equal(C.resolve({reduced:true})['--pr-overlay-grain'],'none');
-assert.equal(C.resolve()['--pr-press'],'120ms');
-assert.equal(C.resolve()['--pr-spatial'],'293.33ms');
+/* R-42 (with R-45): the four small timing tokens run twice as long as 3.2.2's. */
+assert.equal(C.resolve()['--pr-press'],'240ms');
+assert.equal(C.resolve()['--pr-spatial'],'586.67ms');
 assert.equal(C.resolve({reduceMotion:true})['--pr-spatial'],'0ms');
 assert.equal(C.resolve({reduceMotion:true})['--pr-motion-enabled'],'0');
 assert.equal(C.resolve({reduceMotion:true})['--pr-haze-fill'],C.resolve()['--pr-haze-fill']);
 assert.match(C.exportCSS({reduceMotion:true}),/animation: none !important/);
-assert.equal(C.exportJSON().motion.exit,160);
+assert.equal(C.exportJSON().motion.exit,320);
 assert.equal(C.resolve()['--pr-travel-panel'],'24px');
 assert.equal(C.resolve()['--pr-liquid'],'1400ms');
 assert.equal(C.resolve({reduceMotion:true})['--pr-material'],'0ms');

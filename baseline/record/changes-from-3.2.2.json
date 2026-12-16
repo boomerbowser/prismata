@@ -25,6 +25,12 @@
     { "path": "control.darkProposals.*", "ruling": "R-44", "why": "The five dark-mode refinements, 1A to 5A: 1.6 times light and shade layers in Graphite and Fog with the P-41 A neutral rule; a 7% white wash on quiet and danger; Resin's inner lights in the palette's light (decorative 25% toward white); the skeleton bone 12% toward text with its sweep; the danger boundary kept on hover." },
     { "path": "control.skeleton.*", "ruling": "R-8, R-44", "why": "The skeleton glint is a 40% wide band across the whole group over 1200ms, five stops, light and dark; the dark bone is mixed 12% toward text (R-44 5A)." },
     { "path": "light.resinInnerLight.*", "ruling": "R-44", "why": "Resin's two inner lights as the record draws them (lit 0.72 at +1, shade 0.28 at -1); dark mode takes the palette's light by R-44 4A." },
-    { "path": "component.progressBar.*", "ruling": "R-13", "why": "The still indeterminate segment: 40% wide, centred at 50%, so that it touches neither end of the track." }
+    { "path": "component.progressBar.*", "ruling": "R-13", "why": "The still indeterminate segment: 40% wide, centred at 50%, so that it touches neither end of the track." },
+    { "path": "motion.press", "ruling": "R-42, R-45", "why": "Core's four small timing tokens run twice as long (option C, R-42 with R-45); compositions, loops and the modal departure keep their length (7A)." },
+    { "path": "motion.state", "ruling": "R-42, R-45", "why": "Core's four small timing tokens run twice as long (option C, R-42 with R-45); compositions, loops and the modal departure keep their length (7A)." },
+    { "path": "motion.spatial", "ruling": "R-42, R-45", "why": "Core's four small timing tokens run twice as long (option C, R-42 with R-45); compositions, loops and the modal departure keep their length (7A)." },
+    { "path": "motion.exit", "ruling": "R-42, R-45", "why": "Core's four small timing tokens run twice as long (option C, R-42 with R-45); compositions, loops and the modal departure keep their length (7A)." },
+    { "path": "motion.timingRules.*", "ruling": "R-45", "why": "The timing rules T-1 to T-5 every recipe meets, as ruled: a departure between two thirds of its arrival and its full length (6A), no squash past 12% (6A)." },
+    { "path": "control.states.loading.transitions.*", "ruling": "R-7", "why": "Each loading track keeps its confirmed milliseconds (293, 213, 120 and 160ms), so entering and leaving loading stay 340 and 380ms when the small tokens double." }
   ]
 }
