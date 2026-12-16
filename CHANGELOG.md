@@ -6,6 +6,11 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [4.0.0-alpha.2] - 2026-12-16
+
+The second 4.0 pre-release, so the web libraries and the documentation site build against the
+preferences fix below. Like alpha.1 it goes out under `next`, through CI, once Meridian tags it.
+
 ### Fixed
 
 - **`core/preferences`** clamps atmosphere to 15–100, as the record and `Prismata.normalize`
