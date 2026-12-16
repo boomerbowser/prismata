@@ -1088,7 +1088,8 @@ check('the library registry covers the parity platforms', () => {
   const { platforms } = require('../libraries/parity.json');
   assert.deepEqual(libraries.map((l) => l.platform), platforms, 'libraries.json platforms differ from parity.json');
   for (const l of libraries) {
-    assert.ok(['built', 'planned'].includes(l.status), `${l.platform}: status "${l.status}"`);
+    assert.ok(['built', 'in-development', 'planned'].includes(l.status), `${l.platform}: status "${l.status}"`);
+    if (l.status === 'in-development') assert.ok(l.name && l.repository, `${l.platform}: a library in development names itself and its repository`);
     if (l.status === 'built') assert.ok(l.package && l.registry && l.repository, `${l.platform}: a built library names its package, registry and repository`);
   }
 });
