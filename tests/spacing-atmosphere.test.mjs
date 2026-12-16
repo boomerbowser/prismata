@@ -54,3 +54,67 @@ test('P-48 A: normalize clamps atmosphere to 15 to 100, default 100', () => {
   assert.equal(core.normalize({ atmosphere: 5 }).atmosphere, 15);
   assert.equal(core.normalize({ atmosphere: 50 }).atmosphere, 50);
 });
+
+/* ---- Task 4: colour atmosphere at every level, against the baseline's own formula ---- */
+
+const { derive } = await import('../baseline/tools/atmosphere.mjs');
+const LEVELS = [15, 30, 50, 75, 100];
+const parse = (c) => {
+  if (c[0] === '#') { const n = c.slice(1).match(/../g).map((x) => parseInt(x, 16)); return { rgb: n.slice(0, 3), alpha: n.length > 3 ? n[3] / 255 : 1 }; }
+  const n = c.slice(c.indexOf('(') + 1, -1).split(/[\s,/]+/).filter(Boolean).map(Number);
+  return { rgb: n.slice(0, 3), alpha: n.length > 3 ? n[3] : 1 };
+};
+/* 06-colour-atmosphere, "one difference, named": core mixes some shades from a fixed role where
+   Sketch drains the resolved one; they differ by at most 2/255 a channel. */
+const near = (a, b, where) => {
+  a.rgb.forEach((v, i) => assert.ok(Math.abs(v - b.rgb[i]) <= 2, `${where}: rgb ${a.rgb} vs ${b.rgb}`));
+  assert.ok(Math.abs(a.alpha - b.alpha) <= 0.002, `${where}: alpha ${a.alpha} vs ${b.alpha}`);
+};
+const splitList = (css) => css.split(/,(?![^(]*\))/).map((l) => l.trim().match(/rgba?\([^)]*\)|#[0-9a-fA-F]{3,8}/)[0]);
+
+test('R-52, R-54: every palette at every level matches baseline/tools/atmosphere.mjs: light, backdrop and shade roles and the float elevation', () => {
+  let checked = 0;
+  for (const palette of Object.keys(seed.palettes)) {
+    for (const mode of ['light', 'dark']) {
+      for (const L of LEVELS) {
+        const want = derive(seed, palette, L)[mode];
+        const have = core.resolve({ palette, atmosphere: L }, mode);
+        for (const role of ['decorative', 'companion', 'glow', 'atmosphere-one', 'atmosphere-two', 'atmosphere-glow', 'shadow-contact']) {
+          near(parse(have[`--pr-${role}`]), want.colours[role], `${palette} ${mode} ${L} ${role}`); checked += 1;
+        }
+        const layers = splitList(have['--pr-shadow-float']);
+        const wantLayers = want.elevation.float;
+        assert.equal(layers.length, wantLayers.length, `${palette} ${mode} ${L} float layers`);
+        layers.forEach((l, i) => { near(parse(l), wantLayers[i].colour, `${palette} ${mode} ${L} float layer ${i}`); checked += 1; });
+      }
+    }
+  }
+  /* 8 palettes x 2 modes x 5 levels x (7 roles + the float's layers) */
+  assert.equal(checked, Object.keys(seed.palettes).length * 2 * LEVELS.length * (7 + seed.palettes.prism.light.elevation.float.length), `${checked} colours checked`);
+});
+
+test('R-52 5A: the fixed roles never change with the level (primary, the tint, text, focus, rim, the dialog rim, signals)', () => {
+  const FIXED = ['--pr-primary', '--pr-on-primary', '--pr-primary-soft', '--pr-selected-tint', '--pr-text', '--pr-muted', '--pr-rim', '--pr-dialog-rim', '--pr-focus-core', '--pr-focus-ring', '--pr-danger-ink', '--pr-success-ink', '--pr-surface', '--pr-canvas'];
+  for (const palette of Object.keys(seed.palettes)) {
+    for (const mode of ['light', 'dark']) {
+      const at100 = core.resolve({ palette, atmosphere: 100 }, mode);
+      for (const L of [15, 50]) {
+        const at = core.resolve({ palette, atmosphere: L }, mode);
+        for (const name of FIXED) assert.equal(at[name], at100[name], `${palette} ${mode} ${L}: ${name}`);
+      }
+    }
+  }
+});
+
+test('P-46 A: the resolver publishes the level and the base colours, and prismata.css drains them in pure CSS where relative colour is supported', () => {
+  const t = core.resolve({ palette: 'ion', atmosphere: 50 }, 'dark');
+  const base = core.resolve({ palette: 'ion', atmosphere: 100 }, 'dark');
+  assert.equal(t['--pr-atmosphere-level'], '0.5');
+  assert.equal(t['--pr-atmosphere-hue'], String(Math.max(0.5, CA.floor)));
+  for (const role of ['decorative', 'companion', 'glow', 'atmosphere-one', 'atmosphere-two', 'atmosphere-glow']) assert.equal(t[`--pr-${role}-base`], base[`--pr-${role}`], `${role}-base is the colour at 100`);
+  const css = readFileSync(resolve(ROOT, 'packages/npm/assets/prismata.css'), 'utf8').replace(/\s+/g, '');
+  assert.ok(/@supports\(color:oklch\(fromredlch\)\)\{[^@]*\[data-prismata-atmosphere-scope\]/.test(css), 'gated on relative colour, for a scope a product marks');
+  for (const role of ['decorative', 'companion', 'glow']) assert.ok(css.includes(`--pr-${role}:oklch(fromvar(--pr-${role}-base)lcalc(c*var(--pr-atmosphere-hue))h)`), `${role} drains its chroma`);
+  for (const role of ['atmosphere-one', 'atmosphere-two', 'atmosphere-glow']) assert.ok(css.includes(`--pr-${role}:rgb(fromvar(--pr-${role}-base)rgb/calc(alpha*var(--pr-atmosphere-level)))`), `${role} takes the level's alpha`);
+  assert.ok(css.includes('--pr-atmosphere-hue:max(var(--pr-atmosphere-level),0.5)'), 'the hue keeps max(level, floor)');
+});
