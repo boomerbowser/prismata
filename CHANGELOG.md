@@ -6,11 +6,18 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [4.0.0-alpha.1] - 2026-12-15
+
+The first 4.0 pre-release (P-16, P-50 A), cut at the end of the realignment's stage 6 so the
+web libraries' conformance (stage 7) builds against a stated version. It is not published:
+the release goes out through CI when Meridian says so.
+
 The work for 4.0.0, on the `next` branch. Core's values now follow the approved Sketch
 baseline, including glass brightness and measured refraction, the five overlays of the
 Mirage family, raised and dipped Haze and Stone elevations, Resin dialogs with
-`.pr-dialog-reading`, `.pr-frost-haze` static frames, and stacking enforcement. Motion and
-spacing remain to come.
+`.pr-dialog-reading`, `.pr-frost-haze` static frames, and stacking enforcement; the states
+and their neumorphism, motion, the spacing floors and colour atmosphere, every Haze and Stone
+component framed, and the platform register. The web libraries' conformance comes next.
 
 ### Added
 
@@ -51,6 +58,12 @@ spacing remain to come.
   1,012 catalogue states, the neutral recipes and the resolved layers for every palette and mode
   (P-38 A); and `STATE_FAMILIES` and `stateFamilyFor` in `@prismata/core/core/state` (P-40 A).
 - **`pressed`** for `button-group`, `copy-button`, `rating` and `file-input` (R-48 19A).
+- **Every Haze and Stone component framed** (Stage 6; R-9, R-10, P-49 A): standalone components in
+  Resin when interactive and Frost when static; sub-parts name the framed parent they sit in
+  (`partOf`), and `validate-stacking` fails anything else. The waiver list is retired.
+- **The platform register** (Stage 6; B-8, B-9): `platforms/<platform>.json` for web, iOS, macOS,
+  Android, Windows, Linux and TV, with the availability vocabulary and its governance checked by
+  `tools/validate-platforms.cjs`; the catalogue's benchmarks add HIG, Material 3 and Fluent (B-11).
 - **Spacing floors and the field rim** (Stage 5; R-41, R-46, R-50, P-47 A): the floors per density
   and small controls' values as data and as `--pr-floor-*` tokens, published paddings clamped to
   them, `tools/check-spacing.cjs` failing the build under a floor (S-13), and a 12pt field rim
@@ -69,6 +82,10 @@ spacing remain to come.
   (`motion.timingRules`) and enforced (P-45 A).
 
 ### Changed
+
+- **The Sketch baseline is the authority** in the contract and the specification (B-3, B-10):
+  measured against the baseline, upstreamed into the baseline first; the September screenshots
+  are the record of 3.2.
 
 - **Atmosphere's scale is 15 to 100, default 100** (R-52, P-48 A); 3.x's 15 to 90 read a level as
   0.9 of it, so 100 is 3.x's default look.
