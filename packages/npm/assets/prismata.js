@@ -28,7 +28,7 @@
   const isPaletteEntry=v=>!!v&&typeof v==='object'&&['light','dark'].every(m=>v.modes&&v.modes[m]&&typeof v.modes[m].primary==='string'&&typeof v.modes[m].surface==='string');
   function normalize(value={}){
     const source=value&&typeof value==='object'?value:{}; const state={...data.default};
-    for(const [key,range] of Object.entries({atmosphere:[15,90],translucency:[35,85],elevation:[60,150],radius:[14,28],motionSpeed:[.25,2]})){
+    for(const [key,range] of Object.entries({atmosphere:[15,100],translucency:[35,85],elevation:[60,150],radius:[14,28],motionSpeed:[.25,2]})){
       if(Number.isFinite(source[key])) state[key]=Math.max(range[0],Math.min(range[1],source[key]));
     }
     if(typeof source.palette==='string'&&Object.hasOwn(data.palettes,source.palette))state.palette=source.palette;
@@ -201,8 +201,28 @@
     out['--pr-progress-still-left']=fmt((still.centre-still.width/2)*100)+'%';
     return out;
   }
+  /* Colour atmosphere below 100 (R-52, R-54), the baseline's formula (baseline/tools/atmosphere.mjs):
+     a light or shade colour keeps its alpha and its OKLab lightness, and its OKLab a and b are
+     multiplied by k. sRGB <-> OKLab by Ottosson's matrices, rounded per channel as the record is. */
+  const linear=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;};
+  const encode=v=>{const e=v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055;return Math.max(0,Math.min(255,Math.round(e*255)));};
+  function drainRgb(c,k){
+    if(k>=1)return c.slice();
+    const [r,g,b]=c.map(linear);
+    const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),q=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+    const L=.2104542553*l+.793617785*m-.0040720468*q,A=(1.9779984951*l-2.428592205*m+.4505937099*q)*k,B=(.0259040371*l+.7827717662*m-.808675766*q)*k;
+    const l3=(L+.3963377774*A+.2158037573*B)**3,m3=(L-.1055613458*A-.0638541728*B)**3,s3=(L-.0894841775*A-1.291485548*B)**3;
+    return [encode(4.0767416621*l3-3.3077115913*m3+.2309699292*s3),encode(-1.2684380046*l3+2.6097574011*m3-.3413193965*s3),encode(-.0041960863*l3-.7034186147*m3+1.707614701*s3)];
+  }
+  const hexOf=c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
   function resolve(value={},mode='light'){
-    const s=normalize(value);mode=mode==='dark'?'dark':'light';const p=(typeof s.palette==='object'?s.palette:data.palettes[s.palette]).modes[mode];const e=s.elevation/100;const tint=s.translucency/100;const dark=mode==='dark';
+    const s=normalize(value);mode=mode==='dark'?'dark':'light';const p0=(typeof s.palette==='object'?s.palette:data.palettes[s.palette]).modes[mode];
+    /* The atmosphere's level (R-52): backdrop alpha follows the level at 3.x's scale (a level is
+       core 3.x's value / 0.9); the palette's light roles keep max(t, floor) of their chroma. */
+    const atm=data.atmosphere,level=s.atmosphere,coreLevel=level*atm.coreFactor,keep=level<100?Math.max(level/100,atm.floor):1;
+    const lightRoles=['decorative','companion','glow'];
+    const p=keep<1?Object.assign({},p0,Object.fromEntries(lightRoles.filter(r=>p0[r]).map(r=>[r,hexOf(drainRgb(rgb(p0[r]),keep))]))):p0;
+    const shade=c=>keep<1?drainRgb(c,keep):c;const e=s.elevation/100;const tint=s.translucency/100;const dark=mode==='dark';
     const ms=duration=>(s.reduceMotion?0:Math.round(Math.min(data.motion.maxDuration,duration/s.motionSpeed)*100)/100)+'ms';
     const tokens={};for(const [key,val] of Object.entries(p))tokens['--pr-'+camelToKebab(key)]=val;
     /* Coloured glass casts a coloured shadow. The light a material refracts is the light
@@ -216,7 +236,8 @@
     };
     const SHADOW_TINT=dark?0.40:0.34;
     const base=dark?[0,0,0]:[39,24,68];
-    const tinted=mixInto(base,p.companion,SHADOW_TINT);
+    /* The shadow ink is a shade: mixed from the record's companion, then drained as a whole. */
+    const tinted=shade(mixInto(base,p0.companion,SHADOW_TINT));
     const ink=alpha=>`rgba(${tinted[0]}, ${tinted[1]}, ${tinted[2]}, ${alpha})`;
     const shadow=ink(dark?'.55':'.18');const contact=ink(dark?'.50':'.15');const highlight=dark?'rgba(255,255,255,.17)':'rgba(255,255,255,.85)';
     /* The resting shadows are data (`elevation` in the token file). The elevation
@@ -225,7 +246,8 @@
       if(role==='contact')return alpha!=null?ink(alpha):strength!=null?ink(Number(((dark?.50:.15)*strength).toFixed(4))):contact;
       if(role==='cast')return alpha!=null?ink(alpha):strength!=null?ink(Number(((dark?.55:.18)*strength).toFixed(4))):shadow;
       if(role==='highlight')return alpha!=null?`rgba(255, 255, 255, ${alpha})`:highlight;
-      const [r,g,b]=toward?mixInto(rgb(p[role]),toward==='black'?'#000000':'#ffffff',amount):rgb(p[role]);
+      /* Every elevation layer is a shade: its colour from the record's role, then drained. */
+      const [r,g,b]=shade(toward?mixInto(rgb(p0[role]),toward==='black'?'#000000':'#ffffff',amount):rgb(p0[role]));
       return `rgba(${r}, ${g}, ${b}, ${alpha})`;
     };
     const px=n=>n===0?'0':n+'px';
@@ -246,12 +268,12 @@
       '--pr-leading':String(data.typography.scale.body.leading),
       '--pr-foundation-muted':p.text,
       '--pr-mica-inactive':data.material.micaInactive[mode],
-      '--pr-atmosphere-one':rgba(p.decorative,s.atmosphere/100*(dark?.29:.24)),
-      '--pr-atmosphere-two':rgba(p.companion,s.atmosphere/100*(dark?.23:.19)),
+      '--pr-atmosphere-one':rgba(p0.decorative,coreLevel/100*(dark?.29:.24)),
+      '--pr-atmosphere-two':rgba(p0.companion,coreLevel/100*(dark?.23:.19)),
       /* Plastic is opaque, so it cannot refract; it emits. This is the palette's own
          glow carried by the foundation, at the intensity the active scheme's atmosphere
          setting asks for: the base glow of the primary plus the scheme's tint. */
-      '--pr-atmosphere-glow':rgba(p.glow,s.atmosphere/100*(dark?.18:.14)),
+      '--pr-atmosphere-glow':rgba(p0.glow,coreLevel/100*(dark?.18:.14)),
       '--pr-acrylic-fill':s.reduced?p.surface:rgba(p.surface,Math.min(.94,tint+.1)),
       '--pr-glass-fill':s.reduced?p.surface:rgba(p.surface,data.material.glassOpacity),
       '--pr-content-fill':s.reduced?p.surface:rgba(p.surface,data.material.contentOpacity),

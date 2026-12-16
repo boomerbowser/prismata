@@ -371,7 +371,7 @@ function migrate() {
   set(out.semantic, 'shape.contentRadius', leaf('dimension', dim(flat.default.radius),
     'Default content radius; adjustable 14-28px'));
   for (const [key, [min, max]] of Object.entries({
-    atmosphere: [15, 90], translucency: [35, 85], elevation: [60, 150], radius: [14, 28], motionSpeed: [0.25, 2],
+    atmosphere: [15, 100], translucency: [35, 85], elevation: [60, 150], radius: [14, 28], motionSpeed: [0.25, 2],
   })) {
     set(out.semantic, `range.${key}`, {
       $type: 'number',
@@ -535,6 +535,17 @@ function buildFlat(tokens) {
   for (const group of ['control', 'light']) {
     if (!tokens[group]) throw new Error(`The token source has no "${group}" group (baseline/record/values.json).`);
     flat[group] = recipes(tokens[group]);
+  }
+  /* The spacing floors (R-41, R-46, R-50) and the colour atmosphere's rule (R-52, R-54), carried
+     whole with each dimension or number as its bare value, for every platform's own check. */
+  const leaves = (node) => JSON.parse(JSON.stringify(node, (key, value) => {
+    if (key.startsWith('$')) return undefined;
+    if (value && typeof value === 'object' && !Array.isArray(value) && '$value' in value) return value.$type === 'dimension' ? unpx(value.$value) : value.$value;
+    return value;
+  }));
+  for (const group of ['floors', 'atmosphere']) {
+    if (!tokens[group]) throw new Error(`The token source has no "${group}" group (baseline/record/values.json).`);
+    flat[group] = leaves(tokens[group]);
   }
   /* Spacing reaches CSS as custom properties because a product writing plain CSS
      against Prismata needs the same scale the libraries compile against. It does
