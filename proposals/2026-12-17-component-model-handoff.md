@@ -51,8 +51,12 @@ Meridian, 17 December 2026. In this work:
 
 ## Next
 
-1. **Waiting on Meridian:** the eight calls on #45, and whether to take the builder edits made
-   for #42 to #45 back out (R-64). Ask once, in one batch, if they are still open.
+1. **Waiting on Meridian:** the eight calls on #45. Ask once, in one batch, if they are still open.
+   The builder edits are out of all four PRs (Meridian, 17 December: "Take them out"). Each branch's
+   builder, documents and stamps are those of the CM-1A commit (`1989f84`), the one baseline change
+   Meridian ruled on its own; the component model is read by `baseline/tools/component-model.cjs`,
+   and a part's `drawnWithin` records drawing order the anatomy doesn't show (the rich-text label,
+   drawn after the shell).
 2. **Category 5, navigation:** 17 components drawn in `05 Navigation, overlays and feedback`.
    Branch `model/navigation` from `model/feedback` and open the PR against `model/feedback`.
    Follow "How a category is done" below, alignment pass included.
