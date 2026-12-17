@@ -27,6 +27,7 @@ const json = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 // A category is added here in the PR that models it.
 export const DRAWN = {
   actions: { document: '04 Actions and inputs', page: 'Actions', board: (m) => `Actions / Prism / ${m}`, cell: (id, st) => `Action / ${id} / ${st}` },
+  overlays: { document: '05 Navigation, overlays and feedback', page: 'Overlay components', board: (m) => `Overlay components / Prism / ${m}`, cell: (id, st) => `Comp / ${id} / ${st}` },
 };
 
 export function checkModel(only) {
