@@ -1,10 +1,11 @@
-// Prismata's component model, read the same way by the Sketch builder and by the checks.
+// Prismata's component model, read the same way by every check in core.
 //
 // The model (baseline/record/components/, proposals/2026-12-16-component-model-design.md,
 // approved 16 December 2026) says what each component is made of. This file is the one
 // reading of it: what a component draws in a given state, and whether a drawing matches.
-// The builder loads it with read() and Function, the Node tools with require; it uses
-// nothing from either side.
+// The Sketch builder does not load it: the boards are a reference while core is realigned
+// (R-64, 17 December 2026), so the model is checked against the committed documents
+// (tools/check-model.mjs) and never draws them.
 //
 // A drawing is compared by its leaves: the shapes and texts of a cell, depth first, with
 // groups set aside. A glyph is drawn as strokes (layers named "Glyph / <stroke>", group or
