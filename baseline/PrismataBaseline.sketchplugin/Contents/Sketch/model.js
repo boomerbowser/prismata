@@ -16,6 +16,7 @@
 // families or modes it names, and a material layer only after the leaf it follows) or one of
 // the baseline's notes. A movement is drawn settled and part-way (R-36): what lies between a
 // "Transition note" and a "Part-way note" must be a run of the cell's own leaves, drawn again.
+// "Not shown" is the note of a state that draws nothing (hidden, dismissed): the model must agree.
 // Product content (the scene an overlay opens over) is a slot drawn as a stand-in, whose
 // leaves patterns.json lists.
 (function (root) {
@@ -152,11 +153,14 @@
         const n = got[i];
         if (w < want.length && same(n, want[w])) { w++; prev = n; continue; }
         if (n === 'Transition note' && got.indexOf('Part-way note', i) !== -1) {
-          // a movement drawn part-way: a run of the cell's own leaves, drawn again
+          // a movement drawn part-way: a run of the cell's own leaves, drawn again; a recipe that
+          // clips (the toast's) begins the run with its mask, which is no part of the component
           const end = got.indexOf('Part-way note', i), part = got.slice(i + 1, end).filter((x) => !(slByName[x] && want.indexOf(x) === -1));
+          if (part[0] === 'Clip' && want.indexOf('Clip') === -1) part.shift();
           if (part.length && !want.some((_, k) => part.every((x, j) => k + j < want.length && same(x, want[k + j])))) probs.push(`${id} ${state}: the part-way drawing [${got.slice(i + 1, end).join(', ')}] is not a run of the model's parts`);
           i = end; prev = 'Part-way note'; continue;
         }
+        if (n === 'Not shown' && want.length) { probs.push(`${id} ${state} (${mode}): drawn as not shown, the model says [${want.join(', ')}]`); return probs; }
         if (NOTES.indexOf(n) !== -1) { prev = n; continue; }
         const s = slByName[n];
         if (s) {

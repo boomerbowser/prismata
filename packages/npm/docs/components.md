@@ -299,6 +299,24 @@ The overlay arrow is `.pr-overlay-arrow`: a square of `--pr-overlay-arrow-size` 
 in Frost's fill with the rim and `--pr-overlay-arrow-radius` corners. Place it on the
 overlay's edge, under the overlay, so only its point shows.
 
+A status shows its signal on one small part, never on the panel that holds it, with
+`data-prismata-signal` naming the pair (R-30):
+
+| Class | What it draws |
+|---|---|
+| `.pr-symbol-well` | A flat 32px round in the signal's surface, holding its glyph in the signal's ink. `--pr-symbol-well-size` sets another size. |
+| `.pr-progress` | The bar: a dipped groove, its fill `--pr-progress-value` wide. With a signal, the fill takes its ink. |
+| `.pr-progress-ring`, `.pr-progress-ring.half` | The ring and the half ring: an arc of `--pr-progress-value`, `--pr-progress-ring-stroke` thick, `--pr-progress-ring-size` across. Its reading or its glyph is its content. |
+| `.pr-loader` | The loading ring on its own, 24px across and 3px thick (`--pr-loader-size`, `--pr-loader-stroke`). |
+| `.pr-meter` with `.pr-meter-segment` | Shares of one whole. Each segment's `--pr-meter-value` is its share, coloured in the chart series' order. |
+| `.pr-unread-mark` | The 10px dot before an unread message's title. |
+| `.pr-target-highlight` | The ring a tour draws 5px outside its target. Put it in the target, or over it, with `--pr-target-radius` as the target's corner. |
+
+Give a bar or a ring `role="progressbar"`. With `aria-valuenow` it shows that share; without it,
+the length is unknown and it moves: the bar's segment travels and the ring's comet turns. Reduced
+motion holds both still. Say the status in words beside it, because colour and a glyph only
+repeat it.
+
 ### Hover, press and held on a button
 
 | State | What it draws |

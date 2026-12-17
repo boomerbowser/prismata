@@ -6,7 +6,7 @@
     {
       "id": "dialog",
       "name": "Dialog",
-      "anatomy": "The product’s view. When opening, open or closing, the overlay and a Resin panel holding a raised Haze decision surface with a title and a body, a cancel button and a confirm button in the primary colour. It uses the scrim.",
+      "anatomy": "The product’s view. When opening, open or closing, the overlay and a Resin panel holding a Haze decision surface with a title and a body; a cancel button; and a confirm button in the primary colour. It uses the scrim.",
       "states": [
         "closed",
         "opening",
@@ -282,7 +282,7 @@
     {
       "id": "floating-window",
       "name": "Floating window",
-      "anatomy": "A Resin panel holding a title, a close glyph, a Haze content fill with a body and a resize handle.",
+      "anatomy": "A Resin panel holding a title; a close glyph; a Haze content fill with a body; and a resize handle.",
       "states": [
         "at-rest",
         "dragging",

@@ -2729,7 +2729,7 @@
       "name": "Banner",
       "category": "feedback",
       "surface": [
-        "compact"
+        "frost-haze"
       ],
       "motion": [
         "toast-in",

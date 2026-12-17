@@ -55,6 +55,8 @@ function checkPart(where, p, owner, inPattern) {
   if (p.level && !M.LEVELS.includes(p.level)) fail(`${at}: level ${p.level}`);
   if (p.role && !M.ROLES.includes(p.role)) fail(`${at}: role ${p.role}`);
   if (p.form && !['raised', 'dipped'].includes(p.form)) fail(`${at}: form ${p.form}`);
+  // a Haze fill is drawn as "Haze raised" or as flat "Haze" (R-25): its form must say which
+  if (p.kind === 'pad' && p.surface === 'haze' && p.drawnAs && (p.form === 'raised') !== (p.drawnAs === 'Haze raised')) fail(`${at}: form ${p.form || 'flat'}, but the board draws "${p.drawnAs}"`);
   if (p.type && !M.has(seed, 'typography') ) fail(`${at}: no typography in the record`);
   for (const v of Object.values(p.geometry || {})) checkRef(at, v);
   for (const [k, v] of Object.entries(p.layout || {})) if (typeof v !== 'number') fail(`${at}: layout ${k} must be a number (a layout number, marked as layout)`);
@@ -133,7 +135,7 @@ if (!process.env.PRISMATA_MODEL_DIR && files.length) {
   const CAT = path.join(ROOT, 'packages/npm/tokens/catalogue');
   for (const f of fs.readdirSync(CAT).filter((x) => x.endsWith('.json'))) { const cat = json(path.join(CAT, f)), mine = categories.find((c) => c.category === cat.id); if (!mine) continue;
     for (const c of cat.components) { const m = mine.components.find((x) => x.id === c.id); if (m && c.anatomy !== anatomy(m, patterns.patterns)) fail(`catalogue ${c.id}: its anatomy is not the model's (run node tools/build-components.cjs)`);
-      if (m) for (const s of require('./model-anatomy.cjs').surfaces(m)) if (!(c.surface || []).includes(s)) fail(`catalogue ${c.id}: its surfaces do not name ${s}, which the model draws (run node tools/build-components.cjs)`); } }
+      if (m) for (const s of require('./model-anatomy.cjs').surfaces(m)) if (!require('./build-components.cjs').names(c, s)) fail(`catalogue ${c.id}: its surfaces do not name ${s}, which the model draws (run node tools/build-components.cjs)`); } }
 }
 
 if (fails.length) { console.error(fails.map((s) => '  ' + s).join('\n')); console.error(`component model: ${fails.length} problems`); process.exitCode = 1; }

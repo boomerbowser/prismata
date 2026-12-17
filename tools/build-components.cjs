@@ -29,6 +29,9 @@ function readModel() {
   return { patterns: json(path.join(MODEL, 'patterns.json')), categories: files.map((f) => json(path.join(MODEL, f))) };
 }
 
+// does a catalogue entry's surface list name a surface the model draws
+const names = (c, s) => (c.surface || []).includes(s) || (['frost', 'haze'].includes(s) && (c.surface || []).includes('frost-haze'));
+
 function build() {
   const seed = json(path.join(RECORD, 'seed.json'));
   const { patterns, categories } = readModel();
@@ -76,7 +79,8 @@ function build() {
       const m = mine.components.find((x) => x.id === c.id); if (!m) continue;
       const a = anatomy(m, patterns.patterns);
       // a surface the drawing uses and the catalogue does not name is added (the baseline outranks the older list)
-      for (const s of surfaces(m)) if (!(c.surface || []).includes(s)) { c.surface = (c.surface || []).filter((x) => x !== 'none').concat([s]); changed = true; }
+      // (frost-haze is the Static frame: Frost holding raised Haze, so it names both)
+      for (const s of surfaces(m)) if (!names(c, s)) { c.surface = (c.surface || []).filter((x) => x !== 'none').concat([s]); changed = true; }
       if (c.anatomy === a) continue;
       // the first time: the authored sentence says what the component is for, which the
       // model does not; it is kept as the summary, and the anatomy becomes the model's
@@ -94,4 +98,4 @@ if (require.main === module) {
   const i = build();
   console.log(`components: ${i.categories.reduce((n, c) => n + c.components.length, 0)} modelled in ${i.categories.length} categories; pending: ${i.pending.join(', ') || 'none'}`);
 }
-module.exports = { build };
+module.exports = { build, names };

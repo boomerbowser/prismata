@@ -176,7 +176,8 @@
   "Transition note",
   "Part-way note",
   "Note",
-  "No appearance"
+  "No appearance",
+  "Not shown"
  ],
  "standIns": {
   "scene": {
