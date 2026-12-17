@@ -19,7 +19,7 @@ const assert = require('node:assert');
 
 const ROOT = path.resolve(__dirname, '..');
 const MODEL_DIR = process.env.PRISMATA_MODEL_DIR || path.join(ROOT, 'baseline/record/components');
-const M = require(path.join(ROOT, 'baseline/PrismataBaseline.sketchplugin/Contents/Sketch/model.js'));
+const M = require(path.join(ROOT, 'baseline/tools/component-model.cjs'));
 const json = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const seed = json(path.join(ROOT, 'baseline/record/seed.json'));
 const fails = [];
