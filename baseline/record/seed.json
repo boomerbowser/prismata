@@ -16140,7 +16140,7 @@
     "progress": {
      "size": 16,
      "stroke": 2,
-     "gap": 9,
+     "gap": 16,
      "position": "leading",
      "track": {
       "role": "edge"
@@ -16244,7 +16244,7 @@
       ]
      },
      "parts": {
-      "width": "the space for the ring and its gap (25pt) opens or closes; the label slides by half of it, the button stays centred",
+      "width": "the space for the ring and its gap (32pt) opens or closes; the label slides by half of it, the button stays centred",
       "shape": "the dip, the sheen and the offset move between the two states (pressed or default, and loading)",
       "ring": "the ring fades in or out; it turns from the moment the work starts"
      },
@@ -24372,6 +24372,28 @@
    },
    "core": "mirage-fallback-fill (one dark scrim for every overlay)",
    "why": "Meridian, 24A (MF-1): each overlay keeps its own colour at 88% when blur is off or less transparency is requested."
+  },
+  {
+   "id": "R-63",
+   "status": "ruled (PR #45, F-1 A and F-2 A): progress rings are 6pt thick, the half ring and the gauge included; a loading ring stands 16pt from its label everywhere, so a button's slot is 32pt and its timings are unchanged.",
+   "date": "2026-12-17",
+   "key": "control.states.loading.progress",
+   "value": {
+    "gap": 16
+   },
+   "core": "9 (R-6, confirmed for the loading button)",
+   "why": "R-46 (10A) doubled the comfortable gaps and the board has drawn 16 since; Meridian confirmed 16 everywhere, which replaces R-6's 9."
+  },
+  {
+   "id": "R-63",
+   "status": "ruled (PR #45, F-1 A and F-2 A): progress rings are 6pt thick, the half ring and the gauge included; a loading ring stands 16pt from its label everywhere, so a button's slot is 32pt and its timings are unchanged.",
+   "date": "2026-12-17",
+   "key": "control.states.loading.transitions.parts",
+   "value": {
+    "width": "the space for the ring and its gap (32pt) opens or closes; the label slides by half of it, the button stays centred"
+   },
+   "core": "25pt (R-7)",
+   "why": "The slot is the 16pt ring and its 16pt gap. The tracks and their lengths are R-7's, unchanged."
   }
  ],
  "explorations": {

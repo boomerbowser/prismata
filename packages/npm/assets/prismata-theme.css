@@ -96,7 +96,7 @@
   --pr-chart-fill-opacity: 0.25;
   --pr-chart-link-opacity: 0.45;
   --pr-chart-gauge-sweep: 270deg;
-  --pr-progress-ring-stroke: 8px;
+  --pr-progress-ring-stroke: 6px;
   --pr-content-muted: #4B3D71;
   --pr-content-own-text: #341767;
   --pr-stone-feather: 1.95px;
@@ -265,8 +265,8 @@
   --pr-loading-ring-tinted-track: rgba(255, 255, 255, 0.28);
   --pr-loading-ring-size: 16px;
   --pr-loading-ring-stroke: 2px;
-  --pr-loading-ring-gap: 9px;
-  --pr-loading-ring-slot: 25px;
+  --pr-loading-ring-gap: 16px;
+  --pr-loading-ring-slot: 32px;
   --pr-loading-ring-still-rotation: 0deg;
   --pr-loading-enter-width-delay: 0ms;
   --pr-loading-enter-width-duration: 293.33ms;
@@ -385,7 +385,7 @@
   --pr-chart-fill-opacity: 0.25;
   --pr-chart-link-opacity: 0.45;
   --pr-chart-gauge-sweep: 270deg;
-  --pr-progress-ring-stroke: 8px;
+  --pr-progress-ring-stroke: 6px;
   --pr-content-muted: #4B3D71;
   --pr-content-own-text: #341767;
   --pr-stone-feather: 1.95px;
@@ -554,8 +554,8 @@
   --pr-loading-ring-tinted-track: rgba(255, 255, 255, 0.28);
   --pr-loading-ring-size: 16px;
   --pr-loading-ring-stroke: 2px;
-  --pr-loading-ring-gap: 9px;
-  --pr-loading-ring-slot: 25px;
+  --pr-loading-ring-gap: 16px;
+  --pr-loading-ring-slot: 32px;
   --pr-loading-ring-still-rotation: 0deg;
   --pr-loading-enter-width-delay: 0ms;
   --pr-loading-enter-width-duration: 293.33ms;
@@ -666,7 +666,7 @@
   --pr-chart-fill-opacity: 0.25;
   --pr-chart-link-opacity: 0.45;
   --pr-chart-gauge-sweep: 270deg;
-  --pr-progress-ring-stroke: 8px;
+  --pr-progress-ring-stroke: 6px;
   --pr-content-muted: #CCC5E9;
   --pr-content-own-text: #DFD8FF;
   --pr-stone-feather: 1.95px;
@@ -835,8 +835,8 @@
   --pr-loading-ring-tinted-track: rgba(19, 14, 33, 0.28);
   --pr-loading-ring-size: 16px;
   --pr-loading-ring-stroke: 2px;
-  --pr-loading-ring-gap: 9px;
-  --pr-loading-ring-slot: 25px;
+  --pr-loading-ring-gap: 16px;
+  --pr-loading-ring-slot: 32px;
   --pr-loading-ring-still-rotation: 0deg;
   --pr-loading-enter-width-delay: 0ms;
   --pr-loading-enter-width-duration: 293.33ms;

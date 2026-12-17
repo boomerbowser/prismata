@@ -1218,7 +1218,7 @@ span.pr-field-shell::after {
  * the plane's light around it (build.js actionCell, the split button's disclosure). */
 :is(button,a).pr-button.icon-only {
     aspect-ratio:1;
-    padding-inline:0;
+    padding:0; /* the minimum size gives the height: padding above and below would overflow the round and push the glyph down */
     justify-content:center
 }
 .pr-group > :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.icon-only {
@@ -1430,8 +1430,8 @@ span.pr-field-shell::after {
 }
 
 /* The ring is a 16px comet on a 2px track, in a slot before the label. The
- * slot is the first column of an inline grid, and it grows from 0 to 25px (the
- * ring and its gap), so the button widens and stays centred; the label is never
+ * slot is the first column of an inline grid, and it grows from 0 to 32px (the
+ * ring and its gap, R-63), so the button widens and stays centred; the label is never
  * overlaid. The gap lives in the slot, so the grid has no column gap and the
  * action's 9px `gap` is left alone for every button that has no ring.
  *
@@ -1458,7 +1458,7 @@ span.pr-field-shell::after {
     transition:inset var(--pr-loading-exit-shape-duration,213.33ms) var(--pr-ease-settle) var(--pr-loading-exit-shape-delay,80ms)
 }
 :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true]:has(> .pr-loading-ring) {
-    --_slot:var(--pr-loading-ring-slot,25px);
+    --_slot:var(--pr-loading-ring-slot,32px);
     transition:grid-template-columns var(--pr-loading-enter-width-duration,293.33ms) var(--pr-ease-enter) var(--pr-loading-enter-width-delay,0ms),box-shadow var(--pr-loading-enter-shape-duration,213.33ms) var(--pr-ease-settle) var(--pr-loading-enter-shape-delay,0ms),transform var(--pr-loading-enter-shape-duration,213.33ms) var(--pr-ease-settle) var(--pr-loading-enter-shape-delay,0ms),background-color var(--pr-state) var(--pr-ease-settle)
 }
 :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true]:has(> .pr-loading-ring)::after {
@@ -1644,8 +1644,8 @@ html[data-motion=reduce] .pr-progress[role=progressbar]:not([aria-valuenow])::be
     block-size:var(--_size);
     border-radius:50%;
     background:conic-gradient(from var(--_from,0deg),var(--_signal-ink,var(--pr-primary)) calc(var(--pr-progress-value,0%) * var(--_span,1)),var(--_track) 0);
-    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - var(--pr-progress-ring-stroke,8px) - .5px),#000 calc(100% - var(--pr-progress-ring-stroke,8px) + .5px));
-    mask:radial-gradient(farthest-side,transparent calc(100% - var(--pr-progress-ring-stroke,8px) - .5px),#000 calc(100% - var(--pr-progress-ring-stroke,8px) + .5px))
+    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - var(--pr-progress-ring-stroke,6px) - .5px),#000 calc(100% - var(--pr-progress-ring-stroke,6px) + .5px));
+    mask:radial-gradient(farthest-side,transparent calc(100% - var(--pr-progress-ring-stroke,6px) - .5px),#000 calc(100% - var(--pr-progress-ring-stroke,6px) + .5px))
 }
 .pr-progress-ring.half {
     --_size:var(--pr-progress-ring-size,104px);

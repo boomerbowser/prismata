@@ -118,7 +118,7 @@ for (const mode of ['light', 'dark']) {
     return out;
   });
   const slotEnd = L.at(-1).slot;
-  if (Math.abs(L[0].slot) > 0.5 || Math.abs(slotEnd - 25) > 0.5) fail(where, `loading's slot opens ${L[0].slot}px to ${slotEnd}px, not 0 to 25px by 340ms`);
+  if (Math.abs(L[0].slot) > 0.5 || Math.abs(slotEnd - 32) > 0.5) fail(where, `loading's slot opens ${L[0].slot}px to ${slotEnd}px, not 0 to 32px by 340ms`);
   if (!(L[1].slot > 0 && L[2].slot > L[1].slot)) fail(where, `loading's slot does not open at once (${L.map((f) => f.slot.toFixed(1)).join(', ')})`);
   if (L[1].ring > 0.01 || !(L.at(-1).ring > 0.95)) fail(where, `the ring is ${L[1].ring} at 80ms and ${L.at(-1).ring} at 340ms; it fades in from 120ms`);
   for (const e of errors) fail(where, `page error: ${e}`);

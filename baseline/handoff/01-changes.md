@@ -268,8 +268,8 @@ their language needs it; the button's confirmed states are unchanged.)
 |---|---|---|---|
 | **Hover** | the sheen moves to 40%; shadows unchanged (`core/assets/motion.js`) | **Convex.** The float elevation stays exactly as at rest, and the button rises 1pt. The face bulges: lit top, shaded bottom, a light outside the top-left, prismatic tints at the edges. A bulge layer over the pad carries the dome across the whole face. | Confirmed |
 | **Pressed** | `translateY(1px)`; shadows unchanged (`core/assets/prismata.css`, `button:active`) | **Concave.** Pushed 2pt into the surface: only a contact shadow remains outside, with a recessed shade and a prismatic band inside. The sheen dims to 40% and the Haze pad squeezes 1pt. | Confirmed |
-| **Loading** | not designed | **Held.** Float elevation unchanged, a shallow dip, the sheen at 50%. A 16pt progress ring sits before the label (gap 9). The button **grows to contain the ring**. `aria-busy`; it never looks disabled. | Confirmed |
-| **Entering and leaving loading** | none | Entering from pressed: the width opens 25pt over 293ms while the press settles into the dip over 213ms; the ring fades in from 120ms. Leaving: the ring fades out over 160ms; from 80ms the button narrows and rises back to rest. No delay, no minimum time. | Confirmed |
+| **Loading** | not designed | **Held.** Float elevation unchanged, a shallow dip, the sheen at 50%. A 16pt progress ring sits before the label (gap 16, R-63; 9 before it). The button **grows to contain the ring**. `aria-busy`; it never looks disabled. | Confirmed |
+| **Entering and leaving loading** | none | Entering from pressed: the width opens 32pt (R-63; 25 before it) over 293ms while the press settles into the dip over 213ms; the ring fades in from 120ms. Leaving: the ring fades out over 160ms; from 80ms the button narrows and rises back to rest. No delay, no minimum time. | Confirmed |
 
 Light and dark mode have **separate recipes** for hover, pressed and loading: dark mode
 is not light mode with other opacities. See [mechanisms §4](02-mechanisms.md#4-the-dark-mode-rule).
