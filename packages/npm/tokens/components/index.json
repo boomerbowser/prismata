@@ -1,0 +1,36 @@
+{
+ "$description": "Prismata’s component model (approved by Meridian, 16 December 2026): each component’s parts, layout and per-part state changes, in Prismata’s own terms and for every platform. Generated from the baseline record (baseline/record/components/) by tools/build-components.cjs; do not edit. One file per category; patterns.json holds the parts that several components share. A state’s family is drawn as tokens/states.json says; surfaces are the ids in tokens/surfaces.json; geometry names values in the record by path.",
+ "patterns": "patterns.json",
+ "categories": [
+  {
+   "category": "actions",
+   "file": "actions.json",
+   "components": [
+    "button",
+    "icon-button",
+    "close-button",
+    "floating-action",
+    "copy-button",
+    "button-group",
+    "split-button",
+    "action-bar",
+    "speed-dial"
+   ]
+  }
+ ],
+ "pending": [
+  "blocks",
+  "charts",
+  "commerce",
+  "data-display",
+  "feedback",
+  "inputs",
+  "layout",
+  "media",
+  "navigation",
+  "overlays",
+  "screens",
+  "typography",
+  "utility"
+ ]
+}
