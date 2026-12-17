@@ -26,29 +26,18 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const STAMPS = path.join(ROOT, 'build-stamps.json');
 const FOLDER = path.join(ROOT, 'Prismata Baseline');
 const BUILDER = path.join(ROOT, 'PrismataBaseline.sketchplugin/Contents/Sketch/build.js');
-// the builder runs model.js too (the component model's one reading), so both are the builder
-const BUILDER_FILES = [BUILDER, path.join(ROOT, 'PrismataBaseline.sketchplugin/Contents/Sketch/model.js')];
 const SEED = path.join(ROOT, 'record/seed.json');
-const MODEL = path.join(ROOT, 'record/components');
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 
-// The record a document is drawn from: seed.json and, since the component model (approved
-// 16 December 2026), every file in record/components/. With no model files the hash is
-// seed.json's alone, as it was before, so existing stamps stay valid until a model file exists.
+// The builder is build.js and the record is seed.json. The component model
+// (record/components/) is core's reading of the documents, checked against them by
+// tools/check-model.mjs; it draws nothing, so it is not part of the record (R-64).
 export function builderHash() {
-  const files = BUILDER_FILES.filter((f) => fs.existsSync(f));
-  if (files.length === 1) return sha(BUILDER);
-  const h = crypto.createHash('sha256');
-  for (const f of files) h.update('\0' + path.basename(f) + '\0').update(fs.readFileSync(f));
-  return h.digest('hex');
+  return sha(BUILDER);
 }
 
 export function recordHash() {
-  const files = fs.existsSync(MODEL) ? fs.readdirSync(MODEL).filter((f) => f.endsWith('.json')).sort() : [];
-  if (!files.length) return sha(SEED);
-  const h = crypto.createHash('sha256').update(fs.readFileSync(SEED));
-  for (const f of files) h.update('\0components/' + f + '\0').update(fs.readFileSync(path.join(MODEL, f)));
-  return h.digest('hex');
+  return sha(SEED);
 }
 const read = () => (fs.existsSync(STAMPS) ? JSON.parse(fs.readFileSync(STAMPS, 'utf8')) : {});
 
