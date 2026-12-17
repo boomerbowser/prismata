@@ -129,7 +129,7 @@ function validate(categories, surfaces, presets) {
       const made = new Set((c.surface || []).flatMap((s) => surfaces.byId.get(s)?.materials ?? []));
       const awaiting = UNMEASURED[c.id];
       let used = false;
-      for (const field of ['material', 'anatomy']) {
+      for (const field of ['material', 'anatomy', 'summary']) {
         const prose = String(c[field] || '').replace(/`[^`]*`/g, '');
         for (const m of prose.match(/\b(Plastic|Frost|Resin|Haze|Stone|Mirage)\b/g) || []) {
           if (made.has(m)) continue;
@@ -223,7 +223,9 @@ function chapter(categories, stats, surfaces) {
     for (const c of category.components) {
       lines.push(`### ${c.name}`);
       lines.push('');
-      lines.push(c.anatomy);
+      /* A modelled component has a summary (what it is for, authored) and an anatomy generated
+         from the component model (what it is made of). */
+      lines.push(c.summary ? `${c.summary} ${c.anatomy}` : c.anatomy);
       lines.push('');
       /* A two-column property table has nothing to put in a header, so it is
          emitted headerless as raw HTML rather than carrying an empty band. */
