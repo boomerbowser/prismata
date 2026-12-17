@@ -26,6 +26,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const STAMPS = path.join(ROOT, 'build-stamps.json');
 const FOLDER = path.join(ROOT, 'Prismata Baseline');
 const BUILDER = path.join(ROOT, 'PrismataBaseline.sketchplugin/Contents/Sketch/build.js');
+// the builder runs model.js too (the component model's one reading), so both are the builder
+const BUILDER_FILES = [BUILDER, path.join(ROOT, 'PrismataBaseline.sketchplugin/Contents/Sketch/model.js')];
 const SEED = path.join(ROOT, 'record/seed.json');
 const MODEL = path.join(ROOT, 'record/components');
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
@@ -33,6 +35,14 @@ const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest
 // The record a document is drawn from: seed.json and, since the component model (approved
 // 16 December 2026), every file in record/components/. With no model files the hash is
 // seed.json's alone, as it was before, so existing stamps stay valid until a model file exists.
+export function builderHash() {
+  const files = BUILDER_FILES.filter((f) => fs.existsSync(f));
+  if (files.length === 1) return sha(BUILDER);
+  const h = crypto.createHash('sha256');
+  for (const f of files) h.update('\0' + path.basename(f) + '\0').update(fs.readFileSync(f));
+  return h.digest('hex');
+}
+
 export function recordHash() {
   const files = fs.existsSync(MODEL) ? fs.readdirSync(MODEL).filter((f) => f.endsWith('.json')).sort() : [];
   if (!files.length) return sha(SEED);
@@ -48,7 +58,7 @@ export function writeStamp(name, builder, record) {
   const file = path.join(FOLDER, name + '.sketch');
   if (!fs.existsSync(file)) throw new Error('no document ' + file);
   const all = read();
-  all[name] = { builder: builder || sha(BUILDER), record: record || recordHash(), document: sha(file), built: new Date(fs.statSync(file).mtimeMs).toISOString() };
+  all[name] = { builder: builder || builderHash(), record: record || recordHash(), document: sha(file), built: new Date(fs.statSync(file).mtimeMs).toISOString() };
   fs.writeFileSync(STAMPS, JSON.stringify(Object.fromEntries(Object.keys(all).sort().map((k) => [k, all[k]])), null, 1) + '\n');
   return all[name];
 }
@@ -67,7 +77,7 @@ export function verifyStamp(name, builder, record, rebuilt, compared) {
 
 // One line per document that is not from the current builder and record. Empty when all are.
 export function staleDocuments() {
-  const all = read(), b = sha(BUILDER), r = recordHash(), out = [];
+  const all = read(), b = builderHash(), r = recordHash(), out = [];
   const docs = fs.readdirSync(FOLDER).filter((f) => f.endsWith('.sketch')).sort().map((f) => f.slice(0, -7));
   for (const d of docs) {
     const s = all[d], why = [];
@@ -90,7 +100,7 @@ export function checkStamps(fails) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  if (process.argv[2] === 'hashes') console.log(sha(BUILDER) + ' ' + recordHash());
+  if (process.argv[2] === 'hashes') console.log(builderHash() + ' ' + recordHash());
   else if (process.argv[2] === 'write') { const s = writeStamp(process.argv[3], process.argv[4], process.argv[5]); console.log(`stamped ${process.argv[3]}: builder ${s.builder.slice(0, 8)}, record ${s.record.slice(0, 8)}`); }
   else if (process.argv[2] === 'verify') { const s = verifyStamp(process.argv[3], process.argv[4], process.argv[5], process.argv[6], Number(process.argv[7])); console.log(`verified ${process.argv[3]}: builder ${s.builder.slice(0, 8)}, record ${s.record.slice(0, 8)}, the committed build unchanged`); }
   else { const r = staleDocuments(); console.log(r.stale.length ? r.stale.join('\n') : `all ${r.documents} documents are from the current builder and record`); process.exit(r.stale.length ? 1 : 0); }
