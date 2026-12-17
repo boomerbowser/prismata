@@ -2247,7 +2247,7 @@
         {
           "id": "date-range-picker",
           "name": "Date range picker",
-          "anatomy": "A Resin panel holding a head and four cells.",
+          "anatomy": "A Resin panel holding a head and four cells. Start selected, complete, complete and hover preview take the selected tint.",
           "states": [
             "empty",
             "start-selected",
@@ -2388,7 +2388,7 @@
         {
           "id": "form-field",
           "name": "Form field",
-          "anatomy": "A label, a Resin shell holding a dipped Haze well and the value and an alert glyph when required or invalid and a line of text. Required marks the well with the attention pair. Invalid marks the well with the danger pair.",
+          "anatomy": "A label, a Resin shell holding a dipped Haze well and the value and an alert glyph when required or invalid and a line of text. Required marks the label with the attention pair. Invalid marks the well with the danger pair.",
           "states": [
             "default",
             "required",

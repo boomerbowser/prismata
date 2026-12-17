@@ -1078,7 +1078,7 @@ A calendar surface with month navigation, a day grid and today and selected trea
 
 ### Date range picker
 
-Date picker anatomy with a start, an end and a filled span between them. A Resin panel holding a head and four cells.
+Date picker anatomy with a start, an end and a filled span between them. A Resin panel holding a head and four cells. Start selected, complete, complete and hover preview take the selected tint.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>empty, start-selected, complete, hover-preview, disabled</td></tr>
@@ -1144,7 +1144,7 @@ A bounded region accepting dragged files, with idle, hovering and rejecting stat
 
 ### Form field
 
-The wrapper binding a label, control, helper text and error message together. A label, a Resin shell holding a dipped Haze well and the value and an alert glyph when required or invalid and a line of text. Required marks the well with the attention pair. Invalid marks the well with the danger pair.
+The wrapper binding a label, control, helper text and error message together. A label, a Resin shell holding a dipped Haze well and the value and an alert glyph when required or invalid and a line of text. Required marks the label with the attention pair. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, required, invalid, disabled</td></tr>
