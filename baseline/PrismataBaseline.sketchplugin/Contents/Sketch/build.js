@@ -57,6 +57,7 @@ const LAYERS_SEL = NSSelectorFromString('layers');
 const treeOf = (n) => { const kids = n.respondsToSelector(LAYERS_SEL) ? n.layers() : null; return { name: String(n.name()), layers: kids ? Array.from({ length: kids.count() }, (_, i) => treeOf(kids.objectAtIndex(i))) : undefined }; };
 function checkCell(id, st, fam, m, g) { const probs = MODEL.compareCell(id, st, fam, m, treeOf(g.sketchObject)); if (probs.length) throw new Error('the drawing disagrees with the model: ' + probs.join('; ')); }
 const BTN = (name) => MODEL.part('button', name); // the button pattern's parts
+const PN = (owner, part) => MODEL.name(owner, part); // the name the model gives a part's layer
 
 function write(p, t) { NSString.stringWithString(t).writeToFile_atomically_encoding_error(p, true, NSUTF8StringEncoding, null); }
 function read(p) { return String(NSString.stringWithContentsOfFile_encoding_error(p, NSUTF8StringEncoding, null)); }
@@ -2569,10 +2570,10 @@ function dialogCell(g, id, st, fam, p, m, x, y) {
     const F = SPF(), T = F.textEdge, dw = 288, pad = G3().dialogPad, hh = 80, dh = pad + hh + 16 + 40 + pad, dx = (w - dw) / 2, dy = 12;
     dialogPlate(sc, p, m, dx, dy, dw, dh);
     hazePlate(sc, p, m, 'Haze', dx + pad, dy + pad, dw - 2 * pad, hh, 'Decision surface / Haze', SEED.shape.frostRadius - pad);
-    lbl(sc, 'Publish this report?', m, dx + pad + T, dy + pad + 14, dw - 2 * pad - 2 * T, { name: 'Dialog title', color: col(p, m, 'text').sketch, weight: 700 });
-    cpt(sc, 'Everyone in Atlas will see it.', m, dx + pad + T, dy + pad + 40, dw - 2 * pad - 2 * T, { name: 'Dialog body', color: col(p, m, 'muted').sketch });
-    const a = ctl(sc, p, m, 'neutral', 'default', dx + pad, dy + dh - pad - 40, 'Cancel', { name: 'Dialog action' });
-    ctl(sc, p, m, 'primary', 'default', dx + pad + a.w + F.beside, dy + dh - pad - 40, 'Publish', { name: 'Dialog action' });
+    lbl(sc, 'Publish this report?', m, dx + pad + T, dy + pad + 14, dw - 2 * pad - 2 * T, { name: PN('dialog', 'Title'), color: col(p, m, 'text').sketch, weight: 700 });
+    cpt(sc, 'Everyone in Atlas will see it.', m, dx + pad + T, dy + pad + 40, dw - 2 * pad - 2 * T, { name: PN('dialog', 'Body'), color: col(p, m, 'muted').sketch });
+    const a = ctl(sc, p, m, MODEL.part('dialog', 'Cancel').variant, 'default', dx + pad, dy + dh - pad - 40, 'Cancel', { name: 'Dialog action' });
+    ctl(sc, p, m, MODEL.part('dialog', 'Confirm').variant, 'default', dx + pad + a.w + F.beside, dy + dh - pad - 40, 'Publish', { name: 'Dialog action' });
   });
   if (isMove(st)) moveNote(g, p, m, st, x, y + SH3 + 8, id);
 }
@@ -2581,10 +2582,10 @@ function drawerCell(g, id, st, fam, p, m, x, y) {
     mirage(sc, p, m, 0, 0, w, h);
     const F = SPF(), T = F.textEdge, N = F.nest, pw = 176, px = w - pw + (st === 'dragging' ? 48 : 0), ink = col(p, m, 'text').sketch, muted = col(p, m, 'muted');
     frostPanel(sc, p, m, px, 0, pw + 60, h, 'Drawer / Frost'); // runs past the edge: panel radius on the inner edges only
-    lbl(sc, 'Filters', m, px + T, N + 9.5, 80, { name: 'Drawer label', color: ink, weight: 700 });
-    ctl(sc, p, m, 'quiet', 'default', px + pw - N - 40, N, null, { w: 40, icon: GLYPH.close, iconSize: 18, name: 'Drawer close' });
-    Array.of('Status', 'Owner', 'Date').forEach((t, i) => lbl(sc, t, m, px + T, 80 + i * 40, pw - 2 * T, { name: 'Drawer row', color: ink, weight: 600 }));
-    if (st === 'dragging') bar(sc, 'Drag handle', px + 7, h / 2 - 18, 4, 36, muted);
+    lbl(sc, 'Filters', m, px + T, N + 9.5, 80, { name: PN('drawer', 'Label'), color: ink, weight: 700 });
+    ctl(sc, p, m, MODEL.part('drawer', 'Close').variant, 'default', px + pw - N - 40, N, null, { w: 40, icon: GLYPH.close, iconSize: 18, name: 'Drawer close' });
+    Array.of('Status', 'Owner', 'Date').slice(0, MODEL.part('drawer', 'Row').repeats).forEach((t, i) => lbl(sc, t, m, px + T, 80 + i * 40, pw - 2 * T, { name: PN('drawer', 'Row'), color: ink, weight: 600 }));
+    if (st === 'dragging') bar(sc, PN('drawer', 'Drag handle'), px + 7, h / 2 - 18, 4, 36, muted);
   });
   if (st === 'dragging') cpt(g, 'Follows the finger; lets go to open or closed', m, x, y + SH3 + 8, 300, { name: 'Note', color: col(p, m, 'muted').sketch });
 }
@@ -2605,8 +2606,8 @@ function popoverCell(g, id, st, fam, p, m, x, y) {
   overlayArrow(g, p, m, x + 40, up ? py + ph : py);
   frostPanel(g, p, m, x, py, pw, ph, 'Popover / Frost');
   readingFill(g, p, m, x + ins, py + ins, pw - 2 * ins, ph - 2 * ins);
-  lbl(g, 'Share this report', m, x + ins + T, py + ins + 14, pw - 2 * ins - 2 * T, { name: 'Popover title', color: col(p, m, 'text').sketch, weight: 700 });
-  cpt(g, 'Anyone with the link can view.', m, x + ins + T, py + ins + 40, pw - 2 * ins - 2 * T, { name: 'Popover body', color: col(p, m, 'muted').sketch });
+  lbl(g, 'Share this report', m, x + ins + T, py + ins + 14, pw - 2 * ins - 2 * T, { name: PN('popover', 'Title'), color: col(p, m, 'text').sketch, weight: 700 });
+  cpt(g, 'Anyone with the link can view.', m, x + ins + T, py + ins + 40, pw - 2 * ins - 2 * T, { name: PN('popover', 'Body'), color: col(p, m, 'muted').sketch });
   if (up) cpt(g, 'Flipped to stay in view', m, x + 124, ty + 13, 200, { name: 'Note', color: col(p, m, 'muted').sketch });
 }
 const HOVER_W = 300, HOVER_H = 104;
@@ -2614,10 +2615,10 @@ function hoverCardBody(g, p, m, x, py, pw, ph) {
   const F = SPF(), ins = G3().hazeInset, ax = x + ins + F.edge, tx = ax + 40 + F.gap;
   frostPanel(g, p, m, x, py, pw, ph, 'Hover card / Frost');
   readingFill(g, p, m, x + ins, py + ins, pw - 2 * ins, ph - 2 * ins);
-  new ShapePath({ name: 'Avatar', shapeType: ShapePath.ShapeType.Oval, parent: g, frame: new Rectangle(ax, py + ins + F.edge, 40, 40), style: { fills: Array.of(solid(colourRef(p, m, 'primary-soft'))), borders: [] } });
+  new ShapePath({ name: PN('hover-card', 'Avatar'), shapeType: ShapePath.ShapeType.Oval, parent: g, frame: new Rectangle(ax, py + ins + F.edge, 40, 40), style: { fills: Array.of(solid(colourRef(p, m, 'primary-soft'))), borders: [] } });
   const t0 = py + ins + F.textLine - 4; // the title's capitals the text floor from the fill's top
-  lbl(g, 'Meridian Digital', m, tx, t0, x + pw - ins - F.textEdge - tx, { name: 'Card title', color: col(p, m, 'text').sketch, weight: 700 });
-  cpt(g, 'Design studio · 12 members', m, tx, t0 + 26, x + pw - ins - F.textEdge - tx, { name: 'Card body', color: col(p, m, 'muted').sketch });
+  lbl(g, 'Meridian Digital', m, tx, t0, x + pw - ins - F.textEdge - tx, { name: PN('hover-card', 'Title'), color: col(p, m, 'text').sketch, weight: 700 });
+  cpt(g, 'Design studio · 12 members', m, tx, t0 + 26, x + pw - ins - F.textEdge - tx, { name: PN('hover-card', 'Body'), color: col(p, m, 'muted').sketch });
 }
 function hoverCardCell(g, id, st, fam, p, m, x, y) {
   anchorText(g, p, m, 'Meridian Digital', x, y + 6);
@@ -2639,7 +2640,7 @@ function tooltipCell(g, id, st, fam, p, m, x, y) {
   const w = 196;
   overlayArrow(g, p, m, x + 22, y + 36);
   frostPanel(g, p, m, x, y, w, 36, 'Tooltip / Frost', G3().tooltipRadius);
-  cpt(g, 'More about this setting', m, x + 16, y + 9, w - 32, { name: 'Tooltip text', color: col(p, m, 'text').sketch });
+  cpt(g, 'More about this setting', m, x + 16, y + 9, w - 32, { name: PN('tooltip', 'Text'), color: col(p, m, 'text').sketch });
 }
 function scrimCell(g, id, st, fam, p, m, x, y) { sceneBox(g, p, m, x, y, st === 'hidden' ? null : (sc, w, h) => { mirage(sc, p, m, 0, 0, w, h); }); }
 function portalCell(g, id, st, fam, p, m, x, y) { cpt(g, st === 'unmounted' ? '— nothing is drawn' : '— no look of its own: it only says where an overlay is drawn', m, x, y + 14, 290, { name: 'No appearance', color: col(p, m, 'muted').sketch }, 36); }
@@ -2649,13 +2650,13 @@ function floatingCell(g, id, st, fam, p, m, x, y) {
   if (fam === 'focus') focusRing(g, p, m, x, y, w, h, SEED.shape.frostRadius);
   const R = resinPanel(g, p, m, x + ox, y + oy, w, h, 'Window / Resin');
   if (lifted) { const fl = shadowStyle(Tk.elevation.float), sh = R.layers[0]; sh.style.fills = Array.of(solid(colourRef(p, m, 'surface'))); sh.style.shadows = fl.shadows; sh.style.innerShadows = fl.innerShadows; R.name = 'Window / lifted: opaque surface, float shadow'; }
-  lbl(g, 'Inspector', m, x + ox + T, y + oy + N, 120, { name: 'Window title', color: ink.sketch, weight: 700 });
+  lbl(g, 'Inspector', m, x + ox + T, y + oy + N, 120, { name: PN('floating-window', 'Title'), color: ink.sketch, weight: 700 });
   GLYPH.close(g, x + ox + w - N - 20, y + oy + N, 20, muted);
   hazePlate(g, p, m, 'Haze', x + ox + N, y + oy + 52, w - 2 * N, h - 52 - N, 'Window content / Haze', Math.max(8, SEED.shape.frostRadius - N));
-  cpt(g, big ? 'Width 270 · Height 148' : 'Width 240 · Height 124', m, x + ox + N + T, y + oy + 52 + 16, w - 2 * N - 2 * T, { name: 'Window body', color: muted.sketch });
+  cpt(g, big ? 'Width 270 · Height 148' : 'Width 240 · Height 124', m, x + ox + N + T, y + oy + 52 + 16, w - 2 * N - 2 * T, { name: PN('floating-window', 'Body'), color: muted.sketch });
   if (big) dashedBox(g, p, m, 'Size before', x, y, w0, h0, SEED.shape.frostRadius);
   const hd = new Group({ name: 'Resize handle', parent: g });
-  bar(hd, 'Handle a', x + ox + w - 24, y + oy + h - 14, 12, 2, muted, -45); bar(hd, 'Handle b', x + ox + w - 18, y + oy + h - 11, 6, 2, muted, -45);
+  bar(hd, PN('floating-window', 'Handle a'), x + ox + w - 24, y + oy + h - 14, 12, 2, muted, -45); bar(hd, PN('floating-window', 'Handle b'), x + ox + w - 18, y + oy + h - 11, 6, 2, muted, -45);
   hd.adjustToFit();
 }
 function arrowCell(g, id, st, fam, p, m, x, y) {
@@ -4687,6 +4688,7 @@ function b3Cell(parent, id, st, p, m, x, y) {
   const fam = famOf(id, st), g = new Group({ name: 'Comp / ' + id + ' / ' + st, parent }), draw = b3Draw(id);
   draw(g, id, st, fam, p, m, x, y);
   if (fam === 'quiet' && !hasDim(g)) g.style.opacity = SEED.control.states.disabled.opacity;
+  if (p === 'prism' && MODEL.hasComponent(id)) checkCell(id, st, fam, m, g); // a modelled component, as tools/check-model.mjs reads it
   g.adjustToFit();
   return g;
 }

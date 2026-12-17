@@ -1,112 +1,112 @@
 {
  "01 Foundations": {
-  "builder": "f16aa2b4bca64f54193712930699e24c3cf4ed3e1926b9441a4ed69e53dc4e34",
-  "record": "94fec9cafd9b3735b281b6026e4377b891e50e29b3d44b87b8e793ad2fcdb60c",
+  "builder": "69cd706be4c8d78d387ee661e98443f4e52b8ae8b08fa1a14739d23a4c886fd8",
+  "record": "36b25230057e53c446c7ac5f9ad255575ad1a87f2b97078bad641957b94817bb",
   "document": "38bd6d22f65d2aa352fd2d4accabf985003702d81e4f2ce4d0ac13f59b85f378",
-  "built": "2026-12-16T23:57:08.780Z",
+  "built": "2026-12-17T02:15:47.486Z",
   "verified": {
-   "rebuild": "f18d813ca62b28bf601bd4f2b816d7fa754fc9ac35cff468d792a2e9d72fe69e",
+   "rebuild": "08f06ba652b664d3b7d93d78be33dd21721d29aa867cbdf1028608353c329309",
    "values": 1076370,
-   "at": "2026-12-16T23:57:14.466Z"
+   "at": "2026-12-17T02:15:55.785Z"
   }
  },
  "02 Guides": {
-  "builder": "f16aa2b4bca64f54193712930699e24c3cf4ed3e1926b9441a4ed69e53dc4e34",
-  "record": "94fec9cafd9b3735b281b6026e4377b891e50e29b3d44b87b8e793ad2fcdb60c",
+  "builder": "69cd706be4c8d78d387ee661e98443f4e52b8ae8b08fa1a14739d23a4c886fd8",
+  "record": "36b25230057e53c446c7ac5f9ad255575ad1a87f2b97078bad641957b94817bb",
   "document": "e653ab0cbcdabb0b5f9b97fc4ab7f27d9243c602f9f72ad36a401c1b2d1c0859",
-  "built": "2026-12-16T23:58:21.057Z",
+  "built": "2026-12-17T02:17:08.375Z",
   "verified": {
-   "rebuild": "9febd3070c76914894e3959e16db6a28cbe2179bf7e10e56365f89c84e1d7cdd",
+   "rebuild": "82b2a4d5682018181f7f9a71a14f3e85cf25002522b7d56f62dbd5aaf9196c95",
    "values": 1000883,
-   "at": "2026-12-16T23:58:29.301Z"
+   "at": "2026-12-17T02:17:18.488Z"
   }
  },
  "03 Motion": {
-  "builder": "f16aa2b4bca64f54193712930699e24c3cf4ed3e1926b9441a4ed69e53dc4e34",
-  "record": "94fec9cafd9b3735b281b6026e4377b891e50e29b3d44b87b8e793ad2fcdb60c",
+  "builder": "69cd706be4c8d78d387ee661e98443f4e52b8ae8b08fa1a14739d23a4c886fd8",
+  "record": "36b25230057e53c446c7ac5f9ad255575ad1a87f2b97078bad641957b94817bb",
   "document": "2cab6dbb2676a00d034d473ac25154dcc6bfa68357f33f6265e862d1c7ed0de8",
-  "built": "2026-12-16T23:59:51.697Z",
+  "built": "2026-12-17T02:18:52.602Z",
   "verified": {
-   "rebuild": "ea11b447fedb9d61f1a389912c6bff292c27d969be4d658bc57c08e054fed2d4",
+   "rebuild": "2146037874a18539ec9ac1c9f5a2f6a2fcdca0dc8369dda351f8154d0064214a",
    "values": 1420545,
-   "at": "2026-12-17T00:00:05.055Z"
+   "at": "2026-12-17T02:19:11.928Z"
   }
  },
  "04 Actions and inputs": {
-  "builder": "f16aa2b4bca64f54193712930699e24c3cf4ed3e1926b9441a4ed69e53dc4e34",
-  "record": "94fec9cafd9b3735b281b6026e4377b891e50e29b3d44b87b8e793ad2fcdb60c",
+  "builder": "69cd706be4c8d78d387ee661e98443f4e52b8ae8b08fa1a14739d23a4c886fd8",
+  "record": "36b25230057e53c446c7ac5f9ad255575ad1a87f2b97078bad641957b94817bb",
   "document": "dcace21e329f8fd8f5a27769a7c0eb746050db0125cd890e162ffa6aa219dfa7",
-  "built": "2026-12-17T00:02:44.698Z",
+  "built": "2026-12-17T02:22:09.746Z",
   "verified": {
-   "rebuild": "2bee090a5f6fe4e8c5d55dc1ea3882d31b889498a78fda28510320fe723257fe",
+   "rebuild": "b58cb88d6816cf97a5455e181d89b02eae6890a589a6ed54fc0f41152c48876e",
    "values": 4696735,
-   "at": "2026-12-17T00:03:09.913Z"
+   "at": "2026-12-17T02:22:37.854Z"
   }
  },
  "05 Navigation, overlays and feedback": {
-  "builder": "f16aa2b4bca64f54193712930699e24c3cf4ed3e1926b9441a4ed69e53dc4e34",
-  "record": "94fec9cafd9b3735b281b6026e4377b891e50e29b3d44b87b8e793ad2fcdb60c",
+  "builder": "69cd706be4c8d78d387ee661e98443f4e52b8ae8b08fa1a14739d23a4c886fd8",
+  "record": "36b25230057e53c446c7ac5f9ad255575ad1a87f2b97078bad641957b94817bb",
   "document": "5a829a04374f18ee032cf95cbe846550aabc41b4b3afd4a578f118a7f2d16912",
-  "built": "2026-12-17T00:04:52.273Z",
+  "built": "2026-12-17T02:24:32.094Z",
   "verified": {
-   "rebuild": "a26e67cd1c4eef7c94ab49e557f41c43cd33506963bbbafdb71ce488901f733d",
+   "rebuild": "4bcb933e0fe1d1de8d6e6b77a0c344f01dad269eefafa5db2b99a5b143a5e81e",
    "values": 2118995,
-   "at": "2026-12-17T00:05:04.454Z"
+   "at": "2026-12-17T02:24:44.514Z"
   }
  },
  "06 Data display and typography": {
-  "builder": "f16aa2b4bca64f54193712930699e24c3cf4ed3e1926b9441a4ed69e53dc4e34",
-  "record": "94fec9cafd9b3735b281b6026e4377b891e50e29b3d44b87b8e793ad2fcdb60c",
+  "builder": "69cd706be4c8d78d387ee661e98443f4e52b8ae8b08fa1a14739d23a4c886fd8",
+  "record": "36b25230057e53c446c7ac5f9ad255575ad1a87f2b97078bad641957b94817bb",
   "document": "79f24bb7303a49a52ebb4fd33ce89d571832ca9792f75121b9ed1d53e2b55048",
-  "built": "2026-12-17T00:07:08.933Z",
+  "built": "2026-12-17T02:27:02.736Z",
   "verified": {
-   "rebuild": "0c76c596ba01e6071bade1776c0aa25d3ea3fb9364c904e64a70bf0cfa94d9d5",
+   "rebuild": "170ef0cc52900f19e47df77091292efe4d21ab49b3c7b6882ea8ee4abfa4b155",
    "values": 2405722,
-   "at": "2026-12-17T00:07:22.318Z"
+   "at": "2026-12-17T02:27:19.312Z"
   }
  },
  "07 Layout and utility": {
-  "builder": "f16aa2b4bca64f54193712930699e24c3cf4ed3e1926b9441a4ed69e53dc4e34",
-  "record": "94fec9cafd9b3735b281b6026e4377b891e50e29b3d44b87b8e793ad2fcdb60c",
+  "builder": "69cd706be4c8d78d387ee661e98443f4e52b8ae8b08fa1a14739d23a4c886fd8",
+  "record": "36b25230057e53c446c7ac5f9ad255575ad1a87f2b97078bad641957b94817bb",
   "document": "40f50e98cb23f4aae3718a49f15d063f05673f25efb27e6b248d7775bd5c5c7b",
-  "built": "2026-12-17T00:08:26.203Z",
+  "built": "2026-12-17T02:28:28.718Z",
   "verified": {
-   "rebuild": "5153f2f2dafdb8853b2ee1ab6d650de2b6cfb736cb6b5b1e7ffc624a5017f12c",
+   "rebuild": "5294b8c7a910a561708cdd3746cd7c8b49469774c15c85a642598838331917a8",
    "values": 1204428,
-   "at": "2026-12-17T00:08:34.643Z"
+   "at": "2026-12-17T02:28:37.179Z"
   }
  },
  "08 Charts": {
-  "builder": "f16aa2b4bca64f54193712930699e24c3cf4ed3e1926b9441a4ed69e53dc4e34",
-  "record": "94fec9cafd9b3735b281b6026e4377b891e50e29b3d44b87b8e793ad2fcdb60c",
+  "builder": "69cd706be4c8d78d387ee661e98443f4e52b8ae8b08fa1a14739d23a4c886fd8",
+  "record": "36b25230057e53c446c7ac5f9ad255575ad1a87f2b97078bad641957b94817bb",
   "document": "5d49cdb6888e84fdffda4e6e32cf577ac556f0f03ccf15b6c581d7c0ad975738",
-  "built": "2026-12-17T00:10:52.265Z",
+  "built": "2026-12-17T02:30:58.435Z",
   "verified": {
-   "rebuild": "7e8973b2958a2973970e83bedcf6b3c4aa4db0c404c2ecc933ec5007c941d8a0",
+   "rebuild": "27c98a47566dbb9d59145a9d2289a630f4ac1cd8648a1374df83defbd7b7ce73",
    "values": 3179356,
-   "at": "2026-12-17T00:11:13.625Z"
+   "at": "2026-12-17T02:31:13.668Z"
   }
  },
  "09 Media and commerce": {
-  "builder": "f16aa2b4bca64f54193712930699e24c3cf4ed3e1926b9441a4ed69e53dc4e34",
-  "record": "94fec9cafd9b3735b281b6026e4377b891e50e29b3d44b87b8e793ad2fcdb60c",
+  "builder": "69cd706be4c8d78d387ee661e98443f4e52b8ae8b08fa1a14739d23a4c886fd8",
+  "record": "36b25230057e53c446c7ac5f9ad255575ad1a87f2b97078bad641957b94817bb",
   "document": "31493d56322096ed18321dada6f2f7fdb860165137910c968aff4d7685365675",
-  "built": "2026-12-17T00:13:10.238Z",
+  "built": "2026-12-17T02:33:15.379Z",
   "verified": {
-   "rebuild": "a125ca2837353c32b3cd8470388a8c7873f63c223dcb36a6f4623933fff2ab25",
+   "rebuild": "1b4569bf15dc6455b0882c96f929246240bae015181983b33a25e0ae3469c537",
    "values": 2619564,
-   "at": "2026-12-17T00:13:28.338Z"
+   "at": "2026-12-17T02:33:30.133Z"
   }
  },
  "10 Blocks and screens": {
-  "builder": "f16aa2b4bca64f54193712930699e24c3cf4ed3e1926b9441a4ed69e53dc4e34",
-  "record": "94fec9cafd9b3735b281b6026e4377b891e50e29b3d44b87b8e793ad2fcdb60c",
+  "builder": "69cd706be4c8d78d387ee661e98443f4e52b8ae8b08fa1a14739d23a4c886fd8",
+  "record": "36b25230057e53c446c7ac5f9ad255575ad1a87f2b97078bad641957b94817bb",
   "document": "7665f32b9ecac845ebc8fcbc871980ef56f8840a593cdcb93a435672897a1383",
-  "built": "2026-12-17T00:55:26.181Z",
+  "built": "2026-12-17T02:36:15.926Z",
   "verified": {
-   "rebuild": "61bbcf0d9bee4869c1f49433b030cedc50326fada84faf4c247162ebb02b3f8f",
+   "rebuild": "ceba712fe457becd152f3171fdf56e18d42393d7e98234d87410ea8a1d7b874d",
    "values": 3708237,
-   "at": "2026-12-17T00:56:37.884Z"
+   "at": "2026-12-17T02:36:36.346Z"
   }
  }
 }
