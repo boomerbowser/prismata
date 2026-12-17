@@ -636,3 +636,21 @@ test('selected ties with hover and press, a selected segment and a toggle set\'s
   assert.ok(ruleWith(rules, /^\.pr-group:has\(> \.pr-indicator\.pill\[data-placed\]\) > :is\(\[aria-pressed=true\]/, 'color:var(--pr-on-primary-soft)'), 'its label in on-primary-soft');
   assert.ok(ruleWith(rules, /^span\.pr-field-shell :is\(input,select,textarea\):focus-visible$/, 'box-shadow:var(--pr-shadow-dipped)'), 'a focused field keeps its well');
 });
+
+test('feedback: the recipes the component model draws a status with (5A)', () => {
+  const rules = cssRules(COMPONENT), is = (sel, ...needles) => rules.some((r) => r.selector.trim() === sel && needles.every((n) => r.body.includes(n)));
+  for (const s of ['success', 'attention', 'danger', 'info']) assert.ok(is(`:is(.pr-symbol-well,.pr-progress,.pr-progress-ring)[data-prismata-signal=${s}]`, `--_signal-surface:var(--pr-${s}-surface)`, `--_signal-ink:var(--pr-${s}-ink)`), `signal ${s}`);
+  assert.ok(is('.pr-symbol-well', 'background:var(--_signal-surface', 'color:var(--_signal-ink', 'border-radius:50%'), 'the symbol well wears the pair');
+  assert.ok(is('.pr-progress', 'box-shadow:var(--pr-shadow-dipped)'), 'the bar is a dipped groove, as the slider track is');
+  assert.ok(is('.pr-progress[data-prismata-signal]::before', 'background:var(--_signal-ink'), 'a signal paints the fill');
+  assert.ok(is('.pr-progress-ring::before', 'conic-gradient(fromvar(--_from,0deg)', 'var(--pr-progress-ring-stroke'), 'the ring is an arc of the value');
+  assert.ok(is('.pr-progress-ring.half', '--_from:270deg', '--_span:.5', 'overflow:hidden', 'var(--pr-haze-fill)'), 'the half ring');
+  assert.ok(is('.pr-progress-ring[role=progressbar]:not([aria-valuenow])::before', 'var(--pr-loading-ring-arc-ink)', 'animation:pr-loading-turn'), 'a ring of unknown length turns');
+  assert.ok(is('.pr-loader', 'var(--pr-loading-ring-arc-ink)', 'var(--pr-loader-size,24px)', 'var(--pr-loader-stroke,3px)'), 'the loader');
+  for (let n = 2; n <= 6; n++) assert.ok(is(`.pr-meter-segment:nth-child(6n+${n})`, `var(--pr-chart-series-${n})`), `segment ${n}`);
+  assert.ok(is('.pr-target-highlight', 'inset:-5px', 'solidvar(--pr-primary)'), 'the tour highlight');
+  const flat = read(COMPONENT).replace(/\s+/g, '');
+  assert.ok(flat.includes('html[data-motion=reduce].pr-loader,html[data-motion=reduce].pr-progress-ring[role=progressbar]:not([aria-valuenow])::before{animation:none}'), 'data-motion stills them');
+  assert.ok(flat.includes('@media(prefers-reduced-motion:reduce){.pr-loader,.pr-progress-ring[role=progressbar]:not([aria-valuenow])::before{animation:none}}'), 'the media query stills them');
+  assert.ok(flat.includes('.pr-progress-ring::before{forced-color-adjust:none;'), 'forced colours keeps the arc');
+});

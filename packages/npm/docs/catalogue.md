@@ -39,8 +39,8 @@ Every component is made of one or more of these surfaces. Its Surface row names 
 | <a id="surface-resin-panel"></a>**Resin panel** `resin-panel` | Resin | <code>.pr-resin.panel</code> | 1 | The Resin plane with the content radius instead of the pill, for a floating control plane that is a rectangle: a floating window, a media control bar wider than it is tall. Same fill, rim, blur and float shadow; only the geometry changes. |
 | <a id="surface-control"></a>**Resin control** `control` | Resin + Haze | <code>.pr-button</code> | 49 | An action: a Resin shell with the 8px-inset Haze reading pad and the optical sheen. Pill geometry with `.pr-button`, which coats a `button` or an `a`; `.pr-control` coats any element. `.primary` tints the pad, `.quiet` removes it, `.danger` adds the destructive boundary. Selected state is the primary pad plus label weight 800. |
 | <a id="surface-field"></a>**Field shell** `field` | Resin + Haze | <code>.pr-field-shell</code> | 28 | The Resin surround of a native text entry, with the Haze well the value is read on and the circular field-state badge. The native control keeps its functional boundary and semantics. `.pr-editor` is the editable surface inside a rich text field: the shared prose vocabulary (headings, lists, checklists, marks, insertions and deletions) with the primary caret and a 28% primary selection, distinct from the primary-soft highlight (D-34). `.pr-editor-toolbar` is its toolbar, above the text on a fine pointer and below it, clear of the touch keyboard, on a coarse one. `.block` is the shell as a block that fills its row, for a field laid out in a form (2.7.0). |
-| <a id="surface-compact"></a>**Compact display** `compact` | Resin + Haze | <code>.pr-resin-haze</code> | 26 | Small information displays that sit on content: tags, badges, labels, keyboard caps. A Resin shell with the inset Haze pad, 18px radius. Not for anything that opens. Transient overlays are Frost. `.count` is the size for a count: a 20px circle that grows to a pill, filled to its own edge, with no block padding. |
-| <a id="surface-frost-haze"></a>**Static frame** `frost-haze` | Frost + Haze | <code>.pr-frost-haze</code> | 21 | Static information displays (non-interactive tags, labels, board plates, counts) framed in Frost with raised Haze 8px inside (R-9, R-10). Same padding as `.pr-resin-haze`, while interactive elements use `.pr-resin-haze`. `.count` sizes it for a 20px circle or compact pill filled to its own edge. |
+| <a id="surface-compact"></a>**Compact display** `compact` | Resin + Haze | <code>.pr-resin-haze</code> | 25 | Small information displays that sit on content: tags, badges, labels, keyboard caps. A Resin shell with the inset Haze pad, 18px radius. Not for anything that opens. Transient overlays are Frost. `.count` is the size for a count: a 20px circle that grows to a pill, filled to its own edge, with no block padding. |
+| <a id="surface-frost-haze"></a>**Static frame** `frost-haze` | Frost + Haze | <code>.pr-frost-haze</code> | 22 | Static information displays (non-interactive tags, labels, board plates, counts) framed in Frost with raised Haze 8px inside (R-9, R-10). Same padding as `.pr-resin-haze`, while interactive elements use `.pr-resin-haze`. `.count` sizes it for a 20px circle or compact pill filled to its own edge. |
 | <a id="surface-stone"></a>**Stone label backing** `stone` | Stone | <code>.pr-stone</code> | 3 | A label over an unknown or moving backdrop: a caption on media, a status bar over a scene. 55% light / 60% dark fill, feathered like Haze, crisp text. `.pr-media-caption` is a caption cue rendered by the library: the Stone backing on a box above the transport, never under it. `.large`, `.larger` and `.solid` are the reader's caption style: a cue 1.25 or 1.5 times the size, and a cue on the opaque surface. `::cue` on a `.pr-media` video is the flat fill for the browser's own renderer, which follows the reader's system caption settings. |
 | <a id="surface-overlay"></a>**Overlay** `overlay` | None | <code>.pr-overlay</code> | 10 | The overlay layer behind a modal, drawer, or scrim. Carries no material of its own; instead renders whichever of the five Mirage-family options (`glimmer` default, `reverie`, `oasis`, `aura`, `sky`) is chosen in `data-prismata-overlay`, falling back to accessible `0.88` over canvas paints under reduced transparency or the opaque setting. |
 | <a id="surface-mirage"></a>**Overlay (deprecated alias)** `mirage` | None | <code>.pr-mirage</code> | 0 | Deprecated alias for `overlay` (`.pr-overlay`). Kept so 3.x markup and consumers reading surface id `mirage` continue to resolve the same overlay recipe. |
@@ -1078,7 +1078,7 @@ A calendar surface with month navigation, a day grid and today and selected trea
 
 ### Date range picker
 
-Date picker anatomy with a start, an end and a filled span between them. A Resin panel holding a head and four cells.
+Date picker anatomy with a start, an end and a filled span between them. A Resin panel holding a head and four cells. Start selected, complete, complete and hover preview take the selected tint.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>empty, start-selected, complete, hover-preview, disabled</td></tr>
@@ -1144,7 +1144,7 @@ A bounded region accepting dragged files, with idle, hovering and rejecting stat
 
 ### Form field
 
-The wrapper binding a label, control, helper text and error message together. A label, a Resin shell holding a dipped Haze well and the value and an alert glyph when required or invalid and a line of text. Required marks the well with the attention pair. Invalid marks the well with the danger pair.
+The wrapper binding a label, control, helper text and error message together. A label, a Resin shell holding a dipped Haze well and the value and an alert glyph when required or invalid and a line of text. Required paints the label with the attention pair. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, required, invalid, disabled</td></tr>
@@ -1159,7 +1159,7 @@ The wrapper binding a label, control, helper text and error message together. A 
 
 ### Fieldset
 
-A named group of related fields with an optional description. A Frost panel holding a legend, a Resin shell holding a dipped Haze well and the value and an alert glyph and a line of text when invalid. Invalid marks the well with the danger pair.
+A named group of related fields with an optional description. A Frost panel holding a legend; a Resin shell holding a dipped Haze well and the value; and an alert glyph and a line of text when invalid. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, disabled, invalid</td></tr>
@@ -2126,7 +2126,7 @@ Telling people what happened and what is happening. Every state here is carried 
 
 ### Alert
 
-An inline banner with a semantic symbol, a title, body text and optional actions.
+An inline banner with a semantic symbol, a title, body text and optional actions. A Frost panel holding a raised Haze reading fill with a flat symbol well (a check glyph when success, an alert glyph when attention, a close glyph when danger or an info glyph when info or dismissible), a title and a body; and a quiet dismiss button when dismissible. Success marks the symbol well with the success pair. Attention marks the symbol well with the attention pair. Danger marks the symbol well with the danger pair. Info and dismissible mark the symbol well with the info pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>success, attention, danger, info, dismissible</td></tr>
@@ -2142,7 +2142,7 @@ An inline banner with a semantic symbol, a title, body text and optional actions
 
 ### Toast
 
-A transient floating Frost notification with a message and an optional single action.
+A transient floating Frost notification with a message and an optional single action. A Frost panel holding a raised Haze reading fill with a message; a quiet action button when entering, visible, leaving or stacked; and a quiet dismiss button when persistent. When stacked, two more Frost panels behind it.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>entering, visible, leaving, persistent, stacked</td></tr>
@@ -2158,7 +2158,7 @@ A transient floating Frost notification with a message and an optional single ac
 
 ### Notification
 
-A persistent, dismissible message with a title, body, timestamp and actions.
+A persistent, dismissible message with a title, body, timestamp and actions. When unread or read, a Frost panel holding a raised Haze reading fill with an unread mark when unread, a title, a body and a timestamp; and a quiet dismiss button. Unread paints the unread mark with the info pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>unread, read, dismissed</td></tr>
@@ -2174,7 +2174,7 @@ A persistent, dismissible message with a title, body, timestamp and actions.
 
 ### Progress
 
-A determinate or indeterminate track showing work in flight.
+A determinate or indeterminate track showing work in flight. A dipped track and a note. When determinate, complete, error or paused, a fill. When indeterminate, a still segment. When complete, a check glyph. When error, a close glyph. Complete paints the fill and the note with the success pair. Error paints the fill and the note with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>determinate, indeterminate, complete, error, paused</td></tr>
@@ -2190,7 +2190,7 @@ A determinate or indeterminate track showing work in flight.
 
 ### Ring progress
 
-A circular track with a filled arc and an optional centre label.
+A circular track with a filled arc and an optional centre label. When determinate, complete or error, a track and a value arc. When indeterminate, an activity track and an activity arc. When determinate, a reading. When complete, a check glyph. When error, a close glyph. It uses the loader. Complete paints the value arc with the success pair. Error paints the value arc with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>determinate, indeterminate, complete, error</td></tr>
@@ -2206,7 +2206,7 @@ A circular track with a filled arc and an optional centre label.
 
 ### Loader
 
-A compact indeterminate activity mark.
+A compact indeterminate activity mark. When visible, a track and an arc.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>visible, hidden</td></tr>
@@ -2222,7 +2222,7 @@ A compact indeterminate activity mark.
 
 ### Skeleton
 
-Placeholder shapes matching the layout of content that is loading.
+Placeholder shapes matching the layout of content that is loading. An avatar bone and a line bone. When loading, a title bone. When resolving, the content that has arrived.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>loading, resolving</td></tr>
@@ -2240,7 +2240,7 @@ Placeholder shapes matching the layout of content that is loading.
 
 ### Loading overlay
 
-A scrim over a region with a centred activity mark, blocking interaction.
+A scrim over a region with a centred activity mark, blocking interaction. The product’s view. When visible, the overlay, an activity track and an activity arc and a line of text. It uses the loader and the scrim.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>hidden, visible</td></tr>
@@ -2255,7 +2255,7 @@ A scrim over a region with a centred activity mark, blocking interaction.
 
 ### Empty state
 
-An explanation of why a region is empty, with the action that would fill it.
+An explanation of why a region is empty, with the action that would fill it. A Frost panel holding a raised Haze reading fill with a square glyph when empty, a search glyph when no results, a flat symbol well (a close glyph) when error or unauthorised, a title and a body; and an action button. Error and unauthorised mark the symbol well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>empty, no-results, error, unauthorised</td></tr>
@@ -2271,7 +2271,7 @@ An explanation of why a region is empty, with the action that would fill it.
 
 ### Result
 
-A full-region outcome with a status symbol, title, explanation and next actions.
+A full-region outcome with a status symbol, title, explanation and next actions. A Frost panel holding a raised Haze reading fill with a flat symbol well (a check glyph when success, a close glyph when error or unauthorised, an alert glyph when warning or an info glyph when info or not found), a title and a body; and an action button. Success marks the symbol well with the success pair. Error and unauthorised mark the symbol well with the danger pair. Warning marks the symbol well with the attention pair. Info and not found mark the symbol well with the info pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>success, error, warning, info, not-found, unauthorised</td></tr>
@@ -2287,7 +2287,7 @@ A full-region outcome with a status symbol, title, explanation and next actions.
 
 ### Inline confirm
 
-A small popover asking for confirmation next to the control that triggered it.
+A small popover asking for confirmation next to the control that triggered it. A trigger button. When open or pending, an arrow and a Frost panel holding a raised Haze reading fill with a line of text; a cancel button; and a confirm button. It uses the overlay arrow.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>closed, open, pending</td></tr>
@@ -2305,7 +2305,7 @@ A small popover asking for confirmation next to the control that triggered it.
 
 ### Tour
 
-A sequence of steps that points at parts of the interface.
+A sequence of steps that points at parts of the interface. The product’s view. When active or focus visible, the overlay, a target button in the primary colour, a highlight and a Frost panel holding a count, a title and a next button in the primary colour. It uses the scrim.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>hidden, active, focus-visible</td></tr>
@@ -2321,7 +2321,7 @@ A sequence of steps that points at parts of the interface.
 
 ### Semi-circle progress
 
-A half-ring showing progress toward a value.
+A half-ring showing progress toward a value. A half ring holding a track when determinate, a value arc when determinate and an activity track and an activity arc when indeterminate. When determinate, a reading. It uses the loader.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>determinate, indeterminate</td></tr>
@@ -2337,7 +2337,7 @@ A half-ring showing progress toward a value.
 
 ### Meter group
 
-Several proportions shown on one bar.
+Several proportions shown on one bar. A meter holding a track and three segments and a legend.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, focus-visible</td></tr>
@@ -2353,12 +2353,12 @@ Several proportions shown on one bar.
 
 ### Banner
 
-A full-width message pinned to the top of a region.
+A full-width message pinned to the top of a region. When shown or focus visible, a Frost panel holding a raised Haze reading fill with a flat symbol well (an info glyph) and a message; and a quiet dismiss button. Shown and focus visible mark the symbol well with the info pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>hidden, shown, dismissed, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Haze fill with a status accent</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Full-bleed within its region; the dismiss control is a 44px pill.</td></tr>
 <tr><th scope="row">Semantics</th><td>role="status" for information, role="alert" for urgency. Dismissal returns focus sensibly.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, status colour from the status tokens, entry and exit motion</td></tr>
@@ -2373,7 +2373,7 @@ Surfaces that sit above the scene. Prismata supplies the material and the separa
 
 ### Dialog
 
-A Resin frame over the product's overlay, a Haze reading surface holding title and body, and actions on Resin 16px below. The product’s view. When opening, open or closing, the overlay and a Resin panel holding a raised Haze decision surface with a title and a body, a cancel button and a confirm button in the primary colour. It uses the scrim.
+A Resin frame over the product's overlay, a Haze reading surface holding title and body, and actions on Resin 16px below. The product’s view. When opening, open or closing, the overlay and a Resin panel holding a Haze decision surface with a title and a body; a cancel button; and a confirm button in the primary colour. It uses the scrim.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>closed, opening, open, closing</td></tr>
@@ -2516,7 +2516,7 @@ A mechanism for rendering an overlay outside its layout parent. Nothing of its o
 
 ### Floating window
 
-A draggable, resizable panel that stays within the viewport. A Resin panel holding a title, a close glyph, a Haze content fill with a body and a resize handle.
+A draggable, resizable panel that stays within the viewport. A Resin panel holding a title; a close glyph; a Haze content fill with a body; and a resize handle.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, dragging, resizing, focus-visible</td></tr>

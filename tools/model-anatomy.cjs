@@ -36,12 +36,21 @@ function segmentPhrase(p) {
 
 // a part that is a button pattern's instance: its signal paints the button's pad
 function buttonPart(c, name) { let hit = false; (function walk(ps) { for (const p of ps || []) { if (p.name === name && p.pattern) hit = true; walk(p.parts); } })(c.parts); return hit; }
+const kindOf = (c, name) => { let k = null; (function walk(ps) { for (const p of ps || []) { if (p.name === name) k = p.kind; walk(p.parts); } })(c.parts); return k; };
 function changes(c) {
   const out = [];
   const by = {};
-  for (const [s, v] of Object.entries(c.states || {})) for (const [part, ch] of Object.entries(v.parts || {})) {
-    if (ch.tint) (by[`takes the selected tint`] = by[`takes the selected tint`] || []).push(s);
-    if (ch.signal) { const k = buttonPart(c, part) ? `paints the pad with the ${ch.signal} pair` : `marks the ${lower(part)} with the ${ch.signal} pair`; (by[k] = by[k] || []).push(s); }
+  const add = (k, s) => (by[k] = by[k] || []).push(s);
+  for (const [s, v] of Object.entries(c.states || {})) {
+    const signalled = {};
+    for (const [part, ch] of Object.entries(v.parts || {})) {
+      if (ch.tint) add('takes the selected tint', s);
+      if (ch.signal) (signalled[ch.signal] = signalled[ch.signal] || []).push(part);
+    }
+    for (const [sig, parts] of Object.entries(signalled)) {
+      if (parts.some((x) => buttonPart(c, x))) add(`paints the pad with the ${sig} pair`, s);
+      else add(`${parts.every((x) => ['mark', 'label'].includes(kindOf(c, x))) ? 'paints' : 'marks'} ${list(parts.map((x) => 'the ' + lower(x)))} with the ${sig} pair`, s);
+    }
   }
   // "Checked and indeterminate take", "Today marks cell 2"
   for (const [what, ss] of Object.entries(by)) out.push(`${cap(states(ss))} ${ss.length > 1 ? what.replace(/^(\w+)s /, '$1 ') : what}.`.replace(/the (\w+ \d+) /, '$1 '));
@@ -58,6 +67,7 @@ function merge(parts) {
   for (const p of parts) {
     const last = out[out.length - 1];
     if (last && p.kind === 'segment' && last.kind === 'segment' && sameWhen(p, last) && p.name.replace(/ \d+$/, '') === last.name.replace(/ \d+$/, '')) { last.repeats = (last.repeats || 1) + 1; continue; }
+    if (last && p.kind === 'mark' && last.kind === 'mark' && / \d+$/.test(p.name) && sameWhen(p, last) && p.name.replace(/ \d+$/, '') === last.name.replace(/ \d+$/, '')) { last.repeats = (last.repeats || 1) + 1; last.name = p.name.replace(/ \d+$/, ''); continue; }
     const base = (q) => (q.drawnAs || '').replace(/ \/.*$/, '');
     if (last && p.kind === 'label' && last.kind === 'label' && p.drawnAs && base(p) === base(last) && sameWhen(p, last) && !['Field label', 'Helper', 'Value'].includes(p.drawnAs)) { last.repeats = (last.repeats || 1) + 1; last.name = base(p); continue; }
     out.push(Object.assign({}, p));
@@ -82,19 +92,27 @@ function phrase(p, patterns, parentWhen) {
     const said = q.when && !(own && String(q.when) === String(own)); // a part drawn whenever its holder is says nothing more
     return said ? `${phrase(q, patterns, q.when)} when ${states(q.when, 'or')}` : phrase(q, patterns, q.when || own);
   });
-  const holding = inside.length ? ` holding ${list(inside)}` : '', withIt = inside.length ? ` with ${list(inside)}` : '';
+  // when a thing it holds has a list of its own, commas alone would run the two together
+  const nested = inside.length > 1 && inside.some((x, i) => i < inside.length - 1 && / (holding|with) /.test(x)), items = nested ? `${inside.slice(0, -1).join('; ')}; and ${inside[inside.length - 1]}` : list(inside);
+  const holding = inside.length ? ` holding ${items}` : '', withIt = inside.length ? ` with ${items}` : '';
   if (p.pattern) {
     const v = p.variant === 'primary' ? ' in the primary colour' : '', q = p.variant === 'quiet' ? 'quiet ' : '';
     return `${a(q + (p.name === 'Trigger' ? 'trigger' : lower(p.name)) + ' button')}${v}`;
   }
   switch (p.kind) {
     case 'scrim': return 'the overlay';
-    case 'frame': return p.content ? 'the overlay it belongs to, which gives it its material' : `${a(`${MATERIAL[p.surface] || ''} panel`.trim())}${holding}`;
+    case 'frame':
+      if (p.drawnAs === 'Clip' && p.name !== 'Clip') return `${a(lower(p.name))}${holding}`; // a shape that clips what it holds (a half ring, a meter)
+      if (p.name === 'Behind') return `${NUMBER[n]} more ${MATERIAL[p.surface]} panels behind it`;
+      return p.content ? 'the overlay it belongs to, which gives it its material' : `${a(`${MATERIAL[p.surface] || ''} panel`.trim())}${holding}`;
     case 'pad': return `${a(`${p.form === 'raised' ? 'raised ' : ''}${MATERIAL[p.surface] || ''} ${FILL[lower(p.name)] || lower(p.name)}`.replace(/\s+/g, ' ').trim())}${withIt}`;
-    case 'label': return p.name === 'Text' ? (n > 1 ? `${NUMBER[n]} lines of text` : 'a line of text') : p.name === 'Value' ? 'the value' : p.name === 'Empty' ? 'a note that nothing is there yet' : many(lower(p.name));
+    case 'label': return p.name === 'Arrived content' ? 'the content that has arrived' : p.name === 'Text' ? (n > 1 ? `${NUMBER[n]} lines of text` : 'a line of text') : p.name === 'Value' ? 'the value' : p.name === 'Empty' ? 'a note that nothing is there yet' : many(lower(p.name));
     case 'symbol': return a(['Icon', 'Glyph'].includes(p.name) ? 'glyph' : `${(p.drawnAs || lower(p.name)).replace(/-/g, ' ')} glyph`);
     case 'shell': return `${a(`${MATERIAL[p.surface] || ''} shell`.trim())}${holding}`;
-    case 'well': return `${a(`${p.level === 'dipped' ? 'dipped ' : p.level === 'flat' ? 'flat ' : ''}${MATERIAL[p.surface] || ''} ${p.name === 'Well' || p.name === 'Flat well' ? 'well' : lower(p.name)}`.replace(/\s+/g, ' ').trim())}${holding}`;
+    case 'well':
+      // a well that only shows a glyph: which one it shows, in brackets
+      if (kids.length && kids.every((q) => q.kind === 'symbol')) return `${a(`${p.level === 'flat' ? 'flat ' : ''}${lower(p.name)}`)} (${list(inside, 'or')})`;
+      return `${a(`${p.level === 'dipped' ? 'dipped ' : p.level === 'flat' ? 'flat ' : ''}${MATERIAL[p.surface] || ''} ${p.name === 'Well' || p.name === 'Flat well' ? 'well' : lower(p.name)}`.replace(/\s+/g, ' ').trim())}${holding}`;
     case 'face': return p.drawnAs === 'Selected tint' ? 'the selected tint' : p.drawnAs === 'Haze raised' ? 'raised Haze' : p.level === 'dipped' ? 'dipped Haze' : a(`${MATERIAL[p.surface] || ''} ${p.name === 'Face' ? 'face' : lower(p.name)}`.replace(/\s+/g, ' ').trim());
     case 'track': return `${a(`${p.level === 'dipped' ? 'dipped ' : MATERIAL[p.surface] ? MATERIAL[p.surface] + ' ' : ''}${lower(p.name)}`)}${holding}`;
     case 'thumb': return a(`${MATERIAL[p.surface] ? MATERIAL[p.surface] + ' ' : ''}${lower(p.name)}${p.name === 'Thumb' || p.name === 'Body' ? '' : ' thumb'}`);

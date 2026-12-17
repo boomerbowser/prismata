@@ -2669,6 +2669,8 @@ const OVL_DRAW = { dialog: dialogCell, drawer: drawerCell, menu: menuCell, 'cont
 const OVL_H = { dialog: 280, drawer: 280, menu: 230, 'context-menu': 260, popover: 220, 'hover-card': 220, tooltip: 150, scrim: 260, portal: 100, 'floating-window': 220, 'overlay-arrow': 120 };
 
 // ---- feedback
+// Modelled (record/components/feedback.json): parts' names, variants and geometry come from the model;
+// positions, widths and the words are layout.
 function alertCell(g, id, st, fam, p, m, x, y) {
   const F = SPF(), T = F.textEdge, sig = fam === 'signal' ? SEED.stateFamilies.signalInk[st] : 'info', w = 336, h = 104, dis = st === 'dismissible', ins = G3().hazeInset, cut = dis ? 40 + F.beside : 0;
   const T1 = { success: 'Changes saved', attention: 'Storage almost full', danger: 'Couldn’t save', info: 'New version ready' }, T2 = { success: 'Your edits are live.', attention: '2 GB of 20 GB left.', danger: 'Check your connection.', info: 'Restart to update.' };
@@ -2676,9 +2678,9 @@ function alertCell(g, id, st, fam, p, m, x, y) {
   frostPanel(g, p, m, x, y, w, h, 'Frame / Frost');
   readingFill(g, p, m, hx, y + ins, hw, h - 2 * ins);
   symbolWell(g, p, m, sig, sx, y + ins + F.edge, 32);
-  lbl(g, T1[sig], m, tx, y + ins + 14, hx + hw - T - tx, { name: 'Alert title', color: col(p, m, 'text').sketch, weight: 700 });
-  cpt(g, T2[sig], m, tx, y + ins + 40, hx + hw - T - tx, { name: 'Alert body', color: col(p, m, 'muted').sketch });
-  if (dis) ctl(g, p, m, 'quiet', 'default', x + w - ins - 40, y + ins, null, { w: 40, icon: GLYPH.close, iconSize: 18, name: 'Dismiss' });
+  lbl(g, T1[sig], m, tx, y + ins + 14, hx + hw - T - tx, { name: PN(id, 'Title'), color: col(p, m, 'text').sketch, weight: 700 });
+  cpt(g, T2[sig], m, tx, y + ins + 40, hx + hw - T - tx, { name: PN(id, 'Body'), color: col(p, m, 'muted').sketch });
+  if (dis) ctl(g, p, m, MODEL.part(id, 'Dismiss').variant, 'default', x + w - ins - 40, y + ins, null, { w: 40, icon: GLYPH.close, iconSize: 18, name: 'Dismiss' });
 }
 // R-36 (17 A and B): a movement state is drawn again part-way through core’s recipe: at
 // record.batch3.partWay.fraction of the stretch in which it appears (first keyframe to
@@ -2703,13 +2705,13 @@ function toastBody(g, p, m, x, y, w, h, keep) {
   const F = SPF(), ins = G3().hazeInset, aw = keep ? 40 : 68, hw = w - 2 * ins - aw - F.beside;
   frostPanel(g, p, m, x, y, w, h, 'Toast / Frost');
   readingFill(g, p, m, x + ins, y + ins, hw, h - 2 * ins, (h - 2 * ins) / 2);
-  lbl(g, 'Report published', m, x + ins + F.textEdge, y + (h - 21) / 2, hw - 2 * F.textEdge, { name: 'Toast message', color: col(p, m, 'text').sketch, weight: 600 });
-  if (keep) ctl(g, p, m, 'quiet', 'default', x + w - ins - aw, y + (h - 40) / 2, null, { w: 40, icon: GLYPH.close, iconSize: 18, name: 'Dismiss' });
-  else ctl(g, p, m, 'quiet', 'default', x + w - ins - aw, y + (h - 40) / 2, 'Undo', { w: aw, name: 'Toast action' });
+  lbl(g, 'Report published', m, x + ins + F.textEdge, y + (h - 21) / 2, hw - 2 * F.textEdge, { name: PN('toast', 'Message'), color: col(p, m, 'text').sketch, weight: 600 });
+  if (keep) ctl(g, p, m, MODEL.part('toast', 'Dismiss').variant, 'default', x + w - ins - aw, y + (h - 40) / 2, null, { w: 40, icon: GLYPH.close, iconSize: 18, name: 'Dismiss' });
+  else ctl(g, p, m, MODEL.part('toast', 'Action').variant, 'default', x + w - ins - aw, y + (h - 40) / 2, 'Undo', { w: aw, name: 'Toast action' });
 }
 const TOAST_W = 340, TOAST_H = 76;
 function toastCell(g, id, st, fam, p, m, x, y) {
-  const w = TOAST_W, h = TOAST_H, n = st === 'stacked' ? 2 : 0, off = G3().toastStack, keep = st === 'persistent';
+  const w = TOAST_W, h = TOAST_H, behind = MODEL.part(id, 'Behind'), n = st === 'stacked' ? behind.repeats : 0, off = MODEL.ref(behind.geometry.offset), keep = st === 'persistent';
   for (let i = n; i > 0; i--) frostPanel(g, p, m, x + i * 8, y + i * off, w - i * 16, h, 'Toast behind / Frost');
   toastBody(g, p, m, x, y, w, h, keep);
   if (isMove(st)) moveNote(g, p, m, st, x, y + h + 10, id);
@@ -2728,23 +2730,23 @@ function notificationCell(g, id, st, fam, p, m, x, y) {
   const F = SPF(), T = F.textEdge, w = 340, h = 124, ins = G3().hazeInset, unread = st === 'unread', hx = x + ins, hw = w - 2 * ins - 40 - F.beside, tx = hx + T, lead = unread ? 10 + F.gap - (T - F.edge) : 0;
   frostPanel(g, p, m, x, y, w, h, 'Notification / Frost');
   readingFill(g, p, m, hx, y + ins, hw, h - 2 * ins);
-  if (unread) new ShapePath({ name: 'Unread mark', shapeType: ShapePath.ShapeType.Oval, parent: g, frame: new Rectangle(hx + F.edge, y + ins + 20, 10, 10), style: { fills: Array.of(solid(colourRef(p, m, 'info-ink'))), borders: [] } });
-  lbl(g, 'Ada commented', m, tx + lead, y + ins + 14, hw - 2 * T - lead, { name: 'Notification title', color: col(p, m, 'text').sketch, weight: unread ? 800 : 600 });
-  cpt(g, '“Looks good to ship.”', m, tx, y + ins + 40, hw - 2 * T, { name: 'Notification body', color: col(p, m, 'muted').sketch });
-  cpt(g, '2 min ago', m, tx, y + ins + 62, hw - 2 * T, { name: 'Timestamp', color: col(p, m, 'muted').sketch });
-  ctl(g, p, m, 'quiet', 'default', x + w - ins - 40, y + ins, null, { w: 40, icon: GLYPH.close, iconSize: 18, name: 'Dismiss' });
+  if (unread) new ShapePath({ name: PN(id, 'Unread mark'), shapeType: ShapePath.ShapeType.Oval, parent: g, frame: new Rectangle(hx + F.edge, y + ins + 20, 10, 10), style: { fills: Array.of(solid(colourRef(p, m, 'info-ink'))), borders: [] } });
+  lbl(g, 'Ada commented', m, tx + lead, y + ins + 14, hw - 2 * T - lead, { name: PN(id, 'Title'), color: col(p, m, 'text').sketch, weight: unread ? 800 : 600 });
+  cpt(g, '“Looks good to ship.”', m, tx, y + ins + 40, hw - 2 * T, { name: PN(id, 'Body'), color: col(p, m, 'muted').sketch });
+  cpt(g, '2 min ago', m, tx, y + ins + 62, hw - 2 * T, { name: PN(id, 'Timestamp'), color: col(p, m, 'muted').sketch });
+  ctl(g, p, m, MODEL.part(id, 'Dismiss').variant, 'default', x + w - ins - 40, y + ins, null, { w: 40, icon: GLYPH.close, iconSize: 18, name: 'Dismiss' });
 }
 // Progress: a dipped groove in core’s colours, like the slider’s track. Indeterminate, still:
 // the centred segment (R-13).
 function progressCell(g, id, st, fam, p, m, x, y) {
-  const B = SEED.progressBar, w = 240, h = G3().progressTrack, sig = fam === 'signal' ? SEED.stateFamilies.signalInk[st] : null, by = y + 14;
+  const B = SEED.progressBar, w = 240, h = MODEL.ref(MODEL.part(id, 'Track').geometry.height), sig = fam === 'signal' ? SEED.stateFamilies.signalInk[st] : null, by = y + 14;
   const part = fam === 'quiet' ? new Group({ name: 'Part / paused', parent: g }) : g, role = sig ? sig + '-ink' : B.fill;
   trackWell(part, p, m, x, by, w, h, h / 2, Array.of(solid(colourRef(p, m, B.track))));
-  if (st === 'indeterminate') { const S = B.stillSegment, sw = Math.round(S.width * w); rounded(new ShapePath({ name: 'Bar segment', parent: part, frame: new Rectangle(x + Math.round(S.centre * w - sw / 2), by, sw, h), style: { fills: Array.of(solid(colourRef(p, m, B.fill))), borders: [] } }), h / 2); }
-  else { const v = st === 'complete' ? 1 : st === 'error' ? 0.45 : 0.62; rounded(new ShapePath({ name: 'Bar fill', parent: part, frame: new Rectangle(x, by, Math.round(w * v), h), style: { fills: Array.of(solid(colourRef(p, m, role))), borders: [] } }), h / 2); }
+  if (st === 'indeterminate') { const S = B.stillSegment, sw = Math.round(S.width * w); rounded(new ShapePath({ name: PN(id, 'Still segment'), parent: part, frame: new Rectangle(x + Math.round(S.centre * w - sw / 2), by, sw, h), style: { fills: Array.of(solid(colourRef(p, m, B.fill))), borders: [] } }), h / 2); }
+  else { const v = st === 'complete' ? 1 : st === 'error' ? 0.45 : 0.62; rounded(new ShapePath({ name: PN(id, 'Fill'), parent: part, frame: new Rectangle(x, by, Math.round(w * v), h), style: { fills: Array.of(solid(colourRef(p, m, role))), borders: [] } }), h / 2); }
   const note = { determinate: '62%', indeterminate: 'Working…', complete: 'Done', error: 'Couldn’t finish', paused: 'Paused at 62%' }, ink = sig ? col(p, m, sig + '-ink') : col(p, m, 'muted');
   if (sig) { const sg = sigGlyph(sig); sg(part, x - 2, by + 15, 18, ink); }
-  cpt(part, note[st], m, x + (sig ? 20 : 0), by + 16, 200, { name: 'Progress note', color: ink.sketch });
+  cpt(part, note[st], m, x + (sig ? 20 : 0), by + 16, 200, { name: PN(id, 'Note'), color: ink.sketch });
   if (fam === 'quiet') { part.adjustToFit(); part.style.opacity = SEED.control.states.disabled.opacity; }
 }
 // A ring with a measured arc: a hard stop on an angular gradient, started at twelve o’clock.
@@ -2758,34 +2760,34 @@ function ringArc(g, p, m, x, y, size, stroke, trackRole, role, v, rot) {
 }
 function bigRing(g, p, m, x, y, size, stroke, trackRole, rot) { const PR = Object.assign({}, SEED.control.states.loading.progress, { size, stroke, track: { role: trackRole } }); return progressRing(g, p, m, PR, x, y, null, rot, 1, true); }
 function ringCell(g, id, st, fam, p, m, x, y) {
-  const L = G3().layout, s = L.ring, k = L.ringStroke, sig = fam === 'signal' ? SEED.stateFamilies.signalInk[st] : null;
+  const R = MODEL.part(id, 'Track').geometry, s = MODEL.ref(R.size), k = MODEL.ref(R.stroke), sig = fam === 'signal' ? SEED.stateFamilies.signalInk[st] : null;
   if (st === 'indeterminate') { bigRing(g, p, m, x, y, s, k, 'primary-soft', 0); return; }
   ringArc(g, p, m, x, y, s, k, 'primary-soft', sig ? sig + '-ink' : 'primary', st === 'complete' ? 1 : st === 'error' ? 0.45 : 0.62, -90);
   if (sig) { const sg = sigGlyph(sig); sg(g, x + (s - 20) / 2, y + (s - 20) / 2, 20, col(p, m, sig + '-ink')); }
-  else cpt(g, '62%', m, x, y + (s - 18) / 2, s, { name: 'Ring label', align: 'center', color: col(p, m, 'text').sketch, weight: 700 });
+  else cpt(g, '62%', m, x, y + (s - 18) / 2, s, { name: PN(id, 'Reading'), align: 'center', color: col(p, m, 'text').sketch, weight: 700 });
 }
 function semiCell(g, id, st, fam, p, m, x, y) {
-  const s = 104, k = G3().layout.ringStroke, cg = new Group({ name: 'Half ring', parent: g });
-  rectMask(cg, 'Clip', x, y, s, s / 2);
+  const half = MODEL.part(id, 'Half ring'), s = half.layout.size, k = MODEL.ref(half.geometry.stroke), cg = new Group({ name: 'Half ring', parent: g });
+  rectMask(cg, PN(id, 'Half ring'), x, y, s, s / 2);
   if (st === 'indeterminate') bigRing(cg, p, m, x, y, s, k, 'haze-fill', 180);
   else ringArc(cg, p, m, x, y, s, k, 'haze-fill', 'primary', 0.62 * 0.5, 180);
-  if (st !== 'indeterminate') cpt(g, '62%', m, x, y + s / 2 - 22, s, { name: 'Ring label', align: 'center', color: col(p, m, 'text').sketch, weight: 700 });
+  if (st !== 'indeterminate') cpt(g, '62%', m, x, y + s / 2 - 22, s, { name: PN(id, 'Reading'), align: 'center', color: col(p, m, 'text').sketch, weight: 700 });
 }
 function meterCell(g, id, st, fam, p, m, x, y) {
-  const w = 240, h = 12, parts = Array.of(0.45, 0.3, 0.15), cg = new Group({ name: 'Meter', parent: g });
+  const w = 240, h = MODEL.part(id, 'Meter').layout.height, parts = Array.of(0.45, 0.3, 0.15), cg = new Group({ name: 'Meter', parent: g });
   if (fam === 'focus') focusRing(g, p, m, x, y + 10, w, h, h / 2);
-  rectMask(cg, 'Clip', x, y + 10, w, h, h / 2);
-  new ShapePath({ name: 'Meter track', parent: cg, frame: new Rectangle(x, y + 10, w, h), style: { fills: Array.of(solid(colourRef(p, m, 'haze-fill'))), borders: [] } });
+  rectMask(cg, PN(id, 'Meter'), x, y + 10, w, h, h / 2);
+  new ShapePath({ name: PN(id, 'Track'), parent: cg, frame: new Rectangle(x, y + 10, w, h), style: { fills: Array.of(solid(colourRef(p, m, 'haze-fill'))), borders: [] } });
   let sx = x;
-  parts.forEach((v, i) => { new ShapePath({ name: 'Segment ' + (i + 1), parent: cg, frame: new Rectangle(sx, y + 10, Math.round(w * v), h), style: { fills: Array.of(solid(colourRef(p, m, 'chart-series-' + (i + 1)))), borders: [] } }); sx += Math.round(w * v); });
-  cpt(g, 'Docs 45% · Media 30% · Other 15%', m, x, y + 32, 280, { name: 'Legend', color: col(p, m, 'muted').sketch });
+  parts.forEach((v, i) => { new ShapePath({ name: PN(id, 'Segment ' + (i + 1)), parent: cg, frame: new Rectangle(sx, y + 10, Math.round(w * v), h), style: { fills: Array.of(solid(colourRef(p, m, 'chart-series-' + (i + 1)))), borders: [] } }); sx += Math.round(w * v); });
+  cpt(g, 'Docs 45% · Media 30% · Other 15%', m, x, y + 32, 280, { name: PN(id, 'Legend'), color: col(p, m, 'muted').sketch });
 }
-function loaderCell(g, id, st, fam, p, m, x, y) { if (isGone(st)) { notShown(g, p, m, x, y); return; } bigRing(g, p, m, x, y + 8, 24, 3, 'edge', 0); }
+function loaderCell(g, id, st, fam, p, m, x, y) { if (isGone(st)) { notShown(g, p, m, x, y); return; } const L = MODEL.part(id, 'Track').layout; bigRing(g, p, m, x, y + 8, L.size, L.stroke, 'edge', 0); }
 function skeletonCell(g, id, st, fam, p, m, x, y) {
   const SK = SEED.skeleton, c = st === 'loading' ? glintCentre(SK, SK.glint.frames[1]) : null, gw = 240;
   skeletonBone(g, p, m, x, y + 4, 40, 40, 20, x, gw, c);
   if (st === 'loading') skeletonBone(g, p, m, x + 54, y + 8, 180, 14, 7, x, gw, c);
-  else lbl(g, 'Quarterly report', m, x + 54, y + 4, 180, { name: 'Arrived content', color: col(p, m, 'text').sketch, weight: 700 });
+  else lbl(g, 'Quarterly report', m, x + 54, y + 4, 180, { name: PN(id, 'Arrived content'), color: col(p, m, 'text').sketch, weight: 700 });
   skeletonBone(g, p, m, x + 54, y + 30, 130, 12, 6, x, gw, c);
   if (st !== 'loading') cpt(g, 'Content arrives in place', m, x, y + 56, 280, { name: 'Note', color: col(p, m, 'muted').sketch });
 }
@@ -2794,7 +2796,7 @@ function loadingOverlayCell(g, id, st, fam, p, m, x, y) {
     const bg = new Group({ name: 'Region scrim', parent: sc }), PR = SEED.control.states.loading.progress, cy = 12 + SCARD / 2;
     mirage(bg, p, m, 12, 12, w - 24, SCARD); roundShapes(bg, SEED.shape.frostRadius); bg.adjustToFit();
     progressRing(sc, p, m, PR, 96, cy - PR.size / 2, null, PR.frames[0], 1, true);
-    lbl(sc, 'Refreshing', m, 96 + PR.size + ringGap(PR), cy - 10.5, 140, { name: 'Loading text', color: col(p, m, 'text').sketch, weight: 600 });
+    lbl(sc, 'Refreshing', m, 96 + PR.size + ringGap(PR), cy - 10.5, 140, { name: PN(id, 'Text'), color: col(p, m, 'text').sketch, weight: 600 });
   });
 }
 const OUTCOME = {
@@ -2810,33 +2812,33 @@ function outcomeCell(g, id, st, fam, p, m, x, y) {
   readingFill(g, p, m, x + ins, y + ins, w - 2 * ins, hh);
   if (sig) symbolWell(g, p, m, sig, cx - 18, y + ins + F.edge, 36);
   else { const gk = T[3], gl = GLYPH[gk]; gl(g, cx - 12, y + ins + F.edge + 6, 24, col(p, m, 'muted')); }
-  lbl(g, T[0], m, x + ins + F.textEdge, y + ins + 62, w - 2 * ins - 2 * F.textEdge, { name: 'Outcome title', align: 'center', color: col(p, m, 'text').sketch, weight: 700 });
-  cpt(g, T[1], m, x + ins + F.textEdge, y + ins + 86, w - 2 * ins - 2 * F.textEdge, { name: 'Outcome body', align: 'center', color: col(p, m, 'muted').sketch });
-  const b = ctl(g, p, m, 'neutral', 'default', x, y + ins + hh + F.beside, T[2], { name: 'Outcome action' }), bf = b.group.frame;
+  lbl(g, T[0], m, x + ins + F.textEdge, y + ins + 62, w - 2 * ins - 2 * F.textEdge, { name: PN(id, 'Title'), align: 'center', color: col(p, m, 'text').sketch, weight: 700 });
+  cpt(g, T[1], m, x + ins + F.textEdge, y + ins + 86, w - 2 * ins - 2 * F.textEdge, { name: PN(id, 'Body'), align: 'center', color: col(p, m, 'muted').sketch });
+  const b = ctl(g, p, m, MODEL.part(id, 'Action').variant, 'default', x, y + ins + hh + F.beside, T[2], { name: 'Outcome action' }), bf = b.group.frame;
   b.group.frame = new Rectangle(bf.x + (w - b.w) / 2, bf.y, bf.width, bf.height);
 }
 function popconfirmCell(g, id, st, fam, p, m, x, y) {
   const F = SPF(), open = st !== 'closed';
-  ctl(g, p, m, 'danger', open ? 'pressed' : 'default', x, y, 'Delete', { h: G3().target, name: 'Trigger' });
+  ctl(g, p, m, MODEL.part(id, 'Trigger').variant, open ? 'pressed' : 'default', x, y, 'Delete', { h: MODEL.ref(MODEL.part(id, 'Trigger').geometry.height), name: 'Trigger' });
   if (!open) return;
   const ins = G3().hazeInset, py = y + G3().target + 16, pw = 300, ph = ins + 44 + F.beside + 40 + ins;
   overlayArrow(g, p, m, x + 40, py);
   frostPanel(g, p, m, x, py, pw, ph, 'Confirm / Frost');
   readingFill(g, p, m, x + ins, py + ins, pw - 2 * ins, 44, 22);
-  lbl(g, 'Delete this file?', m, x + ins + F.textEdge, py + ins + 11.5, pw - 2 * ins - 2 * F.textEdge, { name: 'Confirm text', color: col(p, m, 'text').sketch, weight: 600 });
-  const by = py + ins + 44 + F.beside, a = ctl(g, p, m, 'neutral', 'default', x + ins, by, 'Cancel', { name: 'Confirm action' });
-  ctl(g, p, m, 'danger', fam === 'held' ? 'loading' : 'default', x + ins + a.w + F.beside, by, 'Delete', { name: 'Confirm action' });
+  lbl(g, 'Delete this file?', m, x + ins + F.textEdge, py + ins + 11.5, pw - 2 * ins - 2 * F.textEdge, { name: PN(id, 'Text'), color: col(p, m, 'text').sketch, weight: 600 });
+  const by = py + ins + 44 + F.beside, a = ctl(g, p, m, MODEL.part(id, 'Cancel').variant, 'default', x + ins, by, 'Cancel', { name: 'Confirm action' });
+  ctl(g, p, m, MODEL.part(id, 'Confirm').variant, fam === 'held' ? 'loading' : 'default', x + ins + a.w + F.beside, by, 'Delete', { name: 'Confirm action' });
 }
 function tourCell(g, id, st, fam, p, m, x, y) {
   sceneBox(g, p, m, x, y, st === 'hidden' ? null : (sc, w, h) => {
     mirage(sc, p, m, 0, 0, w, h);
-    const F = SPF(), T = F.textEdge, tb = ctl(sc, p, m, 'primary', 'default', 12, SBTN, 'Publish', { name: 'Tour target', h: 44 });
-    rounded(new ShapePath({ name: 'Target highlight', parent: sc, frame: new Rectangle(7, SBTN - 5, tb.w + 10, 54), style: { fills: [], borders: Array.of({ color: colourRef(p, m, 'primary'), thickness: 2, position: 'Inside', fillType: 'Color' }) } }), 27);
+    const F = SPF(), T = F.textEdge, tb = ctl(sc, p, m, MODEL.part(id, 'Target').variant, 'default', 12, SBTN, 'Publish', { name: 'Tour target', h: 44 });
+    rounded(new ShapePath({ name: PN(id, 'Highlight'), parent: sc, frame: new Rectangle(7, SBTN - 5, tb.w + 10, 54), style: { fills: [], borders: Array.of({ color: colourRef(p, m, 'primary'), thickness: 2, position: 'Inside', fillType: 'Color' }) } }), 27);
     const px = 12 + tb.w + 24, py = 100, pw = w - px - 12;
     frostPanel(sc, p, m, px, py, pw, 128, 'Tour step / Frost');
-    cpt(sc, 'Step 2 of 4', m, px + T, py + 18, pw - 2 * T, { name: 'Step count', color: col(p, m, 'muted').sketch });
-    lbl(sc, 'Publish here', m, px + T, py + 40, pw - 2 * T, { name: 'Step text', color: col(p, m, 'text').sketch, weight: 700 });
-    ctl(sc, p, m, 'primary', fam === 'focus' ? 'focus' : 'default', px + F.nest, py + 128 - F.nest - 40, 'Next', { name: 'Tour next', h: 40 });
+    cpt(sc, 'Step 2 of 4', m, px + T, py + 18, pw - 2 * T, { name: PN(id, 'Count'), color: col(p, m, 'muted').sketch });
+    lbl(sc, 'Publish here', m, px + T, py + 40, pw - 2 * T, { name: PN(id, 'Title'), color: col(p, m, 'text').sketch, weight: 700 });
+    ctl(sc, p, m, MODEL.part(id, 'Next').variant, fam === 'focus' ? 'focus' : 'default', px + F.nest, py + 128 - F.nest - 40, 'Next', { name: 'Tour next', h: 40 });
   });
 }
 function bannerCell(g, id, st, fam, p, m, x, y) {
@@ -2845,8 +2847,8 @@ function bannerCell(g, id, st, fam, p, m, x, y) {
   frostPanel(g, p, m, x, y, w, h, 'Banner / Frost');
   readingFill(g, p, m, x + ins, y + ins, hw, hh, hh / 2);
   symbolWell(g, p, m, 'info', x + ins + F.edge, y + ins + F.edge, 32);
-  lbl(g, 'Maintenance at 22:00', m, x + ins + F.edge + 32 + F.gap, y + ins + (hh - 21) / 2, hw - F.edge - 32 - F.gap - F.textEdge, { name: 'Banner message', color: col(p, m, 'text').sketch, weight: 600 });
-  ctl(g, p, m, 'quiet', fam === 'focus' ? 'focus' : 'default', x + w - T - ins, y + (h - T) / 2, null, { h: T, w: T, icon: GLYPH.close, iconSize: 18, name: 'Dismiss' });
+  lbl(g, 'Maintenance at 22:00', m, x + ins + F.edge + 32 + F.gap, y + ins + (hh - 21) / 2, hw - F.edge - 32 - F.gap - F.textEdge, { name: PN(id, 'Message'), color: col(p, m, 'text').sketch, weight: 600 });
+  ctl(g, p, m, MODEL.part(id, 'Dismiss').variant, fam === 'focus' ? 'focus' : 'default', x + w - T - ins, y + (h - T) / 2, null, { h: T, w: T, icon: GLYPH.close, iconSize: 18, name: 'Dismiss' });
 }
 const FBK_DRAW = { alert: alertCell, toast: toastCell, notification: notificationCell, progress: progressCell, 'ring-progress': ringCell, loader: loaderCell, skeleton: skeletonCell, 'loading-overlay': loadingOverlayCell, 'empty-state': outcomeCell, result: outcomeCell, popconfirm: popconfirmCell, tour: tourCell, 'semi-circle-progress': semiCell, 'meter-group': meterCell, banner: bannerCell };
 const FBK_H = { alert: 140, toast: 140, notification: 160, progress: 100, 'ring-progress': 120, loader: 90, skeleton: 120, 'loading-overlay': 260, 'empty-state': 230, result: 230, popconfirm: 240, tour: 260, 'semi-circle-progress': 110, 'meter-group': 100, banner: 120 };

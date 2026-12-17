@@ -1595,6 +1595,165 @@ html[data-motion=reduce] .pr-progress[role=progressbar]:not([aria-valuenow])::be
     transform:none
 }
 
+/* Feedback (the component model, feedback, 5A): what the baseline draws for a status that core
+ * had no recipe for. A status shows its signal on its symbol well, its bar or its arc, with the
+ * pair it names (R-30, data-prismata-signal), and never on the panel that holds it. */
+:is(.pr-symbol-well,.pr-progress,.pr-progress-ring)[data-prismata-signal=success] { --_signal-surface:var(--pr-success-surface); --_signal-ink:var(--pr-success-ink) }
+:is(.pr-symbol-well,.pr-progress,.pr-progress-ring)[data-prismata-signal=attention] { --_signal-surface:var(--pr-attention-surface); --_signal-ink:var(--pr-attention-ink) }
+:is(.pr-symbol-well,.pr-progress,.pr-progress-ring)[data-prismata-signal=danger] { --_signal-surface:var(--pr-danger-surface); --_signal-ink:var(--pr-danger-ink) }
+:is(.pr-symbol-well,.pr-progress,.pr-progress-ring)[data-prismata-signal=info] { --_signal-surface:var(--pr-info-surface); --_signal-ink:var(--pr-info-ink) }
+/* The symbol well: a flat round of the signal's surface holding its glyph in the signal's ink. */
+.pr-symbol-well {
+    display:inline-grid;
+    flex:none;
+    place-items:center;
+    box-sizing:border-box;
+    inline-size:var(--pr-symbol-well-size,32px);
+    block-size:var(--pr-symbol-well-size,32px);
+    border-radius:50%;
+    background:var(--_signal-surface,var(--pr-info-surface));
+    color:var(--_signal-ink,var(--pr-info-ink))
+}
+/* The bar is a dipped groove, as the slider's track is; its fill takes the signal's ink. */
+.pr-progress {
+    box-shadow:var(--pr-shadow-dipped)
+}
+.pr-progress[data-prismata-signal]::before {
+    background:var(--_signal-ink,var(--pr-primary))
+}
+/* A ring: an arc from twelve o'clock on its track, and what stands in its centre (a reading
+ * or a glyph) as its content. --pr-progress-value is the share, as on the bar. With no
+ * aria-valuenow it is work of unknown length: the loading ring's comet, turning. `.half` is the
+ * upper half, its arc from nine o'clock, on Haze's colour. */
+.pr-progress-ring {
+    --_size:var(--pr-progress-ring-size,56px);
+    --_track:var(--pr-primary-soft);
+    position:relative;
+    display:inline-grid;
+    place-items:center;
+    inline-size:var(--_size);
+    block-size:var(--_size);
+    color:var(--_signal-ink,var(--pr-text))
+}
+.pr-progress-ring::before {
+    content:'';
+    position:absolute;
+    inset-block-start:0;
+    inset-inline-start:0;
+    inline-size:var(--_size);
+    block-size:var(--_size);
+    border-radius:50%;
+    background:conic-gradient(from var(--_from,0deg),var(--_signal-ink,var(--pr-primary)) calc(var(--pr-progress-value,0%) * var(--_span,1)),var(--_track) 0);
+    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - var(--pr-progress-ring-stroke,8px) - .5px),#000 calc(100% - var(--pr-progress-ring-stroke,8px) + .5px));
+    mask:radial-gradient(farthest-side,transparent calc(100% - var(--pr-progress-ring-stroke,8px) - .5px),#000 calc(100% - var(--pr-progress-ring-stroke,8px) + .5px))
+}
+.pr-progress-ring.half {
+    --_size:var(--pr-progress-ring-size,104px);
+    --_track:var(--pr-haze-fill);
+    --_from:270deg;
+    --_span:.5;
+    --pr-loading-ring-still-rotation:180deg;
+    block-size:calc(var(--_size) / 2);
+    overflow:hidden
+}
+.pr-progress-ring[role=progressbar]:not([aria-valuenow])::before {
+    background:var(--pr-loading-ring-arc-ink),linear-gradient(var(--_track),var(--_track));
+    transform:rotate(var(--pr-loading-ring-still-rotation,0deg));
+    animation:pr-loading-turn var(--pr-flow) linear infinite
+}
+/* The loader: the loading ring on its own, shown and turning for as long as it is there. */
+.pr-loader {
+    display:inline-block;
+    flex:none;
+    inline-size:var(--pr-loader-size,24px);
+    block-size:var(--pr-loader-size,24px);
+    border-radius:50%;
+    background:var(--pr-loading-ring-arc-ink),linear-gradient(var(--pr-loading-ring-track-ink),var(--pr-loading-ring-track-ink));
+    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - var(--pr-loader-stroke,3px) - .5px),#000 calc(100% - var(--pr-loader-stroke,3px) + .5px));
+    mask:radial-gradient(farthest-side,transparent calc(100% - var(--pr-loader-stroke,3px) - .5px),#000 calc(100% - var(--pr-loader-stroke,3px) + .5px));
+    transform:rotate(var(--pr-loading-ring-still-rotation,0deg));
+    animation:pr-loading-turn var(--pr-flow) linear infinite
+}
+.pr-loader[hidden] { display:none }
+/* A meter: shares of one whole on one bar. Each segment's --pr-meter-value is its share; they
+ * meet without gaps, in the chart series' order, and the track shows what is left. */
+.pr-meter {
+    display:flex;
+    block-size:var(--pr-meter-height,12px);
+    border-radius:999px;
+    overflow:hidden;
+    background:var(--pr-haze-fill)
+}
+.pr-meter-segment {
+    flex:none;
+    inline-size:var(--pr-meter-value,0%);
+    background:var(--pr-chart-series-1)
+}
+.pr-meter-segment:nth-child(6n+2) { background:var(--pr-chart-series-2) }
+.pr-meter-segment:nth-child(6n+3) { background:var(--pr-chart-series-3) }
+.pr-meter-segment:nth-child(6n+4) { background:var(--pr-chart-series-4) }
+.pr-meter-segment:nth-child(6n+5) { background:var(--pr-chart-series-5) }
+.pr-meter-segment:nth-child(6n+6) { background:var(--pr-chart-series-6) }
+/* held for display, as the other held focus is; a meter with a tabindex takes core's own ring */
+.pr-meter[data-prismata-state=focus] {
+    outline:var(--pr-focus-core-width,2px) solid var(--pr-focus-core,var(--pr-primary));
+    outline-offset:var(--pr-focus-core-offset,3px);
+    box-shadow:var(--pr-focus-ring)
+}
+/* The mark of a message not read yet, before its title. */
+.pr-unread-mark {
+    display:inline-block;
+    flex:none;
+    inline-size:10px;
+    block-size:10px;
+    border-radius:50%;
+    background:var(--pr-info-ink)
+}
+/* The ring a tour draws around its target: in the primary, 5px outside it. The target is
+ * positioned; the ring keeps the target's own corner (--pr-target-radius) and the gap. */
+.pr-target-highlight {
+    position:absolute;
+    inset:-5px;
+    border:2px solid var(--pr-primary);
+    border-radius:calc(var(--pr-target-radius,999px) + 5px);
+    pointer-events:none
+}
+@media(prefers-reduced-motion:reduce) {
+.pr-loader,.pr-progress-ring[role=progressbar]:not([aria-valuenow])::before {
+    animation:none
+}
+}
+html[data-motion=reduce] .pr-loader,html[data-motion=reduce] .pr-progress-ring[role=progressbar]:not([aria-valuenow])::before {
+    animation:none
+}
+/* Forced colours drops gradients and fills, and these are drawn with them: each says itself in
+ * the user's own system colours. */
+@media(forced-colors:active) {
+.pr-symbol-well {
+    border:1px solid CanvasText
+}
+.pr-progress-ring::before {
+    forced-color-adjust:none;
+    background:conic-gradient(from var(--_from,0deg),Highlight calc(var(--pr-progress-value,0%) * var(--_span,1)),GrayText 0)
+}
+.pr-progress-ring[role=progressbar]:not([aria-valuenow])::before,.pr-loader {
+    forced-color-adjust:none;
+    background:conic-gradient(transparent 25%,CanvasText 0)
+}
+.pr-meter {
+    outline:1px solid CanvasText
+}
+.pr-meter-segment {
+    forced-color-adjust:none;
+    background:Highlight!important;
+    border-inline-end:2px solid Canvas
+}
+.pr-unread-mark {
+    forced-color-adjust:none;
+    background:Highlight
+}
+}
+
 /* The skeleton (R-8, R-44 5A; 02-mechanisms s10).
  *
  * The shapes are bone: surface-alt in light, 12% toward the text in dark. One

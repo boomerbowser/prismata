@@ -946,7 +946,7 @@
     {
       "id": "form-field",
       "name": "Form field",
-      "anatomy": "A label, a Resin shell holding a dipped Haze well and the value and an alert glyph when required or invalid and a line of text. Required marks the label with the attention pair. Invalid marks the well with the danger pair.",
+      "anatomy": "A label, a Resin shell holding a dipped Haze well and the value and an alert glyph when required or invalid and a line of text. Required paints the label with the attention pair. Invalid marks the well with the danger pair.",
       "states": [
         "default",
         "required",
@@ -973,7 +973,7 @@
     {
       "id": "fieldset",
       "name": "Fieldset",
-      "anatomy": "A Frost panel holding a legend, a Resin shell holding a dipped Haze well and the value and an alert glyph and a line of text when invalid. Invalid marks the well with the danger pair.",
+      "anatomy": "A Frost panel holding a legend; a Resin shell holding a dipped Haze well and the value; and an alert glyph and a line of text when invalid. Invalid marks the well with the danger pair.",
       "states": [
         "default",
         "disabled",
