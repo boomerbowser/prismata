@@ -40,6 +40,18 @@
     "container": {
       "semantics": "role group with an accessible name",
       "status": "proposed"
+    },
+    "overlay": {
+      "semantics": "A <dialog> for a modal (showModal) or a popover (the popover attribute), with its trigger naming it; role menu, tooltip or dialog as the overlay is",
+      "status": "proposed"
+    },
+    "display": {
+      "semantics": "No role: presentational (aria-hidden where it only decorates)",
+      "status": "proposed"
+    },
+    "navigation": {
+      "semantics": "A native <a href>",
+      "status": "proposed"
     }
   }
 }

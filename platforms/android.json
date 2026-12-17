@@ -28,6 +28,18 @@
     "container": {
       "semantics": "isTraversalGroup in Compose semantics, with a content description",
       "status": "proposed"
+    },
+    "overlay": {
+      "semantics": "A Dialog, ModalBottomSheet or Popup window; paneTitle in Compose semantics",
+      "status": "proposed"
+    },
+    "display": {
+      "semantics": "No semantics: clearAndSetSemantics { } where it only decorates",
+      "status": "proposed"
+    },
+    "navigation": {
+      "semantics": "A clickable with Role.Button and a link annotation (LinkAnnotation in text)",
+      "status": "proposed"
     }
   }
 }

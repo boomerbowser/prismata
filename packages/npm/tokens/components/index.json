@@ -16,6 +16,23 @@
     "action-bar",
     "speed-dial"
    ]
+  },
+  {
+   "category": "overlays",
+   "file": "overlays.json",
+   "components": [
+    "dialog",
+    "drawer",
+    "menu",
+    "context-menu",
+    "popover",
+    "hover-card",
+    "tooltip",
+    "scrim",
+    "portal",
+    "floating-window",
+    "overlay-arrow"
+   ]
   }
  ],
  "pending": [
@@ -28,7 +45,6 @@
   "layout",
   "media",
   "navigation",
-  "overlays",
   "screens",
   "typography",
   "utility"

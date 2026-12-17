@@ -28,6 +28,18 @@
     "container": {
       "semantics": "NSAccessibility.Role.group",
       "status": "proposed"
+    },
+    "overlay": {
+      "semantics": "NSAccessibility.Role.sheet, popover or window as the overlay is",
+      "status": "proposed"
+    },
+    "display": {
+      "semantics": "Ignored by accessibility (accessibilityElement(false)) where it only decorates",
+      "status": "proposed"
+    },
+    "navigation": {
+      "semantics": "NSAccessibility.Role.link",
+      "status": "proposed"
     }
   }
 }

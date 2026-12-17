@@ -290,6 +290,10 @@ state for display, so a specimen can show every state the baseline draws: `focus
 `success`, `attention`, `danger` or `info`, paints its pad and label with that signal pair
 (R-30).
 
+The overlay arrow is `.pr-overlay-arrow`: a square of `--pr-overlay-arrow-size` turned 45°,
+in Frost's fill with the rim and `--pr-overlay-arrow-radius` corners. Place it on the
+overlay's edge, under the overlay, so only its point shows.
+
 ### Hover, press and held on a button
 
 | State | What it draws |
