@@ -2813,3 +2813,17 @@ request's generated files). Meridian answered, verbatim:
   and the 25pt slot of R-7: the slot is 32pt. The tracks and their lengths are R-7's, unchanged.
   The board had drawn 16 since R-46 (10A) doubled the comfortable gaps; the record's own number
   had stayed at 9.
+
+## 2026-12-17 — The boards are a reference while core is realigned (R-64)
+
+Meridian, verbatim, after asking why the documents kept being redrawn during the component model:
+
+> How exactly would your code changes alter the boards? They're fully built Sketch documents that are accessed by you to check the code you're writing for core, but are not themselves the code in core. Especially considering that core is being updated and realigned to strictly support the baseline, there should be no need to touch the boards nor the code that generates them (unless and only unless we need to alter the baseline itself). This is a standard we established much earlier (we had a feeling when you kept giving us open questions about whether certain details and aspects in core should be updated to support the new values in the baseline, when that was not just a prequisite of the realignment in the first place) and should be in the project memory and agent requirements already, please comprehensively audit yourself and your memory to ensure this mistake isn't made again.
+
+**R-64.** While core is realigned to the baseline, the ten documents, the builder and the record
+that draws them are read, never changed: no edits to `build.js`, `seed.json` or
+`refinements.json`, no rebuilds. They change only when Meridian changes the baseline itself.
+Where core differs from the baseline, core follows it without asking. This restates the rule of
+the realignment plan (13 December 2026), which the component model's design had asked to depart
+from (its question 1A).
+

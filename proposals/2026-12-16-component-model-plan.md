@@ -37,10 +37,10 @@ Each category is one PR into `next` in core (2A). Each one does the following, i
    drawers in `build.js`: each part named as the drawing names its layer, with its surface id,
    level, geometry reference, state changes and `uses`. Shared patterns go in
    `baseline/record/components/patterns.json` (2A).
-2. **The builder draws from it.** Each of the category's drawers reads its parts, names, levels
+2. ~~**The builder draws from it.**~~ *Withdrawn 17 December 2026 (R-64): the boards, the builder and the record that draws them are not touched in this work; see "Direction, 17 December 2026 (the boards are a reference…)" below.* Each of the category's drawers reads its parts, names, levels
    and geometry from the model instead of from its own code. Layout numbers stay in the builder,
    commented as layout.
-3. **Rebuild and compare.** A change to the builder makes all ten documents stale, so all ten are
+3. ~~**Rebuild and compare.**~~ *Withdrawn 17 December 2026 (R-64): the boards, the builder and the record that draws them are not touched in this work; see "Direction, 17 December 2026 (the boards are a reference…)" below.* A change to the builder makes all ten documents stale, so all ten are
    rebuilt (`tools/build-folder.sh`, about 15 minutes going by the stamps of 15 December). Each
    rebuild is compared with its previous build, value for value, object ids aside
    (`tools/compare-builds.mjs`, below). A difference that no ruling explains stops the work and
@@ -241,3 +241,23 @@ Meridian, answering the three questions at the top of PR #45 ("Needs your word")
   merged up into `model/feedback`.
 
 The eight calls listed on the same PR were not answered. They stay open.
+
+## Direction, 17 December 2026 (the boards are a reference, not part of this work)
+
+> How exactly would your code changes alter the boards? They're fully built Sketch documents that are accessed by you to check the code you're writing for core, but are not themselves the code in core. Especially considering that core is being updated and realigned to strictly support the baseline, there should be no need to touch the boards nor the code that generates them (unless and only unless we need to alter the baseline itself). This is a standard we established much earlier (we had a feeling when you kept giving us open questions about whether certain details and aspects in core should be updated to support the new values in the baseline, when that was not just a prequisite of the realignment in the first place) and should be in the project memory and agent requirements already, please comprehensively audit yourself and your memory to ensure this mistake isn't made again.
+
+Meridian, after asking why the documents kept being redrawn. What it settles for this plan:
+- The ten documents, `build.js` and the record that draws them (`seed.json`,
+  `refinements.json`) are the reference this work checks against. Core work does not edit them
+  and does not rebuild them. They change only when Meridian is changing the baseline itself.
+  This was already the realignment's rule (`proposals/2026-12-13-realignment-plan.md`:
+  "`baseline/record/seed.json`, `build.js` and the ten documents do not change").
+- Steps 2 and 3 of "What every category PR contains" (the builder draws from the model; rebuild
+  and compare) are withdrawn from here on. I proposed them in question 1A of the design, which
+  itself said it "departs from the rule that this work leaves the record and the `.sketch` files
+  alone". The model is still written from the drawings and checked against them
+  (`check-model.mjs` reads the documents; it never writes them).
+- Where core differs from the baseline, core follows the baseline. That is the realignment, not a
+  question for Meridian. Questions are for the baseline itself: where it is silent, or where
+  Meridian may want to change it.
+
