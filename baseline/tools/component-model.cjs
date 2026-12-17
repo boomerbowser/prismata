@@ -74,11 +74,16 @@
       const push = (n, names) => { out.push(n); if (owners) owners.push(names); };
       for (const p of parts || []) {
         if (!on(p.when, state)) continue;
+        if (p.drawnWithin) { // drawn inside its sibling's run, below
+          if (!parts.some((q) => q.name === p.drawnWithin)) throw new Error('model: ' + p.name + ' is drawn within ' + p.drawnWithin + ', which is not its sibling');
+          continue;
+        }
         const here = path.concat(p.name);
         if (p.pattern) { const o = []; instanceLeaves(p, state, o); for (const l of o) push(l, here); continue; }
         if (p.standIn) { const s = STAND[p.standIn]; if (!s) throw new Error('model: no stand-in ' + p.standIn); for (const l of s.leaves) push(l, here); continue; }
         const n = typeof p.repeats === 'number' ? p.repeats : 1; // a part drawn a fixed number of times
         if (LEAF_KINDS.indexOf(p.kind) !== -1) for (let k = 0; k < n; k++) push(leafName(p), here);
+        for (const q of parts) if (q.drawnWithin === p.name) leaves([Object.assign({}, q, { drawnWithin: undefined })], state, out, owners, path);
         leaves(p.parts, state, out, owners, here);
       }
       return out;
