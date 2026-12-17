@@ -9,8 +9,13 @@
 //
 // A drawing is compared by its leaves: the shapes and texts of a cell, depth first, with
 // groups set aside. A glyph (a layer named "Glyph / …", group or not) is one leaf, "Glyph".
-// Layers that a state family or a dark refinement draws (the record lists them as state
-// layers) are set aside too, and each is checked against the families it may appear in.
+// The model's leaves are matched in order. A drawn leaf the model does not expect there may
+// be a state layer (drawn by a state family or a dark refinement: each may appear only in the
+// families or modes it names, and a material layer only after the leaf it follows) or one of
+// the baseline's notes. A movement is drawn settled and part-way (R-36): what lies between a
+// "Transition note" and a "Part-way note" must be a run of the cell's own leaves, drawn again.
+// Product content (the scene an overlay opens over) is a slot drawn as a stand-in, whose
+// leaves patterns.json lists.
 (function (root) {
   const KINDS = ['frame', 'shell', 'pad', 'face', 'sheen', 'well', 'track', 'thumb', 'mark', 'label', 'symbol', 'divider', 'segment', 'slot', 'region', 'scrim'];
   const LEAF_KINDS = ['frame', 'shell', 'pad', 'face', 'sheen', 'well', 'track', 'thumb', 'mark', 'label', 'symbol', 'divider', 'scrim'];
@@ -35,6 +40,8 @@
     for (const cat of categories) for (const c of cat.components) byId[c.id] = Object.assign({ category: cat.category }, c);
     const P = patterns.patterns || {};
     const SL = patterns.stateLayers || [];
+    const NOTES = patterns.notes || [];
+    const STAND = patterns.standIns || {};
     const slByName = {};
     for (const s of SL) slByName[s.name] = s;
 
@@ -59,7 +66,9 @@
       for (const p of parts || []) {
         if (!on(p.when, state)) continue;
         if (p.pattern) { instanceLeaves(p, state, out); continue; }
-        if (LEAF_KINDS.indexOf(p.kind) !== -1) out.push(p.kind === 'symbol' ? 'Glyph' : (p.drawnAs || p.name));
+        if (p.standIn) { const s = STAND[p.standIn]; if (!s) throw new Error('model: no stand-in ' + p.standIn); for (const l of s.leaves) out.push(l); continue; }
+        const n = typeof p.repeats === 'number' ? p.repeats : 1; // a part drawn a fixed number of times
+        if (LEAF_KINDS.indexOf(p.kind) !== -1) for (let k = 0; k < n; k++) out.push(p.kind === 'symbol' ? 'Glyph' : drawn(p));
         leaves(p.parts, state, out);
       }
       return out;
@@ -72,9 +81,11 @@
         if (hidden.indexOf(p.name) !== -1) continue;
         if (p.optional) { const sel = w[p.name]; if (!sel || (Array.isArray(sel) && sel.indexOf(state) === -1)) continue; }
         if (!on(p.when, state)) continue;
-        out.push(p.kind === 'symbol' ? 'Glyph' : (p.drawnAs || p.name));
+        out.push(p.kind === 'symbol' ? 'Glyph' : drawn(p));
       }
     }
+    // a drawn name may be a record value ("@overlays.defaultName": the overlay a scrim is drawn as)
+    function drawn(p) { const d = p.drawnAs || p.name; return d.charAt(0) === '@' ? String(ref(d.slice(1))) : d; }
     function expected(id, state) { return leaves(component(id).parts, state, []); }
 
     // Leaves of a drawn tree: { name, layers? } nodes.
@@ -89,23 +100,36 @@
 
     // What differs between a drawn cell and the model: [] when they match.
     function compareCell(id, state, family, mode, tree) {
-      const drawn = drawnLeaves(tree), probs = [];
-      const parts = [];
-      for (const n of drawn) {
+      const got = drawnLeaves(tree), want = expected(id, state), probs = [];
+      let w = 0, prev = null;
+      for (let i = 0; i < got.length; i++) {
+        const n = got[i];
+        if (w < want.length && n === want[w]) { w++; prev = n; continue; }
+        if (n === 'Transition note' && got.indexOf('Part-way note', i) !== -1) {
+          // a movement drawn part-way: a run of the cell's own leaves, drawn again
+          const end = got.indexOf('Part-way note', i), run = got.slice(i + 1, end).filter((x) => !(slByName[x] && want.indexOf(x) === -1)).join('|');
+          if (run && want.join('|').indexOf(run) === -1) probs.push(`${id} ${state}: the part-way drawing [${got.slice(i + 1, end).join(', ')}] is not a run of the model's parts`);
+          i = end; prev = 'Part-way note'; continue;
+        }
+        if (NOTES.indexOf(n) !== -1) { prev = n; continue; }
         const s = slByName[n];
         if (s) {
           if (s.families && s.families.indexOf(family) === -1) probs.push(`${id} ${state}: "${n}" is drawn, but the ${family} family does not draw it`);
           if (s.modes && s.modes.indexOf(mode) === -1) probs.push(`${id} ${state}: "${n}" is drawn in ${mode} mode, which does not draw it`);
-          continue;
+          if (s.follows && prev !== s.follows) probs.push(`${id} ${state}: "${n}" is drawn after "${prev}", not after "${s.follows}"`);
+          prev = n; continue;
         }
-        parts.push(n);
+        probs.push(`${id} ${state} (${mode}): drawn [${got.join(', ')}], the model says [${want.join(', ')}]`);
+        return probs;
       }
-      const want = expected(id, state);
-      if (parts.join('|') !== want.join('|')) probs.push(`${id} ${state} (${mode}): drawn [${parts.join(', ')}], the model says [${want.join(', ')}]`);
+      if (w < want.length) probs.push(`${id} ${state} (${mode}): drawn [${got.join(', ')}], the model says [${want.join(', ')}]`);
       return probs;
     }
 
-    return { component, pattern, part, ref, expected, drawnLeaves, compareCell, ids: () => Object.keys(byId), categories };
+    // the name a part is drawn under, for a drawer
+    function name(owner, partName) { return drawn(part(owner, partName)); }
+    const hasComponent = (id) => Object.prototype.hasOwnProperty.call(byId, id);
+    return { component, pattern, part, ref, name, hasComponent, expected, drawnLeaves, compareCell, ids: () => Object.keys(byId), categories };
   }
 
   const api = { createModel, at, has, KINDS, LEAF_KINDS, ROLES, LEVELS, DIRECTIONS, CHANGES };

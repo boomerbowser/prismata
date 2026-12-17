@@ -28,6 +28,18 @@
     "container": {
       "semantics": "tvOS: a focus section (UIFocusGuide) that is a semantic group; Android TV and Amazon: isTraversalGroup; Roku: a Group node that moves focus between its children",
       "status": "proposed"
+    },
+    "overlay": {
+      "semantics": "tvOS: a modal presentation; Android TV and Amazon: a Dialog; Roku: a Dialog node that takes focus",
+      "status": "proposed"
+    },
+    "display": {
+      "semantics": "Not focusable and hidden from the screen reader",
+      "status": "proposed"
+    },
+    "navigation": {
+      "semantics": "tvOS: UIAccessibilityTraits.link; Android TV and Amazon: a focusable link; Roku: a focusable node that navigates",
+      "status": "proposed"
     }
   }
 }

@@ -132,7 +132,8 @@ if (!process.env.PRISMATA_MODEL_DIR && files.length) {
   const { anatomy } = require('./model-anatomy.cjs');
   const CAT = path.join(ROOT, 'packages/npm/tokens/catalogue');
   for (const f of fs.readdirSync(CAT).filter((x) => x.endsWith('.json'))) { const cat = json(path.join(CAT, f)), mine = categories.find((c) => c.category === cat.id); if (!mine) continue;
-    for (const c of cat.components) { const m = mine.components.find((x) => x.id === c.id); if (m && c.anatomy !== anatomy(m, patterns.patterns)) fail(`catalogue ${c.id}: its anatomy is not the model's (run node tools/build-components.cjs)`); } }
+    for (const c of cat.components) { const m = mine.components.find((x) => x.id === c.id); if (m && c.anatomy !== anatomy(m, patterns.patterns)) fail(`catalogue ${c.id}: its anatomy is not the model's (run node tools/build-components.cjs)`);
+      if (m) for (const s of require('./model-anatomy.cjs').surfaces(m)) if (!(c.surface || []).includes(s)) fail(`catalogue ${c.id}: its surfaces do not name ${s}, which the model draws (run node tools/build-components.cjs)`); } }
 }
 
 if (fails.length) { console.error(fails.map((s) => '  ' + s).join('\n')); console.error(`component model: ${fails.length} problems`); process.exitCode = 1; }

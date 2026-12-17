@@ -581,6 +581,7 @@ test('P-40 A: [data-prismata-state] draws each family on any control, and raised
   st('focus', 'outline:var(--pr-focus-core-width', 'box-shadow:var(--pr-focus-ring'); // the component model's specimens (5A)
   assert.ok(rules.some((r) => r.selector.includes('[data-prismata-state=signal]') && r.selector.includes('::before') && r.body.includes('background:var(--_signal-surface)')), 'signal paints the pad');
   for (const s of ['success', 'attention', 'danger', 'info']) assert.ok(rules.some((r) => r.selector.includes(`[data-prismata-signal=${s}]`) && r.body.includes(`--pr-${s}-surface`) && r.body.includes(`--pr-${s}-ink`)), `signal ${s}`);
+  assert.ok(rules.some((r) => r.selector.trim() === '.pr-overlay-arrow' && r.body.includes('var(--pr-overlay-arrow-size') && r.body.includes('rotate(45deg)')), 'the overlay arrow'); // the component model, overlays (5A)
   assert.ok(rules.some((r) => r.selector.includes('[data-prismata-state=raised]') && r.body.includes('background-image:var(--pr-button-hover-face)')), 'a raised control without a face span still takes the face');
 });
 

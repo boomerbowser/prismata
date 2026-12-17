@@ -1338,6 +1338,20 @@ span.pr-field-shell::after {
 .pr-button[data-prismata-signal=attention] { --_signal-surface:var(--pr-attention-surface); --_signal-ink:var(--pr-attention-ink) }
 .pr-button[data-prismata-signal=danger] { --_signal-surface:var(--pr-danger-surface); --_signal-ink:var(--pr-danger-ink) }
 .pr-button[data-prismata-signal=info] { --_signal-surface:var(--pr-info-surface); --_signal-ink:var(--pr-info-ink) }
+
+/* The overlay arrow (the component model, overlays, 5A): the pointer that ties a popover or a
+ * tooltip to its trigger, in its overlay's Frost with the rim, a square of the arrow's size
+ * turned 45 degrees with the arrow's corner, as the baseline draws it. Place it on the
+ * overlay's edge; it sits under the overlay so only its point shows. */
+.pr-overlay-arrow {
+    display:block;
+    inline-size:var(--pr-overlay-arrow-size,14px);
+    block-size:var(--pr-overlay-arrow-size,14px);
+    background:var(--pr-frost-fill);
+    border:1px solid var(--pr-rim);
+    border-radius:var(--pr-overlay-arrow-radius,3px);
+    transform:rotate(45deg)
+}
 :is(button,a.pr-button,.pr-control,.pr-field-shell,.pr-resin-haze,.pr-status,.pr-choice)[data-prismata-state=lift] {
     background:var(--pr-surface);
     box-shadow:var(--pr-shadow-float)
