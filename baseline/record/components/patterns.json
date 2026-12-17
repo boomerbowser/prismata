@@ -1,0 +1,39 @@
+{
+ "$about": "Shared patterns of Prismata's component model (2A, Meridian, 16 December 2026): parts drawn the same way by several components, written once. Geometry is references into record/seed.json only. A pattern's variants are the record's own (control.pad.fills).",
+ "patterns": {
+  "button": {
+   "about": "The control: a Resin shell, its light, a Haze pad, then an optional glyph and label. Drawn by button() in the builder.",
+   "defaultVariant": "neutral",
+   "variantsFrom": "control.pad.fills",
+   "variants": {
+    "neutral": {},
+    "primary": {},
+    "secondary": {},
+    "quiet": { "hidden": ["Pad"] },
+    "danger": { "rim": "control.boundary.danger" }
+   },
+   "parts": [
+    { "name": "Shell", "kind": "shell", "surface": "control", "level": "float",
+      "geometry": { "height": "control.height", "corner": "control.shell.corner", "rim": "control.shell.rim", "minTarget": "control.minTarget" } },
+    { "name": "Light", "kind": "sheen", "geometry": { "inset": "control.light.inset", "blur": "control.light.blur" } },
+    { "name": "Pad", "kind": "pad", "surface": "haze", "geometry": { "inset": "control.pad.inset", "fill": "control.pad.fills" } },
+    { "name": "Icon", "kind": "symbol", "optional": true },
+    { "name": "Label", "kind": "label", "type": "label", "optional": true,
+      "geometry": { "padX": "control.padX", "weight": "control.labelWeight", "ink": "control.labelInk" } }
+   ]
+  }
+ },
+ "stateLayers": [
+  { "name": "Focus halo", "from": "focus", "families": ["focus"] },
+  { "name": "Focus core", "from": "focus", "families": ["focus"] },
+  { "name": "Face", "from": "control.states.hover.face", "families": ["convex"] },
+  { "name": "Dipped", "from": "dipped", "families": ["dipped"] },
+  { "name": "Selected tint", "from": "selectedTint", "families": ["dipped"] },
+  { "name": "Progress track", "from": "control.states.loading.progress", "families": ["held"] },
+  { "name": "Progress arc", "from": "control.states.loading.progress", "families": ["held"] },
+  { "name": "Sweep", "from": "control.states.loading.sweep", "families": ["held"] },
+  { "name": "Resting face lift", "from": "darkProposals.ruled.q10", "modes": ["dark"] },
+  { "name": "Danger rim", "from": "darkProposals.ruled.q14", "modes": ["dark"] },
+  { "name": "Hidden", "from": "stateFamilies.families.content", "families": ["content"] }
+ ]
+}

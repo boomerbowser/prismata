@@ -38,7 +38,25 @@ const MODES = Array.of('light', 'dark');
 const FONT_FILE = NSHomeDirectory() + '/Library/Fonts/Manrope-Prismata.ttf';
 const FONT_FAMILY = 'Manrope ExtraLight'; // the variable font's registered family; weight set on the axis
 
-let ROOT, SEED, LOG = { ok: false, steps: [], warnings: [] };
+let ROOT, SEED, MODEL, LOG = { ok: false, steps: [], warnings: [] };
+// The component model (record/components/, approved by Meridian 16 December 2026): what each
+// modelled component is made of. model.js is the one reading of it, shared with the checks.
+// A drawer takes its parts' names and geometry from the model, and each modelled cell is
+// compared with the model as it is drawn: a drawing that disagrees stops the build.
+function loadModel(scriptPath) {
+  const mod = { exports: {} };
+  new Function('module', 'exports', read(String(scriptPath).replace(/[^/]+$/, 'model.js')))(mod, mod.exports);
+  const dir = ROOT + '/record/components', fm = NSFileManager.defaultManager();
+  const names = fm.fileExistsAtPath(dir) ? Array.from(fm.contentsOfDirectoryAtPath_error(dir, null)).map(String).filter((f) => /\.json$/.test(f) && f !== 'patterns.json' && f !== 'schema.json').sort() : Array.of();
+  const patterns = names.length ? JSON.parse(read(dir + '/patterns.json')) : { patterns: {}, stateLayers: Array.of() };
+  return mod.exports.createModel(SEED, patterns, names.map((f) => JSON.parse(read(dir + '/' + f))));
+}
+// Read through Sketch's own objects, not the JavaScript API: wrapping a text layer to read its
+// name makes Sketch lay it out again, and that changed twelve labels' frames by 0.2pt.
+const LAYERS_SEL = NSSelectorFromString('layers');
+const treeOf = (n) => { const kids = n.respondsToSelector(LAYERS_SEL) ? n.layers() : null; return { name: String(n.name()), layers: kids ? Array.from({ length: kids.count() }, (_, i) => treeOf(kids.objectAtIndex(i))) : undefined }; };
+function checkCell(id, st, fam, m, g) { const probs = MODEL.compareCell(id, st, fam, m, treeOf(g.sketchObject)); if (probs.length) throw new Error('the drawing disagrees with the model: ' + probs.join('; ')); }
+const BTN = (name) => MODEL.part('button', name); // the button pattern's parts
 
 function write(p, t) { NSString.stringWithString(t).writeToFile_atomically_encoding_error(p, true, NSUTF8StringEncoding, null); }
 function read(p) { return String(NSString.stringWithContentsOfFile_encoding_error(p, NSUTF8StringEncoding, null)); }
@@ -747,14 +765,14 @@ function button(parent, p, m, variant, state, x, y, label, frameNo, opts) {
   const g = new Group({ name: O.name ? O.name + ' / ' + (tw ? tw.name : state) : ('Button / ' + cap(variant) + ' / ' + (tw ? tw.name : cap(state))), parent });
   state = stName;
   const inkC = O.signal ? col(p, m, O.signal + '-ink') : col(p, m, O.labelInk || K.labelInk[variant]);
-  const lab = label ? text(g, label, 'Type/' + cap(m) + '/label', new Rectangle(0, 0, 400, 21), { name: 'Label', color: inkC.sketch, weight: K.labelWeight }) : null;
+  const lab = label ? text(g, label, 'Type/' + cap(m) + '/label', new Rectangle(0, 0, 400, 21), { name: BTN('Label').name, color: inkC.sketch, weight: MODEL.ref(BTN('Label').geometry.weight) }) : null;
   if (lab) { lab.fixedWidth = false; lab.adjustToFit(); }
   const labW = lab ? lab.frame.width : 0, IS = O.icon ? (O.iconSize || 20) : 0, iconLead = O.icon && lab ? IS + SPF().gap : 0; // 10A: the comfortable gap (core: 8)
   const S = tw || K.states[state] || {}, PR = S.progress;
   // loading: the ring and its gap lead the label; with no label or glyph after it the ring has no gap and sits in the centre
   // (it was set 8pt left of centre in every icon-only loading button: the media buffering state, Meridian 2026-12-06)
   const lead = PR ? (PR.size + (lab || O.icon ? ringGap(PR) : 0)) * (S.lead == null ? 1 : S.lead) : 0;
-  const h = O.h || K.height, w = O.w || (lab ? Math.round(labW + lead + iconLead + 2 * (O.padX || K.padX) + 2) : h), r = O.r == null ? h / 2 : O.r;
+  const h = O.h || MODEL.ref(BTN('Shell').geometry.height), w = O.w || (lab ? Math.round(labW + lead + iconLead + 2 * (O.padX || MODEL.ref(BTN('Label').geometry.padX)) + 2) : h), r = O.r == null ? h / 2 : O.r;
   const dy = S.translateY || 0;
   const X = x, Y = y + dy;
   // focus ring first (below): outline 2 at offset 3, plus the feathered halo
@@ -770,26 +788,27 @@ function button(parent, p, m, variant, state, x, y, label, frameNo, opts) {
   const fl0 = T.elevation['float'], L0 = S.layers || (S.elevation ? stateElevation(p, m, S.elevation) : fl0);
   const boost = (dkOn(m, 'q9', p) && DKR().q9.buttonStates.indexOf(state) !== -1) ? DKR().q9.boost : 1; // 1A
   const sh = shadowStyle(boost !== 1 ? boostLayers(L0, boost) : L0);
-  const shell = new ShapePath({ name: 'Shell', parent: g, frame: new Rectangle(X, Y, w, h), style: {
+  const shell = new ShapePath({ name: BTN('Shell').name, parent: g, frame: new Rectangle(X, Y, w, h), style: {
     fills: shellFills(p, m, K, S, w, h),
-    borders: Array.of({ color: variant === 'danger' ? colourRef(p, m, K.boundary.danger) : colourRef(p, m, K.shell.rim), thickness: 1, position: 'Inside', fillType: 'Color' }),
+    borders: Array.of({ color: colourRef(p, m, MODEL.ref((MODEL.pattern('button').variants[variant] || {}).rim || BTN('Shell').geometry.rim)), thickness: 1, position: 'Inside', fillType: 'Color' }),
     shadows: sh.shadows, innerShadows: sh.innerShadows,
     blurs: Array.of(glassBlur(T, 'resin')) } });
   rounded(shell, r);
   if (dkOn(m, 'q10', p) && DKR().q10.variants.indexOf(variant) !== -1) { const Lf = DKR().q10.lift; // 2A
     rounded(new ShapePath({ name: 'Resting face lift', parent: g, frame: new Rectangle(X, Y, w, h), style: { fills: Array.of(solid(hexA(Lf.rgb, Lf.alpha))), borders: [] } }), r); }
   // light (::after, under the pad)
-  const li = K.light.inset;
-  const light = new ShapePath({ name: 'Light', parent: g, frame: new Rectangle(X + li, Y + li, w - 2 * li, h - 2 * li), style: {
+  const li = MODEL.ref(BTN('Light').geometry.inset);
+  const light = new ShapePath({ name: BTN('Light').name, parent: g, frame: new Rectangle(X + li, Y + li, w - 2 * li, h - 2 * li), style: {
     fills: lightFills(p, m, K, w - 2 * li, h - 2 * li, state === 'hover' ? K.states.hover.sheenPosition : K.light.sheen.restPosition), borders: [],
-    blurs: Array.of({ blurType: 'Gaussian', radius: K.light.blur, enabled: true }) } });
+    blurs: Array.of({ blurType: 'Gaussian', radius: MODEL.ref(BTN('Light').geometry.blur), enabled: true }) } });
   rounded(light, r - li);
   if (S.lightOpacity != null && S.lightOpacity !== 1) light.style.opacity = S.lightOpacity;
   // pad (::before)
-  const padRole = O.noPad ? null : K.pad.fills[variant];
+  const padHidden = (MODEL.pattern('button').variants[variant] || {}).hidden || Array.of();
+  const padRole = O.noPad || padHidden.indexOf('Pad') !== -1 ? null : MODEL.ref(BTN('Pad').geometry.fill)[variant];
   if (padRole) {
-    const pi = K.pad.inset + (S.padSqueeze || 0); // pressed squeezes the pad (R-3)
-    const pad = new ShapePath({ name: 'Pad', parent: g, frame: new Rectangle(X + pi, Y + pi, w - 2 * pi, h - 2 * pi), style: {
+    const pi = MODEL.ref(BTN('Pad').geometry.inset) + (S.padSqueeze || 0); // pressed squeezes the pad (R-3)
+    const pad = new ShapePath({ name: BTN('Pad').name, parent: g, frame: new Rectangle(X + pi, Y + pi, w - 2 * pi, h - 2 * pi), style: {
       fills: Array.of(solid(colourRef(p, m, O.signal ? O.signal + '-surface' : padRole))), borders: [],
       blurs: Array.of({ blurType: 'Gaussian', radius: T.materials.haze.feather, enabled: true }) } });
     rounded(pad, r - pi);
@@ -1559,36 +1578,44 @@ function actionCell(parent, id, st, p, m, x, y) {
   const sig = fam === 'signal' ? SEED.stateFamilies.signalInk[st] : null;
   const g = new Group({ name: 'Action / ' + id + ' / ' + st, parent }), nm = (n) => ({ name: 'Part / ' + n });
   const O = (o) => Object.assign({ name: 'Part / shell' }, o || {});
-  if (id === 'button') button(g, p, m, 'neutral', st, x, y, 'Continue');
-  else if (id === 'icon-button') button(g, p, m, 'neutral', bs, x, y, null, null, O({ icon: GLYPH.plus, iconSize: 22, tint }));
-  else if (id === 'close-button') button(g, p, m, 'quiet', bs, x, y, null, null, O({ icon: GLYPH.close, iconSize: 20, h: 44 }));
+  // the component model: its parts, their layout numbers and the part each state changes
+  const C = MODEL.component(id), MP = C.parts, inst = MP.filter((q) => q.pattern)[0], LY = (inst && inst.layout) || {};
+  const changed = Object.keys(((C.states || {})[st] || {}).parts || {})[0];
+  if (id === 'button') button(g, p, m, inst.variant, st, x, y, 'Continue');
+  else if (id === 'icon-button') button(g, p, m, inst.variant, bs, x, y, null, null, O({ icon: GLYPH.plus, iconSize: LY.iconSize, tint }));
+  else if (id === 'close-button') button(g, p, m, inst.variant, bs, x, y, null, null, O({ icon: GLYPH.close, iconSize: LY.iconSize, h: MODEL.ref(inst.geometry.height) }));
   else if (id === 'floating-action') {
-    if (st === 'extended') button(g, p, m, 'primary', 'default', x, y - 4, 'New report', null, O({ icon: GLYPH.plus, h: 56 }));
-    else button(g, p, m, 'primary', bs, x, y - 4, null, null, O({ icon: GLYPH.plus, iconSize: 24, h: 56 }));
+    if (st === 'extended') button(g, p, m, inst.variant, 'default', x, y - 4, 'New report', null, O({ icon: GLYPH.plus, h: LY.height }));
+    else button(g, p, m, inst.variant, bs, x, y - 4, null, null, O({ icon: GLYPH.plus, iconSize: LY.iconSize, h: LY.height }));
   } else if (id === 'copy-button') {
     const lab = st === 'copied' ? 'Copied' : st === 'error' ? 'Couldn’t copy' : 'Copy';
-    button(g, p, m, 'neutral', sig ? 'default' : bs, x, y, lab, null, O({ icon: st === 'copied' ? GLYPH.check : st === 'error' ? GLYPH.alert : GLYPH.copy, signal: sig }));
+    button(g, p, m, inst.variant, sig ? 'default' : bs, x, y, lab, null, O({ icon: st === 'copied' ? GLYPH.check : st === 'error' ? GLYPH.alert : GLYPH.copy, signal: sig }));
   } else if (id === 'button-group' || id === 'split-button' || id === 'action-bar') {
-    if (st === 'hidden') { text(g, '— not shown', 'Type/' + cap(m) + '/caption', new Rectangle(x, y + 14, 180, 20), { name: 'Hidden', color: col(p, m, 'muted').sketch }); return g; }
-    const W = id === 'split-button' ? 168 : id === 'action-bar' ? 224 : 204, H = K.height, ink = col(p, m, 'text');
-    const plane = button(g, p, m, 'neutral', fam === 'convex' && id !== 'button-group' ? 'hover' : 'default', x, y, null, null, O({ w: W, name: 'Part / plane' }));
-    const segs = id === 'split-button' ? Array.of(['Export', 120], ['', 48]) : id === 'action-bar' ? Array.of(['3 selected', 112], ['Move', 68], ['', 44]) : Array.of(['Day', 68], ['Week', 68], ['Month', 68]);
-    let sx = x; const mid = id === 'button-group' ? 1 : id === 'split-button' ? 1 : 1;
+    if (st === 'hidden') { text(g, '— not shown', 'Type/' + cap(m) + '/caption', new Rectangle(x, y + 14, 180, 20), { name: 'Hidden', color: col(p, m, 'muted').sketch }); if (p === 'prism') checkCell(id, st, fam, m, g); return g; }
+    const H = K.height, ink = col(p, m, 'text'), plane = MP.filter((q) => q.name === 'Plane')[0];
+    // stand-in words, layout text: the product supplies its own
+    const WORDS = { 'Segment 1': 'Day', 'Segment 2': 'Week', 'Segment 3': 'Month', Action: 'Export', Count: '3 selected', Move: 'Move' };
+    button(g, p, m, plane.variant, fam === 'convex' && changed === 'Plane' ? 'hover' : 'default', x, y, null, null, O({ w: plane.layout.width, name: 'Part / plane' }));
+    const segs = MP.filter((q) => q.layout && q.layout.width && q !== plane);
+    const mid = segs.map((q) => q.name).indexOf(changed);
+    let sx = x;
     segs.forEach((sg, i) => {
+      const sw = sg.layout.width, glyph = (sg.parts || Array.of()).filter((q) => q.kind === 'symbol')[0];
       if (i) hairline(g, p, m, sx, y + 10, H - 20);
-      if (i === mid && fam === 'convex' && id === 'button-group') faceLayer(g, p, m, K.states.hover.face, sx, y, sg[1], H, 0);
-      if (i === mid && fam === 'dipped') dippedPatch(g, p, m, sx + 2, y + 2, sg[1] - 4, H - 4, i === segs.length - 1 ? (H - 4) / 2 : 4);
-      if (i === mid && fam === 'focus') focusRing(g, p, m, sx + 3, y + 3, sg[1] - 6, H - 6, 8);
-      if (sg[0]) text(g, sg[0], 'Type/' + cap(m) + '/label', new Rectangle(sx, y + (H - 21) / 2, sg[1], 21), { name: 'Label', align: 'center', color: ink.sketch, weight: K.labelWeight });
-      else (id === 'split-button' ? GLYPH.chevron : GLYPH.close)(g, sx + (sg[1] - 20) / 2, y + (H - 20) / 2, 20, ink);
-      sx += sg[1];
+      if (i === mid && fam === 'convex') faceLayer(g, p, m, K.states.hover.face, sx, y, sw, H, 0);
+      if (i === mid && fam === 'dipped') dippedPatch(g, p, m, sx + 2, y + 2, sw - 4, H - 4, i === segs.length - 1 ? (H - 4) / 2 : 4);
+      if (i === mid && fam === 'focus') focusRing(g, p, m, sx + 3, y + 3, sw - 6, H - 6, 8);
+      if (!glyph) text(g, WORDS[sg.name], 'Type/' + cap(m) + '/label', new Rectangle(sx, y + (H - 21) / 2, sw, 21), { name: 'Label', align: 'center', color: ink.sketch, weight: K.labelWeight });
+      else (glyph.name === 'Chevron' ? GLYPH.chevron : GLYPH.close)(g, sx + (sw - 20) / 2, y + (H - 20) / 2, 20, ink);
+      sx += sw;
     });
     if (fam === 'quiet') g.style.opacity = K.states.disabled.opacity;
   } else if (id === 'speed-dial') {
-    const open = st === 'open';
-    if (open) Array.of(['Photo', 3], ['File', 2], ['Link', 1]).forEach((a) => button(g, p, m, 'neutral', 'default', x + 2, y - 4 - a[1] * 56, a[0], null, O({ h: 48, name: 'Part / action ' + a[0] })));
-    button(g, p, m, 'primary', bs, x, y - 4, null, null, O({ icon: open ? GLYPH.close : GLYPH.plus, iconSize: 24, h: 56 }));
+    const open = st === 'open', acts = MP.filter((q) => q.when && q.when.indexOf('open') !== -1), trig = MP.filter((q) => q.name === 'Trigger')[0];
+    if (open) acts.forEach((a, i) => { const word = a.name.replace(/^Action /, ''); button(g, p, m, a.variant, 'default', x + 2, y - 4 - (acts.length - i) * 56, word, null, O({ h: MODEL.ref(BTN('Shell').geometry.height), name: 'Part / action ' + word })); });
+    button(g, p, m, trig.variant, bs, x, y - 4, null, null, O({ icon: open ? GLYPH.close : GLYPH.plus, iconSize: trig.layout.iconSize, h: trig.layout.height }));
   }
+  if (p === 'prism') checkCell(id, st, fam, m, g); // the Prism boards, as tools/check-model.mjs reads them: the drawer is the same for every palette
   return g;
 }
 function pageActions(doc, page) {
@@ -5497,6 +5524,7 @@ function onRun(context) {
     const OUT = DOC ? ROOT + '/' + BASELINE_FOLDER + '/' + DOC.file + '.sketch' : ROOT + (ONLY ? '/quick-build.sketch' : '/prismata-baseline.sketch');
     const LOGP = ROOT + '/build-log.json';
     SEED = JSON.parse(read(ROOT + '/record/seed.json'));
+    MODEL = loadModel(script);
     if ((DOC && DOC.pages.indexOf('atmosphere') !== -1) || ONLY.split(',').indexOf('atmosphere') !== -1) ATMD = JSON.parse(read(ROOT + '/atmosphere-derived.json')); // R-54: the guide page's palettes
     LOG.core = SEED.core;
     framework('CoreText');
