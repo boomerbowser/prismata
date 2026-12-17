@@ -1654,7 +1654,8 @@ html[data-motion=reduce] .pr-progress[role=progressbar]:not([aria-valuenow])::be
     --_span:.5;
     --pr-loading-ring-still-rotation:180deg;
     block-size:calc(var(--_size) / 2);
-    overflow:hidden
+    overflow:hidden;
+    clip-path:inset(0 0 1px) /* a cut on a fraction of a pixel would show the arc's other end */
 }
 .pr-progress-ring[role=progressbar]:not([aria-valuenow])::before {
     background:var(--pr-loading-ring-arc-ink),linear-gradient(var(--_track),var(--_track));

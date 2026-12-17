@@ -172,7 +172,8 @@
     /* The loading ring (R-6, R-12): the prismatic comet on an edge track, or on a tinted pad
        a comet of the label's ink on a track of it. */
     const P=K.loading.progress;
-    const comet=rgbOf=>`conic-gradient(${P.arc.map(([at,role,a])=>`${rgbaOf(rgbOf(role),a)} ${fmt(at*100)}%`).join(', ')})`;
+    /* the record's arc starts where Sketch's angular gradient does, at three o'clock; CSS starts at twelve */
+    const comet=rgbOf=>`conic-gradient(from 90deg, ${P.arc.map(([at,role,a])=>`${rgbaOf(rgbOf(role),a)} ${fmt(at*100)}%`).join(', ')})`;
     out['--pr-loading-ring-arc-ink']=comet(roleRgb);
     const track=roleColour(P.track.role);
     out['--pr-loading-ring-track-ink']=rgbaOf(track.rgb,track.alpha);
