@@ -40,6 +40,22 @@
     "navigation": {
       "semantics": "UI Automation ControlType.Hyperlink",
       "status": "proposed"
+    },
+    "text-entry": {
+      "semantics": "TextBox / RichEditBox (WinUI); UIA ControlType.Edit",
+      "status": "proposed"
+    },
+    "choice": {
+      "semantics": "CheckBox, RadioButton, ComboBox (WinUI); UIA ControlType.CheckBox / RadioButton / ComboBox with SelectionItem",
+      "status": "proposed"
+    },
+    "toggle": {
+      "semantics": "ToggleSwitch (WinUI); UIA Toggle pattern",
+      "status": "proposed"
+    },
+    "range": {
+      "semantics": "Slider (WinUI); UIA ControlType.Slider with RangeValue",
+      "status": "proposed"
     }
   }
 }

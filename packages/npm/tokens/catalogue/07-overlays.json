@@ -43,7 +43,7 @@
     {
       "id": "drawer",
       "name": "Drawer",
-      "anatomy": "The product’s view. When open or dragging, the overlay and a Frost panel holding a label, a quiet close button and three rows. It uses the scrim.",
+      "anatomy": "The product’s view. When open or dragging, the overlay and a Frost panel holding a label, a quiet close button, three rows and a drag handle when dragging. It uses the scrim.",
       "states": [
         "closed",
         "open",

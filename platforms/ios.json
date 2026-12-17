@@ -40,6 +40,22 @@
     "navigation": {
       "semantics": "UIAccessibilityTraits.link (SwiftUI Link)",
       "status": "proposed"
+    },
+    "text-entry": {
+      "semantics": "UITextField / UITextView (SwiftUI TextField, SecureField, TextEditor)",
+      "status": "proposed"
+    },
+    "choice": {
+      "semantics": "UIAccessibilityTraits.button with .selected for the chosen item (SwiftUI Picker, Toggle in a list)",
+      "status": "proposed"
+    },
+    "toggle": {
+      "semantics": "UISwitch (SwiftUI Toggle); .isToggle trait",
+      "status": "proposed"
+    },
+    "range": {
+      "semantics": "UISlider, UIAccessibilityTraits.adjustable (SwiftUI Slider, .accessibilityAdjustableAction)",
+      "status": "proposed"
     }
   }
 }

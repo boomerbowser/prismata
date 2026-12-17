@@ -3414,7 +3414,7 @@
       "saturation": "var(--pr-resin-saturation)",
       "rim": "1px solid var(--pr-rim)",
       "shadow": "var(--pr-shadow-float)",
-      "radius": "20px",
+      "radius": "calc(var(--pr-radius, 28px) - 7px + var(--pr-field-rim, 12px))",
       "padding": "calc(var(--pr-field-rim, 12px) - 1px)",
       "haze": {
         "layer": "::before",
@@ -3596,7 +3596,7 @@
           "saturation": "var(--pr-resin-saturation)",
           "rim": "1px solid var(--pr-rim)",
           "shadow": "var(--pr-shadow-float)",
-          "radius": "20px",
+          "radius": "calc(var(--pr-radius, 28px) - 7px + var(--pr-field-rim, 12px))",
           "padding": "calc(var(--pr-field-rim, 12px) - 1px)",
           "haze": {
             "layer": "::before",
@@ -3722,6 +3722,7 @@
         "--pr-haze-fill",
         "--pr-haze-inset",
         "--pr-primary",
+        "--pr-radius",
         "--pr-resin-blur",
         "--pr-resin-fill",
         "--pr-resin-saturation",

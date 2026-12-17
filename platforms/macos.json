@@ -40,6 +40,22 @@
     "navigation": {
       "semantics": "NSAccessibility.Role.link",
       "status": "proposed"
+    },
+    "text-entry": {
+      "semantics": "NSTextField / NSTextView (SwiftUI TextField, TextEditor); NSAccessibility.Role.textField",
+      "status": "proposed"
+    },
+    "choice": {
+      "semantics": "NSPopUpButton, NSComboBox, NSButton (checkbox, radio); NSAccessibility.Role.checkBox / .radioButton / .popUpButton",
+      "status": "proposed"
+    },
+    "toggle": {
+      "semantics": "NSSwitch (SwiftUI Toggle); NSAccessibility.Role.checkBox with subrole .switch",
+      "status": "proposed"
+    },
+    "range": {
+      "semantics": "NSSlider (SwiftUI Slider); NSAccessibility.Role.slider",
+      "status": "proposed"
     }
   }
 }
