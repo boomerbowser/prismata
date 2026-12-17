@@ -1733,7 +1733,7 @@ function fieldCell(g, id, st, fam, p, m, x, y) {
   // a tags field grows so its well keeps 16pt either side of its trailing glyph when the tags fill it (at-limit; it was 26pt wide, the chevron off it)
   const tagsW = S.tags ? (/^(idle|at-rest|empty|default|disabled|focus|focus-visible)$/.test(st) ? Array.of() : S.tags.concat(st === 'at-limit' ? Array.of('Print') : Array.of())).reduce((a, t) => a + (t === 'Print' && st === 'at-limit' ? 2 * E + 35 : 2 * E + t.length * 7) + GP, 0) : 0, w = S.tags ? Math.max(300, 2 * N + tagsW + 2 * E + FG) : 264;
   const wh = S.h ? S.h - 12 : IG().field.minH, h = wh + 2 * N, wr = S.pill ? wh / 2 : SEED.shape.wellRadius, r = S.pill ? h / 2 : wr + N;
-  text(g, S.label, TY + 'caption', new Rectangle(x, y, w, 18), { name: 'Field label', color: col(p, m, 'text').sketch, weight: 600 });
+  text(g, S.label, TY + 'caption', new Rectangle(x, y, w, 18), { name: PN(id, 'Label'), color: col(p, m, 'text').sketch, weight: 600 });
   const Y = y + 22, P = inShell(g, p, m, fam, x, Y, w, h, r), dy = P.dy;
   const empty = /^(idle|at-rest|empty|default|disabled|focus|focus-visible)$/.test(st) && !(id === 'mentions' && st === 'empty');
   let wx = x + N;
@@ -1747,8 +1747,8 @@ function fieldCell(g, id, st, fam, p, m, x, y) {
   const lead = (wd) => { const at = wx + E; tx = at + wd + GP; return at; }; // a leading glyph 16pt in, the text 16pt after it
   if (fam === 'held') { const sz = SEED.control.states.loading.progress.size; heldRing(g, p, m, lead(sz), mid - sz / 2); }
   else if (S.lead) { const lg = S.lead === 'search' ? 16 : FG; GLYPH[S.lead](g, lead(lg), mid - lg / 2, lg, mute); } // the magnifier's handle reaches its box's corner: 16
-  if (fam === 'focus' && !S.tags) { bar(g, 'Caret', tx, mid - 10, 2, 20, ink); tx += 6; }
-  if (S.swatch) rounded(new ShapePath({ name: 'Swatch', parent: g, frame: new Rectangle(lead(12), mid - 6, 12, 12), style: { fills: Array.of(solid(empty ? colourRef(p, m, 'edge') : '#6E5BFFFF')), borders: [] } }), 4);
+  if (fam === 'focus' && !S.tags) { bar(g, PN(id, 'Caret'), tx, mid - 10, 2, 20, ink); tx += 6; }
+  if (S.swatch) rounded(new ShapePath({ name: PN(id, 'Swatch'), parent: g, frame: new Rectangle(lead(12), mid - 6, 12, 12), style: { fills: Array.of(solid(empty ? colourRef(p, m, 'edge') : '#6E5BFFFF')), borders: [] } }), 4);
   const trailW = S.trail === 'stepper' ? 20 + GP + 20 + E : S.trail ? 20 + E : 0;
   let val = empty ? S.ph : S.value;
   if (id === 'password-input' && st === 'revealed') val = 'hunter22';
@@ -1760,7 +1760,7 @@ function fieldCell(g, id, st, fam, p, m, x, y) {
   if (id === 'mentions' && st === 'empty') val = 'Thanks @zz';
   if (S.tags && !empty) val = st === 'at-limit' ? '' : st === 'duplicate' ? 'urgent' : '';
   const wR = wx + ww, textEnd = wR - (trailW ? trailW + GP : F0.textEdge);
-  if (val && !(S.tags && !empty && !val)) text(g, val, TY + 'body', new Rectangle(tx, S.h ? wy + F0.textLine - 4 : mid - 11, Math.max(30, textEnd - tx), S.h ? wh - 2 * F0.textLine + 8 : 22), { name: 'Value', color: (sig ? col(p, m, sig + '-ink') : empty ? mute : ink).sketch });
+  if (val && !(S.tags && !empty && !val)) text(g, val, TY + 'body', new Rectangle(tx, S.h ? wy + F0.textLine - 4 : mid - 11, Math.max(30, textEnd - tx), S.h ? wh - 2 * F0.textLine + 8 : 22), { name: PN(id, 'Value'), color: (sig ? col(p, m, sig + '-ink') : empty ? mute : ink).sketch });
   const tX = wR - E - FG, tY = mid - FG / 2;
   if (S.trail === 'chevron' || S.trail === 'calendar') GLYPH[S.trail](g, tX, tY, FG, ink);
   else if (S.trail === 'eye') (st === 'revealed' ? GLYPH.eyeOff : GLYPH.eye)(g, tX, tY, FG, ink);
@@ -1806,14 +1806,14 @@ function pinCell(g, id, st, fam, p, m, x, y) {
 function richTextCell(g, id, st, fam, p, m, x, y) {
   // R-46: tools along the top of the shell, the well 16pt inside it, the text 24pt into the well. R-50: the well 12pt inside.
   const TY = TYm(m), F0 = SPF(), N = RIM(id), w = 264, wh = 96, tb = 12 + 21 + N, h = tb + wh + N, ink = col(p, m, 'text'), r = SEED.shape.wellRadius + N, below = st === 'touch-keyboard-open', pop = st === 'selection-toolbar-open' ? 64 : 0;
+  text(g, 'Description', TY + 'caption', new Rectangle(x, y + pop, w, 18), { name: PN(id, 'Label'), color: ink.sketch, weight: 600 }); // the label first, as every field draws it
   const Y = y + 22 + pop, P = inShell(g, p, m, fam, x, Y, w, h, r);
-  text(g, 'Description', TY + 'caption', new Rectangle(x, y + pop, w, 18), { name: 'Field label', color: ink.sketch, weight: 600 });
   const tbY = below ? Y + h - 12 - 21 : Y + 12, wY = below ? Y + N : Y + tb;
   Array.of('B', 'I', 'U', '“', '⋯').forEach((t, i) => text(g, t, TY + 'label', new Rectangle(x + F0.textEdge + i * 40, tbY + P.dy, 24, 21), { name: 'Tool / ' + t, align: 'center', color: ink.sketch, weight: 750 }));
   inWell(g, p, m, x + N, wY + P.dy, w - 2 * N, wh, SEED.shape.wellRadius, { flat: st === 'read-only' });
   const tx = x + N + F0.textEdge;
-  if (/^selection/.test(st)) rounded(new ShapePath({ name: 'Selection', parent: g, frame: new Rectangle(tx + 42, wY + P.dy + 12, 64, 22), style: { fills: Array.of(solid(colourRef(p, m, 'primary-soft'))), borders: [] } }), 4);
-  text(g, 'Ships on Friday after the copy review.', TY + 'body', new Rectangle(tx, wY + P.dy + 12, w - 2 * N - 2 * F0.textEdge, wh - 24), { name: 'Value', color: ink.sketch });
+  if (/^selection/.test(st)) rounded(new ShapePath({ name: PN(id, 'Selection'), parent: g, frame: new Rectangle(tx + 42, wY + P.dy + 12, 64, 22), style: { fills: Array.of(solid(colourRef(p, m, 'primary-soft'))), borders: [] } }), 4);
+  text(g, 'Ships on Friday after the copy review.', TY + 'body', new Rectangle(tx, wY + P.dy + 12, w - 2 * N - 2 * F0.textEdge, wh - 24), { name: PN(id, 'Value'), color: ink.sketch });
   if (pop) { const pw = F0.textEdge + 24 + F0.gap + 24 + F0.gap + 34 + F0.textEdge; materialPlate(g, 'Frost', p, m, x + 40, y, pw, 48).name = 'Popover / Frost';
     let tx2 = x + 40 + F0.textEdge; Array.of('B', 'I', 'Link').forEach((t) => { const tw = t === 'Link' ? 34 : 24; text(g, t, TY + 'caption', new Rectangle(tx2, y + 15, tw, 18), { name: 'Tool', align: 'center', color: ink.sketch, weight: 700 }); tx2 += tw + F0.gap; }); }
 }
@@ -1838,7 +1838,7 @@ function choiceCell(g, id, st, fam, p, m, x, y) {
     return;
   }
   const kind = id === 'radio-group' ? 'radio' : 'checkbox';
-  text(g, 'Notify me by', TY + 'caption', new Rectangle(x, y, 200, 18), { name: 'Group label', color: ink.sketch, weight: 600 });
+  text(g, 'Notify me by', TY + 'caption', new Rectangle(x, y, 200, 18), { name: PN(id, 'Label'), color: ink.sketch, weight: 600 });
   Array.of('Email', 'Text', 'Post').forEach((t, i) => { choiceBox(g, p, m, 'rest', st, x, y + 24 + i * 34, kind, i === 0, false, sig); text(g, t, TY + 'body', new Rectangle(x + 38, y + 26 + i * 34, 150, 22), { name: 'Label', color: ink.sketch }); });
   if (sig) helperLine(g, p, m, x, y + 128, 200, sig, 'Choose one');
 }
@@ -1850,10 +1850,10 @@ function switchCell(g, id, st, fam, p, m, x, y) {
   inWell(g, p, m, X + 3, Y + 3, Gs.w - 6, Gs.h - 6, (Gs.h - 6) / 2);
   if (on) selectedTint(g, p, m, X + 3, Y + 3, Gs.w - 6, Gs.h - 6, (Gs.h - 6) / 2);
   const ts = Gs.h - 8, tx = on ? X + Gs.w - 4 - ts : X + 4, sh = shadowStyle(T.elevation.content.filter((l) => !l.inner));
-  new ShapePath({ name: 'Mark / thumb', shapeType: ShapePath.ShapeType.Oval, parent: g, frame: new Rectangle(tx, Y + 4, ts, ts), style: { fills: Array.of(solid(colourRef(p, m, 'surface'))), borders: Array.of({ color: colourRef(p, m, 'rim'), thickness: 1, position: 'Inside', fillType: 'Color' }), shadows: sh.shadows } });
+  new ShapePath({ name: PN(id, 'Thumb'), shapeType: ShapePath.ShapeType.Oval, parent: g, frame: new Rectangle(tx, Y + 4, ts, ts), style: { fills: Array.of(solid(colourRef(p, m, 'surface'))), borders: Array.of({ color: colourRef(p, m, 'rim'), thickness: 1, position: 'Inside', fillType: 'Color' }), shadows: sh.shadows } });
   let lx = X + Gs.w + 12;
   if (fam === 'held') lx += heldRing(g, p, m, lx, Y + (Gs.h - SEED.control.states.loading.progress.size) / 2);
-  text(g, 'Wi-Fi', TY + 'body', new Rectangle(lx, Y + 3, 100, 22), { name: 'Label', color: col(p, m, 'text').sketch });
+  text(g, 'Wi-Fi', TY + 'body', new Rectangle(lx, Y + 3, 100, 22), { name: PN(id, 'Text'), color: col(p, m, 'text').sketch });
 }
 // Segmented control: one Resin plane; the selected segment dips with R-31's tint.
 function segmentedCell(g, id, st, fam, p, m, x, y) {
@@ -1865,7 +1865,7 @@ function segmentedCell(g, id, st, fam, p, m, x, y) {
     if (i === sel) { dippedPatch(g, p, m, sx + 4, y + 4, sw - 8, H - 8, (H - 8) / 2); selectedTint(g, p, m, sx + 4, y + 4, sw - 8, H - 8, (H - 8) / 2); }
     if (i === 1 && fam === 'convex') faceLayer(g, p, m, K.states.hover.face, sx + 2, y + 2, sw - 4, H - 4, (H - 4) / 2);
     if (i === 1 && fam === 'focus') focusRing(g, p, m, sx + 4, y + 4, sw - 8, H - 8, (H - 8) / 2);
-    text(g, t, TYm(m) + 'label', new Rectangle(sx, y + (H - 21) / 2, sw, 21), { name: 'Label', align: 'center', color: (i === sel ? col(p, m, BP().markInk) : ink).sketch, weight: K.labelWeight });
+    text(g, t, TYm(m) + 'label', new Rectangle(sx, y + (H - 21) / 2, sw, 21), { name: PN(id, 'Text'), align: 'center', color: (i === sel ? col(p, m, BP().markInk) : ink).sketch, weight: K.labelWeight });
   });
   if (fam === 'quiet') g.style.opacity = K.states.disabled.opacity;
 }
@@ -1882,14 +1882,14 @@ function chipCell(g, id, st, fam, p, m, x, y) {
 // Rating (24px symbols; primary on the active ones). Hover bulges the symbol under the
 // pointer with the hover face; partial is a half-filled symbol.
 function ratingCell(g, id, st, fam, p, m, x, y) {
-  const s = IG().rating.symbol, gap = 10, n = st === 'empty' ? 0 : st === 'hover' || st === 'pressed' ? 4 : st === 'filled' ? 4 : 3, half = st === 'partial' || st === 'read-only';
+  const S = MODEL.part(id, 'Symbol'), s = MODEL.ref(S.geometry.size), gap = 10, n = st === 'empty' ? 0 : st === 'hover' || st === 'pressed' ? 4 : st === 'filled' ? 4 : 3, half = st === 'partial' || st === 'read-only';
   const on = col(p, m, 'primary'), off = hexA(col(p, m, 'muted').rgb, 0.35), Y = y + 12;
   if (fam === 'focus') focusRing(g, p, m, x - 6, Y - 6, 5 * s + 4 * gap + 12, s + 12, 8);
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < S.repeats; i++) {
     const X = x + i * (s + gap);
     if (st === 'hover' && i === 3) faceLayer(g, p, m, SEED.control.states.hover.face, X - 6, Y - 6, s + 12, s + 12, (s + 12) / 2);
     if (st === 'pressed' && i === 3) dippedPatch(g, p, m, X - 6, Y - 6, s + 12, s + 12, (s + 12) / 2); // 19A: the symbol under the finger dips, like the button's pressed
-    const star = new ShapePath({ name: 'Mark / star', shapeType: ShapePath.ShapeType.Star || ShapePath.ShapeType.Oval, parent: g, frame: new Rectangle(X, Y, s, s), style: { borders: [], fills: Array.of(solid(i < n ? on.sketch : off)) } });
+    const star = new ShapePath({ name: PN(id, 'Symbol'), shapeType: ShapePath.ShapeType.Star || ShapePath.ShapeType.Oval, parent: g, frame: new Rectangle(X, Y, s, s), style: { borders: [], fills: Array.of(solid(i < n ? on.sketch : off)) } });
     if (half && i === n) star.style.fills = Array.of({ fillType: 'Gradient', gradient: { gradientType: 'Linear', from: { x: 0, y: 0.5 }, to: { x: 1, y: 0.5 }, stops: Array.of({ position: 0, color: on.sketch }, { position: 0.5, color: on.sketch }, { position: 0.5, color: off }, { position: 1, color: off }) } });
   }
   if (fam === 'quiet') g.style.opacity = SEED.control.states.disabled.opacity;
@@ -1921,7 +1921,7 @@ function cellsCell(g, id, st, fam, p, m, x, y) {
   if (frost) { materialPlate(g, 'Frost', p, m, x, y, W + 2 * N, H + 2 * N).name = 'Panel / Frost'; }
   const bx = frost ? x + N : x, by = frost ? y + N : y;
   const band = materialPlate(g, 'Resin', p, m, bx, by, W, H); band.name = frost ? 'Band / Resin' : 'Surface / Resin';
-  text(g, head, TY + 'caption', new Rectangle(bx + F0.textEdge, by + N, W - 2 * F0.textEdge, 18), { name: 'Head', color: ink.sketch, weight: 650 });
+  text(g, head, TY + 'caption', new Rectangle(bx + F0.textEdge, by + N, W - 2 * F0.textEdge, 18), { name: PN(id, 'Head'), color: ink.sketch, weight: 650 });
   const sel = new Set(), range = new Set(), pre = new Set(), quiet = new Set(), today = new Set();
   if (st === 'selected') sel.add(1);
   if (st === 'start-selected') sel.add(0);
@@ -1952,11 +1952,11 @@ function thumb(g, p, m, fam, cx, cy, s) { const P = inShell(g, p, m, fam === 'di
 function sliderCell(g, id, st, fam, p, m, x, y) {
   const Gs = IG().slider, w = 200, ty = y + 34, colour = id === 'color-slider', th = colour ? 14 : Gs.track, TY = TYm(m);
   const v = id === 'range-slider' ? (st === 'collapsed' ? Array.of(0.5, 0.5) : Array.of(0.3, 0.75)) : Array.of(0.6);
-  text(g, colour ? 'Hue' : 'Volume', TY + 'caption', new Rectangle(x, y, 120, 18), { name: 'Field label', color: col(p, m, 'text').sketch, weight: 600 });
-  text(g, id === 'range-slider' ? (st === 'collapsed' ? '50–50' : '30–75') : colour ? '216°' : '60', TY + 'caption', new Rectangle(x + w - 60, y, 60, 18), { name: 'Value', align: 'right', color: col(p, m, 'muted').sketch });
+  text(g, colour ? 'Hue' : 'Volume', TY + 'caption', new Rectangle(x, y, 120, 18), { name: PN(id, 'Label'), color: col(p, m, 'text').sketch, weight: 600 });
+  text(g, id === 'range-slider' ? (st === 'collapsed' ? '50–50' : '30–75') : colour ? '216°' : '60', TY + 'caption', new Rectangle(x + w - 60, y, 60, 18), { name: PN(id, 'Reading'), align: 'right', color: col(p, m, 'muted').sketch });
   const W = trackWell(g, p, m, x, ty - th / 2, w, th, th / 2, Array.of(solid(colourRef(p, m, 'primary-soft'))));
   if (colour) W.style.fills = Array.of({ fillType: 'Gradient', gradient: { gradientType: 'Linear', from: { x: 0, y: 0.5 }, to: { x: 1, y: 0.5 }, stops: Array.of('#FF3B3BFF', '#FFD23BFF', '#3BFF6EFF', '#3BC4FFFF', '#6E3BFFFF', '#FF3BC4FFFF').map((c, i) => ({ position: i / 5, color: c })) } });
-  else { const a = v.length === 2 ? v[0] : 0, b = v.length === 2 ? v[1] : v[0]; rounded(new ShapePath({ name: 'Value fill', parent: g, frame: new Rectangle(x + a * w, ty - th / 2, Math.max(th, (b - a) * w), th), style: { fills: Array.of(solid(colourRef(p, m, 'primary'))), borders: [] } }), th / 2); }
+  else { const a = v.length === 2 ? v[0] : 0, b = v.length === 2 ? v[1] : v[0]; rounded(new ShapePath({ name: PN(id, 'Fill'), parent: g, frame: new Rectangle(x + a * w, ty - th / 2, Math.max(th, (b - a) * w), th), style: { fills: Array.of(solid(colourRef(p, m, 'primary'))), borders: [] } }), th / 2); }
   v.forEach((t, i) => thumb(g, p, m, i === v.length - 1 || fam !== 'dipped' ? fam : 'rest', x + t * w + (st === 'collapsed' ? (i ? 6 : -6) : 0), ty, Gs.thumb));
   if (fam === 'quiet') g.style.opacity = SEED.control.states.disabled.opacity;
 }
@@ -1978,11 +1978,11 @@ function dialCell(g, id, st, fam, p, m, x, y) {
     const wd = D - 2 * N; inWell(g, p, m, cx - wd / 2, cy - wd / 2, wd, wd, wd / 2);
     if (id === 'knob') {
       const PR = { size: wd - 18 /* the arc's outer edge 4pt inside the well (a mark) */, stroke: 5, track: { role: 'primary-soft' }, arc: Array.of([0, 'primary', 1], [0.62, 'primary', 1], [0.621, 'primary', 0], [1, 'primary', 0]) };
-      progressRing(g, p, m, PR, cx - PR.size / 2, cy - PR.size / 2, null, -110, 1, true).arc.name = 'Value arc';
+      progressRing(g, p, m, PR, cx - PR.size / 2, cy - PR.size / 2, null, -110, 1, true).arc.name = PN(id, 'Value arc');
       const b = 46, P = inShell(g, p, m, fam === 'dipped' ? 'dipped' : 'rest', cx - b / 2, cy - b / 2, b, b, b / 2); if (fam === 'dipped') dippedPatch(g, p, m, cx - b / 2, cy - b / 2 + P.dy, b, b, b / 2);
-      bar(g, 'Pointer', cx - 1, cy - b / 2 + 6, 2, 12, ink);
+      bar(g, PN(id, 'Pointer'), cx - 1, cy - b / 2 + 6, 2, 12, ink);
     } else {
-      text(g, '45°', TY + 'label', new Rectangle(cx - 30, cy + D / 2 + 8, 60, 21), { name: 'Value', align: 'center', color: ink.sketch });
+      text(g, '45°', TY + 'label', new Rectangle(cx - 30, cy + D / 2 + 8, 60, 21), { name: PN(id, 'Reading'), align: 'center', color: ink.sketch });
       const rr = wd / 2 - N - 11; thumb(g, p, m, fam === 'focus' ? 'rest' : fam, cx + rr * Math.cos(-Math.PI / 4), cy + rr * Math.sin(-Math.PI / 4), 22);
     }
   }
@@ -2015,7 +2015,7 @@ function dropCell(g, id, st, fam, p, m, x, y) {
   if (fam === 'held') { const sz = SEED.control.states.loading.progress.size; heldRing(g, p, m, wx + F0.edge, wy + wh / 2 - sz / 2); lx = wx + F0.edge + sz + F0.gap; }
   else GLYPH.upload(g, x + w / 2 - 12, wy + 28, 24, sig ? col(p, m, sig + '-ink') : ink);
   const msg = fam === 'held' ? 'Uploading 2 files' : sig ? (MSG[st] || st) : fam === 'convex' ? 'Drop to upload' : 'Drop files or browse';
-  text(g, msg, TYm(m) + 'caption', new Rectangle(fam === 'held' ? lx : wx + F0.textEdge, fam === 'held' ? wy + wh / 2 - 9 : wy + 28 + 24 + 16, fam === 'held' ? wx + w - 2 * N - F0.textEdge - lx : w - 2 * N - 2 * F0.textEdge, 18), { name: 'Message', align: fam === 'held' ? 'left' : 'center', color: (sig ? col(p, m, sig + '-ink') : ink).sketch, weight: 600 });
+  text(g, msg, TYm(m) + 'caption', new Rectangle(fam === 'held' ? lx : wx + F0.textEdge, fam === 'held' ? wy + wh / 2 - 9 : wy + 28 + 24 + 16, fam === 'held' ? wx + w - 2 * N - F0.textEdge - lx : w - 2 * N - 2 * F0.textEdge, 18), { name: PN(id, 'Message'), align: fam === 'held' ? 'left' : 'center', color: (sig ? col(p, m, sig + '-ink') : ink).sketch, weight: 600 });
 }
 // Forms: form field (label, field, helper), fieldset (a Frost panel: B2-1), helper text,
 // transfer (two Haze lists in Resin frames, a Resin move action).
@@ -2044,7 +2044,7 @@ function formCell(g, id, st, fam, p, m, x, y) {
     // R-46: the legend 24pt in, the field 16pt inside the Frost (its well 16pt inside it), the helper 16pt below.
     const F0 = SPF(), N = F0.nest, fw = 300, wv = IG().field.minH, sh = wv + 2 * N, sy = y + N + 21 + N, fh = sy - y + sh + N + (sig ? 18 + N : 0);
     const F = materialPlate(g, 'Frost', p, m, x, y, fw, fh); F.name = 'Panel / Frost';
-    text(g, 'Shipping', TY + 'label', new Rectangle(x + F0.textEdge, y + N, 150, 21), { name: 'Legend', color: ink.sketch, weight: 650 });
+    text(g, 'Shipping', TY + 'label', new Rectangle(x + F0.textEdge, y + N, 150, 21), { name: PN(id, 'Legend'), color: ink.sketch, weight: 650 });
     inShell(g, p, m, 'rest', x + N, sy, fw - 2 * N, sh, SEED.shape.wellRadius + N);
     inWell(g, p, m, x + 2 * N, sy + N, fw - 4 * N, wv, SEED.shape.wellRadius, { sig });
     text(g, sig ? 'Rua Augusta' : 'Street', TY + 'body', new Rectangle(x + 2 * N + F0.textEdge, sy + N + (wv - 22) / 2, 160, 22), { name: 'Value', color: (sig ? col(p, m, sig + '-ink') : col(p, m, 'muted')).sketch });
@@ -2053,7 +2053,7 @@ function formCell(g, id, st, fam, p, m, x, y) {
     return;
   }
   // form field
-  text(g, 'Company' + (st === 'required' ? ' *' : ''), TY + 'caption', new Rectangle(x, y, w, 18), { name: 'Field label', color: (st === 'required' ? col(p, m, 'attention-ink') : ink).sketch, weight: 600 });
+  text(g, 'Company' + (st === 'required' ? ' *' : ''), TY + 'caption', new Rectangle(x, y, w, 18), { name: PN(id, 'Label'), color: (st === 'required' ? col(p, m, 'attention-ink') : ink).sketch, weight: 600 });
   { const N = SPF().nest, wv = IG().field.minH, sh = wv + 2 * N, fw = 264;
   inShell(g, p, m, 'rest', x, y + 22, fw, sh, SEED.shape.wellRadius + N);
   inWell(g, p, m, x + N, y + 22 + N, fw - 2 * N, wv, SEED.shape.wellRadius, { sig: st === 'invalid' ? sig : null });
@@ -2103,6 +2103,7 @@ function inputCell(parent, id, st, p, m, x, y) {
   inputDraw(id)(g, id, st, fam, p, m, x, y);
   if (fam === 'quiet' && st !== 'out-of-month' && !(id === 'date-picker') && !(g.style.opacity < 1)) g.style.opacity = SEED.control.states.disabled.opacity;
   g.adjustToFit();
+  if (p === 'prism') checkCell(id, st, fam, m, g); // the Prism boards, as tools/check-model.mjs reads them
   return g;
 }
 function pageInputs(doc, page) {

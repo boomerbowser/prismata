@@ -278,7 +278,8 @@
      "parts": [
       {
        "name": "Chevron",
-       "kind": "symbol"
+       "kind": "symbol",
+       "drawnAs": "chevron"
       }
      ]
     }
@@ -388,7 +389,8 @@
      "parts": [
       {
        "name": "Close",
-       "kind": "symbol"
+       "kind": "symbol",
+       "drawnAs": "close"
       }
      ]
     }

@@ -582,6 +582,21 @@ test('P-40 A: [data-prismata-state] draws each family on any control, and raised
   assert.ok(rules.some((r) => r.selector.includes('[data-prismata-state=signal]') && r.selector.includes('::before') && r.body.includes('background:var(--_signal-surface)')), 'signal paints the pad');
   for (const s of ['success', 'attention', 'danger', 'info']) assert.ok(rules.some((r) => r.selector.includes(`[data-prismata-signal=${s}]`) && r.body.includes(`--pr-${s}-surface`) && r.body.includes(`--pr-${s}-ink`)), `signal ${s}`);
   assert.ok(rules.some((r) => r.selector.trim() === '.pr-overlay-arrow' && r.body.includes('var(--pr-overlay-arrow-size') && r.body.includes('rotate(45deg)')), 'the overlay arrow'); // the component model, overlays (5A)
+  assert.ok(rules.some((r) => r.selector.includes('[aria-invalid=true]') && r.selector.includes('.pr-field-shell') && r.body.includes('inset0001.5pxvar(--_signal-ink,var(--pr-danger-ink))')), 'a field signal marks the well'); // the component model, inputs (5A)
+  assert.ok(!rules.some((r) => r.selector.trim() === 'span.pr-field-shell' && r.body.includes('padding-inline-end:40px')), 'a shell without a badge keeps its rim all round');
+  assert.ok(rules.some((r) => r.selector.trim() === '.pr-field-shell :is(input,select,textarea)' && r.body.includes('border-radius:calc(var(--pr-radius,28px)-7px)')), 'the field well takes the well radius (shape.wellRadius)');
+  assert.ok(rules.some((r) => r.selector.trim() === '.pr-field-shell' && r.body.includes('border-radius:calc(var(--pr-radius,28px)-7px+var(--pr-field-rim,12px))')), 'the shell corner is the well corner and the rim');
+  assert.ok(rules.some((r) => r.selector.includes('.pr-group >') && r.selector.includes('[data-prismata-state=dipped]') && r.body.includes('box-shadow:var(--pr-shadow-dipped)')), 'a held segment dips in its plane');
+  assert.ok(rules.some((r) => r.selector.trim() === ':is(button,a).pr-button.icon-only' && r.body.includes('aspect-ratio:1')), 'an icon-only control is round');
+  assert.ok(rules.some((r) => r.selector.trim() === '.pr-group[data-prismata-state=quiet]'), 'a quiet plane dims once');
+  assert.ok(rules.some((r) => r.selector.trim() === 'input[type=checkbox][role=switch]:checked::after' && r.body.includes('background:var(--pr-surface)')), 'a switch that is on keeps its surface thumb (R-31)');
+  assert.ok(rules.some((r) => r.selector.includes('input:is([type=checkbox],[type=radio])') && r.selector.includes('[data-prismata-state=focus]')), 'a native choice holds focus');
+  assert.ok(rules.some((r) => r.selector.includes('[aria-invalid=true]') && r.selector.includes('[type=checkbox]') && r.body.includes('var(--pr-danger-ink)')), 'an invalid choice marks its well');
+  assert.ok(rules.some((r) => r.selector.trim() === '.pr-field-shell[aria-busy=true] .pr-loading-ring' && r.body.includes('opacity:1')), 'a held field shows its ring');
+  assert.ok(rules.some((r) => r.selector.includes('[readonly]') && r.selector.includes('.pr-field-shell') && r.body.includes('box-shadow:none')), 'a read-only well is flat');
+  assert.ok(rules.some((r) => r.selector.includes('[aria-invalid=true]') && r.body.includes('color:var(--_signal-ink,var(--pr-danger-ink))')), 'a signal inks the value');
+  assert.ok(rules.some((r) => r.selector.trim() === 'span.pr-field-shell:has(> .pr-indicator)' && r.body.includes('padding-inline-end:40px')), 'room for the badge when there is one');
+  for (const s of ['success', 'attention', 'danger', 'info']) assert.ok(rules.some((r) => r.selector.trim() === `.pr-field-shell[data-prismata-signal=${s}]` && r.body.includes(`--pr-${s}-ink`)), `field signal ${s}`);
   assert.ok(rules.some((r) => r.selector.includes('[data-prismata-state=raised]') && r.body.includes('background-image:var(--pr-button-hover-face)')), 'a raised control without a face span still takes the face');
 });
 

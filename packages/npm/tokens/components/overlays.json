@@ -257,6 +257,7 @@
         {
          "name": "Check",
          "kind": "symbol",
+         "drawnAs": "check",
          "when": [
           "checked-item"
          ]
@@ -514,6 +515,12 @@
      "parts": {
       "Trigger": {
        "family": "dipped"
+      },
+      "Panel": {
+       "at": "start"
+      },
+      "Arrow": {
+       "at": "start"
       }
      }
     }
@@ -812,6 +819,7 @@
       {
        "name": "Close",
        "kind": "symbol",
+       "drawnAs": "close",
        "role": "action"
       },
       {
@@ -851,13 +859,23 @@
      "family": "rest"
     },
     "dragging": {
-     "family": "lift"
+     "family": "lift",
+     "parts": {
+      "Frame": {
+       "family": "lift"
+      }
+     }
     },
     "resizing": {
      "family": "content"
     },
     "focus-visible": {
-     "family": "focus"
+     "family": "focus",
+     "parts": {
+      "Frame": {
+       "family": "focus"
+      }
+     }
     }
    },
    "motion": [

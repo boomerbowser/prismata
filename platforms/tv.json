@@ -40,6 +40,22 @@
     "navigation": {
       "semantics": "tvOS: UIAccessibilityTraits.link; Android TV and Amazon: a focusable link; Roku: a focusable node that navigates",
       "status": "proposed"
+    },
+    "text-entry": {
+      "semantics": "The platform text field, which opens the system keyboard (tvOS TextField, Android TV EditText, Roku VoiceTextEditBox)",
+      "status": "proposed"
+    },
+    "choice": {
+      "semantics": "A focusable row or button whose selected state is announced (tvOS Picker, Android TV RadioButton or Leanback list)",
+      "status": "proposed"
+    },
+    "toggle": {
+      "semantics": "A focusable toggle (tvOS Toggle, Android TV Switch)",
+      "status": "proposed"
+    },
+    "range": {
+      "semantics": "Discrete steps moved with the remote (tvOS has no slider: a stepped control; Android TV Slider with D-pad steps)",
+      "status": "proposed"
     }
   }
 }
