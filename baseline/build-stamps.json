@@ -1,107 +1,112 @@
 {
  "01 Foundations": {
   "builder": "edb675f75e4a60dfe55bab382c8d425bd3e052f3b4eeec221c8d8c96c0e0bdd4",
-  "record": "0bdcae2ff7628d9b89fa8086013f262be962a5a3394015f7148d5c8738fa540b",
+  "record": "331ddc990d9242c7a312dff2c65523817d8a6dd84e81a52ecadb4214b990784d",
   "document": "38bd6d22f65d2aa352fd2d4accabf985003702d81e4f2ce4d0ac13f59b85f378",
-  "built": "2026-12-17T05:20:55.614Z",
+  "built": "2026-12-17T06:17:49.024Z",
   "verified": {
-   "rebuild": "096547cfd9840f1c906c5acea5b77ed5172bfb01796d331f80065e20f5a5db69",
+   "rebuild": "f0c5ee61d2cd7529af272cba3117cb7f18c9aa093f52cd6ab556fc47bf249b85",
    "values": 1076370,
-   "at": "2026-12-17T05:21:07.635Z"
+   "at": "2026-12-17T06:17:55.307Z"
   }
  },
  "02 Guides": {
   "builder": "edb675f75e4a60dfe55bab382c8d425bd3e052f3b4eeec221c8d8c96c0e0bdd4",
-  "record": "0bdcae2ff7628d9b89fa8086013f262be962a5a3394015f7148d5c8738fa540b",
+  "record": "331ddc990d9242c7a312dff2c65523817d8a6dd84e81a52ecadb4214b990784d",
   "document": "e653ab0cbcdabb0b5f9b97fc4ab7f27d9243c602f9f72ad36a401c1b2d1c0859",
-  "built": "2026-12-17T05:22:17.774Z",
+  "built": "2026-12-17T06:19:05.351Z",
   "verified": {
-   "rebuild": "a6fdf2f500a7a7d968b7d682352a15f3b148e09b8d5bba520a40feafe3c0f72a",
+   "rebuild": "87152232846946757da298ca0e3bc0471fc708da92b7193f33d8afb4ca3fd122",
    "values": 1000883,
-   "at": "2026-12-17T05:22:27.147Z"
+   "at": "2026-12-17T06:19:13.795Z"
   }
  },
  "03 Motion": {
   "builder": "edb675f75e4a60dfe55bab382c8d425bd3e052f3b4eeec221c8d8c96c0e0bdd4",
-  "record": "0bdcae2ff7628d9b89fa8086013f262be962a5a3394015f7148d5c8738fa540b",
+  "record": "331ddc990d9242c7a312dff2c65523817d8a6dd84e81a52ecadb4214b990784d",
   "document": "2cab6dbb2676a00d034d473ac25154dcc6bfa68357f33f6265e862d1c7ed0de8",
-  "built": "2026-12-17T05:23:59.872Z",
+  "built": "2026-12-17T06:20:41.491Z",
   "verified": {
-   "rebuild": "3ddbe43309cd4771cb163bca80f7e2922ed31bae0bfbc23d7f652dd409447712",
+   "rebuild": "e36dd746fdf43c3799e0ca2459be2d77cecc3a79459c3d930f21036e3a9da51b",
    "values": 1420545,
-   "at": "2026-12-17T05:24:16.552Z"
+   "at": "2026-12-17T06:21:07.868Z"
   }
  },
  "04 Actions and inputs": {
   "builder": "edb675f75e4a60dfe55bab382c8d425bd3e052f3b4eeec221c8d8c96c0e0bdd4",
-  "record": "0bdcae2ff7628d9b89fa8086013f262be962a5a3394015f7148d5c8738fa540b",
+  "record": "331ddc990d9242c7a312dff2c65523817d8a6dd84e81a52ecadb4214b990784d",
   "document": "4070684b078c27558c5271902f29bf92159c54f9e44191119c14bd25387e34f0",
-  "built": "2026-12-17T05:27:31.536Z"
+  "built": "2026-12-17T06:23:59.432Z",
+  "verified": {
+   "rebuild": "3408712d3ac1b5964cc40cfcceb97760509e720708b58684a583cf1a29de9b69",
+   "values": 4696735,
+   "at": "2026-12-17T06:24:26.367Z"
+  }
  },
  "05 Navigation, overlays and feedback": {
   "builder": "edb675f75e4a60dfe55bab382c8d425bd3e052f3b4eeec221c8d8c96c0e0bdd4",
-  "record": "0bdcae2ff7628d9b89fa8086013f262be962a5a3394015f7148d5c8738fa540b",
+  "record": "331ddc990d9242c7a312dff2c65523817d8a6dd84e81a52ecadb4214b990784d",
   "document": "5a829a04374f18ee032cf95cbe846550aabc41b4b3afd4a578f118a7f2d16912",
-  "built": "2026-12-17T05:30:00.913Z",
+  "built": "2026-12-17T06:26:16.533Z",
   "verified": {
-   "rebuild": "d74541edc733d3d2c38b01627762764e3076033efaf79620fc00b10fe3d92f4a",
+   "rebuild": "e672417adc6d2607e474eb6566b825e02d5be4315f8c4b81a37fc1ee6b9d2dc4",
    "values": 2118995,
-   "at": "2026-12-17T05:30:15.065Z"
+   "at": "2026-12-17T06:26:28.011Z"
   }
  },
  "06 Data display and typography": {
   "builder": "edb675f75e4a60dfe55bab382c8d425bd3e052f3b4eeec221c8d8c96c0e0bdd4",
-  "record": "0bdcae2ff7628d9b89fa8086013f262be962a5a3394015f7148d5c8738fa540b",
+  "record": "331ddc990d9242c7a312dff2c65523817d8a6dd84e81a52ecadb4214b990784d",
   "document": "79f24bb7303a49a52ebb4fd33ce89d571832ca9792f75121b9ed1d53e2b55048",
-  "built": "2026-12-17T05:33:01.330Z",
+  "built": "2026-12-17T06:28:45.590Z",
   "verified": {
-   "rebuild": "fe896173dd30bd649ed23731ac5698e08cf077739190674d98c29b9d96753c12",
+   "rebuild": "fd8d6596f17642435568000c24c87df7c5eaf71513c0e148c9e79a8853b3daf8",
    "values": 2405722,
-   "at": "2026-12-17T05:33:16.687Z"
+   "at": "2026-12-17T06:29:01.078Z"
   }
  },
  "07 Layout and utility": {
   "builder": "edb675f75e4a60dfe55bab382c8d425bd3e052f3b4eeec221c8d8c96c0e0bdd4",
-  "record": "0bdcae2ff7628d9b89fa8086013f262be962a5a3394015f7148d5c8738fa540b",
+  "record": "331ddc990d9242c7a312dff2c65523817d8a6dd84e81a52ecadb4214b990784d",
   "document": "40f50e98cb23f4aae3718a49f15d063f05673f25efb27e6b248d7775bd5c5c7b",
-  "built": "2026-12-17T05:34:33.415Z",
+  "built": "2026-12-17T06:30:07.184Z",
   "verified": {
-   "rebuild": "0fe86e958a5e1065ef0f0788078fbccc64a96444b705ec58682d0ad504571e8b",
+   "rebuild": "19b052231595f795d1c3733dabfd01b9302ce78e1ee4c041997508c8d461992e",
    "values": 1204428,
-   "at": "2026-12-17T05:34:45.139Z"
+   "at": "2026-12-17T06:30:16.061Z"
   }
  },
  "08 Charts": {
   "builder": "edb675f75e4a60dfe55bab382c8d425bd3e052f3b4eeec221c8d8c96c0e0bdd4",
-  "record": "0bdcae2ff7628d9b89fa8086013f262be962a5a3394015f7148d5c8738fa540b",
+  "record": "331ddc990d9242c7a312dff2c65523817d8a6dd84e81a52ecadb4214b990784d",
   "document": "5d49cdb6888e84fdffda4e6e32cf577ac556f0f03ccf15b6c581d7c0ad975738",
-  "built": "2026-12-17T05:37:12.424Z",
+  "built": "2026-12-17T06:32:29.605Z",
   "verified": {
-   "rebuild": "3f18fc41304088f961a36c0715e14cd0207650a474db91ce127967ae0e5de6a0",
+   "rebuild": "da86580a964a0fd6847191ac3c53a1ef2e1738b8117d38b3904b9bb7e95814ba",
    "values": 3179356,
-   "at": "2026-12-17T05:37:30.264Z"
+   "at": "2026-12-17T06:32:47.291Z"
   }
  },
  "09 Media and commerce": {
   "builder": "edb675f75e4a60dfe55bab382c8d425bd3e052f3b4eeec221c8d8c96c0e0bdd4",
-  "record": "0bdcae2ff7628d9b89fa8086013f262be962a5a3394015f7148d5c8738fa540b",
+  "record": "331ddc990d9242c7a312dff2c65523817d8a6dd84e81a52ecadb4214b990784d",
   "document": "31493d56322096ed18321dada6f2f7fdb860165137910c968aff4d7685365675",
-  "built": "2026-12-17T05:39:32.777Z",
+  "built": "2026-12-17T06:34:41.690Z",
   "verified": {
-   "rebuild": "1176ce2b1a39f51e91df6e0489738285304f73d0a3dcc6890aa1ca58146d311d",
+   "rebuild": "e72cdd194ac7cfc12acac0665021b33b254bb80f6cdb52b2412b2ce5b0898a68",
    "values": 2619564,
-   "at": "2026-12-17T05:39:47.566Z"
+   "at": "2026-12-17T06:34:54.743Z"
   }
  },
  "10 Blocks and screens": {
   "builder": "edb675f75e4a60dfe55bab382c8d425bd3e052f3b4eeec221c8d8c96c0e0bdd4",
-  "record": "0bdcae2ff7628d9b89fa8086013f262be962a5a3394015f7148d5c8738fa540b",
+  "record": "331ddc990d9242c7a312dff2c65523817d8a6dd84e81a52ecadb4214b990784d",
   "document": "7665f32b9ecac845ebc8fcbc871980ef56f8840a593cdcb93a435672897a1383",
-  "built": "2026-12-17T05:45:36.287Z",
+  "built": "2026-12-17T06:37:40.613Z",
   "verified": {
-   "rebuild": "90d4b2a492018d9ef3fa5bf93deef0312a8d01b108fb701716811e6a04841458",
+   "rebuild": "77b24a91eb1148c815d54ab2eb142875c809bb30fc7a166b1880a80cf3e2034d",
    "values": 3708237,
-   "at": "2026-12-17T05:45:53.627Z"
+   "at": "2026-12-17T06:37:58.129Z"
   }
  }
 }
