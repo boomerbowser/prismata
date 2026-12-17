@@ -427,7 +427,8 @@ dialog.pr-dialog{position:fixed}
     display: inline-flex;
     align-items: center;
     min-width: 0;
-    border-radius: 20px;
+    /* the well's corner and the rim (the builder's fieldCell: shape.wellRadius + the field rim) */
+    border-radius: calc(var(--pr-radius, 28px) - 7px + var(--pr-field-rim, 12px));
     /* R-50: the well sits the field rim (12pt comfortable, 4pt compact) inside the shell's outer
        edge, so a single-line field is 68pt as Sketch draws it; the rim is measured from outside
        the 1px boundary. */
@@ -449,7 +450,9 @@ dialog.pr-dialog{position:fixed}
     /* 9A: the part that takes input is a dipped well at rest. The Haze under it
        is the shell's pad; the well's inner layers are the dipped recipe's. */
     box-shadow: var(--pr-shadow-dipped);
-    border-radius: 12px;
+    /* the well's corner: the content radius less 7px (21pt, shape.wellRadius; the catalogue's
+       field geometry), as the baseline draws a field's well */
+    border-radius: calc(var(--pr-radius, 28px) - 7px);
     min-width: 0;
     color: var(--pr-text);
     min-height: 44px;
@@ -691,7 +694,10 @@ span.pr-field-shell :is(input,select,textarea):focus-visible {
     content: none;
     display: none;
 }
-span.pr-field-shell {
+/* Room for the field-state badge, only when the shell holds one: without it the shell keeps
+ * the field rim all round, so the well spans it as the baseline draws it (R-50; the component
+ * model, inputs). */
+span.pr-field-shell:has(> .pr-indicator) {
     padding-inline-end: 40px;
 }
 .pr-field-shell>.pr-indicator {
@@ -1182,6 +1188,43 @@ span.pr-field-shell::after {
 .pr-group > :is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:active:not([aria-busy=true],:disabled) {
     box-shadow:var(--pr-shadow-dipped)
 }
+/* The same segment states held for display (P-40 A): a segment the state names bends as a
+ * hovered or pressed one does, inside the plane. */
+.pr-group > :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[data-prismata-state=convex] {
+    transform:none;
+    background-image:var(--pr-button-hover-face);
+    box-shadow:var(--pr-button-hover-face-shadow)
+}
+.pr-group > :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[data-prismata-state=dipped] {
+    transform:none;
+    background-image:none;
+    box-shadow:var(--pr-shadow-dipped)
+}
+/* A segment's states in its plane, as the baseline draws them (build.js actionCell): the hover
+ * face fills the segment square; the pressed patch sits 2px inside with 4px corners; the focus
+ * ring 3px inside with 8px corners, drawn over its neighbours. */
+.pr-group > :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:is(:focus-visible,[data-prismata-state=focus],[data-prismata-state=convex],[data-prismata-state=dipped]) {
+    position:relative;
+    z-index:1
+}
+.pr-group > :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[data-prismata-state=convex] { border-radius:0 }
+.pr-group > :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[data-prismata-state=dipped] { border-radius:4px; box-shadow:var(--pr-shadow-dipped); outline:2px solid transparent; }
+.pr-group > :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:is(:focus-visible,[data-prismata-state=focus]) { border-radius:8px; outline-offset:-3px }
+.pr-group[data-prismata-state=quiet] {
+    opacity:var(--pr-state-quiet-opacity,.55)
+}
+/* An icon-only control is round, as the baseline draws a button with a glyph and no label:
+ * as wide as it is tall. In a plane it is the round action at the plane's end, inset with
+ * the plane's light around it (build.js actionCell, the split button's disclosure). */
+:is(button,a).pr-button.icon-only {
+    aspect-ratio:1;
+    padding-inline:0;
+    justify-content:center
+}
+.pr-group > :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.icon-only {
+    border-radius:50%;
+    margin:4px
+}
 
 /* Selected (R-31, R-39, R-40; Stage 3, task 7).
  *
@@ -1320,7 +1363,7 @@ span.pr-field-shell::after {
  * December 2026). A specimen shows every state the baseline draws, without a keyboard or an
  * outcome: focus draws exactly what :focus-visible draws, and signal paints the pad and the
  * label with the signal pair the state names (R-30), set as data-prismata-signal. */
-:is(button,a.pr-button,.pr-control,.pr-field-shell,.pr-resin-haze,.pr-status,.pr-choice)[data-prismata-state=focus] {
+:is(button,a.pr-button,.pr-control,.pr-field-shell,.pr-resin-haze,.pr-status,.pr-choice,input:is([type=checkbox],[type=radio]))[data-prismata-state=focus] {
     outline:var(--pr-focus-core-width,2px) solid var(--pr-focus-core,var(--pr-primary));
     outline-offset:var(--pr-focus-core-offset,3px);
     box-shadow:var(--pr-focus-ring,0 0 6px 1px var(--pr-focus-feather-1,color-mix(in srgb,var(--pr-primary) 46%,transparent)),0 0 16px 3px var(--pr-focus-feather-2,color-mix(in srgb,var(--pr-primary) 30%,transparent)),0 0 30px 6px var(--pr-focus-feather-3,color-mix(in srgb,var(--pr-primary) 17%,transparent)),0 0 54px 11px var(--pr-focus-feather-4,color-mix(in srgb,var(--pr-primary) 8%,transparent)),0 8px 18px var(--pr-focus-feather-2,color-mix(in srgb,var(--pr-primary) 30%,transparent)),0 22px 40px var(--pr-focus-shadow,color-mix(in srgb,var(--pr-decorative) 27%,transparent)))
@@ -1352,6 +1395,27 @@ span.pr-field-shell::after {
     border-radius:var(--pr-overlay-arrow-radius,3px);
     transform:rotate(45deg)
 }
+
+/* A field's signal (the component model, inputs, 5A; R-30): the well's edge in the signal's
+ * ink, 1.5px inside it, as the baseline draws a signal on a well. aria-invalid is danger; a
+ * specimen or a field that is not invalid names its signal on the shell. */
+.pr-field-shell :is(input,select,textarea,.pr-editor)[aria-invalid=true],
+.pr-field-shell:is([data-prismata-signal=success],[data-prismata-signal=attention],[data-prismata-signal=danger],[data-prismata-signal=info]) :is(input,select,textarea,.pr-editor) {
+    box-shadow:var(--pr-shadow-dipped),inset 0 0 0 1.5px var(--_signal-ink,var(--pr-danger-ink));
+    color:var(--_signal-ink,var(--pr-danger-ink))
+}
+/* A checkbox or radio in a signal: its well's edge in the signal's ink, as a field's (R-30). */
+:is(input:is([type=checkbox],[type=radio]),.pr-choice)[aria-invalid=true] {
+    box-shadow:var(--pr-shadow-dipped),inset 0 0 0 1.5px var(--pr-danger-ink)
+}
+/* A read-only field's well is flat, as the baseline draws it (B2-1): it takes no input. */
+.pr-field-shell :is(input,textarea,.pr-editor):is([readonly],[aria-readonly=true]) {
+    box-shadow:none
+}
+.pr-field-shell[data-prismata-signal=success] { --_signal-ink:var(--pr-success-ink) }
+.pr-field-shell[data-prismata-signal=attention] { --_signal-ink:var(--pr-attention-ink) }
+.pr-field-shell[data-prismata-signal=danger] { --_signal-ink:var(--pr-danger-ink) }
+.pr-field-shell[data-prismata-signal=info] { --_signal-ink:var(--pr-info-ink) }
 :is(button,a.pr-button,.pr-control,.pr-field-shell,.pr-resin-haze,.pr-status,.pr-choice)[data-prismata-state=lift] {
     background:var(--pr-surface);
     box-shadow:var(--pr-shadow-float)
@@ -1436,6 +1500,12 @@ span.pr-field-shell::after {
     opacity:1;
     animation:pr-loading-turn var(--pr-flow) linear infinite;
     transition:opacity var(--pr-loading-enter-ring-duration,120ms) var(--pr-ease-enter) var(--pr-loading-enter-ring-delay,120ms)
+}
+/* A field held while it loads (the baseline's held field, R-6): the ring stands where the
+ * leading glyph does, turning, while the shell is aria-busy. */
+.pr-field-shell[aria-busy=true] .pr-loading-ring {
+    opacity:1;
+    animation:pr-loading-turn var(--pr-flow) linear infinite
 }
 @keyframes pr-loading-turn {
     from { transform:rotate(var(--pr-loading-ring-still-rotation,0deg)) }
@@ -2320,7 +2390,8 @@ input[type=checkbox][role=switch]:checked::after {
     content: '';
     width: calc(var(--pr-switch-track-height, 28px) - 6px);
     height: calc(var(--pr-switch-track-height, 28px) - 6px);
-    background: var(--pr-primary);
+    /* the thumb stays the opaque surface; on is the track's tint (R-31) */
+    background: var(--pr-surface);
     box-shadow: 0 2px 4px var(--pr-control-edge), 0 4px 8px var(--pr-shadow-contact);
     translate: calc(var(--pr-switch-track-width, 44px) - var(--pr-switch-track-height, 28px)) 0;
 }

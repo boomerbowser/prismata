@@ -23,10 +23,12 @@ const DIR = path.join(ROOT, 'record/components');
 const json = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 
 // Where each category is drawn: its document, its page, its boards and how a cell is named.
+// A board is named by a pattern when a category is drawn on several boards (one per group).
 // A category is added here in the PR that models it.
 export const DRAWN = {
   actions: { document: '04 Actions and inputs', page: 'Actions', board: (m) => `Actions / Prism / ${m}`, cell: (id, st) => `Action / ${id} / ${st}` },
   overlays: { document: '05 Navigation, overlays and feedback', page: 'Overlay components', board: (m) => `Overlay components / Prism / ${m}`, cell: (id, st) => `Comp / ${id} / ${st}` },
+  inputs: { document: '04 Actions and inputs', page: 'Inputs', board: (m) => new RegExp(`^Inputs / .+ / Prism / ${m}$`), cell: (id, st) => `Input / ${id} / ${st}` },
 };
 
 export function checkModel(only) {
@@ -54,8 +56,9 @@ export function checkModel(only) {
     const page = pageOf(D.document, D.page);
     if (!page) { fails.push(`${cat.category}: no page ${D.page} in ${D.document}`); continue; }
     for (const mode of ['Light', 'Dark']) {
-      const board = page.layers.find((l) => l.name === D.board(mode));
-      if (!board) { fails.push(`${cat.category}: no board ${D.board(mode)}`); continue; }
+      const want = D.board(mode), boards = page.layers.filter((l) => (want instanceof RegExp ? want.test(l.name) : l.name === want));
+      if (!boards.length) { fails.push(`${cat.category}: no board ${want}`); continue; }
+      const board = { name: boards.map((b) => b.name).join(', '), layers: boards.flatMap((b) => b.layers) };
       const byName = new Map(board.layers.map((l) => [l.name, l]));
       for (const c of cat.components) {
         const fam = seed.stateMap.find((x) => x.id === c.id).states;

@@ -732,7 +732,9 @@
       "name": "Text input",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -752,7 +754,9 @@
       "name": "Textarea",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus"
@@ -770,7 +774,9 @@
       "name": "Number input",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -790,7 +796,9 @@
       "name": "Password input",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -810,7 +818,9 @@
       "name": "Search input",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -831,7 +841,9 @@
       "category": "inputs",
       "surface": [
         "field",
-        "frost"
+        "frost",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -854,7 +866,9 @@
       "category": "inputs",
       "surface": [
         "field",
-        "frost"
+        "frost",
+        "haze",
+        "control"
       ],
       "motion": [
         "popover-in",
@@ -875,7 +889,9 @@
       "surface": [
         "field",
         "compact",
-        "frost"
+        "frost",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -899,7 +915,9 @@
       "name": "Checkbox",
       "category": "inputs",
       "surface": [
-        "choice"
+        "choice",
+        "haze",
+        "control"
       ],
       "motion": [
         "check",
@@ -918,7 +936,8 @@
       "name": "Checkbox group",
       "category": "inputs",
       "surface": [
-        "none"
+        "haze",
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -933,7 +952,9 @@
       "name": "Radio",
       "category": "inputs",
       "surface": [
-        "choice"
+        "choice",
+        "haze",
+        "control"
       ],
       "motion": [
         "check",
@@ -952,7 +973,8 @@
       "name": "Radio group",
       "category": "inputs",
       "surface": [
-        "none"
+        "haze",
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -967,7 +989,8 @@
       "name": "Switch",
       "category": "inputs",
       "surface": [
-        "choice"
+        "choice",
+        "haze"
       ],
       "motion": [
         "switch-on",
@@ -1022,7 +1045,8 @@
       "name": "Segmented control",
       "category": "inputs",
       "surface": [
-        "dock"
+        "dock",
+        "control"
       ],
       "motion": [
         "selection-travel"
@@ -1058,7 +1082,9 @@
       "name": "PIN input",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1079,7 +1105,9 @@
       "category": "inputs",
       "surface": [
         "field",
-        "compact"
+        "compact",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1120,7 +1148,10 @@
       "name": "Colour input",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "frost",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1140,7 +1171,10 @@
       "name": "Date input",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "frost",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1162,7 +1196,8 @@
       "surface": [
         "field",
         "frost",
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "field-focus",
@@ -1188,7 +1223,8 @@
       "surface": [
         "field",
         "frost",
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "field-focus",
@@ -1212,7 +1248,9 @@
       "name": "Time input",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1233,7 +1271,8 @@
       "category": "inputs",
       "surface": [
         "control",
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "list-in",
@@ -1253,7 +1292,9 @@
       "name": "Dropzone",
       "category": "inputs",
       "surface": [
-        "compact"
+        "compact",
+        "haze",
+        "control"
       ],
       "motion": [
         "drag-pickup",
@@ -1272,7 +1313,8 @@
       "name": "Form field",
       "category": "inputs",
       "surface": [
-        "none"
+        "haze",
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -1287,7 +1329,10 @@
       "name": "Fieldset",
       "category": "inputs",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "frost",
+        "haze",
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -1303,7 +1348,8 @@
       "category": "inputs",
       "surface": [
         "haze",
-        "control"
+        "control",
+        "resin"
       ],
       "motion": [
         "list-in"
@@ -1323,7 +1369,8 @@
       "surface": [
         "field",
         "frost",
-        "haze"
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1346,7 +1393,8 @@
       "category": "inputs",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "control"
       ],
       "motion": [
         "menu-in",
@@ -1366,7 +1414,9 @@
       "category": "inputs",
       "surface": [
         "field",
-        "frost"
+        "frost",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1408,7 +1458,9 @@
       "category": "inputs",
       "surface": [
         "field",
-        "frost"
+        "frost",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1430,7 +1482,9 @@
       "name": "Native select",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1453,7 +1507,9 @@
       "category": "inputs",
       "surface": [
         "field",
-        "frost"
+        "frost",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1478,7 +1534,8 @@
       "category": "inputs",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "selection",
@@ -1498,7 +1555,8 @@
       "category": "inputs",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "selection",
@@ -1518,7 +1576,8 @@
       "category": "inputs",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "selection"
@@ -1536,7 +1595,9 @@
       "name": "Angle slider",
       "category": "inputs",
       "surface": [
-        "resin"
+        "resin",
+        "haze",
+        "control"
       ],
       "motion": [
         "slider-step"
@@ -1554,7 +1615,9 @@
       "name": "Knob",
       "category": "inputs",
       "surface": [
-        "resin"
+        "resin",
+        "haze",
+        "control"
       ],
       "motion": [
         "slider-step"
@@ -1572,7 +1635,9 @@
       "name": "Mask input",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1592,7 +1657,9 @@
       "name": "JSON input",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1694,7 +1761,9 @@
       "category": "inputs",
       "surface": [
         "field",
-        "compact"
+        "compact",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1717,7 +1786,8 @@
       "category": "inputs",
       "surface": [
         "control",
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "list-in",
@@ -1737,7 +1807,9 @@
       "name": "Upload zone",
       "category": "inputs",
       "surface": [
-        "compact"
+        "compact",
+        "haze",
+        "control"
       ],
       "motion": [
         "drag-pickup",

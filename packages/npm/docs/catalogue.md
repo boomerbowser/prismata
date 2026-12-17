@@ -33,11 +33,11 @@ Every component is made of one or more of these surfaces. Its Surface row names 
 | Surface | Materials | Recipe | Components | Use |
 | --- | --- | --- | --- | --- |
 | <a id="surface-plastic"></a>**Plastic foundation** `plastic` | Plastic | <code>.pr-plastic</code> | 6 | The root scene or window. One contextual, opaque foundation per view; never a component. |
-| <a id="surface-frost"></a>**Frost panel** `frost` | Frost | <code>.pr-frost</code> | 49 | Intermediate task frames and every transient surface that opens over content: side panels, drawers, sheets and app bars, and menus, popovers, tooltips and toasts (R15e). Reading content inside it sits on Haze. `.pr-frost.bar` is a transient overlay shaped as a row of controls, a pill with 4px padding: the selection toolbar over highlighted text. `.pane` takes the content radius, for a pane beside content: a navigation rail, a filter panel, a workspace pane. `.flat` drops the grain. `.docked` is a pane docked to the window's edges, with no rim, radius or shadow: an app bar, a sidebar. `.sheet` slides over content from an edge, with the `--pr-edge` rim, the content radius and the float shadow: a drawer. `.reading` holds a Haze reading fill on `::after`, inset by `--pr-frost-reading-inset` (default `--pr-haze-inset`): a toast, a popover. `.flat` composes with `.pane`, `.docked` and `.sheet` (2.7.0). |
-| <a id="surface-haze"></a>**Haze reading surface** `haze` | Haze | <code>.pr-haze</code> | 46 | Anything read: cards, rows, panels, wells, forms, messages, decisions. 80% fill, 1.95px feather on an isolated paint layer, crisp foreground. `.pr-well` is the same recipe recessed into a Frost or Resin frame. `.pr-haze.overlay` is the recessed overlay: a transient overlay opened inside a pane that is already lifted, drawn as a flat Haze fill with the `--pr-edge` rim and the content shadow, so it can be told from the pane it sits in. `.inset` is a reading card with no border box, its fill inset by `--pr-haze-inset` and no shadow under it: an alert, a result, a product card. `.flush` is the same card filled to its own edge: a thumbnail, a slide, a chart node. `.flat` is the fill on the element itself, with no feather and no layer: a list or accordion row. `.flat.sunken` falls back to the alternate surface instead of the surface: a placeholder. `.raised` gives raised elevation; `.dipped` sinks inward with inner layers only. |
-| <a id="surface-resin"></a>**Resin plane** `resin` | Resin | <code>.pr-resin</code> | 13 | One floating Resin plane with no reading fill of its own, pill-shaped unless it is a panel: a player's transport bar, a pinned element, a Resin handle over imagery or between regions. Its glass sits on `::before` beside its content so controls inside it keep their own glass (P-35 A), while a nested Resin plane still loses its backdrop filter. A plane whose controls are labels to be read holds a Haze fill as well, and is a dock. `.pr-resin.transport` is the media transport: the pill with 4px block and 12px inline padding around its 48px controls (58px tall with its rim), with tabular time readouts, wrapping to a second row in a player narrower than 420px. `.pr-media` is the stage it sits on (the content radius, the letterbox, `--pr-media-aspect` and `--pr-media-fit`), and `.pr-media-bar` is the region inset 12px, or the safe area in full screen, that holds the transport. `.flat` drops the sheen layers, for a plane that is a mark rather than a control: a step or timeline marker. `.divider` is the handle between resizable regions: the Resin fill and blur only, with no rim, shadow or sheen, falling back to the outline colour (2.7.0). |
+| <a id="surface-frost"></a>**Frost panel** `frost` | Frost | <code>.pr-frost</code> | 52 | Intermediate task frames and every transient surface that opens over content: side panels, drawers, sheets and app bars, and menus, popovers, tooltips and toasts (R15e). Reading content inside it sits on Haze. `.pr-frost.bar` is a transient overlay shaped as a row of controls, a pill with 4px padding: the selection toolbar over highlighted text. `.pane` takes the content radius, for a pane beside content: a navigation rail, a filter panel, a workspace pane. `.flat` drops the grain. `.docked` is a pane docked to the window's edges, with no rim, radius or shadow: an app bar, a sidebar. `.sheet` slides over content from an edge, with the `--pr-edge` rim, the content radius and the float shadow: a drawer. `.reading` holds a Haze reading fill on `::after`, inset by `--pr-frost-reading-inset` (default `--pr-haze-inset`): a toast, a popover. `.flat` composes with `.pane`, `.docked` and `.sheet` (2.7.0). |
+| <a id="surface-haze"></a>**Haze reading surface** `haze` | Haze | <code>.pr-haze</code> | 77 | Anything read: cards, rows, panels, wells, forms, messages, decisions. 80% fill, 1.95px feather on an isolated paint layer, crisp foreground. `.pr-well` is the same recipe recessed into a Frost or Resin frame. `.pr-haze.overlay` is the recessed overlay: a transient overlay opened inside a pane that is already lifted, drawn as a flat Haze fill with the `--pr-edge` rim and the content shadow, so it can be told from the pane it sits in. `.inset` is a reading card with no border box, its fill inset by `--pr-haze-inset` and no shadow under it: an alert, a result, a product card. `.flush` is the same card filled to its own edge: a thumbnail, a slide, a chart node. `.flat` is the fill on the element itself, with no feather and no layer: a list or accordion row. `.flat.sunken` falls back to the alternate surface instead of the surface: a placeholder. `.raised` gives raised elevation; `.dipped` sinks inward with inner layers only. |
+| <a id="surface-resin"></a>**Resin plane** `resin` | Resin | <code>.pr-resin</code> | 21 | One floating Resin plane with no reading fill of its own, pill-shaped unless it is a panel: a player's transport bar, a pinned element, a Resin handle over imagery or between regions. Its glass sits on `::before` beside its content so controls inside it keep their own glass (P-35 A), while a nested Resin plane still loses its backdrop filter. A plane whose controls are labels to be read holds a Haze fill as well, and is a dock. `.pr-resin.transport` is the media transport: the pill with 4px block and 12px inline padding around its 48px controls (58px tall with its rim), with tabular time readouts, wrapping to a second row in a player narrower than 420px. `.pr-media` is the stage it sits on (the content radius, the letterbox, `--pr-media-aspect` and `--pr-media-fit`), and `.pr-media-bar` is the region inset 12px, or the safe area in full screen, that holds the transport. `.flat` drops the sheen layers, for a plane that is a mark rather than a control: a step or timeline marker. `.divider` is the handle between resizable regions: the Resin fill and blur only, with no rim, shadow or sheen, falling back to the outline colour (2.7.0). |
 | <a id="surface-resin-panel"></a>**Resin panel** `resin-panel` | Resin | <code>.pr-resin.panel</code> | 1 | The Resin plane with the content radius instead of the pill, for a floating control plane that is a rectangle: a floating window, a media control bar wider than it is tall. Same fill, rim, blur and float shadow; only the geometry changes. |
-| <a id="surface-control"></a>**Resin control** `control` | Resin + Haze | <code>.pr-button</code> | 16 | An action: a Resin shell with the 8px-inset Haze reading pad and the optical sheen. Pill geometry with `.pr-button`, which coats a `button` or an `a`; `.pr-control` coats any element. `.primary` tints the pad, `.quiet` removes it, `.danger` adds the destructive boundary. Selected state is the primary pad plus label weight 800. |
+| <a id="surface-control"></a>**Resin control** `control` | Resin + Haze | <code>.pr-button</code> | 49 | An action: a Resin shell with the 8px-inset Haze reading pad and the optical sheen. Pill geometry with `.pr-button`, which coats a `button` or an `a`; `.pr-control` coats any element. `.primary` tints the pad, `.quiet` removes it, `.danger` adds the destructive boundary. Selected state is the primary pad plus label weight 800. |
 | <a id="surface-field"></a>**Field shell** `field` | Resin + Haze | <code>.pr-field-shell</code> | 28 | The Resin surround of a native text entry, with the Haze well the value is read on and the circular field-state badge. The native control keeps its functional boundary and semantics. `.pr-editor` is the editable surface inside a rich text field: the shared prose vocabulary (headings, lists, checklists, marks, insertions and deletions) with the primary caret and a 28% primary selection, distinct from the primary-soft highlight (D-34). `.pr-editor-toolbar` is its toolbar, above the text on a fine pointer and below it, clear of the touch keyboard, on a coarse one. `.block` is the shell as a block that fills its row, for a field laid out in a form (2.7.0). |
 | <a id="surface-compact"></a>**Compact display** `compact` | Resin + Haze | <code>.pr-resin-haze</code> | 26 | Small information displays that sit on content: tags, badges, labels, keyboard caps. A Resin shell with the inset Haze pad, 18px radius. Not for anything that opens. Transient overlays are Frost. `.count` is the size for a count: a 20px circle that grows to a pill, filled to its own edge, with no block padding. |
 | <a id="surface-frost-haze"></a>**Static frame** `frost-haze` | Frost + Haze | <code>.pr-frost-haze</code> | 21 | Static information displays (non-interactive tags, labels, board plates, counts) framed in Frost with raised Haze 8px inside (R-9, R-10). Same padding as `.pr-resin-haze`, while interactive elements use `.pr-resin-haze`. `.count` sizes it for a 20px circle or compact pill filled to its own edge. |
@@ -56,7 +56,7 @@ Every component is made of one or more of these surfaces. Its Surface row names 
 | <a id="surface-drag-handle"></a>**Drag handle** `drag-handle` | None | <code>.pr-drag-handle</code> | 1 | A bare control with a grip glyph and a lift while dragging. Keyboard drag is the product's; the handle only says it can be grabbed and when it has been. |
 | <a id="surface-choice"></a>**Selection control** `choice` | Resin | <code>input:is([type=checkbox],[type=radio])</code> | 5 | Native checkbox, radio, switch and range, styled by element: a Resin box, circle or track with a contained mark, and the marked glass thumb. Semantics stay native. `.pr-choice` is the same box on any element, for a library that keeps the input visually hidden and draws the box itself (2.8.0); `.radio` is the circle, and a switch's track is the box at the track's size with the pill radius. The mark and the selected colour are the component's. `.pr-choice.outline` is the outlined box: the `--pr-outline` boundary, the plain Resin fill and a single inset rim (2.8.0). In opaque mode and under reduced transparency the box, native or not, becomes the surface with no backdrop (2.8.0). |
 | <a id="surface-native"></a>**Native control furniture** `native` | None | <code>select option</code> | 0 | Parts of native controls the browser draws and Prismata tints: select options, the file button. Platform-owned popups keep platform drawing. |
-| <a id="surface-none"></a>**No surface of its own** `none` | None | None | 106 | Layout, typography, behaviour and drawing components that inherit whatever they sit on. A chart's marks, a divider, a provider. |
+| <a id="surface-none"></a>**No surface of its own** `none` | None | None | 103 | Layout, typography, behaviour and drawing components that inherit whatever they sit on. A chart's marks, a divider, a provider. |
 
 ## Layout and structure
 
@@ -710,12 +710,12 @@ Data entry. Every field keeps a visible label, a circular Resin/Haze state badge
 
 ### Text input
 
-Visible label, Resin field shell with an inset Haze well, the native control, a circular state badge, and helper or error text.
+Visible label, Resin field shell with an inset Haze well, the native control, a circular state badge, and helper or error text. A label and a Resin shell holding a dipped Haze well, flat when read only, a caret when focus and the value. When invalid or read only, an alert glyph when invalid and a line of text. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>idle, hover, focus, filled, invalid, disabled, read-only</td></tr>
 <tr><th scope="row">Material</th><td>Resin shell, Haze well; the native field keeps its functional boundary</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Field well radius = content radius − 7px; shell 20px; 44px minimum height</td></tr>
 <tr><th scope="row">Semantics</th><td>Native input with a programmatically associated label, aria-invalid and aria-describedby for errors</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Shell material, badge vocabulary (hollow circle idle, filled focused, asterisk required, exclamation invalid), focus ring</td></tr>
@@ -726,12 +726,12 @@ Visible label, Resin field shell with an inset Haze well, the native control, a 
 
 ### Textarea
 
-Text input anatomy with a multi-line well and an optional resize affordance.
+Text input anatomy with a multi-line well and an optional resize affordance. A label and a Resin shell holding a dipped Haze well, flat when read only, a caret when focus and the value. When invalid or read only, an alert glyph when invalid and a line of text. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>idle, hover, focus, filled, invalid, disabled, read-only</td></tr>
 <tr><th scope="row">Material</th><td>Resin shell, Haze well</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Well radius = content radius − 7px; minimum three visible lines</td></tr>
 <tr><th scope="row">Semantics</th><td>Native textarea with an associated label; autosize must not trap the caret</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Shell material, badge placement at the well's top edge, focus ring</td></tr>
@@ -742,12 +742,12 @@ Text input anatomy with a multi-line well and an optional resize affordance.
 
 ### Number input
 
-Text input anatomy with increment and decrement controls.
+Text input anatomy with increment and decrement controls. A label and a Resin shell holding a dipped Haze well, a caret when focus, the value, a hairline, a minus glyph and a plus glyph. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>idle, focus, invalid, disabled, at-min, at-max</td></tr>
 <tr><th scope="row">Material</th><td>Resin shell; steppers share the plane rather than floating separately</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Stepper targets meet 44px even when visually compact</td></tr>
 <tr><th scope="row">Semantics</th><td>A text input with inputmode=numeric whose bounds are announced when reached; arrow keys must step. Not role=spinbutton, which VoiceOver cannot focus.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Shell, stepper treatment, at-bound states</td></tr>
@@ -758,12 +758,12 @@ Text input anatomy with increment and decrement controls.
 
 ### Password input
 
-Text input anatomy with a reveal toggle and optional strength meter.
+Text input anatomy with a reveal toggle and optional strength meter. A label and a Resin shell holding a dipped Haze well, a caret when focus, the value, an eye off glyph when revealed and an eye glyph when idle, focus, invalid or disabled. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>idle, focus, revealed, invalid, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Resin shell; the toggle shares the shell</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Toggle meets the 44px floor</td></tr>
 <tr><th scope="row">Semantics</th><td>The reveal toggle is a button with aria-pressed and a real accessible name; never a decorative icon</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Shell, toggle placement, strength meter treatment</td></tr>
@@ -774,12 +774,12 @@ Text input anatomy with a reveal toggle and optional strength meter.
 
 ### Search input
 
-Text input anatomy with a leading search icon and a clear control.
+Text input anatomy with a leading search icon and a clear control. A label and a Resin shell holding a dipped Haze well, a search glyph when idle, focus, filled or disabled, a caret when focus, the value and a close glyph when filled.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>idle, focus, filled, loading, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Resin shell, Haze well</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Pill well is permitted here, as search reads as an action surface</td></tr>
 <tr><th scope="row">Semantics</th><td>role=searchbox or type=search inside a search landmark; the clear control is a named button</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Shell, icon placement, clear affordance, loading treatment</td></tr>
@@ -790,12 +790,12 @@ Text input anatomy with a leading search icon and a clear control.
 
 ### Select
 
-Labelled Resin shell containing a native select, with the platform disclosure preserved.
+Labelled Resin shell containing a native select, with the platform disclosure preserved. A label and a Resin shell holding a dipped Haze well, a caret when focus, the value and a chevron glyph. When invalid, an alert glyph and a line of text. When open, a Frost panel holding three options. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>idle, focus, open, filled, invalid, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Resin shell, Haze well</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-frost">Frost panel</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Well radius = content radius − 7px</td></tr>
 <tr><th scope="row">Semantics</th><td>Native select wherever the option set allows it; the badge never covers the platform arrow</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Shell material, badge placement clear of the disclosure, focus ring</td></tr>
@@ -806,12 +806,12 @@ Labelled Resin shell containing a native select, with the platform disclosure pr
 
 ### Combobox
 
-A text field with a filtered popover list, keyboard highlight and optional creation.
+A text field with a filtered popover list, keyboard highlight and optional creation. A label and a Resin shell holding a dipped Haze well, a caret when focus, the value and a chevron glyph. When invalid, an alert glyph and a line of text. When open, filtering or empty, a Frost panel holding an option when open or empty, an option when open or filtering and an option when open. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>idle, focus, open, filtering, empty, loading, invalid, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Resin field shell, Frost popover with Haze rows (R15e)</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-frost">Frost panel</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Popover content radius; rows inset 8px</td></tr>
 <tr><th scope="row">Semantics</th><td>role=combobox with aria-expanded, aria-controls and aria-activedescendant; the list is never focus-stealing</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Field and popover material, row treatment, label weight for selection, empty and loading appearance</td></tr>
@@ -822,12 +822,12 @@ A text field with a filtered popover list, keyboard highlight and optional creat
 
 ### Multi select
 
-Combobox anatomy whose value is a set of removable chips inside the field shell.
+Combobox anatomy whose value is a set of removable chips inside the field shell. A label and a Resin shell holding two tags when open, filled, at limit or invalid, a tag when at limit, a dipped Haze well, the value when idle, focus or disabled and a chevron glyph. When at limit or invalid, an alert glyph and a line of text. When open, a Frost panel holding three options. At limit marks the well with the attention pair. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>idle, focus, open, filled, at-limit, invalid, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Resin shell, Haze chips</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-compact">Compact display</a> → <a href="#surface-frost">Frost panel</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-compact">Compact display</a> → <a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Chips are pills; the shell grows in whole line steps</td></tr>
 <tr><th scope="row">Semantics</th><td>Each chip's remove control is a named button; removal must be reachable by keyboard</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Chip geometry within the shell, overflow treatment, growth behaviour</td></tr>
@@ -838,12 +838,12 @@ Combobox anatomy whose value is a set of removable chips inside the field shell.
 
 ### Checkbox
 
-A luminous Resin box with a contained contrast-bearing mark, plus its label.
+A luminous Resin box with a contained contrast-bearing mark, plus its label. A box: a Resin shell holding a dipped Haze well, a dash when indeterminate and a check glyph when checked and a line of text. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair. Checked and indeterminate take the selected tint.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>unchecked, checked, indeterminate, focus, disabled, invalid</td></tr>
 <tr><th scope="row">Material</th><td>Resin box, primary fill when checked</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-choice">Selection control</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-choice">Selection control</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>26px box, 9px radius; the whole label is a target meeting 44px</td></tr>
 <tr><th scope="row">Semantics</th><td>Native checkbox; indeterminate set through the property, not a class</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Box material, the contained mark, focus ring</td></tr>
@@ -856,12 +856,12 @@ A luminous Resin box with a contained contrast-bearing mark, plus its label.
 
 ### Checkbox group
 
-A labelled fieldset of related checkboxes with shared helper or error text.
+A labelled fieldset of related checkboxes with shared helper or error text. A label and three options. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, invalid, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Inherits the surrounding surface</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Spacing from the 4px rhythm</td></tr>
 <tr><th scope="row">Semantics</th><td>fieldset and legend, or role=group with an accessible name; errors describe the group</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Grouping rhythm and error association treatment</td></tr>
@@ -871,12 +871,12 @@ A labelled fieldset of related checkboxes with shared helper or error text.
 
 ### Radio
 
-A circular Resin control with a contained centre mark, plus its label.
+A circular Resin control with a contained centre mark, plus its label. A box: a Resin shell holding a dipped Haze well and a dot when selected and a line of text. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair. Selected takes the selected tint.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>unselected, selected, focus, disabled, invalid</td></tr>
 <tr><th scope="row">Material</th><td>Resin circle, primary centre when selected</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-choice">Selection control</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-choice">Selection control</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>26px circle; label target meets 44px</td></tr>
 <tr><th scope="row">Semantics</th><td>Native radio in a named group; arrow keys move within the group</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Circle material, contained centre mark, focus ring</td></tr>
@@ -887,12 +887,12 @@ A circular Resin control with a contained centre mark, plus its label.
 
 ### Radio group
 
-A labelled fieldset of mutually exclusive options.
+A labelled fieldset of mutually exclusive options. A label and three options. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, invalid, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Inherits</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>4px rhythm</td></tr>
 <tr><th scope="row">Semantics</th><td>fieldset and legend, or role=radiogroup with an accessible name</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Grouping rhythm and error association</td></tr>
@@ -902,12 +902,12 @@ A labelled fieldset of mutually exclusive options.
 
 ### Switch
 
-A Resin track with a contrast-bearing thumb that moves between two ends.
+A Resin track with a contrast-bearing thumb that moves between two ends. A Resin track holding a dipped Haze well and a thumb and a line of text. On takes the selected tint.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>off, on, focus, disabled, loading</td></tr>
 <tr><th scope="row">Material</th><td>Resin track, primary-soft track when on, opaque thumb</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-choice">Selection control</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-choice">Selection control</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>44x28px track, circular thumb; 44px target</td></tr>
 <tr><th scope="row">Semantics</th><td>Native checkbox with role=switch, or a button with aria-checked; state must not rely on position alone</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Track and thumb material, travel, focus ring on the track</td></tr>
@@ -918,7 +918,7 @@ A Resin track with a contrast-bearing thumb that moves between two ends.
 
 ### Slider
 
-A value-driven track with a marked glass thumb, optional ticks and a visible value.
+A value-driven track with a marked glass thumb, optional ticks and a visible value. A label, a reading, a dipped track, a fill and a Resin thumb.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, hover, focus, dragging, disabled</td></tr>
@@ -934,7 +934,7 @@ A value-driven track with a marked glass thumb, optional ticks and a visible val
 
 ### Range slider
 
-Slider anatomy with two thumbs bounding a filled span.
+Slider anatomy with two thumbs bounding a filled span. A label, a reading, a dipped track, a fill, a Resin start thumb and a Resin end thumb.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, focus, dragging, disabled, collapsed</td></tr>
@@ -950,12 +950,12 @@ Slider anatomy with two thumbs bounding a filled span.
 
 ### Segmented control
 
-A pill strip of mutually exclusive options sharing one Resin plane.
+A pill strip of mutually exclusive options sharing one Resin plane. A Resin shell, its light, a segment, a hairline, a segment, a hairline and a segment. Selected takes the selected tint.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, hover, focus, selected, disabled</td></tr>
 <tr><th scope="row">Material</th><td>One Resin plane; the primary pill behind the selected segment</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-dock">Dock</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-dock">Dock</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Pill strip and pill segments; 44px minimum</td></tr>
 <tr><th scope="row">Semantics</th><td>Radio group semantics, or aria-pressed on buttons; never aria-selected outside a tablist</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Shared plane, label weight for the selected segment, focus ring</td></tr>
@@ -966,7 +966,7 @@ A pill strip of mutually exclusive options sharing one Resin plane.
 
 ### Rating
 
-An ordered set of symbols expressing a score, with optional fractional fill.
+An ordered set of symbols expressing a score, with optional fractional fill. Five symbols.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>empty, partial, filled, hover, pressed, focus, read-only</td></tr>
@@ -982,12 +982,12 @@ An ordered set of symbols expressing a score, with optional fractional fill.
 
 ### PIN input
 
-A row of single-character Resin wells that advance automatically.
+A row of single-character Resin wells that advance automatically. A label and four digits. When invalid, an alert glyph and a line of text. Invalid marks the digits with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>empty, partial, complete, focus, invalid, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Resin shells with Haze wells</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Square-ish wells at the field radius; 44px minimum</td></tr>
 <tr><th scope="row">Semantics</th><td>One labelled group; paste must fill the whole value; backspace must move back</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Well geometry, advance and focus treatment</td></tr>
@@ -998,12 +998,12 @@ A row of single-character Resin wells that advance automatically.
 
 ### Tags input
 
-A field shell whose value is a set of removable chips created as you type.
+A field shell whose value is a set of removable chips created as you type. A label and a Resin shell holding two tags when filled, at limit, duplicate or invalid, a tag when at limit, a dipped Haze well and the value when empty, focus or duplicate. When at limit, duplicate or invalid, an alert glyph and a line of text. At limit and duplicate mark the well with the attention pair. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>empty, filled, focus, at-limit, duplicate, invalid</td></tr>
 <tr><th scope="row">Material</th><td>Resin shell, Haze chips</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-compact">Compact display</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-compact">Compact display</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Pill chips; shell grows in whole line steps</td></tr>
 <tr><th scope="row">Semantics</th><td>Each chip has a named remove control; additions and removals are announced</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Chip geometry, duplicate and limit treatment</td></tr>
@@ -1014,7 +1014,7 @@ A field shell whose value is a set of removable chips created as you type.
 
 ### Chip
 
-A compact pill representing a value, filter or selection, optionally removable.
+A compact pill representing a value, filter or selection, optionally removable. A Resin shell holding a Haze face, a line of text and a close glyph when removable. Selected takes the selected tint.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, selected, hover, focus, disabled, removable</td></tr>
@@ -1030,12 +1030,12 @@ A compact pill representing a value, filter or selection, optionally removable.
 
 ### Colour input
 
-A field shell with a colour swatch, a text value and an optional picker surface.
+A field shell with a colour swatch, a text value and an optional picker surface. A label and a Resin shell holding a dipped Haze well, a caret when focus, a swatch, the value and a chevron glyph. When invalid, an alert glyph and a line of text. When open, a Frost panel holding three options. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>idle, focus, open, invalid, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Resin shell; the swatch is specimen content, not a reading well</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-frost">Frost panel</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Circular swatch; picker at content radius</td></tr>
 <tr><th scope="row">Semantics</th><td>A text value must always be editable; colour alone is never the only representation</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Swatch treatment, picker surface material</td></tr>
@@ -1046,12 +1046,12 @@ A field shell with a colour swatch, a text value and an optional picker surface.
 
 ### Date input
 
-A field shell with segmented or free-text date entry and a calendar disclosure.
+A field shell with segmented or free-text date entry and a calendar disclosure. A label and a Resin shell holding a dipped Haze well, a caret when focus, the value and a calendar glyph. When invalid, an alert glyph and a line of text. When open, a Frost panel holding three options. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>idle, focus, filled, invalid, disabled, open</td></tr>
 <tr><th scope="row">Material</th><td>Resin shell, Haze well</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-frost">Frost panel</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Field radius; calendar at content radius</td></tr>
 <tr><th scope="row">Semantics</th><td>Typing must always be possible; the calendar is an enhancement, never the only route</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Shell, disclosure placement, calendar surface</td></tr>
@@ -1062,12 +1062,12 @@ A field shell with segmented or free-text date entry and a calendar disclosure.
 
 ### Date picker
 
-A calendar surface with month navigation, a day grid and today and selected treatments.
+A calendar surface with month navigation, a day grid and today and selected treatments. A Resin panel holding a head and four cells. Selected takes the selected tint. Today marks cell 2 with the info pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, selected, today, in-range, disabled, out-of-month</td></tr>
 <tr><th scope="row">Material</th><td>Resin surface, Haze day cells, primary fill on the selection</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-resin">Resin plane</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Circular day cells; 44px targets</td></tr>
 <tr><th scope="row">Semantics</th><td>role=grid with full arrow-key navigation; the selected date is announced in words</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Surface, cell geometry, selection and range treatment</td></tr>
@@ -1078,12 +1078,12 @@ A calendar surface with month navigation, a day grid and today and selected trea
 
 ### Date range picker
 
-Date picker anatomy with a start, an end and a filled span between them.
+Date picker anatomy with a start, an end and a filled span between them. A Resin panel holding a head and four cells. Start selected, complete, complete and hover preview take the selected tint.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>empty, start-selected, complete, hover-preview, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Primary-soft span fill between endpoints</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-resin">Resin plane</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Span fill joins cells without breaking the 44px target</td></tr>
 <tr><th scope="row">Semantics</th><td>Start and end are separately named and separately announced</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Span treatment and preview appearance</td></tr>
@@ -1094,12 +1094,12 @@ Date picker anatomy with a start, an end and a filled span between them.
 
 ### Time input
 
-A field shell with hour, minute and optional period segments.
+A field shell with hour, minute and optional period segments. A label and a Resin shell holding a dipped Haze well, a caret when focus and the value. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>idle, focus, filled, invalid, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Resin shell, Haze well</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Field radius; segment targets meet 44px</td></tr>
 <tr><th scope="row">Semantics</th><td>Segments are individually focusable and individually announced</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Shell and segment treatment</td></tr>
@@ -1110,12 +1110,12 @@ A field shell with hour, minute and optional period segments.
 
 ### File input
 
-A named file action with selected-file rows and per-file removal.
+A named file action with selected-file rows and per-file removal. A choose button. When selected, uploading or error, a Resin panel holding a Haze row, a name and a close glyph. When empty, disabled or pressed, a note that nothing is there yet. Error marks the row with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>empty, selected, uploading, error, disabled, pressed</td></tr>
 <tr><th scope="row">Material</th><td>Resin action, Haze file rows</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-control">Resin control</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-control">Resin control</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-resin">Resin plane</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Pill action; rows at content radius</td></tr>
 <tr><th scope="row">Semantics</th><td>Native file input with a real label; progress and errors reach a live region</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Action and row treatment, progress appearance</td></tr>
@@ -1128,12 +1128,12 @@ A named file action with selected-file rows and per-file removal.
 
 ### Dropzone
 
-A bounded region accepting dragged files, with idle, hovering and rejecting states.
+A bounded region accepting dragged files, with idle, hovering and rejecting states. A Resin shell holding a dipped Haze well holding an upload glyph when idle, accepting, rejecting or disabled and a message. Rejecting marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>idle, accepting, rejecting, uploading, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Haze surface with a dashed edge at rest, primary-soft while accepting</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; minimum 120px height</td></tr>
 <tr><th scope="row">Semantics</th><td>Must have a keyboard-reachable file action; drag and drop is never the only route</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Surface, edge treatment and state appearance</td></tr>
@@ -1144,12 +1144,12 @@ A bounded region accepting dragged files, with idle, hovering and rejecting stat
 
 ### Form field
 
-The wrapper binding a label, control, helper text and error message together.
+The wrapper binding a label, control, helper text and error message together. A label, a Resin shell holding a dipped Haze well and the value and an alert glyph when required or invalid and a line of text. Required marks the label with the attention pair. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, required, invalid, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Inherits</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Label to control 7px; control to helper 6px</td></tr>
 <tr><th scope="row">Semantics</th><td>Programmatic association through label, aria-describedby and aria-invalid. Errors are text, never colour alone.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Rhythm, label and helper treatment, error appearance</td></tr>
@@ -1159,12 +1159,12 @@ The wrapper binding a label, control, helper text and error message together.
 
 ### Fieldset
 
-A named group of related fields with an optional description.
+A named group of related fields with an optional description. A Frost panel holding a legend, a Resin shell holding a dipped Haze well and the value and an alert glyph and a line of text when invalid. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, disabled, invalid</td></tr>
 <tr><th scope="row">Material</th><td>Optional Haze panel for visually grouped sections</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a> → <a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius when a surface is used</td></tr>
 <tr><th scope="row">Semantics</th><td>Native fieldset and legend; disabling the set disables its controls</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Grouping rhythm and optional panel treatment</td></tr>
@@ -1174,12 +1174,12 @@ A named group of related fields with an optional description.
 
 ### Transfer
 
-Two lists with controls that move items between them.
+Two lists with controls that move items between them. A Resin panel holding a note that nothing is there yet when empty, an item when default, selected, filtering or disabled and two items when default, selected or disabled, a Resin panel holding an item and a move button.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, selected, empty, filtering, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Haze list panels, Resin move actions</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a> → <a href="#surface-resin">Resin plane</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius panels; pill actions</td></tr>
 <tr><th scope="row">Semantics</th><td>Each list is separately named; moves are announced; keyboard must move items without drag</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Panel and action treatment, label weight for selection in the lists</td></tr>
@@ -1190,12 +1190,12 @@ Two lists with controls that move items between them.
 
 ### Cascader
 
-Progressive columns narrowing a hierarchical selection.
+Progressive columns narrowing a hierarchical selection. A label and a Resin shell holding a dipped Haze well, the value and a chevron glyph. When open, a Frost panel holding two options, two options and a hairline.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>idle, open, partial, complete, loading, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Frost popover with Haze columns (R15e), from a Resin field shell</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; columns separated by a hairline</td></tr>
 <tr><th scope="row">Semantics</th><td>Each column is a listbox; the composed value is announced as a path</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Popover and column treatment, label weight for the selected column entry</td></tr>
@@ -1206,12 +1206,12 @@ Progressive columns narrowing a hierarchical selection.
 
 ### Mentions
 
-A text surface that offers a filtered list after a trigger character.
+A text surface that offers a filtered list after a trigger character. A label and a Resin shell holding a dipped Haze well and the value. When triggered, filtering or empty, a Frost panel holding an option and an option when triggered.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>idle, triggered, filtering, empty, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Frost popover with Haze rows over the field (R15e)</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Popover at content radius, anchored to the caret</td></tr>
 <tr><th scope="row">Semantics</th><td>Combobox semantics attached to the text surface; the inserted value is announced</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Popover, row and inserted-token treatment</td></tr>
@@ -1222,12 +1222,12 @@ A text surface that offers a filtered list after a trigger character.
 
 ### Rich text surface
 
-A formatting toolbar and an editable surface. The toolbar holds Prismata's format vocabulary in groups: the block type (paragraph, headings two to four, bulleted list, numbered list, checklist, quotation, code block), the marks (bold, italic, underline, strikethrough, inline code, highlight, link, subscript, superscript) and history (undo, redo). A selection toolbar of the commonest marks floats over highlighted text.
+A formatting toolbar and an editable surface. The toolbar holds Prismata's format vocabulary in groups: the block type (paragraph, headings two to four, bulleted list, numbered list, checklist, quotation, code block), the marks (bold, italic, underline, strikethrough, inline code, highlight, link, subscript, superscript) and history (undo, redo). A selection toolbar of the commonest marks floats over highlighted text. A label and a Resin shell holding five tools, a dipped Haze well, flat when read only, a selection when selection active or selection toolbar open and the value. When selection toolbar open, a Frost panel holding three tools.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>idle, focus, selection-active, selection-toolbar-open, touch-keyboard-open, disabled, read-only</td></tr>
 <tr><th scope="row">Material</th><td>Resin toolbar, Haze editing surface; Frost selection toolbar</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-frost">Frost panel</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Toolbar controls are 48px pills in separated groups on the field shell's Haze well; the surface keeps the content radius and the card padding (20px). On a fine pointer the toolbar sits above the text; on a coarse pointer it sits below the text and sticks above the on-screen keyboard.</td></tr>
 <tr><th scope="row">Semantics</th><td>Toolbar actions use aria-pressed for active formatting, and the block type is a single control naming the current type. A format changed by a keyboard shortcut while focus is in the text is announced politely. The editor exposes its own semantics: real headings, lists and checkboxes in the document, so a screen reader navigates it as it would the published page.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Toolbar and surface appearance, active-format treatment, the format vocabulary and its rendering (shared with prose), the selection toolbar, toolbar placement on touch</td></tr>
@@ -1240,7 +1240,7 @@ A formatting toolbar and an editable surface. The toolbar holds Prismata's forma
 
 ### Helper text
 
-Guidance beneath a field, replaced by an error message when the field is invalid.
+Guidance beneath a field, replaced by an error message when the field is invalid. When error, an alert glyph. When visible or error, a line of text.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>hidden, visible, error</td></tr>
@@ -1258,12 +1258,12 @@ Guidance beneath a field, replaced by an error message when the field is invalid
 
 ### Autocomplete
 
-A text field that suggests values as it is typed, allowing free text.
+A text field that suggests values as it is typed, allowing free text. A label and a Resin shell holding a dipped Haze well, a caret when focus visible and the value. When invalid, an alert glyph and a line of text. When open, a Frost panel holding three options. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, focus-visible, open, loading, invalid, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Haze field fill inside a Resin shell; Frost popover</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-frost">Frost panel</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Field radius is the content radius; the popover keeps panel radius.</td></tr>
 <tr><th scope="row">Semantics</th><td>combobox with aria-autocomplete="list"; the input keeps its own value.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Materials, focus ring, list motion, empty and loading surfaces</td></tr>
@@ -1274,12 +1274,12 @@ A text field that suggests values as it is typed, allowing free text.
 
 ### Native select
 
-A platform select, for cases where the native picker is the right answer.
+A platform select, for cases where the native picker is the right answer. A label and a Resin shell holding a dipped Haze well, a caret when focus visible, the value and a chevron glyph. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, focus-visible, invalid, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Haze field fill inside a Resin shell</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Matches the text field; the indicator sits in the trailing inline edge.</td></tr>
 <tr><th scope="row">Semantics</th><td>A real &lt;select&gt;. Its options are the platform's and are never restyled.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Shell material, focus ring, indicator</td></tr>
@@ -1290,12 +1290,12 @@ A platform select, for cases where the native picker is the right answer.
 
 ### Date and time picker
 
-One control that resolves both a date and a time.
+One control that resolves both a date and a time. A label and a Resin shell holding a dipped Haze well, a caret when focus visible, the value and a calendar glyph. When invalid, an alert glyph and a line of text. When open, a Frost panel holding three options. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, focus-visible, open, invalid, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Haze field fill; Frost panel</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-frost">Frost panel</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Segments are individually focusable; the panel keeps panel radius.</td></tr>
 <tr><th scope="row">Semantics</th><td>Segmented input semantics; each segment announces its own role and bounds.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Materials, segment focus, panel motion</td></tr>
@@ -1306,12 +1306,12 @@ One control that resolves both a date and a time.
 
 ### Month picker
 
-A grid of months within a year.
+A grid of months within a year. A Frost panel holding a Resin panel holding a head and four cells. Selected takes the selected tint.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, selected, focus-visible, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Frost panel with Haze cells</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-resin">Resin plane</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Cells are square-ish and reach 44px.</td></tr>
 <tr><th scope="row">Semantics</th><td>A grid; the selected month uses aria-selected, never a check mark.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Cell material, selection by weight, motion</td></tr>
@@ -1322,12 +1322,12 @@ A grid of months within a year.
 
 ### Year picker
 
-A scrolling grid of years.
+A scrolling grid of years. A Frost panel holding a Resin panel holding a head and four cells. Selected takes the selected tint.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, selected, focus-visible, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Frost panel with Haze cells</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-resin">Resin plane</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Matches the month picker.</td></tr>
 <tr><th scope="row">Semantics</th><td>A grid; selection is announced, and the current year is marked as current.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Cell material, selection, scroll anchoring</td></tr>
@@ -1338,12 +1338,12 @@ A scrolling grid of years.
 
 ### Digital clock
 
-A list of selectable times at a fixed interval.
+A list of selectable times at a fixed interval. A Frost panel holding a Resin panel holding a head and four cells. Selected takes the selected tint.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, selected, focus-visible, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Frost panel with Haze rows</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-resin">Resin plane</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Rows reach 44px; the list scrolls to the selected value.</td></tr>
 <tr><th scope="row">Semantics</th><td>A listbox; the selected row is aria-selected and carries label weight.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Row material, selection, scroll behaviour</td></tr>
@@ -1354,12 +1354,12 @@ A list of selectable times at a fixed interval.
 
 ### Angle slider
 
-A circular control for an angle.
+A circular control for an angle. A Resin shell holding a dipped Haze groove, a reading and a Resin thumb.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, dragging, focus-visible, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Resin track with a Resin thumb</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Circular; the thumb reaches 44px including its hit area.</td></tr>
 <tr><th scope="row">Semantics</th><td>role="slider" with aria-valuenow in degrees and a text equivalent.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Track and thumb material, focus ring, motion on commit</td></tr>
@@ -1370,12 +1370,12 @@ A circular control for an angle.
 
 ### Knob
 
-A rotary control for a bounded value.
+A rotary control for a bounded value. A Resin shell holding a dipped Haze groove holding a value track and a value arc, a Resin body and a pointer.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, dragging, focus-visible, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Resin body with a primary value arc</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Circular; keyboard steps match the slider contract.</td></tr>
 <tr><th scope="row">Semantics</th><td>role="slider"; the value is readable as text, not only as an arc.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, arc rendering, focus ring</td></tr>
@@ -1386,12 +1386,12 @@ A rotary control for a bounded value.
 
 ### Mask input
 
-A text field that formats as it is typed.
+A text field that formats as it is typed. A label and a Resin shell holding a dipped Haze well, a caret when focus visible and the value. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, focus-visible, invalid, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Haze field fill inside a Resin shell</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Matches the text field exactly.</td></tr>
 <tr><th scope="row">Semantics</th><td>The mask never traps a screen reader; the raw value is what submits.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Shell material, focus ring, invalid motion</td></tr>
@@ -1402,12 +1402,12 @@ A text field that formats as it is typed.
 
 ### JSON input
 
-A textarea that validates and formats JSON.
+A textarea that validates and formats JSON. A label and a Resin shell holding a dipped Haze well, a caret when focus visible and the value. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, focus-visible, invalid, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Haze field fill inside a Resin shell</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Monospace; matches the textarea otherwise.</td></tr>
 <tr><th scope="row">Semantics</th><td>Parse errors are described in text and associated with the field.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, invalid state, error surface</td></tr>
@@ -1418,7 +1418,7 @@ A textarea that validates and formats JSON.
 
 ### Colour area
 
-A two-dimensional field for saturation and brightness.
+A two-dimensional field for saturation and brightness. A dipped field and a Resin thumb.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, dragging, focus-visible, disabled</td></tr>
@@ -1433,7 +1433,7 @@ A two-dimensional field for saturation and brightness.
 
 ### Colour slider
 
-One channel of a colour, as a track.
+One channel of a colour, as a track. A label, a reading, a dipped track and a Resin thumb.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, dragging, focus-visible, disabled</td></tr>
@@ -1448,7 +1448,7 @@ One channel of a colour, as a track.
 
 ### Colour wheel
 
-Hue as a ring.
+Hue as a ring. A dipped field and a Resin thumb.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, dragging, focus-visible, disabled</td></tr>
@@ -1463,7 +1463,7 @@ Hue as a ring.
 
 ### Colour swatch
 
-One colour, shown as a surface.
+One colour, shown as a surface. A swatch.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, selected, focus-visible</td></tr>
@@ -1479,7 +1479,7 @@ One colour, shown as a surface.
 
 ### Colour swatch picker
 
-A set of swatches, one selectable.
+A set of swatches, one selectable. Four swatches.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, selected, focus-visible</td></tr>
@@ -1495,12 +1495,12 @@ A set of swatches, one selectable.
 
 ### Token field
 
-A text field whose committed values become removable tokens.
+A text field whose committed values become removable tokens. A label and a Resin shell holding two tags when invalid, a dipped Haze well and the value when at rest, focus visible or disabled. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, focus-visible, invalid, disabled</td></tr>
 <tr><th scope="row">Material</th><td>Haze field fill; tokens are Haze chips</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-compact">Compact display</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-compact">Compact display</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Field keeps the content radius; tokens are pills.</td></tr>
 <tr><th scope="row">Semantics</th><td>Each token is removable by keyboard and announces its removal; the field keeps its own value.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Token material, add and remove motion, focus return after removal</td></tr>
@@ -1511,12 +1511,12 @@ A text field whose committed values become removable tokens.
 
 ### Upload
 
-A file input with progress, retry and per-file status.
+A file input with progress, retry and per-file status. A choose button. When uploading, succeeded or failed, a Resin panel holding a Haze row, a name and a close glyph. When idle, selecting or focus visible, a note that nothing is there yet. Succeeded marks the row with the success pair. Failed marks the row with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>idle, selecting, uploading, succeeded, failed, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Resin control with Haze file rows</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-control">Resin control</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-control">Resin control</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-resin">Resin plane</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Rows keep the content radius; the trigger is a pill.</td></tr>
 <tr><th scope="row">Semantics</th><td>Progress is announced politely; a failure is announced assertively and is retryable by keyboard.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Materials, progress rendering, status colour from the status tokens, retry affordance</td></tr>
@@ -1527,12 +1527,12 @@ A file input with progress, retry and per-file status.
 
 ### Upload zone
 
-A drop target that accepts files by drag, paste or browse.
+A drop target that accepts files by drag, paste or browse. A Resin shell holding a dipped Haze well holding an upload glyph when idle, drag over, rejected or focus visible and a message. Rejected marks the well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>idle, drag-over, uploading, rejected, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Haze fill with a dashed rim</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; the whole zone is a 44px-plus target.</td></tr>
 <tr><th scope="row">Semantics</th><td>Dragging is never the only route: the zone is also a button, and paste works. Rejections say why.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Drag-over material change, rejection surface, motion on drop</td></tr>
@@ -2389,7 +2389,7 @@ A Resin frame over the product's overlay, a Haze reading surface holding title a
 
 ### Drawer
 
-An edge-anchored panel over the product's overlay, with a label and a close control. The product’s view. When open or dragging, the overlay and a Frost panel holding a label, a quiet close button and three rows. It uses the scrim.
+An edge-anchored panel over the product's overlay, with a label and a close control. The product’s view. When open or dragging, the overlay and a Frost panel holding a label, a quiet close button, three rows and a drag handle when dragging. It uses the scrim.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>closed, open, dragging</td></tr>
