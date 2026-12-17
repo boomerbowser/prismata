@@ -647,6 +647,7 @@ test('feedback: the recipes the component model draws a status with (5A)', () =>
   assert.ok(is('.pr-progress-ring.half', '--_from:270deg', '--_span:.5', 'overflow:hidden', 'var(--pr-haze-fill)'), 'the half ring');
   assert.ok(is('.pr-progress-ring[role=progressbar]:not([aria-valuenow])::before', 'var(--pr-loading-ring-arc-ink)', 'animation:pr-loading-turn'), 'a ring of unknown length turns');
   assert.ok(is('.pr-loader', 'var(--pr-loading-ring-arc-ink)', 'var(--pr-loader-size,24px)', 'var(--pr-loader-stroke,3px)'), 'the loader');
+  for (const mode of ['light', 'dark']) for (const k of ['', 'primary-', 'secondary-']) assert.ok(core.resolve({}, mode)[`--pr-loading-ring-${k}arc-ink`].startsWith('conic-gradient(from 90deg, '), 'a loading ring starts at three o\'clock, as the board draws it (R-12)');
   for (let n = 2; n <= 6; n++) assert.ok(is(`.pr-meter-segment:nth-child(6n+${n})`, `var(--pr-chart-series-${n})`), `segment ${n}`);
   assert.ok(is('.pr-target-highlight', 'inset:-5px', 'solidvar(--pr-primary)'), 'the tour highlight');
   const flat = read(COMPONENT).replace(/\s+/g, '');
