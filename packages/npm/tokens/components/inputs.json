@@ -2033,7 +2033,8 @@
      "name": "Label",
      "kind": "label",
      "type": "caption",
-     "drawnAs": "Field label"
+     "drawnAs": "Field label",
+     "drawnWithin": "Shell"
     },
     {
      "name": "Shell",
