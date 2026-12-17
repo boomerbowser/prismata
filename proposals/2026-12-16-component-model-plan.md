@@ -168,3 +168,15 @@ B: one at a time. Each PR waits for your merge before the next starts. Z: in you
 A (recommended): no version change in these PRs. Once the last one merges, #39 is brought up to
 date, and one more PR proposes the next pre-release for you to tag.
 B: each category PR bumps the pre-release number. Z: in your own words.
+
+## Answer, 16 December 2026 (PR #42's five calls)
+
+> Approve the calls
+
+Meridian, answering the five calls listed at the top of PR #42 ("Needs your word"):
+- a `variants` field on a pattern, the record's own variants;
+- the part kinds `sheen`, `divider` and `segment`, added to the closed list;
+- the state layers in `patterns.json`, each with the record path it comes from and the
+  families or modes it may appear in;
+- `focus` and `signal` as held states in core's stylesheet, for the specimens;
+- a `roles` map in each platform register, proposed, added as roles are first used.
