@@ -226,3 +226,18 @@ Meridian, answering the ten calls listed at the top of PR #44 ("Needs your word"
 - the rich text editor following the baseline on the site, with core's D-40 recipe unchanged;
 - core's six missing icons (minus, eye, eye-off, upload, chevron-right, star) left for a later PR;
 - the state-claim corrections in `actions.json` and `overlays.json` carried in this PR.
+
+## Answer, 17 December 2026 (PR #45's three questions)
+
+> F-1A, F-2A, F-3A
+
+Meridian, answering the three questions at the top of PR #45 ("Needs your word"):
+- F-1 A: progress rings are 6pt thick, the half ring and the gauge included, and core's token
+  follows (it was 8);
+- F-2 A: a loading ring stands 16pt from its label everywhere, so a button's slot is 32pt. The
+  record and core follow, and the timings stay as they are. This replaces the 9pt gap and the
+  25pt slot of R-6 and R-7;
+- F-3 A: #44's two stale generated files are regenerated on `model/inputs`, and that commit is
+  merged up into `model/feedback`.
+
+The eight calls listed on the same PR were not answered. They stay open.
