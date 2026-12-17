@@ -102,6 +102,14 @@ Then validate:
 node tools/validate-components.cjs
 ```
 
+`npm test` does not open a browser. After a change to core's CSS, also run the fidelity tests,
+which do (they find Playwright in the folders beside this one):
+
+```bash
+node tests/fidelity/states.mjs
+node tests/fidelity/motion.mjs
+```
+
 Map any new role in all seven `platforms/*.json` registers (2-space indent), marked proposed.
 
 ### 5. Specimens on the site
