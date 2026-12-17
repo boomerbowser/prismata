@@ -48,7 +48,7 @@ documents keep being redrawn. Step 3 below redraws all ten for any change to the
 record, about 28 minutes. In both full runs for feedback, all ten were identical; only document
 05 was at real risk. Proposed: redraw only the documents whose drawing code or values changed,
 all ten when shared drawing code changes, and all ten once after category 14. Until Meridian
-answers, step 3 stands as the plan says. Also proposed and unruled: a record-and-replay check
+answers, follow step 3 as the plan has it. Also proposed and unruled: a record-and-replay check
 that would test a builder change without Sketch, and running the site's hydration check in
 parallel.
 
