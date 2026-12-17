@@ -6,9 +6,8 @@
 // texts, depth first) must be the leaves the model says that state draws, in that order.
 // Layers a state family or a dark refinement draws are the record's state layers
 // (record/components/patterns.json): each may appear only in the families or modes it names.
-// The builder makes the same comparison as it draws (model.js), so a build that disagrees with
-// the model fails at once; this check reads the committed documents, so a document that is
-// older than the model fails too.
+// It reads the committed documents, which are a reference while core is realigned (R-64): a
+// disagreement is fixed in the model, never in the drawings.
 //
 //   node tools/check-model.mjs [category …]
 import fs from 'node:fs';
@@ -19,7 +18,7 @@ import { execFileSync } from 'node:child_process';
 import { ROOT, FOLDER } from './baseline-file.mjs';
 
 const require = createRequire(import.meta.url);
-const M = require(path.join(ROOT, 'PrismataBaseline.sketchplugin/Contents/Sketch/model.js'));
+const M = require(path.join(ROOT, 'tools/component-model.cjs'));
 const DIR = path.join(ROOT, 'record/components');
 const json = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 
