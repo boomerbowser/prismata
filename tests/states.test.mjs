@@ -445,9 +445,10 @@ test('held: a busy button keeps the float, takes the shallow dip and half light,
   assert.ok(rules.some((r) => /:focus-visible/.test(r.selector) && busy.test(r.selector) && r.body.includes('var(--pr-focus-ring)')), 'a busy button keeps its focus ring');
 });
 
-test('the growing slot: the ring and its gap (25px) open before the label; the button stays centred', () => {
+test('the growing slot: the ring and its gap (32px, R-63) open before the label; the button stays centred', () => {
   const rules = cssRules(COMPONENT);
-  assert.equal(LOADING.progress.size + LOADING.progress.gap, 25);
+  assert.equal(LOADING.progress.size + LOADING.progress.gap, 32);
+  assert.equal(core.resolve({}, 'light')['--pr-loading-ring-slot'], '32px');
   assert.ok(ruleWith(rules, /\.pr-button:has\(> \.pr-loading-ring\)$/, 'display:inline-grid', 'grid-template-columns:var(--_slot,0px);', 'grid-template-rows:auto', 'grid-auto-flow:column', 'column-gap:0', 'justify-content:center'), 'one row: the slot column, then a column per child');
   assert.ok(ruleWith(rules, /\.pr-button\[aria-busy=true\]:has\(> \.pr-loading-ring\)$/, '--_slot:var(--pr-loading-ring-slot'), 'busy opens the slot');
   assert.ok(ruleWith(rules, /^\.pr-loading-ring$/, 'width:var(--pr-loading-ring-size', 'height:var(--pr-loading-ring-size', 'grid-column:1', 'opacity:0'), 'ring is in the slot, invisible at rest');
@@ -587,7 +588,7 @@ test('P-40 A: [data-prismata-state] draws each family on any control, and raised
   assert.ok(rules.some((r) => r.selector.trim() === '.pr-field-shell :is(input,select,textarea)' && r.body.includes('border-radius:calc(var(--pr-radius,28px)-7px)')), 'the field well takes the well radius (shape.wellRadius)');
   assert.ok(rules.some((r) => r.selector.trim() === '.pr-field-shell' && r.body.includes('border-radius:calc(var(--pr-radius,28px)-7px+var(--pr-field-rim,12px))')), 'the shell corner is the well corner and the rim');
   assert.ok(rules.some((r) => r.selector.includes('.pr-group >') && r.selector.includes('[data-prismata-state=dipped]') && r.body.includes('box-shadow:var(--pr-shadow-dipped)')), 'a held segment dips in its plane');
-  assert.ok(rules.some((r) => r.selector.trim() === ':is(button,a).pr-button.icon-only' && r.body.includes('aspect-ratio:1')), 'an icon-only control is round');
+  assert.ok(rules.some((r) => r.selector.trim() === ':is(button,a).pr-button.icon-only' && r.body.includes('aspect-ratio:1') && /(^|;)padding:0/.test(r.body)), 'an icon-only control is round, and no padding pushes its glyph off centre');
   assert.ok(rules.some((r) => r.selector.trim() === '.pr-group[data-prismata-state=quiet]'), 'a quiet plane dims once');
   assert.ok(rules.some((r) => r.selector.trim() === 'input[type=checkbox][role=switch]:checked::after' && r.body.includes('background:var(--pr-surface)')), 'a switch that is on keeps its surface thumb (R-31)');
   assert.ok(rules.some((r) => r.selector.includes('input:is([type=checkbox],[type=radio])') && r.selector.includes('[data-prismata-state=focus]')), 'a native choice holds focus');
@@ -644,6 +645,8 @@ test('feedback: the recipes the component model draws a status with (5A)', () =>
   assert.ok(is('.pr-progress', 'box-shadow:var(--pr-shadow-dipped)'), 'the bar is a dipped groove, as the slider track is');
   assert.ok(is('.pr-progress[data-prismata-signal]::before', 'background:var(--_signal-ink'), 'a signal paints the fill');
   assert.ok(is('.pr-progress-ring::before', 'conic-gradient(fromvar(--_from,0deg)', 'var(--pr-progress-ring-stroke'), 'the ring is an arc of the value');
+  assert.equal(core.resolve({}, 'light')['--pr-progress-ring-stroke'], '6px', 'every progress ring is 6 thick (R-63)');
+  assert.equal(values.component.progress.ringStroke.value, seed.batch3.geometry.layout.ringStroke, 'as the board draws it');
   assert.ok(is('.pr-progress-ring.half', '--_from:270deg', '--_span:.5', 'overflow:hidden', 'var(--pr-haze-fill)'), 'the half ring');
   assert.ok(is('.pr-progress-ring[role=progressbar]:not([aria-valuenow])::before', 'var(--pr-loading-ring-arc-ink)', 'animation:pr-loading-turn'), 'a ring of unknown length turns');
   assert.ok(is('.pr-loader', 'var(--pr-loading-ring-arc-ink)', 'var(--pr-loader-size,24px)', 'var(--pr-loader-stroke,3px)'), 'the loader');

@@ -338,7 +338,7 @@ function contentScene(parent, p, m, w, h, discs, opts) {
 // 10A: comfortable doubles the floors, compact keeps them; drawn at comfortable except on the density sheet (11A)
 let DENS = 'comfortable';
 const SPF = () => SEED.spacingProposal.densities[DENS].floors;
-function ringGap(PR) { return Math.max(PR.gap, SPF().gap); } // 10A: a loading ring leads its label by the comfortable gap (core: 9)
+function ringGap(PR) { return Math.max(PR.gap, SPF().gap); } // R-63: a loading ring stands 16 from its label; the record's own gap since 17 December 2026
 const SPS = () => SEED.spacingProposal.densities[DENS].small;
 // R-50: the rim of the Text fields and Selects components is 4pt narrower than the nest floor; the text keeps its distance from the well.
 // a text input as the blocks place it: its label, and its shell at the ruled rim (90pt; 98 before R-50)

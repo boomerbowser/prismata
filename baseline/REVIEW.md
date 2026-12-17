@@ -2798,3 +2798,18 @@ verbatim:
 **Task 1 confirmation (2026-12-14):** Meridian confirmed the 10 exported `Overlay / <name> / accessible / Prism / <Mode>` boards and retired MF-1 (`baseline/proposals/overlays-without-blur`, including its companion page `artifact/index.html`) verbatim:
 
 > 1. Yes. 2. Yes
+
+## 2026-12-17 — Ring thickness, and the loading ring's gap (R-63)
+
+Building the feedback components for core found two places where the board and the record's numbers
+disagreed. Both were put to Meridian on core's PR #45 (F-1 and F-2, with F-3 about another pull
+request's generated files). Meridian answered, verbatim:
+
+> F-1A, F-2A, F-3A
+
+- **F-1 A.** A progress ring is 6pt thick, the half ring and the gauge included. The board already
+  drew 6, marked as layout; core's `progress.ringStroke` was 8, from 3.2.2, and follows.
+- **F-2 A.** A loading ring stands 16pt from its label everywhere. This replaces the 9pt gap of R-6
+  and the 25pt slot of R-7: the slot is 32pt. The tracks and their lengths are R-7's, unchanged.
+  The board had drawn 16 since R-46 (10A) doubled the comfortable gaps; the record's own number
+  had stayed at 9.

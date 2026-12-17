@@ -203,7 +203,7 @@ export const prismataTokens = {
   "chart.linkOpacity": "0.45",
   "chart.intensitySteps": "5",
   "chart.gaugeSweep": "270",
-  "progress.ringStroke": "8px",
+  "progress.ringStroke": "6px",
   "progressBar.stillSegment.width": "0.4",
   "progressBar.stillSegment.centre": "0.5",
 } as const;

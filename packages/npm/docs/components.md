@@ -334,7 +334,7 @@ leaves a button lifted.
 
 A loading button holds a ring in a slot before its label. Put
 `<span class="pr-loading-ring" aria-hidden="true"></span>` first in the button; while
-`aria-busy="true"` the slot opens to 25px (the 16px ring and its 9px gap) and the button
+`aria-busy="true"` the slot opens to 32px (the 16px ring and its 16px gap) and the button
 widens around its own centre. A glyph and a label after the ring stay on one row, so wrap
 a bare text label in a span. An icon-only button, marked `.icon-only`, has no slot: the
 ring replaces the glyph in the centre (R-50). On `.primary` and `.secondary` the ring takes

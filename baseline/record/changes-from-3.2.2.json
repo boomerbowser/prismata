@@ -34,6 +34,7 @@
     { "path": "control.states.loading.transitions.*", "ruling": "R-7", "why": "Each loading track keeps its confirmed milliseconds (293, 213, 120 and 160ms), so entering and leaving loading stay 340 and 380ms when the small tokens double." },
     { "path": "floors.*", "ruling": "R-41, R-46, R-50", "why": "The spacing floors per density (comfortable doubles R-41, compact keeps it, small controls the smaller values) and the 12pt and 4pt field rim, as data." },
     { "path": "atmosphere.*", "ruling": "R-52, R-54", "why": "Colour atmosphere below 100: backdrop alpha x t, light and shade chroma x max(t, 0.5), fixed roles unchanged, as data." },
-    { "path": "default.atmosphere", "ruling": "R-52", "why": "The atmosphere scale runs 15 to 100, default 100 (3A); 3.x ran 15 to 90, default 90, a level x 0.9." }
+    { "path": "default.atmosphere", "ruling": "R-52", "why": "The atmosphere scale runs 15 to 100, default 100 (3A); 3.x ran 15 to 90, default 90, a level x 0.9." },
+    { "path": "component.progress.ringStroke", "ruling": "R-63", "why": "Progress rings, the half ring and the gauge are 6 thick, as the board draws them; 3.2.2 had 8." }
   ]
 }
