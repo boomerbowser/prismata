@@ -668,5 +668,7 @@ test('navigation: the entry wears the button shell on hover and the dipped shell
   assert.ok(rules.some((r) => r.selector.trim() === '.pr-nav-item:is([aria-current]:not([aria-current=false]))::before' && r.body.includes('inset-inline-end:16px')), 'the dot 16px from the end');
   assert.ok(rules.some((r) => r.selector.includes('.pr-nav-item[data-prismata-state=focus]') && r.body.includes('box-shadow:var(--pr-focus-ring)') && r.body.includes('outline-offset:var(--pr-focus-core-offset,3px)')), 'focus: the focus ring and its core line');
   assert.ok(is('.pr-nav-item svg', 'width:18px'), 'an 18px glyph');
+  assert.ok(rules.some((r) => r.selector.startsWith('.pr-dock :is(button:is([aria-pressed=true]') && r.body.includes('var(--pr-selected-tint)') && r.body.includes('box-shadow:var(--pr-shadow-dipped)') && r.body.includes('color:var(--pr-on-primary-soft)')), 'the dock\'s selected destination dips under the tint');
+  assert.ok(rules.some((r) => r.selector.trim() === '.pr-nav-item.stacked' && r.body.includes('border-radius:18px')), 'a stacked entry is a rounded rectangle (the narrow rail)');
   assert.ok(rules.some((r) => r.selector.includes('a:not([class*=pr-]):focus-visible') && r.body.includes('outline-offset:7px') && r.body.includes('border-radius:4px')), 'a link\'s focus ring 9px out (the anchor)');
 });

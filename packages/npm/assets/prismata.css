@@ -2459,6 +2459,19 @@ span.pr-status>span {
     content: none;
     display: none;
 }
+/* The dock's destinations as the baseline draws them (05 Navigation, the dock; R-64): the
+   selected one dips into the Stone backing under the selected tint, its label in
+   on-primary-soft; hover raises the convex face. These replace the primary pill. */
+.pr-dock :is(button:is([aria-pressed=true],[aria-selected=true]), [role=tab][aria-selected=true], a[aria-current]:not([aria-current=false]), label:has(input[type=radio]:checked)) {
+    background: linear-gradient(var(--pr-selected-tint), var(--pr-selected-tint));
+    color: var(--pr-on-primary-soft);
+    box-shadow: var(--pr-shadow-dipped);
+    font-weight: 800;
+}
+.pr-dock :is(button:not([aria-pressed=true],[aria-selected=true]), [role=tab]:not([aria-selected=true]), a:not([aria-current]:not([aria-current=false])), label:has(input[type=radio]:not(:checked))):is(:hover,[data-prismata-state=convex]) {
+    background: var(--pr-button-hover-convex);
+    box-shadow: var(--pr-button-hover-face-shadow);
+}
 /* A link's focus as the baseline draws it (05 Navigation, the anchor): the core line 9px out from
    the text, its corners 13px, so the ring clears the underline. Core's own classed links keep
    theirs. */
@@ -2521,6 +2534,8 @@ a:not([class*=pr-])[data-prismata-state=focus] {
     pointer-events: none;
 }
 .pr-nav-item.stacked {
+    /* a rounded rectangle, not a pill, as the narrow rail draws it (05 Navigation: 18px, its tint 14px) */
+    border-radius: 18px;
     flex-direction: column;
     justify-content: center;
     gap: 4px;
@@ -2533,6 +2548,9 @@ a:not([class*=pr-])[data-prismata-state=focus] {
 .pr-nav-item svg {
     width: 18px;
     height: 18px;
+}
+.pr-nav-item.stacked:is([aria-current]:not([aria-current=false]),[aria-selected=true],[aria-pressed=true])::after {
+    border-radius: 14px;
 }
 /* Stacked, the inline start is beside the icon, so the dot sits above it instead,
    centred in the entry's own block-start padding. */
