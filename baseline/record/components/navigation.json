@@ -1137,7 +1137,7 @@
    "states": {
     "expanded": {
      "parts": {
-      "Parent row": {
+      "Open": {
        "family": "dipped"
       }
      }
@@ -1146,6 +1146,13 @@
      "parts": {
       "First child": {
        "family": "focus"
+      }
+     }
+    },
+    "disabled": {
+     "parts": {
+      "First child": {
+       "family": "quiet"
       }
      }
     },
