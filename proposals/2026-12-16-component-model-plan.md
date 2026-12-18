@@ -261,3 +261,27 @@ Meridian, after asking why the documents kept being redrawn. What it settles for
   question for Meridian. Questions are for the baseline itself: where it is silent, or where
   Meridian may want to change it.
 
+
+## Answer, 18 December 2026 (the calls on PRs #45 and #46)
+
+> All recommended, please proceed
+
+Meridian, answering the batch of 18 December, which put eight calls from #45 and #46 to them with
+a recommendation each. Each takes its recommended option:
+1. A: core keeps the six recipe names `.pr-symbol-well`, `.pr-progress-ring` (with `.half`),
+   `.pr-loader`, `.pr-meter`, `.pr-unread-mark` and `.pr-target-highlight` (#45);
+2. A: one role, `status`, in every platform register, for live messages and for anything that
+   reports a value (#45);
+3. A: each signal glyph is a part of its own, so a wrong glyph fails the check (#45);
+4. A: core takes the baseline's check, cross and search glyphs, drawn 2pt thick at every size,
+   in #45, and the site uses core's (#45);
+5. A: `patterns.json` keeps `page` as a second stand-in (#46);
+6. A: the catalogue lists Resin for the navigation entry, with the reason its resting rule paints
+   none (#46);
+7. A: the site's one-element rule (`DRAWN_AS`) keeps its element, attributes and states (#46);
+8. A: the site's states panel keeps `data-component` (#46).
+
+The same batch listed five changes that only follow the drawing, for Meridian to correct if one
+was misread: the banner framed in Frost, the two baseline notes the model reads, the dialog's
+flat decision surface and the 16pt Haze inset, the loading ring's quarter turn, and the menus'
+triggers in a row. They stand.
