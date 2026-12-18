@@ -1807,6 +1807,28 @@ check('the icon gallery addresses its files relative to the package', () => {
   assert.ok(!/['"`]\.\.\/assets\/icons\.svg/.test(script), 'icons.js addresses the sprite relative to the page');
 });
 
+/* Call 4A (18 December 2026): the sprite's check, close and search are the
+   baseline's glyphs (build.js GLYPH), 2px at every size, so their strokes do not
+   scale with the icon; and each is in the manifest as an original. */
+check('the check, close and search symbols are the baseline\'s, 2px at every size', () => {
+  const sprite = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/icons.svg'), 'utf8');
+  const want = {
+    check: 'M5.74 12.94l3.4 3.4M11.07 15.92l6.18-7.36',
+    close: 'M7.76 7.76l8.48 8.48M16.24 7.76l-8.48 8.48',
+    search: 'M15.84 9.84a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM14.96 15.5l3.68 3.68',
+  };
+  const manifest = require('../packages/npm/assets/icons/manifest.json');
+  for (const [id, d] of Object.entries(want)) {
+    const sym = new RegExp(`<symbol id="${id}"[^>]*>(.*?)</symbol>`).exec(sprite);
+    assert.ok(sym, `the sprite has no ${id}`);
+    assert.ok(sym[1].includes(`d="${d}"`), `${id} is not the baseline's glyph`);
+    assert.ok(/stroke-width="2"/.test(sym[1]) && /vector-effect="non-scaling-stroke"/.test(sym[1]), `${id}'s stroke scales with the icon`);
+    const entries = manifest.icons.filter((e) => e.id === id);
+    assert.deepEqual(entries.map((e) => e.source), ['prismata'], `${id} is not one original in the manifest`);
+  }
+  assert.ok(!fs.existsSync(path.join(__dirname, '../packages/npm/assets/icons/search.svg')), 'a sourced search file still competes with the sprite');
+});
+
 /* Task 14 (P-34 A): new code names say `overlay`, keeping `mirage*` working as
    deprecated aliases with identical resolved recipes, tokens, presets, and
    shader sources. */
