@@ -1354,7 +1354,7 @@
    "id": "navigation-menu",
    "role": "navigation",
    "layout": {
-    "direction": "column"
+    "direction": "row"
    },
    "parts": [
     {
@@ -1579,7 +1579,7 @@
    "id": "menubar",
    "role": "navigation",
    "layout": {
-    "direction": "column"
+    "direction": "row"
    },
    "parts": [
     {
@@ -1760,7 +1760,7 @@
    "states": {
     "focus-visible": {
      "parts": {
-      "Submenu": {
+      "Row 1": {
        "family": "focus"
       }
      }

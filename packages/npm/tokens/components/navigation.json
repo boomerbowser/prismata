@@ -1679,7 +1679,7 @@
    "category": "navigation",
    "role": "navigation",
    "layout": {
-    "direction": "column"
+    "direction": "row"
    },
    "parts": [
     {
@@ -1945,7 +1945,7 @@
    "category": "navigation",
    "role": "navigation",
    "layout": {
-    "direction": "column"
+    "direction": "row"
    },
    "parts": [
     {
@@ -2155,7 +2155,7 @@
     "focus-visible": {
      "family": "focus",
      "parts": {
-      "Submenu": {
+      "Row 1": {
        "family": "focus"
       }
      }
