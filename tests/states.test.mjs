@@ -658,3 +658,15 @@ test('feedback: the recipes the component model draws a status with (5A)', () =>
   assert.ok(flat.includes('@media(prefers-reduced-motion:reduce){.pr-loader,.pr-progress-ring[role=progressbar]:not([aria-valuenow])::before{animation:none}}'), 'the media query stills them');
   assert.ok(flat.includes('.pr-progress-ring::before{forced-color-adjust:none;'), 'forced colours keeps the arc');
 });
+
+test('navigation: the entry wears the button shell on hover and the dipped shell when current (05 Navigation)', () => {
+  const rules = cssRules(COMPONENT), is = (sel, ...needles) => rules.some((r) => r.selector.trim() === sel && needles.every((n) => r.body.includes(n)));
+  assert.ok(is(':is(button, a, [role=link], .pr-nav-item).pr-nav-item', 'color:var(--pr-text)', 'font-size:16px', 'font-weight:600', 'gap:20px'), 'at rest: text ink, 16px at 600');
+  assert.ok(rules.some((r) => r.selector.includes('.pr-nav-item:is(:hover,[data-prismata-state=convex])') && r.body.includes('box-shadow:var(--pr-button-hover-shadow)') && r.body.includes('var(--pr-button-hover-convex)')), 'hover: the button shell, convex');
+  assert.ok(rules.some((r) => r.selector.startsWith('.pr-nav-item:is([aria-current]') && r.body.includes('box-shadow:var(--pr-shadow-dipped)') && r.body.includes('color:var(--pr-on-primary-soft)')), 'current: dipped, on-primary-soft');
+  assert.ok(rules.some((r) => r.selector.endsWith('::after') && r.selector.startsWith('.pr-nav-item:is([aria-current]') && r.body.includes('inset:3px') && r.body.includes('border-radius:18px') && r.body.includes('var(--pr-selected-tint)')), 'the tint 4px inside, radius 18');
+  assert.ok(rules.some((r) => r.selector.trim() === '.pr-nav-item:is([aria-current]:not([aria-current=false]))::before' && r.body.includes('inset-inline-end:16px')), 'the dot 16px from the end');
+  assert.ok(rules.some((r) => r.selector.includes('.pr-nav-item[data-prismata-state=focus]') && r.body.includes('box-shadow:var(--pr-focus-ring)') && r.body.includes('outline-offset:var(--pr-focus-core-offset,3px)')), 'focus: the focus ring and its core line');
+  assert.ok(is('.pr-nav-item svg', 'width:18px'), 'an 18px glyph');
+  assert.ok(rules.some((r) => r.selector.includes('a:not([class*=pr-]):focus-visible') && r.body.includes('outline-offset:7px') && r.body.includes('border-radius:4px')), 'a link\'s focus ring 9px out (the anchor)');
+});

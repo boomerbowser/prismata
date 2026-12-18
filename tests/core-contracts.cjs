@@ -1193,7 +1193,8 @@ check('a navigation entry is selected by label weight and never by a mark', () =
   assert.match(current, /font-weight:\s*800/);
   assert.ok(!/content:/.test(current), 'the current entry draws something');
   const rest = block(':is(button, a, [role=link], .pr-nav-item).pr-nav-item');
-  assert.match(rest, /font-weight:\s*650/);
+  /* 600 at rest, as the baseline draws the nav link (05 Navigation; R-64 over D-22's 650) */
+  assert.match(rest, /font-weight:\s*600/);
   assert.match(rest, /background:\s*transparent/, 'an entry is furniture, not a Resin capsule');
   assert.match(rest, /backdrop-filter:\s*none/);
 });
@@ -1201,8 +1202,9 @@ check('a navigation entry is selected by label weight and never by a mark', () =
 /* D-22: current location is a dot and selection is weight; they are two
    indicators. The dot is keyed on aria-current alone, because a selected or
    pressed entry is selection and must not gain it. It is flat (no shadow, no
-   blur, no material), and it sits inside the entry's own inline-start padding
-   so the label never moves. */
+   blur, no material), and it sits inside the entry's own padding so the label
+   never moves: at the inline end, 16px in, as the baseline draws it (05
+   Navigation; R-64 over D-22's inline start). */
 check('a navigation entry marks its current location with a flat dot inside its padding', () => {
   const selector = '.pr-nav-item:is([aria-current]:not([aria-current=false]))::before';
   const dot = block(selector);
@@ -1210,12 +1212,12 @@ check('a navigation entry marks its current location with a flat dot inside its 
   assert.match(dot, /position:\s*absolute/, 'a dot in the flow would move the label');
   assert.match(dot, /background:\s*var\(--pr-primary\)/);
   assert.ok(!/box-shadow|backdrop-filter|filter:/.test(dot), 'the dot carries material or elevation');
-  const start = Number(/inset-inline-start:\s*(\d+)px/.exec(dot)?.[1]);
+  const start = Number(/inset-inline-end:\s*(\d+)px/.exec(dot)?.[1]);
   const size = Number(/width:\s*(\d+)px/.exec(dot)?.[1]);
   const rest = block(':is(button, a, [role=link], .pr-nav-item).pr-nav-item');
   /* The inline padding is a floor clamp since Stage 5 (S-1): its least value is the first. */
   const padding = Number(/padding:\s*\d+px\s+(?:max\(\s*)?(\d+)px/.exec(rest)?.[1]);
-  assert.ok(start + size < padding, `the dot ends at ${start + size}px and the label starts at ${padding}px`);
+  assert.ok(start + size < padding, `the dot ends ${start + size}px from the end and the label ends ${padding}px from it`);
   for (const selection of ['[aria-selected', '[aria-pressed']) {
     assert.ok(!selector.includes(selection), `the dot is keyed on ${selection}, which is selection`);
   }

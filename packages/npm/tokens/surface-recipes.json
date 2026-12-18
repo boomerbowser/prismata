@@ -7257,18 +7257,18 @@
       "rim": "1px solid transparent",
       "shadow": "none",
       "radius": "999px",
-      "padding": "10px max(14px, var(--pr-floor-text-edge, 24px))",
+      "padding": "10px max(24px, var(--pr-floor-text-edge, 24px)) 10px 20px",
       "haze": null,
       "feather": null,
       "extras": {
         "align-items": "center",
         "backdrop-filter": "none",
-        "color": "var(--pr-muted)",
+        "color": "var(--pr-text)",
         "display": "inline-flex",
         "filter": "none",
-        "font-size": "14px",
-        "font-weight": "650",
-        "gap": "10px",
+        "font-size": "16px",
+        "font-weight": "600",
+        "gap": "20px",
         "justify-content": "flex-start",
         "line-height": "1.35",
         "min-height": "44px",
@@ -7314,7 +7314,7 @@
       "missing": [],
       "tokens": [
         "--pr-floor-text-edge",
-        "--pr-muted"
+        "--pr-text"
       ]
     },
     {
