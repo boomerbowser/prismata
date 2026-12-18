@@ -49,9 +49,9 @@ Every component is made of one or more of these surfaces. Its Surface row names 
 | <a id="surface-status"></a>**Status badge** `status` | Resin + Haze | <code>.pr-status</code> | 1 | The semantic ink and surface pair behind a symbol, with words beside it. Status colours are independent of the palette and are never redefined by it. |
 | <a id="surface-bubble"></a>**Authored bubble** `bubble` | Haze | <code>.pr-bubble</code> | 1 | A Haze message surface with a directional tight corner. `.own` uses the palette's own-content pair. |
 | <a id="surface-table"></a>**Table** `table` | Resin + Haze | <code>.pr-table-scroll</code> | 5 | A Resin shell with an inset Haze fill holding the table, with the primary-soft header and the Resin scrollbar. Rows are read on the Haze; sort and selection are announced, and selection is label weight. |
-| <a id="surface-dock"></a>**Dock** `dock` | Resin + Haze + Stone | <code>.pr-dock</code> | 8 | A Resin plane with a Haze perimeter, holding labelled controls on one Stone label backing (`.pr-dock-inner`), so every label reads on the same protected ground: a dock of destinations, and the strips that group controls the same way (tab strips, segmented controls, toolbars, command and action bars). The controls inside are transparent; the current or selected one takes weight 800 and the primary fill, whether it is a dock's destination, a tab or a segment. The controls may be buttons, tabs (`[role=tab]`, selected by `aria-selected`), radio labels (selected by `:checked`) or links (current by `aria-current`); only buttons were reached before 2.3.0. |
+| <a id="surface-dock"></a>**Dock** `dock` | Resin + Haze + Stone | <code>.pr-dock</code> | 8 | A Resin plane with a Haze perimeter, holding labelled controls on one Stone label backing (`.pr-dock-inner`), so every label reads on the same protected ground: a dock of destinations, and the strips that group controls the same way (tab strips, segmented controls, toolbars, command and action bars). The controls inside are transparent; the current or selected one takes weight 800 and dips under the selected tint (05 Navigation), whether it is a dock's destination, a tab or a segment. The controls may be buttons, tabs (`[role=tab]`, selected by `aria-selected`), radio labels (selected by `:checked`) or links (current by `aria-current`); only buttons were reached before 2.3.0. |
 | <a id="surface-group"></a>**Group** `group` | Resin + Haze | <code>.pr-group</code> | 2 | A Resin plane whose controls touch: button groups and split buttons. The silhouette is one pill, the interior corners square off against their neighbours, and a hairline in `--pr-edge` separates them. The children keep their fill and give up their own elevation and diffusion, because the plane is the group's. `.vertical` stacks them. Not a dock: a dock spaces its controls apart on its Haze fill. |
-| <a id="surface-nav-item"></a>**Navigation entry** `nav-item` | None | <code>.pr-nav-item</code> | 2 | An entry in side navigation, a rail or a tree of destinations. It has no material of its own, sits on the panel beneath it, and carries selection by label weight alone. Pill hit area, 44px target. `.stacked` puts the icon above the label for a rail. Adopted from the documentation site's side menu, which docs/components.md names as the reference implementation of selection. |
+| <a id="surface-nav-item"></a>**Navigation entry** `nav-item` | Resin | <code>.pr-nav-item</code> | 2 | An entry in side navigation, a rail or a tree of destinations. At rest it has no material of its own and sits on the panel beneath it. Hover raises the button's Resin shell with its convex face, and the selected or current entry dips that shell under the selected tint at weight 800, as the baseline draws the nav link (05 Navigation). Pill hit area, 44px target. `.stacked` puts the icon above the label for a rail, in an 18px rounded rectangle. |
 | <a id="surface-bare"></a>**Bare control** `bare` | None | <code>.pr-bare</code> | 0 | A control that must not wear the Resin coat because it sits inside a surface that already has one: a disclosure chevron, a chip's remove button, a sort header, a stepper's arrows, a dismiss button on a toast. Prismata paints every button by element, so this class subtracts the fill, the shadow, the backdrop filter and both pseudo-layers. The focus ring and the target floor stay. |
 | <a id="surface-drag-handle"></a>**Drag handle** `drag-handle` | None | <code>.pr-drag-handle</code> | 1 | A bare control with a grip glyph and a lift while dragging. Keyboard drag is the product's; the handle only says it can be grabbed and when it has been. |
 | <a id="surface-choice"></a>**Selection control** `choice` | Resin | <code>input:is([type=checkbox],[type=radio])</code> | 5 | Native checkbox, radio, switch and range, styled by element: a Resin box, circle or track with a contained mark, and the marked glass thumb. Semantics stay native. `.pr-choice` is the same box on any element, for a library that keeps the input visually hidden and draws the box itself (2.8.0); `.radio` is the circle, and a switch's track is the box at the track's size with the pill radius. The mark and the selected colour are the component's. `.pr-choice.outline` is the outlined box: the `--pr-outline` boundary, the plain Resin fill and a single inset rim (2.8.0). In opaque mode and under reduced transparency the box, native or not, becomes the surface with no backdrop (2.8.0). |
@@ -297,7 +297,7 @@ Pill-shaped destination with optional icon, label and current-location dot. A gl
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, hover, focus, current, disabled</td></tr>
-<tr><th scope="row">Material</th><td>None of its own: a navigation entry is furniture on the panel beneath it. Selection is label weight alone; hover and the current entry take the surface-alt fill</td></tr>
+<tr><th scope="row">Material</th><td>None of its own at rest: a navigation entry is furniture on the panel beneath it. Hover raises the button's Resin shell; the current entry dips it under the selected tint, at weight 800, with the location dot at its end</td></tr>
 <tr><th scope="row">Surface</th><td><a href="#surface-nav-item">Navigation entry</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Pill; minimum 44px target</td></tr>
 <tr><th scope="row">Semantics</th><td>aria-current="page" for the active destination, never aria-selected</td></tr>
@@ -313,7 +313,7 @@ A vertical Frost panel of nav links, collapsible to icons. A Frost panel holding
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>expanded, collapsed, narrow</td></tr>
-<tr><th scope="row">Material</th><td>Frost panel; its destinations are navigation entries, the current one at weight 800 on the surface-alt fill with the location dot</td></tr>
+<tr><th scope="row">Material</th><td>Frost panel; its destinations are navigation entries, the current one dipped under the selected tint at weight 800 with the location dot</td></tr>
 <tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-nav-item">Navigation entry</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Panel radius = content radius + 6px</td></tr>
 <tr><th scope="row">Semantics</th><td>nav landmark with an accessible name; collapsed items keep accessible names</td></tr>
@@ -329,7 +329,7 @@ One floating Resin plane holding labelled destinations on a shared Stone label g
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, selected, hover, focus</td></tr>
-<tr><th scope="row">Material</th><td>Resin plane, Stone label backing, the primary pill behind the selected destination</td></tr>
+<tr><th scope="row">Material</th><td>Resin plane, Stone label backing; the selected destination dips under the selected tint</td></tr>
 <tr><th scope="row">Surface</th><td><a href="#surface-dock">Dock</a> → <a href="#surface-control">Resin control</a> → <a href="#surface-stone">Stone label backing</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Pill; 52px minimum destination height</td></tr>
 <tr><th scope="row">Semantics</th><td>nav landmark; aria-pressed or aria-current on the destination</td></tr>
@@ -363,7 +363,7 @@ A Resin tab strip with a selected tab and an associated panel. A Resin shell, it
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, hover, focus, selected, disabled</td></tr>
-<tr><th scope="row">Material</th><td>Resin strip, the primary pill behind the selected tab</td></tr>
+<tr><th scope="row">Material</th><td>Resin strip; the selected tab dips under the selected tint</td></tr>
 <tr><th scope="row">Surface</th><td><a href="#surface-dock">Dock</a> → <a href="#surface-control">Resin control</a> → <a href="#surface-frost">Frost panel</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Pill tabs inside a pill strip; 44px minimum</td></tr>
 <tr><th scope="row">Semantics</th><td>role=tablist/tab/tabpanel with arrow-key, Home and End navigation and aria-selected</td></tr>
