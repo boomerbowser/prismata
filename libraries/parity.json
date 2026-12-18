@@ -297,7 +297,9 @@
       "name": "Destination dock",
       "category": "navigation",
       "surface": [
-        "dock"
+        "dock",
+        "control",
+        "stone"
       ],
       "motion": [
         "selection-travel"
@@ -333,7 +335,9 @@
       "name": "Tabs",
       "category": "navigation",
       "surface": [
-        "dock"
+        "dock",
+        "control",
+        "frost"
       ],
       "motion": [
         "tab-in",
@@ -352,7 +356,8 @@
       "name": "Pagination",
       "category": "navigation",
       "surface": [
-        "control"
+        "control",
+        "haze"
       ],
       "motion": [
         "selection"
@@ -371,7 +376,8 @@
       "category": "navigation",
       "surface": [
         "control",
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "selection",
@@ -410,7 +416,9 @@
       "surface": [
         "overlay",
         "dialog",
-        "field"
+        "field",
+        "resin",
+        "haze"
       ],
       "motion": [
         "menu-in",
@@ -429,7 +437,8 @@
       "name": "Tree view",
       "category": "navigation",
       "surface": [
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "accordion-in"
@@ -462,7 +471,9 @@
       "name": "Bottom navigation",
       "category": "navigation",
       "surface": [
-        "dock"
+        "dock",
+        "control",
+        "haze"
       ],
       "motion": [
         "selection-travel"
@@ -500,7 +511,8 @@
       "name": "Table of contents",
       "category": "navigation",
       "surface": [
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "selection"
@@ -538,7 +550,8 @@
       "name": "Submenu",
       "category": "navigation",
       "surface": [
-        "frost"
+        "frost",
+        "haze"
       ],
       "motion": [
         "menu-in",
