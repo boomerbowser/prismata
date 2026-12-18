@@ -201,6 +201,17 @@
     "Link",
     "Underline"
    ]
+  },
+  "page": {
+   "about": "The product's view with no control on it: a Plastic ground with a Resin card, its Haze, a title and a line. Where an overlay covers the scene's button, or a page has none. Product content, drawn as a stand-in.",
+   "leaves": [
+    "Clip",
+    "Plastic",
+    "Resin",
+    "Haze",
+    "Scene title",
+    "Scene body"
+   ]
   }
  },
  "glyphs": {
