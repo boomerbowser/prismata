@@ -10,7 +10,7 @@ Start every session with Continuity's `resume_context` for project `prismata`, t
 ## Where it stands
 
 Core models its components category by category, one PR per category, each stacked on the one
-before (CM-3A). Four of the 14 are done:
+before (CM-3A). Five of the 14 are done:
 
 | PR | Branch | Base | Category | State |
 |---|---|---|---|---|
@@ -18,6 +18,7 @@ before (CM-3A). Four of the 14 are done:
 | #43 | `model/overlays` | `model/actions` | the 11 overlays | open, calls approved 17 Dec |
 | #44 | `model/inputs` | `model/overlays` | the 52 inputs, and the alignment pass | open, calls approved 17 Dec |
 | #45 | `model/feedback` | `model/inputs` | the 15 feedback components, and R-63 | open, F-1 to F-3 answered 17 Dec; its eight calls not yet answered |
+| #46 | `model/navigation` | `model/feedback` | the 17 navigation components | open, five calls not yet answered |
 
 Meridian approved the calls of #42 to #44. #45's three questions were answered ("F-1A, F-2A,
 F-3A") and built; its eight calls were not answered and stay open. Approving calls is not
@@ -57,9 +58,11 @@ Meridian, 17 December 2026. In this work:
    Meridian ruled on its own; the component model is read by `baseline/tools/component-model.cjs`,
    and a part's `drawnWithin` records drawing order the anatomy doesn't show (the rich-text label,
    drawn after the shell).
-2. **Category 5, navigation:** 17 components drawn in `05 Navigation, overlays and feedback`.
-   Branch `model/navigation` from `model/feedback` and open the PR against `model/feedback`.
-   Follow "How a category is done" below, alignment pass included.
+2. **Finish #46's dark pass:** read the 13 dark sheets not yet read (`PRISMATA_MODE=dark node
+   tools/alignment-sheet.mjs navigation`). Then decide whether the dock's Haze fill inside its Resin
+   plane goes, since the baseline doesn't draw it and it darkens the plane in dark.
+3. **Category 6:** the next in the catalogue's order. Branch from `model/navigation` and open the PR
+   against it. Follow "How a category is done" below, alignment pass included.
 
 **What #45 taught, for the next category:**
 - Read the alignment sheets in dark too (`PRISMATA_MODE=dark`). The sheets hold movement still.
@@ -94,8 +97,8 @@ glyphs). `inputs.json` is the largest worked example and `actions.json` the simp
 Add the category to `DRAWN` in `baseline/tools/check-model.mjs`, with its board pattern, and run
 `node baseline/tools/check-model.mjs <category>`. It reads the committed documents and changes
 nothing. Some pages split a category over several boards, and the check already handles that.
-Do not touch `build.js`, and do not rebuild (R-64). #42 to #45 did both, and whether those edits
-come back out is waiting on Meridian.
+Do not touch `build.js`, and do not rebuild (R-64). #42 to #45 did both; those edits are out again
+(Meridian, 17 December: "Take them out").
 
 ### 3. Core
 
