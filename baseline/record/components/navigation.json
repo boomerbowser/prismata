@@ -502,6 +502,13 @@
        "family": "focus"
       }
      }
+    },
+    "disabled": {
+     "parts": {
+      "Tab 2": {
+       "family": "quiet"
+      }
+     }
     }
    }
   },
@@ -627,6 +634,13 @@
      "parts": {
       "Page 2": {
        "family": "focus"
+      }
+     }
+    },
+    "disabled": {
+     "parts": {
+      "Previous": {
+       "family": "quiet"
       }
      }
     }
@@ -764,6 +778,28 @@
       "Step 2": {
        "family": "dipped",
        "tint": "selected"
+      }
+     }
+    },
+    "complete": {
+     "parts": {
+      "Step 2": {
+       "family": "raised"
+      }
+     }
+    },
+    "error": {
+     "parts": {
+      "Step 2": {
+       "family": "signal",
+       "signal": "danger"
+      }
+     }
+    },
+    "disabled": {
+     "parts": {
+      "Step 2": {
+       "family": "quiet"
       }
      }
     }
