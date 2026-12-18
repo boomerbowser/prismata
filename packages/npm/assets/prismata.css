@@ -2437,15 +2437,16 @@ span.pr-status>span {
     display: inline-flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 10px;
+    gap: 20px;
     min-height: 44px;
-    padding: 10px max(14px, var(--pr-floor-text-edge, 24px));
+    padding: 10px max(24px, var(--pr-floor-text-edge, 24px)) 10px 20px;
     border: 1px solid transparent;
     border-radius: 999px;
     background: transparent;
-    color: var(--pr-muted);
-    font-size: 14px;
-    font-weight: 650;
+    box-shadow: none;
+    color: var(--pr-text);
+    font-size: 16px;
+    font-weight: 600;
     line-height: 1.35;
     text-align: start;
     text-decoration: none;
@@ -2458,27 +2459,60 @@ span.pr-status>span {
     content: none;
     display: none;
 }
-.pr-nav-item:not(:focus-visible) {
-    box-shadow: none;
+/* A link's focus as the baseline draws it (05 Navigation, the anchor): the core line 9px out from
+   the text, its corners 13px, so the ring clears the underline. Core's own classed links keep
+   theirs. */
+:where(:root:not([data-prismata-modality=pointer])) a:not([class*=pr-]):focus-visible,
+a:not([class*=pr-])[data-prismata-state=focus] {
+    outline: var(--pr-focus-core-width, 2px) solid var(--pr-focus-core, var(--pr-primary));
+    outline-offset: 7px;
+    border-radius: 4px;
+    box-shadow: var(--pr-focus-ring);
 }
-.pr-nav-item:hover:not([aria-disabled=true]) {
-    background: var(--pr-surface-alt);
+/* The entry's states as the baseline draws them (05 Navigation, the nav link; R-64): hover is
+   the button's own Resin shell with its convex face; the current entry is that shell dipped,
+   the selected tint 4px inside it and the label in on-primary-soft at 800; focus is the focus
+   ring around the pill. A state the page holds still (data-prismata-state) draws the same. */
+.pr-nav-item:is(:hover,[data-prismata-state=convex]):not([aria-disabled=true],[aria-current]:not([aria-current=false]),[aria-selected=true],[aria-pressed=true]) {
+    background: var(--pr-button-hover-convex), var(--pr-resin-fill);
+    border-color: var(--pr-rim);
+    box-shadow: var(--pr-button-hover-shadow);
     color: var(--pr-text);
     filter: none;
 }
 .pr-nav-item:is([aria-current]:not([aria-current=false]),[aria-selected=true],[aria-pressed=true]) {
-    background: var(--pr-surface-alt);
-    color: var(--pr-text);
+    isolation: isolate;
+    background: var(--pr-resin-fill);
+    border-color: var(--pr-rim);
+    box-shadow: var(--pr-shadow-dipped);
+    color: var(--pr-on-primary-soft);
     font-weight: 800;
 }
+.pr-nav-item:is([aria-current]:not([aria-current=false]),[aria-selected=true],[aria-pressed=true])::after {
+    content: '';
+    display: block;
+    position: absolute;
+    inset: 3px;
+    z-index: -1;
+    border-radius: 18px;
+    background: var(--pr-selected-tint);
+    pointer-events: none;
+}
+:where(:root:not([data-prismata-modality=pointer])) .pr-nav-item:focus-visible,
+.pr-nav-item[data-prismata-state=focus] {
+    outline: var(--pr-focus-core-width, 2px) solid var(--pr-focus-core, var(--pr-primary));
+    outline-offset: var(--pr-focus-core-offset, 3px);
+    box-shadow: var(--pr-focus-ring);
+}
 /* The location dot. 6px is twice `component.indicator.lineWidth`, so a dot and a
-   marking line read as one weight of mark. */
+   marking line read as one weight of mark. The baseline draws it 16px from the entry's end
+   (05 Navigation), which replaces the inline start of D-22. */
 .pr-nav-item:is([aria-current]:not([aria-current=false]))::before {
     content: '';
     display: block;
     position: absolute;
     inset-block-start: 50%;
-    inset-inline-start: 4px;
+    inset-inline-end: 16px;
     width: 6px;
     height: 6px;
     border-radius: 50%;
@@ -2495,9 +2529,10 @@ span.pr-status>span {
     font-size: 12px;
     line-height: 1.25;
 }
+/* the baseline's entry glyph is 18px (05 Navigation: a 10.8px square in its 18px box) */
 .pr-nav-item svg {
-    width: 24px;
-    height: 24px;
+    width: 18px;
+    height: 18px;
 }
 /* Stacked, the inline start is beside the icon, so the dot sits above it instead,
    centred in the entry's own block-start padding. */
