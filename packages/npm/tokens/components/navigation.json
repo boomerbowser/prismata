@@ -1398,7 +1398,7 @@
     "expanded": {
      "family": "dipped",
      "parts": {
-      "Parent row": {
+      "Open": {
        "family": "dipped"
       }
      }
@@ -1415,7 +1415,12 @@
      }
     },
     "disabled": {
-     "family": "quiet"
+     "family": "quiet",
+     "parts": {
+      "First child": {
+       "family": "quiet"
+      }
+     }
     },
     "loading": {
      "family": "held",
