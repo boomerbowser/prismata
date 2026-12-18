@@ -879,7 +879,7 @@
         {
           "id": "stepper",
           "name": "Stepper",
-          "anatomy": "Two steps, a first connector, a step: a Resin shell, a number and a step label and a second connector. Current takes the selected tint.",
+          "anatomy": "Two steps, a first connector, a step: a Resin shell, a number and a step label and a second connector. Current takes the selected tint. Error marks step 2 with the danger pair.",
           "states": [
             "upcoming",
             "current",

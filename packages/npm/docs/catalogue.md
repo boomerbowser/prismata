@@ -391,7 +391,7 @@ Page controls with previous and next, numbered pills and an ellipsis for elided 
 
 ### Stepper
 
-Ordered steps with a connector, each showing its own completion state. Two steps, a first connector, a step: a Resin shell, a number and a step label and a second connector. Current takes the selected tint.
+Ordered steps with a connector, each showing its own completion state. Two steps, a first connector, a step: a Resin shell, a number and a step label and a second connector. Current takes the selected tint. Error marks step 2 with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>upcoming, current, complete, error, disabled</td></tr>

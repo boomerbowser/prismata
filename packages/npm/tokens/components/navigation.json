@@ -642,7 +642,12 @@
      }
     },
     "disabled": {
-     "family": "quiet"
+     "family": "quiet",
+     "parts": {
+      "Tab 2": {
+       "family": "quiet"
+      }
+     }
     }
    },
    "motion": [
@@ -777,7 +782,12 @@
      }
     },
     "disabled": {
-     "family": "quiet"
+     "family": "quiet",
+     "parts": {
+      "Previous": {
+       "family": "quiet"
+      }
+     }
     },
     "hover": {
      "family": "convex",
@@ -951,13 +961,29 @@
      }
     },
     "complete": {
-     "family": "raised"
+     "family": "raised",
+     "parts": {
+      "Step 2": {
+       "family": "raised"
+      }
+     }
     },
     "error": {
-     "family": "signal"
+     "family": "signal",
+     "parts": {
+      "Step 2": {
+       "family": "signal",
+       "signal": "danger"
+      }
+     }
     },
     "disabled": {
-     "family": "quiet"
+     "family": "quiet",
+     "parts": {
+      "Step 2": {
+       "family": "quiet"
+      }
+     }
     }
    },
    "motion": [
