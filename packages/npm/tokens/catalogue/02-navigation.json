@@ -41,7 +41,7 @@
         "current",
         "disabled"
       ],
-      "material": "None of its own: a navigation entry is furniture on the panel beneath it. Selection is label weight alone; hover and the current entry take the surface-alt fill",
+      "material": "None of its own at rest: a navigation entry is furniture on the panel beneath it. Hover raises the button's Resin shell; the current entry dips it under the selected tint, at weight 800, with the location dot at its end",
       "surface": [
         "nav-item"
       ],
@@ -68,7 +68,7 @@
         "collapsed",
         "narrow"
       ],
-      "material": "Frost panel; its destinations are navigation entries, the current one at weight 800 on the surface-alt fill with the location dot",
+      "material": "Frost panel; its destinations are navigation entries, the current one dipped under the selected tint at weight 800 with the location dot",
       "surface": [
         "frost",
         "nav-item"
@@ -100,7 +100,7 @@
         "hover",
         "focus"
       ],
-      "material": "Resin plane, Stone label backing, the primary pill behind the selected destination",
+      "material": "Resin plane, Stone label backing; the selected destination dips under the selected tint",
       "surface": [
         "dock",
         "control",
@@ -160,7 +160,7 @@
         "selected",
         "disabled"
       ],
-      "material": "Resin strip, the primary pill behind the selected tab",
+      "material": "Resin strip; the selected tab dips under the selected tint",
       "surface": [
         "dock",
         "control",

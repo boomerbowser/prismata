@@ -262,7 +262,7 @@
       "also": [
         ".pr-dock-inner"
       ],
-      "use": "A Resin plane with a Haze perimeter, holding labelled controls on one Stone label backing (`.pr-dock-inner`), so every label reads on the same protected ground: a dock of destinations, and the strips that group controls the same way (tab strips, segmented controls, toolbars, command and action bars). The controls inside are transparent; the current or selected one takes weight 800 and the primary fill, whether it is a dock's destination, a tab or a segment. The controls may be buttons, tabs (`[role=tab]`, selected by `aria-selected`), radio labels (selected by `:checked`) or links (current by `aria-current`); only buttons were reached before 2.3.0.",
+      "use": "A Resin plane with a Haze perimeter, holding labelled controls on one Stone label backing (`.pr-dock-inner`), so every label reads on the same protected ground: a dock of destinations, and the strips that group controls the same way (tab strips, segmented controls, toolbars, command and action bars). The controls inside are transparent; the current or selected one takes weight 800 and dips under the selected tint (05 Navigation), whether it is a dock's destination, a tab or a segment. The controls may be buttons, tabs (`[role=tab]`, selected by `aria-selected`), radio labels (selected by `:checked`) or links (current by `aria-current`); only buttons were reached before 2.3.0.",
       "partial": {
         ".pr-dock-inner": "The Stone label backing inside the dock. The dock carries the Resin blur, and Resin never contains Resin, so the inner fill has none."
       }
@@ -283,9 +283,14 @@
     {
       "id": "nav-item",
       "name": "Navigation entry",
-      "materials": [],
+      "materials": [
+        "Resin"
+      ],
+      "partial": {
+        ".pr-nav-item": "At rest an entry has no material of its own; it wears the Resin shell only on hover and when selected or current, as the baseline draws the nav link (05 Navigation)."
+      },
       "class": ".pr-nav-item",
-      "use": "An entry in side navigation, a rail or a tree of destinations. It has no material of its own, sits on the panel beneath it, and carries selection by label weight alone. Pill hit area, 44px target. `.stacked` puts the icon above the label for a rail. Adopted from the documentation site's side menu, which docs/components.md names as the reference implementation of selection."
+      "use": "An entry in side navigation, a rail or a tree of destinations. At rest it has no material of its own and sits on the panel beneath it. Hover raises the button's Resin shell with its convex face, and the selected or current entry dips that shell under the selected tint at weight 800, as the baseline draws the nav link (05 Navigation). Pill hit area, 44px target. `.stacked` puts the icon above the label for a rail, in an 18px rounded rectangle."
     },
     {
       "id": "bare",
@@ -703,7 +708,7 @@
             "current",
             "disabled"
           ],
-          "material": "None of its own: a navigation entry is furniture on the panel beneath it. Selection is label weight alone; hover and the current entry take the surface-alt fill",
+          "material": "None of its own at rest: a navigation entry is furniture on the panel beneath it. Hover raises the button's Resin shell; the current entry dips it under the selected tint, at weight 800, with the location dot at its end",
           "surface": [
             "nav-item"
           ],
@@ -730,7 +735,7 @@
             "collapsed",
             "narrow"
           ],
-          "material": "Frost panel; its destinations are navigation entries, the current one at weight 800 on the surface-alt fill with the location dot",
+          "material": "Frost panel; its destinations are navigation entries, the current one dipped under the selected tint at weight 800 with the location dot",
           "surface": [
             "frost",
             "nav-item"
@@ -762,7 +767,7 @@
             "hover",
             "focus"
           ],
-          "material": "Resin plane, Stone label backing, the primary pill behind the selected destination",
+          "material": "Resin plane, Stone label backing; the selected destination dips under the selected tint",
           "surface": [
             "dock",
             "control",
@@ -822,7 +827,7 @@
             "selected",
             "disabled"
           ],
-          "material": "Resin strip, the primary pill behind the selected tab",
+          "material": "Resin strip; the selected tab dips under the selected tint",
           "surface": [
             "dock",
             "control",

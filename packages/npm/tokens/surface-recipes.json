@@ -7248,7 +7248,9 @@
     {
       "id": "nav-item",
       "name": "Navigation entry",
-      "materials": [],
+      "materials": [
+        "Resin"
+      ],
       "kind": "class",
       "selector": ".pr-nav-item",
       "fill": "transparent",
@@ -7311,7 +7313,11 @@
       },
       "shadowed": [],
       "diagnostics": [],
-      "missing": [],
+      "missing": [
+        "fill",
+        "blur"
+      ],
+      "why": "At rest an entry has no material of its own; it wears the Resin shell only on hover and when selected or current, as the baseline draws the nav link (05 Navigation).",
       "tokens": [
         "--pr-floor-text-edge",
         "--pr-text"

@@ -84,7 +84,7 @@ The catalogue gives every one of its components a **surface**, which is the mate
 
 | Surface | Recipe | What it is |
 |---|---|---|
-| Navigation entry | `.pr-nav-item`, `.stacked` for a rail | Furniture on the panel beneath it: no material of its own, pill hit area, 44px target, selection by label weight (650 to 800), and current location by a 6px primary dot on `aria-current` only. The dot never appears on `aria-selected` or `aria-pressed`, which are selection. The dot is flat (no material, no elevation) and sits in the entry's inline-start padding, so the label does not move. The recipe is lifted from this site's own side menu, which this page names as the reference implementation of selection. The catalogue added the dot (D-22). |
+| Navigation entry | `.pr-nav-item`, `.stacked` for a rail | Furniture on the panel beneath it at rest: no material of its own, pill hit area, 44px target, its label in text ink at 600 beside an 18px glyph. Hover raises the button's own Resin shell with its convex face. The selected or current entry dips that shell under the selected tint, its label at 800 in on-primary-soft. Current location is also a 6px primary dot on `aria-current` only. The dot never appears on `aria-selected` or `aria-pressed`, which are selection. The dot is flat (no material, no elevation) and sits 16px in from the entry's end, inside its padding, so the label does not move. Stacked, the entry is a rounded rectangle (18px). All of this is as the baseline draws the nav link (05 Navigation; R-64, which replaces D-22's inline start and 650). The recipe is lifted from this site's own side menu, which this page names as the reference implementation of selection. The catalogue added the dot (D-22). |
 | Bare control | `.pr-bare` | A control inside a surface that already has a coat: a disclosure chevron, a chip's remove button, a sort header, a stepper's arrows or a dismiss button. Prismata paints every `<button>` by element in five layers; this removes all five and keeps the target and the focus ring. |
 | Drag handle | `.pr-drag-handle` | A bare control with a grip and a lift while `aria-grabbed` or `data-dragging` is set. Pointer capture, the keyboard alternative and drop validation are the product's. |
 | Resin panel | `.pr-resin.panel` | The Resin plane with the content radius instead of the pill, for a floating window or a wide control bar. |
@@ -396,7 +396,7 @@ selection in most systems.
 Selection is expressed with **label weight**, and on a control's material by the dipped
 shell and the selected tint (see [Selected](#selected)):
 
-- the label at weight 800 instead of 650
+- the label at weight 800 instead of its resting weight (600 on a navigation entry, 650 on a control)
 - `aria-current="page"` for navigation, or `aria-selected` / `aria-pressed` as the control
   demands
 
