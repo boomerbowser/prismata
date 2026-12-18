@@ -113,9 +113,9 @@ every component that bends or bulges, not only the button.
 
 ## 6. Growing to contain an indicator
 
-When a control gains an indicator, it makes room: loading adds a 16pt ring and a 9pt gap
-(25pt) **before the label**, and the button stays centred on its own centre. In CSS, give
-the ring a slot whose width animates between `0` and `25px` (for example an inline grid
+When a control gains an indicator, it makes room: loading adds a 16pt ring and a 16pt gap
+(32pt, R-63) **before the label**, and the button stays centred on its own centre. In CSS, give
+the ring a slot whose width animates between `0` and `32px` (for example an inline grid
 column), and never overlay the ring on the label. Neighbouring layout moves with it; that
 is intended.
 

@@ -37,10 +37,10 @@ Each category is one PR into `next` in core (2A). Each one does the following, i
    drawers in `build.js`: each part named as the drawing names its layer, with its surface id,
    level, geometry reference, state changes and `uses`. Shared patterns go in
    `baseline/record/components/patterns.json` (2A).
-2. **The builder draws from it.** Each of the category's drawers reads its parts, names, levels
+2. ~~**The builder draws from it.**~~ *Withdrawn 17 December 2026 (R-64): the boards, the builder and the record that draws them are not touched in this work; see "Direction, 17 December 2026 (the boards are a reference…)" below.* Each of the category's drawers reads its parts, names, levels
    and geometry from the model instead of from its own code. Layout numbers stay in the builder,
    commented as layout.
-3. **Rebuild and compare.** A change to the builder makes all ten documents stale, so all ten are
+3. ~~**Rebuild and compare.**~~ *Withdrawn 17 December 2026 (R-64): the boards, the builder and the record that draws them are not touched in this work; see "Direction, 17 December 2026 (the boards are a reference…)" below.* A change to the builder makes all ten documents stale, so all ten are
    rebuilt (`tools/build-folder.sh`, about 15 minutes going by the stamps of 15 December). Each
    rebuild is compared with its previous build, value for value, object ids aside
    (`tools/compare-builds.mjs`, below). A difference that no ruling explains stops the work and
@@ -226,3 +226,62 @@ Meridian, answering the ten calls listed at the top of PR #44 ("Needs your word"
 - the rich text editor following the baseline on the site, with core's D-40 recipe unchanged;
 - core's six missing icons (minus, eye, eye-off, upload, chevron-right, star) left for a later PR;
 - the state-claim corrections in `actions.json` and `overlays.json` carried in this PR.
+
+## Answer, 17 December 2026 (PR #45's three questions)
+
+> F-1A, F-2A, F-3A
+
+Meridian, answering the three questions at the top of PR #45 ("Needs your word"):
+- F-1 A: progress rings are 6pt thick, the half ring and the gauge included, and core's token
+  follows (it was 8);
+- F-2 A: a loading ring stands 16pt from its label everywhere, so a button's slot is 32pt. The
+  record and core follow, and the timings stay as they are. This replaces the 9pt gap and the
+  25pt slot of R-6 and R-7;
+- F-3 A: #44's two stale generated files are regenerated on `model/inputs`, and that commit is
+  merged up into `model/feedback`.
+
+The eight calls listed on the same PR were not answered. They stay open.
+
+## Direction, 17 December 2026 (the boards are a reference, not part of this work)
+
+> How exactly would your code changes alter the boards? They're fully built Sketch documents that are accessed by you to check the code you're writing for core, but are not themselves the code in core. Especially considering that core is being updated and realigned to strictly support the baseline, there should be no need to touch the boards nor the code that generates them (unless and only unless we need to alter the baseline itself). This is a standard we established much earlier (we had a feeling when you kept giving us open questions about whether certain details and aspects in core should be updated to support the new values in the baseline, when that was not just a prequisite of the realignment in the first place) and should be in the project memory and agent requirements already, please comprehensively audit yourself and your memory to ensure this mistake isn't made again.
+
+Meridian, after asking why the documents kept being redrawn. What it settles for this plan:
+- The ten documents, `build.js` and the record that draws them (`seed.json`,
+  `refinements.json`) are the reference this work checks against. Core work does not edit them
+  and does not rebuild them. They change only when Meridian is changing the baseline itself.
+  This was already the realignment's rule (`proposals/2026-12-13-realignment-plan.md`:
+  "`baseline/record/seed.json`, `build.js` and the ten documents do not change").
+- Steps 2 and 3 of "What every category PR contains" (the builder draws from the model; rebuild
+  and compare) are withdrawn from here on. I proposed them in question 1A of the design, which
+  itself said it "departs from the rule that this work leaves the record and the `.sketch` files
+  alone". The model is still written from the drawings and checked against them
+  (`check-model.mjs` reads the documents; it never writes them).
+- Where core differs from the baseline, core follows the baseline. That is the realignment, not a
+  question for Meridian. Questions are for the baseline itself: where it is silent, or where
+  Meridian may want to change it.
+
+
+## Answer, 18 December 2026 (the calls on PRs #45 and #46)
+
+> All recommended, please proceed
+
+Meridian, answering the batch of 18 December, which put eight calls from #45 and #46 to them with
+a recommendation each. Each takes its recommended option:
+1. A: core keeps the six recipe names `.pr-symbol-well`, `.pr-progress-ring` (with `.half`),
+   `.pr-loader`, `.pr-meter`, `.pr-unread-mark` and `.pr-target-highlight` (#45);
+2. A: one role, `status`, in every platform register, for live messages and for anything that
+   reports a value (#45);
+3. A: each signal glyph is a part of its own, so a wrong glyph fails the check (#45);
+4. A: core takes the baseline's check, cross and search glyphs, drawn 2pt thick at every size,
+   in #45, and the site uses core's (#45);
+5. A: `patterns.json` keeps `page` as a second stand-in (#46);
+6. A: the catalogue lists Resin for the navigation entry, with the reason its resting rule paints
+   none (#46);
+7. A: the site's one-element rule (`DRAWN_AS`) keeps its element, attributes and states (#46);
+8. A: the site's states panel keeps `data-component` (#46).
+
+The same batch listed five changes that only follow the drawing, for Meridian to correct if one
+was misread: the banner framed in Frost, the two baseline notes the model reads, the dialog's
+flat decision surface and the 16pt Haze inset, the loading ring's quarter turn, and the menus'
+triggers in a row. They stand.

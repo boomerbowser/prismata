@@ -1447,7 +1447,7 @@
       "gaugeSweep": 270
     },
     "progress": {
-      "ringStroke": 8
+      "ringStroke": 6
     },
     "progressBar": {
       "stillSegment": {
@@ -1804,7 +1804,7 @@
         "progress": {
           "size": 16,
           "stroke": 2,
-          "gap": 9,
+          "gap": 16,
           "position": "leading",
           "track": {
             "role": "edge"
@@ -1914,7 +1914,7 @@
             ]
           },
           "parts": {
-            "width": "the space for the ring and its gap (25pt) opens or closes; the label slides by half of it, the button stays centred",
+            "width": "the space for the ring and its gap (32pt) opens or closes; the label slides by half of it, the button stays centred",
             "shape": "the dip, the sheen and the offset move between the two states (pressed or default, and loading)",
             "ring": "the ring fades in or out; it turns from the moment the work starts"
           },

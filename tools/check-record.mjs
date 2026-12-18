@@ -72,13 +72,13 @@ function hazeInResin() {
 }
 
 
-/** `[r, g, b, alpha]` of a gradient's stops, and its angle (or null for conic and bare gradients). */
+/** `[r, g, b, alpha]` of a gradient's stops, and its angle (a conic gradient's starting angle; null when it names none). */
 function gradient(css, env) {
   const m = /^(linear|conic)-gradient\((.*)\)$/.exec(css.trim());
   if (!m) throw new Error(`Cannot read the gradient "${css}".`);
   const parts = m[2].split(/,(?![^(]*\))/).map((x) => x.trim());
   let angle = null;
-  if (/^-?[\d.]+deg$/.test(parts[0])) angle = parseFloat(parts.shift());
+  if (/^(from )?-?[\d.]+deg$/.test(parts[0])) angle = parseFloat(parts.shift().replace('from ', ''));
   const stops = parts.map((part) => {
     const g = /^(.*\))\s+([\d.]+)%$/.exec(part);
     if (!g) throw new Error(`Cannot read the gradient stop "${part}".`);
@@ -183,16 +183,17 @@ function checkStates({ record, want, env, mode, palette, compare }) {
   });
   // loading ring (R-6, R-12) and the indeterminate bar's still segment (R-13)
   const P = K.loading.progress;
+  const RING_START = 90; // an arc starts at three o'clock on the board (Sketch's angular gradient); CSS counts from twelve
   const arc = (rgbOf) => P.arc.map(([at, role, a]) => ({ at, colour: rgbaOf(rgbOf(role), a) }));
   compare('loading ring arc', 'decorative to companion', () => {
     const g = gradient(env['--pr-loading-ring-arc-ink'], env);
-    return { value: env['--pr-loading-ring-arc-ink'], same: g.kind === 'conic' && sameStops(g.stops, arc((r) => want.colours[r].rgb)) };
+    return { value: env['--pr-loading-ring-arc-ink'], same: g.kind === 'conic' && g.angle === RING_START && sameStops(g.stops, arc((r) => want.colours[r].rgb)) };
   });
   compare('loading ring track', 'edge', () => ({ value: env['--pr-loading-ring-track-ink'], same: sameColour(colour(env['--pr-loading-ring-track-ink'], env), rgbaOf(want.colours[P.track.role].rgb, want.colours[P.track.role].alpha)) }));
   for (const [variant, ink] of Object.entries(P.inkOn)) {
     compare(`loading ring ${variant} arc`, ink, () => {
       const g = gradient(env[`--pr-loading-ring-${variant}-arc-ink`], env);
-      return { value: env[`--pr-loading-ring-${variant}-arc-ink`], same: g.kind === 'conic' && sameStops(g.stops, arc(() => want.colours[ink].rgb)) };
+      return { value: env[`--pr-loading-ring-${variant}-arc-ink`], same: g.kind === 'conic' && g.angle === RING_START && sameStops(g.stops, arc(() => want.colours[ink].rgb)) };
     });
     compare(`loading ring ${variant} track`, `${ink} at ${P.inkTrackAlpha}`, () => ({
       value: env[`--pr-loading-ring-${variant}-track-ink`],

@@ -1,4 +1,4 @@
-# Handoff: the component model, after PR 3 (17 December 2026)
+# Handoff: the component model, after PR 4 (17 December 2026)
 
 For the next agent picking up Prismata's component model. Read this beside the plan,
 `proposals/2026-12-16-component-model-plan.md`. The plan says what each category PR holds and
@@ -10,16 +10,18 @@ Start every session with Continuity's `resume_context` for project `prismata`, t
 ## Where it stands
 
 Core models its components category by category, one PR per category, each stacked on the one
-before (CM-3A). Three of the 14 are done:
+before (CM-3A). Four of the 14 are done:
 
 | PR | Branch | Base | Category | State |
 |---|---|---|---|---|
 | #42 | `model/actions` | `next` | groundwork and the 9 actions | open, calls approved 16 Dec |
 | #43 | `model/overlays` | `model/actions` | the 11 overlays | open, calls approved 17 Dec |
 | #44 | `model/inputs` | `model/overlays` | the 52 inputs, and the alignment pass | open, calls approved 17 Dec |
+| #45 | `model/feedback` | `model/inputs` | the 15 feedback components, and R-63 | open, F-1 to F-3 answered 17 Dec; its eight calls not yet answered |
 
-Meridian approved each PR's "Needs your word" calls. Approving the calls is not approval to
-merge: none of the three is merged, and only Meridian merges. When #42 merges, retarget #43 to
+Meridian approved the calls of #42 to #44. #45's three questions were answered ("F-1A, F-2A,
+F-3A") and built; its eight calls were not answered and stay open. Approving calls is not
+approval to merge: none of the four is merged, and only Meridian merges. When #42 merges, retarget #43 to
 `next`, and so on down the stack.
 
 Other open PRs, outside this work:
@@ -30,18 +32,45 @@ Other open PRs, outside this work:
 - prismata-react #30, a draft, with failing checks. Stage 7 work, not touched in this stretch.
 
 The design-system site's work is on `build/site-redesign` in prismata-preview
-(`sites/design-system`), last commit 9998c90, pushed. It gets no PR until all 284 components
+(`sites/design-system`), pushed. Read its head with `git log -1`. It gets no PR until all 284 components
 have live specimens (3B).
 
-## Next: category 4, feedback
+## The boards are a reference (R-64, read this first)
 
-Fifteen components drawn in `05 Navigation, overlays and feedback`. Follow the plan's
-"What every category PR contains" in order. Then add the alignment pass, which Meridian asked
-for on 17 December for every family:
+> How exactly would your code changes alter the boards? They're fully built Sketch documents that are accessed by you to check the code you're writing for core, but are not themselves the code in core. Especially considering that core is being updated and realigned to strictly support the baseline, there should be no need to touch the boards nor the code that generates them (unless and only unless we need to alter the baseline itself).
 
-> Once you're done fixing the Text Editor, make sure that every component family you draw for core has an alignment pass (where you double-check the baseline and make sure the components are drawn correctly and not missing features). Add this pass for any component families you have already covered as well
+Meridian, 17 December 2026. In this work:
+- **Never edit** the ten `.sketch` documents, `build.js`, `seed.json` or `refinements.json`'s
+  values, and **never rebuild** the documents. Read them: the committed documents, the v49
+  exports, `check-model.mjs` and the alignment sheets.
+- **Core follows the baseline without asking.** Where core's value differs from what the board
+  draws, change core and name the change in the PR. Where the record's number and the drawing
+  disagree, core follows the drawing. Ask Meridian only about the baseline itself.
+- The only exception is Meridian changing the baseline. Then the baseline's own process applies
+  (its handoff and the meridian-sketch-design skill), not this one.
 
-Branch `model/feedback` from `model/inputs`, and open the PR against `model/inputs`.
+## Next
+
+1. **Waiting on Meridian:** the eight calls on #45. Ask once, in one batch, if they are still open.
+   The builder edits are out of all four PRs (Meridian, 17 December: "Take them out"). Each branch's
+   builder, documents and stamps are those of the CM-1A commit (`1989f84`), the one baseline change
+   Meridian ruled on its own; the component model is read by `baseline/tools/component-model.cjs`,
+   and a part's `drawnWithin` records drawing order the anatomy doesn't show (the rich-text label,
+   drawn after the shell).
+2. **Category 5, navigation:** 17 components drawn in `05 Navigation, overlays and feedback`.
+   Branch `model/navigation` from `model/feedback` and open the PR against `model/feedback`.
+   Follow "How a category is done" below, alignment pass included.
+
+**What #45 taught, for the next category:**
+- Read the alignment sheets in dark too (`PRISMATA_MODE=dark`). The sheets hold movement still.
+- After a change to anything shared (a glyph, the scene, a recipe), remake and read the other
+  families' sheets. #45 found faults in the overlays this way.
+- The site's legacy `controls.css` can hide core: it was hiding the danger rim.
+- A generated file must be committed after the last build. #44 failed CI on two that weren't.
+- Questions F-1 and F-2 on #45 asked whether core should take a value the board draws. They
+  should not have been asked (R-64): core takes it. Two holds Meridian approved on #44 under the
+  old habit stay as approved until they say otherwise: the dipped well's shadow order and core's
+  D-40 editor recipe. Both are realignment work under R-64; name them in the next batch.
 
 ## How a category is done
 
@@ -60,31 +89,15 @@ glyphs). `inputs.json` is the largest worked example and `actions.json` the simp
 - Haze never sits directly on Plastic, and Haze and Stone on Frost need a Resin frame
   (R-9, R-10). The validator catches the first.
 
-### 2. The builder
+### 2. Check the record against the drawings
 
-The category's drawers in `baseline/PrismataBaseline.sketchplugin/Contents/Sketch/build.js`
-take their part names from the model (`PN(id, part)`) and call `checkCell` on Prism boards.
-Add the category to `DRAWN` in `baseline/tools/check-model.mjs`, with its board pattern.
-Some pages split a category over several boards, and the check already handles that.
+Add the category to `DRAWN` in `baseline/tools/check-model.mjs`, with its board pattern, and run
+`node baseline/tools/check-model.mjs <category>`. It reads the committed documents and changes
+nothing. Some pages split a category over several boards, and the check already handles that.
+Do not touch `build.js`, and do not rebuild (R-64). #42 to #45 did both, and whether those edits
+come back out is waiting on Meridian.
 
-### 3. Rebuild and compare, once per PR that changes the builder, `model.js` or the record
-
-```bash
-cd baseline && RUN_DIR=<scratch folder> zsh tools/rebuild-and-compare.sh
-```
-
-It takes about 25 minutes for all ten documents, so run it in the background. It compares each
-rebuild with the committed build value for value and keeps the committed build when they are
-the same. Every difference needs a named reason. Commit `build-stamps.json` after it, because
-stamps go stale whenever the record changes.
-
-Meridian, 17 December, asked why the documents keep being rebuilt. The answer they accepted
-("Yes, as you say") was: rebuild only to test a builder or record change, and look at the
-drawings and compare from the v49 exports, `core/baseline/exports/v49/`. Those match
-today's documents. Don't run sketchtool exports while a rebuild holds Sketch, because they
-fail.
-
-### 4. Core
+### 3. Core
 
 From `core-next`, with `HOME=/tmp`:
 
@@ -102,9 +115,17 @@ Then validate:
 node tools/validate-components.cjs
 ```
 
+`npm test` does not open a browser. After a change to core's CSS, also run the fidelity tests,
+which do (they find Playwright in the folders beside this one):
+
+```bash
+node tests/fidelity/states.mjs
+node tests/fidelity/motion.mjs
+```
+
 Map any new role in all seven `platforms/*.json` registers (2-space indent), marked proposed.
 
-### 5. Specimens on the site
+### 4. Specimens on the site
 
 In `sites/design-system`:
 - `src/model/web-map.mjs` maps roles, native controls (`NATIVE`: which native element draws
@@ -121,7 +142,7 @@ cd core-next/packages/npm && HOME=/tmp npm pack --pack-destination <scratch>
 cd sites/design-system && npm install --no-save <scratch>/prismata-core-*.tgz
 ```
 
-### 6. The alignment pass
+### 5. The alignment pass
 
 Build and serve the site (`npm run build`, then `npm run serve`, which serves `dist/` on port
 4321), then:
@@ -138,8 +159,9 @@ sheet. Look for:
 - corners, padding and widths against the drawing;
 - the state's bend on the right part.
 
-Fix the site, core's CSS (with a test in `tests/states.test.mjs`) or the record, whichever
-is wrong. A gap you can't close goes in the PR as a named difference.
+Fix the site, core's CSS (with a test in `tests/states.test.mjs`) or the component model's own
+file (`record/components/`), whichever is wrong. The drawings and the drawing record are never
+what gets fixed (R-64). A gap you can't close goes in the PR as a named difference.
 
 Then run the site's checks:
 
@@ -158,7 +180,7 @@ node tools/check-overflow.mjs <category>   # 375px by default
 `.venv`. Breakpoints in the site's CSS must be one of its existing values (600, 850, 1150px)
 or `tests/site-contracts.cjs` fails.
 
-### 7. The PR
+### 6. The PR
 
 Stage by explicit path only. Never stage `.impeccable/`, `DESIGN.md`, `PRODUCT.md` or
 `baseline/build-doc.txt`. The body follows #44's layout: what this is, Needs your word,
@@ -170,8 +192,8 @@ Record Meridian's answer verbatim in the plan file and in Continuity before buil
 - Never merge, tag or publish. Open the PR and stop for Meridian.
 - Never `rm`. Move files to `~/.Trash/`. (I broke this once, on an empty scratch folder, and
   reported it on #44.)
-- Don't modify the `.sketch` files except by the builder, and never edit
-  `baseline/record/seed.json` by hand.
+- Don't modify the `.sketch` files, `build.js` or `seed.json`, and don't rebuild (R-64). Core
+  follows the baseline without asking.
 - P-51 to P-54 stay open. Don't assume their answers.
 - Questions go to Meridian in one batch, recommendation first, with a Z "in your own words"
   option.
@@ -181,13 +203,17 @@ Record Meridian's answer verbatim in the plan file and in Continuity before buil
 ## Open findings to carry forward
 
 - **B-7 conformance report:** the dipped well. Sketch draws its inner shade as a crisper line
-  than a CSS inset shadow at the same values. Measure it and put the options to Meridian there.
+  than a CSS inset shadow at the same values. Likely cause, found on #45: Sketch paints the last
+  inner shadow on top and CSS the first, so the light at the well's lower edge is buried.
+  Reversing core's five layers in a test page came close to the board. Core is unchanged.
 - **Core's editor recipe (D-40)** differs from the baseline's rich text drawing. It is unchanged,
   and which wins is Meridian's call.
 - **Core lacks six icons** the inputs draw: minus, eye, eye-off, upload, chevron-right, star.
   The site draws them as path glyphs for now. Adding them is a later PR.
 - **Small differences noted on the inputs, not yet closed:** the button group's segment widths,
-  translucent thumbs, the collapsed range's thumb offsets, the helper's hidden wording, and
-  the resize handle's second stroke.
+  translucent thumbs, the collapsed range's thumb offsets and the helper's hidden wording.
+  From #45: the split button's hover, the light on the action bar's segments, the copy glyph,
+  the fill of a file row in error, and the danger button's dark lift (on the pad in core, under
+  it on the board).
 - **After the 14 categories:** #39 and #40, pin alpha.2, one pre-release PR (CM-4A), the B-7
   report, and the Stage 7 web items.

@@ -18,6 +18,27 @@
    ]
   },
   {
+   "category": "feedback",
+   "file": "feedback.json",
+   "components": [
+    "alert",
+    "toast",
+    "notification",
+    "progress",
+    "ring-progress",
+    "loader",
+    "skeleton",
+    "loading-overlay",
+    "empty-state",
+    "result",
+    "popconfirm",
+    "tour",
+    "semi-circle-progress",
+    "meter-group",
+    "banner"
+   ]
+  },
+  {
    "category": "inputs",
    "file": "inputs.json",
    "components": [
@@ -98,7 +119,6 @@
   "charts",
   "commerce",
   "data-display",
-  "feedback",
   "layout",
   "media",
   "navigation",

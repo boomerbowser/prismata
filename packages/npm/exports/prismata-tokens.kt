@@ -203,7 +203,7 @@ object PrismataToken {
     const val chartLinkOpacity = "0.45"
     const val chartIntensitySteps = "5"
     const val chartGaugeSweep = "270"
-    const val progressRingStroke = "8px"
+    const val progressRingStroke = "6px"
     const val progressBarStillSegmentWidth = "0.4"
     const val progressBarStillSegmentCentre = "0.5"
 }

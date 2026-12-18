@@ -6,7 +6,7 @@
     "linecap": "round",
     "linejoin": "round"
   },
-  "total": 1022,
+  "total": 1023,
   "required": [
     "heading-2",
     "heading-3",
@@ -22,11 +22,11 @@
   ],
   "sources": {
     "prismata": {
-      "count": 13,
+      "count": 15,
       "license": "Original work"
     },
     "lucide": {
-      "count": 1009,
+      "count": 1008,
       "license": "ISC",
       "notice": "packages/npm/licenses/lucide-LICENSE.txt"
     }
@@ -1573,6 +1573,12 @@
       "name": "Clock Plus",
       "source": "lucide",
       "license": "ISC"
+    },
+    {
+      "id": "close",
+      "name": "Close",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "cloud",
@@ -4703,8 +4709,8 @@
     {
       "id": "search",
       "name": "Search",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "search-check",

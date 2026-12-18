@@ -56,6 +56,10 @@
     "range": {
       "semantics": "UISlider, UIAccessibilityTraits.adjustable (SwiftUI Slider, .accessibilityAdjustableAction)",
       "status": "proposed"
+    },
+    "status": {
+      "semantics": "UIAccessibility.post(.announcement) when it arrives; a progress view carries its value (SwiftUI ProgressView, Gauge, AccessibilityNotification.Announcement)",
+      "status": "proposed"
     }
   }
 }
