@@ -6,7 +6,7 @@
     "linecap": "round",
     "linejoin": "round"
   },
-  "total": 1023,
+  "total": 1030,
   "required": [
     "heading-2",
     "heading-3",
@@ -22,11 +22,11 @@
   ],
   "sources": {
     "prismata": {
-      "count": 15,
+      "count": 27,
       "license": "Original work"
     },
     "lucide": {
-      "count": 1008,
+      "count": 1003,
       "license": "ISC",
       "notice": "packages/npm/licenses/lucide-LICENSE.txt"
     }
@@ -615,6 +615,12 @@
       "license": "ISC"
     },
     {
+      "id": "bars",
+      "name": "Bars",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "baseline",
       "name": "Baseline",
       "source": "lucide",
@@ -1013,8 +1019,8 @@
     {
       "id": "calendar",
       "name": "Calendar",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "calendar-arrow-up",
@@ -1301,14 +1307,20 @@
     {
       "id": "chevron-left",
       "name": "Chevron Left",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "chevron-left-square",
       "name": "Chevron Left Square",
       "source": "lucide",
       "license": "ISC"
+    },
+    {
+      "id": "chevron-right",
+      "name": "Chevron Right",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "chevron-right-circle",
@@ -1733,8 +1745,8 @@
     {
       "id": "copy",
       "name": "Copy",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "copy-minus",
@@ -1819,6 +1831,24 @@
       "name": "Crosshair",
       "source": "lucide",
       "license": "ISC"
+    },
+    {
+      "id": "eye",
+      "name": "Eye",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
+      "id": "eye-off",
+      "name": "Eye Off",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
+      "id": "minus",
+      "name": "Minus",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "prismata",
@@ -4289,8 +4319,8 @@
     {
       "id": "plus",
       "name": "Plus",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "plus-square",
@@ -4519,6 +4549,12 @@
       "name": "Ribbon",
       "source": "lucide",
       "license": "ISC"
+    },
+    {
+      "id": "ring",
+      "name": "Ring",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "robot-arm",
@@ -5057,8 +5093,8 @@
     {
       "id": "square",
       "name": "Square",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "square-asterisk",
@@ -5785,6 +5821,12 @@
       "name": "Unplug",
       "source": "lucide",
       "license": "ISC"
+    },
+    {
+      "id": "upload",
+      "name": "Upload",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "upload-cloud",

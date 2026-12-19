@@ -4,9 +4,9 @@ Prismata's icon set is one grid: a 24px view box, 1.8px strokes, round caps and 
 
 Icon files carry no stroke width, cap, join or colour of their own. Those come from the stylesheet, so the contract lives in one place and cannot drift across a thousand files. An icon that carries its own stroke is a defect.
 
-Fifteen symbols are original Prismata work and live in the sprite at `assets/icons.svg`: `prismata`, `layers`, `document`, `directions`, `workspace`, `conversation`, `library`, `check`, `close`, `search`, `attention`, `alert`, `info`, `sparkle` and `chevron`. They are authoritative and are never replaced by a sourced icon of the same name. The remainder are derived from Lucide under the ISC License and vendored into `assets/icons/`; see [asset notices](../reference/ASSET-NOTICES.md).
+Twenty-seven symbols are original Prismata work and live in the sprite at `assets/icons.svg`. Nine were drawn for Prismata's own interface: `prismata`, `layers`, `document`, `directions`, `workspace`, `conversation`, `library`, `attention` and `sparkle`. Eighteen are the baseline's own glyphs: `plus`, `close`, `chevron`, `chevron-right`, `chevron-left`, `check`, `copy`, `alert`, `info`, `minus`, `search`, `eye`, `eye-off`, `calendar`, `upload`, `bars`, `square` and `ring`. They are authoritative and are never replaced by a sourced icon of the same name. The remainder are derived from Lucide under the ISC License and vendored into `assets/icons/`; see [asset notices](../reference/ASSET-NOTICES.md).
 
-`check`, `close` and `search` are the baseline's own glyphs, drawn as its boards draw them on every control that shows one. Their stroke is 2px at every size, so a 14px check is as heavy as a 24px one: each path carries `stroke-width="2"` and `vector-effect="non-scaling-stroke"`, which outrank the stylesheet's 1.8. Lucide's `search` file left the set in 4.0 for this; use the sprite symbol.
+The baseline's glyphs are drawn as its boards draw them, 1.5 times the size of the box they sit in, about its centre (R-65), so a glyph reaches a quarter of its box past it on each side. Core lets an icon's `svg` show it whole and gives it that room as margin, so its inset and its gap to a label are measured from where it is drawn (R-66). `--pr-icon-scale` carries the factor, and the token source carries `component.icon.control` (50pt, for an icon-only control whose glyph would otherwise cross the edge floor) and `component.icon.well` (4pt more for a symbol well or small badge). Their stroke is 2px at every size, so a 14px check is as heavy as a 24px one: each path carries `stroke-width="2"` and `vector-effect="non-scaling-stroke"`, which outrank the stylesheet's 1.8. Lucide's `search`, `plus`, `copy`, `calendar`, `chevron-left` and `square` files left the set in 4.0 for them; use the sprite symbols. A control's own mark, such as a checkbox's check, is not an icon and keeps its size.
 
 ## Using an icon
 
@@ -40,11 +40,11 @@ Icon identifiers are public contract, so an icon leaves the set only in a major 
 
 | Source | Count | Licence |
 |---|---|---|
-| prismata | 15 | Original work |
-| lucide | 1008 | ISC ([notice](../licenses/lucide-LICENSE.txt)) |
-| **Total** | **1023** | |
+| prismata | 27 | Original work |
+| lucide | 1003 | ISC ([notice](../licenses/lucide-LICENSE.txt)) |
+| **Total** | **1030** | |
 
 One grid: `0 0 24 24` view box, 1.8px strokes, round caps and round joins, and `currentColor` so every icon inherits a tested foreground colour.
 
-This site's own interface uses 15 of them, inlined as a sprite in `packages/npm/assets/icons.svg`; the full set is one file per icon under `packages/npm/assets/icons/`.
+This site's own interface uses 27 of them, inlined as a sprite in `packages/npm/assets/icons.svg`; the full set is one file per icon under `packages/npm/assets/icons/`.
 <!-- /generated:icon-counts -->
