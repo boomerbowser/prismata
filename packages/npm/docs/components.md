@@ -139,7 +139,7 @@ Two existing recipes changed in 2.7.0 and evolved in 4.0. `.pr-mirage` and a dia
 
 Use a broad, luminous Resin rim with an 8px inset reading fill and diffuse paired shadows. Avoid thin dark perimeter strokes on ordinary action buttons; native text-entry fields retain a functional boundary and every control retains a visible keyboard focus ring. Standalone actions use generous padding and full pill geometry.
 
-Toolbars, segmented controls and tab groups share one Resin/Haze surface. Their inactive actions have no separate bevel, backdrop filter or raised outline. Only the selected action gains a raised, strongly colored indicator, plus a non-color selection cue. Temporary menus follow the same shared-surface principle. The material motion suite is unchanged by this visual refinement.
+Toolbars and button groups share one Resin surface with a Haze pad inside it. Segmented controls and tab strips are Resin alone, with no pad, as the baseline draws them. Their inactive actions have no separate bevel, backdrop filter or raised outline. The selected action dips under the selected tint, plus a non-color selection cue. Temporary menus follow the same shared-surface principle. The material motion suite is unchanged by this visual refinement.
 
 
 ## Material definition on small and nested surfaces
