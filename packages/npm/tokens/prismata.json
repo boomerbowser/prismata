@@ -1376,7 +1376,9 @@
     "icon": {
       "size": 20,
       "action": 24,
-      "scale": 1.5
+      "scale": 1.5,
+      "control": 50,
+      "well": 4
     },
     "choice": {
       "boxSize": 26,

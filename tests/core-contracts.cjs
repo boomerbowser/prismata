@@ -1844,6 +1844,7 @@ check('the sprite draws the baseline\'s glyphs at R-65\'s size, 2px at every siz
   }
   const css = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
   assert.ok(/svg:has\(> use\[href\*="icons\.svg#"\]\) \{\s*overflow: visible;/.test(css), 'an icon svg clips a glyph that reaches past its box');
+  assert.ok(/overflow: visible;[\s\S]*?margin: calc\(\(var\(--pr-icon-scale, 1\.5\) - 1\) \/ 2 \* 20px\);/.test(css), 'an icon svg gives its glyph no room (R-66)');
 });
 
 /* The baseline lays a Haze pad 8pt inside a button group's plane (04

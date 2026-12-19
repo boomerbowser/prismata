@@ -165,6 +165,8 @@ export const prismataTokens = {
   "icon.size": "20px",
   "icon.action": "24px",
   "icon.scale": "1.5",
+  "icon.control": "50px",
+  "icon.well": "4px",
   "choice.boxSize": "26px",
   "choice.boxRadius": "9px",
   "switch.trackWidth": "44px",

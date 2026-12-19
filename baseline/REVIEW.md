@@ -2846,3 +2846,14 @@ easily and still leaves room inside a 44pt target. At 2x the plus in a 44pt icon
 In the same message Meridian asked for Prismata's own icons, which an earlier agent drew and which
 are largely incomplete, to be updated and expanded as every other part of Prismata has been. That
 work starts in Sketch and comes to Meridian before any plan.
+
+**R-66: R-65 and the spacing floors (18 December 2026).** At 1.5x about the centre, glyphs crossed the
+spacing floors (R-46, 10A) in 40 places across 27 components. Put to Meridian as question 1 on
+core's PR #47 (A: grow the layouts; B: measure the floors to a glyph's box; C: draw each glyph as
+large as the floors allow). Meridian answered, verbatim:
+
+> Keep 1.5x and grow the layouts so the floors hold
+
+**R-66.** The factor stays 1.5, and every floor holds. Where a glyph would cross one, the layout makes room:
+an icon-only control whose glyph would cross the edge floor grows to 50pt, a symbol well or small
+badge grows by 4pt, and a glyph's gap and inset are measured from its new extent.
