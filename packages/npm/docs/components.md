@@ -9,7 +9,7 @@ The package contains working CSS primitives and a bounded interactive reference.
 | Foundation | Opaque canvas and contextual gradients; light/dark | `.pr-plastic`; product chooses composition |
 | Haze content card | 80% fill, 1.95px feathered perimeter, radius, content depth | `.pr-haze`; use semantic article or button according to behavior |
 | Frost panel | Frosted surround, grain, Haze reading wells | `.pr-frost`; app supplies menu/sheet behavior and focus |
-| Resin toolbar | Single floating plane, protected label group, selected destination | `.pr-resin`, `.pr-dock` (a Resin pill, 9px padding, Haze perimeter, 7px when narrow), `.pr-dock-inner`; local preview switches actual scenes; app supplies routing |
+| Resin toolbar | Single floating plane, protected label group, selected destination | `.pr-resin`, `.pr-dock` (a Resin pill, 9px padding, 7px when narrow), `.pr-dock-inner`; local preview switches actual scenes; app supplies routing |
 | Stone label backing | 55% light / 60% dark, 1.95px feather, crisp text | `.pr-stone`; `.pr-dock-inner` shares the recipe |
 | Overlay | Five options in the Mirage family (`glimmer` default, `reverie`, `oasis`, `aura`, `sky`), selectable via `data-prismata-overlay` | `.pr-mirage` and dialog `::backdrop`; standalone paint requires real application modal behavior |
 | Action | Resin shell with the neutral Haze reading fill, optical pressure and light; hover/pressed/focus/disabled | `.pr-button`. Real action and progress/error handling are app-owned |

@@ -245,7 +245,7 @@
       ],
       "material": "Resin plane",
       "surface": [
-        "dock"
+        "group"
       ],
       "geometry": "Pill; floats above content with the floating elevation.",
       "semantics": "role=\"toolbar\"; announces how many items are selected.",

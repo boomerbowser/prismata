@@ -6738,7 +6738,6 @@
       "name": "Dock",
       "materials": [
         "Resin",
-        "Haze",
         "Stone"
       ],
       "kind": "class",
@@ -6750,14 +6749,8 @@
       "shadow": "var(--pr-shadow-float)",
       "radius": "calc(26px + max(9px,var(--pr-floor-nest,16px)) + 1px)",
       "padding": "max(9px,var(--pr-floor-nest,16px))",
-      "haze": {
-        "layer": "::after",
-        "inset": "var(--pr-haze-inset)",
-        "fill": "var(--pr-haze-fill)",
-        "feather": "var(--pr-haze-feather)",
-        "radius": "inherit"
-      },
-      "feather": "var(--pr-haze-feather)",
+      "haze": null,
+      "feather": null,
       "extras": {
         "align-items": "center",
         "display": "flex",
@@ -6767,16 +6760,6 @@
         "position": "relative"
       },
       "layers": {
-        "::after": {
-          "background": "var(--pr-haze-fill)",
-          "border-radius": "inherit",
-          "content": "''",
-          "filter": "blur(var(--pr-haze-feather))",
-          "inset": "var(--pr-haze-inset)",
-          "pointer-events": "none",
-          "position": "absolute",
-          "z-index": "-1"
-        },
         "::before": {
           "-webkit-backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
           "backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
@@ -6821,11 +6804,6 @@
             "box-shadow": "none"
           },
           "layers": {
-            "::after": {
-              "-webkit-backdrop-filter": "none",
-              "backdrop-filter": "none",
-              "display": "none"
-            },
             "::before": {
               "-webkit-backdrop-filter": "none",
               "backdrop-filter": "none",
@@ -6911,7 +6889,9 @@
       },
       "shadowed": [],
       "diagnostics": [],
-      "missing": [],
+      "missing": [
+        "haze"
+      ],
       "also": {
         ".pr-dock-inner": {
           "selector": ".pr-dock-inner",
@@ -7006,15 +6986,13 @@
           "why": "The Stone label backing inside the dock. The dock carries the Resin blur, and Resin never contains Resin, so the inner fill has none."
         }
       },
+      "why": "The Resin plane. Its Stone label backing is `.pr-dock-inner`, 16pt inside it; the plane itself paints no Haze or Stone, as the baseline draws it (05 dock).",
       "tokens": [
         "--pr-atmosphere-base",
         "--pr-atmosphere-image",
         "--pr-canvas",
         "--pr-floor-nest",
         "--pr-glass-brightness",
-        "--pr-haze-feather",
-        "--pr-haze-fill",
-        "--pr-haze-inset",
         "--pr-lite-h",
         "--pr-lite-under",
         "--pr-lite-w",
