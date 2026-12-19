@@ -1829,6 +1829,16 @@ check('the check, close and search symbols are the baseline\'s, 2px at every siz
   assert.ok(!fs.existsSync(path.join(__dirname, '../packages/npm/assets/icons/search.svg')), 'a sourced search file still competes with the sprite');
 });
 
+/* The baseline lays a Haze pad 8pt inside a button group's plane (04
+   button-group, Pad) and none in a strip of choices (04 segmented-control,
+   05 tabs), so core's group drops its pad when it holds tabs or radios. */
+check('a strip of choices is Resin alone, and a button group keeps its Haze pad', () => {
+  const css = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
+  assert.ok(/\.pr-group::before \{[^}]*background: var\(--pr-haze-fill\)/.test(css), 'the button group lost its pad');
+  const strip = /\.pr-group:is\(\[role=tablist\], \[role=radiogroup\], :has\(> :is\(\[role=tab\], \[role=radio\]\)\)\)::before \{\s*display: none;/;
+  assert.ok(strip.test(css), 'a tab strip or segmented control still draws the pad');
+});
+
 /* Task 14 (P-34 A): new code names say `overlay`, keeping `mirage*` working as
    deprecated aliases with identical resolved recipes, tokens, presets, and
    shader sources. */

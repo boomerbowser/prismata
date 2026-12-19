@@ -1383,6 +1383,8 @@
        "name": "Open",
        "kind": "face",
        "drawnAs": "Shell",
+       "surface": "control",
+       "level": "dipped",
        "when": [
         "open"
        ]
@@ -1603,6 +1605,8 @@
        "name": "Open",
        "kind": "face",
        "drawnAs": "Shell",
+       "surface": "control",
+       "level": "dipped",
        "when": [
         "open"
        ]

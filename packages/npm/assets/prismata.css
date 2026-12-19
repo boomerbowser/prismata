@@ -2878,6 +2878,13 @@ input[type=checkbox][role=switch] {
     background: var(--pr-haze-fill);
     filter: blur(var(--pr-haze-feather));
 }
+/* A strip of choices (a segmented control, a tab strip) is Resin alone: the
+   baseline lays the Haze pad 8pt inside a button group's plane, and none in
+   these, where the chosen segment's dip and tint sit on the Resin itself
+   (04 segmented-control, 05 tabs). */
+.pr-group:is([role=tablist], [role=radiogroup], :has(> :is([role=tab], [role=radio])))::before {
+    display: none;
+}
 .pr-group > :is(button, a.pr-button, .pr-button, .pr-control) {
     border-radius: 0;
     box-shadow: none;
