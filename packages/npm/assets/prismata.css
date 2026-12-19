@@ -2861,9 +2861,16 @@ input[type=checkbox][role=switch] {
     backdrop-filter: blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness));
 }
 /* R-65: the baseline draws its glyphs 1.5 times the size of the box they sit in, about its
-   centre, so a sprite icon may reach past its box; an icon's svg does not clip it. */
+   centre, so a sprite icon reaches past its box; an icon's svg does not clip it. */
 svg:has(> use[href*="icons.svg#"]) {
     overflow: visible;
+    /* R-66 ("grow the layouts so the floors hold"): the layout makes room for the glyph's new
+       extent, a quarter of its box on each side at 1.5x, so its inset and its gap to a label are
+       measured from where it is drawn. 20px is the icon's box here, 18px in a navigation entry. */
+    margin: calc((var(--pr-icon-scale, 1.5) - 1) / 2 * 20px);
+}
+.pr-nav-item svg:has(> use[href*="icons.svg#"]) {
+    margin: calc((var(--pr-icon-scale, 1.5) - 1) / 2 * 18px);
 }
 .pr-group::before {
     content: '';

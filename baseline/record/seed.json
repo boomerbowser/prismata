@@ -24406,6 +24406,18 @@
    },
    "core": "core's icons render in 18-24px boxes at a 1.8px stroke; the baseline's own glyphs are 2pt at every size (call 4A)",
    "why": "Beside 16pt text the drawn glyphs were 8-12pt across, smaller than the text's cap height. At 1.5x a 20pt box holds a 12-18pt glyph, which reads at arm's length and still sits inside a 44pt target with room around it; at 2x the plus in a 44pt icon button would fill 60% of it and the tree's chevron would crowd its 36pt row."
+  },
+  {
+   "id": "R-66",
+   "status": "ruled (core PR #47, question 1, A): R-65's 1.5x stands and every spacing floor holds. A layout measures a glyph by the box it is drawn in now and makes room: an icon-only control whose glyph would cross the edge floor grows to 50pt, a symbol well or small badge grows by 4pt, and a glyph's inset and its gap to a label are measured from its new extent.",
+   "date": "2026-12-18",
+   "key": "icon",
+   "value": {
+    "control": 50,
+    "well": 4
+   },
+   "core": "icon-only controls 44pt; symbol wells 24 and 28pt",
+   "why": "At 1.5x about the centre a glyph crossed the spacing floors (R-46, 10A) in 40 places across 27 components. 50 is the smallest even size that keeps the 16pt edge floor around an 18pt chevron or a 16pt copy glyph at 1.5x; 4pt more keeps the 8pt floor in a symbol well."
   }
  ],
  "explorations": {
@@ -36709,7 +36721,9 @@
  },
  "icon": {
   "scale": 1.5,
-  "stroke": 2
+  "stroke": 2,
+  "control": 50,
+  "well": 4
  },
  "components": [
   {

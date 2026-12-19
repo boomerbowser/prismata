@@ -165,6 +165,8 @@ object PrismataToken {
     const val iconSize = "20px"
     const val iconAction = "24px"
     const val iconScale = "1.5"
+    const val iconControl = "50px"
+    const val iconWell = "4px"
     const val choiceBoxSize = "26px"
     const val choiceBoxRadius = "9px"
     const val switchTrackWidth = "44px"

@@ -324,6 +324,8 @@
       '--pr-chart-link-opacity':String(data.component.chart.linkOpacity),
       '--pr-chart-gauge-sweep':data.component.chart.gaugeSweep+'deg',
       '--pr-progress-ring-stroke':data.component.progress.ringStroke+'px',
+      /* R-65: a glyph is drawn this many times its box (the sprite's paths carry it); R-66 gives it room */
+      '--pr-icon-scale':String(data.component.icon.scale),
       '--pr-content-muted':p.muted,
       '--pr-content-own-text':p.onPrimarySoft,
       '--pr-stone-feather':s.reduced?'0px':data.material.stoneFeather+'px',
