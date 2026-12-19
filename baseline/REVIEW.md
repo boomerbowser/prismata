@@ -2857,3 +2857,21 @@ large as the floors allow). Meridian answered, verbatim:
 **R-66.** The factor stays 1.5, and every floor holds. Where a glyph would cross one, the layout makes room:
 an icon-only control whose glyph would cross the edge floor grows to 50pt, a symbol well or small
 badge grows by 4pt, and a glyph's gap and inset are measured from its new extent.
+
+**R-67: controls that hold a glyph (19 December 2026).** After R-66's first pass the check still
+failed in 59 places, most of them one case: at 1.5x a glyph's frame is 16 to 24pt across, and a
+44pt control keeps the 16pt floor above and below a glyph only up to 12pt. Put to Meridian as
+question 2 on core's PR #47 (A: controls keep 44pt and the floor inside a control is measured to
+the glyph's box; B: every control 56pt; C: each control 48 to 56pt; D: about 1.2x inside
+controls). Meridian answered, verbatim:
+
+> 2A
+
+**R-67.** Controls keep 44pt. Inside a control (a Shell no taller than `control.height`, 48pt), a
+glyph's edge and corner floors are measured to its box: what is drawn, divided by `icon.scale`
+about its centre. That is the extent it had before R-65, so a glyph may reach a quarter of its box
+past it. Its gap to a label is still measured from what is drawn. Outside a control nothing changes
+from R-66: symbol wells, fields, bars, gaps and the surfaces around them grow until the floors hold.
+The controls R-66 grew to 50pt return to 44. The record keeps `icon.control` at 44 and adds
+`icon.inControl: "box"`, which `tools/audit-spacing.mjs` reads, and `icon.field` (50pt): the well of a
+field whose glyph would cross the floor at 44, which is the search, date and date-time fields.

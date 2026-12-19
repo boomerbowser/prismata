@@ -1377,8 +1377,8 @@
       "size": 20,
       "action": 24,
       "scale": 1.5,
-      "control": 50,
-      "well": 4
+      "well": 4,
+      "field": 50
     },
     "choice": {
       "boxSize": 26,

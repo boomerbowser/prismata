@@ -1845,6 +1845,12 @@ check('the sprite draws the baseline\'s glyphs at R-65\'s size, 2px at every siz
   const css = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
   assert.ok(/svg:has\(> use\[href\*="icons\.svg#"\]\) \{\s*overflow: visible;/.test(css), 'an icon svg clips a glyph that reaches past its box');
   assert.ok(/overflow: visible;[\s\S]*?margin: calc\(\(var\(--pr-icon-scale, 1\.5\) - 1\) \/ 2 \* 20px\);/.test(css), 'an icon svg gives its glyph no room (R-66)');
+  // R-67 ("2A"): controls keep 44; a symbol well and a field holding the magnifier or calendar grow to their 1.5x glyph
+  const tokens = JSON.parse(fs.readFileSync(path.join(__dirname, '../packages/npm/tokens/prismata.json'), 'utf8'));
+  const icon = tokens.component.icon;
+  assert.ok(!('control' in icon), 'an icon-only control size survives R-67, which keeps controls at 44');
+  assert.ok(/inline-size:var\(--pr-symbol-well-size,36px\);/.test(css), 'the symbol well is not 36, as the boards draw it around its 1.5x glyph (R-67)');
+  assert.ok(/\.pr-field-shell:has\(use\[href\$="#search"\], use\[href\$="#calendar"\]\) :is\(input,select\) \{\s*min-height: var\(--pr-icon-field, 50px\);/.test(css), 'a field holding the magnifier or calendar keeps a 44 well (R-67)');
 });
 
 /* The baseline lays a Haze pad 8pt inside a button group's plane (04
