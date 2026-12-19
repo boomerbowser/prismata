@@ -4534,6 +4534,11 @@
         "$type": "dimension",
         "$value": "24px",
         "$description": "The single icon inside an icon button"
+      },
+      "scale": {
+        "$type": "number",
+        "$value": 1.5,
+        "$description": "R-65: a glyph is drawn this many times the size of its box, about the box's centre, so the layout around it stands. Strokes stay 2pt. A control's own mark, such as a checkbox's check, keeps its box."
       }
     },
     "choice": {

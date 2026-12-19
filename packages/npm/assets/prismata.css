@@ -2860,6 +2860,11 @@ input[type=checkbox][role=switch] {
     -webkit-backdrop-filter: blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness));
     backdrop-filter: blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness));
 }
+/* R-65: the baseline draws its glyphs 1.5 times the size of the box they sit in, about its
+   centre, so a sprite icon may reach past its box; an icon's svg does not clip it. */
+svg:has(> use[href*="icons.svg#"]) {
+    overflow: visible;
+}
 .pr-group::before {
     content: '';
     position: absolute;
