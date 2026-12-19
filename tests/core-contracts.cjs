@@ -853,12 +853,12 @@ check('every surface publishes its recipe as token references, and the file is c
   }
 
   /* Haze and Stone are feathered paint: the element is transparent and the
-     fill is on an isolated pseudo-element (::after on dock, ::before elsewhere),
-     which is the layer a platform reproduces. */
+     fill is on an isolated pseudo-element (::before), which is the layer a
+     platform reproduces. The dock's Resin plane holds no Haze: the baseline
+     draws only its Stone label backing inside it (05 dock). */
   const feathered = {
     haze: { layer: ':is(.pr-haze,.pr-surface)::before,.pr-well::before,.pr-bubble::before,.pr-content-fill::before', radius: ':is(.pr-haze,.pr-surface)', pseudo: '::before' },
     stone: { layer: '.pr-stone::before,.pr-dock-inner::before', radius: null, pseudo: '::before' },
-    dock: { layer: '.pr-dock::after {', radius: '.pr-dock {', pseudo: '::after' },
     group: { layer: '.pr-group::before {', radius: '.pr-group {', pseudo: '::before' },
     field: { layer: coat + '::before', radius: '.pr-field-shell {', pseudo: '::before' },
   };
@@ -871,6 +871,7 @@ check('every surface publishes its recipe as token references, and the file is c
     assert.equal(r.layers[where.pseudo].background, r.haze.fill, `${id}: layer and haze disagree`);
     if (where.radius) assert.equal(r.radius, decl(where.radius, 'border-radius'), `${id}: radius`);
   }
+  assert.ok(!fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8').includes('.pr-dock::after {'), 'the dock lays a Haze fill the baseline does not draw');
   assert.equal(recipe('haze').fill, 'transparent', 'haze: the element itself must not paint the reading fill');
   assert.equal(recipe('stone').fill, 'transparent', 'stone: the element itself must not paint the label backing');
   /* Stone sets no radius of its own; the record must say so rather than invent one. */

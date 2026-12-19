@@ -255,15 +255,15 @@
       "name": "Dock",
       "materials": [
         "Resin",
-        "Haze",
         "Stone"
       ],
       "class": ".pr-dock",
       "also": [
         ".pr-dock-inner"
       ],
-      "use": "A Resin plane with a Haze perimeter, holding labelled controls on one Stone label backing (`.pr-dock-inner`), so every label reads on the same protected ground: a dock of destinations, and the strips that group controls the same way (tab strips, segmented controls, toolbars, command and action bars). The controls inside are transparent; the current or selected one takes weight 800 and dips under the selected tint (05 Navigation), whether it is a dock's destination, a tab or a segment. The controls may be buttons, tabs (`[role=tab]`, selected by `aria-selected`), radio labels (selected by `:checked`) or links (current by `aria-current`); only buttons were reached before 2.3.0.",
+      "use": "A Resin plane holding labelled controls on one Stone label backing (`.pr-dock-inner`), so every label reads on the same protected ground: a dock of destinations, a toolbar or a command bar. A tab strip and a segmented control are Resin alone, and an action bar is a group with a Haze pad, as the baseline draws them. The controls inside are transparent; the current or selected one takes weight 800 and dips under the selected tint (05 Navigation), whether it is a dock's destination, a tab or a segment. The controls may be buttons, tabs (`[role=tab]`, selected by `aria-selected`), radio labels (selected by `:checked`) or links (current by `aria-current`); only buttons were reached before 2.3.0.",
       "partial": {
+        ".pr-dock": "The Resin plane. Its Stone label backing is `.pr-dock-inner`, 16pt inside it; the plane itself paints no Haze or Stone, as the baseline draws it (05 dock).",
         ".pr-dock-inner": "The Stone label backing inside the dock. The dock carries the Resin blur, and Resin never contains Resin, so the inner fill has none."
       }
     },
@@ -829,7 +829,7 @@
           ],
           "material": "Resin strip; the selected tab dips under the selected tint",
           "surface": [
-            "dock",
+            "resin",
             "control",
             "frost"
           ],
@@ -1429,7 +1429,7 @@
           ],
           "material": "Resin plane",
           "surface": [
-            "dock"
+            "group"
           ],
           "geometry": "Pill; floats above content with the floating elevation.",
           "semantics": "role=\"toolbar\"; announces how many items are selected.",
@@ -2009,7 +2009,7 @@
           ],
           "material": "One Resin plane; the primary pill behind the selected segment",
           "surface": [
-            "dock",
+            "resin",
             "control"
           ],
           "geometry": "Pill strip and pill segments; 44px minimum",

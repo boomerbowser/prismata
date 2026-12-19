@@ -2021,16 +2021,9 @@ input[type=file]::file-selector-button {
     -webkit-backdrop-filter:blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness));
     backdrop-filter:blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))
 }
-.pr-dock::after {
-    content:'';
-    position:absolute;
-    inset:var(--pr-haze-inset);
-    border-radius:inherit;
-    z-index:-1;
-    background:var(--pr-haze-fill);
-    filter:blur(var(--pr-haze-feather));
-    pointer-events:none
-}
+/* The dock's Resin plane holds no Haze: the baseline draws its Stone label
+   backing 16pt inside the plane (05 dock, Label backing / Stone) and nothing
+   between them, so the plane keeps its own colour in dark. */
 .pr-dock button {
     border:0;
     background:transparent;
@@ -2224,8 +2217,7 @@ input:is([type=checkbox],[type=radio])::after {
     border:1px solid ButtonText;
     box-shadow:none
 }
-.pr-dock::before,
-.pr-dock::after {
+.pr-dock::before {
     display:none;
     -webkit-backdrop-filter:none;
     backdrop-filter:none

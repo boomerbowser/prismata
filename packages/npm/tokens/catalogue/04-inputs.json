@@ -532,7 +532,7 @@
       ],
       "material": "One Resin plane; the primary pill behind the selected segment",
       "surface": [
-        "dock",
+        "resin",
         "control"
       ],
       "geometry": "Pill strip and pill segments; 44px minimum",

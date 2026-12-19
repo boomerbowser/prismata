@@ -162,7 +162,7 @@
       ],
       "material": "Resin strip; the selected tab dips under the selected tint",
       "surface": [
-        "dock",
+        "resin",
         "control",
         "frost"
       ],

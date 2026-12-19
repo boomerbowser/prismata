@@ -335,7 +335,7 @@
       "name": "Tabs",
       "category": "navigation",
       "surface": [
-        "dock",
+        "resin",
         "control",
         "frost"
       ],
@@ -707,7 +707,7 @@
       "name": "Action bar",
       "category": "actions",
       "surface": [
-        "dock"
+        "group"
       ],
       "motion": [
         "press"
@@ -1058,7 +1058,7 @@
       "name": "Segmented control",
       "category": "inputs",
       "surface": [
-        "dock",
+        "resin",
         "control"
       ],
       "motion": [
