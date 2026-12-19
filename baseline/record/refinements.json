@@ -5627,6 +5627,24 @@
    "meridian": "How exactly would your code changes alter the boards? They're fully built Sketch documents that are accessed by you to check the code you're writing for core, but are not themselves the code in core. Especially considering that core is being updated and realigned to strictly support the baseline, there should be no need to touch the boards nor the code that generates them (unless and only unless we need to alter the baseline itself). This is a standard we established much earlier (we had a feeling when you kept giving us open questions about whether certain details and aspects in core should be updated to support the new values in the baseline, when that was not just a prequisite of the realignment in the first place) and should be in the project memory and agent requirements already, please comprehensively audit yourself and your memory to ensure this mistake isn't made again.",
    "question": "none: Meridian's direction, after asking why the documents kept being redrawn (component-model PR #45)",
    "set": {}
+  },
+ {
+  "id": "R-65",
+  "date": "2026-12-18",
+  "scope": "record",
+  "status": "ruled: icons are drawn 1.5x the size they were, for readability; Meridian gave a range of 1.5x to 2x and asked Claude to choose. Every glyph is drawn at 1.5x about the centre of its box, its strokes stay 2pt, and a control's own mark (a checkbox's check) keeps its box.",
+  "meridian": "We do however think the icons should be 1.5x-2x larger than what's shown in the baseline for readability purposes. Update the baseline to reflect this, then core. Decide yourself what the enlargement factor should be between 1.5-2x.",
+  "question": "Meridian's message of 18 December 2026, during the component model's navigation pass (core PR #46)",
+  "set": {
+   "icon": {
+    "value": {
+     "scale": 1.5,
+     "stroke": 2
+    },
+    "core": "core's icons render in 18-24px boxes at a 1.8px stroke; the baseline's own glyphs are 2pt at every size (call 4A)",
+    "why": "Beside 16pt text the drawn glyphs were 8-12pt across, smaller than the text's cap height. At 1.5x a 20pt box holds a 12-18pt glyph, which reads at arm's length and still sits inside a 44pt target with room around it; at 2x the plus in a 44pt icon button would fill 60% of it and the tree's chevron would crowd its 36pt row."
+   }
   }
+ }
  ]
 }

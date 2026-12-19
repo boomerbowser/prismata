@@ -1799,7 +1799,7 @@ function choiceBox(g, p, m, fam, st, X, Y, kind, on, half, sig) {
   if (on || half) { selectedTint(g, p, m, X + 3, Y + 3, B - 6, B - 6, Math.max(0, r - 3)); const mg = new Group({ name: 'Mark', parent: g });
     if (half) bar(mg, 'Mark / dash', X + 8, Y + B / 2 - 1, B - 16, 2, mk);
     else if (kind === 'radio') new ShapePath({ name: 'Mark / dot', shapeType: ShapePath.ShapeType.Oval, parent: mg, frame: new Rectangle(X + B / 2 - 5, Y + B / 2 - 5, 10, 10), style: { fills: Array.of(solid(mk.sketch)), borders: [] } });
-    else GLYPH.check(mg, X + 3, Y + 3, B - 6, mk); mg.adjustToFit(); }
+    else GLYPH_MARK.check(mg, X + 3, Y + 3, B - 6, mk); mg.adjustToFit(); }
 }
 function choiceCell(g, id, st, fam, p, m, x, y) {
   const TY = TYm(m), sig = sigFor(fam, st), ink = col(p, m, 'text');
@@ -2205,7 +2205,7 @@ function motionSubject(g, p, m, R, k, cx, cy) {
     const ir = new Group({ name: 'Iris', parent: g }), C = k.clip, rr = (C.r / 100) * Math.sqrt((wv * wv + wv * wv) / 2);
     ovalMask(ir, 'Iris circle', X + 3 + (C.x / 100) * wv - rr, Y + 3 + (C.y / 100) * wv - rr, Math.max(0.01, 2 * rr), Math.max(0.01, 2 * rr));
     selectedTint(ir, p, m, X + 3, Y + 3, wv, wv, IG().checkbox.radius - 3);
-    GLYPH.check(ir, X + 3, Y + 3, wv, col(p, m, BP().markInk));
+    GLYPH_MARK.check(ir, X + 3, Y + 3, wv, col(p, m, BP().markInk));
     ir.adjustToFit();
   } else if (R.id === 'slider-step') {
     const w = 200, x0 = cx - w / 2, ty = cy + 26;
@@ -2280,6 +2280,24 @@ GLYPH.info = (g, x, y, s, ink) => { bar(g, 'Glyph / info stem', x + s * 0.45, y 
 GLYPH.chevronLeft = (g, x, y, s, ink) => { const h = new Group({ name: 'Glyph / chevron left', parent: g }); GLYPH.chevron(h, x, y, s, ink); h.adjustToFit(); h.transform.rotation = 90; };
 const SIG_GLYPH = { success: 'check', attention: 'alert', danger: 'close', info: 'info' };
 function sigGlyph(sig) { const k = SIG_GLYPH[sig]; return GLYPH[k]; }
+// R-65 (Meridian, 18 December 2026): icons are drawn 1.5x the size they were, for readability.
+// Every glyph is drawn at SEED.icon.scale about the centre of the box its caller gives, so the
+// layout around it stands; its strokes stay 2pt. A glyph drawn by another glyph (a chevron inside
+// a chevron right) is scaled once. A control's own mark is not an icon and keeps its box:
+// GLYPH_MARK draws a checkbox's check at its old size.
+const GLYPH_MARK = Object.assign({}, GLYPH);
+(function scaleIcons() {
+  let depth = 0;
+  Object.keys(GLYPH).forEach((k) => {
+    const f = GLYPH[k];
+    GLYPH[k] = (g, x, y, s, ink) => {
+      if (depth) return f(g, x, y, s, ink);
+      const K = (SEED.icon && SEED.icon.scale) || 1, S = s * K, d = (S - s) / 2;
+      depth++;
+      try { return f(g, x - d, y - d, S, ink); } finally { depth--; }
+    };
+  });
+})();
 // The semantic pair on a symbol well (core: “the semantic ink pair on the symbol well”).
 function symbolWell(g, p, m, sig, x, y, s) {
   new ShapePath({ name: 'Symbol well', shapeType: ShapePath.ShapeType.Oval, parent: g, frame: new Rectangle(x, y, s, s), style: { fills: Array.of(solid(colourRef(p, m, sig + '-surface'))), borders: [] } });
@@ -3439,7 +3457,7 @@ function checkBox(g, p, m, id, st, x, y, on, raised) {
   if (on && !raised) { dippedPatch(g, p, m, x, y, 24, 24, 8); if (tint3(id, st, 'dipped')) selectedTint(g, p, m, x, y, 24, 24, 8); }
   else if (on) { inShell(g, p, m, 'rest', x, y, 24, 24, 8); faceLayer(g, p, m, SEED.control.states.hover.face, x, y, 24, 24, 8); }
   else rounded(new ShapePath({ name: 'Box', parent: g, frame: new Rectangle(x, y, 24, 24), style: { fills: [], borders: Array.of({ color: colourRef(p, m, 'outline'), thickness: 1.5, position: 'Inside', fillType: 'Color' }) } }), 8);
-  if (on) GLYPH.check(g, x + 5, y + 5, 14, col(p, m, 'primary'));
+  if (on) GLYPH_MARK.check(g, x + 5, y + 5, 14, col(p, m, 'primary'));
 }
 function proseListItems(g, p, m, id, st, x, y, raised) {
   Array.of('Draft the brief', 'Review the copy', 'Export assets').forEach((t, i) => {

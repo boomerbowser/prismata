@@ -24394,6 +24394,18 @@
    },
    "core": "25pt (R-7)",
    "why": "The slot is the 16pt ring and its 16pt gap. The tracks and their lengths are R-7's, unchanged."
+  },
+  {
+   "id": "R-65",
+   "status": "ruled: icons are drawn 1.5x the size they were, for readability; Meridian gave a range of 1.5x to 2x and asked Claude to choose. Every glyph is drawn at 1.5x about the centre of its box, its strokes stay 2pt, and a control's own mark (a checkbox's check) keeps its box.",
+   "date": "2026-12-18",
+   "key": "icon",
+   "value": {
+    "scale": 1.5,
+    "stroke": 2
+   },
+   "core": "core's icons render in 18-24px boxes at a 1.8px stroke; the baseline's own glyphs are 2pt at every size (call 4A)",
+   "why": "Beside 16pt text the drawn glyphs were 8-12pt across, smaller than the text's cap height. At 1.5x a 20pt box holds a 12-18pt glyph, which reads at arm's length and still sits inside a 44pt target with room around it; at 2x the plus in a 44pt icon button would fill 60% of it and the tree's chevron would crowd its 36pt row."
   }
  ],
  "explorations": {
@@ -36694,6 +36706,10 @@
   "checks": {
    "depthKeptAt15": 0.85
   }
+ },
+ "icon": {
+  "scale": 1.5,
+  "stroke": 2
  },
  "components": [
   {

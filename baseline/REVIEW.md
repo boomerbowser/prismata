@@ -2827,3 +2827,22 @@ Where core differs from the baseline, core follows it without asking. This resta
 the realignment plan (13 December 2026), which the component model's design had asked to depart
 from (its question 1A).
 
+
+## 2026-12-18 — Icons are drawn 1.5 times larger (R-65)
+
+During the navigation pass of the component model, Meridian changed the baseline itself, verbatim:
+
+> We do however think the icons should be 1.5x-2x larger than what's shown in the baseline for readability purposes. Update the baseline to reflect this, then core. Decide yourself what the enlargement factor should be between 1.5-2x.
+
+**R-65.** Every glyph is drawn at 1.5 times its old size, about the centre of the box it was drawn
+in, so the layout around it stands. Strokes stay 2pt. A control's own mark, such as a checkbox's
+check, is not an icon and keeps its box. The record holds the factor as `icon.scale`.
+
+The factor was Claude's call within Meridian's range. Beside 16pt text the old glyphs were 8 to
+12pt across, under the text's cap height. At 1.5x a 20pt box holds a 12 to 18pt glyph, which reads
+easily and still leaves room inside a 44pt target. At 2x the plus in a 44pt icon button would fill
+60% of it, and the tree's chevron would crowd its 36pt row.
+
+In the same message Meridian asked for Prismata's own icons, which an earlier agent drew and which
+are largely incomplete, to be updated and expanded as every other part of Prismata has been. That
+work starts in Sketch and comes to Meridian before any plan.

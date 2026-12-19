@@ -460,6 +460,14 @@ listed in `exports/review/depth-reading-palettes.txt`. The colour atmosphere (17
 (R-52, R-54; [06-colour-atmosphere.md](06-colour-atmosphere.md)); the move into core (B-14)
 starts its phase on Meridian's word.
 
+## Icons 1.5 times larger (R-65)
+
+Meridian, 18 December 2026, for readability: icons 1.5 to 2 times larger, the factor Claude's call.
+Every glyph is now drawn at 1.5 times the size of the box it sits in, about the box's centre, so
+the layout around it stands. Strokes stay 2pt, and a control's own mark (a checkbox's check, a
+rating's star) keeps its size. The record holds the factor as `icon.scale`, and core's token
+source as `component.icon.scale`. Core's sprite draws the eighteen baseline glyphs at this size.
+
 ## A new rule of the design language
 
 *Components grow to contain their indicators.*

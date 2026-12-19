@@ -4,7 +4,7 @@
  * committed, so the package and every library get them without a package
  * manager. The source is a devDependency used only to produce them.
  *
- * Prismata's own fifteen symbols are original work and are authoritative. A
+ * Prismata's own twenty-seven symbols are original work and are authoritative. A
  * sourced icon never replaces one of them, even where the names collide.
  */
 const fs = require('node:fs');
@@ -23,8 +23,11 @@ const TARGET = 1000;
    sprite unchanged; the vendored set must never overwrite them. */
 const ORIGINAL = ['prismata', 'layers', 'document', 'directions', 'workspace',
   'conversation', 'library', 'check', 'attention', 'alert', 'info', 'sparkle', 'chevron',
-  /* the baseline's close and search glyphs (call 4A, 18 Dec 2026): Lucide's search leaves the files */
-  'close', 'search'];
+  /* the baseline's own glyphs (call 4A and R-65, 18 Dec 2026), drawn 1.5x about their box's
+     centre with 2px strokes; Lucide's search, plus, copy, calendar, chevron-left and square leave
+     the files for them */
+  'close', 'search', 'plus', 'copy', 'minus', 'eye', 'eye-off', 'calendar', 'upload',
+  'chevron-right', 'chevron-left', 'bars', 'square', 'ring'];
 
 /* Excluded wholesale: third-party marks carry their own trademark terms that a
    design system must not relicense, and directional/numeric variants multiply

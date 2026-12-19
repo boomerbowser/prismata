@@ -893,7 +893,7 @@ What a value means: the surface a card sits on, the duration a control settles o
 
 Values that belong to one component family and would be wrong to reuse elsewhere. This tier exists so a component can be specific without inventing a private constant.
 
-61 tokens.
+62 tokens.
 
 ### Component · action
 
@@ -938,6 +938,7 @@ Values that belong to one component family and would be wrong to reuse elsewhere
 | --- | --- | --- | --- |
 | `component.icon.size` | dimension | `20px` | An icon in running content or beside a label |
 | `component.icon.action` | dimension | `24px` | The single icon inside an icon button |
+| `component.icon.scale` | number | `1.5` | R-65: a glyph is drawn this many times the size of its box, about the box's centre, so the layout around it stands. Strokes stay 2pt. A control's own mark, such as a checkbox's check, keeps its box. |
 
 ### Component · choice
 
