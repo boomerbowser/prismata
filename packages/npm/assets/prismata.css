@@ -465,6 +465,12 @@ dialog.pr-dialog{position:fixed}
 .pr-field-shell :focus-visible {
     outline: 0;
 }
+/* R-67 (Meridian, "2A"): outside a control the layout still grows to a glyph. The magnifier and
+   the calendar at 1.5x would come within 16px of a 44px well's edge, so a field holding either has
+   an icon.field (50px) well, as the boards draw the search, date and date-time fields. */
+.pr-field-shell:has(use[href$="#search"], use[href$="#calendar"]) :is(input,select) {
+    min-height: var(--pr-icon-field, 50px);
+}
 /* The three recipes that take the coat off a control (a bare control, a
    navigation entry and a drag handle) have no coat to make opaque. `:where()`
    keeps this rule's specificity at (0,2,1); without the exclusion it outranked
@@ -1608,8 +1614,9 @@ html[data-motion=reduce] .pr-progress[role=progressbar]:not([aria-valuenow])::be
     flex:none;
     place-items:center;
     box-sizing:border-box;
-    inline-size:var(--pr-symbol-well-size,32px);
-    block-size:var(--pr-symbol-well-size,32px);
+    /* R-66/R-67: 36pt, as the boards draw an alert's, a banner's and a table's well around its 1.5x glyph */
+    inline-size:var(--pr-symbol-well-size,36px);
+    block-size:var(--pr-symbol-well-size,36px);
     border-radius:50%;
     background:var(--_signal-surface,var(--pr-info-surface));
     color:var(--_signal-ink,var(--pr-info-ink))

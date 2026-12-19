@@ -1703,8 +1703,9 @@ function fieldCell(g, id, st, fam, p, m, x, y) {
   // R-50: in the Text fields and Selects groups the well sits 12pt inside (68pt); the date-time picker (Pickers) keeps 16.
   const S = FIELDS[id], K = SEED.control, TY = TYm(m), sig = sigFor(fam, st), F0 = SPF(), N = RIM(id), E = F0.edge, GP = F0.gap, FG = 18; // 10A: an 18pt glyph keeps 16 from its 44pt well's edges
   // a tags field grows so its well keeps 16pt either side of its trailing glyph when the tags fill it (at-limit; it was 26pt wide, the chevron off it)
-  const tagsW = S.tags ? (/^(idle|at-rest|empty|default|disabled|focus|focus-visible)$/.test(st) ? Array.of() : S.tags.concat(st === 'at-limit' ? Array.of('Print') : Array.of())).reduce((a, t) => a + (t === 'Print' && st === 'at-limit' ? 2 * E + 35 : 2 * E + t.length * 7) + GP, 0) : 0, w = S.tags ? Math.max(300, 2 * N + tagsW + 2 * E + FG) : 264;
-  const wh = S.h ? S.h - 12 : IG().field.minH, h = wh + 2 * N, wr = S.pill ? wh / 2 : SEED.shape.wellRadius, r = S.pill ? h / 2 : wr + N;
+  const tagsW = S.tags ? (/^(idle|at-rest|empty|default|disabled|focus|focus-visible)$/.test(st) ? Array.of() : S.tags.concat(st === 'at-limit' ? Array.of('Print') : Array.of())).reduce((a, t) => a + (t === 'Print' && st === 'at-limit' ? 2 * E + 35 : 2 * E + t.length * 7) + GP, 0) : 0, w = S.tags ? Math.max(300, 2 * N + tagsW + 2 * E + IBOX(FG)) : 264;
+  const fgl = Array.of(); if (S.lead) fgl.push(Array.of(GLYPH[S.lead], S.lead === 'search' ? 16 : FG)); if (S.trail === 'chevron' || S.trail === 'calendar' || S.trail === 'close') fgl.push(Array.of(GLYPH[S.trail], FG)); if (S.trail === 'eye') fgl.push(Array.of(GLYPH.eye, FG), Array.of(GLYPH.eyeOff, FG)); if (S.trail === 'stepper') fgl.push(Array.of(GLYPH.minus, FG), Array.of(GLYPH.plus, FG));
+  const need = fgl.reduce((a, q) => IHOLD(g, q[0], q[1], a, E), IG().field.minH), wh = S.h ? S.h - 12 : need > IG().field.minH ? Math.max(SEED.icon.field || need, need) : need, h = wh + 2 * N, /* R-67: a field's well grows to hold its glyph, to icon.field */ wr = S.pill ? wh / 2 : SEED.shape.wellRadius, r = S.pill ? h / 2 : wr + N;
   text(g, S.label, TY + 'caption', new Rectangle(x, y, w, 18), { name: 'Field label', color: col(p, m, 'text').sketch, weight: 600 });
   const Y = y + 22, P = inShell(g, p, m, fam, x, Y, w, h, r), dy = P.dy;
   const empty = /^(idle|at-rest|empty|default|disabled|focus|focus-visible)$/.test(st) && !(id === 'mentions' && st === 'empty');
@@ -2307,6 +2308,21 @@ function IBOX(s) { return s * ((SEED.icon && SEED.icon.scale) || 1); }
 function IPAD(s) { return (IBOX(s) - s) / 2; }
 function ICTL() { return (SEED.icon && SEED.icon.control) || 44; }
 function IWELL(s) { return s + ((SEED.icon && SEED.icon.well) || 0); }
+// R-67 (Meridian, 19 December 2026, 2A): controls keep 44pt and their glyphs are measured to their box. Outside a
+// control a holder (a field's well, a bar, a step, a symbol well) still grows to its glyph: GINK reads what a glyph's
+// drawing takes, its layers' frames as the spacing check reads them, relative to the box it is given; IHOLD is the
+// smallest even size, at least base, that keeps the floor above and below the glyph centred in it.
+// The probe is drawn beside the cell, never inside it: Sketch deletes a group left empty, so removing a probe that was a
+// new cell's only layer would take the cell with it. A glyph's drawing does not depend on where it sits: each is read once.
+const GINK_MEMO = new Map();
+function GINK(g, fn, s) {
+  const memo = GINK_MEMO.get(fn) || GINK_MEMO.set(fn, {}).get(fn); if (memo[s]) return memo[s];
+  const t = new Group({ name: 'Probe', parent: g.parent || g }); fn(t, 0, 0, s, { sketch: '#000000FF' });
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  const walk = (L, ox, oy) => L.forEach((l) => { const f = l.frame; if (l.layers && l.layers.length) walk(l.layers, ox + f.x, oy + f.y); else { x0 = Math.min(x0, ox + f.x); y0 = Math.min(y0, oy + f.y); x1 = Math.max(x1, ox + f.x + f.width); y1 = Math.max(y1, oy + f.y + f.height); } });
+  walk(t.layers, 0, 0); t.remove(); return (memo[s] = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
+}
+function IHOLD(g, fn, s, base, floor) { const k = GINK(g, fn, s), half = Math.max(s / 2 - k.y, k.y + k.h - s / 2); /* above and below: a holder's ends are laid out by its lead and trail */ return Math.max(base, Math.ceil((2 * half + 2 * floor) / 2) * 2); }
 // The semantic pair on a symbol well (core: “the semantic ink pair on the symbol well”).
 function symbolWell(g, p, m, sig, x, y, s) {
   new ShapePath({ name: 'Symbol well', shapeType: ShapePath.ShapeType.Oval, parent: g, frame: new Rectangle(x, y, s, s), style: { fills: Array.of(solid(colourRef(p, m, sig + '-surface'))), borders: [] } });
@@ -2392,7 +2408,7 @@ function navRailCell(g, id, st, fam, p, m, x, y) {
 function stripCell(g, id, st, fam, p, m, x, y) {
   // 10A: the dock's Stone and the bottom navigation's Haze fills sit the comfortable nest inside the plane, the fills 16 apart
   const K = SEED.control, F = SPF(), dock = id === 'dock', bottom = id === 'bottom-navigation', sw = bottom ? 92 : 84, n = 3, pad = dock || bottom ? F.nest : 6, gb = bottom ? F.beside : 0;
-  const H = dock ? G3().dockDestination + 2 * pad : bottom ? 70 + 2 * pad : G3().target + 8;
+  const H = dock ? G3().dockDestination + 2 * pad : bottom ? 70 + 2 * Math.ceil(IPAD(18)) + 2 * pad : G3().target + 8;
   const labels = dock ? Array.of('Home', 'Search', 'Library') : bottom ? Array.of('Home', 'Search', 'Profile') : Array.of('Day', 'Week', 'Month');
   const icons = Array.of('square', 'search', 'ring'), W = sw * n + gb * (n - 1) + 2 * pad, tinted = tint3(id, st, fam), sel = tinted ? 1 : 0, ink = col(p, m, 'text');
   ctl(g, p, m, 'neutral', 'default', x, y, null, { w: W, h: H, name: 'Part / plane', noPad: true });
@@ -2407,7 +2423,7 @@ function stripCell(g, id, st, fam, p, m, x, y) {
     if (i === 1 && fam === 'focus') focusRing(g, p, m, sx + ins + 2, cy + 2, sw - 2 * ins - 4, ch - 4, r - 2);
     const c = on ? col(p, m, BP().markInk) : ink, dim = fam === 'quiet' && i === 1;
     const part = dim ? new Group({ name: 'Part / disabled destination', parent: g }) : g;
-    if (bottom) { GLYPH[ik](part, sx + (sw - 18) / 2, cy + F.edge, 18, c); cpt(part, t, m, sx, cy + 40, sw, { name: 'Label', align: 'center', color: c.sketch, weight: on ? 800 : 600 }); }
+    if (bottom) { GLYPH[ik](part, sx + (sw - 18) / 2, cy + F.edge + Math.ceil(IPAD(18)), 18, c); cpt(part, t, m, sx, cy + 40 + 2 * Math.ceil(IPAD(18)), sw, { name: 'Label', align: 'center', color: c.sketch, weight: on ? 800 : 600 }); }
     else lbl(part, t, m, sx, cy + (ch - 21) / 2, sw, { name: 'Label', align: 'center', color: c.sketch, weight: on ? 800 : K.labelWeight });
     if (dim) { part.adjustToFit(); part.style.opacity = K.states.disabled.opacity; }
   });
@@ -2460,18 +2476,18 @@ function paletteCell(g, id, st, fam, p, m, x, y) {
   if (st === 'closed') { sceneBox(g, p, m, x, y, null, {}); return; }
   sceneBox(g, p, m, x, y, (sc, w, h) => {
     mirage(sc, p, m, 0, 0, w, h);
-    const F = SPF(), N = F.nest, T = F.textEdge, dw = 288, dh = 224, dx = (w - dw) / 2, dy = 12, ink = col(p, m, 'text'), muted = col(p, m, 'muted'), ins = G3().resultsInset, wy = dy + N, wh = 44;
+    const F = SPF(), N = F.nest, T = F.textEdge, dw = 288, dh = 224, dx = (w - dw) / 2, dy = 12, ink = col(p, m, 'text'), muted = col(p, m, 'muted'), ins = G3().resultsInset, wy = dy + N, wh = IHOLD(sc, GLYPH.search, 16, 44, F.edge), dW = wh - 44; // R-67: the query well holds its 1.5x magnifier
     dialogPlate(sc, p, m, dx, dy, dw, dh).name = 'Palette / Resin';
     inWell(sc, p, m, dx + N, wy, dw - 2 * N, wh, wh / 2);
     let lead = 0;
-    if (fam === 'held') lead = heldRing(sc, p, m, dx + N + F.edge, wy + (wh - 16) / 2); else { GLYPH.search(sc, dx + N + F.edge, wy + (wh - 16) / 2, 16, muted); lead = 16 + F.gap; }
+    if (fam === 'held') lead = heldRing(sc, p, m, dx + N + F.edge, wy + (wh - 16) / 2); else { GLYPH.search(sc, dx + N + F.edge + IPAD(16), wy + (wh - 16) / 2, 16, muted); lead = IBOX(16) + F.gap; }
     bdy(sc, st === 'open' ? 'Search or jump to…' : st === 'empty' ? 'zzz' : 'rep', m, dx + N + F.edge + lead, wy + (wh - 24) / 2, dw - 2 * N - F.edge - lead - T, 24, { name: 'Query', color: (st === 'open' ? muted : ink).sketch });
     if (st === 'empty') cpt(sc, 'No results for “zzz”', m, dx + T, wy + wh + 20, dw - 2 * T, { name: 'Empty', color: muted.sketch });
     else if (fam === 'held') cpt(sc, st === 'loading' ? 'Loading…' : 'Searching…', m, dx + T, wy + wh + 20, dw - 2 * T, { name: 'Held note', color: muted.sketch });
     else {
-      cpt(sc, 'Reports', m, dx + T, dy + 76, 120, { name: 'Group', color: muted.sketch, weight: 600 });
-      hazePlate(sc, p, m, 'Haze raised', dx + ins, dy + 100, dw - 2 * ins, 44, 'Result / highlighted', 22);
-      Array.of('Quarterly report', 'Reports by region').forEach((t, i) => lbl(sc, t, m, dx + ins + T, dy + 100 + 11.5 + i * 44, dw - 2 * ins - 2 * T, { name: 'Result', color: ink.sketch, weight: 600 }));
+      cpt(sc, 'Reports', m, dx + T, dy + 76 + dW, 120, { name: 'Group', color: muted.sketch, weight: 600 });
+      hazePlate(sc, p, m, 'Haze raised', dx + ins, dy + 100 + dW, dw - 2 * ins, 44, 'Result / highlighted', 22);
+      Array.of('Quarterly report', 'Reports by region').forEach((t, i) => lbl(sc, t, m, dx + ins + T, dy + 100 + dW + 11.5 + i * 44, dw - 2 * ins - 2 * T, { name: 'Result', color: ink.sketch, weight: 600 }));
     }
     cpt(sc, '↵ open     esc close', m, dx + T, dy + dh - 34, dw - 2 * T, { name: 'Keyboard hints', color: muted.sketch });
   }, { button: false });
@@ -2516,14 +2532,14 @@ function triggersRow(g, p, m, names, x, y, state, chevrons) {
 }
 const menuRh = () => (DENS === 'compact' ? 40 : 48); // a menu row: 48 comfortable, 40 compact
 function menuRows(g, p, m, x, y, w, rows, o) {
-  o = o || {}; const F = SPF(), N = F.nest, rh = menuRh(), lead = o.check != null ? N + F.edge + 18 + F.gap : N + F.textEdge, tail = o.sub != null ? F.gap + 18 + F.edge : F.textEdge;
+  o = o || {}; const F = SPF(), N = F.nest, rh = menuRh(), lead = o.check != null ? N + F.edge + IBOX(18) + F.gap : N + F.textEdge, tail = o.sub != null ? F.gap + IBOX(18) + F.edge : F.textEdge;
   rows.forEach((t, i) => {
     const ry = y + N + i * rh, part = o.quiet === i ? new Group({ name: 'Row / disabled', parent: g }) : g;
     if (o.hi === i) hazePlate(g, p, m, framedContent('Haze', 'Frost'), x + N, ry, w - 2 * N, rh, 'Row / highlighted', rh / 2);
     if (o.focus === i) focusRing(g, p, m, x + N, ry, w - 2 * N, rh, rh / 2);
-    if (o.check === i) GLYPH.check(part, x + N + F.edge, ry + (rh - 18) / 2, 18, col(p, m, 'primary'));
+    if (o.check === i) GLYPH.check(part, x + N + F.edge + IPAD(18), ry + (rh - 18) / 2, 18, col(p, m, 'primary'));
     lbl(part, t, m, x + lead, ry + (rh - 21) / 2, w - lead - N - tail, { name: 'Row', color: col(p, m, 'text').sketch, weight: 600 });
-    if (o.sub === i) GLYPH.chevronRight(part, x + w - N - F.edge - 18, ry + (rh - 18) / 2, 18, col(p, m, 'muted'));
+    if (o.sub === i) GLYPH.chevronRight(part, x + w - N - F.edge - 18 - IPAD(18), ry + (rh - 18) / 2, 18, col(p, m, 'muted'));
     if (o.quiet === i) { part.adjustToFit(); part.style.opacity = SEED.control.states.disabled.opacity; }
   });
   return rows.length * rh + 2 * N;
@@ -2670,10 +2686,10 @@ const OVL_H = { dialog: 280, drawer: 280, menu: 230, 'context-menu': 260, popove
 function alertCell(g, id, st, fam, p, m, x, y) {
   const F = SPF(), T = F.textEdge, sig = fam === 'signal' ? SEED.stateFamilies.signalInk[st] : 'info', w = 336, h = 104, dis = st === 'dismissible', ins = G3().hazeInset, cut = dis ? 40 + F.beside : 0;
   const T1 = { success: 'Changes saved', attention: 'Storage almost full', danger: 'Couldn’t save', info: 'New version ready' }, T2 = { success: 'Your edits are live.', attention: '2 GB of 20 GB left.', danger: 'Check your connection.', info: 'Restart to update.' };
-  const hx = x + ins, hw = w - 2 * ins - cut, sx = hx + F.edge, tx = sx + 32 + F.gap;
+  const hx = x + ins, hw = w - 2 * ins - cut, sx = hx + F.edge, SW = IWELL(32), tx = sx + SW + F.gap; // R-67: the well holds its 1.5x glyph
   frostPanel(g, p, m, x, y, w, h, 'Frame / Frost');
   readingFill(g, p, m, hx, y + ins, hw, h - 2 * ins);
-  symbolWell(g, p, m, sig, sx, y + ins + F.edge, 32);
+  symbolWell(g, p, m, sig, sx, y + ins + F.edge, SW);
   lbl(g, T1[sig], m, tx, y + ins + 14, hx + hw - T - tx, { name: 'Alert title', color: col(p, m, 'text').sketch, weight: 700 });
   cpt(g, T2[sig], m, tx, y + ins + 40, hx + hw - T - tx, { name: 'Alert body', color: col(p, m, 'muted').sketch });
   if (dis) ctl(g, p, m, 'quiet', 'default', x + w - ins - 40, y + ins, null, { w: 40, icon: GLYPH.close, iconSize: 18, name: 'Dismiss' });
@@ -2839,11 +2855,11 @@ function tourCell(g, id, st, fam, p, m, x, y) {
 }
 function bannerCell(g, id, st, fam, p, m, x, y) {
   if (isGone(st)) { notShown(g, p, m, x, y, st + ': not shown'); return; }
-  const F = SPF(), w = 376, ins = G3().hazeInset, T = G3().target, hh = 32 + 2 * F.edge, h = hh + 2 * ins, hw = w - 2 * ins - T - F.beside;
+  const F = SPF(), w = 376, ins = G3().hazeInset, T = G3().target, SW = IWELL(32), hh = SW + 2 * F.edge, h = hh + 2 * ins, hw = w - 2 * ins - T - F.beside;
   frostPanel(g, p, m, x, y, w, h, 'Banner / Frost');
   readingFill(g, p, m, x + ins, y + ins, hw, hh, hh / 2);
-  symbolWell(g, p, m, 'info', x + ins + F.edge, y + ins + F.edge, 32);
-  lbl(g, 'Maintenance at 22:00', m, x + ins + F.edge + 32 + F.gap, y + ins + (hh - 21) / 2, hw - F.edge - 32 - F.gap - F.textEdge, { name: 'Banner message', color: col(p, m, 'text').sketch, weight: 600 });
+  symbolWell(g, p, m, 'info', x + ins + F.edge, y + ins + F.edge, SW);
+  lbl(g, 'Maintenance at 22:00', m, x + ins + F.edge + SW + F.gap, y + ins + (hh - 21) / 2, hw - F.edge - SW - F.gap - F.textEdge, { name: 'Banner message', color: col(p, m, 'text').sketch, weight: 600 });
   ctl(g, p, m, 'quiet', fam === 'focus' ? 'focus' : 'default', x + w - T - ins, y + (h - T) / 2, null, { h: T, w: T, icon: GLYPH.close, iconSize: 18, name: 'Dismiss' });
 }
 const FBK_DRAW = { alert: alertCell, toast: toastCell, notification: notificationCell, progress: progressCell, 'ring-progress': ringCell, loader: loaderCell, skeleton: skeletonCell, 'loading-overlay': loadingOverlayCell, 'empty-state': outcomeCell, result: outcomeCell, popconfirm: popconfirmCell, tour: tourCell, 'semi-circle-progress': semiCell, 'meter-group': meterCell, banner: bannerCell };
@@ -2961,8 +2977,8 @@ function appBarCell(g, id, st, fam, p, m, x, y) {
   if (st === 'scrolled') { lbl(g, 'Revenue grew in every region', m, x + F.textEdge, y + H - 12, W - 48, { name: 'Content under', color: MU(p, m).sketch, weight: 600 }); }
   frostPanel(g, p, m, x, y, W, H, 'App bar / Frost', SEED.shape.frostRadius);
   tstyle(g, 'Reports', m, small ? 'label' : 'heading', x + F.textEdge, y + (H - (small ? 21 : 26)) / 2, 180, small ? 21 : 26, { name: 'App bar title', color: TX(p, m).sketch, weight: 700 });
-  GLYPH.ring(g, x + W - F.edge - 18, y + (H - 18) / 2, 18, MU(p, m));
-  GLYPH.search(g, x + W - F.edge - 18 - F.gap - 18, y + (H - 18) / 2, 18, MU(p, m));
+  GLYPH.ring(g, x + W - F.edge - 18 - IPAD(18), y + (H - 18) / 2, 18, MU(p, m));
+  GLYPH.search(g, x + W - F.edge - IBOX(18) - F.gap - 18 - IPAD(18), y + (H - 18) / 2, 18, MU(p, m));
   if (st === 'scrolled') cpt(g, 'Content passes under the Frost', m, x, y + H + 24, 300, { name: 'Note', color: MU(p, m).sketch });
   if (small) cpt(g, '56 tall: the title steps down to the label size', m, x, y + H + 14, 340, { name: 'Note', color: MU(p, m).sketch });
 }
@@ -3050,7 +3066,7 @@ function tableCell(g, id, st, fam, p, m, x, y) {
     if (fam === 'focus') focusRing(g, p, m, bx - 8, hy + 6, 16, 44, 8);
   }
   if (st === 'empty') { lbl(g, 'No reports yet', m, hx, hy + 56 + 28, hw, { name: 'Empty title', align: 'center', color: ink.sketch, weight: 700 }); cpt(g, 'New reports appear here.', m, hx, hy + 56 + 54, hw, { name: 'Empty body', align: 'center', color: muted.sketch }); }
-  if (st === 'error') { symbolWell(g, p, m, 'danger', hx + F.edge, hy + 56 + 36, 32); lbl(g, 'Couldn’t load reports', m, hx + F.edge + 32 + F.gap, hy + 56 + 41.5, hw - 80 - F.textEdge, { name: 'Error message', color: col(p, m, 'danger-ink').sketch, weight: 700 }); }
+  if (st === 'error') { symbolWell(g, p, m, 'danger', hx + F.edge, hy + 56 + 52 - IWELL(32) / 2, IWELL(32)); lbl(g, 'Couldn’t load reports', m, hx + F.edge + IWELL(32) + F.gap, hy + 56 + 41.5, hw - 80 - F.textEdge, { name: 'Error message', color: col(p, m, 'danger-ink').sketch, weight: 700 }); }
   const SK = SEED.skeleton, c0 = SK.glint.frames ? glintCentre(SK, SK.glint.frames[1]) : null;
   rows.forEach((r, i) => {
     const ry = hy + 56 + i * rh;
@@ -3119,7 +3135,7 @@ function badgeCell(g, id, st, fam, p, m, x, y) {
   badgePill(g, p, m, hx + hs - w / 2 - 2, hy - 14, s);
 }
 function statusBadgeCell(g, id, st, fam, p, m, x, y) {
-  const sig = SEED.stateFamilies.signalInk[st], word = { success: 'Live', attention: 'Review', danger: 'Failed', info: 'New', neutral: 'Draft' }[st], k = IWELL(24), h = 16 + k, tw = Math.round(word.length * 9.6), w = 8 + k + 8 + tw + 16;
+  const sig = SEED.stateFamilies.signalInk[st], word = { success: 'Live', attention: 'Review', danger: 'Failed', info: 'New', neutral: 'Draft' }[st], k = IWELL(24) - 1, h = 16 + k, /* R-67: 27, the 1.5x close keeps 8pt in its well and the badge stays under 44pt */ tw = Math.round(word.length * 9.6), w = 8 + k + 8 + tw + 16;
   inShell(g, p, m, 'rest', x, y, w, h, h / 2);
   const none = sig === 'none', ink = none ? MU(p, m) : col(p, m, sig + '-ink');
   new ShapePath({ name: 'Symbol well', shapeType: ShapePath.ShapeType.Oval, parent: g, frame: new Rectangle(x + 8, y + 8, k, k), style: { fills: Array.of(solid(colourRef(p, m, none ? 'surface-alt' : sig + '-surface'))), borders: [] } });
@@ -3376,7 +3392,7 @@ function marqueeCell(g, id, st, fam, p, m, x, y) {
   cpt(g, st === 'playing' ? 'Playing: the pause control is held down' : 'Paused', m, x, y + 58, 300, { name: 'Note', color: MU(p, m).sketch });
 }
 function overlayBadgeCell(g, id, st, fam, p, m, x, y) {
-  const F = SPF(), W = 288, H = 88;
+  const F = SPF(), W = 288, H = 88 + (IWELL(20) - 20) / 2; // R-67: the grown badge keeps 16pt to the row's edge
   resinPanel(g, p, m, x, y, W, H, 'Host row / Resin', FR());
   avatarDisc(g, p, m, x + 16, y + 20, 48, 'initials');
   lbl(g, 'Ana Silva', m, x + 16 + 48 + F.gap, y + 33.5, 160, { name: 'Name', color: TX(p, m).sketch, weight: 700 });
@@ -4092,19 +4108,19 @@ function couponCell(g, id, st, fam, p, m, x, y) {
   if (sig) helperLine(g, p, m, x + N, y + H + 8 + dy, W, sig, st === 'applied' ? '20% off applied' : 'This code has expired');
 }
 function checkoutSteps(g, p, m, id, st, fam, x0, y0, raised) {
-  const F = SPF(), N = F.nest, sig = sigFor(fam, st), steps = Array.of('Basket', 'Delivery', 'Payment'), gap = 16, x = x0 + N, y = y0 + N; let sx = x;
-  const widthOf = (t, i) => { const subj = i === 1, glyph = i === 0 || (subj && (st === 'complete' || !!sig)); return (glyph ? F.edge + 16 + F.gap : F.textEdge) + Math.round(t.length * 7.6) + 10 + F.textEdge; };
-  let W = 2 * N + 2 * gap; steps.forEach((t, i) => { W += widthOf(t, i); }); resinPanel(g, p, m, x0, y0, W, 44 + 2 * N, 'Steps frame / Resin', (44 + 2 * N) / 2); /* R-10 */
-  steps.forEach((t, i) => { const subj = i === 1, done = i === 0 || (subj && st === 'complete'), glyph = done || (subj && !!sig), tw = Math.round(t.length * 7.6) + 10, w = (glyph ? F.edge + 16 + F.gap : F.textEdge) + tw + F.textEdge, part = new Group({ name: 'Step / ' + (i + 1), parent: g });
-    if (i) rect(g, 'Connector', sx - gap + 4, y + 21.25, gap - 8, 1.5, fillS(p, m, done || subj ? 'primary' : 'edge'));
-    const mat = subj && fam === 'dipped' ? 'Haze dipped' : 'Haze'; hazePlate(part, p, m, mat, sx, y, w, 44, 'Step / Haze', 22);
-    if (raised && done) faceLayer(part, p, m, SEED.control.states.hover.face, sx, y, w, 44, 22);
-    if (subj && fam === 'dipped') selectedTint(part, p, m, sx, y, w, 44, 22);
+  const F = SPF(), N = F.nest, sig = sigFor(fam, st), steps = Array.of('Basket', 'Delivery', 'Payment'), gap = 16, x = x0 + N, y = y0 + N, SH = IHOLD(g, GLYPH.check, 16, IHOLD(g, GLYPH.alert, 16, 44, F.edge), F.edge); let sx = x; // R-67: a step grows to hold its 1.5x glyph
+  const widthOf = (t, i) => { const subj = i === 1, glyph = i === 0 || (subj && (st === 'complete' || !!sig)); return (glyph ? F.edge + IBOX(16) + F.gap : F.textEdge) + Math.round(t.length * 7.6) + 10 + F.textEdge; };
+  let W = 2 * N + 2 * gap; steps.forEach((t, i) => { W += widthOf(t, i); }); resinPanel(g, p, m, x0, y0, W, SH + 2 * N, 'Steps frame / Resin', (SH + 2 * N) / 2); /* R-10 */
+  steps.forEach((t, i) => { const subj = i === 1, done = i === 0 || (subj && st === 'complete'), glyph = done || (subj && !!sig), tw = Math.round(t.length * 7.6) + 10, w = (glyph ? F.edge + IBOX(16) + F.gap : F.textEdge) + tw + F.textEdge, part = new Group({ name: 'Step / ' + (i + 1), parent: g });
+    if (i) rect(g, 'Connector', sx - gap + 4, y + SH / 2 - 0.75, gap - 8, 1.5, fillS(p, m, done || subj ? 'primary' : 'edge'));
+    const mat = subj && fam === 'dipped' ? 'Haze dipped' : 'Haze'; hazePlate(part, p, m, mat, sx, y, w, SH, 'Step / Haze', SH / 2);
+    if (raised && done) faceLayer(part, p, m, SEED.control.states.hover.face, sx, y, w, SH, SH / 2);
+    if (subj && fam === 'dipped') selectedTint(part, p, m, sx, y, w, SH, SH / 2);
     if (subj && sig) part.layers[0].layers[0].style.borders = Array.of({ color: colourRef(p, m, sig + '-ink'), thickness: 1.5, position: 'Inside', fillType: 'Color' });
-    if (subj && fam === 'focus') focusRing(part, p, m, sx, y, w, 44, 22);
+    if (subj && fam === 'focus') focusRing(part, p, m, sx, y, w, SH, SH / 2);
     const ink = subj && sig ? col(p, m, sig + '-ink') : subj && fam === 'dipped' ? col(p, m, BP().markInk) : done ? col(p, m, 'primary') : TX(p, m);
-    let tx = sx + F.textEdge; if (glyph) { (subj && st === 'error' ? GLYPH.alert : GLYPH.check)(part, sx + F.edge, y + 14, 16, ink); tx = sx + F.edge + 16 + F.gap; }
-    cpt(part, t, m, tx, y + 13, tw, { name: 'Step label', color: ink.sketch, weight: subj && fam === 'dipped' ? 800 : 700 });
+    let tx = sx + F.textEdge; if (glyph) { (subj && st === 'error' ? GLYPH.alert : GLYPH.check)(part, sx + F.edge + IPAD(16), y + (SH - 16) / 2, 16, ink); tx = sx + F.edge + IBOX(16) + F.gap; }
+    cpt(part, t, m, tx, y + (SH - 18) / 2, tw, { name: 'Step label', color: ink.sketch, weight: subj && fam === 'dipped' ? 800 : 700 });
     part.adjustToFit(); sx += w + gap; });
 }
 function checkoutStepsCell(g, id, st, fam, p, m, x, y) {
@@ -4140,15 +4156,15 @@ function addressCell(g, id, st, fam, p, m, x, y) {
 }
 function sigDot(g, p, m, sig, x, y) { const W = IWELL(28), d = (W - 28) / 2; ovalS(g, 'Symbol well', x, y - d, W, W, fillS(p, m, sig + '-surface')); const gl = sigGlyph(sig), gs = gl === GLYPH.alert ? 10 : 12; gl(g, x + W / 2 - gs / 2, y + 14 - gs / 2, gs, col(p, m, sig + '-ink')); }
 function orderCell(g, id, st, fam, p, m, x, y) {
-  const F = SPF(), N = F.nest, W = 336, hh = 2 * F.textLine + 28 + 8 + 2 * 32, sig = sigFor(fam, st);
+  const F = SPF(), N = F.nest, W = 336, DD = (IWELL(28) - 28) / 2, hh = 2 * F.textLine + 28 + 2 * DD + 8 + 2 * 32, sig = sigFor(fam, st);
   resinPanel(g, p, m, x, y, W, hh + 2 * N, 'Order frame / Resin', FR());
   const part = new Group({ name: 'Part', parent: g }); hazePlate(part, p, m, 'Haze', x + N, y + N, W - 2 * N, hh, 'Order / Haze', IR());
   const ix = x + N + F.textEdge, iw = W - 2 * N - 2 * F.textEdge, ty = y + N + F.textLine, sx = ix + iw - 120, PS = SEED.control.states.loading.progress.size;
-  lbl(part, 'Order 10482', m, ix, ty + 3.5, 140, { name: 'Order title', color: TX(p, m).sketch, weight: 700 });
-  if (fam === 'held') { heldRing(part, p, m, sx, ty + (28 - PS) / 2); cpt(part, 'Pending', m, sx + PS + F.gap, ty + 5, 120 - PS - F.gap, { name: 'Status', color: MU(p, m).sketch, weight: 700 }); }
-  else if (sig) { sigDot(part, p, m, sig, sx, ty); cpt(part, 'Shipped', m, sx + IWELL(28) + 8, ty + 5, 84, { name: 'Status', color: col(p, m, sig + '-ink').sketch, weight: 700 }); }
-  else cpt(part, st === 'cancelled' ? 'Cancelled' : 'Paid', m, sx + 36, ty + 5, 84, { name: 'Status', color: MU(p, m).sketch, weight: 700 });
-  sumRows(part, p, m, Array.of(Array.of('2 items', '€76.80'), Array.of('Total', '€80.80')), ix, ty + 28 + 8 + 8, iw);
+  lbl(part, 'Order 10482', m, ix, ty + DD + 3.5, 140, { name: 'Order title', color: TX(p, m).sketch, weight: 700 });
+  if (fam === 'held') { heldRing(part, p, m, sx, ty + DD + (28 - PS) / 2); cpt(part, 'Pending', m, sx + PS + F.gap, ty + DD + 5, 120 - PS - F.gap, { name: 'Status', color: MU(p, m).sketch, weight: 700 }); }
+  else if (sig) { sigDot(part, p, m, sig, sx, ty + DD); cpt(part, 'Shipped', m, sx + IWELL(28) + 8, ty + DD + 5, 84, { name: 'Status', color: col(p, m, sig + '-ink').sketch, weight: 700 }); }
+  else cpt(part, st === 'cancelled' ? 'Cancelled' : 'Paid', m, sx + 36, ty + DD + 5, 84, { name: 'Status', color: MU(p, m).sketch, weight: 700 });
+  sumRows(part, p, m, Array.of(Array.of('2 items', '€76.80'), Array.of('Total', '€80.80')), ix, ty + 28 + 2 * DD + 8 + 8, iw);
   dimPart(part, fam === 'quiet');
 }
 function deliveryCell(g, id, st, fam, p, m, x, y) {
@@ -4327,10 +4343,10 @@ function feedRows(g, p, m, x, y, w, fresh, mat, bold) {
   return FEED.length * (rh + F.beside) - F.beside;
 }
 function activityCell(g, id, st, fam, p, m, x, y) {
-  const F = SPF(), N = F.nest, hh = 3 * 64 + 2 * F.beside, sig = sigFor(fam, st), H = N + 28 + F.textLine + hh + N; // a 28 header band: the Live well clears the frame and the rows by 16 (10A)
-  resinPanel(g, p, m, x, y, BW6, H, 'Feed / Resin', FR()); blockTitle(g, p, m, 'Activity', x + F.textEdge, y + N + 3.5, 200);
-  if (st === 'live') { sigDot(g, p, m, sig, x + BW6 - F.textEdge - 40 - 8 - IWELL(28), y + N); cpt(g, 'Live', m, x + BW6 - F.textEdge - 40, y + N + 5, 40, { name: 'Live', color: col(p, m, sig + '-ink').sketch, weight: 700 }); }
-  const ry = y + N + 28 + F.textLine, rw = BW6 - 2 * N;
+  const F = SPF(), N = F.nest, hh = 3 * 64 + 2 * F.beside, sig = sigFor(fam, st), DW = IWELL(28), DD = (DW - 28) / 2, H = N + DW + F.textLine + hh + N; // a 28 header band: the Live well clears the frame and the rows by 16 (10A)
+  resinPanel(g, p, m, x, y, BW6, H, 'Feed / Resin', FR()); blockTitle(g, p, m, 'Activity', x + F.textEdge, y + N + DD + 3.5, 200);
+  if (st === 'live') { sigDot(g, p, m, sig, x + BW6 - F.textEdge - 40 - 8 - DW, y + N + DD); cpt(g, 'Live', m, x + BW6 - F.textEdge - 40, y + N + DD + 5, 40, { name: 'Live', color: col(p, m, sig + '-ink').sketch, weight: 700 }); }
+  const ry = y + N + DW + F.textLine, rw = BW6 - 2 * N;
   if (st === 'empty') { hazePlate(g, p, m, 'Haze', x + N, ry, rw, hh, 'Empty / Haze', IR()); lbl(g, 'Nothing yet', m, x + N, ry + hh / 2 - 22, rw, { name: 'Empty title', align: 'center', color: TX(p, m).sketch, weight: 700 }); cpt(g, 'Activity shows here as your team works', m, x + N, ry + hh / 2 + 4, rw, { name: 'Empty body', align: 'center', color: MU(p, m).sketch }); return; }
   if (fam === 'held') { hazePlate(g, p, m, 'Haze', x + N, ry, rw, hh, 'Loading / Haze', IR()); boneRows(g, p, m, x + N + F.textEdge, ry + F.textLine, Array.of(Array.of(0, 0.8, 16), Array.of(40, 0.6, 16), Array.of(80, 0.7, 16), Array.of(120, 0.5, 16)), rw - 2 * F.textEdge); return; }
   feedRows(g, p, m, x + N, ry, rw, st === 'live', 'Haze', st === 'live');
@@ -4424,7 +4440,7 @@ function onboardingCell(g, id, st, fam, p, m, x, y) {
 }
 function searchBlockCell(g, id, st, fam, p, m, x, y) {
   const map = { 'at-rest': 'closed', open: 'open', loading: 'loading', empty: 'empty', 'focus-visible': 'open' }; sub(g, 'command-palette', map[st], p, m, x, y);
-  if (fam === 'focus') { const F = SPF(); focusRing(g, p, m, x + (320 - 288) / 2 + F.nest, 12 + F.nest + y, 288 - 2 * F.nest, 44, 22); }
+  if (fam === 'focus') { const F = SPF(), wh = IHOLD(g, GLYPH.search, 16, 44, F.edge); focusRing(g, p, m, x + (320 - 288) / 2 + F.nest, 12 + F.nest + y, 288 - 2 * F.nest, wh, wh / 2); }
 }
 function editorCell(g, id, st, fam, p, m, x, y) {
   const F = SPF(), N = F.nest, sig = sigFor(fam, st), sh = 160, H = N + 44 + F.beside + sh + N;
@@ -4456,7 +4472,7 @@ function screenCell(g, id, st, fam, p, m, x, y) {
     resinPanel(sc, p, m, 16, cy, cw, ch, 'Content / Resin', FR()); hazePlate(sc, p, m, 'Haze', 16 + N, cy + N, cw - 2 * N, ch - 2 * N, 'Content / Haze', IR());
     const ix = 16 + N + F.textEdge, iw = cw - 2 * N - 2 * F.textEdge;
     if (fam === 'held') { boneRows(sc, p, m, ix, cy + N + F.textLine, Array.of(Array.of(0, 0.6, 18), Array.of(34, 1, 14), Array.of(58, 0.8, 14), Array.of(82, 0.9, 14)), iw); return; }
-    if (st === 'error') { sigDot(sc, p, m, 'danger', ix, cy + N + F.textLine); lbl(sc, 'Couldn’t load reports', m, ix + IWELL(28) + 8, cy + N + F.textLine + 3.5, iw - IWELL(28) - 8, { name: 'Error', color: TX(p, m).sketch, weight: 700 }); ctl(sc, p, m, 'neutral', 'default', ix, cy + N + F.textLine + 44, 'Try again', { h: 44, name: 'Retry' }); return; }
+    if (st === 'error') { const DD = (IWELL(28) - 28) / 2; sigDot(sc, p, m, 'danger', ix, cy + N + F.textLine + DD); lbl(sc, 'Couldn’t load reports', m, ix + IWELL(28) + 8, cy + N + F.textLine + DD + 3.5, iw - IWELL(28) - 8, { name: 'Error', color: TX(p, m).sketch, weight: 700 }); ctl(sc, p, m, 'neutral', 'default', ix, cy + N + F.textLine + IWELL(28) + F.beside, 'Try again', { h: 44, name: 'Retry' }); return; }
     lbl(sc, 'Quarterly report', m, ix, cy + N + F.textLine, iw, { name: 'Content title', color: TX(p, m).sketch, weight: 700 }); cpt(sc, 'Revenue grew across every region.', m, ix, cy + N + F.textLine + 26, iw, { name: 'Content body', color: MU(p, m).sketch }); });
 }
 function pageHeaderCell(g, id, st, fam, p, m, x, y) {
@@ -4503,13 +4519,13 @@ function commandBarCell(g, id, st, fam, p, m, x, y) {
   if (st === 'overflowing') ctl(g, p, m, 'neutral', 'default', cx, y + N, '+1', { h: 44, w: 64, name: 'Overflow' });
 }
 function statusBarCell(g, id, st, fam, p, m, x, y) {
-  const F = SPF(), N = F.nest, W = 400, sig = sigFor(fam, st); frostPanel(g, p, m, x, y, W, 44 + 2 * N, 'Window chrome / Frost', FR());
-  const sb = materialPlate(g, 'Stone', p, m, x + N, y + N, W - 2 * N, 44); sb.name = 'Status bar / Stone'; rounded(sb.layers[0], 22);
+  const F = SPF(), N = F.nest, W = 400, sig = sigFor(fam, st), SH = IHOLD(g, GLYPH.alert, 18, 44, F.edge), Y = (SH - 18) / 2; /* R-67: the bar grows to hold its 1.5x alert */ frostPanel(g, p, m, x, y, W, SH + 2 * N, 'Window chrome / Frost', FR());
+  const sb = materialPlate(g, 'Stone', p, m, x + N, y + N, W - 2 * N, SH); sb.name = 'Status bar / Stone'; rounded(sb.layers[0], SH / 2);
   let tx = x + N + F.textEdge;
-  if (fam === 'held') { heldRing(g, p, m, x + N + F.edge, y + N + 14); tx = x + N + F.edge + 16 + F.gap; }
-  if (sig) { GLYPH.alert(g, x + N + F.edge, y + N + 13, 18, col(p, m, sig + '-ink')); tx = x + N + F.edge + 18 + F.gap; }
-  cpt(g, st === 'busy' ? 'Syncing 3 files' : st === 'error' ? 'Sync failed · Retry' : 'All changes saved', m, tx, y + N + 13, 220, { name: 'Status', color: (sig ? col(p, m, sig + '-ink') : TX(p, m)).sketch, weight: 600 });
-  cpt(g, 'Ln 12, Col 4', m, x + W - N - F.textEdge - 100, y + N + 13, 100, { name: 'Position', align: 'right', color: TX(p, m).sketch });
+  if (fam === 'held') { heldRing(g, p, m, x + N + F.edge, y + N + (SH - 16) / 2); tx = x + N + F.edge + 16 + F.gap; }
+  if (sig) { GLYPH.alert(g, x + N + F.edge + IPAD(18), y + N + Y, 18, col(p, m, sig + '-ink')); tx = x + N + F.edge + IBOX(18) + F.gap; }
+  cpt(g, st === 'busy' ? 'Syncing 3 files' : st === 'error' ? 'Sync failed · Retry' : 'All changes saved', m, tx, y + N + Y, 220, { name: 'Status', color: (sig ? col(p, m, sig + '-ink') : TX(p, m)).sketch, weight: 600 });
+  cpt(g, 'Ln 12, Col 4', m, x + W - N - F.textEdge - 100, y + N + Y, 100, { name: 'Position', align: 'right', color: TX(p, m).sketch });
 }
 function workspaceCell(g, id, st, fam, p, m, x, y) {
   screenBox(g, p, m, x, y, (sc, w, h) => { const F = SPF(), N = F.nest, focus = st === 'focus-mode', sw = focus ? 0 : 104, iw = focus ? 0 : 124, mx = 8 + (sw ? sw + 8 : 0), mw = w - mx - 8 - (iw ? iw + 8 : 0);

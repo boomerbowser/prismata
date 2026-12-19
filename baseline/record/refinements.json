@@ -5663,6 +5663,25 @@
     "why": "At 1.5x about the centre a glyph crossed the spacing floors (R-46, 10A) in 40 places across 27 components. 50 is the smallest even size that keeps the 16pt edge floor around an 18pt chevron or a 16pt copy glyph at 1.5x; 4pt more keeps the 8pt floor in a symbol well."
    }
   }
+ },
+ {
+  "id": "R-67",
+  "date": "2026-12-19",
+  "scope": "record",
+  "status": "ruled (core PR #47, question 2, A): controls keep 44pt. Inside a control (a Shell no taller than control.height) a glyph's edge and corner floors are measured to its box, its drawn extent divided by icon.scale about its centre, so it may reach a quarter of its box past it. Wells, gaps, fields and every glyph outside a control still grow as R-66 answered. The controls R-66 grew to 50pt return to 44.",
+  "meridian": "2A",
+  "question": "core PR #47 in boomerbowser/prismata, question 2, \"Controls that hold a glyph\" (A: controls keep 44pt and the floor inside a control is measured to the glyph's box; B: every control 56pt; C: each control 48 to 56pt; D: about 1.2x inside controls)",
+  "set": {
+   "icon": {
+    "value": {
+     "control": 44,
+     "inControl": "box",
+     "field": 50
+    },
+    "core": "R-66: icon-only controls grew to 50pt",
+    "why": "At 1.5x a glyph's frame is 16 to 24pt across, and a 44pt control keeps 16pt above and below only up to 12pt. Measured to its box, every glyph in a 44pt control holds the floor, so rows stay even, targets stay 44 and every glyph stays 1.5x. Outside a control a field's well grows to hold its glyph: 50 is the smallest even size that keeps 16pt above and below the 1.5x magnifier (16pt box) and calendar (18pt box); the builder measures it from the glyph's drawing."
+   }
+  }
  }
  ]
 }

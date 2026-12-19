@@ -938,9 +938,9 @@ Values that belong to one component family and would be wrong to reuse elsewhere
 | --- | --- | --- | --- |
 | `component.icon.size` | dimension | `20px` | An icon in running content or beside a label |
 | `component.icon.action` | dimension | `24px` | The single icon inside an icon button |
-| `component.icon.scale` | number | `1.5` | R-65: a glyph is drawn this many times the size of its box, about the box's centre. Strokes stay 2pt. A control's own mark, such as a checkbox's check, keeps its box. R-66: the layout makes room for the glyph's new extent. |
-| `component.icon.control` | dimension | `50px` | R-66: an icon-only control whose glyph at R-65's size would cross the 16pt edge floor grows to this size. |
+| `component.icon.scale` | number | `1.5` | R-65: a glyph is drawn this many times the size of its box, about the box's centre. Strokes stay 2pt. A control's own mark, such as a checkbox's check, keeps its box. R-66: the layout makes room for the glyph's new extent. R-67: inside a control, which keeps its size, the floors are measured to the glyph's box, its extent divided by this factor. |
 | `component.icon.well` | dimension | `4px` | R-66: how much a symbol well or small badge grows so its glyph at R-65's size keeps the 8pt edge floor. |
+| `component.icon.field` | dimension | `50px` | R-67: the well of a field whose glyph at R-65's size would cross the 16pt floor at 44pt (the magnifier, the calendar) grows to this height. |
 
 ### Component · choice
 

@@ -326,6 +326,9 @@
       '--pr-progress-ring-stroke':data.component.progress.ringStroke+'px',
       /* R-65: a glyph is drawn this many times its box (the sprite's paths carry it); R-66 gives it room */
       '--pr-icon-scale':String(data.component.icon.scale),
+      /* R-66: a symbol well grows by icon.well around its 1.5x glyph; R-67: a field holding the magnifier or calendar takes icon.field */
+      '--pr-symbol-well-size':(32+data.component.icon.well)+'px',
+      '--pr-icon-field':data.component.icon.field+'px',
       '--pr-content-muted':p.muted,
       '--pr-content-own-text':p.onPrimarySoft,
       '--pr-stone-feather':s.reduced?'0px':data.material.stoneFeather+'px',

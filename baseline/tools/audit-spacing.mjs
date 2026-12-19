@@ -22,6 +22,13 @@ export function measureSpacing(pages, seed) {
   const SP = seed.spacingProposal || { floors: { edge: 8, textEdge: 12, corner: 4, gap: 8, textLine: 8, mark: 2, nest: 8, beside: 8 }, compact: { under: 44, floors: { edge: 4, textEdge: 8, corner: 4, gap: 4, textLine: 4, mark: 2, nest: 4, beside: 4 } } };
   // R-50: the Text fields and Selects components set their well (tags, a transfer's rows) the nest floor less 4pt inside their own shell or frame
   const RIM = SP.fieldRim, rimDrop = (comp, H) => (RIM && (RIM.ids.indexOf(comp) !== -1 || (RIM.parts || []).indexOf(comp) !== -1) && /^(Shell|Resin)$/.test(H.name) ? RIM.drop : 0);
+  // R-67 (Meridian, 19 December 2026, 2A): inside a control (a Shell no taller than control.height) a glyph's edge and corner
+  // floors are measured to its box: what is drawn, divided by icon.scale about its centre (its extent before R-65), so the
+  // glyph may reach a quarter of its box past it. Its gap to a label, and every glyph outside a control, are measured from
+  // what is drawn.
+  const ICON = seed.icon || {}, K = ICON.scale || 1, CTLH = (seed.control && seed.control.height) || 48;
+  const inControl = (S) => ICON.inControl === 'box' && K !== 1 && S.name === 'Shell' && Math.min(S.r.w, S.r.h) <= CTLH;
+  const boxed = (it) => { const c = { x: it.r.x + it.r.w / 2, y: it.r.y + it.r.h / 2 }; return { x: c.x + (it.r.x - c.x) / K, y: c.y + (it.r.y - c.y) / K, w: it.r.w / K, h: it.r.h / K }; };
   let FS = SP.floors, FC = SP.compact.floors; const tierOf = (S) => (Math.min(S.r.w, S.r.h) < SP.compact.under ? 'compact' : 'standard'); // a control shorter than the touch target takes the compact floors
   let F = FS;
   const SURF = /^(Shell|Pad|Haze|Haze raised|Haze dipped|Stone|Stone raised|Stone dipped|Resin|Frost|Symbol well|Well)$/;
@@ -63,7 +70,7 @@ export function measureSpacing(pages, seed) {
     for (const it of items) { const anchorX = it.kind !== 'text' ? null : it.align === 'left' ? it.r.x + 1 : it.align === 'right' ? it.r.x + it.r.w - 1 : it.r.x + it.r.w / 2; // a text box is wider than its words: place it by its starting edge (or its centre)
       let S = surfs.filter((s) => s.z < it.z && above(s, it.z) && (it.kind === 'text' ? (anchorX >= s.r.x && anchorX <= s.r.x + s.r.w && it.r.y >= s.r.y - 1 && it.r.y + it.r.h <= s.r.y + s.r.h + 1) : inside(it.r, s.r, 1))).sort((a, b) => b.z - a.z)[0]; /* the topmost surface under it: a panel drawn over a card covers the card */ if (!S) continue; if (it.kind !== 'text' && rimOf(S)) S = rimOf(S); if (S.name === 'Pad') S = surfs.filter((q) => q.name === 'Shell' && q.z < S.z && inside(S.r, q.r, 1)).sort((a, b) => a.r.w * a.r.h - b.r.w * b.r.h)[0] || S; // a Pad is material: its label sits on the shell
       measured++; it.S = S; (on.get(S) || on.set(S, []).get(S)).push(it); F = tierOf(S) === 'compact' ? FC : FS;
-      const s = S.r, r = it.r, where = { board, comp, state, item: it.name, kind: it.kind, on: S.name, tier: tierOf(S) };
+      const s = S.r, r = it.kind === 'item' && !MARK.test(it.name) && inControl(S) ? boxed(it) : it.r, where = { board, comp, state, item: it.name, kind: it.kind, on: S.name, tier: tierOf(S), size: [r1(s.w), r1(s.h)], boxed: r !== it.r };
       const top = r.y - s.y, bottom = s.y + s.h - (r.y + r.h), left = r.x - s.x, right = s.x + s.w - (r.x + r.w);
       if (it.kind === 'text') { const oneLine = r.h < it.size * 2, cap = it.size * CAP, ink = Math.min(top, bottom) + (oneLine ? (r.h - cap) / 2 : (it.size * 1.3 - cap) / 2); // the capital letters' height, centred in the line: an estimate of where the ink starts
         rows.push(Object.assign({ measure: 'text to top or bottom edge', value: r1(ink), floor: F.textLine }, where));
