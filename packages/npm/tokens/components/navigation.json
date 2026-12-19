@@ -1,0 +1,2183 @@
+{
+ "$description": "The component model for navigation. Generated from baseline/record/components/navigation.json; do not edit.",
+ "category": "navigation",
+ "components": [
+  {
+   "id": "anchor",
+   "name": "Anchor",
+   "category": "navigation",
+   "role": "navigation",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Link",
+     "kind": "label",
+     "type": "body"
+    },
+    {
+     "name": "Underline",
+     "kind": "mark"
+    },
+    {
+     "name": "External",
+     "kind": "symbol",
+     "drawnAs": "external",
+     "when": [
+      "external"
+     ]
+    }
+   ],
+   "states": {
+    "default": {
+     "family": "rest"
+    },
+    "hover": {
+     "family": "convex"
+    },
+    "focus": {
+     "family": "focus"
+    },
+    "visited": {
+     "family": "content"
+    },
+    "external": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "nav-link",
+   "name": "Nav link",
+   "category": "navigation",
+   "role": "navigation",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Fill",
+     "kind": "face",
+     "drawnAs": "Shell",
+     "when": [
+      "hover",
+      "current"
+     ]
+    },
+    {
+     "name": "Icon",
+     "kind": "symbol",
+     "drawnAs": "square"
+    },
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "label"
+    },
+    {
+     "name": "Location dot",
+     "kind": "mark",
+     "when": [
+      "current"
+     ]
+    }
+   ],
+   "states": {
+    "default": {
+     "family": "rest"
+    },
+    "hover": {
+     "family": "convex"
+    },
+    "focus": {
+     "family": "focus"
+    },
+    "current": {
+     "family": "dipped"
+    },
+    "disabled": {
+     "family": "quiet"
+    }
+   },
+   "motion": [
+    "selection"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "nav-rail",
+   "name": "Navigation rail",
+   "category": "navigation",
+   "role": "navigation",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Rail",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Destination 1",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "face",
+         "drawnAs": "Shell"
+        },
+        {
+         "name": "Tint",
+         "kind": "face",
+         "drawnAs": "Selected tint"
+        },
+        {
+         "name": "Icon",
+         "kind": "symbol",
+         "drawnAs": "ring"
+        },
+        {
+         "name": "Label",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "expanded",
+          "narrow"
+         ]
+        },
+        {
+         "name": "Location dot",
+         "kind": "mark",
+         "when": [
+          "expanded"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Destination 2",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Icon",
+         "kind": "symbol",
+         "drawnAs": "square"
+        },
+        {
+         "name": "Label",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "expanded",
+          "narrow"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Destination 3",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Icon",
+         "kind": "symbol",
+         "drawnAs": "copy"
+        },
+        {
+         "name": "Label",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "expanded",
+          "narrow"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Destination 4",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Icon",
+         "kind": "symbol",
+         "drawnAs": "bars"
+        },
+        {
+         "name": "Label",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "expanded",
+          "narrow"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "expanded": {
+     "family": "content"
+    },
+    "collapsed": {
+     "family": "rest"
+    },
+    "narrow": {
+     "family": "content"
+    }
+   },
+   "motion": [
+    "selection"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "dock",
+   "name": "Destination dock",
+   "category": "navigation",
+   "role": "navigation",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Plane",
+     "kind": "shell",
+     "drawnAs": "Shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "height": "control.height",
+      "corner": "control.shell.corner",
+      "rim": "control.shell.rim"
+     },
+     "parts": [
+      {
+       "name": "Light",
+       "kind": "sheen",
+       "geometry": {
+        "inset": "control.light.inset",
+        "blur": "control.light.blur"
+       }
+      },
+      {
+       "name": "Backing",
+       "kind": "pad",
+       "drawnAs": "Stone",
+       "surface": "stone"
+      },
+      {
+       "name": "Destination 1",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Chosen",
+         "kind": "face",
+         "drawnAs": "Dipped",
+         "when": [
+          "default",
+          "hover",
+          "focus"
+         ]
+        },
+        {
+         "name": "Tint",
+         "kind": "face",
+         "drawnAs": "Selected tint",
+         "when": [
+          "default",
+          "hover",
+          "focus"
+         ]
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "label",
+         "drawnAs": "Label"
+        }
+       ]
+      },
+      {
+       "name": "Destination 2",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "label",
+         "drawnAs": "Label"
+        }
+       ]
+      },
+      {
+       "name": "Destination 3",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "label",
+         "drawnAs": "Label"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "default": {
+     "family": "rest"
+    },
+    "selected": {
+     "family": "dipped",
+     "parts": {
+      "Destination 2": {
+       "family": "dipped",
+       "tint": "selected"
+      }
+     }
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Destination 2": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus": {
+     "family": "focus",
+     "parts": {
+      "Destination 2": {
+       "family": "focus"
+      }
+     }
+    }
+   },
+   "motion": [
+    "selection-travel"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "breadcrumbs",
+   "name": "Breadcrumbs",
+   "category": "navigation",
+   "role": "navigation",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Crumb 1",
+     "kind": "segment",
+     "role": "navigation",
+     "parts": [
+      {
+       "name": "Link",
+       "kind": "label",
+       "type": "body"
+      },
+      {
+       "name": "Underline",
+       "kind": "mark"
+      }
+     ]
+    },
+    {
+     "name": "Separator 1",
+     "kind": "symbol",
+     "drawnAs": "chevron-right"
+    },
+    {
+     "name": "Crumb 2",
+     "kind": "segment",
+     "role": "navigation",
+     "when": [
+      "default",
+      "current"
+     ],
+     "parts": [
+      {
+       "name": "Link",
+       "kind": "label",
+       "type": "body"
+      },
+      {
+       "name": "Underline",
+       "kind": "mark"
+      }
+     ]
+    },
+    {
+     "name": "Collapsed crumb",
+     "kind": "label",
+     "type": "body",
+     "drawnAs": "Collapsed crumbs",
+     "when": [
+      "collapsed"
+     ]
+    },
+    {
+     "name": "Separator 2",
+     "kind": "symbol",
+     "drawnAs": "chevron-right"
+    },
+    {
+     "name": "Current page",
+     "kind": "label",
+     "type": "body"
+    }
+   ],
+   "states": {
+    "default": {
+     "family": "rest"
+    },
+    "collapsed": {
+     "family": "rest"
+    },
+    "current": {
+     "family": "content"
+    }
+   },
+   "motion": [
+    "breadcrumb"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "tabs",
+   "name": "Tabs",
+   "category": "navigation",
+   "role": "navigation",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Plane",
+     "kind": "shell",
+     "drawnAs": "Shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "height": "control.height",
+      "corner": "control.shell.corner",
+      "rim": "control.shell.rim"
+     }
+    },
+    {
+     "name": "Light",
+     "kind": "sheen",
+     "geometry": {
+      "inset": "control.light.inset",
+      "blur": "control.light.blur"
+     }
+    },
+    {
+     "name": "Tab 1",
+     "kind": "segment",
+     "role": "navigation",
+     "parts": [
+      {
+       "name": "Chosen",
+       "kind": "face",
+       "drawnAs": "Dipped",
+       "when": [
+        "default",
+        "hover",
+        "focus",
+        "disabled"
+       ]
+      },
+      {
+       "name": "Tint",
+       "kind": "face",
+       "drawnAs": "Selected tint",
+       "when": [
+        "default",
+        "hover",
+        "focus",
+        "disabled"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "Label"
+      }
+     ]
+    },
+    {
+     "name": "Tab 2",
+     "kind": "segment",
+     "role": "navigation",
+     "parts": [
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "Label"
+      }
+     ]
+    },
+    {
+     "name": "Tab 3",
+     "kind": "segment",
+     "role": "navigation",
+     "parts": [
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "Label"
+      }
+     ]
+    },
+    {
+     "name": "Tab panel",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Panel text",
+       "kind": "label",
+       "type": "caption"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "default": {
+     "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Tab 2": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus": {
+     "family": "focus",
+     "parts": {
+      "Tab 2": {
+       "family": "focus"
+      }
+     }
+    },
+    "selected": {
+     "family": "dipped",
+     "parts": {
+      "Tab 2": {
+       "family": "dipped",
+       "tint": "selected"
+      }
+     }
+    },
+    "disabled": {
+     "family": "quiet",
+     "parts": {
+      "Tab 2": {
+       "family": "quiet"
+      }
+     }
+    }
+   },
+   "motion": [
+    "tab-in",
+    "selection-travel"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "pagination",
+   "name": "Pagination",
+   "category": "navigation",
+   "role": "navigation",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Previous",
+     "pattern": "button",
+     "variant": "neutral",
+     "with": {
+      "Icon": true
+     },
+     "role": "navigation"
+    },
+    {
+     "name": "Page 1",
+     "kind": "segment",
+     "role": "navigation",
+     "parts": [
+      {
+       "name": "Shell",
+       "kind": "shell",
+       "surface": "control",
+       "level": "float",
+       "geometry": {
+        "height": "control.height",
+        "corner": "control.shell.corner",
+        "rim": "control.shell.rim"
+       },
+       "parts": [
+        {
+         "name": "Light",
+         "kind": "sheen",
+         "geometry": {
+          "inset": "control.light.inset",
+          "blur": "control.light.blur"
+         }
+        },
+        {
+         "name": "Pad",
+         "kind": "pad",
+         "surface": "haze",
+         "geometry": {
+          "inset": "control.pad.inset"
+         }
+        },
+        {
+         "name": "Tint",
+         "kind": "face",
+         "drawnAs": "Selected tint",
+         "when": [
+          "default",
+          "disabled",
+          "hover",
+          "focus"
+         ]
+        },
+        {
+         "name": "Label",
+         "kind": "label",
+         "type": "label"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Page 2",
+     "pattern": "button",
+     "variant": "neutral",
+     "with": {
+      "Label": true
+     },
+     "role": "navigation"
+    },
+    {
+     "name": "Page 3",
+     "pattern": "button",
+     "variant": "neutral",
+     "with": {
+      "Label": true
+     },
+     "role": "navigation"
+    },
+    {
+     "name": "Ellipsis",
+     "kind": "label",
+     "type": "body",
+     "drawnAs": "Elided"
+    },
+    {
+     "name": "Next",
+     "pattern": "button",
+     "variant": "neutral",
+     "with": {
+      "Icon": true
+     },
+     "role": "navigation"
+    }
+   ],
+   "states": {
+    "default": {
+     "family": "rest"
+    },
+    "current": {
+     "family": "dipped",
+     "parts": {
+      "Page 2": {
+       "family": "dipped",
+       "tint": "selected"
+      }
+     }
+    },
+    "disabled": {
+     "family": "quiet",
+     "parts": {
+      "Previous": {
+       "family": "quiet"
+      }
+     }
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Page 2": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus": {
+     "family": "focus",
+     "parts": {
+      "Page 2": {
+       "family": "focus"
+      }
+     }
+    }
+   },
+   "motion": [
+    "selection"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "stepper",
+   "name": "Stepper",
+   "category": "navigation",
+   "role": "navigation",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Step 1",
+     "kind": "segment",
+     "role": "navigation",
+     "parts": [
+      {
+       "name": "Marker",
+       "kind": "shell",
+       "drawnAs": "Shell",
+       "surface": "resin",
+       "level": "float"
+      },
+      {
+       "name": "Done",
+       "kind": "face",
+       "drawnAs": "Face",
+       "level": "content"
+      },
+      {
+       "name": "Check",
+       "kind": "symbol",
+       "drawnAs": "check"
+      },
+      {
+       "name": "Step label",
+       "kind": "label",
+       "type": "caption"
+      }
+     ]
+    },
+    {
+     "name": "Step 2",
+     "kind": "segment",
+     "role": "navigation",
+     "parts": [
+      {
+       "name": "Marker",
+       "kind": "shell",
+       "drawnAs": "Shell",
+       "surface": "resin",
+       "level": "float"
+      },
+      {
+       "name": "Done",
+       "kind": "face",
+       "drawnAs": "Face",
+       "level": "content",
+       "when": [
+        "complete"
+       ]
+      },
+      {
+       "name": "Check",
+       "kind": "symbol",
+       "drawnAs": "check",
+       "when": [
+        "complete"
+       ]
+      },
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "error"
+       ]
+      },
+      {
+       "name": "Number",
+       "kind": "label",
+       "type": "label",
+       "when": [
+        "upcoming",
+        "current",
+        "disabled"
+       ]
+      },
+      {
+       "name": "Step label",
+       "kind": "label",
+       "type": "caption"
+      }
+     ]
+    },
+    {
+     "name": "First connector",
+     "kind": "track",
+     "drawnAs": "Connector"
+    },
+    {
+     "name": "Step 3",
+     "kind": "segment",
+     "role": "navigation",
+     "parts": [
+      {
+       "name": "Marker",
+       "kind": "shell",
+       "drawnAs": "Shell",
+       "surface": "resin",
+       "level": "float"
+      },
+      {
+       "name": "Number",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Step label",
+       "kind": "label",
+       "type": "caption"
+      }
+     ]
+    },
+    {
+     "name": "Second connector",
+     "kind": "track",
+     "drawnAs": "Connector"
+    }
+   ],
+   "states": {
+    "upcoming": {
+     "family": "content"
+    },
+    "current": {
+     "family": "dipped",
+     "parts": {
+      "Step 2": {
+       "family": "dipped",
+       "tint": "selected"
+      }
+     }
+    },
+    "complete": {
+     "family": "raised",
+     "parts": {
+      "Step 2": {
+       "family": "raised"
+      }
+     }
+    },
+    "error": {
+     "family": "signal",
+     "parts": {
+      "Step 2": {
+       "family": "signal",
+       "signal": "danger"
+      }
+     }
+    },
+    "disabled": {
+     "family": "quiet",
+     "parts": {
+      "Step 2": {
+       "family": "quiet"
+      }
+     }
+    }
+   },
+   "motion": [
+    "selection",
+    "raise-complete"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "burger",
+   "name": "Burger",
+   "category": "navigation",
+   "role": "navigation",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Button",
+     "pattern": "button",
+     "variant": "neutral",
+     "with": {
+      "Icon": true
+     },
+     "role": "navigation"
+    }
+   ],
+   "states": {
+    "closed": {
+     "family": "rest"
+    },
+    "open": {
+     "family": "dipped"
+    },
+    "hover": {
+     "family": "convex"
+    },
+    "focus": {
+     "family": "focus"
+    }
+   },
+   "motion": [
+    "icon-turn"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "command-palette",
+   "name": "Command palette",
+   "category": "navigation",
+   "role": "overlay",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Scene",
+     "kind": "slot",
+     "standIn": "scene",
+     "content": "The product's view the palette opens over",
+     "when": [
+      "closed"
+     ]
+    },
+    {
+     "name": "Page",
+     "kind": "slot",
+     "standIn": "page",
+     "content": "The product's view beneath the palette, its controls covered",
+     "when": [
+      "open",
+      "searching",
+      "empty",
+      "loading"
+     ]
+    },
+    {
+     "name": "Overlay",
+     "kind": "scrim",
+     "surface": "overlay",
+     "drawnAs": "@overlays.defaultName",
+     "when": [
+      "open",
+      "searching",
+      "empty",
+      "loading"
+     ]
+    },
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "float",
+     "when": [
+      "open",
+      "searching",
+      "empty",
+      "loading"
+     ],
+     "parts": [
+      {
+       "name": "Search",
+       "kind": "well",
+       "drawnAs": "Haze dipped",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry"
+      },
+      {
+       "name": "Search symbol",
+       "kind": "symbol",
+       "drawnAs": "search",
+       "when": [
+        "open",
+        "empty"
+       ]
+      },
+      {
+       "name": "Query",
+       "kind": "label",
+       "type": "body"
+      },
+      {
+       "name": "Group heading",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Group",
+       "when": [
+        "open"
+       ]
+      },
+      {
+       "name": "Highlight",
+       "kind": "face",
+       "drawnAs": "Haze raised",
+       "surface": "haze",
+       "when": [
+        "open"
+       ]
+      },
+      {
+       "name": "Result 1",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "Result",
+       "when": [
+        "open"
+       ]
+      },
+      {
+       "name": "Result 2",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "Result",
+       "when": [
+        "open"
+       ]
+      },
+      {
+       "name": "Held note",
+       "kind": "label",
+       "type": "caption",
+       "when": [
+        "searching",
+        "loading"
+       ]
+      },
+      {
+       "name": "Empty",
+       "kind": "label",
+       "type": "caption",
+       "when": [
+        "empty"
+       ]
+      },
+      {
+       "name": "Shortcut hint",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Keyboard hints"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "closed": {
+     "family": "rest"
+    },
+    "open": {
+     "family": "rest"
+    },
+    "searching": {
+     "family": "held"
+    },
+    "empty": {
+     "family": "content"
+    },
+    "loading": {
+     "family": "held"
+    }
+   },
+   "motion": [
+    "menu-in",
+    "menu-out"
+   ],
+   "uses": [
+    "scrim"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "tree-view",
+   "name": "Tree view",
+   "category": "navigation",
+   "role": "navigation",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Tree",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Parent row",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Face",
+         "kind": "face",
+         "drawnAs": "Haze",
+         "surface": "haze"
+        },
+        {
+         "name": "Closed",
+         "kind": "symbol",
+         "drawnAs": "chevron-right",
+         "when": [
+          "collapsed"
+         ]
+        },
+        {
+         "name": "Open",
+         "kind": "symbol",
+         "drawnAs": "chevron",
+         "when": [
+          "expanded",
+          "selected",
+          "focus",
+          "disabled",
+          "loading"
+         ]
+        },
+        {
+         "name": "Label",
+         "kind": "label",
+         "type": "label"
+        }
+       ]
+      },
+      {
+       "name": "First child",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Chosen",
+         "kind": "face",
+         "drawnAs": "Haze dipped",
+         "surface": "haze",
+         "level": "dipped",
+         "when": [
+          "selected"
+         ]
+        },
+        {
+         "name": "Tint",
+         "kind": "face",
+         "drawnAs": "Selected tint",
+         "when": [
+          "selected"
+         ]
+        },
+        {
+         "name": "Face",
+         "kind": "face",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "when": [
+          "collapsed",
+          "expanded",
+          "focus",
+          "disabled",
+          "loading"
+         ]
+        },
+        {
+         "name": "Label",
+         "kind": "label",
+         "type": "label"
+        }
+       ],
+       "when": [
+        "expanded",
+        "selected",
+        "focus",
+        "disabled",
+        "loading"
+       ]
+      },
+      {
+       "name": "Indent guide 1",
+       "kind": "divider",
+       "drawnAs": "Indent guide",
+       "when": [
+        "expanded",
+        "selected",
+        "focus",
+        "disabled",
+        "loading"
+       ]
+      },
+      {
+       "name": "Second child",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Face",
+         "kind": "face",
+         "drawnAs": "Haze",
+         "surface": "haze"
+        },
+        {
+         "name": "Label",
+         "kind": "label",
+         "type": "label"
+        }
+       ],
+       "when": [
+        "expanded",
+        "selected",
+        "focus",
+        "disabled"
+       ]
+      },
+      {
+       "name": "Indent guide 2",
+       "kind": "divider",
+       "drawnAs": "Indent guide",
+       "when": [
+        "expanded",
+        "selected",
+        "focus",
+        "disabled"
+       ]
+      },
+      {
+       "name": "Sibling row",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Face",
+         "kind": "face",
+         "drawnAs": "Haze",
+         "surface": "haze"
+        },
+        {
+         "name": "Label",
+         "kind": "label",
+         "type": "label"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "collapsed": {
+     "family": "rest"
+    },
+    "expanded": {
+     "family": "dipped",
+     "parts": {
+      "Open": {
+       "family": "dipped"
+      }
+     }
+    },
+    "selected": {
+     "family": "dipped"
+    },
+    "focus": {
+     "family": "focus",
+     "parts": {
+      "First child": {
+       "family": "focus"
+      }
+     }
+    },
+    "disabled": {
+     "family": "quiet",
+     "parts": {
+      "First child": {
+       "family": "quiet"
+      }
+     }
+    },
+    "loading": {
+     "family": "held",
+     "parts": {
+      "First child": {
+       "family": "held"
+      }
+     }
+    }
+   },
+   "motion": [
+    "accordion-in"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "affix",
+   "name": "Affix",
+   "category": "navigation",
+   "role": "navigation",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Page",
+     "kind": "slot",
+     "standIn": "page",
+     "content": "The content the bar is pinned over"
+    },
+    {
+     "name": "Bar",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "when": [
+      "pinned"
+     ]
+    },
+    {
+     "name": "Affix label",
+     "kind": "label",
+     "type": "label"
+    }
+   ],
+   "states": {
+    "inline": {
+     "family": "content"
+    },
+    "pinned": {
+     "family": "rest"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "bottom-navigation",
+   "name": "Bottom navigation",
+   "category": "navigation",
+   "role": "navigation",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Plane",
+     "kind": "shell",
+     "drawnAs": "Shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "height": "control.height",
+      "corner": "control.shell.corner",
+      "rim": "control.shell.rim"
+     },
+     "parts": [
+      {
+       "name": "Light",
+       "kind": "sheen",
+       "geometry": {
+        "inset": "control.light.inset",
+        "blur": "control.light.blur"
+       }
+      },
+      {
+       "name": "Destination 1",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Chosen",
+         "kind": "pad",
+         "drawnAs": "Haze dipped",
+         "surface": "haze",
+         "when": [
+          "at-rest",
+          "pressed",
+          "focus-visible"
+         ]
+        },
+        {
+         "name": "Tint",
+         "kind": "face",
+         "drawnAs": "Selected tint",
+         "when": [
+          "at-rest",
+          "pressed",
+          "focus-visible"
+         ]
+        },
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "when": [
+          "selected"
+         ]
+        },
+        {
+         "name": "Icon",
+         "kind": "symbol",
+         "drawnAs": "square"
+        },
+        {
+         "name": "Label",
+         "kind": "label",
+         "type": "caption"
+        }
+       ]
+      },
+      {
+       "name": "Destination 2",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Chosen",
+         "kind": "pad",
+         "drawnAs": "Haze dipped",
+         "surface": "haze",
+         "when": [
+          "selected",
+          "pressed"
+         ]
+        },
+        {
+         "name": "Tint",
+         "kind": "face",
+         "drawnAs": "Selected tint",
+         "when": [
+          "selected"
+         ]
+        },
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "when": [
+          "at-rest",
+          "focus-visible"
+         ]
+        },
+        {
+         "name": "Icon",
+         "kind": "symbol",
+         "drawnAs": "search"
+        },
+        {
+         "name": "Label",
+         "kind": "label",
+         "type": "caption"
+        }
+       ]
+      },
+      {
+       "name": "Destination 3",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze"
+        },
+        {
+         "name": "Icon",
+         "kind": "symbol",
+         "drawnAs": "ring"
+        },
+        {
+         "name": "Label",
+         "kind": "label",
+         "type": "caption"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "selected": {
+     "family": "dipped"
+    },
+    "pressed": {
+     "family": "dipped"
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Destination 2": {
+       "family": "focus"
+      }
+     }
+    }
+   },
+   "motion": [
+    "selection-travel"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "navigation-menu",
+   "name": "Navigation menu",
+   "category": "navigation",
+   "role": "navigation",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Item 1",
+     "kind": "segment",
+     "role": "navigation",
+     "parts": [
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Chevron",
+       "kind": "symbol",
+       "drawnAs": "chevron"
+      }
+     ]
+    },
+    {
+     "name": "Item 2",
+     "kind": "segment",
+     "role": "navigation",
+     "parts": [
+      {
+       "name": "Open",
+       "kind": "face",
+       "drawnAs": "Shell",
+       "surface": "control",
+       "level": "dipped",
+       "when": [
+        "open"
+       ]
+      },
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Chevron",
+       "kind": "symbol",
+       "drawnAs": "chevron"
+      }
+     ]
+    },
+    {
+     "name": "Item 3",
+     "kind": "segment",
+     "role": "navigation",
+     "parts": [
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Chevron",
+       "kind": "symbol",
+       "drawnAs": "chevron"
+      }
+     ]
+    },
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "when": [
+      "open"
+     ],
+     "parts": [
+      {
+       "name": "Link 1",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Title",
+         "kind": "label",
+         "type": "label",
+         "drawnAs": "Panel link"
+        },
+        {
+         "name": "Note",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Panel note"
+        }
+       ]
+      },
+      {
+       "name": "Link 2",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Title",
+         "kind": "label",
+         "type": "label",
+         "drawnAs": "Panel link"
+        },
+        {
+         "name": "Note",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Panel note"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "closed": {
+     "family": "rest"
+    },
+    "open": {
+     "family": "dipped"
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Item 2": {
+       "family": "focus"
+      }
+     }
+    }
+   },
+   "motion": [
+    "menu-in",
+    "menu-out"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "table-of-contents",
+   "name": "Table of contents",
+   "category": "navigation",
+   "role": "navigation",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Fill",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Entry 1",
+         "kind": "segment",
+         "role": "navigation",
+         "parts": [
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Entry"
+          }
+         ]
+        },
+        {
+         "name": "Entry 2",
+         "kind": "segment",
+         "role": "navigation",
+         "parts": [
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Entry"
+          }
+         ]
+        },
+        {
+         "name": "Entry 3",
+         "kind": "segment",
+         "role": "navigation",
+         "parts": [
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Entry"
+          }
+         ]
+        },
+        {
+         "name": "Entry 4",
+         "kind": "segment",
+         "role": "navigation",
+         "parts": [
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Entry"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "active": {
+     "family": "dipped",
+     "parts": {
+      "Entry 2": {
+       "family": "dipped",
+       "tint": "selected"
+      }
+     }
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Entry 2": {
+       "family": "focus"
+      }
+     }
+    }
+   },
+   "motion": [
+    "selection"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "menubar",
+   "name": "Menubar",
+   "category": "navigation",
+   "role": "navigation",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Item 1",
+     "kind": "segment",
+     "role": "navigation",
+     "parts": [
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "label"
+      }
+     ]
+    },
+    {
+     "name": "Item 2",
+     "kind": "segment",
+     "role": "navigation",
+     "parts": [
+      {
+       "name": "Open",
+       "kind": "face",
+       "drawnAs": "Shell",
+       "surface": "control",
+       "level": "dipped",
+       "when": [
+        "open"
+       ]
+      },
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "label"
+      }
+     ]
+    },
+    {
+     "name": "Item 3",
+     "kind": "segment",
+     "role": "navigation",
+     "parts": [
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "label"
+      }
+     ]
+    },
+    {
+     "name": "Menu",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "when": [
+      "open"
+     ],
+     "parts": [
+      {
+       "name": "Row 1",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "Row"
+      },
+      {
+       "name": "Row 2",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "Row"
+      },
+      {
+       "name": "Row 3",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "Row"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "closed": {
+     "family": "rest"
+    },
+    "open": {
+     "family": "dipped"
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Item 2": {
+       "family": "focus"
+      }
+     }
+    }
+   },
+   "motion": [
+    "menu-in",
+    "menu-out"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "submenu",
+   "name": "Submenu",
+   "category": "navigation",
+   "role": "navigation",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Menu",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "First row",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "Row"
+      },
+      {
+       "name": "Highlight",
+       "kind": "face",
+       "drawnAs": "Haze raised",
+       "when": [
+        "open",
+        "focus-visible"
+       ]
+      },
+      {
+       "name": "Open row",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "label",
+         "drawnAs": "Row"
+        },
+        {
+         "name": "Chevron",
+         "kind": "symbol",
+         "drawnAs": "chevron-right"
+        }
+       ]
+      },
+      {
+       "name": "Last row",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "Row"
+      }
+     ]
+    },
+    {
+     "name": "Submenu",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "when": [
+      "open",
+      "focus-visible"
+     ],
+     "parts": [
+      {
+       "name": "Row 1",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "Row"
+      },
+      {
+       "name": "Row 2",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "Row"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "closed": {
+     "family": "rest"
+    },
+    "open": {
+     "family": "rest"
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Row 1": {
+       "family": "focus"
+      }
+     }
+    }
+   },
+   "motion": [
+    "menu-in",
+    "menu-out"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  }
+ ]
+}

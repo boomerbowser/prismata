@@ -97,6 +97,29 @@
    ]
   },
   {
+   "category": "navigation",
+   "file": "navigation.json",
+   "components": [
+    "anchor",
+    "nav-link",
+    "nav-rail",
+    "dock",
+    "breadcrumbs",
+    "tabs",
+    "pagination",
+    "stepper",
+    "burger",
+    "command-palette",
+    "tree-view",
+    "affix",
+    "bottom-navigation",
+    "navigation-menu",
+    "table-of-contents",
+    "menubar",
+    "submenu"
+   ]
+  },
+  {
    "category": "overlays",
    "file": "overlays.json",
    "components": [
@@ -121,7 +144,6 @@
   "data-display",
   "layout",
   "media",
-  "navigation",
   "screens",
   "typography",
   "utility"
