@@ -2842,7 +2842,7 @@ A visually hidden link that appears on focus and jumps to the main region. The v
 
 ### Focus trap
 
-A region that contains keyboard focus while active. A trap boundary and two inside buttons. When active, a held ground.
+A region that contains keyboard focus while active. A trap boundary, an inside button and an inside button in the primary colour. When active, a held ground.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>inactive, active</td></tr>

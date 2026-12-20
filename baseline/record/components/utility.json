@@ -125,6 +125,7 @@
     {
      "name": "Inside 2",
      "pattern": "button",
+     "variant": "primary",
      "with": {
       "Label": true
      }
