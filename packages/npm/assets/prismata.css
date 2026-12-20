@@ -1092,10 +1092,6 @@ span.pr-field-shell::after {
 :is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:hover:not(:disabled) .pr-button-face::before {
     opacity:1
 }
-:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:is(.quiet,.danger):hover:not(:disabled) {
-    background-image:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent)),var(--pr-button-hover-convex);
-    --pr-state-image:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent)),var(--pr-button-hover-convex)
-}
 /* R-44 3A: in dark, the danger boundary stays red over hover's lights. The
  * token is `initial` in light, which leaves the variable unset, so the bare
  * button keeps the boundary it has and the face's rim is not drawn. Sketch
@@ -1167,17 +1163,26 @@ span.pr-field-shell::after {
 }
 
 /* R-44 2A: in dark, a white wash at 7% over the quiet and danger buttons' face.
- * The token is transparent in light. The boards draw it over the whole shell in
- * every state ("Resting face lift", document 04), above the shell's fills (hover's
- * convex gradient among them) and under its light and the pad, so it is the shell's own
- * background image, kept by each state below. */
+ * The token is transparent in light. The boards draw it as its own layer over the
+ * whole shell in every state ("Resting face lift", document 04): above the shell's
+ * fills and inner shadows, under its light, the pad and the bulge. In CSS that is an
+ * inset layer at the head of the state's shadow list, filling the shell. */
 .pr-button:is(.quiet,.danger) {
-    background-image:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent));
-    --pr-state-image:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent))
+    --pr-button-lift:inset 0 0 0 999px var(--pr-quiet-dark-wash,transparent)
+}
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:is(.quiet,.danger) {
+    box-shadow:var(--pr-button-lift),var(--pr-button-default-shadow,var(--pr-shadow-float))
+}
+@media(hover:hover) {
+:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:is(.quiet,.danger):hover:not(:disabled) {
+    box-shadow:var(--pr-button-lift),var(--pr-button-hover-shadow)
+}
 }
 :is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:is(.quiet,.danger):active:not(:disabled) {
-    background-image:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent));
-    --pr-state-image:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent))
+    box-shadow:var(--pr-button-lift),var(--pr-button-pressed-shadow)
+}
+:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:is(.quiet,.danger)[aria-busy=true]:not(:disabled,:focus-visible) {
+    box-shadow:var(--pr-button-lift),var(--pr-button-loading-shadow)
 }
 
 /* Held, and loading (Stage 3, task 6: R-6, R-8, R-11, R-12, R-13, R-50).
@@ -1204,10 +1209,6 @@ span.pr-field-shell::after {
 }
 :is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true]:not(:disabled) .pr-button-face::before {
     opacity:0
-}
-:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:is(.quiet,.danger)[aria-busy=true]:not(:disabled) {
-    background-image:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent));
-    --pr-state-image:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent))
 }
 :where(:root:not([data-prismata-modality=pointer])) :is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true]:focus-visible:not(:disabled) {
     box-shadow:inset 0 2px 1px var(--pr-rim),var(--pr-focus-ring)
@@ -1423,14 +1424,10 @@ span.pr-field-shell::after {
 :is(button,a.pr-button,.pr-control,.pr-field-shell,.pr-resin-haze,.pr-status)[data-prismata-state=held]::after {
     opacity:var(--pr-button-loading-light-opacity,0.5)
 }
-.pr-button:is(.quiet,.danger)[data-prismata-state=convex] {
-    background-image:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent)),var(--pr-button-hover-convex);
-    --pr-state-image:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent)),var(--pr-button-hover-convex)
-}
-.pr-button:is(.quiet,.danger):is([data-prismata-state=dipped],[data-prismata-state=held]) {
-    background-image:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent));
-    --pr-state-image:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent))
-}
+.pr-button:is(.quiet,.danger)[data-prismata-state=rest] { box-shadow:var(--pr-button-lift),var(--pr-button-default-shadow,var(--pr-shadow-float)) }
+.pr-button:is(.quiet,.danger)[data-prismata-state=convex] { box-shadow:var(--pr-button-lift),var(--pr-button-hover-shadow) }
+.pr-button:is(.quiet,.danger)[data-prismata-state=dipped] { box-shadow:var(--pr-button-lift),var(--pr-button-pressed-shadow) }
+.pr-button:is(.quiet,.danger)[data-prismata-state=held] { box-shadow:var(--pr-button-lift),var(--pr-button-loading-shadow) }
 :is(button,a.pr-button,.pr-control,.pr-field-shell,.pr-resin-haze,.pr-status,.pr-choice)[data-prismata-state=quiet] {
     opacity:var(--pr-state-quiet-opacity,0.55)
 }
