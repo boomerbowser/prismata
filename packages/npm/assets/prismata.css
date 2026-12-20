@@ -1295,17 +1295,17 @@ span.pr-field-shell::after {
  * further, and a held one stays held. A
  * dock, a navigation entry and a toggle set with a placed pill keep their own
  * selection, and a swatch takes no tint (16A). */
-:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *)) {
+:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch,.pr-applied):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *)) {
     transform:translateY(var(--pr-button-pressed-offset,2px));
     box-shadow:var(--pr-button-pressed-shadow);
     background-image:none;
     --pr-state-image:none
 }
-:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *))::after {
+:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch,.pr-applied):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *))::after {
     opacity:var(--pr-button-pressed-light-opacity,0.4);
     background-position:100% 0
 }
-:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *))::before {
+:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch,.pr-applied):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *))::before {
     /* Sketch lays the tint at the pad's own inset, 8px, crisp, over the
        squeezed and feathered pad; the tint covers that pad, so this draws the
        tint and the Haze under it as one crisp layer at 8px. */
@@ -1314,8 +1314,18 @@ span.pr-field-shell::after {
     --pr-pad-image:linear-gradient(var(--pr-selected-tint),var(--pr-selected-tint));
     filter:none
 }
-:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *)) .pr-button-face::before {
+:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch,.pr-applied):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *)) .pr-button-face::before {
     opacity:0
+}
+/* An applied filter chip (Meridian, 20 December 2026: "Keep it raised as 09 draws it").
+ * 09's filter panel draws an applied chip as "Chip / applied / default": the chip keeps its
+ * raised shell, light and pad, and the selected tint lies over the pad alone, crisp at the
+ * pad's inset. Put .pr-applied on a toggle chip that is aria-pressed. */
+:is(button,a.pr-button).pr-applied:is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true])::before {
+    inset:var(--pr-haze-inset);
+    background:linear-gradient(var(--pr-selected-tint),var(--pr-selected-tint)),var(--pr-haze-fill);
+    --pr-pad-image:linear-gradient(var(--pr-selected-tint),var(--pr-selected-tint));
+    filter:none
 }
 /* A tinted variant's label sat on its own colour; over the tint it takes the
  * text, as the neutral label does. */
@@ -1325,15 +1335,15 @@ span.pr-field-shell::after {
 /* A selected segment stays on the plane (Sketch, segmentedCell): the dipped
  * recipe's inner layers and the tint over them, 4px inside the segment with a
  * pill's ends, and the label in on-primary-soft. */
-.pr-group > :is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)) {
+.pr-group > :is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch,.pr-applied):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)) {
     transform:none;
     box-shadow:none;
     color:var(--pr-on-primary-soft)
 }
-.pr-group > :is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle))::after {
+.pr-group > :is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch,.pr-applied):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle))::after {
     opacity:var(--pr-button-default-light-opacity,1)
 }
-.pr-group > :is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle))::before {
+.pr-group > :is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch,.pr-applied):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle))::before {
     inset:4px;
     border-radius:999px;
     background:transparent;
