@@ -141,7 +141,9 @@
     // What differs between a drawn cell and the model: [] when they match.
     // A state that changes one part (its family or its tint) says where that state's layers
     // are drawn: each layer of that family must lie on that part, its centre within the part's
-    // drawn box, so a drawing that bends the wrong part fails. Order cannot say it: a board may
+    // drawn box, and a layer that wraps its part (a ring, a face, a tint; not a held ring, which
+    // sits inside) must cover at least half of it, so a drawing that bends the wrong part, or
+    // one item of a part the state names, fails. Order cannot say it: a board may
     // draw the layer just after the part, or after every part.
     function claims(id, state, family) {
       const st = (component(id).states || {})[state], out = [];
@@ -196,11 +198,21 @@
         const f = frames[i], cx = f.x + f.w / 2, cy = f.y + f.h / 2, M = 2;
         const boxOf = (name) => { const bs = []; owners.forEach((o, k) => { if (o.indexOf(name) !== -1 && at[k] != null) bs.push(frames[at[k]]); }); if (!bs.length) return null; const x = Math.min(...bs.map((b) => b.x)), y = Math.min(...bs.map((b) => b.y)); return { x, y, w: Math.max(...bs.map((b) => b.x + b.w)) - x, h: Math.max(...bs.map((b) => b.y + b.h)) - y }; };
         const on = (b) => b && cx >= b.x - M && cx <= b.x + b.w + M && cy >= b.y - M && cy <= b.y + b.h + M;
-        if (fit.some((c) => on(boxOf(c.name)))) continue;
+        // and round the part: a layer that wraps (a ring, a face, a tint; not a held ring, which
+        // sits inside) covers half of a leaf the part draws itself (its own shape, or its
+        // children's when it draws none), so a ring round one cell is not the table's fill's
+        const wraps = !(s.families && s.families.indexOf('held') !== -1);
+        const covers = (name) => {
+          if (!wraps) return true;
+          let ks = []; owners.forEach((o, k) => { if (o[o.length - 1] === name && at[k] != null) ks.push(k); });
+          if (!ks.length) owners.forEach((o, k) => { if (o.indexOf(name) !== -1 && at[k] != null) ks.push(k); });
+          return ks.some((k) => { const b = frames[at[k]], ox = Math.max(0, Math.min(f.x + f.w, b.x + b.w) - Math.max(f.x, b.x)), oy = Math.max(0, Math.min(f.y + f.h, b.y + b.h) - Math.max(f.y, b.y)); return (ox * oy) / (Math.max(b.w, 1) * Math.max(b.h, 1)) >= 0.5; });
+        };
+        if (fit.some((c) => on(boxOf(c.name)) && covers(c.name))) continue;
         // the smallest part of the model the layer does sit on, to name in the failure
         let best = null;
         owners.forEach((o, k) => { if (at[k] == null) return; const b = frames[at[k]]; if (on(b) && (!best || b.w * b.h < best.a)) best = { a: b.w * b.h, name: o[o.length - 1] }; });
-        probs.push(`${id} ${state} (${mode}): "${s.name}" is drawn on ${best ? best.name : 'no part'}, not on ${fit.map((c) => c.name).join(' or ')}, which the state changes`);
+        probs.push(`${id} ${state} (${mode}): "${s.name}" is drawn on ${best ? best.name : 'no part'}, not on ${fit.map((c) => c.name).join(' or ')}, which the state changes (where its centre lies, or what it wraps)`);
       }
       return probs;
     }

@@ -26,3 +26,12 @@ test('a layer on the neighbour of the part the state names fails', () => {
     assert.match(p[0], /"Face" is drawn on Bar 2, not on Bar 3/);
   }
 });
+
+// a ring round one item, where the state names the fill that holds them all
+const held = M.createModel({}, { patterns: {}, stateLayers: [{ name: 'Focus halo', families: ['focus'] }], notes: [], standIns: {}, glyphs: {} }, [{ category: 't', components: [{ id: 'table', parts: [{ name: 'Fill', kind: 'pad', drawnAs: 'Haze', parts: [{ name: 'Cell 1', kind: 'label', drawnAs: 'Cell' }, { name: 'Cell 2', kind: 'label', drawnAs: 'Cell' }] }], states: { focus: { parts: { Fill: { family: 'focus' } } } } }] }]);
+test('a ring round one item fails where the state names what holds it', () => {
+  const tree = { layers: [{ name: 'Haze', frame: { x: 0, y: 0, width: 300, height: 200 } }, box('Cell', 20), { name: 'Cell', frame: { x: 120, y: 0, width: 20, height: 40 } }, { name: 'Focus halo', frame: { x: 116, y: -4, width: 28, height: 48 } }] };
+  const p = held.compareCell('table', 'focus', 'focus', 'light', tree);
+  assert.equal(p.length, 1);
+  assert.match(p[0], /"Focus halo" is drawn on Cell 2, not on Fill/);
+});

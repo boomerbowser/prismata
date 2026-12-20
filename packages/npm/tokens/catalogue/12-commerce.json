@@ -46,14 +46,15 @@
     {
       "id": "discount-badge",
       "name": "Discount badge",
-      "anatomy": "A Resin shell holding a Haze pill and a badge count.",
+      "anatomy": "A shell holding a Haze fill and a badge count. At rest paints the badge count with the success pair.",
       "states": [
         "at-rest"
       ],
       "material": "Haze fill with a status accent",
       "surface": [
         "haze",
-        "control"
+        "control",
+        "status"
       ],
       "geometry": "Pill.",
       "semantics": "States what is reduced from what; a percentage alone is not a claim.",
@@ -129,7 +130,7 @@
     {
       "id": "stock-indicator",
       "name": "Stock indicator",
-      "anatomy": "A price and a stock. When in stock, low or backorder, a symbol well. When in stock, a check glyph. When low or backorder, an alert glyph. In stock paints the symbol well with the success pair. Low paints the symbol well with the attention pair. Backorder paints the symbol well with the info pair.",
+      "anatomy": "A price and a stock. When in stock, low or backorder, a symbol well. When in stock, a check glyph. When low or backorder, an alert glyph. In stock marks the symbol well, the check and the stock with the success pair. Low and backorder mark the symbol well, the alert and the stock with the attention pair.",
       "states": [
         "in-stock",
         "low",
@@ -264,7 +265,7 @@
     {
       "id": "coupon-input",
       "name": "Coupon input",
-      "anatomy": "A Resin shell holding a label, a dipped Haze well, a caret when focus visible, the value and an apply button. When applied or invalid, an alert glyph and a line of text. Applied marks the helper with the success pair. Invalid marks the well with the danger pair.",
+      "anatomy": "A Resin shell holding a dipped Haze well, a caret when focus visible, the value and an apply button and a label. When applied or invalid, an alert glyph and a line of text. Applied marks the well and the helper with the success pair. Invalid marks the well and the helper with the danger pair.",
       "states": [
         "at-rest",
         "focus-visible",
@@ -295,7 +296,7 @@
     {
       "id": "checkout-steps",
       "name": "Checkout steps",
-      "anatomy": "A Resin panel holding two steps, a connector, a step and a connector. Current takes the selected tint. Complete marks the done with the success pair. Error marks the alert with the danger pair.",
+      "anatomy": "A Resin panel holding two steps, a connector, a step and a connector. Current takes the selected tint. Complete marks step 2 and the completed with the success pair. Error marks step 2 and the alert with the danger pair.",
       "states": [
         "at-rest",
         "current",
@@ -325,7 +326,7 @@
     {
       "id": "payment-method",
       "name": "Payment method",
-      "anatomy": "A Resin panel holding two options. When invalid, an alert glyph and a line of text. Selected takes the selected tint. Invalid marks the helper with the danger pair.",
+      "anatomy": "A Resin panel holding two options. When invalid, an alert glyph and a line of text. Selected takes the selected tint. Invalid marks option 1 and the helper with the danger pair.",
       "states": [
         "at-rest",
         "selected",
@@ -384,7 +385,7 @@
     {
       "id": "order-summary",
       "name": "Order summary",
-      "anatomy": "A Resin panel holding a Haze fill with an order title, a progress track when pending, a progress arc when pending, a symbol well when shipped, a check glyph when shipped, a status, an item count, an item total, a hairline, a total and a total value. Shipped paints the symbol well with the success pair.",
+      "anatomy": "A Resin panel holding a Haze fill with an order title, a progress track when pending, a progress arc when pending, a symbol well when shipped, a check glyph when shipped, a status, an item count, an item total, a hairline, a total and a total value. Shipped marks the symbol well, the shipped and the status with the success pair.",
       "states": [
         "at-rest",
         "pending",
@@ -534,7 +535,7 @@
     {
       "id": "filter-panel",
       "name": "Filter panel",
-      "anatomy": "A Frost panel holding a raised Haze size with a group title, a chip s: a Resin shell, its light, a Haze pad and a label, a chip m: a Resin shell, its light, a Haze pad, the selected tint when applied and a label and a chip l: a Resin shell, its light, a Haze pad and a label; a raised Haze colour with a group title, a chip navy: a Resin shell, its light, a Haze pad and a label and a chip sand: a Resin shell, its light, a Haze pad, the selected tint when applied and a label; and an applied note when applied. Applied and applied take the selected tint.",
+      "anatomy": "A Frost panel holding a raised Haze size with a group title, a chip s: a Resin shell, its light, a Haze pad and a label, a chip m: a Resin shell, its light, a Haze pad, the selected tint when applied and a label and a chip l: a Resin shell, its light, a Haze pad and a label; and a raised Haze colour with a group title, a chip navy: a Resin shell, its light, a Haze pad and a label and a chip sand: a Resin shell, its light, a Haze pad, the selected tint when applied and a label. When applied, an applied note. Applied and applied take the selected tint.",
       "states": [
         "at-rest",
         "applied",
