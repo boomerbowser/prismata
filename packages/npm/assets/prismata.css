@@ -465,11 +465,16 @@ dialog.pr-dialog{position:fixed}
 .pr-field-shell :focus-visible {
     outline: 0;
 }
-/* R-67 (Meridian, "2A"): outside a control the layout still grows to a glyph. The magnifier and
-   the calendar at 1.5x would come within 16px of a 44px well's edge, so a field holding either has
-   an icon.field (50px) well, as the boards draw the search, date and date-time fields. */
-.pr-field-shell:has(use[href$="#search"], use[href$="#calendar"]) :is(input,select) {
+/* R-67 (Meridian, "2A"): outside a control the layout still grows to a glyph. A well grows to
+   icon.field (50px) where its glyph at 1.5x would come within 16px of a 44px well's edge, and
+   further where the glyph's ink needs it: the boards (04, IC-1's rebuild) draw the search,
+   password and number fields' wells at 50 and the date and date-time fields' at 52, the
+   calendar's 20pt of ink with 16pt above and below it. 52 is the drawing's number. */
+.pr-field-shell:has(use:is([href$="#search"], [href$="#eye"], [href$="#eye-off"], [href$="#minus"], [href$="#plus"])) :is(input,select) {
     min-height: var(--pr-icon-field, 50px);
+}
+.pr-field-shell:has(use[href$="#calendar"]) :is(input,select) {
+    min-height: max(var(--pr-icon-field, 50px), 52px);
 }
 /* The three recipes that take the coat off a control (a bare control, a
    navigation entry and a drag handle) have no coat to make opaque. `:where()`

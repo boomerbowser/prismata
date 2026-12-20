@@ -319,7 +319,7 @@
        "role": "text-entry",
        "drawnAs": "Haze dipped",
        "geometry": {
-        "height": "inputGeometry.field.minH",
+        "height": "icon.field",
         "corner": "shape.wellRadius",
         "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
        }
@@ -462,7 +462,7 @@
        "role": "text-entry",
        "drawnAs": "Haze dipped",
        "geometry": {
-        "height": "inputGeometry.field.minH",
+        "height": "icon.field",
         "corner": "shape.wellRadius",
         "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
        }
