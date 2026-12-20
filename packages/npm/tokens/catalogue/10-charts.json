@@ -112,7 +112,7 @@
     {
       "id": "pie-chart",
       "name": "Pie chart",
-      "anatomy": "A Resin panel holding a chart title and a Haze plot with four segments and four legends when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with a pie and four legends when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
       "states": [
         "at-rest",
         "hover",
@@ -139,7 +139,7 @@
     {
       "id": "donut-chart",
       "name": "Donut chart",
-      "anatomy": "A Resin panel holding a chart title and a Haze plot with four segments, a centre and four legends when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with a donut and four legends when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
       "states": [
         "at-rest",
         "hover",
@@ -358,7 +358,7 @@
     {
       "id": "calendar-heatmap",
       "name": "Calendar heatmap",
-      "anatomy": "A Resin panel holding a chart title and a Haze plot with 70 cells and two month labels when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with 31 cells, an active cell, 38 cells and two month labels when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
       "states": [
         "at-rest",
         "hover",

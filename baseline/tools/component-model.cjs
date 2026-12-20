@@ -111,24 +111,28 @@
     function expected(id, state) { return leaves(component(id).parts, state, []); }
 
     // Leaves of a drawn tree: { name, layers? } nodes.
-    function drawnLeaves(node) {
-      const out = [];
-      let run = [];
+    // frames (optional) gets each leaf's box in the cell, {x, y, w, h}: a glyph's is its strokes'
+    function drawnLeaves(node, frames) {
+      const out = [], fr = frames || [];
+      let run = [], runBox = [];
+      const union = (bs) => { const x = Math.min(...bs.map((b) => b.x)), y = Math.min(...bs.map((b) => b.y)); return { x, y, w: Math.max(...bs.map((b) => b.x + b.w)) - x, h: Math.max(...bs.map((b) => b.y + b.h)) - y }; };
       const flush = () => {
         let i = 0;
         while (i < run.length) {
           const g = GLYPH_LIST.find((x) => x.strokes.every((s, k) => run[i + k] === s));
-          if (g) { out.push('Glyph / ' + g.name); i += g.strokes.length; } else { out.push(GLYPH_LIST.length ? 'Glyph / ?' + run[i] : 'Glyph'); i++; }
+          if (g) { out.push('Glyph / ' + g.name); fr.push(union(runBox.slice(i, i + g.strokes.length))); i += g.strokes.length; } else { out.push(GLYPH_LIST.length ? 'Glyph / ?' + run[i] : 'Glyph'); fr.push(runBox[i]); i++; }
         }
-        run = [];
+        run = []; runBox = [];
       };
-      (function walk(n) {
+      const box = (l, ox, oy) => { const f = l.frame || { x: 0, y: 0, width: 0, height: 0 }; return { x: ox + f.x, y: oy + f.y, w: f.width, h: f.height }; };
+      (function walk(n, ox, oy) {
         for (const l of n.layers || []) {
-          if (/^Icon \//.test(l.name) && !/^Icon set \//.test(l.name)) { flush(); out.push('Glyph / ' + l.name.slice(7)); continue; } // IC-1: an icon is one glyph, its hidden box and parts set aside
-          if (/^Glyph \//.test(l.name)) { run.push(l.name.slice(8)); continue; }
-          if (l.layers && l.layers.length) walk(l); else if (!l.layers) { flush(); out.push(l.name); }
+          const b = box(l, ox, oy);
+          if (/^Icon \//.test(l.name) && !/^Icon set \//.test(l.name)) { flush(); out.push('Glyph / ' + l.name.slice(7)); fr.push(b); continue; } // IC-1: an icon is one glyph, its hidden box and parts set aside
+          if (/^Glyph \//.test(l.name)) { run.push(l.name.slice(8)); runBox.push(b); continue; }
+          if (l.layers && l.layers.length) walk(l, b.x, b.y); else if (!l.layers) { flush(); out.push(l.name); fr.push(b); }
         }
-      })(node);
+      })(node, 0, 0);
       flush();
       return out;
     }
@@ -136,8 +140,9 @@
 
     // What differs between a drawn cell and the model: [] when they match.
     // A state that changes one part (its family or its tint) says where that state's layers
-    // are drawn: each layer of that family must sit against that part's leaves (just before,
-    // among or just after them), so a drawing that bends the wrong part fails.
+    // are drawn: each layer of that family must lie on that part, its centre within the part's
+    // drawn box, so a drawing that bends the wrong part fails. Order cannot say it: a board may
+    // draw the layer just after the part, or after every part.
     function claims(id, state, family) {
       const st = (component(id).states || {})[state], out = [];
       for (const name of Object.keys((st && st.parts) || {})) {
@@ -147,19 +152,19 @@
       return out;
     }
     function compareCell(id, state, family, mode, tree) {
-      const owners = [], got = drawnLeaves(tree), want = leaves(component(id).parts, state, [], owners), probs = [];
+      const owners = [], frames = [], got = drawnLeaves(tree, frames), want = leaves(component(id).parts, state, [], owners), probs = [], at = [], layers = [];
       const cl = claims(id, state, family);
       const span = (name) => { let a = -1, b = -1; owners.forEach((o, i) => { if (o.indexOf(name) !== -1) { if (a < 0) a = i; b = i; } }); return [a, b]; };
       const placed = (layer, w) => {
         const fit = cl.filter((c) => (layer.name === 'Selected tint' ? c.tint || c.family === 'dipped' : c.family && layer.families && layer.families.indexOf(c.family) !== -1));
         if (!fit.length) return null;
-        for (const c of fit) { const sp = span(c.name); if (sp[0] < 0) return `${id} ${state}: the state names part ${c.name}, which this state does not draw`; if (w >= sp[0] && w <= sp[1] + 1) return null; }
-        return `${id} ${state} (${mode}): "${layer.name}" is drawn by ${owners[w] ? owners[w].join(' / ') : 'the end'}, not by ${fit.map((c) => c.name).join(' or ')}, which the state changes`;
+        for (const c of fit) { const sp = span(c.name); if (sp[0] < 0) return `${id} ${state}: the state names part ${c.name}, which this state does not draw`; }
+        return null; // where the layer lies is read from its box, below: a board may draw it last
       };
       let w = 0, prev = null;
       for (let i = 0; i < got.length; i++) {
         const n = got[i];
-        if (w < want.length && same(n, want[w])) { w++; prev = n; continue; }
+        if (w < want.length && same(n, want[w])) { at[w] = i; w++; prev = n; continue; }
         if (n === 'Transition note' && got.indexOf('Part-way note', i) !== -1) {
           // a movement drawn part-way: a run of the cell's own leaves, drawn again; a recipe that
           // clips (the toast's) begins the run with its mask, which is no part of the component
@@ -175,13 +180,28 @@
           if (s.families && s.families.indexOf(family) === -1) probs.push(`${id} ${state}: "${n}" is drawn, but the ${family} family does not draw it`);
           if (s.modes && s.modes.indexOf(mode) === -1) probs.push(`${id} ${state}: "${n}" is drawn in ${mode} mode, which does not draw it`);
           if (s.follows && prev !== s.follows) probs.push(`${id} ${state}: "${n}" is drawn after "${prev}", not after "${s.follows}"`);
-          if (!s.modes) { const pl = placed(s, w); if (pl) probs.push(pl); }
+          if (!s.modes) { const pl = placed(s, w); if (pl) probs.push(pl); else layers.push({ s, i }); }
           prev = n; continue;
         }
         probs.push(`${id} ${state} (${mode}): drawn [${got.join(', ')}], the model says [${want.join(', ')}]`);
         return probs;
       }
       if (w < want.length) probs.push(`${id} ${state} (${mode}): drawn [${got.join(', ')}], the model says [${want.join(', ')}]`);
+      // where a state's layer is drawn, by its box: its centre must lie on the part the state
+      // names (order alone cannot tell a part from the one after it, whose run it also touches)
+      if (!probs.length) for (const { s, i } of layers) {
+        if (s.families && s.families.indexOf('lift') !== -1) continue; // where it was: not where it is
+        const fit = cl.filter((c) => (s.name === 'Selected tint' ? c.tint || c.family === 'dipped' : c.family && s.families && s.families.indexOf(c.family) !== -1));
+        if (!fit.length) continue;
+        const f = frames[i], cx = f.x + f.w / 2, cy = f.y + f.h / 2, M = 2;
+        const boxOf = (name) => { const bs = []; owners.forEach((o, k) => { if (o.indexOf(name) !== -1 && at[k] != null) bs.push(frames[at[k]]); }); if (!bs.length) return null; const x = Math.min(...bs.map((b) => b.x)), y = Math.min(...bs.map((b) => b.y)); return { x, y, w: Math.max(...bs.map((b) => b.x + b.w)) - x, h: Math.max(...bs.map((b) => b.y + b.h)) - y }; };
+        const on = (b) => b && cx >= b.x - M && cx <= b.x + b.w + M && cy >= b.y - M && cy <= b.y + b.h + M;
+        if (fit.some((c) => on(boxOf(c.name)))) continue;
+        // the smallest part of the model the layer does sit on, to name in the failure
+        let best = null;
+        owners.forEach((o, k) => { if (at[k] == null) return; const b = frames[at[k]]; if (on(b) && (!best || b.w * b.h < best.a)) best = { a: b.w * b.h, name: o[o.length - 1] }; });
+        probs.push(`${id} ${state} (${mode}): "${s.name}" is drawn on ${best ? best.name : 'no part'}, not on ${fit.map((c) => c.name).join(' or ')}, which the state changes`);
+      }
       return probs;
     }
 
