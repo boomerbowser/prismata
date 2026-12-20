@@ -1070,14 +1070,14 @@
        "name": "Glyph",
        "kind": "symbol",
        "drawnAs": "ring"
-      },
-      {
-       "name": "Host label",
-       "kind": "label",
-       "type": "label"
       }
      ],
      "role": "action"
+    },
+    {
+     "name": "Host label",
+     "kind": "label",
+     "type": "label"
     },
     {
      "name": "Badge",

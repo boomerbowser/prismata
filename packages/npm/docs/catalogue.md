@@ -1658,7 +1658,7 @@ Overlapping avatars with an overflow count. Four avatars. When overflowing, an o
 
 ### Badge
 
-A small count or label attached to a host element. A Resin shell holding its light, a Haze pad, a glyph and a host label. When count, zero or overflow, a Resin shell holding a Haze fill with a badge count. When dot, a dot. When hidden, an empty place.
+A small count or label attached to a host element. A Resin shell holding its light, a Haze pad and a glyph and a host label. When count, zero or overflow, a Resin shell holding a Haze fill with a badge count. When dot, a dot. When hidden, an empty place.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>count, dot, zero, overflow, hidden</td></tr>
