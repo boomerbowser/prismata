@@ -854,7 +854,7 @@
          ]
         },
         {
-         "name": "Grip",
+         "name": "Second grip",
          "kind": "symbol",
          "drawnAs": "grip",
          "role": "action"
