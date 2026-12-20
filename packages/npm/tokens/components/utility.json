@@ -1,0 +1,1641 @@
+{
+ "$description": "The component model for utility. Generated from baseline/record/components/utility.json; do not edit.",
+ "category": "utility",
+ "components": [
+  {
+   "id": "visually-hidden",
+   "name": "Visually hidden",
+   "category": "utility",
+   "role": "display",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Control",
+     "pattern": "button",
+     "with": {
+      "Icon": true
+     }
+    },
+    {
+     "name": "Hidden box",
+     "kind": "mark",
+     "drawnAs": "Not drawn",
+     "when": [
+      "hidden"
+     ]
+    },
+    {
+     "name": "Spoken name",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Read aloud",
+     "when": [
+      "hidden"
+     ]
+    },
+    {
+     "name": "Shown",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Shown label",
+       "kind": "label",
+       "type": "label"
+      }
+     ],
+     "when": [
+      "focusable"
+     ]
+    }
+   ],
+   "states": {
+    "hidden": {
+     "family": "quiet"
+    },
+    "focusable": {
+     "family": "focus"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "skip-link",
+   "name": "Skip link",
+   "category": "utility",
+   "role": "navigation",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Viewport",
+     "kind": "frame",
+     "content": "The page the link skips into"
+    },
+    {
+     "name": "Skip link",
+     "kind": "frame",
+     "drawnAs": "Skip link / surface",
+     "surface": "resin",
+     "level": "float",
+     "role": "navigation",
+     "when": [
+      "focused"
+     ],
+     "parts": [
+      {
+       "name": "Skip link label",
+       "kind": "label",
+       "type": "label"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "hidden": {
+     "family": "quiet"
+    },
+    "focused": {
+     "family": "focus",
+     "parts": {
+      "Skip link": {
+       "family": "focus"
+      }
+     }
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "focus-trap",
+   "name": "Focus trap",
+   "category": "utility",
+   "role": "container",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Held ground",
+     "kind": "face",
+     "drawnAs": "Dipped",
+     "when": [
+      "active"
+     ]
+    },
+    {
+     "name": "Trap boundary",
+     "kind": "mark"
+    },
+    {
+     "name": "Inside 1",
+     "pattern": "button",
+     "with": {
+      "Label": true
+     }
+    },
+    {
+     "name": "Inside 2",
+     "pattern": "button",
+     "with": {
+      "Label": true
+     }
+    }
+   ],
+   "states": {
+    "inactive": {
+     "family": "quiet"
+    },
+    "active": {
+     "family": "dipped"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "transition",
+   "name": "Transition",
+   "category": "utility",
+   "role": "display",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Resting place",
+     "kind": "mark"
+    },
+    {
+     "name": "Subject",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Subject label",
+       "kind": "label",
+       "type": "label"
+      }
+     ],
+     "when": [
+      "entering",
+      "entered",
+      "exiting"
+     ]
+    }
+   ],
+   "states": {
+    "entering": {
+     "family": "content"
+    },
+    "entered": {
+     "family": "content"
+    },
+    "exiting": {
+     "family": "content"
+    },
+    "exited": {
+     "family": "quiet"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "direction-provider",
+   "name": "Direction provider",
+   "category": "utility",
+   "role": "container",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Fill",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Message",
+         "kind": "label",
+         "type": "body"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "ltr": {
+     "family": "content"
+    },
+    "rtl": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "theme-provider",
+   "name": "Theme provider",
+   "category": "utility",
+   "role": "container",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Light",
+     "kind": "segment",
+     "when": [
+      "light",
+      "system"
+     ],
+     "parts": [
+      {
+       "name": "Ground",
+       "kind": "mark",
+       "drawnAs": "Ground / light"
+      },
+      {
+       "name": "Sample",
+       "kind": "frame",
+       "drawnAs": "Resin",
+       "surface": "resin",
+       "level": "content",
+       "parts": [
+        {
+         "name": "Sample label",
+         "kind": "label",
+         "type": "label"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Dark",
+     "kind": "segment",
+     "when": [
+      "dark",
+      "system"
+     ],
+     "parts": [
+      {
+       "name": "Ground",
+       "kind": "mark",
+       "drawnAs": "Ground / dark"
+      },
+      {
+       "name": "Sample",
+       "kind": "frame",
+       "drawnAs": "Resin",
+       "surface": "resin",
+       "level": "content",
+       "parts": [
+        {
+         "name": "Sample label",
+         "kind": "label",
+         "type": "label"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "light": {
+     "family": "content"
+    },
+    "dark": {
+     "family": "content"
+    },
+    "system": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "reduced-effects",
+   "name": "Reduced effects",
+   "category": "utility",
+   "role": "container",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Fill",
+       "kind": "pad",
+       "drawnAs": "Haze raised",
+       "surface": "haze",
+       "form": "raised",
+       "parts": [
+        {
+         "name": "Panel text",
+         "kind": "label",
+         "type": "label"
+        }
+       ]
+      }
+     ],
+     "when": [
+      "full"
+     ]
+    },
+    {
+     "name": "Solid panel",
+     "kind": "frame",
+     "drawnAs": "Panel / solid",
+     "when": [
+      "reduced",
+      "forced-colors"
+     ],
+     "parts": [
+      {
+       "name": "Solid fill",
+       "kind": "pad",
+       "drawnAs": "Fill / solid",
+       "parts": [
+        {
+         "name": "Panel text",
+         "kind": "label",
+         "type": "label"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "full": {
+     "family": "content"
+    },
+    "reduced": {
+     "family": "content"
+    },
+    "forced-colors": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "resizable",
+   "name": "Resizable region",
+   "category": "utility",
+   "role": "range",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Region",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "First pane",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": []
+      },
+      {
+       "name": "Second pane",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": []
+      },
+      {
+       "name": "Handle",
+       "kind": "shell",
+       "drawnAs": "Shell",
+       "surface": "control",
+       "role": "range",
+       "parts": [
+        {
+         "name": "Face",
+         "kind": "face",
+         "when": [
+          "hover"
+         ]
+        },
+        {
+         "name": "Grip",
+         "kind": "symbol",
+         "drawnAs": "grip"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "idle": {
+     "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Handle": {
+       "family": "convex"
+      }
+     }
+    },
+    "dragging": {
+     "family": "dipped",
+     "parts": {
+      "Handle": {
+       "family": "dipped"
+      }
+     }
+    },
+    "at-min": {
+     "family": "content"
+    },
+    "at-max": {
+     "family": "content"
+    },
+    "disabled": {
+     "family": "quiet",
+     "parts": {
+      "Handle": {
+       "family": "quiet"
+      }
+     }
+    }
+   },
+   "motion": [
+    "resize-settle"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "watermark",
+   "name": "Watermark",
+   "category": "utility",
+   "role": "display",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Document",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Reading fill",
+       "kind": "pad",
+       "drawnAs": "Haze raised",
+       "surface": "haze",
+       "form": "raised",
+       "parts": [
+        {
+         "name": "Document title",
+         "kind": "label",
+         "type": "label"
+        },
+        {
+         "name": "Watermark",
+         "kind": "label",
+         "type": "label"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "qr-code",
+   "name": "QR code",
+   "category": "utility",
+   "role": "media",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Reading fill",
+       "kind": "pad",
+       "drawnAs": "Haze raised",
+       "surface": "haze",
+       "form": "raised",
+       "parts": [
+        {
+         "name": "Quiet zone",
+         "kind": "mark",
+         "when": [
+          "at-rest",
+          "expired"
+         ]
+        },
+        {
+         "name": "Module",
+         "kind": "mark",
+         "repeats": 143,
+         "when": [
+          "at-rest",
+          "expired"
+         ]
+        },
+        {
+         "name": "Bone",
+         "kind": "mark",
+         "when": [
+          "loading"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "loading": {
+     "family": "held"
+    },
+    "expired": {
+     "family": "quiet"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "click-away",
+   "name": "Click away",
+   "category": "utility",
+   "role": "container",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Trigger",
+     "pattern": "button",
+     "with": {
+      "Label": true
+     }
+    },
+    {
+     "name": "Menu",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Row",
+       "kind": "label",
+       "type": "body",
+       "repeats": 2
+      }
+     ],
+     "when": [
+      "listening"
+     ]
+    },
+    {
+     "name": "Outside",
+     "kind": "mark",
+     "when": [
+      "listening"
+     ]
+    }
+   ],
+   "states": {
+    "listening": {
+     "family": "content"
+    },
+    "idle": {
+     "family": "rest"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "animate-on-scroll",
+   "name": "Animate on scroll",
+   "category": "utility",
+   "role": "display",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Resting place",
+     "kind": "mark"
+    },
+    {
+     "name": "Subject",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Subject label",
+       "kind": "label",
+       "type": "label"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "pending": {
+     "family": "content"
+    },
+    "played": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "no-ssr",
+   "name": "No SSR",
+   "category": "utility",
+   "role": "container",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Reserved space",
+     "kind": "mark",
+     "drawnAs": "Reserved",
+     "when": [
+      "server"
+     ]
+    },
+    {
+     "name": "Widget",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Widget label",
+       "kind": "label",
+       "type": "label"
+      }
+     ],
+     "when": [
+      "client"
+     ]
+    }
+   ],
+   "states": {
+    "server": {
+     "family": "content"
+    },
+    "client": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "global-styles",
+   "name": "Global styles",
+   "category": "utility",
+   "role": "container",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Document",
+     "kind": "frame",
+     "drawnAs": "Clip",
+     "parts": [
+      {
+       "name": "Ground",
+       "kind": "frame",
+       "drawnAs": "Plastic",
+       "surface": "plastic",
+       "level": "content"
+      },
+      {
+       "name": "Property",
+       "kind": "label",
+       "type": "body",
+       "repeats": 3
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "terminal",
+   "name": "Terminal",
+   "category": "utility",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Terminal",
+     "kind": "frame",
+     "parts": [
+      {
+       "name": "Terminal line",
+       "kind": "label",
+       "type": "body",
+       "repeats": 3
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "border-beam",
+   "name": "Border beam",
+   "category": "utility",
+   "role": "display",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Card",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Beam",
+       "kind": "mark"
+      },
+      {
+       "name": "Card label",
+       "kind": "label",
+       "type": "label"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "pressable",
+   "name": "Pressable",
+   "category": "utility",
+   "role": "action",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Wrapped",
+     "kind": "shell",
+     "drawnAs": "Shell",
+     "surface": "control",
+     "level": "float",
+     "parts": [
+      {
+       "name": "Tile label",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Open",
+       "kind": "symbol",
+       "drawnAs": "chevron-right"
+      }
+     ],
+     "role": "action"
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "pressed": {
+     "family": "dipped",
+     "parts": {
+      "Wrapped": {
+       "family": "dipped"
+      }
+     }
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Wrapped": {
+       "family": "focus"
+      }
+     }
+    },
+    "disabled": {
+     "family": "quiet",
+     "parts": {
+      "Wrapped": {
+       "family": "quiet"
+      }
+     }
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "focusable",
+   "name": "Focusable",
+   "category": "utility",
+   "role": "action",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Wrapped",
+     "kind": "shell",
+     "drawnAs": "Shell",
+     "surface": "control",
+     "level": "float",
+     "parts": [
+      {
+       "name": "Tile label",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Open",
+       "kind": "symbol",
+       "drawnAs": "chevron-right"
+      }
+     ],
+     "role": "action"
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Wrapped": {
+       "family": "focus"
+      }
+     }
+    },
+    "disabled": {
+     "family": "quiet",
+     "parts": {
+      "Wrapped": {
+       "family": "quiet"
+      }
+     }
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "drag-handle",
+   "name": "Drag handle",
+   "category": "utility",
+   "role": "action",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Row 1",
+       "kind": "segment",
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [],
+         "when": [
+          "at-rest",
+          "drop-target",
+          "focus-visible"
+         ]
+        },
+        {
+         "name": "Lifted",
+         "kind": "frame",
+         "drawnAs": "Resin",
+         "surface": "resin",
+         "level": "content",
+         "parts": [],
+         "when": [
+          "dragging"
+         ]
+        },
+        {
+         "name": "Grip",
+         "kind": "symbol",
+         "drawnAs": "grip",
+         "role": "action"
+        },
+        {
+         "name": "Row label",
+         "kind": "label",
+         "type": "label"
+        }
+       ]
+      },
+      {
+       "name": "Row 2",
+       "kind": "segment",
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [],
+         "when": [
+          "at-rest",
+          "dragging",
+          "focus-visible"
+         ]
+        },
+        {
+         "name": "Target fill",
+         "kind": "pad",
+         "drawnAs": "Haze raised",
+         "surface": "haze",
+         "form": "raised",
+         "parts": [],
+         "when": [
+          "drop-target"
+         ]
+        },
+        {
+         "name": "Grip",
+         "kind": "symbol",
+         "drawnAs": "grip",
+         "role": "action"
+        },
+        {
+         "name": "Row label",
+         "kind": "label",
+         "type": "label"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "dragging": {
+     "family": "lift"
+    },
+    "drop-target": {
+     "family": "convex",
+     "parts": {
+      "Row 2": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Grip": {
+       "family": "focus"
+      }
+     }
+    }
+   },
+   "motion": [
+    "drag-pickup",
+    "drag-settle"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "drop-indicator",
+   "name": "Drop indicator",
+   "category": "utility",
+   "role": "status",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "First row",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Row label",
+         "kind": "label",
+         "type": "label"
+        }
+       ]
+      },
+      {
+       "name": "Second row",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Row label",
+         "kind": "label",
+         "type": "label"
+        }
+       ]
+      },
+      {
+       "name": "Drop line",
+       "kind": "mark",
+       "when": [
+        "shown",
+        "invalid-target"
+       ]
+      },
+      {
+       "name": "Drop end",
+       "kind": "mark",
+       "when": [
+        "shown",
+        "invalid-target"
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "hidden": {
+     "family": "quiet"
+    },
+    "shown": {
+     "family": "rest"
+    },
+    "invalid-target": {
+     "family": "signal",
+     "parts": {
+      "Drop line": {
+       "signal": "danger"
+      }
+     }
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "virtualizer",
+   "name": "Virtualizer",
+   "category": "utility",
+   "role": "container",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Viewport",
+     "kind": "frame",
+     "content": "The scrolled region; it has no material"
+    },
+    {
+     "name": "Row",
+     "kind": "label",
+     "type": "body",
+     "repeats": 3
+    },
+    {
+     "name": "Fourth row",
+     "kind": "label",
+     "type": "body",
+     "drawnAs": "Row",
+     "when": [
+      "at-rest",
+      "scrolling"
+     ]
+    },
+    {
+     "name": "Bone",
+     "kind": "mark",
+     "when": [
+      "loading"
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "scrolling": {
+     "family": "content"
+    },
+    "loading": {
+     "family": "held"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "shared-element-transition",
+   "name": "Shared element transition",
+   "category": "utility",
+   "role": "media",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Picture",
+     "kind": "mark",
+     "drawnAs": "Image"
+    },
+    {
+     "name": "Destination",
+     "kind": "mark",
+     "when": [
+      "transitioning"
+     ]
+    },
+    {
+     "name": "Moving picture",
+     "kind": "mark",
+     "drawnAs": "Image / part-way",
+     "when": [
+      "transitioning"
+     ]
+    }
+   ],
+   "states": {
+    "idle": {
+     "family": "rest"
+    },
+    "transitioning": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "toolbar",
+   "name": "Toolbar",
+   "category": "utility",
+   "role": "container",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Plane",
+     "kind": "shell",
+     "drawnAs": "Shell",
+     "surface": "control",
+     "level": "float",
+     "parts": [
+      {
+       "name": "Light",
+       "kind": "sheen"
+      },
+      {
+       "name": "Tool 1",
+       "kind": "segment",
+       "role": "action",
+       "parts": [
+        {
+         "name": "Tool shell",
+         "kind": "shell",
+         "drawnAs": "Shell",
+         "surface": "control",
+         "level": "float",
+         "parts": [
+          {
+           "name": "Light",
+           "kind": "sheen"
+          },
+          {
+           "name": "Label",
+           "kind": "label",
+           "type": "label"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Tool 2",
+       "kind": "segment",
+       "role": "action",
+       "parts": [
+        {
+         "name": "Tool shell",
+         "kind": "shell",
+         "drawnAs": "Shell",
+         "surface": "control",
+         "level": "float",
+         "parts": [
+          {
+           "name": "Light",
+           "kind": "sheen"
+          },
+          {
+           "name": "Label",
+           "kind": "label",
+           "type": "label"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Tool 3",
+       "kind": "segment",
+       "role": "action",
+       "parts": [
+        {
+         "name": "Tool shell",
+         "kind": "shell",
+         "drawnAs": "Shell",
+         "surface": "control",
+         "level": "float",
+         "parts": [
+          {
+           "name": "Light",
+           "kind": "sheen"
+          },
+          {
+           "name": "Label",
+           "kind": "label",
+           "type": "label"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Tool 3": {
+       "family": "focus"
+      }
+     }
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "router-provider",
+   "name": "Router provider",
+   "category": "utility",
+   "role": "container",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "ssr-provider",
+   "name": "SSR provider",
+   "category": "utility",
+   "role": "container",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  }
+ ]
+}

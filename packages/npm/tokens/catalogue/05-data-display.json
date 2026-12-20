@@ -667,7 +667,7 @@
     {
       "id": "calendar",
       "name": "Calendar",
-      "anatomy": "A Frost panel holding a month; a Resin shell holding its light and a glyph; a Resin shell holding its light and a glyph; and a raised Haze grid with seven weekdays, a chosen when selected or in range, the selected tint when selected or in range, a today ring when today and undefined days.",
+      "anatomy": "A Frost panel holding a month; a Resin shell holding its light and a glyph; a Resin shell holding its light and a glyph; and a raised Haze grid with seven weekdays, a chosen when selected or in range, the selected tint when selected or in range, a today ring when today and 14 days.",
       "states": [
         "at-rest",
         "selected",
