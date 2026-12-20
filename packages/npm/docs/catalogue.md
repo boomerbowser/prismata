@@ -139,7 +139,7 @@ Vertical arrangement with one spacing value between children. Three item regions
 
 ### Group
 
-Horizontal arrangement with wrapping and alignment control. Three control buttons and a bound region.
+Horizontal arrangement with wrapping and alignment control. Two control buttons, a control button in the primary colour and a bound region.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, wrapped</td></tr>
@@ -199,7 +199,7 @@ A bounded scrolling region with a Prismata scrollbar and edge fades. The viewpor
 
 ### Center
 
-Centres a single child on both axes. A bound region and a control button.
+Centres a single child on both axes. A bound region and a control button in the primary colour.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default</td></tr>

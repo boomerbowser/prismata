@@ -468,7 +468,8 @@
      "pattern": "button",
      "with": {
       "Label": true
-     }
+     },
+     "variant": "primary"
     },
     {
      "name": "Bound",
@@ -626,7 +627,8 @@
      "pattern": "button",
      "with": {
       "Label": true
-     }
+     },
+     "variant": "primary"
     }
    ]
   },
