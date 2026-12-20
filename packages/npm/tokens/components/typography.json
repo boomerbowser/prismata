@@ -694,7 +694,12 @@
      "family": "rest"
     },
     "copied": {
-     "family": "signal"
+     "family": "signal",
+     "parts": {
+      "Copy": {
+       "signal": "success"
+      }
+     }
     },
     "focus-visible": {
      "family": "focus",

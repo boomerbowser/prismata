@@ -476,6 +476,13 @@
     }
    ],
    "states": {
+    "copied": {
+     "parts": {
+      "Copy": {
+       "signal": "success"
+      }
+     }
+    },
     "focus-visible": {
      "parts": {
       "Copy": {
