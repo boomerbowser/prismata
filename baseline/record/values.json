@@ -4481,9 +4481,9 @@
       },
       "paddingBlock": {
         "$type": "dimension",
-        "value": 15,
+        "value": 12,
         "unit": "pt",
-        "$description": "Action control block padding"
+        "$description": "Action control block padding: small enough that the 48pt floor sets a one-line button's height, as the boards draw it"
       },
       "paddingInline": {
         "$type": "dimension",
