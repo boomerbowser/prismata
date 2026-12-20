@@ -4267,7 +4267,7 @@ Composed arrangements that solve a recognisable product problem: a dashboard she
 
 ### Dashboard shell
 
-Header, navigation rail, content grid and status bar. The viewport, with no material of its own, a Frost panel holding three destinations when at rest or collapsed, a Frost panel holding an app bar title and a search glyph, a content title, a content body and a bottom bar: a Resin shell holding its light and a Stone panel, a chosen, the selected tint and three tabs when narrow. When at rest or collapsed, a resin action button. It uses the app shell.
+Header, navigation rail, content grid and status bar. The viewport, with no material of its own, a Frost panel holding three destinations when at rest or collapsed, a Frost panel holding an app bar title and a search glyph, a content title, a content body and a bottom bar: a Resin shell holding its light and a Stone panel, a chosen, the selected tint and three tabs when narrow. When at rest or collapsed, a resin action button in the primary colour. It uses the app shell.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, collapsed, narrow</td></tr>
@@ -4312,7 +4312,7 @@ A chart with its controls, legend and range picker. A Resin panel holding a char
 
 ### Data table block
 
-A table with toolbar, filters, bulk actions and pagination. A Resin panel holding a Haze table fill with a header band, three headers, a row, a row separator when at rest, loading or selecting, a row, a row separator when at rest, loading or selecting, a row, an empty title when empty, an empty body when empty, a flat symbol well (a close glyph) when error and an error message when error. When selecting, a selection count and a bulk action button. When at rest, loading, empty or error, a filter button, a columns button and a new button. It uses the data table. Error marks the symbol well with the danger pair.
+A table with toolbar, filters, bulk actions and pagination. A Resin panel holding a Haze table fill with a header band, three headers, a row, a row separator 1 when at rest, loading or selecting, a row, a row separator 2 when at rest, loading or selecting, a row, an empty title when empty, an empty body when empty, a flat symbol well (a close glyph) when error and an error message when error. When selecting, a selection count and a bulk action button. When at rest, loading, empty or error, a filter button, a columns button and a new button in the primary colour. It uses the data table. Error marks the symbol well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, loading, empty, selecting, error</td></tr>
@@ -4327,7 +4327,7 @@ A table with toolbar, filters, bulk actions and pagination. A Resin panel holdin
 
 ### CRUD form block
 
-A create or edit form with sections, validation and submit. A Frost panel holding a block title and a raised Haze section with a field label and a Resin shell holding a dipped Haze well and the value; a field label and a Resin shell holding a dipped Haze well and the value; an alert glyph and a line of text when error; a cancel button; a save button; a flat symbol well (a check glyph) when saved; and a saved when saved. It uses the text input. Saved marks the symbol well and the saved with the success pair. Error marks the helper with the danger pair.
+A create or edit form with sections, validation and submit. A Frost panel holding a block title and a raised Haze section with a field label and a Resin shell holding a dipped Haze well and the value; a field label and a Resin shell holding a dipped Haze well and the value; an alert glyph and a line of text when error; a cancel button; a save button in the primary colour; a flat symbol well (a check glyph) when saved; and a saved when saved. It uses the text input. Saved marks the symbol well and the saved with the success pair. Error marks the helper with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, validating, submitting, saved, error</td></tr>
@@ -4342,7 +4342,7 @@ A create or edit form with sections, validation and submit. A Frost panel holdin
 
 ### Settings block
 
-Grouped preferences with immediate or deferred save. A Resin panel holding a block title; a Haze group 1 with a setting and a Resin shell holding a Haze track, the selected tint when at rest, dirty, saving or saved and a thumb; a Haze group 2 with a setting and a Resin shell holding a Haze track, the selected tint when dirty, saving or saved and a thumb; a flat symbol well (an alert glyph when dirty or a check glyph when saved) when dirty or saved; a status when dirty or saved; and a save button. It uses the switch. Dirty marks the symbol well with the attention pair. Saved marks the symbol well with the success pair.
+Grouped preferences with immediate or deferred save. A Resin panel holding a block title; a Haze group 1 with a setting and a Resin shell holding a Haze track, the selected tint when at rest, dirty, saving or saved and a thumb; a Haze group 2 with a setting and a Resin shell holding a Haze track, the selected tint when dirty, saving or saved and a thumb; a flat symbol well (an alert glyph when dirty or a check glyph when saved) when dirty or saved; a status when dirty or saved; and a save button in the primary colour. It uses the switch. Dirty marks the symbol well with the attention pair. Saved marks the symbol well with the success pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, dirty, saving, saved</td></tr>
@@ -4357,7 +4357,7 @@ Grouped preferences with immediate or deferred save. A Resin panel holding a blo
 
 ### Auth block
 
-Sign in, register, reset and verification. A Resin panel holding a Haze card fill, a card title, a field label, a Resin shell holding a dipped Haze well and the value and an alert glyph and a line of text when error, a field label and a Resin shell holding a dipped Haze well, the value and an eye glyph and a submit button. It uses the text input and the password input. Error marks the helper with the danger pair.
+Sign in, register, reset and verification. A Resin panel holding a Haze card fill, a card title, a field label, a Resin shell holding a dipped Haze well and the value and an alert glyph and a line of text when error, a field label and a Resin shell holding a dipped Haze well, the value and an eye glyph and a submit button in the primary colour. It uses the text input and the password input. Error marks the helper with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, submitting, error, locked</td></tr>
@@ -4372,7 +4372,7 @@ Sign in, register, reset and verification. A Resin panel holding a Haze card fil
 
 ### Profile block
 
-Identity, avatar, contact details and account actions. A Resin panel holding a Haze profile with an avatar; a name; a role; a field label, a focus halo, a focus core and a Resin shell holding a dipped Haze well, a caret and the value when editing or saving; an edit button when at rest; a cancel button when editing; and a save button when editing or saving.
+Identity, avatar, contact details and account actions. A Resin panel holding a Haze profile with an avatar; a name; a role; a field label, a focus halo, a focus core and a Resin shell holding a dipped Haze well, a caret and the value when editing or saving; a save button in the primary colour when editing or saving; and an edit button when at rest or editing.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, editing, saving</td></tr>
@@ -4465,7 +4465,7 @@ Product grid with filters, sort and pagination. When at rest, loading or empty, 
 
 ### Product detail block
 
-Gallery, variants, price, stock and purchase action. A Resin panel holding a main image and four thumbnails, a product name and a price, a was price, a strike and three column prices and an add button. It uses the product gallery and the price.
+Gallery, variants, price, stock and purchase action. A Resin panel holding a main image and four thumbnails, a product name and a price amount, a was price, a strike and three column prices and an add button in the primary colour. It uses the product gallery and the price.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, unavailable, adding</td></tr>
@@ -4480,7 +4480,7 @@ Gallery, variants, price, stock and purchase action. A Resin panel holding a mai
 
 ### Checkout block
 
-Steps, address, shipping, payment and the order summary. A Frost panel holding a block title and a field label and a Resin shell holding a dipped Haze well and the value, a field label and a Resin shell holding a dipped Haze well and the value, an alert glyph and a line of text when error and a submit button. It uses the address form. Error marks the helper with the danger pair.
+Steps, address, shipping, payment and the order summary. A Frost panel holding a block title and a field label and a Resin shell holding a dipped Haze well and the value, a field label and a Resin shell holding a dipped Haze well and the value, an alert glyph and a line of text when error and a submit button in the primary colour. It uses the address form. Error marks the helper with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, validating, submitting, error</td></tr>
@@ -4495,7 +4495,7 @@ Steps, address, shipping, payment and the order summary. A Frost panel holding a
 
 ### Cart drawer
 
-The basket as a drawer, with items, totals and checkout. When closed, the product’s view. When open, updating or empty, the product’s page, the overlay and a Frost panel holding a drawer title; a raised Haze item row with a thumbnail when open or updating, an item when open or updating, a price when open and a note that nothing is there yet when empty; and a checkout button when open or updating.
+The basket as a drawer, with items, totals and checkout. When closed, the product’s view. When open, updating or empty, the product’s page, the overlay and a Frost panel holding a drawer title; a raised Haze item row with a thumbnail when open or updating, an item when open or updating, a price when open and a note that nothing is there yet when empty; and a checkout button in the primary colour when open or updating.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>closed, open, updating, empty</td></tr>
@@ -4511,7 +4511,7 @@ The basket as a drawer, with items, totals and checkout. When closed, the produc
 
 ### Pricing block
 
-Plan comparison with features and a call to action. A Resin panel holding a Haze plan 1 with a plan, a plan price and a choose button; a Haze plan 2 when at rest or focus visible; a raised Haze plan 2 raised when recommended; a plan 2 name; a plan 2 price; and a choose button. Recommended marks plan 2 raised with the info pair.
+Plan comparison with features and a call to action. A Resin panel holding a Haze starter card with a plan, a plan price and a choose button; a Haze team card when at rest or focus visible; a raised Haze team card raised when recommended; a plan 2 name; a plan 2 price; and a choose button in the primary colour. Recommended marks the team card raised with the info pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, recommended, focus-visible</td></tr>
@@ -4526,7 +4526,7 @@ Plan comparison with features and a call to action. A Resin panel holding a Haze
 
 ### Onboarding block
 
-A guided first-run sequence with progress. A Frost panel holding a panel title, a step, a connector, a step, a connector, a step and a next button. When at rest, active, complete or skipped, the product’s page and the overlay. Complete marks step 3 with the success pair.
+A guided first-run sequence with progress. A Frost panel holding a panel title, a step, a connector 1, a step, a connector 2, a step and a next button in the primary colour. When at rest, active, complete or skipped, the product’s page and the overlay. Complete marks the done with the success pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, active, complete, skipped</td></tr>
