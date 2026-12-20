@@ -124,8 +124,23 @@ const sameShadows = (got, want) => {
     { ...a, colour: [...a.colour.rgb, a.colour.alpha] }, { ...b, colour: [...b.colour.rgb, b.colour.alpha] }));
   return sameLayers(g, w);
 };
-const sameStops = (got, want) => got.length === want.length
-  && got.every((s, i) => near(s.at, want[i].at, 0.001) && sameColour(s.colour, want[i].colour));
+/* A gradient as the boards draw it: Sketch mixes colour and alpha apart, CSS premultiplied, so core
+   writes the boards' gradient as straight steps (prismata.js, straightStops). Sampled down its
+   length and compared premultiplied, within 1/255. */
+const mixAt = (stops, t, straight) => {
+  let i = stops.findIndex((s) => s.at >= t); if (i <= 0) i = Math.max(1, i < 0 ? stops.length - 1 : 1);
+  const A = stops[i - 1], B = stops[i], u = B.at === A.at ? 0 : Math.min(1, Math.max(0, (t - A.at) / (B.at - A.at)));
+  const a = A.colour[3] + (B.colour[3] - A.colour[3]) * u;
+  return [...(straight ? A.colour.slice(0, 3).map((v, k) => (v + (B.colour[k] - v) * u) * a)
+    : A.colour.slice(0, 3).map((v, k) => v * A.colour[3] + (B.colour[k] * B.colour[3] - v * A.colour[3]) * u)), a];
+};
+const sameStops = (got, want) => Array.from({ length: 201 }, (_, k) => k / 200).every((t) => {
+  const x = mixAt(got, t, false), y = mixAt(want, t, true);
+  return [0, 1, 2].every((j) => Math.abs(x[j] - y[j]) <= 1) && Math.abs(x[3] - y[3]) <= 1 / 255 + 1e-9;
+});
+/* Sketch draws a blur radius R as sigma 0.435R and CSS as R/2; build.js hands inner blur over
+   unconverted, so core writes an inner layer at 0.87 of its blur. */
+const INNER_BLUR = 2 * 0.435;
 
 /** The stage 3 state values, held to the record for one palette and mode. */
 function checkStates({ record, want, env, mode, palette, compare }) {
@@ -137,7 +152,9 @@ function checkStates({ record, want, env, mode, palette, compare }) {
   for (const st of ['default', 'hover', 'pressed', 'loading']) {
     const S = K[st] || {};
     const boost = neutral && ruled.q9.buttonStates.includes(st) ? ruled.q9.boost : 1;
-    const exp = expectedState(want, mode, S.elevation, boost);
+    /* The shell's inner layers start at its outer edge, under the 1px rim, as Sketch strokes it
+       inside the shape; in CSS the rim is a border, so they carry a -1px spread (prismata.js). */
+    const exp = expectedState(want, mode, S.elevation, boost).map((l) => (l.inner ? { ...l, blur: l.blur * INNER_BLUR, spread: -1 } : l));
     compare(`button ${st} shadow`, `${exp.length} layers`, () => {
       const css = env[`--pr-button-${st}-shadow`];
       return { value: css, same: sameShadows(layers(css, env), exp) };
@@ -157,7 +174,7 @@ function checkStates({ record, want, env, mode, palette, compare }) {
   });
   compare('button hover face shadow', `${F.inner.length} layers`, () => {
     const css = env['--pr-button-hover-face-shadow'];
-    const exp = F.inner.map((l) => ({ inner: true, x: l.x, y: l.y, blur: l.blur, spread: 0, colour: { rgb: inkOf(want, l), alpha: Math.min(1, l.alpha * (neutral ? ruled.q9.boost : 1)) } }));
+    const exp = F.inner.map((l) => ({ inner: true, x: l.x, y: l.y, blur: l.blur * INNER_BLUR, spread: 0, colour: { rgb: inkOf(want, l), alpha: Math.min(1, l.alpha * (neutral ? ruled.q9.boost : 1)) } }));
     return { value: css, same: sameShadows(layers(css, env), exp) };
   });
   // R-44 2A, 3A and 4A

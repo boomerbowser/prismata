@@ -1351,7 +1351,7 @@
     "action": {
       "radius": 999,
       "minTarget": 48,
-      "paddingBlock": 15,
+      "paddingBlock": 12,
       "paddingInline": 24,
       "gap": 9,
       "disabledOpacity": 0.55

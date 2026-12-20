@@ -147,7 +147,7 @@ object PrismataToken {
     const val overlayAccessibleOpacity = "0.88"
     const val actionRadius = "999px"
     const val actionMinTarget = "48px"
-    const val actionPaddingBlock = "15px"
+    const val actionPaddingBlock = "12px"
     const val actionPaddingInline = "24px"
     const val actionGap = "9px"
     const val actionDisabledOpacity = "0.55"
