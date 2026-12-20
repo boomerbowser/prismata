@@ -1268,9 +1268,43 @@ span.pr-field-shell::after {
 }
 .pr-group > :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[data-prismata-state=convex] { border-radius:0 }
 .pr-group > :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[data-prismata-state=dipped] { border-radius:4px; box-shadow:var(--pr-shadow-dipped); outline:2px solid transparent; }
-.pr-group > :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:is(:focus-visible,[data-prismata-state=focus]) { border-radius:8px; outline-offset:-3px }
+/* the round action stays round when it dips (Split button / open: a 44pt round, 2pt in) */
+.pr-group > :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.icon-only:is([data-prismata-state=dipped],:active) { border-radius:50% }
+/* Focus inside a plane (document 04, Button group and Split button, focus): the halo glows from
+ * 3pt inside a segment at radius 8, and the 2pt ring's outer edge is 2pt outside it at radius 13.
+ * The round action at a plane's end takes the same ring 4pt out, its halo 1pt in. One radius on
+ * the element gives both: 11 for a segment, 9 for the round action. */
+.pr-group > :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:is(:focus-visible,[data-prismata-state=focus]) {
+    --_halo-in:3px;
+    border-radius:11px;
+    outline-width:var(--pr-focus-core-width,2px);
+    outline-offset:0;
+    box-shadow:0 0 6px calc(1px - var(--_halo-in)) var(--pr-focus-feather-1),0 0 16px calc(3px - var(--_halo-in)) var(--pr-focus-feather-2),0 0 30px calc(6px - var(--_halo-in)) var(--pr-focus-feather-3),0 0 54px calc(11px - var(--_halo-in)) var(--pr-focus-feather-4),0 8px 18px calc(0px - var(--_halo-in)) var(--pr-focus-feather-2),0 22px 40px calc(0px - var(--_halo-in)) var(--pr-focus-shadow)
+}
+.pr-group > :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.icon-only:is(:focus-visible,[data-prismata-state=focus]) {
+    --_halo-in:1px;
+    border-radius:9px;
+    outline-offset:2px
+}
 .pr-group[data-prismata-state=quiet] {
     opacity:var(--pr-state-quiet-opacity,.55)
+}
+/* A plane bends as one control (document 04, Split button / hover): its shell takes the convex
+ * state, the hover shadow and light, and the bulge across the pad, above the pad. */
+.pr-group[data-prismata-state=convex] {
+    transform:translateY(var(--pr-button-hover-offset,-1px));
+    box-shadow:var(--pr-button-hover-shadow);
+    background-image:var(--pr-button-hover-convex)
+}
+.pr-group[data-prismata-state=convex]::after {
+    content:'';
+    position:absolute;
+    inset:calc(-1 * var(--pr-rim-width, 1px));
+    z-index:-1;
+    border-radius:inherit;
+    pointer-events:none;
+    background:var(--pr-button-hover-face);
+    box-shadow:var(--pr-button-hover-face-shadow)
 }
 /* An icon-only control is round, as the baseline draws a button with a glyph and no label:
  * as wide as it is tall. In a plane it is the round action at the plane's end, inset with
@@ -1285,7 +1319,9 @@ span.pr-field-shell::after {
  * the plane's outer edge (the open split button's dip, 44 x 44 at 2, 2). */
 .pr-group > :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button {
     min-height:calc(48px - 2 * var(--pr-rim-width, 1px));
-    padding-block:0
+    padding-block:0;
+    /* the plane is the shell: a segment adds no fill of its own over it */
+    background-color:transparent
 }
 .pr-group > :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.icon-only {
     border-radius:50%;
