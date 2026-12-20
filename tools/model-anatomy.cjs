@@ -68,6 +68,8 @@ function merge(parts) {
     const last = out[out.length - 1];
     if (last && p.kind === 'segment' && last.kind === 'segment' && sameWhen(p, last) && p.name.replace(/ \d+$/, '') === last.name.replace(/ \d+$/, '')) { last.repeats = (last.repeats || 1) + 1; continue; }
     if (last && p.kind === 'mark' && last.kind === 'mark' && / \d+$/.test(p.name) && sameWhen(p, last) && p.name.replace(/ \d+$/, '') === last.name.replace(/ \d+$/, '')) { last.repeats = (last.repeats || 1) + 1; last.name = p.name.replace(/ \d+$/, ''); continue; }
+    // outlined regions drawn alike (a grid's cells), and buttons of one pattern named alike (Control 1, Control 2 …)
+    if (last && ((p.kind === 'frame' && last.kind === 'frame' && /^Region \//.test(p.drawnAs || '') && p.drawnAs === last.drawnAs) || (p.pattern && p.pattern === last.pattern && p.variant === last.variant)) && / \d+$/.test(p.name) && sameWhen(p, last) && p.name.replace(/ \d+$/, '') === last.name.replace(/ \d+$/, '')) { last.repeats = (last.repeats || 1) + 1; last.name = p.name.replace(/ \d+$/, ''); continue; }
     const base = (q) => (q.drawnAs || '').replace(/ \/.*$/, '');
     if (last && p.kind === 'label' && last.kind === 'label' && p.drawnAs && base(p) === base(last) && sameWhen(p, last) && !['Field label', 'Helper', 'Value'].includes(p.drawnAs)) { last.repeats = (last.repeats || 1) + 1; last.name = base(p); continue; }
     out.push(Object.assign({}, p));
@@ -76,7 +78,7 @@ function merge(parts) {
 }
 const plural = (w) => (/(s|x|ch|sh)$/.test(w) ? w + 'es' : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : w + 's');
 const STAND_IN = { scene: 'the product\u2019s view', page: 'the product\u2019s page', anchor: 'a link' };
-const a = (w) => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w;
+const a = (w) => (/^[aeiou]/i.test(w) && !/^(us|uni|eu|one)/i.test(w) ? 'an ' : 'a ') + w; // a user, a unit
 const lower = (s) => s.toLowerCase();
 
 /* Any part, in words: what it is, then what it holds. */
@@ -97,12 +99,15 @@ function phrase(p, patterns, parentWhen) {
   const holding = inside.length ? ` holding ${items}` : '', withIt = inside.length ? ` with ${items}` : '';
   if (p.pattern) {
     const v = p.variant === 'primary' ? ' in the primary colour' : '', q = p.variant === 'quiet' ? 'quiet ' : '';
-    return `${a(q + (p.name === 'Trigger' ? 'trigger' : lower(p.name)) + ' button')}${v}`;
+    const bn = q + (p.name === 'Trigger' ? 'trigger' : lower(p.name.replace(/ \d+$/, ''))) + ' button';
+    return `${n > 1 ? `${NUMBER[n]} ${plural(bn)}` : a(bn)}${v}`;
   }
   switch (p.kind) {
     case 'scrim': return 'the overlay';
     case 'frame':
       if (p.drawnAs === 'Clip' && p.name !== 'Clip') return `${a(lower(p.name))}${holding}`; // a shape that clips what it holds (a half ring, a meter)
+      if (/^Region \//.test(p.drawnAs || '')) return `${many(`${lower(p.name.replace(/ \d+$/, ''))} region`)}${holding}`; // a layout component's outline: it has no material
+      if (p.name === 'Viewport') return p.surface === 'plastic' ? 'a Plastic viewport' : 'the viewport, with no material of its own';
       if (p.name === 'Behind') return `${NUMBER[n]} more ${MATERIAL[p.surface]} panels behind it`;
       return p.content ? 'the overlay it belongs to, which gives it its material' : `${a(`${MATERIAL[p.surface] || ''} panel`.trim())}${holding}`;
     case 'pad': return `${a(`${p.form === 'raised' ? 'raised ' : ''}${MATERIAL[p.surface] || ''} ${FILL[lower(p.name)] || lower(p.name)}`.replace(/\s+/g, ' ').trim())}${withIt}`;
@@ -115,7 +120,7 @@ function phrase(p, patterns, parentWhen) {
       return `${a(`${p.level === 'dipped' ? 'dipped ' : p.level === 'flat' ? 'flat ' : ''}${MATERIAL[p.surface] || ''} ${p.name === 'Well' || p.name === 'Flat well' ? 'well' : lower(p.name)}`.replace(/\s+/g, ' ').trim())}${holding}`;
     case 'face': return p.drawnAs === 'Selected tint' ? 'the selected tint' : p.drawnAs === 'Haze raised' ? 'raised Haze' : p.level === 'dipped' ? 'dipped Haze' : a(`${MATERIAL[p.surface] || ''} ${p.name === 'Face' ? 'face' : lower(p.name)}`.replace(/\s+/g, ' ').trim());
     case 'track': return `${a(`${p.level === 'dipped' ? 'dipped ' : MATERIAL[p.surface] ? MATERIAL[p.surface] + ' ' : ''}${lower(p.name)}`)}${holding}`;
-    case 'thumb': return a(`${MATERIAL[p.surface] ? MATERIAL[p.surface] + ' ' : ''}${lower(p.name)}${p.name === 'Thumb' || p.name === 'Body' ? '' : ' thumb'}`);
+    case 'thumb': return a(`${MATERIAL[p.surface] ? MATERIAL[p.surface] + ' ' : ''}${lower(p.name)}${p.name === 'Body' || /thumb$/i.test(p.name) ? '' : ' thumb'}`);
     case 'divider': return 'a hairline';
     case 'sheen': return 'its light';
     // a segment that is a control of its own (a checkbox's box) says what it is made of
