@@ -630,9 +630,11 @@ test('the skeleton: bone fill, one 40% band across the whole group (02-mechanism
 test('selected ties with hover and press, a selected segment and a toggle set\'s pill are Sketch\'s patch, a focused field keeps its well', () => {
   const rules = cssRules(COMPONENT);
   const shell = rules.find((r) => /^:is\(button,a\.pr-button,\.pr-control\):is\(\[aria-pressed=true\]/.test(r.selector) && !/::/.test(r.selector) && r.body.includes('box-shadow:var(--pr-button-pressed-shadow'));
-  assert.ok(/:not\(:disabled,\[aria-disabled=true\],\[aria-busy=true\]\):not\(\[data-swatch\],\.pr-swatch\)/.test(shell.selector), 'two :not() for hover\'s (0,4,1), and held stays held');
+  assert.ok(/:not\(:disabled,\[aria-disabled=true\],\[aria-busy=true\]\):not\(\[data-swatch\],\.pr-swatch,\.pr-applied\)/.test(shell.selector), 'two :not() for hover\'s (0,4,1), and held stays held');
+  // an applied filter chip stays raised, the tint on its pad (Meridian, 20 December 2026: "Keep it raised as 09 draws it")
+  assert.ok(ruleWith(rules, /^:is\(button,a\.pr-button\)\.pr-applied:is\(\[aria-pressed=true\].*::before$/, 'inset:var(--pr-haze-inset)', 'background:linear-gradient(var(--pr-selected-tint),var(--pr-selected-tint)),var(--pr-haze-fill)'), 'an applied chip: raised, the tint on its pad');
   assert.ok(ruleWith(rules, /^\.pr-button:is\(\.primary,\.secondary\):is\(\[aria-pressed=true\]/, 'color:var(--pr-text)'), 'a tinted variant\'s label takes the text over the tint');
-  assert.ok(ruleWith(rules, /^\.pr-group > .*:not\(\[data-swatch\],\.pr-swatch\).*::before$/, 'inset:4px', 'border-radius:999px', 'box-shadow:inset00099pxvar(--pr-selected-tint),var(--pr-shadow-dipped)'), 'segment: the patch 4px in, tint over dip');
+  assert.ok(ruleWith(rules, /^\.pr-group > .*:not\(\[data-swatch\],\.pr-swatch,\.pr-applied\).*::before$/, 'inset:4px', 'border-radius:999px', 'box-shadow:inset00099pxvar(--pr-selected-tint),var(--pr-shadow-dipped)'), 'segment: the patch 4px in, tint over dip');
   assert.ok(ruleWith(rules, /^\.pr-group > \.pr-indicator\.pill$/, 'border:4pxsolidtransparent', 'box-shadow:inset00099pxvar(--pr-selected-tint),var(--pr-shadow-dipped)'), 'the toggle set\'s pill is the same patch');
   assert.ok(ruleWith(rules, /^\.pr-group:has\(> \.pr-indicator\.pill\[data-placed\]\) > :is\(\[aria-pressed=true\]/, 'color:var(--pr-on-primary-soft)'), 'its label in on-primary-soft');
   assert.ok(ruleWith(rules, /^span\.pr-field-shell :is\(input,select,textarea\):focus-visible$/, 'box-shadow:var(--pr-shadow-dipped)'), 'a focused field keeps its well');

@@ -290,6 +290,10 @@ state for display, so a specimen can show every state the baseline draws: `focus
 `success`, `attention`, `danger` or `info`, paints its pad and label with that signal pair
 (R-30).
 
+A selected control dips, with the selected tint over its pad. An applied filter chip is the
+one exception the baseline draws: add `.pr-applied` to a pressed toggle chip and it stays raised,
+with the tint on its pad alone (09's filter panel; Meridian, 20 December 2026).
+
 A field's signal draws the well's edge in the signal's ink, 1.5px inside it, as the baseline
 draws a signal on a well: `aria-invalid="true"` on the field draws it in the danger ink, and
 `data-prismata-signal` on the `.pr-field-shell` names any other signal (an attention for a
