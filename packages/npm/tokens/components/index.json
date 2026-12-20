@@ -270,6 +270,27 @@
    ]
   },
   {
+   "category": "screens",
+   "file": "screens.json",
+   "components": [
+    "screen",
+    "page-header",
+    "view-stack",
+    "master-detail",
+    "split-view",
+    "command-bar",
+    "status-bar",
+    "workspace",
+    "focus-mode",
+    "empty-screen",
+    "error-screen",
+    "loading-screen",
+    "offline-screen",
+    "not-found-screen",
+    "permission-screen"
+   ]
+  },
+  {
    "category": "typography",
    "file": "typography.json",
    "components": [
@@ -325,7 +346,6 @@
   }
  ],
  "pending": [
-  "blocks",
-  "screens"
+  "blocks"
  ]
 }
