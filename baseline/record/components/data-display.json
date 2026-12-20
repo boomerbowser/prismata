@@ -171,7 +171,7 @@
        "parts": [
         {
          "name": "Header band",
-         "kind": "face"
+         "kind": "mark"
         },
         {
          "name": "Header",
@@ -378,7 +378,7 @@
        "parts": [
         {
          "name": "Header band",
-         "kind": "face"
+         "kind": "mark"
         },
         {
          "name": "Header",
@@ -3270,7 +3270,7 @@
        "parts": [
         {
          "name": "Header band",
-         "kind": "face"
+         "kind": "mark"
         },
         {
          "name": "Header",
