@@ -7,6 +7,67 @@
     "linejoin": "round",
     "lucideViewBox": "1 1 22 22"
   },
+  "construction": {
+    "grid": 24,
+    "stroke": 2,
+    "caps": "round",
+    "joins": "round",
+    "liveArea": [
+      0,
+      24
+    ],
+    "openSpan": 22,
+    "keylines": {
+      "circle": {
+        "cx": 12,
+        "cy": 12,
+        "r": 11
+      },
+      "square": {
+        "x": 2,
+        "y": 2,
+        "w": 20,
+        "h": 20,
+        "r": 4
+      },
+      "portrait": {
+        "x": 4,
+        "y": 1,
+        "w": 16,
+        "h": 22,
+        "r": 4
+      },
+      "landscape": {
+        "x": 1,
+        "y": 4,
+        "w": 22,
+        "h": 16,
+        "r": 4
+      }
+    },
+    "corner": {
+      "body": 4,
+      "part": 2,
+      "partBelow": 12
+    },
+    "dot": 3,
+    "clear": 2,
+    "smallStroke": 3,
+    "smallBox": 16
+  },
+  "groups": [
+    "Signals",
+    "Direction",
+    "Actions",
+    "Seeing and access",
+    "Places and things",
+    "Inputs and choices",
+    "Media",
+    "Commerce",
+    "Charts and views",
+    "Rich text",
+    "Brand and interface"
+  ],
   "total": 1065,
   "required": [
     "heading-2",
@@ -97,7 +158,13 @@
       "id": "alert",
       "name": "Alert",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Signals",
+      "usedBy": [
+        "toast (attention)",
+        "copy-button (error)",
+        "symbol well"
+      ]
     },
     {
       "id": "alert-circle",
@@ -271,7 +338,12 @@
       "id": "arrow-down",
       "name": "Arrow Down",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Direction",
+      "usedBy": [
+        "table (sorted)",
+        "delta-badge"
+      ]
     },
     {
       "id": "arrow-down-01",
@@ -349,7 +421,13 @@
       "id": "arrow-left",
       "name": "Arrow Left",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Direction",
+      "usedBy": [
+        "page-header (back)",
+        "view-stack",
+        "tour"
+      ]
     },
     {
       "id": "arrow-left-circle",
@@ -373,7 +451,13 @@
       "id": "arrow-right",
       "name": "Arrow Right",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Direction",
+      "usedBy": [
+        "onboarding-block",
+        "tour",
+        "transfer"
+      ]
     },
     {
       "id": "arrow-right-circle",
@@ -397,7 +481,13 @@
       "id": "arrow-up",
       "name": "Arrow Up",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Direction",
+      "usedBy": [
+        "table (sorted)",
+        "delta-badge",
+        "affix"
+      ]
     },
     {
       "id": "arrow-up-01",
@@ -481,7 +571,12 @@
       "id": "at",
       "name": "At",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Inputs and choices",
+      "usedBy": [
+        "mentions",
+        "auth-block (email)"
+      ]
     },
     {
       "id": "atom",
@@ -493,13 +588,25 @@
       "id": "attach",
       "name": "Attach",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Inputs and choices",
+      "usedBy": [
+        "file-input",
+        "editor-block",
+        "authored-bubble"
+      ]
     },
     {
       "id": "attention",
       "name": "Attention",
       "source": "prismata",
       "license": "original",
+      "group": "Signals",
+      "usedBy": [
+        "alert",
+        "banner",
+        "stock-indicator"
+      ],
       "small": "attention-16"
     },
     {
@@ -507,7 +614,9 @@
       "name": "Attention (16px)",
       "source": "prismata",
       "license": "original",
-      "drawnFor": 16
+      "group": "Signals",
+      "drawnFor": 16,
+      "smallOf": "attention"
     },
     {
       "id": "audio-lines-off",
@@ -603,7 +712,12 @@
       "id": "bag",
       "name": "Bag",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Commerce",
+      "usedBy": [
+        "checkout-block",
+        "storefront-block"
+      ]
     },
     {
       "id": "baggage-claim",
@@ -651,7 +765,13 @@
       "id": "bars",
       "name": "Bars",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Brand and interface",
+      "usedBy": [
+        "burger",
+        "app-bar",
+        "navigation-menu"
+      ]
     },
     {
       "id": "baseline",
@@ -717,7 +837,13 @@
       "id": "bell",
       "name": "Bell",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Places and things",
+      "usedBy": [
+        "notification-centre",
+        "app-bar",
+        "bottom-navigation"
+      ]
     },
     {
       "id": "bell-dot",
@@ -807,7 +933,12 @@
       "id": "bold",
       "name": "Bold",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Rich text",
+      "usedBy": [
+        "rich-text-surface",
+        "editor-block"
+      ]
     },
     {
       "id": "bomb",
@@ -1054,14 +1185,23 @@
       "name": "Calendar",
       "source": "prismata",
       "license": "original",
-      "small": "calendar-16"
+      "group": "Places and things",
+      "usedBy": [
+        "date-input",
+        "date-picker",
+        "calendar"
+      ],
+      "small": "calendar-16",
+      "reach": 1.224
     },
     {
       "id": "calendar-16",
       "name": "Calendar (16px)",
       "source": "prismata",
       "license": "original",
-      "drawnFor": 16
+      "group": "Places and things",
+      "drawnFor": 16,
+      "smallOf": "calendar"
     },
     {
       "id": "calendar-arrow-up",
@@ -1151,7 +1291,11 @@
       "id": "captions",
       "name": "Captions",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Media",
+      "usedBy": [
+        "video-player"
+      ]
     },
     {
       "id": "captions-off",
@@ -1175,7 +1319,12 @@
       "id": "card",
       "name": "Card",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Commerce",
+      "usedBy": [
+        "payment-method",
+        "checkout-block"
+      ]
     },
     {
       "id": "card-sim",
@@ -1187,7 +1336,15 @@
       "id": "cart",
       "name": "Cart",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Commerce",
+      "usedBy": [
+        "cart-drawer",
+        "product-card",
+        "storefront-block",
+        "app-bar"
+      ],
+      "tight": "the basket meets the handle part-way along it"
     },
     {
       "id": "carton",
@@ -1229,7 +1386,13 @@
       "id": "chart-bar",
       "name": "Chart Bar",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Charts and views",
+      "usedBy": [
+        "nav-rail (Reports)",
+        "bar-chart",
+        "analytics-panel"
+      ]
     },
     {
       "id": "chart-bar-decreasing",
@@ -1271,7 +1434,12 @@
       "id": "chart-line",
       "name": "Chart Line",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Charts and views",
+      "usedBy": [
+        "line-chart",
+        "analytics-panel"
+      ]
     },
     {
       "id": "chart-network",
@@ -1295,7 +1463,13 @@
       "id": "chart-pie",
       "name": "Chart Pie",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Charts and views",
+      "usedBy": [
+        "pie-chart",
+        "donut-chart",
+        "analytics-panel"
+      ]
     },
     {
       "id": "chart-spline",
@@ -1307,7 +1481,15 @@
       "id": "check",
       "name": "Check",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Signals",
+      "usedBy": [
+        "copy-button",
+        "menu",
+        "select",
+        "stepper",
+        "toast (success)"
+      ]
     },
     {
       "id": "check-check",
@@ -1319,7 +1501,14 @@
       "id": "check-circle",
       "name": "Check Circle",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Signals",
+      "usedBy": [
+        "result",
+        "alert",
+        "banner",
+        "notification"
+      ]
     },
     {
       "id": "check-line",
@@ -1361,7 +1550,14 @@
       "id": "chevron",
       "name": "Chevron",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Direction",
+      "usedBy": [
+        "select",
+        "accordion",
+        "split-button",
+        "navigation-menu"
+      ]
     },
     {
       "id": "chevron-down-circle",
@@ -1379,7 +1575,14 @@
       "id": "chevron-left",
       "name": "Chevron Left",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Direction",
+      "usedBy": [
+        "pagination",
+        "carousel",
+        "date-picker",
+        "breadcrumbs (rtl)"
+      ]
     },
     {
       "id": "chevron-left-square",
@@ -1391,7 +1594,14 @@
       "id": "chevron-right",
       "name": "Chevron Right",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Direction",
+      "usedBy": [
+        "breadcrumbs",
+        "submenu",
+        "tree-view",
+        "transfer"
+      ]
     },
     {
       "id": "chevron-right-circle",
@@ -1403,7 +1613,13 @@
       "id": "chevron-up",
       "name": "Chevron Up",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Direction",
+      "usedBy": [
+        "accordion (open)",
+        "number-input",
+        "sort"
+      ]
     },
     {
       "id": "chevron-up-square",
@@ -1421,7 +1637,12 @@
       "id": "chevrons-left",
       "name": "Chevrons Left",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Direction",
+      "usedBy": [
+        "pagination (first)",
+        "date-picker (year)"
+      ]
     },
     {
       "id": "chevrons-left-right",
@@ -1433,7 +1654,12 @@
       "id": "chevrons-right",
       "name": "Chevrons Right",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Direction",
+      "usedBy": [
+        "pagination (last)",
+        "date-picker (year)"
+      ]
     },
     {
       "id": "chevrons-up",
@@ -1607,7 +1833,14 @@
       "id": "clock",
       "name": "Clock",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Places and things",
+      "usedBy": [
+        "time-input",
+        "delivery-estimate",
+        "recently-viewed",
+        "activity-feed"
+      ]
     },
     {
       "id": "clock-10",
@@ -1649,13 +1882,27 @@
       "id": "close",
       "name": "Close",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Signals",
+      "usedBy": [
+        "close-button",
+        "dialog",
+        "chip",
+        "tags-input",
+        "toast (danger)"
+      ]
     },
     {
       "id": "close-circle",
       "name": "Close Circle",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Signals",
+      "usedBy": [
+        "result (error)",
+        "alert",
+        "error-screen"
+      ]
     },
     {
       "id": "cloud",
@@ -1733,7 +1980,13 @@
       "id": "code",
       "name": "Code",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Inputs and choices",
+      "usedBy": [
+        "code",
+        "json-input",
+        "rich-text-surface"
+      ]
     },
     {
       "id": "code-xml",
@@ -1751,7 +2004,13 @@
       "id": "colour",
       "name": "Colour",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Inputs and choices",
+      "usedBy": [
+        "color-input",
+        "color-swatch-picker",
+        "theme-provider"
+      ]
     },
     {
       "id": "columns",
@@ -1799,13 +2058,24 @@
       "id": "contrast",
       "name": "Contrast",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Inputs and choices",
+      "usedBy": [
+        "theme-provider (system)",
+        "reduced-effects"
+      ]
     },
     {
       "id": "conversation",
       "name": "Conversation",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Places and things",
+      "usedBy": [
+        "authored-bubble",
+        "activity-feed",
+        "review"
+      ]
     },
     {
       "id": "cookie",
@@ -1818,14 +2088,23 @@
       "name": "Copy",
       "source": "prismata",
       "license": "original",
-      "small": "copy-16"
+      "group": "Actions",
+      "usedBy": [
+        "copy-button",
+        "code-block",
+        "code"
+      ],
+      "small": "copy-16",
+      "reach": 1.296
     },
     {
       "id": "copy-16",
       "name": "Copy (16px)",
       "source": "prismata",
       "license": "original",
-      "drawnFor": 16
+      "group": "Actions",
+      "drawnFor": 16,
+      "smallOf": "copy"
     },
     {
       "id": "copy-minus",
@@ -1933,7 +2212,13 @@
       "id": "dashboard",
       "name": "Dashboard",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Places and things",
+      "usedBy": [
+        "nav-rail (Overview)",
+        "dashboard-shell",
+        "dock"
+      ]
     },
     {
       "id": "database-arrow-down",
@@ -2005,7 +2290,12 @@
       "id": "directions",
       "name": "Directions",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Places and things",
+      "usedBy": [
+        "geo-map",
+        "delivery-estimate"
+      ]
     },
     {
       "id": "disc-album",
@@ -2036,6 +2326,12 @@
       "name": "Document",
       "source": "prismata",
       "license": "original",
+      "group": "Places and things",
+      "usedBy": [
+        "nav-rail (Reports)",
+        "prose",
+        "editor-block"
+      ],
       "small": "document-16"
     },
     {
@@ -2043,7 +2339,9 @@
       "name": "Document (16px)",
       "source": "prismata",
       "license": "original",
-      "drawnFor": 16
+      "group": "Places and things",
+      "drawnFor": 16,
+      "smallOf": "document"
     },
     {
       "id": "dollar-sign",
@@ -2079,7 +2377,13 @@
       "id": "download",
       "name": "Download",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Actions",
+      "usedBy": [
+        "chart-surface",
+        "lightbox",
+        "data-table-block"
+      ]
     },
     {
       "id": "drafting-compass",
@@ -2133,7 +2437,14 @@
       "id": "edit",
       "name": "Edit",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Actions",
+      "usedBy": [
+        "profile-block",
+        "action-bar",
+        "speed-dial",
+        "crud-form-block"
+      ]
     },
     {
       "id": "egg-fried",
@@ -2187,25 +2498,44 @@
       "id": "external",
       "name": "External",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Direction",
+      "usedBy": [
+        "anchor (external)",
+        "nav-link"
+      ]
     },
     {
       "id": "eye",
       "name": "Eye",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Seeing and access",
+      "usedBy": [
+        "password-input"
+      ],
+      "reach": 1.371
     },
     {
       "id": "eye-closed",
       "name": "Eye Closed",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Seeing and access",
+      "usedBy": [
+        "drawn for IC-1.10 B; kept in the set by IC-1.3 A, in place of Lucide's eye-closed"
+      ]
     },
     {
       "id": "eye-off",
       "name": "Eye Off",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Seeing and access",
+      "usedBy": [
+        "password-input (revealed)"
+      ],
+      "reach": 1.373
     },
     {
       "id": "face-angry",
@@ -2253,7 +2583,14 @@
       "id": "file",
       "name": "File",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Places and things",
+      "usedBy": [
+        "nav-rail (Files)",
+        "tree-view",
+        "upload",
+        "dropzone"
+      ]
     },
     {
       "id": "file-audio",
@@ -2469,7 +2806,13 @@
       "id": "filter",
       "name": "Filter",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Actions",
+      "usedBy": [
+        "filter-panel",
+        "data-table",
+        "search-block"
+      ]
     },
     {
       "id": "filter-x",
@@ -2559,7 +2902,13 @@
       "id": "folder",
       "name": "Folder",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Places and things",
+      "usedBy": [
+        "nav-rail (Projects)",
+        "tree-view",
+        "file-input"
+      ]
     },
     {
       "id": "folder-archive",
@@ -2691,13 +3040,26 @@
       "id": "fullscreen",
       "name": "Fullscreen",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Media",
+      "usedBy": [
+        "video-player",
+        "lightbox",
+        "chart-surface",
+        "floating-window"
+      ]
     },
     {
       "id": "fullscreen-exit",
       "name": "Fullscreen Exit",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Media",
+      "usedBy": [
+        "video-player",
+        "lightbox",
+        "focus-mode"
+      ]
     },
     {
       "id": "function-square",
@@ -2907,7 +3269,13 @@
       "id": "grip",
       "name": "Grip",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Actions",
+      "usedBy": [
+        "drag-handle",
+        "transfer",
+        "resizable"
+      ]
     },
     {
       "id": "grip-horizontal",
@@ -2997,19 +3365,33 @@
       "id": "heading-2",
       "name": "Heading 2",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Rich text",
+      "usedBy": [
+        "rich-text-surface (required)"
+      ],
+      "tight": "the acute corner inside the numeral 2"
     },
     {
       "id": "heading-3",
       "name": "Heading 3",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Rich text",
+      "usedBy": [
+        "rich-text-surface (required)"
+      ]
     },
     {
       "id": "heading-4",
       "name": "Heading 4",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Rich text",
+      "usedBy": [
+        "rich-text-surface (required)"
+      ],
+      "tight": "the numeral 4 crosses its own stem"
     },
     {
       "id": "headphone-off",
@@ -3027,7 +3409,12 @@
       "id": "heart",
       "name": "Heart",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Inputs and choices",
+      "usedBy": [
+        "wishlist-button",
+        "product-card"
+      ]
     },
     {
       "id": "heart-crack",
@@ -3039,7 +3426,11 @@
       "id": "heart-filled",
       "name": "Heart Filled",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Inputs and choices",
+      "usedBy": [
+        "wishlist-button (saved)"
+      ]
     },
     {
       "id": "heart-minus",
@@ -3069,7 +3460,13 @@
       "id": "help",
       "name": "Help",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Signals",
+      "usedBy": [
+        "popconfirm",
+        "tour",
+        "form-field"
+      ]
     },
     {
       "id": "helping-hand",
@@ -3087,7 +3484,14 @@
       "id": "home",
       "name": "Home",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Places and things",
+      "usedBy": [
+        "nav-rail",
+        "bottom-navigation",
+        "app-shell",
+        "breadcrumbs"
+      ]
     },
     {
       "id": "hop-off",
@@ -3147,7 +3551,14 @@
       "id": "image",
       "name": "Image",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Places and things",
+      "usedBy": [
+        "image (fallback)",
+        "image-list",
+        "gallery",
+        "editor-block"
+      ]
     },
     {
       "id": "image-down",
@@ -3183,7 +3594,13 @@
       "id": "inbox",
       "name": "Inbox",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Places and things",
+      "usedBy": [
+        "empty-state",
+        "empty-screen",
+        "notification-centre"
+      ]
     },
     {
       "id": "indent",
@@ -3207,13 +3624,26 @@
       "id": "info",
       "name": "Info",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Signals",
+      "usedBy": [
+        "toast (info)",
+        "popover trigger",
+        "symbol well"
+      ]
     },
     {
       "id": "info-circle",
       "name": "Info Circle",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Signals",
+      "usedBy": [
+        "alert",
+        "banner",
+        "tooltip",
+        "tour"
+      ]
     },
     {
       "id": "inspect",
@@ -3225,7 +3655,12 @@
       "id": "italic",
       "name": "Italic",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Rich text",
+      "usedBy": [
+        "rich-text-surface",
+        "editor-block"
+      ]
     },
     {
       "id": "iteration-ccw",
@@ -3333,7 +3768,13 @@
       "id": "layers",
       "name": "Layers",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Places and things",
+      "usedBy": [
+        "geo-map",
+        "editor-block",
+        "overlays"
+      ]
     },
     {
       "id": "layers-arrow-down",
@@ -3399,7 +3840,12 @@
       "id": "library",
       "name": "Library",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Places and things",
+      "usedBy": [
+        "playlist-block",
+        "nav"
+      ]
     },
     {
       "id": "library-square",
@@ -3441,7 +3887,13 @@
       "id": "link",
       "name": "Link",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Actions",
+      "usedBy": [
+        "rich-text-surface",
+        "anchor",
+        "copy link"
+      ]
     },
     {
       "id": "link-2-off",
@@ -3453,7 +3905,13 @@
       "id": "list",
       "name": "List",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Charts and views",
+      "usedBy": [
+        "data-view (list)",
+        "rich-text-surface",
+        "table-of-contents"
+      ]
     },
     {
       "id": "list-check",
@@ -3501,7 +3959,13 @@
       "id": "list-ordered",
       "name": "List Ordered",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Charts and views",
+      "usedBy": [
+        "rich-text-surface",
+        "prose-list"
+      ],
+      "tight": "the acute corner inside the numeral 2"
     },
     {
       "id": "list-plus",
@@ -3561,7 +4025,13 @@
       "id": "lock",
       "name": "Lock",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Seeing and access",
+      "usedBy": [
+        "permission-screen",
+        "auth-block",
+        "checkout-block"
+      ]
     },
     {
       "id": "lock-keyhole",
@@ -3597,7 +4067,13 @@
       "id": "mail",
       "name": "Mail",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Places and things",
+      "usedBy": [
+        "auth-block",
+        "notification",
+        "address-form"
+      ]
     },
     {
       "id": "mail-check",
@@ -3873,7 +4349,13 @@
       "id": "minus",
       "name": "Minus",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Signals",
+      "usedBy": [
+        "number-input",
+        "quantity-stepper",
+        "floating-window"
+      ]
     },
     {
       "id": "minus-circle",
@@ -3939,7 +4421,13 @@
       "id": "moon",
       "name": "Moon",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Inputs and choices",
+      "usedBy": [
+        "theme-provider (dark)",
+        "settings-block"
+      ],
+      "tight": "the crescent narrows to its tips"
     },
     {
       "id": "moon-star",
@@ -3957,13 +4445,26 @@
       "id": "more",
       "name": "More",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Actions",
+      "usedBy": [
+        "action-bar",
+        "menubar",
+        "breadcrumbs (collapsed)",
+        "card"
+      ]
     },
     {
       "id": "more-vertical",
       "name": "More Vertical",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Actions",
+      "usedBy": [
+        "table row",
+        "list",
+        "card"
+      ]
     },
     {
       "id": "mosque",
@@ -4119,7 +4620,12 @@
       "id": "offline",
       "name": "Offline",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Places and things",
+      "usedBy": [
+        "offline-screen",
+        "status-bar"
+      ]
     },
     {
       "id": "omega",
@@ -4143,7 +4649,13 @@
       "id": "package",
       "name": "Package",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Commerce",
+      "usedBy": [
+        "order-summary",
+        "stock-indicator",
+        "delivery-estimate"
+      ]
     },
     {
       "id": "package-check",
@@ -4293,7 +4805,13 @@
       "id": "pause",
       "name": "Pause",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Media",
+      "usedBy": [
+        "video-player",
+        "audio-player",
+        "media-controls"
+      ]
     },
     {
       "id": "pause-circle",
@@ -4347,7 +4865,13 @@
       "id": "percent",
       "name": "Percent",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Commerce",
+      "usedBy": [
+        "discount-badge",
+        "coupon-input",
+        "pricing-block"
+      ]
     },
     {
       "id": "percent-circle",
@@ -4407,7 +4931,11 @@
       "id": "picture-in-picture",
       "name": "Picture In Picture",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Media",
+      "usedBy": [
+        "video-player"
+      ]
     },
     {
       "id": "pie-chart",
@@ -4467,7 +4995,14 @@
       "id": "play",
       "name": "Play",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Media",
+      "usedBy": [
+        "video-player",
+        "audio-player",
+        "media-controls",
+        "player-shell"
+      ]
     },
     {
       "id": "play-circle",
@@ -4497,7 +5032,14 @@
       "id": "plus",
       "name": "Plus",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Signals",
+      "usedBy": [
+        "icon-button",
+        "floating-action",
+        "number-input",
+        "quantity-stepper"
+      ]
     },
     {
       "id": "plus-square",
@@ -4557,7 +5099,12 @@
       "id": "prismata",
       "name": "Prismata",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Brand and interface",
+      "usedBy": [
+        "the mark: app-bar, auth-block, loading-screen"
+      ],
+      "tight": "the facets meet at the tip"
     },
     {
       "id": "projector",
@@ -4581,7 +5128,12 @@
       "id": "quote",
       "name": "Quote",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Rich text",
+      "usedBy": [
+        "blockquote",
+        "rich-text-surface (required)"
+      ]
     },
     {
       "id": "rabbit",
@@ -4677,7 +5229,12 @@
       "id": "redo",
       "name": "Redo",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Direction",
+      "usedBy": [
+        "rich-text-surface",
+        "editor-block"
+      ]
     },
     {
       "id": "redo-dot",
@@ -4689,7 +5246,13 @@
       "id": "refresh",
       "name": "Refresh",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Direction",
+      "usedBy": [
+        "video-player (replay)",
+        "error-screen",
+        "data-view"
+      ]
     },
     {
       "id": "refresh-ccw-dot",
@@ -4743,7 +5306,13 @@
       "id": "ring",
       "name": "Ring",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Brand and interface",
+      "usedBy": [
+        "status-badge",
+        "radio (empty)",
+        "timeline (pending)"
+      ]
     },
     {
       "id": "robot-arm",
@@ -4929,7 +5498,15 @@
       "id": "search",
       "name": "Search",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Actions",
+      "usedBy": [
+        "search-input",
+        "command-palette",
+        "search-block",
+        "app-bar"
+      ],
+      "reach": 1.142
     },
     {
       "id": "search-check",
@@ -4989,7 +5566,14 @@
       "id": "settings",
       "name": "Settings",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Places and things",
+      "usedBy": [
+        "nav-rail (Settings)",
+        "video-player",
+        "settings-block",
+        "dock"
+      ]
     },
     {
       "id": "shapes",
@@ -5001,7 +5585,13 @@
       "id": "share",
       "name": "Share",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Actions",
+      "usedBy": [
+        "action-bar",
+        "speed-dial",
+        "product-detail-block"
+      ]
     },
     {
       "id": "sheet",
@@ -5157,13 +5747,23 @@
       "id": "skip-back",
       "name": "Skip Back",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Media",
+      "usedBy": [
+        "media-controls",
+        "playlist-block"
+      ]
     },
     {
       "id": "skip-forward",
       "name": "Skip Forward",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Media",
+      "usedBy": [
+        "media-controls",
+        "playlist-block"
+      ]
     },
     {
       "id": "skull",
@@ -5217,7 +5817,13 @@
       "id": "sort",
       "name": "Sort",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Direction",
+      "usedBy": [
+        "data-table",
+        "sort-select",
+        "resizable-table"
+      ]
     },
     {
       "id": "sort-desc",
@@ -5235,7 +5841,14 @@
       "id": "sparkle",
       "name": "Sparkle",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Brand and interface",
+      "usedBy": [
+        "onboarding-block",
+        "gradient-text",
+        "empty-state"
+      ],
+      "tight": "the four points narrow to their tips"
     },
     {
       "id": "speaker",
@@ -5283,7 +5896,12 @@
       "id": "square",
       "name": "Square",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Brand and interface",
+      "usedBy": [
+        "floating-window (maximise)",
+        "media-controls (stop, outline)"
+      ]
     },
     {
       "id": "square-asterisk",
@@ -5493,7 +6111,13 @@
       "id": "star",
       "name": "Star",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Inputs and choices",
+      "usedBy": [
+        "rating",
+        "review",
+        "rating-summary"
+      ]
     },
     {
       "id": "star-check",
@@ -5505,7 +6129,12 @@
       "id": "star-filled",
       "name": "Star Filled",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Inputs and choices",
+      "usedBy": [
+        "rating (chosen)",
+        "review"
+      ]
     },
     {
       "id": "star-minus",
@@ -5565,7 +6194,12 @@
       "id": "stop",
       "name": "Stop",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Media",
+      "usedBy": [
+        "media-controls",
+        "audio-player (recording)"
+      ]
     },
     {
       "id": "stop-circle",
@@ -5583,13 +6217,23 @@
       "id": "strikethrough",
       "name": "Strikethrough",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Rich text",
+      "usedBy": [
+        "rich-text-surface",
+        "editor-block"
+      ]
     },
     {
       "id": "subscript",
       "name": "Subscript",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Rich text",
+      "usedBy": [
+        "rich-text-surface (required)"
+      ],
+      "tight": "the acute corner inside the numeral 2"
     },
     {
       "id": "subtitles",
@@ -5601,7 +6245,12 @@
       "id": "sun",
       "name": "Sun",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Inputs and choices",
+      "usedBy": [
+        "theme-provider (light)",
+        "settings-block"
+      ]
     },
     {
       "id": "sun-medium",
@@ -5679,7 +6328,14 @@
       "id": "tag",
       "name": "Tag",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Inputs and choices",
+      "usedBy": [
+        "tags-input",
+        "token-field",
+        "price",
+        "coupon-input"
+      ]
     },
     {
       "id": "tag-x",
@@ -5709,7 +6365,12 @@
       "id": "terminal",
       "name": "Terminal",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Places and things",
+      "usedBy": [
+        "terminal",
+        "code-block"
+      ]
     },
     {
       "id": "test-tube",
@@ -5902,6 +6563,13 @@
       "name": "Trash",
       "source": "prismata",
       "license": "original",
+      "group": "Actions",
+      "usedBy": [
+        "action-bar",
+        "cart-item",
+        "crud-form-block",
+        "upload"
+      ],
       "small": "trash-16"
     },
     {
@@ -5909,7 +6577,9 @@
       "name": "Trash (16px)",
       "source": "prismata",
       "license": "original",
-      "drawnFor": 16
+      "group": "Actions",
+      "drawnFor": 16,
+      "smallOf": "trash"
     },
     {
       "id": "trash-off",
@@ -5933,13 +6603,25 @@
       "id": "trend-down",
       "name": "Trend Down",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Direction",
+      "usedBy": [
+        "trend-indicator",
+        "stat-card",
+        "kpi-tile"
+      ]
     },
     {
       "id": "trend-up",
       "name": "Trend Up",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Direction",
+      "usedBy": [
+        "trend-indicator",
+        "stat-card",
+        "kpi-tile"
+      ]
     },
     {
       "id": "triangle",
@@ -5963,7 +6645,13 @@
       "id": "truck",
       "name": "Truck",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Commerce",
+      "usedBy": [
+        "shipping-selector",
+        "delivery-estimate",
+        "order-summary"
+      ]
     },
     {
       "id": "tube-lotion",
@@ -6005,13 +6693,24 @@
       "id": "underline",
       "name": "Underline",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Rich text",
+      "usedBy": [
+        "rich-text-surface",
+        "editor-block"
+      ]
     },
     {
       "id": "undo",
       "name": "Undo",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Direction",
+      "usedBy": [
+        "rich-text-surface",
+        "editor-block",
+        "toast (undo)"
+      ]
     },
     {
       "id": "undo-dot",
@@ -6035,13 +6734,22 @@
       "id": "unlink",
       "name": "Unlink",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Actions",
+      "usedBy": [
+        "rich-text-surface"
+      ]
     },
     {
       "id": "unlock",
       "name": "Unlock",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Seeing and access",
+      "usedBy": [
+        "auth-block",
+        "settings-block"
+      ]
     },
     {
       "id": "unplug",
@@ -6053,7 +6761,13 @@
       "id": "upload",
       "name": "Upload",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Actions",
+      "usedBy": [
+        "file-input",
+        "dropzone",
+        "upload-zone"
+      ]
     },
     {
       "id": "upload-cloud",
@@ -6071,7 +6785,14 @@
       "id": "user",
       "name": "User",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Places and things",
+      "usedBy": [
+        "avatar (fallback)",
+        "profile-block",
+        "auth-block",
+        "bottom-navigation"
+      ]
     },
     {
       "id": "user-check",
@@ -6149,7 +6870,13 @@
       "id": "users",
       "name": "Users",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Places and things",
+      "usedBy": [
+        "nav (Team)",
+        "avatar-group",
+        "organization-chart"
+      ]
     },
     {
       "id": "utensils",
@@ -6227,13 +6954,23 @@
       "id": "volume",
       "name": "Volume",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Media",
+      "usedBy": [
+        "video-player",
+        "audio-player"
+      ]
     },
     {
       "id": "volume-off",
       "name": "Volume Off",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Media",
+      "usedBy": [
+        "video-player (muted)",
+        "audio-player (muted)"
+      ]
     },
     {
       "id": "wallet",
@@ -6353,7 +7090,13 @@
       "id": "workspace",
       "name": "Workspace",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Places and things",
+      "usedBy": [
+        "app-shell",
+        "data-view (grid)",
+        "image-list"
+      ]
     },
     {
       "id": "worm",
@@ -6425,13 +7168,25 @@
       "id": "zoom-in",
       "name": "Zoom In",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Actions",
+      "usedBy": [
+        "lightbox",
+        "image",
+        "geo-map"
+      ]
     },
     {
       "id": "zoom-out",
       "name": "Zoom Out",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "group": "Actions",
+      "usedBy": [
+        "lightbox",
+        "image",
+        "geo-map"
+      ]
     }
   ]
 }
