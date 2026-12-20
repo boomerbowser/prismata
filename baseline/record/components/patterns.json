@@ -215,74 +215,249 @@
   }
  },
  "glyphs": {
-  "plus": [
-   "plus h",
-   "plus v"
-  ],
-  "minus": [
-   "minus"
-  ],
-  "close": [
-   "close a",
-   "close b"
-  ],
-  "chevron": [
-   "chevron a",
-   "chevron b"
-  ],
-  "chevron-right": [
-   "chevron right"
-  ],
-  "chevron-left": [
-   "chevron left"
-  ],
   "check": [
    "check a",
    "check b"
   ],
-  "copy": [
-   "copy 0",
-   "copy 1"
+  "close": [
+   "close"
+  ],
+  "plus": [
+   "plus"
+  ],
+  "minus": [
+   "minus"
   ],
   "alert": [
-   "alert",
-   "alert dot"
+   "alert"
   ],
   "info": [
-   "info stem",
-   "info dot"
+   "info"
   ],
-  "search": [
-   "search ring",
-   "search handle"
+  "check-circle": [
+   "check-circle"
   ],
-  "eye": [
-   "eye",
-   "pupil"
+  "close-circle": [
+   "close-circle"
   ],
-  "eye-off": [
-   "eye",
-   "pupil",
-   "eye slash"
+  "info-circle": [
+   "info-circle"
   ],
-  "calendar": [
-   "calendar",
-   "calendar bar"
+  "attention": [
+   "attention"
+  ],
+  "help": [
+   "help"
+  ],
+  "chevron": [
+   "chevron"
+  ],
+  "chevron-up": [
+   "chevron-up"
+  ],
+  "chevron-left": [
+   "chevron-left"
+  ],
+  "chevron-right": [
+   "chevron-right"
+  ],
+  "chevrons-left": [
+   "chevrons-left"
+  ],
+  "chevrons-right": [
+   "chevrons-right"
+  ],
+  "arrow-left": [
+   "arrow-left"
+  ],
+  "arrow-right": [
+   "arrow-right"
+  ],
+  "arrow-up": [
+   "arrow-up"
+  ],
+  "arrow-down": [
+   "arrow-down"
+  ],
+  "external": [
+   "external"
+  ],
+  "sort": [
+   "sort"
+  ],
+  "trend-up": [
+   "trend-up"
+  ],
+  "trend-down": [
+   "trend-down"
+  ],
+  "undo": [
+   "undo"
+  ],
+  "redo": [
+   "redo"
+  ],
+  "refresh": [
+   "refresh"
+  ],
+  "copy": [
+   "copy"
+  ],
+  "edit": [
+   "edit"
+  ],
+  "trash": [
+   "trash"
+  ],
+  "download": [
+   "download"
   ],
   "upload": [
-   "upload stem",
-   "upload head"
+   "upload"
   ],
-  "bars": [
-   "bar 0",
-   "bar 1",
-   "bar 2"
+  "share": [
+   "share"
   ],
-  "square": [
-   "square"
+  "filter": [
+   "filter"
   ],
-  "ring": [
-   "ring"
+  "link": [
+   "link"
+  ],
+  "unlink": [
+   "unlink"
+  ],
+  "more": [
+   "more"
+  ],
+  "more-vertical": [
+   "more-vertical"
+  ],
+  "grip": [
+   "grip"
+  ],
+  "search": [
+   "search"
+  ],
+  "zoom-in": [
+   "zoom-in"
+  ],
+  "zoom-out": [
+   "zoom-out"
+  ],
+  "eye": [
+   "eye"
+  ],
+  "eye-off": [
+   "eye-off"
+  ],
+  "eye-closed": [
+   "eye-closed"
+  ],
+  "lock": [
+   "lock"
+  ],
+  "unlock": [
+   "unlock"
+  ],
+  "home": [
+   "home"
+  ],
+  "dashboard": [
+   "dashboard"
+  ],
+  "folder": [
+   "folder"
+  ],
+  "file": [
+   "file"
+  ],
+  "document": [
+   "document"
+  ],
+  "settings": [
+   "settings"
+  ],
+  "user": [
+   "user"
+  ],
+  "users": [
+   "users"
+  ],
+  "bell": [
+   "bell"
+  ],
+  "mail": [
+   "mail"
+  ],
+  "calendar": [
+   "calendar"
+  ],
+  "clock": [
+   "clock"
+  ],
+  "workspace": [
+   "workspace"
+  ],
+  "layers": [
+   "layers"
+  ],
+  "library": [
+   "library"
+  ],
+  "directions": [
+   "directions"
+  ],
+  "conversation": [
+   "conversation"
+  ],
+  "image": [
+   "image"
+  ],
+  "inbox": [
+   "inbox"
+  ],
+  "offline": [
+   "offline"
+  ],
+  "terminal": [
+   "terminal"
+  ],
+  "star": [
+   "star"
+  ],
+  "star-filled": [
+   "star-filled"
+  ],
+  "heart": [
+   "heart"
+  ],
+  "heart-filled": [
+   "heart-filled"
+  ],
+  "colour": [
+   "colour"
+  ],
+  "at": [
+   "at"
+  ],
+  "attach": [
+   "attach"
+  ],
+  "tag": [
+   "tag"
+  ],
+  "code": [
+   "code"
+  ],
+  "sun": [
+   "sun"
+  ],
+  "moon": [
+   "moon"
+  ],
+  "contrast": [
+   "contrast"
   ],
   "play": [
    "play"
@@ -290,17 +465,107 @@
   "pause": [
    "pause"
   ],
-  "replay": [
-   "replay"
+  "stop": [
+   "stop"
   ],
-  "settings": [
-   "settings"
+  "skip-back": [
+   "skip-back"
   ],
-  "heart": [
-   "heart"
+  "skip-forward": [
+   "skip-forward"
   ],
-  "external": [
-   "external"
+  "volume": [
+   "volume"
+  ],
+  "volume-off": [
+   "volume-off"
+  ],
+  "captions": [
+   "captions"
+  ],
+  "fullscreen": [
+   "fullscreen"
+  ],
+  "fullscreen-exit": [
+   "fullscreen-exit"
+  ],
+  "picture-in-picture": [
+   "picture-in-picture"
+  ],
+  "cart": [
+   "cart"
+  ],
+  "bag": [
+   "bag"
+  ],
+  "percent": [
+   "percent"
+  ],
+  "truck": [
+   "truck"
+  ],
+  "card": [
+   "card"
+  ],
+  "package": [
+   "package"
+  ],
+  "chart-bar": [
+   "chart-bar"
+  ],
+  "chart-line": [
+   "chart-line"
+  ],
+  "chart-pie": [
+   "chart-pie"
+  ],
+  "list": [
+   "list"
+  ],
+  "list-ordered": [
+   "list-ordered"
+  ],
+  "bold": [
+   "bold"
+  ],
+  "italic": [
+   "italic"
+  ],
+  "underline": [
+   "underline"
+  ],
+  "strikethrough": [
+   "strikethrough"
+  ],
+  "heading-2": [
+   "heading-2"
+  ],
+  "heading-3": [
+   "heading-3"
+  ],
+  "heading-4": [
+   "heading-4"
+  ],
+  "quote": [
+   "quote"
+  ],
+  "subscript": [
+   "subscript"
+  ],
+  "prismata": [
+   "prismata"
+  ],
+  "sparkle": [
+   "sparkle"
+  ],
+  "bars": [
+   "bars"
+  ],
+  "square": [
+   "square"
+  ],
+  "ring": [
+   "ring"
   ]
  }
 }

@@ -28,6 +28,9 @@ export function measureSpacing(pages, seed) {
   // what is drawn.
   const ICON = seed.icon || {}, K = ICON.scale || 1, CTLH = (seed.control && seed.control.height) || 48;
   const inControl = (S) => ICON.inControl === 'box' && K !== 1 && S.name === 'Shell' && Math.min(S.r.w, S.r.h) <= CTLH;
+  // R-67 defines that box as what is drawn divided by icon.scale, and an icon drawn from record/icons.json (IC-1) is
+  // measured the same way: its parts merge within their own 'Icon / <id>' group (below), and the hidden 'Icon box' is
+  // left to tools/check-icons.mjs.
   const boxed = (it) => { const c = { x: it.r.x + it.r.w / 2, y: it.r.y + it.r.h / 2 }; return { x: c.x + (it.r.x - c.x) / K, y: c.y + (it.r.y - c.y) / K, w: it.r.w / K, h: it.r.h / K }; };
   let FS = SP.floors, FC = SP.compact.floors; const tierOf = (S) => (Math.min(S.r.w, S.r.h) < SP.compact.under ? 'compact' : 'standard'); // a control shorter than the touch target takes the compact floors
   let F = FS;
@@ -37,15 +40,17 @@ export function measureSpacing(pages, seed) {
   const NOTE = /^(Transition note|Part-way note|Note|Not shown|Head \/|No recipe \/)/; // captions about the cell, not parts of the component
   const r1 = (v) => Math.round(v * 10) / 10, CAP = 0.72; // Manrope’s capital height, as a share of the type size
   const radiusOf = (l, w, h) => { if (l._class === 'oval') return Math.min(w, h) / 2; const p = l.points && l.points[0]; return Math.min(p ? p.cornerRadius || 0 : 0, Math.min(w, h) / 2); };
-  function collect(g, ox, oy, out, hidden, part) { // part: the id of the nearest 'Part / <id>' group (a block's embedded component)
+  function collect(g, ox, oy, out, hidden, part, icon) { // part: the id of the nearest 'Part / <id>' group (a block's embedded component); icon: the 'Icon / <id>' group it is part of, with its box
     for (const c of g.layers || []) { const r = { x: ox + c.frame.x, y: oy + c.frame.y, w: c.frame.width, h: c.frame.height };
       if (c.isVisible === false) continue;
-      if (c.layers) { if (/^Part-way$/.test(c.name)) continue; if (/^Overlay \//.test(c.name)) out.push({ kind: 'veil', name: c.name, r, z: out.length }); collect(c, r.x, r.y, out, hidden, (/^Part \/ ([^/]+)$/.exec(c.name) || [])[1] || part); continue; }
+      if (c.layers) { if (/^Part-way$/.test(c.name)) continue; if (/^Overlay \//.test(c.name)) out.push({ kind: 'veil', name: c.name, r, z: out.length });
+        let ic = icon; if (/^Icon set \//.test(c.name)) ic = { id: c.do_objectID, set: true, box: null }; /* icons shown as one element (a rating's five stars) */ else if (/^Icon \//.test(c.name) && !(icon && icon.set)) { const b = c.layers.find((l) => l.name === 'Icon box'); ic = { id: c.do_objectID, box: b ? { x: r.x + b.frame.x, y: r.y + b.frame.y, w: b.frame.width, h: b.frame.height } : null }; }
+        collect(c, r.x, r.y, out, hidden, (/^Part \/ ([^/]+)$/.exec(c.name) || [])[1] || part, ic); continue; }
       if (c.hasClippingMask) continue;
       if (c._class === 'text') { if (NOTE.test(c.name)) continue; const ps = c.style && c.style.textStyle && c.style.textStyle.encodedAttributes && c.style.textStyle.encodedAttributes.paragraphStyle, al = ps ? ps.alignment : 0; const fa = c.attributedString && c.attributedString.attributes[0] && c.attributedString.attributes[0].attributes.MSAttributedStringFontAttribute, size = fa ? fa.attributes.size : 16; out.push({ kind: 'text', name: c.name, r, size, align: al === 2 ? 'center' : al === 1 ? 'right' : 'left', z: out.length }); continue; }
       const fills = ((c.style && c.style.fills) || []).filter((f) => f.isEnabled);
       if (SURF.test(c.name) && (fills.length || c.sharedStyleID)) out.push({ kind: 'surface', name: c.name, r, rad: radiusOf(c, r.w, r.h), z: out.length, part });
-      else if (ITEM.test(c.name)) out.push({ kind: 'item', name: c.name.replace(/ (a|b|h|v|stem|head|dot|bar|ring|handle|\d+)$/, ''), r, oval: c._class === 'oval', z: out.length }); }
+      else if (ITEM.test(c.name)) out.push({ kind: 'item', name: c.name.replace(/ (a|b|h|v|stem|head|dot|bar|ring|handle|\d+)$/, ''), r, oval: c._class === 'oval', z: out.length, icon: icon && icon.id, box: icon && icon.box }); }
     return out;
   }
   const inside = (a, b, t) => a.x >= b.x - t && a.y >= b.y - t && a.x + a.w <= b.x + b.w + t && a.y + a.h <= b.y + b.h + t;
@@ -59,7 +64,7 @@ export function measureSpacing(pages, seed) {
     const veilBelow = (z) => Math.max(-1, ...veils.filter((v) => v < z)), above = (s, z) => s.z > veilBelow(z);
     const surfs = all.filter((x) => x.kind === 'surface');
     // merge the parts of one glyph (its strokes) into one box
-    const items = []; for (const it of all.filter((x) => x.kind !== 'surface')) { const prev = it.kind === 'item' && items.find((q) => q.kind === 'item' && q.name === it.name && Math.abs(q.r.x - it.r.x) < 26 && Math.abs(q.r.y - it.r.y) < 26);
+    const items = []; for (const it of all.filter((x) => x.kind !== 'surface')) { const prev = it.kind === 'item' && items.find((q) => q.kind === 'item' && q.name === it.name && (q.icon || it.icon ? q.icon === it.icon : Math.abs(q.r.x - it.r.x) < 26 && Math.abs(q.r.y - it.r.y) < 26)); // an icon's parts merge within their own group
       if (prev) { const x0 = Math.min(prev.r.x, it.r.x), y0 = Math.min(prev.r.y, it.r.y), x1 = Math.max(prev.r.x + prev.r.w, it.r.x + it.r.w), y1 = Math.max(prev.r.y + prev.r.h, it.r.y + it.r.h); prev.r = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; } else items.push(Object.assign({}, it)); }
     // A small control's face (checkbox, radio, switch track, chip): a well or plate set evenly no more than 4pt inside its own
     // shell, which is the control's rim, not a holder (Claude's call, R-46; the seventh batch kept core's 28pt switch track).

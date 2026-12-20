@@ -2875,3 +2875,56 @@ from R-66: symbol wells, fields, bars, gaps and the surfaces around them grow un
 The controls R-66 grew to 50pt return to 44. The record keeps `icon.control` at 44 and adds
 `icon.inControl: "box"`, which `tools/audit-spacing.mjs` reads, and `icon.field` (50pt): the well of a
 field whose glyph would cross the floor at 44, which is the search, date and date-time fields.
+
+## 2026-12-19 — Prismata's own icons: Meridian's answers to IC-1
+
+The icons proposal (IC-1, pass 7, in `baseline/proposals/icons/`) put ten questions to Meridian in
+`questions/2026-12-18-icons-questions.md`, with A recommended for each. Meridian answered, verbatim:
+
+> All recommended
+
+That is A for IC-1.1 to IC-1.10, as each was worded in the batch:
+
+- **IC-1.1 A.** The baseline's eighteen glyphs are redrawn on the new construction (a 24pt grid,
+  2pt strokes), in the same box and about the same centre. The stand-ins on the navigation boards
+  become the icons their labels name.
+- **IC-1.2 A.** An icon fills its box edge to edge and never reaches past it. The circle keyline's
+  outer edge meets the box, and open strokes span 22 of 24.
+- **IC-1.3 A.** The in-house set covers every glyph Prismata's catalogue draws: the 117 in the
+  proposal. Lucide stays for application content.
+- **IC-1.4 A.** Lucide stays in core as the extended set. Where an in-house icon covers the same
+  meaning, the Lucide file leaves the set: the 40 that share a name with ours, and at least 14
+  more that draw the same thing under another name. Lucide icons are never drawn into the boards.
+- **IC-1.5 A.** Lucide takes the 2pt stroke and is drawn 24/22 (1.09x) about its centre, so its
+  closed shapes meet our keylines.
+- **IC-1.6 A.** An icon is crisp ink in its label's colour. The surface under it bends with its
+  state; the icon does not.
+- **IC-1.7 A.** One drawing per icon, plus a drawing of its own for a 16pt box where detail closes
+  up: `attention`, `copy`, `trash`, `document` and `calendar`.
+- **IC-1.8 A.** `prismata` is redrawn on the grid, keeping its shape, for use at icon size. The
+  brand mark proper stays a separate asset.
+- **IC-1.9 A.** Every name that exists today stays. New icons take new names (`attention`,
+  `check-circle`, `close-circle`, `info-circle`, `help`).
+- **IC-1.10 A.** `eye-off` stays the slashed eye, its strokes cut 2pt clear of the slash.
+
+These answers cover the decisions in the batch, not a plan; the plan comes to Meridian next.
+
+Measured against R-65: R-65 asked for icons "1.5x-2x larger than what's shown in the baseline", and
+R-66 kept 1.5x. Under IC-1.1 A and IC-1.2 A, the glyphs that reach past their box today come back
+inside it. Comparing drawn geometry (the stroke stays 2pt) with each glyph before R-65, the eye and
+`eye-off` end at about 1.09x, `copy` 1.16x, `calendar` 1.23x and `search` 1.32x. The others land
+between 1.39x and 1.52x, except `alert` and `info`, which pass 2x. The batch showed these sizes as IC-1.1's table
+and offered R-65's reach as IC-1.2 C. The plan puts this to Meridian as its own question before
+anything is built.
+
+**The plan, and the five icons (IC-2).** The plan (`plan/2026-12-19-icons-plan.md`) asked two
+questions: IC-2.1, whether `eye`, `eye-off`, `copy`, `calendar` and `search` keep R-65's size
+(A) or come inside their box as IC-1.2 A answered (B); and IC-2.2, approval of the plan as
+written. Meridian answered, verbatim:
+
+> 1A 2A
+
+- **IC-2.1 A.** Those five are drawn on the new construction, then enlarged about the centre to
+  today's extent, so they reach past their box as R-65 built them (IC-1.2 C for these five only).
+  The other 112 stay inside their box.
+- **IC-2.2 A.** The plan is approved as written, with its Lucide list and Claude's calls.
