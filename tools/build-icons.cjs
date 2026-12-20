@@ -162,9 +162,15 @@ for (const name of selected) {
    stylesheet's 1.8 cannot thin it; five pass their box as R-65 drew them (IC-2.1 A). */
 const symbol = (id, inner) => `<symbol id="${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" overflow="visible">${twoPx(inner)}</symbol>`;
 fs.writeFileSync(SPRITE, '<svg xmlns="http://www.w3.org/2000/svg">\n' + SET.icons.flatMap((i) => [symbol(i.id, i.d), ...(i.s ? [symbol(i.id + '-16', i.s)] : [])]).join('\n') + '\n</svg>\n');
+/* Each of Prismata's own icons carries what the record says of it: its group, the components
+   that draw it, how far past its box it reaches (IC-2.1 A) and why it is tight, if it is. The
+   documentation's gallery and tables read them from here. */
 for (const i of SET.icons) {
-  entries.push({ id: i.id, name: titleCase(i.id), source: 'prismata', license: 'original', ...(i.s && { small: i.id + '-16' }) });
-  if (i.s) entries.push({ id: i.id + '-16', name: titleCase(i.id) + ' (16px)', source: 'prismata', license: 'original', drawnFor: 16 });
+  entries.push({
+    id: i.id, name: titleCase(i.id), source: 'prismata', license: 'original', group: i.group, usedBy: i.cites,
+    ...(i.s && { small: i.id + '-16' }), ...(i.reach && { reach: i.reach }), ...(i.tight && { tight: i.tight }),
+  });
+  if (i.s) entries.push({ id: i.id + '-16', name: titleCase(i.id) + ' (16px)', source: 'prismata', license: 'original', group: i.group, drawnFor: 16, smallOf: i.id });
 }
 entries.sort((a, b) => a.id.localeCompare(b.id));
 
@@ -176,6 +182,8 @@ fs.writeFileSync(MANIFEST, JSON.stringify({
     'icons are sprite symbols drawn from the baseline\'s record (IC-1); Lucide\'s are files ' +
     'drawn 24/22 about their centre (view box 1 1 22 22) so they meet the same keylines.',
   grid: { viewBox: '0 0 24 24', strokeWidth: 2, linecap: 'round', linejoin: 'round', lucideViewBox: '1 1 22 22' },
+  construction: SET.construction,
+  groups: [...new Set(SET.icons.map((i) => i.group))],
   total: entries.length,
   required: REQUIRED,
   sources: {
