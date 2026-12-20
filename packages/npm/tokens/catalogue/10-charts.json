@@ -6,7 +6,7 @@
     {
       "id": "chart-surface",
       "name": "Chart surface",
-      "anatomy": "The shared frame every chart draws into: plot area, axes, grid, legend and tooltip slots.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with four ticks when at rest or focus visible, five x labels when at rest or focus visible, three bones when loading, an empty title when empty and an empty body when empty.",
       "states": [
         "at-rest",
         "loading",
@@ -15,7 +15,8 @@
       ],
       "material": "Haze plot fill on the surrounding material",
       "surface": [
-        "haze"
+        "haze",
+        "resin"
       ],
       "geometry": "Plot area keeps the content radius; the legend is a list of pills.",
       "semantics": "Each chart has an accessible name and a table equivalent of its data.",
@@ -24,12 +25,13 @@
       "parity": [
         "mui-x-charts:ChartContainer"
       ],
-      "partOf": "analytics-panel"
+      "partOf": "analytics-panel",
+      "summary": "The shared frame every chart draws into: plot area, axes, grid, legend and tooltip slots."
     },
     {
       "id": "bar-chart",
       "name": "Bar chart",
-      "anatomy": "Categorical values as bars, grouped or stacked.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with four ticks, five bars and five x labels when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
       "states": [
         "at-rest",
         "hover",
@@ -38,7 +40,8 @@
       ],
       "material": "Inherits the chart surface",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "geometry": "Bars keep a small radius on the value end only.",
       "semantics": "Every series is named; values are reachable as text.",
@@ -51,12 +54,13 @@
         "mui-x-charts:BarChart",
         "primereact:chart",
         "hig:Charts"
-      ]
+      ],
+      "summary": "Categorical values as bars, grouped or stacked."
     },
     {
       "id": "line-chart",
       "name": "Line chart",
-      "anatomy": "Continuous values as lines, with optional points.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with four ticks, a line, five points, a crosshair when hover and five x labels when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
       "states": [
         "at-rest",
         "hover",
@@ -65,7 +69,8 @@
       ],
       "material": "Inherits the chart surface",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "geometry": "Line weight follows the stroke scale; points reach 44px of hit area.",
       "semantics": "Series are distinguishable without colour alone.",
@@ -77,12 +82,13 @@
       "parity": [
         "mui-x-charts:LineChart",
         "hig:Charts"
-      ]
+      ],
+      "summary": "Continuous values as lines, with optional points."
     },
     {
       "id": "area-chart",
       "name": "Area chart",
-      "anatomy": "A line chart with the region beneath it filled.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with four ticks, an area, a line, five points, a crosshair when hover and five x labels when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
       "states": [
         "at-rest",
         "hover",
@@ -91,7 +97,8 @@
       ],
       "material": "The series colour at `--pr-chart-fill-opacity` beneath the line",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "geometry": "Fill never obscures gridlines beneath it.",
       "semantics": "As the line chart.",
@@ -99,12 +106,13 @@
       "product": "Data and stacking",
       "parity": [
         "mantine:AreaChart"
-      ]
+      ],
+      "summary": "A line chart with the region beneath it filled."
     },
     {
       "id": "pie-chart",
       "name": "Pie chart",
-      "anatomy": "Parts of a whole as segments.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with four segments and four legends when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
       "states": [
         "at-rest",
         "hover",
@@ -113,7 +121,8 @@
       ],
       "material": "Inherits the chart surface",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "geometry": "Segments separated by a hairline in the surface colour.",
       "semantics": "Each segment is labelled with its value; the total is stated.",
@@ -124,12 +133,13 @@
       ],
       "parity": [
         "mui-x-charts:PieChart"
-      ]
+      ],
+      "summary": "Parts of a whole as segments."
     },
     {
       "id": "donut-chart",
       "name": "Donut chart",
-      "anatomy": "A pie with a hole, often carrying a summary value.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with four segments, a centre and four legends when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
       "states": [
         "at-rest",
         "hover",
@@ -138,7 +148,8 @@
       ],
       "material": "A centre fill in `--pr-haze-fill`",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "geometry": "Ring thickness is a declared proportion of the radius.",
       "semantics": "The centre value is text, not an image.",
@@ -146,12 +157,13 @@
       "product": "Data and the centre summary",
       "parity": [
         "mantine:DonutChart"
-      ]
+      ],
+      "summary": "A pie with a hole, often carrying a summary value."
     },
     {
       "id": "scatter-chart",
       "name": "Scatter chart",
-      "anatomy": "Points in two dimensions.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with four ticks and 12 points when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
       "states": [
         "at-rest",
         "hover",
@@ -160,7 +172,8 @@
       ],
       "material": "Inherits the chart surface",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "geometry": "Point size is a scale, not an arbitrary radius.",
       "semantics": "Dense regions remain describable; a table equivalent is required.",
@@ -168,12 +181,13 @@
       "product": "Data and scales",
       "parity": [
         "mui-x-charts:ScatterChart"
-      ]
+      ],
+      "summary": "Points in two dimensions."
     },
     {
       "id": "radar-chart",
       "name": "Radar chart",
-      "anatomy": "Several measures on radial axes.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with three grid rings, five spokes, a series and five points when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
       "states": [
         "at-rest",
         "hover",
@@ -182,7 +196,8 @@
       ],
       "material": "The series colour at `--pr-chart-fill-opacity` inside each series polygon",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "geometry": "Axis labels sit outside the outer ring.",
       "semantics": "Axes are labelled; series are named.",
@@ -191,12 +206,13 @@
       "parity": [
         "mui-x-charts:RadarChart",
         "primereact:chart"
-      ]
+      ],
+      "summary": "Several measures on radial axes."
     },
     {
       "id": "spark-line",
       "name": "Spark line",
-      "anatomy": "A small trend line with no axes, sized to sit inside text or a cell.",
+      "anatomy": "A figure. When at rest, a spark line. When empty, a flat line.",
       "states": [
         "at-rest",
         "empty"
@@ -212,12 +228,13 @@
       "parity": [
         "mui-x-charts:SparkLineChart",
         "mantine:Sparkline"
-      ]
+      ],
+      "summary": "A small trend line with no axes, sized to sit inside text or a cell."
     },
     {
       "id": "gauge",
       "name": "Gauge",
-      "anatomy": "A single value against a range, drawn as an arc.",
+      "anatomy": "A dial holding a ring track, a value arc, a gauge value and two ranges.",
       "states": [
         "determinate",
         "empty"
@@ -233,12 +250,13 @@
       "parity": [
         "mui-x-charts:Gauge",
         "hig:Gauges"
-      ]
+      ],
+      "summary": "A single value against a range, drawn as an arc."
     },
     {
       "id": "heatmap",
       "name": "Heatmap",
-      "anatomy": "A matrix of values shown as cell intensity.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with five rows when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
       "states": [
         "at-rest",
         "hover",
@@ -247,7 +265,8 @@
       ],
       "material": "Inherits the chart surface",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "geometry": "Cells are square with a hairline gap.",
       "semantics": "Intensity is paired with a value; colour alone never carries meaning.",
@@ -255,12 +274,13 @@
       "product": "Data and bucketing",
       "parity": [
         "mui-x-charts:Heatmap"
-      ]
+      ],
+      "summary": "A matrix of values shown as cell intensity."
     },
     {
       "id": "funnel-chart",
       "name": "Funnel chart",
-      "anatomy": "Sequential stages narrowing toward an outcome.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with four stages when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
       "states": [
         "at-rest",
         "hover",
@@ -269,7 +289,8 @@
       ],
       "material": "Inherits the chart surface",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "geometry": "Stages meet without gaps; labels sit outside when they do not fit.",
       "semantics": "Each stage states its absolute and relative value.",
@@ -277,12 +298,13 @@
       "product": "Stages and values",
       "parity": [
         "mui-x-charts:FunnelChart"
-      ]
+      ],
+      "summary": "Sequential stages narrowing toward an outcome."
     },
     {
       "id": "chart-legend",
       "name": "Chart legend",
-      "anatomy": "Names the series in a chart and toggles them.",
+      "anatomy": "A Resin panel holding three entries.",
       "states": [
         "at-rest",
         "toggled-off",
@@ -290,7 +312,8 @@
       ],
       "material": "Haze entry fills",
       "surface": [
-        "haze"
+        "haze",
+        "resin"
       ],
       "geometry": "Entries are pills and reach 44px.",
       "semantics": "Toggles are buttons with a pressed state; hidden series are announced.",
@@ -302,19 +325,22 @@
       "parity": [
         "mui-x-charts:ChartsLegend"
       ],
-      "partOf": "chart-surface"
+      "partOf": "chart-surface",
+      "summary": "Names the series in a chart and toggles them."
     },
     {
       "id": "chart-tooltip",
       "name": "Chart tooltip",
-      "anatomy": "Values at a position, following the pointer or the focused item.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with a line, a point when shown and a Frost panel holding a tooltip title, a mark and a tooltip value when shown.",
       "states": [
         "hidden",
         "shown"
       ],
       "material": "Frost panel",
       "surface": [
-        "frost"
+        "frost",
+        "resin",
+        "haze"
       ],
       "geometry": "Panel radius; never covers the point it describes.",
       "semantics": "Mirrors the tooltip contract: reachable by keyboard, dismissible with Escape.",
@@ -326,12 +352,13 @@
       ],
       "parity": [
         "mui-x-charts:ChartsTooltip"
-      ]
+      ],
+      "summary": "Values at a position, following the pointer or the focused item."
     },
     {
       "id": "calendar-heatmap",
       "name": "Calendar heatmap",
-      "anatomy": "Daily values across weeks and months.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with 70 cells and two month labels when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
       "states": [
         "at-rest",
         "hover",
@@ -340,7 +367,8 @@
       ],
       "material": "Inherits the chart surface",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "geometry": "Square cells with a hairline gap; week and month labels outside.",
       "semantics": "Every cell states its date and value; intensity is paired with a number.",
@@ -348,12 +376,13 @@
       "product": "Data and bucketing",
       "parity": [
         "mui-x-charts:Heatmap"
-      ]
+      ],
+      "summary": "Daily values across weeks and months."
     },
     {
       "id": "treemap",
       "name": "Treemap",
-      "anatomy": "Nested proportions as nested rectangles.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with four tiles when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
       "states": [
         "at-rest",
         "hover",
@@ -362,7 +391,8 @@
       ],
       "material": "Inherits the chart surface",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "geometry": "Hairline separation; labels drop out rather than overflow.",
       "semantics": "Navigable as a tree, with each node stating its share.",
@@ -370,12 +400,13 @@
       "product": "Hierarchy and values",
       "parity": [
         "recharts:Treemap"
-      ]
+      ],
+      "summary": "Nested proportions as nested rectangles."
     },
     {
       "id": "sankey",
       "name": "Sankey",
-      "anatomy": "Flow between stages, with width as volume.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with four links and four nodes when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
       "states": [
         "at-rest",
         "hover",
@@ -384,7 +415,8 @@
       ],
       "material": "Inherits the chart surface",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "geometry": "Link opacity keeps crossings readable.",
       "semantics": "Each link states its endpoints and volume as text.",
@@ -392,12 +424,13 @@
       "product": "Nodes and flows",
       "parity": [
         "recharts:Sankey"
-      ]
+      ],
+      "summary": "Flow between stages, with width as volume."
     },
     {
       "id": "candlestick-chart",
       "name": "Candlestick chart",
-      "anatomy": "Open, high, low and close per period.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with four ticks and six candles when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
       "states": [
         "at-rest",
         "hover",
@@ -406,7 +439,8 @@
       ],
       "material": "Inherits the chart surface",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "geometry": "Wick and body share one x centre; body has no radius.",
       "semantics": "Each period is reachable and states all four values.",
@@ -414,12 +448,13 @@
       "product": "Data and period",
       "parity": [
         "mui-x-charts:BarChart"
-      ]
+      ],
+      "summary": "Open, high, low and close per period."
     },
     {
       "id": "waterfall-chart",
       "name": "Waterfall chart",
-      "anatomy": "Cumulative effect of sequential changes.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with five steps when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
       "states": [
         "at-rest",
         "hover",
@@ -428,7 +463,8 @@
       ],
       "material": "Inherits the chart surface",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "geometry": "Connectors align with bar edges.",
       "semantics": "Each step states its delta and the running total.",
@@ -436,12 +472,13 @@
       "product": "Steps and values",
       "parity": [
         "mui-x-charts:BarChart"
-      ]
+      ],
+      "summary": "Cumulative effect of sequential changes."
     },
     {
       "id": "bullet-chart",
       "name": "Bullet chart",
-      "anatomy": "A measure against a target and qualitative ranges.",
+      "anatomy": "A measure, a target label, three range bands and a target. When at rest or focus visible, a measure bar.",
       "states": [
         "at-rest",
         "focus-visible",
@@ -457,12 +494,13 @@
       "product": "Ranges and targets",
       "parity": [
         "mui-x-charts:Gauge"
-      ]
+      ],
+      "summary": "A measure against a target and qualitative ranges."
     },
     {
       "id": "box-plot",
       "name": "Box plot",
-      "anatomy": "Distribution summary: quartiles, median and outliers.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with four ticks, three boxes and an outlier when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
       "states": [
         "at-rest",
         "hover",
@@ -471,7 +509,8 @@
       ],
       "material": "Inherits the chart surface",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "geometry": "Whisker caps align with the box width.",
       "semantics": "Each summary statistic is reachable as text; outliers are counted, not only drawn.",
@@ -479,12 +518,13 @@
       "product": "Data and outlier rule",
       "parity": [
         "recharts:Scatter"
-      ]
+      ],
+      "summary": "Distribution summary: quartiles, median and outliers."
     },
     {
       "id": "histogram",
       "name": "Histogram",
-      "anatomy": "Frequency across bins.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with four ticks and eight bins when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
       "states": [
         "at-rest",
         "hover",
@@ -493,7 +533,8 @@
       ],
       "material": "Inherits the chart surface",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "geometry": "Bins meet without gaps; the value end keeps a small radius.",
       "semantics": "Bin bounds and counts are text.",
@@ -501,12 +542,13 @@
       "product": "Bin width and range",
       "parity": [
         "mui-x-charts:BarChart"
-      ]
+      ],
+      "summary": "Frequency across bins."
     },
     {
       "id": "geo-map",
       "name": "Geographic map",
-      "anatomy": "Values by region on a projected map.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with eight regions, a scale and a scale ramp when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
       "states": [
         "at-rest",
         "hover",
@@ -515,7 +557,8 @@
       ],
       "material": "Inherits the chart surface",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "geometry": "Region borders are hairlines in the rim colour.",
       "semantics": "Regions are reachable by keyboard and state their name and value; a table equivalent is required.",
@@ -523,12 +566,13 @@
       "product": "Projection, topology, and the data join",
       "parity": [
         "recharts:Customized"
-      ]
+      ],
+      "summary": "Values by region on a projected map."
     },
     {
       "id": "network-graph",
       "name": "Network graph",
-      "anatomy": "Nodes and the edges between them.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with a data when at rest, hover or focus visible, an empty title when empty and an empty body when empty.",
       "states": [
         "at-rest",
         "hover",
@@ -537,7 +581,8 @@
       ],
       "material": "Node fills in `--pr-haze-fill`",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "geometry": "Node size is a scale; edges are hairlines.",
       "semantics": "Nodes are reachable by keyboard; each states its degree and neighbours.",
@@ -545,7 +590,8 @@
       "product": "Layout algorithm and data",
       "parity": [
         "primereact:organizationchart"
-      ]
+      ],
+      "summary": "Nodes and the edges between them."
     }
   ]
 }
