@@ -107,7 +107,13 @@
       }
       return list;
     };
-    const layerCss=l=>`${l.inner?'inset ':''}${px(l.x)} ${px(l.y)} ${px(l.blur)} ${rgbaOf(l.rgb,l.alpha)}`;
+    /* Sketch paints a layer list last-on-top and CSS first-on-top, so every list is written in
+       the reverse of the record's order (Stage 7 conformance, B-7). A control's shell carries a
+       1px rim: Sketch strokes it inside the shape, over the fill and its inner shadows, while CSS
+       makes it a border and starts inset shadows at the padding edge, 1px in. A -1px spread
+       starts them at the outer edge again, under the rim, as the boards draw them. */
+    const layerCss=(l,rimmed)=>`${l.inner?'inset ':''}${px(l.x)} ${px(l.y)} ${px(l.blur)}${rimmed&&l.inner?' -1px':''} ${rgbaOf(l.rgb,l.alpha)}`;
+    const sketchOrder=(list,rimmed)=>list.slice().reverse().map(l=>layerCss(l,rimmed)).join(', ');
     /* CSS animates two box-shadow lists layer by layer. The four states are put on one list of
        slots, a slot being a geometry (inset, x, y, blur); a state with no layer for a slot gets
        a transparent twin of another state's. Each list keeps its own painting order. */
@@ -135,7 +141,7 @@
     const aligned=align(states.map(st=>boost(layersOf(specs[st]),st)));
     states.forEach((st,k)=>{
       const S=K[st]||{};
-      out[`--pr-button-${st}-shadow`]=aligned[k].map(layerCss).join(', ');
+      out[`--pr-button-${st}-shadow`]=sketchOrder(aligned[k],true);
       out[`--pr-button-${st}-offset`]=`${fmt(S.translateY||0)}px`;
       out[`--pr-button-${st}-light-opacity`]=String(S.lightOpacity==null?1:S.lightOpacity);
     });
@@ -146,7 +152,7 @@
     out['--pr-button-hover-convex']=`linear-gradient(${K.hover.convex.angle}deg, ${stopCss(convex.from,0)}, ${stopCss(convex.to,1)})`;
     const face=K.hover.face[mode];
     out['--pr-button-hover-face']=`linear-gradient(${K.hover.face.angle}deg, ${face.stops.map(st=>stopCss(st,st.at)).join(', ')})`;
-    out['--pr-button-hover-face-shadow']=boost(face.inner.map(l=>({inner:true,x:l.x,y:l.y,blur:l.blur,rgb:inkOf(l),alpha:l.alpha})),'face').map(layerCss).join(', ');
+    out['--pr-button-hover-face-shadow']=sketchOrder(boost(face.inner.map(l=>({inner:true,x:l.x,y:l.y,blur:l.blur,rgb:inkOf(l),alpha:l.alpha})),'face'),false);
     /* R-44 2A, 3A and 4A. */
     out['--pr-quiet-dark-wash']=dark?rgbaOf(ruled.q10.lift.rgb,ruled.q10.lift.alpha):'transparent';
     out['--pr-button-danger-hover-rim']=dark?tokens['--pr-'+ruled.q14.rim]:'initial';
