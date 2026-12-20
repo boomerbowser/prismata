@@ -3259,7 +3259,7 @@ A line chart with the region beneath it filled. A Resin panel holding a chart ti
 
 ### Pie chart
 
-Parts of a whole as segments. A Resin panel holding a chart title and a Haze plot with four segments and four legends when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
+Parts of a whole as segments. A Resin panel holding a chart title and a Haze plot with a pie and four legends when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, empty</td></tr>
@@ -3275,7 +3275,7 @@ Parts of a whole as segments. A Resin panel holding a chart title and a Haze plo
 
 ### Donut chart
 
-A pie with a hole, often carrying a summary value. A Resin panel holding a chart title and a Haze plot with four segments, a centre and four legends when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
+A pie with a hole, often carrying a summary value. A Resin panel holding a chart title and a Haze plot with a donut and four legends when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, empty</td></tr>
@@ -3412,7 +3412,7 @@ Values at a position, following the pointer or the focused item. A Resin panel h
 
 ### Calendar heatmap
 
-Daily values across weeks and months. A Resin panel holding a chart title and a Haze plot with 70 cells and two month labels when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
+Daily values across weeks and months. A Resin panel holding a chart title and a Haze plot with 31 cells, an active cell, 38 cells and two month labels when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, empty</td></tr>
