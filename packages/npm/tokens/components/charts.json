@@ -333,7 +333,7 @@
     "hover": {
      "family": "convex",
      "parts": {
-      "Bar 4": {
+      "Bar 3": {
        "family": "convex"
       }
      }
@@ -341,7 +341,7 @@
     "focus-visible": {
      "family": "focus",
      "parts": {
-      "Bar 4": {
+      "Bar 3": {
        "family": "focus"
       }
      }
@@ -532,7 +532,7 @@
     "hover": {
      "family": "convex",
      "parts": {
-      "Crosshair": {
+      "Point 4": {
        "family": "convex"
       }
      }
@@ -540,7 +540,7 @@
     "focus-visible": {
      "family": "focus",
      "parts": {
-      "Point 5": {
+      "Point 4": {
        "family": "focus"
       }
      }
@@ -735,7 +735,7 @@
     "hover": {
      "family": "convex",
      "parts": {
-      "Crosshair": {
+      "Point 4": {
        "family": "convex"
       }
      }
@@ -743,7 +743,7 @@
     "focus-visible": {
      "family": "focus",
      "parts": {
-      "Point 5": {
+      "Point 4": {
        "family": "focus"
       }
      }
@@ -800,9 +800,15 @@
          ],
          "parts": [
           {
-           "name": "Segment",
-           "kind": "mark",
-           "repeats": 4
+           "name": "Pie",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Segment",
+             "kind": "mark",
+             "repeats": 4
+            }
+           ]
           },
           {
            "name": "Legend 1",
@@ -902,7 +908,7 @@
     "focus-visible": {
      "family": "focus",
      "parts": {
-      "Legend 1": {
+      "Pie": {
        "family": "focus"
       }
      }
@@ -961,23 +967,29 @@
          ],
          "parts": [
           {
-           "name": "Segment",
-           "kind": "mark",
-           "repeats": 4
-          },
-          {
-           "name": "Centre",
+           "name": "Donut",
            "kind": "segment",
            "parts": [
             {
-             "name": "Hole",
+             "name": "Segment",
              "kind": "mark",
-             "drawnAs": "Centre"
+             "repeats": 4
             },
             {
-             "name": "Summary",
-             "kind": "label",
-             "type": "label"
+             "name": "Centre",
+             "kind": "segment",
+             "parts": [
+              {
+               "name": "Hole",
+               "kind": "mark",
+               "drawnAs": "Centre"
+              },
+              {
+               "name": "Summary",
+               "kind": "label",
+               "type": "label"
+              }
+             ]
             }
            ]
           },
@@ -1071,7 +1083,7 @@
     "hover": {
      "family": "convex",
      "parts": {
-      "Centre": {
+      "Legend 1": {
        "family": "convex"
       }
      }
@@ -1079,7 +1091,7 @@
     "focus-visible": {
      "family": "focus",
      "parts": {
-      "Centre": {
+      "Donut": {
        "family": "focus"
       }
      }
@@ -1285,7 +1297,7 @@
     "hover": {
      "family": "convex",
      "parts": {
-      "Point 7": {
+      "Point 6": {
        "family": "convex"
       }
      }
@@ -1293,7 +1305,7 @@
     "focus-visible": {
      "family": "focus",
      "parts": {
-      "Point 7": {
+      "Point 6": {
        "family": "focus"
       }
      }
@@ -1488,7 +1500,7 @@
     "hover": {
      "family": "convex",
      "parts": {
-      "Point 5": {
+      "Point 1": {
        "family": "convex"
       }
      }
@@ -1496,7 +1508,7 @@
     "focus-visible": {
      "family": "focus",
      "parts": {
-      "Point 5": {
+      "Point 1": {
        "family": "focus"
       }
      }
@@ -1700,7 +1712,17 @@
             {
              "name": "Cell",
              "kind": "mark",
-             "repeats": 8
+             "repeats": 3
+            },
+            {
+             "name": "Active cell",
+             "kind": "mark",
+             "drawnAs": "Cell"
+            },
+            {
+             "name": "Cell",
+             "kind": "mark",
+             "repeats": 4
             }
            ]
           },
@@ -1766,7 +1788,7 @@
     "hover": {
      "family": "convex",
      "parts": {
-      "Row 5": {
+      "Active cell": {
        "family": "convex"
       }
      }
@@ -1774,7 +1796,7 @@
     "focus-visible": {
      "family": "focus",
      "parts": {
-      "Row 5": {
+      "Active cell": {
        "family": "focus"
       }
      }
@@ -1920,7 +1942,7 @@
     "hover": {
      "family": "convex",
      "parts": {
-      "Stage 3": {
+      "Stage 2": {
        "family": "convex"
       }
      }
@@ -1928,7 +1950,7 @@
     "focus-visible": {
      "family": "focus",
      "parts": {
-      "Stage 3": {
+      "Stage 2": {
        "family": "focus"
       }
      }
@@ -2208,7 +2230,17 @@
           {
            "name": "Cell",
            "kind": "mark",
-           "repeats": 70
+           "repeats": 31
+          },
+          {
+           "name": "Active cell",
+           "kind": "mark",
+           "drawnAs": "Cell"
+          },
+          {
+           "name": "Cell",
+           "kind": "mark",
+           "repeats": 38
           },
           {
            "name": "Month label",
@@ -2247,7 +2279,7 @@
     "hover": {
      "family": "convex",
      "parts": {
-      "Month label": {
+      "Active cell": {
        "family": "convex"
       }
      }
@@ -2255,7 +2287,7 @@
     "focus-visible": {
      "family": "focus",
      "parts": {
-      "Month label": {
+      "Active cell": {
        "family": "focus"
       }
      }
@@ -2396,7 +2428,7 @@
     "hover": {
      "family": "convex",
      "parts": {
-      "Tile 3": {
+      "Tile 2": {
        "family": "convex"
       }
      }
@@ -2404,7 +2436,7 @@
     "focus-visible": {
      "family": "focus",
      "parts": {
-      "Tile 3": {
+      "Tile 2": {
        "family": "focus"
       }
      }
@@ -2555,7 +2587,7 @@
     "hover": {
      "family": "convex",
      "parts": {
-      "Node 4": {
+      "Node 1": {
        "family": "convex"
       }
      }
@@ -2563,7 +2595,7 @@
     "focus-visible": {
      "family": "focus",
      "parts": {
-      "Node 4": {
+      "Node 1": {
        "family": "focus"
       }
      }
@@ -2793,7 +2825,7 @@
     "hover": {
      "family": "convex",
      "parts": {
-      "Candle 4": {
+      "Candle 3": {
        "family": "convex"
       }
      }
@@ -2801,7 +2833,7 @@
     "focus-visible": {
      "family": "focus",
      "parts": {
-      "Candle 4": {
+      "Candle 3": {
        "family": "focus"
       }
      }
@@ -2978,7 +3010,7 @@
     "hover": {
      "family": "convex",
      "parts": {
-      "Step 4": {
+      "Step 3": {
        "family": "convex"
       }
      }
@@ -2986,7 +3018,7 @@
     "focus-visible": {
      "family": "focus",
      "parts": {
-      "Step 4": {
+      "Step 3": {
        "family": "focus"
       }
      }
@@ -3050,7 +3082,7 @@
     "focus-visible": {
      "family": "focus",
      "parts": {
-      "Target": {
+      "Measure bar": {
        "family": "focus"
       }
      }
@@ -3272,7 +3304,7 @@
     "hover": {
      "family": "convex",
      "parts": {
-      "Box 3": {
+      "Box 2": {
        "family": "convex"
       }
      }
@@ -3280,7 +3312,7 @@
     "focus-visible": {
      "family": "focus",
      "parts": {
-      "Box 3": {
+      "Box 2": {
        "family": "focus"
       }
      }
@@ -3466,7 +3498,7 @@
     "hover": {
      "family": "convex",
      "parts": {
-      "Bin 5": {
+      "Bin 4": {
        "family": "convex"
       }
      }
@@ -3474,7 +3506,7 @@
     "focus-visible": {
      "family": "focus",
      "parts": {
-      "Bin 5": {
+      "Bin 4": {
        "family": "focus"
       }
      }
@@ -3609,7 +3641,7 @@
     "hover": {
      "family": "convex",
      "parts": {
-      "Region 5": {
+      "Region 4": {
        "family": "convex"
       }
      }
@@ -3617,7 +3649,7 @@
     "focus-visible": {
      "family": "focus",
      "parts": {
-      "Region 5": {
+      "Region 4": {
        "family": "focus"
       }
      }
@@ -3738,7 +3770,7 @@
     "hover": {
      "family": "convex",
      "parts": {
-      "Node 3": {
+      "Node 2": {
        "family": "convex"
       }
      }
@@ -3746,7 +3778,7 @@
     "focus-visible": {
      "family": "focus",
      "parts": {
-      "Node 3": {
+      "Node 2": {
        "family": "focus"
       }
      }
