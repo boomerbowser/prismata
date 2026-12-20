@@ -3419,7 +3419,7 @@
         {
           "id": "badge",
           "name": "Badge",
-          "anatomy": "A Resin shell holding its light, a Haze pad, a glyph and a host label. When count, zero or overflow, a Resin shell holding a Haze fill with a badge count. When dot, a dot. When hidden, an empty place.",
+          "anatomy": "A Resin shell holding its light, a Haze pad and a glyph and a host label. When count, zero or overflow, a Resin shell holding a Haze fill with a badge count. When dot, a dot. When hidden, an empty place.",
           "states": [
             "count",
             "dot",
