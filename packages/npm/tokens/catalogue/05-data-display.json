@@ -6,7 +6,7 @@
     {
       "id": "card",
       "name": "Card",
-      "anatomy": "A Haze content surface with optional media, header, body and action row.",
+      "anatomy": "When default, a Frost panel holding a raised Haze reading fill with a card title, a card body and a card action. When interactive, hover, focus, selected or disabled, a Resin panel holding a Haze fill when interactive, focus or disabled, a raised Haze lifted fill when hover, a Haze dipped fill when selected, the selected tint when selected, a card title, a card body and a card action. Selected takes the selected tint.",
       "states": [
         "default",
         "interactive",
@@ -17,7 +17,10 @@
       ],
       "material": "Haze, 80% fill with a 1.95px feathered perimeter",
       "surface": [
-        "compact"
+        "compact",
+        "frost",
+        "haze",
+        "resin"
       ],
       "geometry": "Content radius; at least 12px between content and the feathered edge",
       "semantics": "An article when it is content or a button when the whole card acts, never both.",
@@ -35,12 +38,13 @@
         "material3:Cards",
         "fluent:Card"
       ],
-      "note": "A card-shaped button keeps the content radius rather than the action pill, so its artwork is not clipped."
+      "note": "A card-shaped button keeps the content radius rather than the action pill, so its artwork is not clipped.",
+      "summary": "A Haze content surface with optional media, header, body and action row."
     },
     {
       "id": "table",
       "name": "Table",
-      "anatomy": "A Resin-rimmed shell over Haze, a sticky header band, hairline row separators and a scrolling body.",
+      "anatomy": "A Resin panel holding a Haze fill with a header band, three headers, a row when default, hover row, selected row or loading, a row separator when default, hover row, selected row or loading, a row when default, hover row, selected row or loading, a second separator when default, hover row, selected row or loading, a row when default, hover row, selected row or loading, an empty title when empty and an empty body when empty. Selected row takes the selected tint.",
       "states": [
         "default",
         "hover-row",
@@ -50,7 +54,9 @@
       ],
       "material": "Resin shell, Haze fill, primary-soft header",
       "surface": [
-        "table"
+        "table",
+        "resin",
+        "haze"
       ],
       "geometry": "Content radius shell; header corners inset 8px; 14px/18px cells",
       "semantics": "Real table semantics with header associations; sort controls are buttons carrying aria-sort",
@@ -67,12 +73,13 @@
         "antd:Table",
         "hig:Lists and tables",
         "fluent:Table"
-      ]
+      ],
+      "summary": "A Resin-rimmed shell over Haze, a sticky header band, hairline row separators and a scrolling body."
     },
     {
       "id": "data-table",
       "name": "Data table",
-      "anatomy": "Table anatomy with sorting, filtering, selection, column sizing and pagination.",
+      "anatomy": "A Resin panel holding a Haze fill with a header band, three headers, a chevron glyph when sorted, a bars glyph when filtered, a row when default, sorted, filtered, selected or loading, a row separator when default, sorted, filtered, selected or loading, a row when default, sorted, filtered, selected or loading, a second separator when default, sorted, selected or loading, a row when default, sorted, selected or loading, an empty title when empty, an empty body when empty, a symbol well (a close glyph) when error and an error message when error. Selected takes the selected tint. Error marks the symbol well with the danger pair.",
       "states": [
         "default",
         "sorted",
@@ -84,7 +91,9 @@
       ],
       "material": "Shared with Table; selection uses label weight, not a check badge on the row",
       "surface": [
-        "table"
+        "table",
+        "resin",
+        "haze"
       ],
       "geometry": "Shared with Table",
       "semantics": "aria-sort on sorted headers; row selection through real checkboxes with names",
@@ -100,12 +109,13 @@
         "mantine:DataTable",
         "hig:Lists and tables",
         "fluent:DataGrid"
-      ]
+      ],
+      "summary": "Table anatomy with sorting, filtering, selection, column sizing and pagination."
     },
     {
       "id": "list",
       "name": "List",
-      "anatomy": "Ordered or unordered rows with optional leading media and trailing actions.",
+      "anatomy": "A Resin panel holding a Haze fill with a row when default, hover, focus or selected, a row separator when default, hover, focus or selected, a row when default, hover, focus or selected, a second separator when default, hover, focus or selected, a row when default, hover, focus or selected, an empty title when empty and an empty body when empty. Selected takes the selected tint.",
       "states": [
         "default",
         "hover",
@@ -115,7 +125,9 @@
       ],
       "material": "Haze rows on the surrounding surface",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "geometry": "Content radius on rows; separators are hairlines",
       "semantics": "Real list semantics; interactive rows are buttons or links, not clickable divs",
@@ -133,12 +145,13 @@
         "hig:Lists and tables",
         "material3:Lists",
         "fluent:List"
-      ]
+      ],
+      "summary": "Ordered or unordered rows with optional leading media and trailing actions."
     },
     {
       "id": "description-list",
       "name": "Description list",
-      "anatomy": "Term and value pairs in a two-column or stacked arrangement.",
+      "anatomy": "A Frost panel holding a raised Haze reading fill with three pairs.",
       "states": [
         "default",
         "empty"
@@ -155,12 +168,13 @@
         "antd:Descriptions",
         "mui:—",
         "mantine:—"
-      ]
+      ],
+      "summary": "Term and value pairs in a two-column or stacked arrangement."
     },
     {
       "id": "avatar",
       "name": "Avatar",
-      "anatomy": "A circular image, initials or icon, with an optional status indicator.",
+      "anatomy": "When image, initials, icon or error, a face, a name and a role. When initials or error, a monogram. When icon, a user glyph. When loading, two bones. When error, a symbol well (an alert glyph). When initials, two sizes. Error marks the symbol well with the danger pair.",
       "states": [
         "image",
         "initials",
@@ -181,12 +195,13 @@
         "mui:Avatar",
         "antd:Avatar",
         "fluent:Avatar"
-      ]
+      ],
+      "summary": "A circular image, initials or icon, with an optional status indicator."
     },
     {
       "id": "avatar-group",
       "name": "Avatar group",
-      "anatomy": "Overlapping avatars with an overflow count.",
+      "anatomy": "Four avatars. When overflowing, an overflow count. It uses the avatar.",
       "states": [
         "default",
         "overflowing"
@@ -204,12 +219,13 @@
         "mui:AvatarGroup",
         "antd:Avatar.Group",
         "fluent:AvatarGroup"
-      ]
+      ],
+      "summary": "Overlapping avatars with an overflow count."
     },
     {
       "id": "badge",
       "name": "Badge",
-      "anatomy": "A small count or label attached to a host element.",
+      "anatomy": "A Resin shell holding its light, a Haze pad, a glyph and a host label. When count, zero or overflow, a Resin shell holding a Haze fill with a badge count. When dot, a dot. When hidden, an empty place.",
       "states": [
         "count",
         "dot",
@@ -219,7 +235,9 @@
       ],
       "material": "Resin shell with Haze fill; status badges use their semantic ink pair",
       "surface": [
-        "compact"
+        "compact",
+        "control",
+        "haze"
       ],
       "geometry": "Pill or circle; never smaller than legible",
       "semantics": "The count reaches assistive technology through the host's accessible name or a live region",
@@ -235,12 +253,13 @@
         "antd:Badge",
         "material3:Badges",
         "fluent:Badge"
-      ]
+      ],
+      "summary": "A small count or label attached to a host element."
     },
     {
       "id": "status-badge",
       "name": "Status badge",
-      "anatomy": "A semantic symbol in a circular well, followed by a visible word.",
+      "anatomy": "A shell holding a symbol well (a symbol glyph) and a status word. Success marks the shell with the success pair. Attention marks the shell with the attention pair. Danger marks the shell with the danger pair. Info marks the shell with the info pair.",
       "states": [
         "success",
         "attention",
@@ -265,12 +284,13 @@
         "mui:Chip",
         "antd:Tag"
       ],
-      "note": "Success uses a check mark. That is information display, the legitimate use of the glyph."
+      "note": "Success uses a check mark. That is information display, the legitimate use of the glyph.",
+      "summary": "A semantic symbol in a circular well, followed by a visible word."
     },
     {
       "id": "indicator",
       "name": "Indicator",
-      "anatomy": "A small circular Haze mark attached to a control, carrying state.",
+      "anatomy": "When selection, current or busy, a Resin panel holding a host label; a Haze mark with a check glyph when selection, a progress track when busy and a progress arc when busy when selection or busy; a Haze current mark when current; and the selected tint when current. When field idle, field focused, required or invalid, a Resin shell holding a Haze well, the value, a Haze indicator when field idle, required or invalid, a Haze focused indicator when field focused and an alert glyph when required or invalid. Required marks the alert with the attention pair. Invalid marks the alert with the danger pair.",
       "states": [
         "selection",
         "current",
@@ -282,7 +302,10 @@
       ],
       "material": "Haze: a 20px circle painting the Haze fill on an isolated layer with a 1px feather, and no coat of its own, because it sits on surfaces that are often already translucent",
       "surface": [
-        "indicator"
+        "indicator",
+        "resin",
+        "haze",
+        "field"
       ],
       "geometry": "20px, or 24px on fields; never a click target",
       "semantics": "aria-hidden. The real control supplies the state; the mark only shows it.",
@@ -294,12 +317,13 @@
         "antd:Badge"
       ],
       "note": "Selection resolves to label weight, not a badge. A check mark is not in this vocabulary.",
-      "partOf": "tabs"
+      "partOf": "tabs",
+      "summary": "A small circular Haze mark attached to a control, carrying state."
     },
     {
       "id": "image",
       "name": "Image",
-      "anatomy": "Media with a reserved ratio, a loading placeholder and a failure fallback.",
+      "anatomy": "A Frost panel holding a raised Haze placeholder with a progress track when loading, a progress arc when loading, a symbol well (a close glyph) when error and a fallback text when error when loading or error; and a picture when loaded. Error marks the symbol well with the danger pair.",
       "states": [
         "loading",
         "loaded",
@@ -307,7 +331,8 @@
       ],
       "material": "Haze placeholder while loading",
       "surface": [
-        "haze"
+        "haze",
+        "frost"
       ],
       "geometry": "Content radius when clipped; never distorts aspect",
       "semantics": "Meaningful images carry alt text; decorative images carry empty alt",
@@ -323,12 +348,13 @@
         "hig:Image views",
         "fluent:Image"
       ],
-      "partOf": "card"
+      "partOf": "card",
+      "summary": "Media with a reserved ratio, a loading placeholder and a failure fallback."
     },
     {
       "id": "timeline",
       "name": "Timeline",
-      "anatomy": "Ordered events on a connector with per-event markers.",
+      "anatomy": "A connector and three events. Current takes the selected tint. Error marks the failure with the danger pair. Complete marks the completion with the success pair.",
       "states": [
         "complete",
         "current",
@@ -337,7 +363,8 @@
       ],
       "material": "Resin markers (`.pr-resin.flat`) on a 2px connector in `--pr-haze-fill`",
       "surface": [
-        "resin"
+        "resin",
+        "control"
       ],
       "geometry": "Circular markers; 2px connector",
       "semantics": "Ordered list; the current item carries aria-current",
@@ -351,12 +378,13 @@
         "mantine:Timeline",
         "mui:Timeline",
         "antd:Timeline"
-      ]
+      ],
+      "summary": "Ordered events on a connector with per-event markers."
     },
     {
       "id": "accordion",
       "name": "Accordion",
-      "anatomy": "Disclosure rows with a header control, a rotating chevron and a content region.",
+      "anatomy": "A Resin panel holding two items.",
       "states": [
         "collapsed",
         "expanded",
@@ -366,7 +394,9 @@
       ],
       "material": "Haze rows; expanded content shares the row surface",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "geometry": "Content radius; header meets 44px",
       "semantics": "Header is a button with aria-expanded and aria-controls; content is not hidden from search when collapsed unless intended",
@@ -382,12 +412,13 @@
         "antd:Collapse",
         "hig:Disclosure controls",
         "fluent:Accordion"
-      ]
+      ],
+      "summary": "Disclosure rows with a header control, a rotating chevron and a content region."
     },
     {
       "id": "collapse",
       "name": "Collapse",
-      "anatomy": "A height transition revealing or hiding a region.",
+      "anatomy": "A trigger button. When transitioning, a panel holding two contents. When expanded, two contents.",
       "states": [
         "collapsed",
         "expanded",
@@ -411,12 +442,13 @@
         "antd:—",
         "hig:Disclosure controls",
         "fluent:Accordion"
-      ]
+      ],
+      "summary": "A height transition revealing or hiding a region."
     },
     {
       "id": "spoiler",
       "name": "Spoiler",
-      "anatomy": "Content truncated to a height with a reveal control and an edge fade.",
+      "anatomy": "Three lines and a toggle. When expanded, a fourth line.",
       "states": [
         "collapsed",
         "expanded"
@@ -436,12 +468,13 @@
         "mantine:Spoiler",
         "mui:—",
         "antd:Typography ellipsis"
-      ]
+      ],
+      "summary": "Content truncated to a height with a reveal control and an edge fade."
     },
     {
       "id": "carousel",
       "name": "Carousel",
-      "anatomy": "A scrolling track of slides with previous and next controls and position indicators.",
+      "anatomy": "A Frost panel holding a raised Haze slide, a raised Haze next slide when scrolling, a slide title, a next slide title when scrolling, a slide body when at start, at end or single slide, a previous button when at start or at end, a next button when at start or at end and three dots when at start or at end.",
       "states": [
         "at-start",
         "scrolling",
@@ -451,7 +484,8 @@
       "material": "Resin controls floating over Haze slides",
       "surface": [
         "control",
-        "haze"
+        "haze",
+        "frost"
       ],
       "geometry": "Content radius slides; pill controls meeting 44px",
       "semantics": "role=group with an accessible name; indicators are buttons; never autoplay without a pause control",
@@ -468,12 +502,13 @@
         "hig:Page controls",
         "material3:Carousel",
         "fluent:Carousel"
-      ]
+      ],
+      "summary": "A scrolling track of slides with previous and next controls and position indicators."
     },
     {
       "id": "statistic",
       "name": "Statistic",
-      "anatomy": "A large value with a label and an optional trend indicator.",
+      "anatomy": "A Frost panel holding a raised Haze reading fill with a label, a figure when default, positive or negative, two bones when loading, a note line when default, an upload glyph when positive or negative and a change when positive or negative. Positive marks the trend with the success pair. Negative marks the trend with the danger pair.",
       "states": [
         "default",
         "positive",
@@ -482,7 +517,8 @@
       ],
       "material": "Haze panel when grouped into a row",
       "surface": [
-        "haze"
+        "haze",
+        "frost"
       ],
       "geometry": "Content radius; tabular figures",
       "semantics": "Trend direction is stated in text, not by colour or arrow alone",
@@ -496,12 +532,13 @@
         "mantine:—",
         "mui:—"
       ],
-      "partOf": "stat-card"
+      "partOf": "stat-card",
+      "summary": "A large value with a label and an optional trend indicator."
     },
     {
       "id": "code",
       "name": "Code",
-      "anatomy": "Inline or block monospace content with an optional copy action.",
+      "anatomy": "When inline, a leading prose, a code fill, a code text and a trailing prose. When block or with copy, a panel holding three code lines. When with copy, a Resin shell holding its light and a copy glyph.",
       "states": [
         "inline",
         "block",
@@ -509,7 +546,7 @@
       ],
       "material": "Canvas fill with an edge rim; never feathered, as code must stay exact",
       "surface": [
-        "none"
+        "control"
       ],
       "geometry": "14px radius inline, content radius for blocks",
       "semantics": "Real code and pre elements; blocks are focusable when scrollable",
@@ -519,18 +556,20 @@
         "mantine:Code",
         "mui:—",
         "antd:Typography.Text code"
-      ]
+      ],
+      "summary": "Inline or block monospace content with an optional copy action."
     },
     {
       "id": "kbd",
       "name": "Keyboard key",
-      "anatomy": "A small raised key cap representing a physical key.",
+      "anatomy": "A leading prose, two keys and a trailing prose.",
       "states": [
         "default"
       ],
       "material": "Resin cap with a defined lower rim",
       "surface": [
-        "compact"
+        "compact",
+        "resin"
       ],
       "geometry": "8px radius; compact but legible",
       "semantics": "Real kbd element; key names are spelled, not drawn as symbols alone",
@@ -540,12 +579,13 @@
         "mantine:Kbd",
         "mui:—",
         "antd:—"
-      ]
+      ],
+      "summary": "A small raised key cap representing a physical key."
     },
     {
       "id": "theme-icon",
       "name": "Theme icon",
-      "anatomy": "An icon in a filled container, used as a visual anchor rather than an action.",
+      "anatomy": "A light and a dark.",
       "states": [
         "default"
       ],
@@ -561,12 +601,13 @@
         "mantine:ThemeIcon",
         "mui:Avatar",
         "antd:—"
-      ]
+      ],
+      "summary": "An icon in a filled container, used as a visual anchor rather than an action."
     },
     {
       "id": "authored-bubble",
       "name": "Authored bubble",
-      "anatomy": "A reading surface with one tightened corner indicating authorship or direction.",
+      "anatomy": "A Resin panel holding a Haze bubble with a message when incoming or grouped; an own bubble with a message when own, pending or failed; a Haze second bubble with a message when grouped; a progress track when pending; a progress arc when pending; an alert glyph when failed; and a delivery when pending or failed. Failed marks the failure with the danger pair.",
       "states": [
         "incoming",
         "own",
@@ -577,7 +618,9 @@
       "material": "Haze; own messages use the primary-container pair",
       "surface": [
         "frost",
-        "bubble"
+        "bubble",
+        "resin",
+        "haze"
       ],
       "geometry": "6/22/22/22px incoming, 22/6/22/22px own, mirrored for right-to-left",
       "semantics": "Author and time are text, not implied by side alone",
@@ -589,12 +632,13 @@
       "parity": [
         "—"
       ],
-      "note": "This silhouette is part of Prismata's identity and carries through from the approved baseline."
+      "note": "This silhouette is part of Prismata's identity and carries through from the approved baseline.",
+      "summary": "A reading surface with one tightened corner indicating authorship or direction."
     },
     {
       "id": "caption",
       "name": "Caption",
-      "anatomy": "Descriptive text accompanying media, placed below or over the media surface.",
+      "anatomy": "A Frost panel holding a picture; a Stone backing with a caption when overlaid; and a caption when visible.",
       "states": [
         "hidden",
         "visible",
@@ -602,7 +646,8 @@
       ],
       "material": "Stone label backing when overlaid on media, so contrast does not depend on the image",
       "surface": [
-        "stone"
+        "stone",
+        "frost"
       ],
       "geometry": "Content radius when overlaid; 12px inset from the media edge",
       "semantics": "Real figure and figcaption. A caption never replaces alt text; the two say different things.",
@@ -616,12 +661,13 @@
         "mantine:—",
         "antd:Image"
       ],
-      "partOf": "image"
+      "partOf": "image",
+      "summary": "Descriptive text accompanying media, placed below or over the media surface."
     },
     {
       "id": "calendar",
       "name": "Calendar",
-      "anatomy": "A month grid, usable on its own rather than only inside a picker.",
+      "anatomy": "A Frost panel holding a month; a Resin shell holding its light and a glyph; a Resin shell holding its light and a glyph; and a raised Haze grid with seven weekdays, a chosen when selected or in range, the selected tint when selected or in range, a today ring when today and undefined days.",
       "states": [
         "at-rest",
         "selected",
@@ -633,7 +679,8 @@
       "material": "Frost panel with Haze day cells",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "control"
       ],
       "geometry": "Cells reach 44px; the panel keeps panel radius.",
       "semantics": "A grid with row and column headers; today is marked as current, selection as selected.",
@@ -646,12 +693,13 @@
       "parity": [
         "mui-x-date-pickers:DateCalendar",
         "primereact:datepicker"
-      ]
+      ],
+      "summary": "A month grid, usable on its own rather than only inside a picker."
     },
     {
       "id": "data-view",
       "name": "Data view",
-      "anatomy": "A collection rendered as a list or grid, with sorting and paging.",
+      "anatomy": "A Resin panel holding an item and three items when at rest, loading or focus visible.",
       "states": [
         "at-rest",
         "loading",
@@ -660,7 +708,9 @@
       ],
       "material": "Haze item fills on the surrounding material",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "geometry": "Item radius is the content radius; layout switches at a declared breakpoint.",
       "semantics": "A list; the layout switch is a control with a pressed state, not a hidden toggle.",
@@ -672,19 +722,22 @@
       ],
       "parity": [
         "primereact:dataview"
-      ]
+      ],
+      "summary": "A collection rendered as a list or grid, with sorting and paging."
     },
     {
       "id": "image-list",
       "name": "Image list",
-      "anatomy": "A grid of images with optional captions.",
+      "anatomy": "A Frost panel holding two tiles.",
       "states": [
         "at-rest",
         "focus-visible"
       ],
       "material": "Haze caption bars over the image",
       "surface": [
-        "compact"
+        "compact",
+        "frost",
+        "haze"
       ],
       "geometry": "Uniform gap; caption bars keep the content radius at the bottom corners.",
       "semantics": "A list; each image needs an accessible name or is marked decorative.",
@@ -696,12 +749,13 @@
       "parity": [
         "mui:ImageList",
         "primereact:gallery"
-      ]
+      ],
+      "summary": "A grid of images with optional captions."
     },
     {
       "id": "organization-chart",
       "name": "Organization chart",
-      "anatomy": "A hierarchy drawn as connected nodes.",
+      "anatomy": "A Resin panel holding a root, four connectors when at rest, selected or focus visible and two branches when at rest, selected or focus visible. Selected takes the selected tint.",
       "states": [
         "at-rest",
         "selected",
@@ -710,7 +764,9 @@
       ],
       "material": "Haze nodes on the surrounding material",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "geometry": "Nodes keep the content radius; connectors use the rim colour.",
       "semantics": "A tree; collapse state is announced, and the chart is navigable by keyboard.",
@@ -721,12 +777,13 @@
       ],
       "parity": [
         "primereact:organizationchart"
-      ]
+      ],
+      "summary": "A hierarchy drawn as connected nodes."
     },
     {
       "id": "rolling-number",
       "name": "Rolling number",
-      "anatomy": "A number that animates digit by digit when it changes.",
+      "anatomy": "A figure and a label.",
       "states": [
         "at-rest",
         "changing"
@@ -741,12 +798,13 @@
       "product": "Value, formatting, locale",
       "parity": [
         "mantine:RollingNumber"
-      ]
+      ],
+      "summary": "A number that animates digit by digit when it changes."
     },
     {
       "id": "image-compare",
       "name": "Image compare",
-      "anatomy": "Two images under a draggable divider.",
+      "anatomy": "A before, an after, a hairline, a Resin shell holding a chevron left glyph and a chevron right glyph and two sides.",
       "states": [
         "at-rest",
         "dragging",
@@ -754,7 +812,8 @@
       ],
       "material": "Resin handle over the images",
       "surface": [
-        "resin"
+        "resin",
+        "control"
       ],
       "geometry": "Handle is a pill and reaches 44px.",
       "semantics": "The divider is a slider with a percentage value and keyboard steps.",
@@ -766,19 +825,20 @@
       ],
       "parity": [
         "primereact:imagecompare"
-      ]
+      ],
+      "summary": "Two images under a draggable divider."
     },
     {
       "id": "marquee",
       "name": "Marquee",
-      "anatomy": "Content that scrolls continuously along one axis.",
+      "anatomy": "Five items. When playing, a Resin shell holding a glyph. When paused, a play button.",
       "states": [
         "playing",
         "paused"
       ],
       "material": "Inherits",
       "surface": [
-        "none"
+        "control"
       ],
       "geometry": "Edges fade using the surrounding material, not a hard cut.",
       "semantics": "Pausable on hover and focus; removed entirely under reduced motion.",
@@ -786,19 +846,21 @@
       "product": "Content and speed",
       "parity": [
         "mantine:Marquee"
-      ]
+      ],
+      "summary": "Content that scrolls continuously along one axis."
     },
     {
       "id": "overlay-badge",
       "name": "Overlay badge",
-      "anatomy": "A badge positioned over the corner of another element.",
+      "anatomy": "A Resin panel holding an avatar; a monogram; a name; a Haze badge with a check glyph when at rest; and an empty place when hidden. It uses the avatar.",
       "states": [
         "at-rest",
         "hidden"
       ],
       "material": "Haze fill with a crisp glyph",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "resin"
       ],
       "geometry": "Offset from the corner; never clipped by its host.",
       "semantics": "Labels its host rather than standing alone; decorative badges are hidden from assistive technology.",
@@ -809,12 +871,13 @@
       ],
       "parity": [
         "primereact:overlaybadge"
-      ]
+      ],
+      "summary": "A badge positioned over the corner of another element."
     },
     {
       "id": "navigation-tree",
       "name": "Navigation tree",
-      "anatomy": "A tree whose items are navigation destinations rather than data.",
+      "anatomy": "A Resin panel holding four nodes. Current takes the selected tint.",
       "states": [
         "at-rest",
         "expanded",
@@ -823,7 +886,8 @@
       ],
       "material": "Haze rows",
       "surface": [
-        "haze"
+        "haze",
+        "resin"
       ],
       "geometry": "Indentation per level; rows reach 44px.",
       "semantics": "A tree with aria-current on the active destination; expansion is announced.",
@@ -835,12 +899,13 @@
       "parity": [
         "react-aria:NavigationTree"
       ],
-      "partOf": "nav-rail"
+      "partOf": "nav-rail",
+      "summary": "A tree whose items are navigation destinations rather than data."
     },
     {
       "id": "resizable-table",
       "name": "Resizable table",
-      "anatomy": "A table whose columns can be resized by pointer and keyboard.",
+      "anatomy": "A Resin panel holding a Haze fill with a header band, three headers, a resizer grip, a resize line when resizing, a row when at rest, resizing or focus visible, a row separator when at rest, resizing or focus visible, a row when at rest, resizing or focus visible, a second separator when at rest, resizing or focus visible and a row when at rest, resizing or focus visible.",
       "states": [
         "at-rest",
         "resizing",
@@ -848,7 +913,9 @@
       ],
       "material": "Inherits the table surface",
       "surface": [
-        "table"
+        "table",
+        "resin",
+        "haze"
       ],
       "geometry": "The resizer is a 44px target that does not shift the column it borders.",
       "semantics": "The resizer is a slider: arrow keys resize, and the new width is announced.",
@@ -862,12 +929,13 @@
       "parity": [
         "react-aria:ResizableTableContainer",
         "mui-x-data-grid:GridColumnResizer"
-      ]
+      ],
+      "summary": "A table whose columns can be resized by pointer and keyboard."
     },
     {
       "id": "stat-card",
       "name": "Stat card",
-      "anatomy": "A single figure with its label, trend and period.",
+      "anatomy": "A Frost panel holding a raised Haze reading fill with a label, a figure when at rest or empty, two bones when loading and a note line when at rest or empty.",
       "states": [
         "at-rest",
         "loading",
@@ -887,12 +955,13 @@
       "parity": [
         "mantine:Card",
         "antd:Statistic"
-      ]
+      ],
+      "summary": "A single figure with its label, trend and period."
     },
     {
       "id": "kpi-tile",
       "name": "KPI tile",
-      "anatomy": "A stat card with a target and progress toward it.",
+      "anatomy": "A Resin panel holding a Haze fill when at rest, off target or loading, a raised Haze lifted fill when on target, a label, a figure when at rest, on target or off target, two bones when loading, a check glyph when on target and a target when at rest, on target or off target. On target marks the on target with the success pair.",
       "states": [
         "at-rest",
         "on-target",
@@ -901,7 +970,9 @@
       ],
       "material": "Haze content fill on the surrounding material",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Target attainment is stated in words as well as shown.",
@@ -913,12 +984,13 @@
       "parity": [
         "antd:Statistic",
         "primereact:card"
-      ]
+      ],
+      "summary": "A stat card with a target and progress toward it."
     },
     {
       "id": "trend-indicator",
       "name": "Trend indicator",
-      "anatomy": "Direction and magnitude of a change.",
+      "anatomy": "A figure, a trend glyph and a change. Up marks the trend with the success pair. Down marks the trend with the danger pair.",
       "states": [
         "up",
         "down",
@@ -938,12 +1010,13 @@
       "parity": [
         "antd:Statistic",
         "mantine:Text"
-      ]
+      ],
+      "summary": "Direction and magnitude of a change."
     },
     {
       "id": "delta-badge",
       "name": "Delta badge",
-      "anatomy": "A compact signed change.",
+      "anatomy": "A shell holding a Haze fill with a trend glyph and a delta. Positive marks the shell with the success pair. Negative marks the shell with the danger pair.",
       "states": [
         "positive",
         "negative",
@@ -951,7 +1024,8 @@
       ],
       "material": "Haze fill",
       "surface": [
-        "haze"
+        "haze",
+        "status"
       ],
       "geometry": "Pill.",
       "semantics": "The sign is a character, not a colour.",
@@ -963,7 +1037,8 @@
       "parity": [
         "antd:Tag"
       ],
-      "partOf": "stat-card"
+      "partOf": "stat-card",
+      "summary": "A compact signed change."
     }
   ]
 }

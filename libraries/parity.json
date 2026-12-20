@@ -1843,7 +1843,10 @@
       "name": "Card",
       "category": "data-display",
       "surface": [
-        "compact"
+        "compact",
+        "frost",
+        "haze",
+        "resin"
       ],
       "motion": [
         "list-in",
@@ -1862,7 +1865,9 @@
       "name": "Table",
       "category": "data-display",
       "surface": [
-        "table"
+        "table",
+        "resin",
+        "haze"
       ],
       "motion": [
         "list-in",
@@ -1882,7 +1887,9 @@
       "name": "Data table",
       "category": "data-display",
       "surface": [
-        "table"
+        "table",
+        "resin",
+        "haze"
       ],
       "motion": [
         "list-in",
@@ -1901,7 +1908,9 @@
       "name": "List",
       "category": "data-display",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "motion": [
         "list-in",
@@ -1966,7 +1975,9 @@
       "name": "Badge",
       "category": "data-display",
       "surface": [
-        "compact"
+        "compact",
+        "control",
+        "haze"
       ],
       "motion": [
         "highlight",
@@ -2004,7 +2015,10 @@
       "name": "Indicator",
       "category": "data-display",
       "surface": [
-        "indicator"
+        "indicator",
+        "resin",
+        "haze",
+        "field"
       ],
       "status": {
         "web": "implemented",
@@ -2019,7 +2033,8 @@
       "name": "Image",
       "category": "data-display",
       "surface": [
-        "haze"
+        "haze",
+        "frost"
       ],
       "motion": [
         "media-in"
@@ -2037,7 +2052,8 @@
       "name": "Timeline",
       "category": "data-display",
       "surface": [
-        "resin"
+        "resin",
+        "control"
       ],
       "motion": [
         "list-in",
@@ -2056,7 +2072,9 @@
       "name": "Accordion",
       "category": "data-display",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "motion": [
         "accordion-in",
@@ -2113,7 +2131,8 @@
       "category": "data-display",
       "surface": [
         "control",
-        "haze"
+        "haze",
+        "frost"
       ],
       "motion": [
         "carousel-next",
@@ -2132,7 +2151,8 @@
       "name": "Statistic",
       "category": "data-display",
       "surface": [
-        "haze"
+        "haze",
+        "frost"
       ],
       "motion": [
         "highlight"
@@ -2150,7 +2170,7 @@
       "name": "Code",
       "category": "data-display",
       "surface": [
-        "none"
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -2165,7 +2185,8 @@
       "name": "Keyboard key",
       "category": "data-display",
       "surface": [
-        "compact"
+        "compact",
+        "resin"
       ],
       "status": {
         "web": "implemented",
@@ -2196,7 +2217,9 @@
       "category": "data-display",
       "surface": [
         "frost",
-        "bubble"
+        "bubble",
+        "resin",
+        "haze"
       ],
       "motion": [
         "message-in"
@@ -2214,7 +2237,8 @@
       "name": "Caption",
       "category": "data-display",
       "surface": [
-        "stone"
+        "stone",
+        "frost"
       ],
       "motion": [
         "caption-in"
@@ -2233,7 +2257,8 @@
       "category": "data-display",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "control"
       ],
       "motion": [
         "selection",
@@ -2252,7 +2277,9 @@
       "name": "Data view",
       "category": "data-display",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "motion": [
         "list-in",
@@ -2271,7 +2298,9 @@
       "name": "Image list",
       "category": "data-display",
       "surface": [
-        "compact"
+        "compact",
+        "frost",
+        "haze"
       ],
       "motion": [
         "media-in"
@@ -2289,7 +2318,9 @@
       "name": "Organization chart",
       "category": "data-display",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "motion": [
         "accordion-in"
@@ -2322,7 +2353,8 @@
       "name": "Image compare",
       "category": "data-display",
       "surface": [
-        "resin"
+        "resin",
+        "control"
       ],
       "motion": [
         "drag-pickup",
@@ -2341,7 +2373,7 @@
       "name": "Marquee",
       "category": "data-display",
       "surface": [
-        "none"
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -2356,7 +2388,8 @@
       "name": "Overlay badge",
       "category": "data-display",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "resin"
       ],
       "motion": [
         "attention"
@@ -2374,7 +2407,8 @@
       "name": "Navigation tree",
       "category": "data-display",
       "surface": [
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "accordion-in"
@@ -2392,7 +2426,9 @@
       "name": "Resizable table",
       "category": "data-display",
       "surface": [
-        "table"
+        "table",
+        "resin",
+        "haze"
       ],
       "motion": [
         "list-in",
@@ -2430,7 +2466,9 @@
       "name": "KPI tile",
       "category": "data-display",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "motion": [
         "highlight"
@@ -2466,7 +2504,8 @@
       "name": "Delta badge",
       "category": "data-display",
       "surface": [
-        "haze"
+        "haze",
+        "status"
       ],
       "motion": [
         "highlight"
