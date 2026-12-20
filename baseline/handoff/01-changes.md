@@ -468,6 +468,32 @@ the layout around it stands. Strokes stay 2pt, and a control's own mark (a check
 rating's star) keeps its size. The record holds the factor as `icon.scale`, and core's token
 source as `component.icon.scale`. Core's sprite draws the eighteen baseline glyphs at this size.
 
+## Prismata's own icons (IC-1)
+
+Meridian, 19 December 2026, on the icons proposal: "All recommended", then, on its plan, "1A 2A".
+The boards and core now draw 117 icons of Prismata's own, on one construction, from
+`record/icons.json`: a 24pt grid, a 2pt stroke at every size, each icon filling its box edge to
+edge. The builder draws an icon into the box its caller gives, so the layout around it stands,
+and draws its 16pt version at 16pt and under where it has one (five do). Every icon is a group
+`Icon / <id>` holding a hidden `Icon box` and its parts, named `Glyph / <id>`.
+
+- The navigation boards' stand-ins are the icons their labels name: the rail draws dashboard,
+  folder, chart-bar and settings; the app shell home, folder and users; the bottom navigation
+  home, search and user; an empty state a folder; an avatar's fallback and the app bar's account
+  a user.
+- The glyphs drawn outside the old glyph table come from the set too: play, pause, refresh (for
+  replay), settings, the heart and filled heart, the grips, the external link and a shown
+  rating's stars. A rating control's stars, like a checkbox's check, are its marks and keep their
+  drawing.
+- Five icons keep R-65's extent and pass their box (IC-2.1 A): eye, eye-off, copy, calendar and
+  search. Inside a control the spacing check measures an icon to its box divided by `icon.scale`,
+  and lets what it draws pass that by a quarter of it and no more (R-67).
+- Core's sprite holds the 117 and the five 16pt drawings (`<id>-16`). Lucide stays as the
+  extended set, drawn 24/22 about its centre with the same 2pt stroke, and the 60 Lucide files
+  that drew what one of ours draws left it.
+- `tools/check.mjs` checks every icon on the boards against the set (`tools/check-icons.mjs`,
+  planted faults in `tools/plant-icons.mjs`).
+
 ## A new rule of the design language
 
 *Components grow to contain their indicators.*

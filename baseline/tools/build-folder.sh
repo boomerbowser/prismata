@@ -14,7 +14,7 @@ mkdir -p "Prismata Baseline"
 rm -f build-only.txt
 DOCS=("$@")
 if [ ${#DOCS[@]} -eq 0 ]; then
-  DOCS=("${(@f)$(node -e "const s=require('fs').readFileSync('PrismataBaseline.sketchplugin/Contents/Sketch/build.js','utf8');const m=s.match(/file: '([^']+)'/g);console.log(m.map(x=>x.slice(7,-1)).join('\n'))")}")
+  DOCS=("${(@f)$(node -e "const s=require('fs').readFileSync('PrismataBaseline.sketchplugin/Contents/Sketch/build.js','utf8');const m=s.match(/\{ file: '([^']+)', pages:/g);console.log(m.map(x=>x.slice(9,x.indexOf(\"', pages\"))).join('\n'))")}")
 fi
 # R-54: the colour-atmosphere guide draws palettes derived from the record by the one formula
 node tools/atmosphere.mjs --write >/dev/null || { echo "tools/atmosphere.mjs failed"; exit 1; }
