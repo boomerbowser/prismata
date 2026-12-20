@@ -389,10 +389,11 @@ test('pressed is concave: +2px, contact shadow, light at 40%, pad squeezed 1px, 
 
 test('R-44 2A and 3A: a 7% dark wash on quiet and danger, and a danger rim that survives hover in dark', () => {
   const rules = cssRules(COMPONENT);
-  // the boards draw the wash over the whole shell in every state ("Resting face lift", document 04)
-  assert.ok(ruleWith(rules, /\.pr-button:is\(\.quiet,\.danger\)$/, 'var(--pr-quiet-dark-wash,transparent)'), 'quiet and danger wash');
-  for (const st of [/\[data-prismata-state=convex\]$/, /\[data-prismata-state=held\]\)$/, /:active:not\(:disabled\)$/])
-    assert.ok(rules.some((x) => /\.pr-button:is\(\.quiet,\.danger\)/.test(x.selector) && st.test(x.selector) && x.body.includes('var(--pr-quiet-dark-wash,transparent)')), `the wash kept: ${st}`);
+  // the boards draw the wash as its own layer over the whole shell in every state, above the shell's
+  // inner shadows ("Resting face lift", document 04): an inset layer at the head of each list
+  assert.ok(ruleWith(rules, /^\.pr-button:is\(\.quiet,\.danger\)$/, '--pr-button-lift:inset000999pxvar(--pr-quiet-dark-wash,transparent)'), 'quiet and danger lift');
+  for (const [st, list] of [['rest', 'default'], ['convex', 'hover'], ['dipped', 'pressed'], ['held', 'loading']])
+    assert.ok(ruleWith(rules, new RegExp(`^\\.pr-button:is\\(\\.quiet,\\.danger\\)\\[data-prismata-state=${st}\\]$`), `box-shadow:var(--pr-button-lift),var(--pr-button-${list}-shadow`), `the lift kept: ${st}`);
   assert.ok(ruleWith(rules, /\.pr-button\.danger:hover:not\(:disabled\)$/, 'border-color:var(--pr-button-danger-hover-rim,var(--pr-danger-ink))'), 'danger rim on hover');
   assert.ok(ruleWith(rules, /\.pr-button\.danger:hover:not\(:disabled\) \.pr-button-face::after$/, 'border:1pxsolidvar(--pr-button-danger-hover-rim,transparent)'), 'the rim is drawn above the face, as Sketch draws it');
 });
@@ -446,7 +447,7 @@ test('held: a busy button keeps the float, takes the shallow dip and half light,
   assert.ok(ruleWith(rules, /\.pr-button\[aria-busy=true\]:not\(:disabled\)(:not\(\[aria-disabled=true\]\))?::after$/, 'opacity:var(--pr-button-loading-light-opacity', 'background-position:100%0'), 'light at 0.5, and hover does not slide it');
   assert.ok(ruleWith(rules, /\.pr-button\[aria-busy=true\]:not\(:disabled\)::before$/, 'inset:calc(var(--pr-haze-inset)-var(--pr-rim-width,1px))'), 'a press does not squeeze a held pad');
   assert.ok(ruleWith(rules, /\.pr-button\[aria-busy=true\]:not\(:disabled\)[^,]* \.pr-button-face::before$/, 'opacity:0'), 'no bulge while held');
-  assert.ok(ruleWith(rules, /\.pr-button:is\(\.quiet,\.danger\)\[aria-busy=true\]/, 'var(--pr-quiet-dark-wash,transparent)'), 'quiet keeps its wash, not hover\'s gradient');
+  assert.ok(ruleWith(rules, /\.pr-button:is\(\.quiet,\.danger\)\[aria-busy=true\]/, 'box-shadow:var(--pr-button-lift),var(--pr-button-loading-shadow)'), 'quiet and danger keep their lift when held');
   assert.ok(rules.some((r) => /:focus-visible/.test(r.selector) && busy.test(r.selector) && r.body.includes('var(--pr-focus-ring)')), 'a busy button keeps its focus ring');
 });
 
