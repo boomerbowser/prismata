@@ -1,7 +1,7 @@
 # Prismata's own icons (IC-1): the plan
 
-**For:** Meridian Digital's approval. **Date:** 19 December 2026. **Stage:** approved ("1A 2A", 19 December 2026; `REVIEW.md`). Steps 1 to 5 are built on the branch
-`baseline/ic1-icons`, stacked on #47; step 6 follows its merge.
+**For:** Meridian Digital's approval. **Date:** 19 December 2026. **Stage:** approved ("1A 2A", 19 December 2026; `REVIEW.md`). Steps 1 to 5 were built in #48,
+merged on 20 December 2026; step 6 retired the proposal the same day.
 It builds the answers to `questions/2026-12-18-icons-questions.md`, which Meridian gave as "All
 recommended" (recorded in `REVIEW.md`, 19 December 2026). Nothing in the baseline or core has
 changed yet.
