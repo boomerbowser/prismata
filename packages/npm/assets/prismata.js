@@ -66,6 +66,23 @@
   const mixRgb=(base,target,amount)=>base.map((v,i)=>Math.round(v+(target[i]-v)*amount));
   const fmt=n=>Number(n.toFixed(4));
   const rgbaOf=(c,alpha)=>`rgba(${c[0]}, ${c[1]}, ${c[2]}, ${fmt(alpha)})`;
+  /* How the boards render what the record holds (Stage 7 conformance, B-7). build.js gives Sketch
+     an inner shadow's blur as written, and Sketch draws a blur radius R as a Gaussian of
+     sigma 0.435R (SHADOW_SIGMA_PER_BLUR) where CSS draws sigma R/2: an inner layer is written
+     at 0.87 of its blur. (Outer layers build.js converts, so they stay as written.) */
+  const INNER_BLUR=2*0.435;
+  /* Sketch interpolates a gradient's colour and alpha separately; CSS interpolates
+     premultiplied, which drags a stop's colour toward a transparent neighbour's. Eight steps a
+     segment, each a straight mix, draw the boards' gradient within 1/255. */
+  const straightStops=stops=>{
+    const out=[];
+    stops.forEach((st,i)=>{
+      const nx=stops[i+1];
+      if(!nx){out.push(`${rgbaOf(st.c,st.a)} ${fmt(st.at*100)}%`);return;}
+      for(let k=0;k<8;k++){const t=k/8,c=st.c.map((v,j)=>Math.round(v+(nx.c[j]-v)*t)),a=st.a+(nx.a-st.a)*t;out.push(`${rgbaOf(c,a)} ${fmt((st.at+(nx.at-st.at)*t)*100)}%`);}
+    });
+    return out.join(', ');
+  };
   const px=n=>n===0?'0':fmt(n)+'px';
   function stateTokens(s,mode,p,tokens,e,layerInk){
     const dark=mode==='dark',ctl=data.control,ruled=ctl.darkProposals.ruled,out={};
@@ -112,7 +129,7 @@
        1px rim: Sketch strokes it inside the shape, over the fill and its inner shadows, while CSS
        makes it a border and starts inset shadows at the padding edge, 1px in. A -1px spread
        starts them at the outer edge again, under the rim, as the boards draw them. */
-    const layerCss=(l,rimmed)=>`${l.inner?'inset ':''}${px(l.x)} ${px(l.y)} ${px(l.blur)}${rimmed&&l.inner?' -1px':''} ${rgbaOf(l.rgb,l.alpha)}`;
+    const layerCss=(l,rimmed)=>`${l.inner?'inset ':''}${px(l.x)} ${px(l.y)} ${px(l.inner?Number((l.blur*INNER_BLUR).toFixed(4)):l.blur)}${rimmed&&l.inner?' -1px':''} ${rgbaOf(l.rgb,l.alpha)}`;
     const sketchOrder=(list,rimmed)=>list.slice().reverse().map(l=>layerCss(l,rimmed)).join(', ');
     /* CSS animates two box-shadow lists layer by layer. The four states are put on one list of
        slots, a slot being a geometry (inset, x, y, blur); a state with no layer for a slot gets
@@ -147,11 +164,11 @@
     });
     out['--pr-button-pressed-pad-squeeze']=`${K.pressed.padSqueeze}px`;
     /* Hover's convex shell, and the bulge across the pad (the face), whose edges are inner layers. */
-    const stopCss=(st,at)=>`${rgbaOf(inkOf(st),forMode(st.alpha))} ${fmt(at*100)}%`;
     const convex=forMode(K.hover.convex);
-    out['--pr-button-hover-convex']=`linear-gradient(${K.hover.convex.angle}deg, ${stopCss(convex.from,0)}, ${stopCss(convex.to,1)})`;
+    const stopOf=(st,at)=>({c:inkOf(st),a:forMode(st.alpha),at});
+    out['--pr-button-hover-convex']=`linear-gradient(${K.hover.convex.angle}deg, ${straightStops([stopOf(convex.from,0),stopOf(convex.to,1)])})`;
     const face=K.hover.face[mode];
-    out['--pr-button-hover-face']=`linear-gradient(${K.hover.face.angle}deg, ${face.stops.map(st=>stopCss(st,st.at)).join(', ')})`;
+    out['--pr-button-hover-face']=`linear-gradient(${K.hover.face.angle}deg, ${straightStops(face.stops.map(st=>stopOf(st,st.at)))})`;
     out['--pr-button-hover-face-shadow']=sketchOrder(boost(face.inner.map(l=>({inner:true,x:l.x,y:l.y,blur:l.blur,rgb:inkOf(l),alpha:l.alpha})),'face'),false);
     /* R-44 2A, 3A and 4A. */
     out['--pr-quiet-dark-wash']=dark?rgbaOf(ruled.q10.lift.rgb,ruled.q10.lift.alpha):'transparent';
@@ -171,7 +188,7 @@
     const bone=ctl.skeleton.bone[mode];
     out['--pr-skeleton-bone']=bone.toward?`rgb(${inkOf(bone).join(', ')})`:tokens['--pr-'+bone.role];
     const glint=ctl.skeleton.glint[mode].stops;
-    out['--pr-skeleton-glint']=`linear-gradient(90deg, ${glint.map(([at,role,a])=>`${rgbaOf(roleRgb(role),a)} ${fmt(at*100)}%`).join(', ')})`;
+    out['--pr-skeleton-glint']=`linear-gradient(90deg, ${straightStops(glint.map(([at,role,a])=>({c:roleRgb(role),a,at})))})`;
     out['--pr-skeleton-glint-width']=fmt(ctl.skeleton.glint.width*100)+'%';
     /* The band as a fraction of the group's width, for the band's own size and travel (02-mechanisms s10). */
     out['--pr-skeleton-band']=String(ctl.skeleton.glint.width);

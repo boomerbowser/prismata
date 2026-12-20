@@ -144,7 +144,8 @@ test('state shadows are aligned: default, hover, pressed and loading share one g
       const S = values.control.states[st] || {};
       const record = seed.palettes[palette][mode];
       if (elevation !== 125) return;
-      const want = expectedState(record, mode, S.elevation, 1);
+      // an inner layer is written at 0.87 of its blur: Sketch draws radius R as sigma 0.435R (build.js)
+      const want = expectedState(record, mode, S.elevation, 1).map((l) => (l.inner ? { ...l, blur: l.blur * 0.87 } : l));
       const drawn = lists[k].filter((l) => l.alpha > 0);
       assert.equal(drawn.length, want.length, `${where} ${st}: drawn layers`);
       for (const inner of [false, true]) {
