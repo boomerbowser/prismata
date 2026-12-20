@@ -2928,3 +2928,20 @@ written. Meridian answered, verbatim:
   today's extent, so they reach past their box as R-65 built them (IC-1.2 C for these five only).
   The other 112 stay inside their box.
 - **IC-2.2 A.** The plan is approved as written, with its Lucide list and Claude's calls.
+
+**The proposal retires (plan step 6), 20 December 2026.** Meridian merged #48:
+
+> merge #48
+
+Every IC-1 and IC-2 answer is built there. The 117 drawings and their construction are
+`record/icons.json`, written by `tools/icons/render.mjs`. The builder draws them with `drawIcon`,
+`tools/check-icons.mjs` checks them in the ten documents (`tools/plant-icons.mjs` plants five
+faults), and core's sprite and `assets/icons/` are written from the same record. The rest of the
+folder served only the proposal: `hosts.mjs` and `check-placement.mjs` placed the new icons in
+copies of 04, 05 and 09 for its own document, and `artifact/` made its companion page. Meridian's
+words were already in this file, and its questions and plan are in `questions/` and `plan/`. The
+folder went to the Trash as `prismata-proposal-icons-IC1-2026-12-20`. Nothing in the record's
+values, the builder or the ten documents changed for this. The companion page is still published;
+whether to delete it is put to Meridian. IC-1's status in `refinements.json` stays "ruled": that
+status is copied into `seed.json`, which the build stamps hash, so editing it would mark all ten
+documents stale with no value changed.
