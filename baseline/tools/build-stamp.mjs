@@ -29,15 +29,19 @@ const BUILDER = path.join(ROOT, 'PrismataBaseline.sketchplugin/Contents/Sketch/b
 const SEED = path.join(ROOT, 'record/seed.json');
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 
-// The builder is build.js and the record is seed.json. The component model
+// The builder is build.js and the record is seed.json (with the icons it names). The component model
 // (record/components/) is core's reading of the documents, checked against them by
 // tools/check-model.mjs; it draws nothing, so it is not part of the record (R-64).
 export function builderHash() {
   return sha(BUILDER);
 }
 
+// IC-1 (19 December 2026): the icons the builder draws are record/icons.json, named by the seed's
+// icon.set, so they are part of the record's hash.
 export function recordHash() {
-  return sha(SEED);
+  const set = (JSON.parse(fs.readFileSync(SEED, 'utf8')).icon || {}).set;
+  if (!set) return sha(SEED);
+  return crypto.createHash('sha256').update(sha(SEED) + sha(path.join(ROOT, 'record', path.basename(set)))).digest('hex');
 }
 const read = () => (fs.existsSync(STAMPS) ? JSON.parse(fs.readFileSync(STAMPS, 'utf8')) : {});
 

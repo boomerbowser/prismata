@@ -660,7 +660,7 @@
         {
          "name": "Empty glyph",
          "kind": "symbol",
-         "drawnAs": "square",
+         "drawnAs": "folder",
          "when": [
           "empty"
          ]

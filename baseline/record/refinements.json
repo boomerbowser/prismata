@@ -5682,6 +5682,24 @@
     "why": "At 1.5x a glyph's frame is 16 to 24pt across, and a 44pt control keeps 16pt above and below only up to 12pt. Measured to its box, every glyph in a 44pt control holds the floor, so rows stay even, targets stay 44 and every glyph stays 1.5x. Outside a control a field's well grows to hold its glyph: 50 is the smallest even size that keeps 16pt above and below the 1.5x magnifier (16pt box) and calendar (18pt box); the builder measures it from the glyph's drawing."
    }
   }
+ },
+ {
+  "id": "IC-1",
+  "date": "2026-12-19",
+  "scope": "record",
+  "status": "ruled (questions/2026-12-18-icons-questions.md, all A; plan/2026-12-19-icons-plan.md, 1A 2A): Prismata draws its own 117 icons on one construction, from record/icons.json",
+  "meridian": "All recommended; then 1A 2A",
+  "question": "IC-1.1 to IC-1.10 (the icon set) and IC-2.1 to IC-2.2 (five icons keep R-65 size; the plan)",
+  "set": {
+   "icon": {
+    "value": {
+     "set": "record/icons.json",
+     "grid": 24
+    },
+    "core": "R-65: the builder drew bars and ovals and scaled each glyph by icon.scale about its box",
+    "why": "Each icon is drawn from record/icons.json into the box its caller gives, with a 2pt stroke at every size and its 16pt drawing at 16pt and under. The drawings carry the 1.5x of R-65, so the builder no longer scales them; icon.scale stays as R-67 measures a glyph inside a control to its box divided by it. Eye, eye-off, copy, calendar and search keep R-65 extent (IC-2.1 A)."
+   }
+  }
  }
  ]
 }

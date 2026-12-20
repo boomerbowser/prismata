@@ -1698,14 +1698,22 @@ const FIELDS = {
   cascader: { label: 'Region', value: 'Portugal / Lisbon', ph: 'Choose…', trail: 'chevron' },
 };
 const OPENS = Array.of('open', 'triggered', 'filtering', 'empty');
+// A field's well: 44, or taller where its glyphs need it (R-67: to icon.field); FG is the 18pt glyph box of fieldCell. A
+// layout that stacks a field measures it with TFHOF, so the layout grows with the well (R-66).
+function FWH(g, id) {
+  const S = FIELDS[id], E = SPF().edge, FG = 18;
+  const fgl = Array.of(); if (S.lead) fgl.push(Array.of(GLYPH[S.lead], S.lead === 'search' ? 16 : FG)); if (S.trail === 'chevron' || S.trail === 'calendar' || S.trail === 'close') fgl.push(Array.of(GLYPH[S.trail], FG)); if (S.trail === 'eye') fgl.push(Array.of(GLYPH.eye, FG), Array.of(GLYPH.eyeOff, FG)); if (S.trail === 'stepper') fgl.push(Array.of(GLYPH.minus, FG), Array.of(GLYPH.plus, FG));
+  const need = fgl.reduce((a, q) => IHOLD(g, q[0], q[1], a, E), IG().field.minH);
+  return S.h ? S.h - 12 : need > IG().field.minH ? Math.max(SEED.icon.field || need, need) : need;
+}
+function TFHOF(g, id) { return 22 + FWH(g, id) + 2 * RIM(id); }
 function fieldCell(g, id, st, fam, p, m, x, y) {
   // R-46: the well sits 16pt inside its shell (fields grow from 56 to 76pt), text starts 24pt in, glyphs 16pt from the edge, neighbours 16pt apart.
   // R-50: in the Text fields and Selects groups the well sits 12pt inside (68pt); the date-time picker (Pickers) keeps 16.
   const S = FIELDS[id], K = SEED.control, TY = TYm(m), sig = sigFor(fam, st), F0 = SPF(), N = RIM(id), E = F0.edge, GP = F0.gap, FG = 18; // 10A: an 18pt glyph keeps 16 from its 44pt well's edges
   // a tags field grows so its well keeps 16pt either side of its trailing glyph when the tags fill it (at-limit; it was 26pt wide, the chevron off it)
   const tagsW = S.tags ? (/^(idle|at-rest|empty|default|disabled|focus|focus-visible)$/.test(st) ? Array.of() : S.tags.concat(st === 'at-limit' ? Array.of('Print') : Array.of())).reduce((a, t) => a + (t === 'Print' && st === 'at-limit' ? 2 * E + 35 : 2 * E + t.length * 7) + GP, 0) : 0, w = S.tags ? Math.max(300, 2 * N + tagsW + 2 * E + IBOX(FG)) : 264;
-  const fgl = Array.of(); if (S.lead) fgl.push(Array.of(GLYPH[S.lead], S.lead === 'search' ? 16 : FG)); if (S.trail === 'chevron' || S.trail === 'calendar' || S.trail === 'close') fgl.push(Array.of(GLYPH[S.trail], FG)); if (S.trail === 'eye') fgl.push(Array.of(GLYPH.eye, FG), Array.of(GLYPH.eyeOff, FG)); if (S.trail === 'stepper') fgl.push(Array.of(GLYPH.minus, FG), Array.of(GLYPH.plus, FG));
-  const need = fgl.reduce((a, q) => IHOLD(g, q[0], q[1], a, E), IG().field.minH), wh = S.h ? S.h - 12 : need > IG().field.minH ? Math.max(SEED.icon.field || need, need) : need, h = wh + 2 * N, /* R-67: a field's well grows to hold its glyph, to icon.field */ wr = S.pill ? wh / 2 : SEED.shape.wellRadius, r = S.pill ? h / 2 : wr + N;
+  const wh = FWH(g, id), h = wh + 2 * N, /* R-67: a field's well grows to hold its glyph, to icon.field */ wr = S.pill ? wh / 2 : SEED.shape.wellRadius, r = S.pill ? h / 2 : wr + N;
   text(g, S.label, TY + 'caption', new Rectangle(x, y, w, 18), { name: 'Field label', color: col(p, m, 'text').sketch, weight: 600 });
   const Y = y + 22, P = inShell(g, p, m, fam, x, Y, w, h, r), dy = P.dy;
   const empty = /^(idle|at-rest|empty|default|disabled|focus|focus-visible)$/.test(st) && !(id === 'mentions' && st === 'empty');
@@ -2281,24 +2289,47 @@ GLYPH.info = (g, x, y, s, ink) => { bar(g, 'Glyph / info stem', x + s * 0.45, y 
 GLYPH.chevronLeft = (g, x, y, s, ink) => { const h = new Group({ name: 'Glyph / chevron left', parent: g }); GLYPH.chevron(h, x, y, s, ink); h.adjustToFit(); h.transform.rotation = 90; };
 const SIG_GLYPH = { success: 'check', attention: 'alert', danger: 'close', info: 'info' };
 function sigGlyph(sig) { const k = SIG_GLYPH[sig]; return GLYPH[k]; }
-// R-65 (Meridian, 18 December 2026): icons are drawn 1.5x the size they were, for readability.
-// Every glyph is drawn at SEED.icon.scale about the centre of the box its caller gives, so the
-// layout around it stands; its strokes stay 2pt. A glyph drawn by another glyph (a chevron inside
-// a chevron right) is scaled once. A control's own mark is not an icon and keeps its box:
-// GLYPH_MARK draws a checkbox's check at its old size.
+// IC-1 (Meridian, 19 December 2026: "All recommended", then "1A 2A"): Prismata draws its own icons, from the record's
+// icons.json (SEED.icon.set), into the box its caller gives (x, y, s): the 24-unit drawing scaled to s, its stroke 2pt at
+// every size, its 16pt drawing at 16pt and under. The drawings carry R-65's 1.5x, so nothing here scales them; five keep
+// R-65's extent and pass their box (IC-2.1 A). Each icon is a group 'Icon / <id>' holding a hidden 'Icon box' (its box,
+// which the spacing check reads) and its strokes and dots, named 'Glyph / <id>'. A control's own mark is not an icon:
+// GLYPH_MARK keeps the drawn marks (a checkbox's check).
 const GLYPH_MARK = Object.assign({}, GLYPH);
-(function scaleIcons() {
-  let depth = 0;
-  Object.keys(GLYPH).forEach((k) => {
-    const f = GLYPH[k];
-    GLYPH[k] = (g, x, y, s, ink) => {
-      if (depth) return f(g, x, y, s, ink);
-      const K = (SEED.icon && SEED.icon.scale) || 1, S = s * K, d = (S - s) / 2;
-      depth++;
-      try { return f(g, x - d, y - d, S, ink); } finally { depth--; }
-    };
-  });
-})();
+let ICONSET = null; const ICON_BY_ID = {}, ICON_FN = {};
+const IC_OB = String.fromCharCode(91), RE_CC = new RegExp('currentColor', 'g');
+function iconOf(id) {
+  if (!ICON_BY_ID.__ready) { ICONSET.icons.forEach((i) => { ICON_BY_ID[i.id] = i; }); ICON_BY_ID.__ready = true; }
+  const ic = ICON_BY_ID[id]; if (!ic) throw new Error('no icon ' + id + ' in ' + SEED.icon.set); return ic;
+}
+// The importer clips to the SVG's viewport and makes a clipping graphic frame: the viewport is padded by a quarter on
+// each side, the group is made plain, and a pin (#FF00FF at 1%) marks the 24-unit box; the pin becomes the hidden box.
+function iconSvg(inner, s) {
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="' + (s * 1.5) + '" height="' + (s * 1.5) + '" viewBox="-6 -6 36 36" fill="none" stroke="#000000" stroke-width="' + (48 / s) + '" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="0" width="24" height="24" fill="#FF00FF" fill-opacity="0.01" stroke="none"/>' + inner.replace(RE_CC, '#000000') + '</svg>';
+}
+function iconLeaves(g, out) { (g.layers || Array.of()).forEach((l) => { if (l.type === 'Group') iconLeaves(l, out); else out.push(l); }); return out; }
+function drawIcon(g, id, x, y, s, ink) {
+  const ic = iconOf(id), inner = s <= 16 && ic.s ? ic.s : ic.d;
+  const G = sketch.createLayerFromData(iconSvg(inner, s), 'svg'); G.name = 'Icon / ' + id; G.parent = g;
+  if (G.sketchObject.setGroupBehavior) G.sketchObject.setGroupBehavior(0);
+  const leaves = iconLeaves(G, Array.of()), pin = leaves.filter((l) => l.style && l.style.fills && l.style.fills.length && String(l.style.fills[0].color).toUpperCase().indexOf('#FF00FF') === 0)[0];
+  if (!pin) throw new Error('icon ' + id + ': the importer lost its box');
+  // the importer sometimes nests the drawing in a group of its own: every part comes up to the icon's group
+  leaves.forEach((l) => { if (l.parent.id !== G.id) { const f = l.frame.changeBasis({ from: l.parent, to: G }); l.parent = G; l.frame = f; } });
+  G.layers.filter((l) => l.type === 'Group').forEach((l) => l.remove());
+  const pf = pin.frame.changeBasis({ from: G, to: G.parent });
+  G.frame = new Rectangle(G.frame.x + x - pf.x, G.frame.y + y - pf.y, G.frame.width, G.frame.height);
+  pin.name = 'Icon box'; pin.style.fills = Array.of(); pin.style.borders = Array.of(); pin.hidden = true;
+  leaves.forEach((l) => { if (l === pin || !l.style) return; l.name = 'Glyph / ' + id; (l.layers || Array.of()).forEach((q) => { q.name = 'Glyph / ' + id; }); // a compound shape's paths too
+    l.style.borders = (l.style.borders || Array.of()).filter((b) => b.enabled !== false).map(() => ({ color: ink.sketch, thickness: 2, position: 'Center', fillType: 'Color' }));
+    l.style.fills = (l.style.fills || Array.of()).filter((f) => f.enabled !== false).map(() => solid(ink.sketch));
+    l.style.borderOptions = { lineEnd: 'Round', lineJoin: 'Round' }; });
+  G.adjustToFit(); return G;
+}
+// One function per icon, so a caller can pass it where a glyph function goes (GINK reads each once).
+function ICONFN(id) { return ICON_FN[id] || (ICON_FN[id] = (g, x, y, s, ink) => drawIcon(g, id, x, y, s, ink)); }
+const GLYPH_ID = { plus: 'plus', close: 'close', chevron: 'chevron', check: 'check', copy: 'copy', alert: 'alert', minus: 'minus', search: 'search', eye: 'eye', eyeOff: 'eye-off', calendar: 'calendar', upload: 'upload', chevronRight: 'chevron-right', bars: 'bars', square: 'square', ring: 'ring', info: 'info', chevronLeft: 'chevron-left' };
+Object.keys(GLYPH).forEach((k) => { if (!GLYPH_ID[k]) throw new Error('GLYPH.' + k + ' has no icon'); GLYPH[k] = ICONFN(GLYPH_ID[k]); });
 // Meridian's answer on #47 (18 December 2026): "Keep 1.5x and grow the layouts so the floors hold".
 // A layout measures a glyph by the box it is now drawn in (its box x icon.scale) and makes room:
 // IPAD is how far a scaled glyph reaches past its old box on each side; an icon-only control whose
@@ -2319,7 +2350,7 @@ function GINK(g, fn, s) {
   const memo = GINK_MEMO.get(fn) || GINK_MEMO.set(fn, {}).get(fn); if (memo[s]) return memo[s];
   const t = new Group({ name: 'Probe', parent: g.parent || g }); fn(t, 0, 0, s, { sketch: '#000000FF' });
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-  const walk = (L, ox, oy) => L.forEach((l) => { const f = l.frame; if (l.layers && l.layers.length) walk(l.layers, ox + f.x, oy + f.y); else { x0 = Math.min(x0, ox + f.x); y0 = Math.min(y0, oy + f.y); x1 = Math.max(x1, ox + f.x + f.width); y1 = Math.max(y1, oy + f.y + f.height); } });
+  const walk = (L, ox, oy) => L.forEach((l) => { const f = l.frame; if (l.hidden) return; if (l.layers && l.layers.length) walk(l.layers, ox + f.x, oy + f.y); else { x0 = Math.min(x0, ox + f.x); y0 = Math.min(y0, oy + f.y); x1 = Math.max(x1, ox + f.x + f.width); y1 = Math.max(y1, oy + f.y + f.height); } });
   walk(t.layers, 0, 0); t.remove(); return (memo[s] = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
 }
 function IHOLD(g, fn, s, base, floor) { const k = GINK(g, fn, s), half = Math.max(s / 2 - k.y, k.y + k.h - s / 2); /* above and below: a holder's ends are laid out by its lead and trail */ return Math.max(base, Math.ceil((2 * half + 2 * floor) / 2) * 2); }
@@ -2390,17 +2421,17 @@ function anchorText(g, p, m, s, x, y, o) {
 function anchorCell(g, id, st, fam, p, m, x, y) {
   const w = anchorText(g, p, m, 'Release notes', x, y + 10, { thick: fam === 'convex' ? 2 : 1 });
   if (fam === 'focus') focusRing(g, p, m, x - 4, y + 6, w + 8, 34, 8);
-  if (st === 'external') lbl(g, '↗', m, x + w + 4, y + 10, 20, { name: 'Glyph / external', color: col(p, m, 'primary').sketch, weight: 600 });
+  if (st === 'external') drawIcon(g, 'external', x + w + 4, y + 12, 16, col(p, m, 'primary')); // IC-1: the arrow was a text glyph
   if (st === 'visited') cpt(g, 'Core styles no visited colour', m, x, y + 44, 280, { name: 'Note', color: col(p, m, 'muted').sketch });
 }
 function navLinkCell(g, id, st, fam, p, m, x, y) {
-  navEntry(g, p, m, fam, x, y, G3().layout.entryWidth, 'Projects', { icon: GLYPH.square, tint: tint3(id, st, fam) });
+  navEntry(g, p, m, fam, x, y, G3().layout.entryWidth, 'Projects', { icon: ICONFN('folder'), tint: tint3(id, st, fam) });
 }
-const RAIL = Array.of(Array.of('Overview', 'ring'), Array.of('Projects', 'square'), Array.of('Reports', 'copy'), Array.of('Settings', 'bars'));
+const RAIL = Array.of(Array.of('Overview', 'dashboard'), Array.of('Projects', 'folder'), Array.of('Reports', 'chart-bar'), Array.of('Settings', 'settings')); // IC-1.1: the icons the labels name
 function navRailCell(g, id, st, fam, p, m, x, y) {
   const N = SPF().nest, wide = st === 'expanded', stacked = st === 'narrow', ew = wide ? 180 : stacked ? 76 : G3().target, w = ew + 2 * N, rh = stacked ? 76 : 48, H = 2 * N + RAIL.length * rh - 4;
   frostPanel(g, p, m, x, y, w, H, 'Rail / Frost');
-  RAIL.forEach((e, i) => { const ik = e[1]; navEntry(g, p, m, i === 0 ? 'dipped' : 'rest', x + N, y + N + i * rh, ew, wide || stacked ? e[0] : null, { icon: GLYPH[ik], tint: i === 0, stacked, dot: wide }); });
+  RAIL.forEach((e, i) => { const ik = e[1]; navEntry(g, p, m, i === 0 ? 'dipped' : 'rest', x + N, y + N + i * rh, ew, wide || stacked ? e[0] : null, { icon: ICONFN(ik), tint: i === 0, stacked, dot: wide }); });
 }
 // A strip of destinations on one Resin plane: dock (Stone label backing), tabs, bottom
 // navigation (Haze label fills). The state's subject is the middle destination; one
@@ -2410,7 +2441,8 @@ function stripCell(g, id, st, fam, p, m, x, y) {
   const K = SEED.control, F = SPF(), dock = id === 'dock', bottom = id === 'bottom-navigation', sw = bottom ? 92 : 84, n = 3, pad = dock || bottom ? F.nest : 6, gb = bottom ? F.beside : 0;
   const H = dock ? G3().dockDestination + 2 * pad : bottom ? 70 + 2 * Math.ceil(IPAD(18)) + 2 * pad : G3().target + 8;
   const labels = dock ? Array.of('Home', 'Search', 'Library') : bottom ? Array.of('Home', 'Search', 'Profile') : Array.of('Day', 'Week', 'Month');
-  const icons = Array.of('square', 'search', 'ring'), W = sw * n + gb * (n - 1) + 2 * pad, tinted = tint3(id, st, fam), sel = tinted ? 1 : 0, ink = col(p, m, 'text');
+  const NAV_ICON = Array.of(Array.of('Home', 'home'), Array.of('Search', 'search'), Array.of('Profile', 'user'), Array.of('Library', 'library')), icons = labels.map((t) => (NAV_ICON.filter((e) => e[0] === t)[0] || Array.of(t, 'square'))[1]), // IC-1.1 (a list, not an object: tools/build-folder.sh reads document names from this file)
+    W = sw * n + gb * (n - 1) + 2 * pad, tinted = tint3(id, st, fam), sel = tinted ? 1 : 0, ink = col(p, m, 'text');
   ctl(g, p, m, 'neutral', 'default', x, y, null, { w: W, h: H, name: 'Part / plane', noPad: true });
   if (dock) hazePlate(g, p, m, 'Stone', x + pad, y + pad, W - 2 * pad, H - 2 * pad, 'Label backing / Stone', (H - 2 * pad) / 2);
   labels.forEach((t, i) => {
@@ -2423,7 +2455,7 @@ function stripCell(g, id, st, fam, p, m, x, y) {
     if (i === 1 && fam === 'focus') focusRing(g, p, m, sx + ins + 2, cy + 2, sw - 2 * ins - 4, ch - 4, r - 2);
     const c = on ? col(p, m, BP().markInk) : ink, dim = fam === 'quiet' && i === 1;
     const part = dim ? new Group({ name: 'Part / disabled destination', parent: g }) : g;
-    if (bottom) { GLYPH[ik](part, sx + (sw - 18) / 2, cy + F.edge + Math.ceil(IPAD(18)), 18, c); cpt(part, t, m, sx, cy + 40 + 2 * Math.ceil(IPAD(18)), sw, { name: 'Label', align: 'center', color: c.sketch, weight: on ? 800 : 600 }); }
+    if (bottom) { ICONFN(ik)(part, sx + (sw - 18) / 2, cy + F.edge + Math.ceil(IPAD(18)), 18, c); cpt(part, t, m, sx, cy + 40 + 2 * Math.ceil(IPAD(18)), sw, { name: 'Label', align: 'center', color: c.sketch, weight: on ? 800 : 600 }); }
     else lbl(part, t, m, sx, cy + (ch - 21) / 2, sw, { name: 'Label', align: 'center', color: c.sketch, weight: on ? 800 : K.labelWeight });
     if (dim) { part.adjustToFit(); part.style.opacity = K.states.disabled.opacity; }
   });
@@ -2506,7 +2538,7 @@ function treeCell(g, id, st, fam, p, m, x, y) {
     if (subj && fam === 'focus') focusRing(part, p, m, rx, ry, rw, rh, rh / 2);
     if (r[1]) new ShapePath({ name: 'Indent guide', parent: g, frame: new Rectangle(x + N + ind / 2, ry - gr / 2, 1, rh + gr), style: { fills: Array.of(solid(colourRef(p, m, 'edge'))), borders: [] } });
     let lead = 20;
-    if (r[2]) { if (open && st === 'expanded') dippedPatch(part, p, m, rx + 8, ry + 6, 24, 24, 12); const tw = open ? GLYPH.chevron : GLYPH.chevronRight; tw(part, rx + 10, ry + 8, 20, ink); lead = 10 + 20 + Sm.gap; }
+    if (r[2]) { if (open && st === 'expanded') dippedPatch(part, p, m, rx + 6, ry + 4, 28, 28, 14); /* R-66: 24 grew to 28 so the chevron icon keeps clear of its rim */ const tw = open ? GLYPH.chevron : GLYPH.chevronRight; tw(part, rx + 10, ry + 8, 20, ink); lead = 10 + 20 + Sm.gap; }
     if (subj && st === 'loading') lead += heldRing(part, p, m, rx + lead, ry + (rh - 16) / 2);
     lbl(part, r[0], m, rx + lead, ry + (rh - 21) / 2, rw - lead - Sm.textEdge, { name: 'Label', color: (sel ? col(p, m, BP().markInk) : ink).sketch, weight: sel ? 800 : 600 });
     part.adjustToFit();
@@ -2812,7 +2844,7 @@ function loadingOverlayCell(g, id, st, fam, p, m, x, y) {
   });
 }
 const OUTCOME = {
-  empty: Array.of('No projects yet', 'Create one to get started.', 'New project', 'square'), 'no-results': Array.of('No results', 'Try a different search.', 'Clear search', 'search'),
+  empty: Array.of('No projects yet', 'Create one to get started.', 'New project', 'folder'), 'no-results': Array.of('No results', 'Try a different search.', 'Clear search', 'search'),
   error: Array.of('Couldn’t load', 'Check your connection.', 'Try again'), unauthorised: Array.of('No access', 'Ask an owner for access.', 'Request access'),
   success: Array.of('Payment sent', 'A receipt is on its way.', 'Done'), warning: Array.of('Check your details', 'Some fields need a look.', 'Review'),
   info: Array.of('Update ready', 'Restart to finish.', 'Restart'), 'not-found': Array.of('Page not found', 'It may have moved.', 'Go home') };
@@ -2823,7 +2855,7 @@ function outcomeCell(g, id, st, fam, p, m, x, y) {
   frostPanel(g, p, m, x, y, w, h, 'Frame / Frost');
   readingFill(g, p, m, x + ins, y + ins, w - 2 * ins, hh);
   if (sig) symbolWell(g, p, m, sig, cx - 18, y + ins + F.edge, 36);
-  else { const gk = T[3], gl = GLYPH[gk]; gl(g, cx - 12, y + ins + F.edge + 6, 24, col(p, m, 'muted')); }
+  else { const gk = T[3], gl = ICONFN(gk); gl(g, cx - 12, y + ins + F.edge + 6, 24, col(p, m, 'muted')); }
   lbl(g, T[0], m, x + ins + F.textEdge, y + ins + 62, w - 2 * ins - 2 * F.textEdge, { name: 'Outcome title', align: 'center', color: col(p, m, 'text').sketch, weight: 700 });
   cpt(g, T[1], m, x + ins + F.textEdge, y + ins + 86, w - 2 * ins - 2 * F.textEdge, { name: 'Outcome body', align: 'center', color: col(p, m, 'muted').sketch });
   const b = ctl(g, p, m, 'neutral', 'default', x, y + ins + hh + F.beside, T[2], { name: 'Outcome action' }), bf = b.group.frame;
@@ -2888,14 +2920,14 @@ function b4Move(g, p, m, x, y, s) { return cpt(g, s || 'A movement: drawn settle
 
 // Layout. The app shell and app bar are Frost frames on the page's Plastic; the dock is the batch 3 dock;
 // every other part has no material and is drawn as the layout it makes.
-const SHELL_NAV = Array.of(Array.of('Home', 'ring'), Array.of('Files', 'copy'), Array.of('Team', 'bars'));
+const SHELL_NAV = Array.of(Array.of('Home', 'home'), Array.of('Files', 'folder'), Array.of('Team', 'users')); // IC-1.1
 function appShellCell(g, id, st, fam, p, m, x, y) {
   const F = SPF(), N = F.nest, narrow = st === 'narrow', wide = st === 'expanded', VW = narrow ? 300 : 384, VH = narrow ? 264 : 212, sw = wide ? 168 : 76, ew = sw - 2 * N;
   dashedBox(g, p, m, 'Viewport', x, y, VW, VH, SEED.shape.radius);
   let cx = x + 8;
   if (!narrow) {
     frostPanel(g, p, m, x + 8, y + 8, sw, VH - 16, 'Sidebar / Frost', SEED.shape.frostRadius);
-    SHELL_NAV.forEach((e, i) => { const ik = e[1]; navEntry(g, p, m, i === 0 ? 'dipped' : 'rest', x + 8 + N, y + 8 + N + i * 52, ew, wide ? e[0] : null, { icon: GLYPH[ik], tint: i === 0, dot: false }); });
+    SHELL_NAV.forEach((e, i) => { const ik = e[1]; navEntry(g, p, m, i === 0 ? 'dipped' : 'rest', x + 8 + N, y + 8 + N + i * 52, ew, wide ? e[0] : null, { icon: ICONFN(ik), tint: i === 0, dot: false }); });
     cx = x + 8 + sw + 8;
   }
   const bw = x + VW - 8 - cx;
@@ -2977,7 +3009,7 @@ function appBarCell(g, id, st, fam, p, m, x, y) {
   if (st === 'scrolled') { lbl(g, 'Revenue grew in every region', m, x + F.textEdge, y + H - 12, W - 48, { name: 'Content under', color: MU(p, m).sketch, weight: 600 }); }
   frostPanel(g, p, m, x, y, W, H, 'App bar / Frost', SEED.shape.frostRadius);
   tstyle(g, 'Reports', m, small ? 'label' : 'heading', x + F.textEdge, y + (H - (small ? 21 : 26)) / 2, 180, small ? 21 : 26, { name: 'App bar title', color: TX(p, m).sketch, weight: 700 });
-  GLYPH.ring(g, x + W - F.edge - 18 - IPAD(18), y + (H - 18) / 2, 18, MU(p, m));
+  ICONFN('user')(g, x + W - F.edge - 18 - IPAD(18), y + (H - 18) / 2, 18, MU(p, m)); // IC-1.1: the account, drawn as a ring before
   GLYPH.search(g, x + W - F.edge - IBOX(18) - F.gap - 18 - IPAD(18), y + (H - 18) / 2, 18, MU(p, m));
   if (st === 'scrolled') cpt(g, 'Content passes under the Frost', m, x, y + H + 24, 300, { name: 'Note', color: MU(p, m).sketch });
   if (small) cpt(g, '56 tall: the title steps down to the label size', m, x, y + H + 14, 340, { name: 'Note', color: MU(p, m).sketch });
@@ -3024,7 +3056,7 @@ function avatarDisc(g, p, m, x, y, d, kind, k) {
   const ring = Array.of({ color: colourRef(p, m, 'surface'), thickness: 2, position: 'Outside', fillType: 'Color' });
   if (kind === 'image') { const s = imageRect(g, p, m, 'Avatar', x, y, d, d, d / 2); s.style.borders = ring; if (k) s.style.fills = Array.of(solid(colourRef(p, m, 'chart-series-' + k))); return s; }
   new ShapePath({ name: 'Avatar', shapeType: ShapePath.ShapeType.Oval, parent: g, frame: new Rectangle(x, y, d, d), style: { fills: Array.of(solid(colourRef(p, m, 'surface-alt'))), borders: ring } });
-  if (kind === 'icon') GLYPH.ring(g, x + (d - 18) / 2, y + (d - 18) / 2, 18, MU(p, m));
+  if (kind === 'icon') ICONFN('user')(g, x + (d - 18) / 2, y + (d - 18) / 2, 18, MU(p, m)); // IC-1.1: an avatar's fallback
   if (kind === 'initials' || typeof kind === 'string' && kind.length <= 3 && kind !== 'icon') cpt(g, kind === 'initials' ? 'AS' : kind, m, x, y + (d - 18) / 2, d, { name: 'Initials', align: 'center', color: TX(p, m).sketch, weight: 800 });
 }
 function trendGlyph(g, p, m, dir, x, y, s, ink) {
@@ -3387,8 +3419,8 @@ function marqueeCell(g, id, st, fam, p, m, x, y) {
   names.forEach((t, i) => { const l = lbl(g, t, m, x + i * 64, y + 11.5, 56, { name: 'Item', color: TX(p, m).sketch, weight: 700 }); l.style.opacity = op[i]; });
   const bx = x + 5 * 64 + 8;
   const pc = ICTL(), po = (pc - 44) / 2;
-  if (fam === 'dipped') { const P = inShell(g, p, m, 'dipped', bx, y - po, pc, pc, pc / 2); bar(g, 'Glyph / pause a', bx + po + 17, y + 16 + P.dy, 3, 12, TX(p, m)); bar(g, 'Glyph / pause b', bx + po + 24, y + 16 + P.dy, 3, 12, TX(p, m)); }
-  else ctl(g, p, m, 'neutral', 'default', bx, y - po, null, { h: pc, w: pc, icon: GLYPH.chevronRight, iconSize: 18, name: 'Play' });
+  if (fam === 'dipped') { const P = inShell(g, p, m, 'dipped', bx, y - po, pc, pc, pc / 2); pauseGlyph(g, bx + po + 13, y + 13 + P.dy, 18, TX(p, m)); } // IC-1: the pause icon, about the old bars' centre
+  else ctl(g, p, m, 'neutral', 'default', bx, y - po, null, { h: pc, w: pc, icon: playGlyph, iconSize: 18, name: 'Play' }); // IC-1.1: play, where a chevron stood in
   cpt(g, st === 'playing' ? 'Playing: the pause control is held down' : 'Paused', m, x, y + 58, 300, { name: 'Note', color: MU(p, m).sketch });
 }
 function overlayBadgeCell(g, id, st, fam, p, m, x, y) {
@@ -3597,16 +3629,16 @@ function reducedCell(g, id, st, fam, p, m, x, y) {
   cpt(g, st === 'full' ? 'Frost and Haze' : st === 'reduced' ? 'Solid surfaces; tone and contour keep the hierarchy' : 'System colours; shape and spacing unchanged', m, x, y + hh + 2 * N + 10, 330, { name: 'Note', color: MU(p, m).sketch });
 }
 function resizableCell(g, id, st, fam, p, m, x, y) {
-  const F = SPF(), N = F.nest, W = 352, H = 136, hw = 16, lw = st === 'at-min' ? 96 : st === 'at-max' ? W - 2 * N - 2 * F.beside - hw - 96 : 140, ph = H - 2 * N;
+  const F = SPF(), N = F.nest, W = 352, H = 136, hw = 20 /* R-66: 16 grew to keep the grip icon 8 from its edge */, lw = st === 'at-min' ? 96 : st === 'at-max' ? W - 2 * N - 2 * F.beside - hw - 96 : 140, ph = H - 2 * N;
   resinPanel(g, p, m, x, y, W, H, 'Region / Resin', FR());
   hazePlate(g, p, m, 'Haze', x + N, y + N, lw, ph, 'Pane / Haze', IR());
   const hx = x + N + lw + F.beside, rx = hx + hw + F.beside;
   hazePlate(g, p, m, 'Haze', rx, y + N, x + W - N - rx, ph, 'Pane / Haze', IR());
   const part = new Group({ name: 'Handle', parent: g }), hy = y + (H - 44) / 2, P = inShell(part, p, m, fam === 'convex' || fam === 'dipped' ? fam : 'rest', hx, hy, hw, 44, 8);
   if (fam === 'focus') focusRing(part, p, m, hx, hy, hw, 44, 8);
-  bar(part, 'Grip a', hx + 5, hy + 14 + P.dy, 2, 16, MU(p, m)); bar(part, 'Grip b', hx + 9, hy + 14 + P.dy, 2, 16, MU(p, m));
+  drawIcon(part, 'grip', hx + 2, hy + 14 + P.dy, 16, MU(p, m)); // IC-1: the grip, centred in the 20pt handle
   dimPart(part, fam === 'quiet');
-  cpt(g, st === 'at-min' ? 'At its minimum: 96' : st === 'at-max' ? 'At its maximum' : 'The grip is 16 wide; its target reaches 44', m, x, y + H + 10, 330, { name: 'Note', color: MU(p, m).sketch });
+  cpt(g, st === 'at-min' ? 'At its minimum: 96' : st === 'at-max' ? 'At its maximum' : 'The grip is 20 wide; its target reaches 44', m, x, y + H + 10, 330, { name: 'Note', color: MU(p, m).sketch });
 }
 function watermarkCell(g, id, st, fam, p, m, x, y) {
   const N = SPF().nest, W = 300, hh = 96;
@@ -3667,7 +3699,7 @@ function pressableCell(g, id, st, fam, p, m, x, y) { const part = new Group({ na
 function dragHandleCell(g, id, st, fam, p, m, x, y) {
   const F = SPF(), N = F.nest, up = fam === 'lift', W = up ? 336 : 320, rw = 320 - 2 * N, rh = 56, pitch = rh + (up ? 32 : F.beside), H = 2 * N + rh + pitch;
   resinPanel(g, p, m, x, y, W, H, 'List / Resin', FR());
-  const grip = (gg, gx, gy) => { for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) new ShapePath({ name: 'Grip dot', shapeType: ShapePath.ShapeType.Oval, parent: gg, frame: new Rectangle(gx + c * 6, gy + r * 6, 3, 3), style: { fills: Array.of(solid(colourRef(p, m, 'muted'))), borders: [] } }); };
+  const grip = (gg, gx, gy) => drawIcon(gg, 'grip', gx + 4.5 - 10, gy + 7.5 - 10, 20, MU(p, m)); // IC-1: the grip icon about the old dots' centre
   Array.of('Draft the brief', 'Review the copy').forEach((t, i) => {
     const ry = y + N + i * pitch, lift = i === 0 && up;
     if (lift) dashedBox(g, p, m, 'Where it was', x + N, ry, rw, rh, IR());
@@ -3936,12 +3968,12 @@ const CHART_DRAW = { 'chart-surface': chartSurfaceCell, 'bar-chart': barCell, 'l
 // ---- batch 5: media. The stage keeps the content radius; the transport is a Resin pill over it with
 // Haze behind the time readouts; caption cues sit on Stone; the settings menu is Frost; gallery and
 // lightbox viewers sit on the overlay scrim.
-function playGlyph(g, x, y, s, ink) { return poly(g, 'Glyph / play', Array.of(Array.of(x + s * 0.18, y + s * 0.14), Array.of(x + s * 0.86, y + s * 0.5), Array.of(x + s * 0.18, y + s * 0.86)), { fills: Array.of(solid(ink.sketch)), borders: [] }); }
-function pauseGlyph(g, x, y, s, ink) { const G = new Group({ name: 'Glyph / pause', parent: g }); bar(G, 'Bar', x + s * 0.2, y + s * 0.12, s * 0.2, s * 0.76, ink); bar(G, 'Bar', x + s * 0.6, y + s * 0.12, s * 0.2, s * 0.76, ink); G.adjustToFit(); return G; }
-function replayGlyph(g, p, m, x, y, s, ink) { const G = new Group({ name: 'Glyph / replay', parent: g }); ovalS(G, 'Arc', x + 2, y + 2, s - 4, s - 4, { fills: [], borders: Array.of({ color: ink.sketch, thickness: 2, position: 'Center', fillType: 'Color' }) }); poly(G, 'Head', Array.of(Array.of(x + s * 0.5, y - 1), Array.of(x + s * 0.72, y + 3), Array.of(x + s * 0.5, y + 7)), { fills: Array.of(solid(ink.sketch)), borders: [] }); G.adjustToFit(); return G; }
+function playGlyph(g, x, y, s, ink) { return drawIcon(g, 'play', x, y, s, ink); } // IC-1.1
+function pauseGlyph(g, x, y, s, ink) { return drawIcon(g, 'pause', x, y, s, ink); } // IC-1.1
+function replayGlyph(g, p, m, x, y, s, ink) { return drawIcon(g, 'refresh', x + 2, y + 2, s - 4, ink); } // IC-1.1: the replay arc was drawn 2pt inside its box
 // The transport: a Resin pill around 44 controls, 16 in (10A grows core's 58 to 76, as fields grew
 // under R-46), a scrub track, the time on a compact Haze pill; neighbours 16 apart.
-function settingsGlyph(g, x, y, s, ink) { const G = new Group({ name: 'Glyph / settings', parent: g }); Array.of(0.2, 0.5, 0.8).forEach((k, i) => { bar(G, 'Line', x + s * 0.08, y + s * k - 1, s * 0.84, 2, ink); ovalS(G, 'Knob', x + s * (i === 1 ? 0.62 : 0.3) - 3, y + s * k - 3, 6, 6, { fills: Array.of(solid(ink.sketch)), borders: [] }); }); G.adjustToFit(); return G; }
+function settingsGlyph(g, x, y, s, ink) { return drawIcon(g, 'settings', x, y, s, ink); } // IC-1.1
 function transport(g, p, m, fam, st, x, y, w, o) {
   o = o || {}; const F = SPF(), N = F.nest, C = 44, H = C + 2 * N + 4, ink = TX(p, m), tw = 88, /* 2 more each side: a pressed control drops 2 */ ex = o.extra || Array.of();
   resinPanel(g, p, m, x, y, w, H, 'Transport / Resin', H / 2);
@@ -3997,9 +4029,8 @@ const MEDIA_DRAW = { 'video-player': videoCell, 'audio-player': audioCell, 'medi
 // shows, R-9/R-10); option fills are Haze pills that dip when chosen (9A, R-31 tint); wells dip.
 const FILTER_OPTS = Array.of(Array.of('S', 'M', 'L'), Array.of('Navy', 'Sand')), RECENT_N = Array.of('Overshirt', 'Tote bag', 'Cap'), RECENT_P = Array.of('€38.40', '€44.00', '€19.00');
 function starPts(cx, cy, R) { const o = Array.of(); for (let i = 0; i < 10; i++) { const a = (i * 36 - 90) * Math.PI / 180, r = i % 2 ? R * 0.45 : R; o.push(Array.of(cx + r * Math.cos(a), cy + r * Math.sin(a))); } return o; }
-function stars(g, p, m, x, y, s, v) { for (let i = 0; i < 5; i++) { const on = i < Math.round(v); poly(g, on ? 'Star / on' : 'Star / off', starPts(x + i * (s + 4) + s / 2, y + s / 2, s / 2), on ? fillS(p, m, 'primary') : fillS(p, m, 'edge')); } return 5 * s + 16; }
-function heart(g, p, m, x, y, s, ink, on) { const k = s / 20, pts = Array.of(); for (let i = 0; i <= 24; i++) { const t = i / 24 * 2 * Math.PI, hx = 16 * Math.pow(Math.sin(t), 3), hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)); pts.push(Array.of(x + s / 2 + hx * k * 0.58, y + s / 2 - 1 + hy * k * 0.58)); }
-  return poly(g, 'Glyph / heart', pts, on ? { fills: Array.of(solid(ink.sketch)), borders: [] } : { fills: [], borders: Array.of({ color: ink.sketch, thickness: 2, position: 'Center', fillType: 'Color' }) }); }
+function stars(g, p, m, x, y, s, v) { const S = new Group({ name: 'Icon set / rating', parent: g }); for (let i = 0; i < 5; i++) drawIcon(S, 'star-filled', x + i * (s + 4), y, s, col(p, m, i < Math.round(v) ? 'primary' : 'edge')); S.adjustToFit(); return 5 * s + 16; } // IC-1: a shown rating (a rating control's stars are its marks and keep their drawing)
+function heart(g, p, m, x, y, s, ink, on) { const S = s * 1.16; return drawIcon(g, on ? 'heart-filled' : 'heart', x + (s - S) / 2, y + (s - S) / 2, S, ink); } // IC-1.1: grows in place
 function strike(g, p, m, x, y, w) { return rect(g, 'Strike', x, y, w, 1.5, fillS(p, m, 'muted')); }
 // A Haze option pill or card that takes the family: dipped (with the R-31 tint), convex, focus, quiet.
 function option(g, p, m, id, st, fam, x, y, w, h, r, on) {
@@ -4313,13 +4344,13 @@ function settingsBlockCell(g, id, st, fam, p, m, x, y) {
 }
 // R-10: core puts the auth card's Haze on the Plastic; it is framed in Resin here (Claude's call).
 function authCell(g, id, st, fam, p, m, x, y) {
-  const F = SPF(), N = F.nest, W = 360, iw = W - 2 * N - 2 * F.textEdge, hh = F.textLine + 26 + F.beside + 2 * TFH() + F.beside + (st === 'error' ? 26 : 0) + F.beside + 44 + F.textLine;
+  const F = SPF(), N = F.nest, W = 360, iw = W - 2 * N - 2 * F.textEdge, PWH = TFHOF(g, 'password-input'), hh = F.textLine + 26 + F.beside + TFH() + PWH + F.beside + (st === 'error' ? 26 : 0) + F.beside + 44 + F.textLine; // R-66: the password field's well grows to its eye
   resinPanel(g, p, m, x, y, W, hh + 2 * N, 'Card frame / Resin', FR());
   const part = new Group({ name: 'Part', parent: g }); hazePlate(part, p, m, 'Haze', x + N, y + N, W - 2 * N, hh, 'Card / Haze', IR());
   const ix = x + N + F.textEdge; let cy = y + N + F.textLine;
   tstyle(part, 'Sign in', m, 'title', ix, cy, iw, 26, { name: 'Card title', color: TX(p, m).sketch, weight: 800 }); cy += 26 + F.beside;
   sub(part, 'text-input', st === 'error' ? 'invalid' : 'filled', p, m, ix, cy); cy += TFH() + F.beside + (st === 'error' ? 26 : 0);
-  sub(part, 'password-input', 'filled', p, m, ix, cy); cy += TFH() + F.beside;
+  sub(part, 'password-input', 'filled', p, m, ix, cy); cy += PWH + F.beside;
   ctl(part, p, m, 'primary', st === 'submitting' ? 'loading' : 'default', ix, cy, st === 'submitting' ? 'Signing in' : 'Sign in', { h: 44, w: 264, name: 'Submit' });
   dimPart(part, fam === 'quiet');
   if (st === 'locked') cpt(g, 'Locked for 15 minutes after five tries', m, x, y + hh + 2 * N + 12, 340, { name: 'Note', color: MU(p, m).sketch });
@@ -5543,6 +5574,7 @@ function onRun(context) {
     const OUT = DOC ? ROOT + '/' + BASELINE_FOLDER + '/' + DOC.file + '.sketch' : ROOT + (ONLY ? '/quick-build.sketch' : '/prismata-baseline.sketch');
     const LOGP = ROOT + '/build-log.json';
     SEED = JSON.parse(read(ROOT + '/record/seed.json'));
+    ICONSET = JSON.parse(read(ROOT + '/' + SEED.icon.set)); // IC-1: the icons
     if ((DOC && DOC.pages.indexOf('atmosphere') !== -1) || ONLY.split(',').indexOf('atmosphere') !== -1) ATMD = JSON.parse(read(ROOT + '/atmosphere-derived.json')); // R-54: the guide page's palettes
     LOG.core = SEED.core;
     framework('CoreText');

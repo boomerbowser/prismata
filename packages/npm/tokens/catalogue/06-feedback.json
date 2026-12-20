@@ -242,7 +242,7 @@
     {
       "id": "empty-state",
       "name": "Empty state",
-      "anatomy": "A Frost panel holding a raised Haze reading fill with a square glyph when empty, a search glyph when no results, a flat symbol well (a close glyph) when error or unauthorised, a title and a body; and an action button. Error and unauthorised mark the symbol well with the danger pair.",
+      "anatomy": "A Frost panel holding a raised Haze reading fill with a folder glyph when empty, a search glyph when no results, a flat symbol well (a close glyph) when error or unauthorised, a title and a body; and an action button. Error and unauthorised mark the symbol well with the danger pair.",
       "states": [
         "empty",
         "no-results",

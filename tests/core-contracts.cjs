@@ -1808,39 +1808,30 @@ check('the icon gallery addresses its files relative to the package', () => {
   assert.ok(!/['"`]\.\.\/assets\/icons\.svg/.test(script), 'icons.js addresses the sprite relative to the page');
 });
 
-/* Call 4A and R-65 (18 December 2026): the sprite draws the baseline's own glyphs
-   (build.js GLYPH) 1.5 times the size of their box, about its centre, with 2px strokes at every
-   size; each is one original in the manifest, and no sourced file of the same name competes. */
-check('the sprite draws the baseline\'s glyphs at R-65\'s size, 2px at every size', () => {
+/* IC-1 (Meridian, 19 December 2026): the sprite draws Prismata's own icons from the baseline's
+   record, baseline/record/icons.json, each path 2px at every size; each is one original in the
+   manifest, no sourced file of the same name competes, and the Lucide files that draw the same
+   thing under another name have left the set (IC-1.4). Lucide is drawn 24/22 about its centre,
+   2px at every size (IC-1.5). */
+check('the sprite draws the record\'s icons, 2px at every size, and Lucide follows', () => {
   const sprite = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/icons.svg'), 'utf8');
-  const want = {
-    'plus': 'M2.2 12L21.8 12M12 2.2L12 21.8',
-    'close': 'M5.07 5.07L18.93 18.93M5.07 18.93L18.93 5.07',
-    'chevron': 'M2.32 8.76L10.72 15.8M13.28 15.8L21.68 8.76',
-    'check': 'M2.05 12.05L8.27 18.27M10.1 17.69L20.38 5.43',
-    'copy': 'M9.24 -0.96h12a3 3 0 0 1 3 3v12.72a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12.72a3 3 0 0 1 3 -3zM2.76 6.24h12a3 3 0 0 1 3 3v12.72a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12.72a3 3 0 0 1 3 -3z',
-    'alert': 'M11.2 1.48L11.2 14.6M11.2 20.2L11.2 20.2',
-    'minus': 'M2.92 12L21.08 12',
-    'search': 'M-0.24 8.76a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM16.09 16.37L22.31 22.59',
-    'eye': 'M-2.4 12a14.4 7.2 0 1 0 28.8 0a14.4 7.2 0 1 0 -28.8 0z',
-    'eye-off': 'M-2.4 12a14.4 7.2 0 1 0 28.8 0a14.4 7.2 0 1 0 -28.8 0zM1.74 20.61L22.26 3.39',
-    'calendar': 'M2.76 1.92h18.48a3 3 0 0 1 3 3v15.6a3 3 0 0 1 -3 3h-18.48a3 3 0 0 1 -3 -3v-15.6a3 3 0 0 1 3 -3zM0.76 9.4L23.24 9.4',
-    'upload': 'M12 5.8L12 21.8M21.68 11.48L13.28 4.44M10.72 4.44L2.32 11.48',
-    'chevron-right': 'M8.48 21.96L15.52 13.56M15.52 11L8.48 2.6',
-    'chevron-left': 'M15.52 2.6L8.48 11M8.48 13.56L15.52 21.96',
-    'bars': 'M1.48 5.08L22.52 5.08M1.48 12.28L22.52 12.28M1.48 19.48L22.52 19.48',
-    'square': 'M5.2 1.2h13.6a4 4 0 0 1 4 4v13.6a4 4 0 0 1 -4 4h-13.6a4 4 0 0 1 -4 -4v-13.6a4 4 0 0 1 4 -4z',
-    'ring': 'M0.48 12a11.52 11.52 0 1 0 23.04 0a11.52 11.52 0 1 0 -23.04 0z',
-    'info': 'M11.2 10.12L11.2 21.8M11.2 2.92L11.2 2.92',
-  };
+  const set = require('../baseline/record/icons.json');
   const manifest = require('../packages/npm/assets/icons/manifest.json');
-  for (const [id, d] of Object.entries(want)) {
+  const drawn = (sym) => sym.replace(/ stroke-width="2" vector-effect="non-scaling-stroke"/g, '');
+  for (const i of set.icons) for (const [id, d] of [[i.id, i.d], ...(i.s ? [[i.id + '-16', i.s]] : [])]) {
     const sym = new RegExp(`<symbol id="${id}"[^>]*>(.*?)</symbol>`).exec(sprite);
     assert.ok(sym, `the sprite has no ${id}`);
-    assert.ok(sym[1].includes(`d="${d}"`), `${id} is not the baseline's glyph at 1.5x`);
-    assert.ok(/stroke-width="2"/.test(sym[1]) && /vector-effect="non-scaling-stroke"/.test(sym[1]), `${id}'s stroke scales with the icon`);
+    assert.equal(drawn(sym[1]), d, `${id} is not the record's drawing`);
+    for (const el of sym[1].match(/<(path|circle|rect)\b[^>]*>/g)) if (!/stroke="none"/.test(el)) assert.ok(/stroke-width="2"/.test(el) && /vector-effect="non-scaling-stroke"/.test(el), `${id}'s stroke scales with the icon`);
     assert.deepEqual(manifest.icons.filter((e) => e.id === id).map((e) => e.source), ['prismata'], `${id} is not one original in the manifest`);
     assert.ok(!fs.existsSync(path.join(__dirname, '../packages/npm/assets/icons', `${id}.svg`)), `a sourced ${id} file still competes with the sprite`);
+  }
+  for (const id of ['x', 'circle-check', 'circle-help', 'circle-question-mark', 'alert-triangle', 'external-link', 'arrow-up-down', 'trending-up', 'rotate-ccw', 'ellipsis', 'wifi-off', 'volume-x', 'minimize', 'shopping-cart', 'shopping-bag', 'credit-card', 'pencil', 'sliders', 'bar-chart', 'user-round'])
+    assert.ok(!fs.existsSync(path.join(__dirname, '../packages/npm/assets/icons', `${id}.svg`)), `Lucide's ${id} draws what one of ours draws and is still in the set`);
+  for (const e of manifest.icons.filter((x) => x.source === 'lucide').slice(0, 50)) {
+    const f = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/icons', `${e.id}.svg`), 'utf8');
+    assert.ok(/viewBox="1 1 22 22"/.test(f), `Lucide's ${e.id} is not drawn 24/22 about its centre`);
+    assert.ok(!/<(path|circle|rect|line|polyline|polygon|ellipse)\b(?![^>]*vector-effect="non-scaling-stroke")[^>]*>/.test(f.replace(/<[^>]*stroke="none"[^>]*>/g, '')), `Lucide's ${e.id} has a stroke that scales`);
   }
   const css = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
   assert.ok(/svg:has\(> use\[href\*="icons\.svg#"\]\) \{\s*overflow: visible;/.test(css), 'an icon svg clips a glyph that reaches past its box');

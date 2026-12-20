@@ -1,12 +1,13 @@
 {
-  "$description": "Prismata icon set. Every icon is a 24px view box with 1.8px strokes, round caps and joins, and currentColor, so it inherits tested foreground colours. Stroke width, caps and joins are supplied by the stylesheet and are deliberately absent from the files.",
+  "$description": "Prismata icon set. Every icon is drawn on a 24px grid with 2px strokes at every size (each path carries stroke-width=\"2\" and vector-effect=\"non-scaling-stroke\"), round caps and joins, and currentColor, so it inherits tested foreground colours. Prismata's own icons are sprite symbols drawn from the baseline's record (IC-1); Lucide's are files drawn 24/22 about their centre (view box 1 1 22 22) so they meet the same keylines.",
   "grid": {
     "viewBox": "0 0 24 24",
-    "strokeWidth": 1.8,
+    "strokeWidth": 2,
     "linecap": "round",
-    "linejoin": "round"
+    "linejoin": "round",
+    "lucideViewBox": "1 1 22 22"
   },
-  "total": 1030,
+  "total": 1065,
   "required": [
     "heading-2",
     "heading-3",
@@ -22,11 +23,11 @@
   ],
   "sources": {
     "prismata": {
-      "count": 27,
+      "count": 122,
       "license": "Original work"
     },
     "lucide": {
-      "count": 1003,
+      "count": 943,
       "license": "ISC",
       "notice": "packages/npm/licenses/lucide-LICENSE.txt"
     }
@@ -101,12 +102,6 @@
     {
       "id": "alert-circle",
       "name": "Alert Circle",
-      "source": "lucide",
-      "license": "ISC"
-    },
-    {
-      "id": "alert-triangle",
-      "name": "Alert Triangle",
       "source": "lucide",
       "license": "ISC"
     },
@@ -273,6 +268,12 @@
       "license": "ISC"
     },
     {
+      "id": "arrow-down",
+      "name": "Arrow Down",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "arrow-down-01",
       "name": "Arrow Down 01",
       "source": "lucide",
@@ -345,6 +346,12 @@
       "license": "ISC"
     },
     {
+      "id": "arrow-left",
+      "name": "Arrow Left",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "arrow-left-circle",
       "name": "Arrow Left Circle",
       "source": "lucide",
@@ -361,6 +368,12 @@
       "name": "Arrow Left To Line",
       "source": "lucide",
       "license": "ISC"
+    },
+    {
+      "id": "arrow-right",
+      "name": "Arrow Right",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "arrow-right-circle",
@@ -381,6 +394,12 @@
       "license": "ISC"
     },
     {
+      "id": "arrow-up",
+      "name": "Arrow Up",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "arrow-up-01",
       "name": "Arrow Up 01",
       "source": "lucide",
@@ -395,12 +414,6 @@
     {
       "id": "arrow-up-az",
       "name": "Arrow Up Az",
-      "source": "lucide",
-      "license": "ISC"
-    },
-    {
-      "id": "arrow-up-down",
-      "name": "Arrow Up Down",
       "source": "lucide",
       "license": "ISC"
     },
@@ -465,16 +478,36 @@
       "license": "ISC"
     },
     {
+      "id": "at",
+      "name": "At",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "atom",
       "name": "Atom",
       "source": "lucide",
       "license": "ISC"
     },
     {
+      "id": "attach",
+      "name": "Attach",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "attention",
       "name": "Attention",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "small": "attention-16"
+    },
+    {
+      "id": "attention-16",
+      "name": "Attention (16px)",
+      "source": "prismata",
+      "license": "original",
+      "drawnFor": 16
     },
     {
       "id": "audio-lines-off",
@@ -567,6 +600,12 @@
       "license": "ISC"
     },
     {
+      "id": "bag",
+      "name": "Bag",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "baggage-claim",
       "name": "Baggage Claim",
       "source": "lucide",
@@ -593,12 +632,6 @@
     {
       "id": "banknote-check",
       "name": "Banknote Check",
-      "source": "lucide",
-      "license": "ISC"
-    },
-    {
-      "id": "bar-chart",
-      "name": "Bar Chart",
       "source": "lucide",
       "license": "ISC"
     },
@@ -683,8 +716,8 @@
     {
       "id": "bell",
       "name": "Bell",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "bell-dot",
@@ -773,8 +806,8 @@
     {
       "id": "bold",
       "name": "Bold",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "bomb",
@@ -1020,7 +1053,15 @@
       "id": "calendar",
       "name": "Calendar",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "small": "calendar-16"
+    },
+    {
+      "id": "calendar-16",
+      "name": "Calendar (16px)",
+      "source": "prismata",
+      "license": "original",
+      "drawnFor": 16
     },
     {
       "id": "calendar-arrow-up",
@@ -1107,6 +1148,12 @@
       "license": "ISC"
     },
     {
+      "id": "captions",
+      "name": "Captions",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "captions-off",
       "name": "Captions Off",
       "source": "lucide",
@@ -1125,10 +1172,22 @@
       "license": "ISC"
     },
     {
+      "id": "card",
+      "name": "Card",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "card-sim",
       "name": "Card Sim",
       "source": "lucide",
       "license": "ISC"
+    },
+    {
+      "id": "cart",
+      "name": "Cart",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "carton",
@@ -1169,8 +1228,8 @@
     {
       "id": "chart-bar",
       "name": "Chart Bar",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "chart-bar-decreasing",
@@ -1209,6 +1268,12 @@
       "license": "ISC"
     },
     {
+      "id": "chart-line",
+      "name": "Chart Line",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "chart-network",
       "name": "Chart Network",
       "source": "lucide",
@@ -1229,8 +1294,8 @@
     {
       "id": "chart-pie",
       "name": "Chart Pie",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "chart-spline",
@@ -1249,6 +1314,12 @@
       "name": "Check Check",
       "source": "lucide",
       "license": "ISC"
+    },
+    {
+      "id": "check-circle",
+      "name": "Check Circle",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "check-line",
@@ -1331,8 +1402,8 @@
     {
       "id": "chevron-up",
       "name": "Chevron Up",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "chevron-up-square",
@@ -1347,6 +1418,12 @@
       "license": "ISC"
     },
     {
+      "id": "chevrons-left",
+      "name": "Chevrons Left",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "chevrons-left-right",
       "name": "Chevrons Left Right",
       "source": "lucide",
@@ -1355,8 +1432,8 @@
     {
       "id": "chevrons-right",
       "name": "Chevrons Right",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "chevrons-up",
@@ -1379,12 +1456,6 @@
     {
       "id": "circle",
       "name": "Circle",
-      "source": "lucide",
-      "license": "ISC"
-    },
-    {
-      "id": "circle-check",
-      "name": "Circle Check",
       "source": "lucide",
       "license": "ISC"
     },
@@ -1419,12 +1490,6 @@
       "license": "ISC"
     },
     {
-      "id": "circle-help",
-      "name": "Circle Help",
-      "source": "lucide",
-      "license": "ISC"
-    },
-    {
       "id": "circle-off",
       "name": "Circle Off",
       "source": "lucide",
@@ -1451,12 +1516,6 @@
     {
       "id": "circle-pound-sterling",
       "name": "Circle Pound Sterling",
-      "source": "lucide",
-      "license": "ISC"
-    },
-    {
-      "id": "circle-question-mark",
-      "name": "Circle Question Mark",
       "source": "lucide",
       "license": "ISC"
     },
@@ -1547,8 +1606,8 @@
     {
       "id": "clock",
       "name": "Clock",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "clock-10",
@@ -1589,6 +1648,12 @@
     {
       "id": "close",
       "name": "Close",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
+      "id": "close-circle",
+      "name": "Close Circle",
       "source": "prismata",
       "license": "original"
     },
@@ -1667,8 +1732,8 @@
     {
       "id": "code",
       "name": "Code",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "code-xml",
@@ -1681,6 +1746,12 @@
       "name": "Cog",
       "source": "lucide",
       "license": "ISC"
+    },
+    {
+      "id": "colour",
+      "name": "Colour",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "columns",
@@ -1727,8 +1798,8 @@
     {
       "id": "contrast",
       "name": "Contrast",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "conversation",
@@ -1746,7 +1817,15 @@
       "id": "copy",
       "name": "Copy",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "small": "copy-16"
+    },
+    {
+      "id": "copy-16",
+      "name": "Copy (16px)",
+      "source": "prismata",
+      "license": "original",
+      "drawnFor": 16
     },
     {
       "id": "copy-minus",
@@ -1797,12 +1876,6 @@
       "license": "ISC"
     },
     {
-      "id": "credit-card",
-      "name": "Credit Card",
-      "source": "lucide",
-      "license": "ISC"
-    },
-    {
       "id": "credit-card-minus",
       "name": "Credit Card Minus",
       "source": "lucide",
@@ -1833,30 +1906,6 @@
       "license": "ISC"
     },
     {
-      "id": "eye",
-      "name": "Eye",
-      "source": "prismata",
-      "license": "original"
-    },
-    {
-      "id": "eye-off",
-      "name": "Eye Off",
-      "source": "prismata",
-      "license": "original"
-    },
-    {
-      "id": "minus",
-      "name": "Minus",
-      "source": "prismata",
-      "license": "original"
-    },
-    {
-      "id": "prismata",
-      "name": "Prismata",
-      "source": "prismata",
-      "license": "original"
-    },
-    {
       "id": "cuboid",
       "name": "Cuboid",
       "source": "lucide",
@@ -1879,6 +1928,12 @@
       "name": "Dam",
       "source": "lucide",
       "license": "ISC"
+    },
+    {
+      "id": "dashboard",
+      "name": "Dashboard",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "database-arrow-down",
@@ -1980,7 +2035,15 @@
       "id": "document",
       "name": "Document",
       "source": "prismata",
-      "license": "original"
+      "license": "original",
+      "small": "document-16"
+    },
+    {
+      "id": "document-16",
+      "name": "Document (16px)",
+      "source": "prismata",
+      "license": "original",
+      "drawnFor": 16
     },
     {
       "id": "dollar-sign",
@@ -2015,8 +2078,8 @@
     {
       "id": "download",
       "name": "Download",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "drafting-compass",
@@ -2069,8 +2132,8 @@
     {
       "id": "edit",
       "name": "Edit",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "egg-fried",
@@ -2081,12 +2144,6 @@
     {
       "id": "eject",
       "name": "Eject",
-      "source": "lucide",
-      "license": "ISC"
-    },
-    {
-      "id": "ellipsis",
-      "name": "Ellipsis",
       "source": "lucide",
       "license": "ISC"
     },
@@ -2127,16 +2184,28 @@
       "license": "ISC"
     },
     {
-      "id": "external-link",
-      "name": "External Link",
-      "source": "lucide",
-      "license": "ISC"
+      "id": "external",
+      "name": "External",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
+      "id": "eye",
+      "name": "Eye",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "eye-closed",
       "name": "Eye Closed",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
+    },
+    {
+      "id": "eye-off",
+      "name": "Eye Off",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "face-angry",
@@ -2183,8 +2252,8 @@
     {
       "id": "file",
       "name": "File",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "file-audio",
@@ -2397,6 +2466,12 @@
       "license": "ISC"
     },
     {
+      "id": "filter",
+      "name": "Filter",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "filter-x",
       "name": "Filter X",
       "source": "lucide",
@@ -2479,6 +2554,12 @@
       "name": "Fold Vertical",
       "source": "lucide",
       "license": "ISC"
+    },
+    {
+      "id": "folder",
+      "name": "Folder",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "folder-archive",
@@ -2605,6 +2686,18 @@
       "name": "Fuel",
       "source": "lucide",
       "license": "ISC"
+    },
+    {
+      "id": "fullscreen",
+      "name": "Fullscreen",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
+      "id": "fullscreen-exit",
+      "name": "Fullscreen Exit",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "function-square",
@@ -2813,8 +2906,8 @@
     {
       "id": "grip",
       "name": "Grip",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "grip-horizontal",
@@ -2903,20 +2996,20 @@
     {
       "id": "heading-2",
       "name": "Heading 2",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "heading-3",
       "name": "Heading 3",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "heading-4",
       "name": "Heading 4",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "headphone-off",
@@ -2931,10 +3024,22 @@
       "license": "ISC"
     },
     {
+      "id": "heart",
+      "name": "Heart",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "heart-crack",
       "name": "Heart Crack",
       "source": "lucide",
       "license": "ISC"
+    },
+    {
+      "id": "heart-filled",
+      "name": "Heart Filled",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "heart-minus",
@@ -2961,6 +3066,12 @@
       "license": "ISC"
     },
     {
+      "id": "help",
+      "name": "Help",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "helping-hand",
       "name": "Helping Hand",
       "source": "lucide",
@@ -2975,8 +3086,8 @@
     {
       "id": "home",
       "name": "Home",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "hop-off",
@@ -3033,6 +3144,12 @@
       "license": "ISC"
     },
     {
+      "id": "image",
+      "name": "Image",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "image-down",
       "name": "Image Down",
       "source": "lucide",
@@ -3063,6 +3180,12 @@
       "license": "ISC"
     },
     {
+      "id": "inbox",
+      "name": "Inbox",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "indent",
       "name": "Indent",
       "source": "lucide",
@@ -3087,6 +3210,12 @@
       "license": "original"
     },
     {
+      "id": "info-circle",
+      "name": "Info Circle",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "inspect",
       "name": "Inspect",
       "source": "lucide",
@@ -3095,8 +3224,8 @@
     {
       "id": "italic",
       "name": "Italic",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "iteration-ccw",
@@ -3311,8 +3440,8 @@
     {
       "id": "link",
       "name": "Link",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "link-2-off",
@@ -3323,8 +3452,8 @@
     {
       "id": "list",
       "name": "List",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "list-check",
@@ -3371,8 +3500,8 @@
     {
       "id": "list-ordered",
       "name": "List Ordered",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "list-plus",
@@ -3429,6 +3558,12 @@
       "license": "ISC"
     },
     {
+      "id": "lock",
+      "name": "Lock",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "lock-keyhole",
       "name": "Lock Keyhole",
       "source": "lucide",
@@ -3461,8 +3596,8 @@
     {
       "id": "mail",
       "name": "Mail",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "mail-check",
@@ -3735,10 +3870,10 @@
       "license": "ISC"
     },
     {
-      "id": "minimize",
-      "name": "Minimize",
-      "source": "lucide",
-      "license": "ISC"
+      "id": "minus",
+      "name": "Minus",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "minus-circle",
@@ -3801,6 +3936,12 @@
       "license": "ISC"
     },
     {
+      "id": "moon",
+      "name": "Moon",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "moon-star",
       "name": "Moon Star",
       "source": "lucide",
@@ -3813,10 +3954,16 @@
       "license": "ISC"
     },
     {
+      "id": "more",
+      "name": "More",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "more-vertical",
       "name": "More Vertical",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "mosque",
@@ -3969,6 +4116,12 @@
       "license": "ISC"
     },
     {
+      "id": "offline",
+      "name": "Offline",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "omega",
       "name": "Omega",
       "source": "lucide",
@@ -3985,6 +4138,12 @@
       "name": "Outdent",
       "source": "lucide",
       "license": "ISC"
+    },
+    {
+      "id": "package",
+      "name": "Package",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "package-check",
@@ -4131,6 +4290,12 @@
       "license": "ISC"
     },
     {
+      "id": "pause",
+      "name": "Pause",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "pause-circle",
       "name": "Pause Circle",
       "source": "lucide",
@@ -4161,12 +4326,6 @@
       "license": "ISC"
     },
     {
-      "id": "pencil",
-      "name": "Pencil",
-      "source": "lucide",
-      "license": "ISC"
-    },
-    {
       "id": "pencil-line",
       "name": "Pencil Line",
       "source": "lucide",
@@ -4183,6 +4342,12 @@
       "name": "Pentagon",
       "source": "lucide",
       "license": "ISC"
+    },
+    {
+      "id": "percent",
+      "name": "Percent",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "percent-circle",
@@ -4239,6 +4404,12 @@
       "license": "ISC"
     },
     {
+      "id": "picture-in-picture",
+      "name": "Picture In Picture",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "pie-chart",
       "name": "Pie Chart",
       "source": "lucide",
@@ -4291,6 +4462,12 @@
       "name": "Plant Pot",
       "source": "lucide",
       "license": "ISC"
+    },
+    {
+      "id": "play",
+      "name": "Play",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "play-circle",
@@ -4377,6 +4554,12 @@
       "license": "ISC"
     },
     {
+      "id": "prismata",
+      "name": "Prismata",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "projector",
       "name": "Projector",
       "source": "lucide",
@@ -4397,8 +4580,8 @@
     {
       "id": "quote",
       "name": "Quote",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "rabbit",
@@ -4493,14 +4676,20 @@
     {
       "id": "redo",
       "name": "Redo",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "redo-dot",
       "name": "Redo Dot",
       "source": "lucide",
       "license": "ISC"
+    },
+    {
+      "id": "refresh",
+      "name": "Refresh",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "refresh-ccw-dot",
@@ -4577,12 +4766,6 @@
     {
       "id": "rotate-3-d",
       "name": "Rotate 3 D",
-      "source": "lucide",
-      "license": "ISC"
-    },
-    {
-      "id": "rotate-ccw",
-      "name": "Rotate Ccw",
       "source": "lucide",
       "license": "ISC"
     },
@@ -4803,10 +4986,22 @@
       "license": "ISC"
     },
     {
+      "id": "settings",
+      "name": "Settings",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "shapes",
       "name": "Shapes",
       "source": "lucide",
       "license": "ISC"
+    },
+    {
+      "id": "share",
+      "name": "Share",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "sheet",
@@ -4887,18 +5082,6 @@
       "license": "ISC"
     },
     {
-      "id": "shopping-bag",
-      "name": "Shopping Bag",
-      "source": "lucide",
-      "license": "ISC"
-    },
-    {
-      "id": "shopping-cart",
-      "name": "Shopping Cart",
-      "source": "lucide",
-      "license": "ISC"
-    },
-    {
       "id": "shopping-cart-plus",
       "name": "Shopping Cart Plus",
       "source": "lucide",
@@ -4973,8 +5156,14 @@
     {
       "id": "skip-back",
       "name": "Skip Back",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
+    },
+    {
+      "id": "skip-forward",
+      "name": "Skip Forward",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "skull",
@@ -4985,12 +5174,6 @@
     {
       "id": "slash-square",
       "name": "Slash Square",
-      "source": "lucide",
-      "license": "ISC"
-    },
-    {
-      "id": "sliders",
-      "name": "Sliders",
       "source": "lucide",
       "license": "ISC"
     },
@@ -5029,6 +5212,12 @@
       "name": "Solar Panel",
       "source": "lucide",
       "license": "ISC"
+    },
+    {
+      "id": "sort",
+      "name": "Sort",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "sort-desc",
@@ -5301,10 +5490,22 @@
       "license": "ISC"
     },
     {
+      "id": "star",
+      "name": "Star",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "star-check",
       "name": "Star Check",
       "source": "lucide",
       "license": "ISC"
+    },
+    {
+      "id": "star-filled",
+      "name": "Star Filled",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "star-minus",
@@ -5361,6 +5562,12 @@
       "license": "ISC"
     },
     {
+      "id": "stop",
+      "name": "Stop",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
       "id": "stop-circle",
       "name": "Stop Circle",
       "source": "lucide",
@@ -5375,14 +5582,14 @@
     {
       "id": "strikethrough",
       "name": "Strikethrough",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "subscript",
       "name": "Subscript",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "subtitles",
@@ -5393,8 +5600,8 @@
     {
       "id": "sun",
       "name": "Sun",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "sun-medium",
@@ -5471,8 +5678,8 @@
     {
       "id": "tag",
       "name": "Tag",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "tag-x",
@@ -5501,8 +5708,8 @@
     {
       "id": "terminal",
       "name": "Terminal",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "test-tube",
@@ -5691,6 +5898,20 @@
       "license": "ISC"
     },
     {
+      "id": "trash",
+      "name": "Trash",
+      "source": "prismata",
+      "license": "original",
+      "small": "trash-16"
+    },
+    {
+      "id": "trash-16",
+      "name": "Trash (16px)",
+      "source": "prismata",
+      "license": "original",
+      "drawnFor": 16
+    },
+    {
       "id": "trash-off",
       "name": "Trash Off",
       "source": "lucide",
@@ -5709,10 +5930,16 @@
       "license": "ISC"
     },
     {
-      "id": "trending-up",
-      "name": "Trending Up",
-      "source": "lucide",
-      "license": "ISC"
+      "id": "trend-down",
+      "name": "Trend Down",
+      "source": "prismata",
+      "license": "original"
+    },
+    {
+      "id": "trend-up",
+      "name": "Trend Up",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "triangle",
@@ -5735,8 +5962,8 @@
     {
       "id": "truck",
       "name": "Truck",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "tube-lotion",
@@ -5777,14 +6004,14 @@
     {
       "id": "underline",
       "name": "Underline",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "undo",
       "name": "Undo",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "undo-dot",
@@ -5807,14 +6034,14 @@
     {
       "id": "unlink",
       "name": "Unlink",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "unlock",
       "name": "Unlock",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "unplug",
@@ -5839,6 +6066,12 @@
       "name": "Usb C Port",
       "source": "lucide",
       "license": "ISC"
+    },
+    {
+      "id": "user",
+      "name": "User",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "user-check",
@@ -5867,12 +6100,6 @@
     {
       "id": "user-pen",
       "name": "User Pen",
-      "source": "lucide",
-      "license": "ISC"
-    },
-    {
-      "id": "user-round",
-      "name": "User Round",
       "source": "lucide",
       "license": "ISC"
     },
@@ -5921,8 +6148,8 @@
     {
       "id": "users",
       "name": "Users",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "utensils",
@@ -5999,14 +6226,14 @@
     {
       "id": "volume",
       "name": "Volume",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
     },
     {
-      "id": "volume-x",
-      "name": "Volume X",
-      "source": "lucide",
-      "license": "ISC"
+      "id": "volume-off",
+      "name": "Volume Off",
+      "source": "prismata",
+      "license": "original"
     },
     {
       "id": "wallet",
@@ -6099,12 +6326,6 @@
       "license": "ISC"
     },
     {
-      "id": "wifi-off",
-      "name": "Wifi Off",
-      "source": "lucide",
-      "license": "ISC"
-    },
-    {
       "id": "wifi-sync",
       "name": "Wifi Sync",
       "source": "lucide",
@@ -6143,12 +6364,6 @@
     {
       "id": "wrench",
       "name": "Wrench",
-      "source": "lucide",
-      "license": "ISC"
-    },
-    {
-      "id": "x",
-      "name": "X",
       "source": "lucide",
       "license": "ISC"
     },
@@ -6209,8 +6424,14 @@
     {
       "id": "zoom-in",
       "name": "Zoom In",
-      "source": "lucide",
-      "license": "ISC"
+      "source": "prismata",
+      "license": "original"
+    },
+    {
+      "id": "zoom-out",
+      "name": "Zoom Out",
+      "source": "prismata",
+      "license": "original"
     }
   ]
 }
