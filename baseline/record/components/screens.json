@@ -154,7 +154,8 @@
         "Label": true
        },
        "drawnAs": "Action",
-       "role": "action"
+       "role": "action",
+       "variant": "primary"
       },
       {
        "name": "Action 2",
