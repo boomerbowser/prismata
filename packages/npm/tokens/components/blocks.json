@@ -212,6 +212,7 @@
     {
      "name": "Resin action",
      "pattern": "button",
+     "variant": "primary",
      "with": {
       "Label": true
      },
@@ -666,6 +667,7 @@
      },
      "role": "action",
      "drawnAs": "Toolbar control",
+     "variant": "primary",
      "when": [
       "at-rest",
       "loading",
@@ -738,8 +740,9 @@
            ]
           },
           {
-           "name": "Row separator",
+           "name": "Row separator 1",
            "kind": "mark",
+           "drawnAs": "Row separator",
            "when": [
             "at-rest",
             "loading",
@@ -788,8 +791,9 @@
            ]
           },
           {
-           "name": "Row separator",
+           "name": "Row separator 2",
            "kind": "mark",
+           "drawnAs": "Row separator",
            "when": [
             "at-rest",
             "loading",
@@ -1057,7 +1061,8 @@
          "with": {
           "Label": true
          },
-         "role": "action"
+         "role": "action",
+         "variant": "primary"
         },
         {
          "name": "Symbol well",
@@ -1309,7 +1314,8 @@
        "with": {
         "Label": true
        },
-       "role": "action"
+       "role": "action",
+       "variant": "primary"
       }
      ]
     }
@@ -1390,7 +1396,7 @@
          "type": "title"
         },
         {
-         "name": "Email",
+         "name": "Field 1",
          "kind": "region",
          "component": "text-input",
          "parts": [
@@ -1452,7 +1458,7 @@
          ]
         },
         {
-         "name": "Password",
+         "name": "Field 2",
          "kind": "region",
          "component": "password-input",
          "parts": [
@@ -1504,7 +1510,8 @@
          "with": {
           "Label": true
          },
-         "role": "action"
+         "role": "action",
+         "variant": "primary"
         }
        ]
       }
@@ -1592,7 +1599,7 @@
          "type": "caption"
         },
         {
-         "name": "Name field",
+         "name": "Field 1",
          "kind": "region",
          "component": "text-input",
          "when": [
@@ -1645,6 +1652,19 @@
          "content": "Focused while editing: the field takes the focus ring"
         },
         {
+         "name": "Save",
+         "pattern": "button",
+         "with": {
+          "Label": true
+         },
+         "role": "action",
+         "variant": "primary",
+         "when": [
+          "editing",
+          "saving"
+         ]
+        },
+        {
          "name": "Edit",
          "pattern": "button",
          "with": {
@@ -1652,30 +1672,8 @@
          },
          "role": "action",
          "when": [
-          "at-rest"
-         ]
-        },
-        {
-         "name": "Cancel",
-         "pattern": "button",
-         "with": {
-          "Label": true
-         },
-         "role": "action",
-         "when": [
+          "at-rest",
           "editing"
-         ]
-        },
-        {
-         "name": "Save",
-         "pattern": "button",
-         "with": {
-          "Label": true
-         },
-         "role": "action",
-         "when": [
-          "editing",
-          "saving"
          ]
         }
        ]
@@ -2272,7 +2270,12 @@
      "family": "dipped"
     },
     "paused": {
-     "family": "quiet"
+     "family": "quiet",
+     "parts": {
+      "Stage": {
+       "family": "quiet"
+      }
+     }
     },
     "buffering": {
      "family": "held",
@@ -2837,9 +2840,10 @@
        "component": "price",
        "parts": [
         {
-         "name": "Price",
+         "name": "Price amount",
          "kind": "label",
-         "type": "label"
+         "type": "label",
+         "drawnAs": "Price"
         },
         {
          "name": "Was price",
@@ -2866,7 +2870,8 @@
      "with": {
       "Label": true
      },
-     "role": "action"
+     "role": "action",
+     "variant": "primary"
     }
    ],
    "states": {
@@ -2876,7 +2881,7 @@
     "unavailable": {
      "family": "quiet",
      "parts": {
-      "Add": {
+      "Detail": {
        "family": "quiet"
       }
      }
@@ -3044,7 +3049,8 @@
          "with": {
           "Label": true
          },
-         "role": "action"
+         "role": "action",
+         "variant": "primary"
         }
        ]
       }
@@ -3198,6 +3204,7 @@
         "Label": true
        },
        "role": "action",
+       "variant": "primary",
        "when": [
         "open",
         "updating"
@@ -3261,7 +3268,7 @@
      "level": "content",
      "parts": [
       {
-       "name": "Plan 1",
+       "name": "Starter card",
        "kind": "pad",
        "drawnAs": "Haze",
        "surface": "haze",
@@ -3288,7 +3295,7 @@
        ]
       },
       {
-       "name": "Plan 2",
+       "name": "Team card",
        "kind": "pad",
        "drawnAs": "Haze",
        "surface": "haze",
@@ -3299,7 +3306,7 @@
        ]
       },
       {
-       "name": "Plan 2 raised",
+       "name": "Team card raised",
        "kind": "pad",
        "drawnAs": "Haze raised",
        "surface": "haze",
@@ -3328,7 +3335,8 @@
         "Label": true
        },
        "role": "action",
-       "drawnAs": "Choose"
+       "drawnAs": "Choose",
+       "variant": "primary"
       }
      ]
     }
@@ -3340,7 +3348,7 @@
     "recommended": {
      "family": "signal",
      "parts": {
-      "Plan 2 raised": {
+      "Team card raised": {
        "signal": "info"
       }
      }
@@ -3451,8 +3459,9 @@
        ]
       },
       {
-       "name": "Connector",
-       "kind": "mark"
+       "name": "Connector 1",
+       "kind": "mark",
+       "drawnAs": "Connector"
       },
       {
        "name": "Step 2",
@@ -3517,8 +3526,9 @@
        ]
       },
       {
-       "name": "Connector",
-       "kind": "mark"
+       "name": "Connector 2",
+       "kind": "mark",
+       "drawnAs": "Connector"
       },
       {
        "name": "Step 3",
@@ -3570,7 +3580,8 @@
        "with": {
         "Label": true
        },
-       "role": "action"
+       "role": "action",
+       "variant": "primary"
       }
      ]
     }
@@ -3585,7 +3596,7 @@
     "complete": {
      "family": "signal",
      "parts": {
-      "Step 3": {
+      "Done": {
        "signal": "success"
       }
      }
@@ -3593,7 +3604,7 @@
     "skipped": {
      "family": "quiet",
      "parts": {
-      "Step 2": {
+      "Panel": {
        "family": "quiet"
       }
      }
