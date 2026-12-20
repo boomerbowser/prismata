@@ -4043,7 +4043,7 @@ A full view with its own header, content region and chrome. A screen holding a P
 
 ### Page header
 
-Title, description, breadcrumbs and page actions. A Frost panel holding a page title and two action buttons.
+Title, description, breadcrumbs and page actions. A Frost panel holding a page title, an action button in the primary colour and an action button.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, condensed</td></tr>

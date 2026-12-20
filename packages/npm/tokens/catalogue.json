@@ -7410,7 +7410,7 @@
         {
           "id": "page-header",
           "name": "Page header",
-          "anatomy": "A Frost panel holding a page title and two action buttons.",
+          "anatomy": "A Frost panel holding a page title, an action button in the primary colour and an action button.",
           "states": [
             "at-rest",
             "condensed"
