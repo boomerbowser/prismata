@@ -33,16 +33,16 @@ Every component is made of one or more of these surfaces. Its Surface row names 
 | Surface | Materials | Recipe | Components | Use |
 | --- | --- | --- | --- | --- |
 | <a id="surface-plastic"></a>**Plastic foundation** `plastic` | Plastic | <code>.pr-plastic</code> | 16 | The root scene or window. One contextual, opaque foundation per view; never a component. |
-| <a id="surface-frost"></a>**Frost panel** `frost` | Frost | <code>.pr-frost</code> | 68 | Intermediate task frames and every transient surface that opens over content: side panels, drawers, sheets and app bars, and menus, popovers, tooltips and toasts (R15e). Reading content inside it sits on Haze. `.pr-frost.bar` is a transient overlay shaped as a row of controls, a pill with 4px padding: the selection toolbar over highlighted text. `.pane` takes the content radius, for a pane beside content: a navigation rail, a filter panel, a workspace pane. `.flat` drops the grain. `.docked` is a pane docked to the window's edges, with no rim, radius or shadow: an app bar, a sidebar. `.sheet` slides over content from an edge, with the `--pr-edge` rim, the content radius and the float shadow: a drawer. `.reading` holds a Haze reading fill on `::after`, inset by `--pr-frost-reading-inset` (default `--pr-haze-inset`): a toast, a popover. `.flat` composes with `.pane`, `.docked` and `.sheet` (2.7.0). |
-| <a id="surface-haze"></a>**Haze reading surface** `haze` | Haze | <code>.pr-haze</code> | 138 | Anything read: cards, rows, panels, wells, forms, messages, decisions. 80% fill, 1.95px feather on an isolated paint layer, crisp foreground. `.pr-well` is the same recipe recessed into a Frost or Resin frame. `.pr-haze.overlay` is the recessed overlay: a transient overlay opened inside a pane that is already lifted, drawn as a flat Haze fill with the `--pr-edge` rim and the content shadow, so it can be told from the pane it sits in. `.inset` is a reading card with no border box, its fill inset by `--pr-haze-inset` and no shadow under it: an alert, a result, a product card. `.flush` is the same card filled to its own edge: a thumbnail, a slide, a chart node. `.flat` is the fill on the element itself, with no feather and no layer: a list or accordion row. `.flat.sunken` falls back to the alternate surface instead of the surface: a placeholder. `.raised` gives raised elevation; `.dipped` sinks inward with inner layers only. |
-| <a id="surface-resin"></a>**Resin plane** `resin` | Resin | <code>.pr-resin</code> | 91 | One floating Resin plane with no reading fill of its own, pill-shaped unless it is a panel: a player's transport bar, a pinned element, a Resin handle over imagery or between regions. Its glass sits on `::before` beside its content so controls inside it keep their own glass (P-35 A), while a nested Resin plane still loses its backdrop filter. A plane whose controls are labels to be read holds a Haze fill as well, and is a dock. `.pr-resin.transport` is the media transport: the pill with 4px block and 12px inline padding around its 48px controls (58px tall with its rim), with tabular time readouts, wrapping to a second row in a player narrower than 420px. `.pr-media` is the stage it sits on (the content radius, the letterbox, `--pr-media-aspect` and `--pr-media-fit`), and `.pr-media-bar` is the region inset 12px, or the safe area in full screen, that holds the transport. `.flat` drops the sheen layers, for a plane that is a mark rather than a control: a step or timeline marker. `.divider` is the handle between resizable regions: the Resin fill and blur only, with no rim, shadow or sheen, falling back to the outline colour (2.7.0). |
+| <a id="surface-frost"></a>**Frost panel** `frost` | Frost | <code>.pr-frost</code> | 69 | Intermediate task frames and every transient surface that opens over content: side panels, drawers, sheets and app bars, and menus, popovers, tooltips and toasts (R15e). Reading content inside it sits on Haze. `.pr-frost.bar` is a transient overlay shaped as a row of controls, a pill with 4px padding: the selection toolbar over highlighted text. `.pane` takes the content radius, for a pane beside content: a navigation rail, a filter panel, a workspace pane. `.flat` drops the grain. `.docked` is a pane docked to the window's edges, with no rim, radius or shadow: an app bar, a sidebar. `.sheet` slides over content from an edge, with the `--pr-edge` rim, the content radius and the float shadow: a drawer. `.reading` holds a Haze reading fill on `::after`, inset by `--pr-frost-reading-inset` (default `--pr-haze-inset`): a toast, a popover. `.flat` composes with `.pane`, `.docked` and `.sheet` (2.7.0). |
+| <a id="surface-haze"></a>**Haze reading surface** `haze` | Haze | <code>.pr-haze</code> | 146 | Anything read: cards, rows, panels, wells, forms, messages, decisions. 80% fill, 1.95px feather on an isolated paint layer, crisp foreground. `.pr-well` is the same recipe recessed into a Frost or Resin frame. `.pr-haze.overlay` is the recessed overlay: a transient overlay opened inside a pane that is already lifted, drawn as a flat Haze fill with the `--pr-edge` rim and the content shadow, so it can be told from the pane it sits in. `.inset` is a reading card with no border box, its fill inset by `--pr-haze-inset` and no shadow under it: an alert, a result, a product card. `.flush` is the same card filled to its own edge: a thumbnail, a slide, a chart node. `.flat` is the fill on the element itself, with no feather and no layer: a list or accordion row. `.flat.sunken` falls back to the alternate surface instead of the surface: a placeholder. `.raised` gives raised elevation; `.dipped` sinks inward with inner layers only. |
+| <a id="surface-resin"></a>**Resin plane** `resin` | Resin | <code>.pr-resin</code> | 103 | One floating Resin plane with no reading fill of its own, pill-shaped unless it is a panel: a player's transport bar, a pinned element, a Resin handle over imagery or between regions. Its glass sits on `::before` beside its content so controls inside it keep their own glass (P-35 A), while a nested Resin plane still loses its backdrop filter. A plane whose controls are labels to be read holds a Haze fill as well, and is a dock. `.pr-resin.transport` is the media transport: the pill with 4px block and 12px inline padding around its 48px controls (58px tall with its rim), with tabular time readouts, wrapping to a second row in a player narrower than 420px. `.pr-media` is the stage it sits on (the content radius, the letterbox, `--pr-media-aspect` and `--pr-media-fit`), and `.pr-media-bar` is the region inset 12px, or the safe area in full screen, that holds the transport. `.flat` drops the sheen layers, for a plane that is a mark rather than a control: a step or timeline marker. `.divider` is the handle between resizable regions: the Resin fill and blur only, with no rim, shadow or sheen, falling back to the outline colour (2.7.0). |
 | <a id="surface-resin-panel"></a>**Resin panel** `resin-panel` | Resin | <code>.pr-resin.panel</code> | 1 | The Resin plane with the content radius instead of the pill, for a floating control plane that is a rectangle: a floating window, a media control bar wider than it is tall. Same fill, rim, blur and float shadow; only the geometry changes. |
-| <a id="surface-control"></a>**Resin control** `control` | Resin + Haze | <code>.pr-button</code> | 74 | An action: a Resin shell with the 8px-inset Haze reading pad and the optical sheen. Pill geometry with `.pr-button`, which coats a `button` or an `a`; `.pr-control` coats any element. `.primary` tints the pad, `.quiet` removes it, `.danger` adds the destructive boundary. Selected state is the primary pad plus label weight 800. |
+| <a id="surface-control"></a>**Resin control** `control` | Resin + Haze | <code>.pr-button</code> | 79 | An action: a Resin shell with the 8px-inset Haze reading pad and the optical sheen. Pill geometry with `.pr-button`, which coats a `button` or an `a`; `.pr-control` coats any element. `.primary` tints the pad, `.quiet` removes it, `.danger` adds the destructive boundary. Selected state is the primary pad plus label weight 800. |
 | <a id="surface-field"></a>**Field shell** `field` | Resin + Haze | <code>.pr-field-shell</code> | 29 | The Resin surround of a native text entry, with the Haze well the value is read on and the circular field-state badge. The native control keeps its functional boundary and semantics. `.pr-editor` is the editable surface inside a rich text field: the shared prose vocabulary (headings, lists, checklists, marks, insertions and deletions) with the primary caret and a 28% primary selection, distinct from the primary-soft highlight (D-34). `.pr-editor-toolbar` is its toolbar, above the text on a fine pointer and below it, clear of the touch keyboard, on a coarse one. `.block` is the shell as a block that fills its row, for a field laid out in a form (2.7.0). |
 | <a id="surface-compact"></a>**Compact display** `compact` | Resin + Haze | <code>.pr-resin-haze</code> | 25 | Small information displays that sit on content: tags, badges, labels, keyboard caps. A Resin shell with the inset Haze pad, 18px radius. Not for anything that opens. Transient overlays are Frost. `.count` is the size for a count: a 20px circle that grows to a pill, filled to its own edge, with no block padding. |
 | <a id="surface-frost-haze"></a>**Static frame** `frost-haze` | Frost + Haze | <code>.pr-frost-haze</code> | 22 | Static information displays (non-interactive tags, labels, board plates, counts) framed in Frost with raised Haze 8px inside (R-9, R-10). Same padding as `.pr-resin-haze`, while interactive elements use `.pr-resin-haze`. `.count` sizes it for a 20px circle or compact pill filled to its own edge. |
-| <a id="surface-stone"></a>**Stone label backing** `stone` | Stone | <code>.pr-stone</code> | 5 | A label over an unknown or moving backdrop: a caption on media, a status bar over a scene. 55% light / 60% dark fill, feathered like Haze, crisp text. `.pr-media-caption` is a caption cue rendered by the library: the Stone backing on a box above the transport, never under it. `.large`, `.larger` and `.solid` are the reader's caption style: a cue 1.25 or 1.5 times the size, and a cue on the opaque surface. `::cue` on a `.pr-media` video is the flat fill for the browser's own renderer, which follows the reader's system caption settings. |
-| <a id="surface-overlay"></a>**Overlay** `overlay` | None | <code>.pr-overlay</code> | 10 | The overlay layer behind a modal, drawer, or scrim. Carries no material of its own; instead renders whichever of the five Mirage-family options (`glimmer` default, `reverie`, `oasis`, `aura`, `sky`) is chosen in `data-prismata-overlay`, falling back to accessible `0.88` over canvas paints under reduced transparency or the opaque setting. |
+| <a id="surface-stone"></a>**Stone label backing** `stone` | Stone | <code>.pr-stone</code> | 6 | A label over an unknown or moving backdrop: a caption on media, a status bar over a scene. 55% light / 60% dark fill, feathered like Haze, crisp text. `.pr-media-caption` is a caption cue rendered by the library: the Stone backing on a box above the transport, never under it. `.large`, `.larger` and `.solid` are the reader's caption style: a cue 1.25 or 1.5 times the size, and a cue on the opaque surface. `::cue` on a `.pr-media` video is the flat fill for the browser's own renderer, which follows the reader's system caption settings. |
+| <a id="surface-overlay"></a>**Overlay** `overlay` | None | <code>.pr-overlay</code> | 12 | The overlay layer behind a modal, drawer, or scrim. Carries no material of its own; instead renders whichever of the five Mirage-family options (`glimmer` default, `reverie`, `oasis`, `aura`, `sky`) is chosen in `data-prismata-overlay`, falling back to accessible `0.88` over canvas paints under reduced transparency or the opaque setting. |
 | <a id="surface-mirage"></a>**Overlay (deprecated alias)** `mirage` | None | <code>.pr-mirage</code> | 0 | Deprecated alias for `overlay` (`.pr-overlay`). Kept so 3.x markup and consumers reading surface id `mirage` continue to resolve the same overlay recipe. |
 | <a id="surface-dialog"></a>**Dialog** `dialog` | Resin + Haze | <code>.pr-dialog</code> | 2 | A Resin frame (panel radius 34px, padding 16px, float shadow, `--pr-dialog-rim`) over the product's overlay, holding a `.pr-dialog-reading` Haze surface (18px radius) with actions on Resin 16px below. Without `.pr-dialog-reading`, the dialog draws one Haze pad 16px inside (`::after`) so 3.x markup stays readable. `.pr-dialog-body`, worn with `.pr-scroll-frost`, scrolls inside `.pr-dialog-reading`. `position: fixed` is for a native `&lt;dialog&gt;`; on any other element the host positions it. |
 | <a id="surface-indicator"></a>**Indicator** `indicator` | Haze | <code>.pr-indicator</code> | 1 | A 20px informational circle painting Haze on an isolated layer, or, as `.pr-indicator.pill`, the primary fill that travels behind the selected segment of a strip (D-37): tabs, a segmented control, the dock, bottom navigation or a toggle button group. The circle is Haze rather than Resin, because it sits on a surface that is often already translucent. Neither is ever the only mark of a selection: the selected segment keeps its label weight, and the circle never marks one at all. |
@@ -56,7 +56,7 @@ Every component is made of one or more of these surfaces. Its Surface row names 
 | <a id="surface-drag-handle"></a>**Drag handle** `drag-handle` | None | <code>.pr-drag-handle</code> | 1 | A bare control with a grip glyph and a lift while dragging. Keyboard drag is the product's; the handle only says it can be grabbed and when it has been. |
 | <a id="surface-choice"></a>**Selection control** `choice` | Resin | <code>input:is([type=checkbox],[type=radio])</code> | 5 | Native checkbox, radio, switch and range, styled by element: a Resin box, circle or track with a contained mark, and the marked glass thumb. Semantics stay native. `.pr-choice` is the same box on any element, for a library that keeps the input visually hidden and draws the box itself (2.8.0); `.radio` is the circle, and a switch's track is the box at the track's size with the pill radius. The mark and the selected colour are the component's. `.pr-choice.outline` is the outlined box: the `--pr-outline` boundary, the plain Resin fill and a single inset rim (2.8.0). In opaque mode and under reduced transparency the box, native or not, becomes the surface with no backdrop (2.8.0). |
 | <a id="surface-native"></a>**Native control furniture** `native` | None | <code>select option</code> | 0 | Parts of native controls the browser draws and Prismata tints: select options, the file button. Platform-owned popups keep platform drawing. |
-| <a id="surface-none"></a>**No surface of its own** `none` | None | None | 64 | Layout, typography, behaviour and drawing components that inherit whatever they sit on. A chart's marks, a divider, a provider. |
+| <a id="surface-none"></a>**No surface of its own** `none` | None | None | 61 | Layout, typography, behaviour and drawing components that inherit whatever they sit on. A chart's marks, a divider, a provider. |
 
 ## Layout and structure
 
@@ -4267,12 +4267,12 @@ Composed arrangements that solve a recognisable product problem: a dashboard she
 
 ### Dashboard shell
 
-Header, navigation rail, content grid and status bar.
+Header, navigation rail, content grid and status bar. The viewport, with no material of its own, a Frost panel holding three destinations when at rest or collapsed, a Frost panel holding an app bar title and a search glyph, a content title, a content body and a bottom bar: a Resin shell holding its light and a Stone panel, a chosen, the selected tint and three tabs when narrow. When at rest or collapsed, a resin action button. It uses the app shell.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, collapsed, narrow</td></tr>
 <tr><th scope="row">Material</th><td>Plastic foundation, Frost chrome, Resin actions</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-plastic">Plastic foundation</a> → <a href="#surface-frost">Frost panel</a> → <a href="#surface-control">Resin control</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-plastic">Plastic foundation</a> → <a href="#surface-frost">Frost panel</a> → <a href="#surface-control">Resin control</a> → <a href="#surface-stone">Stone label backing</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Panel radius throughout; safe areas respected.</td></tr>
 <tr><th scope="row">Semantics</th><td>Landmarks in place: banner, navigation, main, contentinfo. One main.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Region materials and elevation ordering</td></tr>
@@ -4282,12 +4282,12 @@ Header, navigation rail, content grid and status bar.
 
 ### Metrics row
 
-A row of KPI tiles that reflows by container width.
+A row of KPI tiles that reflows by container width. A Resin panel holding a Haze tile 1 with a tile label when at rest or empty, a tile value when at rest or empty and two bones when loading; a Haze tile 2 with a tile label when at rest or empty, a tile value when at rest or empty and two bones when loading; and a Haze tile 3 with a tile label when at rest or empty, a tile value when at rest or empty and two bones when loading.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, loading, empty</td></tr>
 <tr><th scope="row">Material</th><td>Inherits from its tiles</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Gap from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>A labelled list of figures.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Reflow behaviour</td></tr>
@@ -4297,12 +4297,12 @@ A row of KPI tiles that reflows by container width.
 
 ### Analytics panel
 
-A chart with its controls, legend and range picker.
+A chart with its controls, legend and range picker. A Resin panel holding a chart title and a Haze plot with a gridline and an axis label when at rest, a gridline and an axis label when at rest, a gridline and an axis label when at rest, a gridline and an axis label when at rest, a line when at rest, five points when at rest, five months when at rest, three bones when loading, an empty title when empty, an empty body when empty, a flat symbol well (a close glyph) when error, an error title when error and a retry button when error. Error marks the symbol well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, loading, empty, error</td></tr>
 <tr><th scope="row">Material</th><td>Haze panel on the surrounding material</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a> → <a href="#surface-resin">Resin plane</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>The chart carries a table equivalent; controls are real controls.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Panel material, control geometry</td></tr>
@@ -4312,12 +4312,12 @@ A chart with its controls, legend and range picker.
 
 ### Data table block
 
-A table with toolbar, filters, bulk actions and pagination.
+A table with toolbar, filters, bulk actions and pagination. A Resin panel holding a Haze table fill with a header band, three headers, a row, a row separator when at rest, loading or selecting, a row, a row separator when at rest, loading or selecting, a row, an empty title when empty, an empty body when empty, a flat symbol well (a close glyph) when error and an error message when error. When selecting, a selection count and a bulk action button. When at rest, loading, empty or error, a filter button, a columns button and a new button. It uses the data table. Error marks the symbol well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, loading, empty, selecting, error</td></tr>
 <tr><th scope="row">Material</th><td>The table surface; an overlay the product opens from the toolbar brings its own surface</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-table">Table</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-table">Table</a> → <a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Toolbar controls are pills; the table keeps its own surface.</td></tr>
 <tr><th scope="row">Semantics</th><td>Selection count is announced; bulk actions describe what they will affect.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Surfaces, selection treatment, the motion of entering bulk mode</td></tr>
@@ -4327,12 +4327,12 @@ A table with toolbar, filters, bulk actions and pagination.
 
 ### CRUD form block
 
-A create or edit form with sections, validation and submit.
+A create or edit form with sections, validation and submit. A Frost panel holding a block title and a raised Haze section with a field label and a Resin shell holding a dipped Haze well and the value; a field label and a Resin shell holding a dipped Haze well and the value; an alert glyph and a line of text when error; a cancel button; a save button; a flat symbol well (a check glyph) when saved; and a saved when saved. It uses the text input. Saved marks the symbol well and the saved with the success pair. Error marks the helper with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, validating, submitting, saved, error</td></tr>
 <tr><th scope="row">Material</th><td>Haze sections in a Frost panel</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>Errors summarise at the top and link to their fields; submission state is announced.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Section materials, field recipes, the submit transition</td></tr>
@@ -4342,12 +4342,12 @@ A create or edit form with sections, validation and submit.
 
 ### Settings block
 
-Grouped preferences with immediate or deferred save.
+Grouped preferences with immediate or deferred save. A Resin panel holding a block title; a Haze group 1 with a setting and a Resin shell holding a Haze track, the selected tint when at rest, dirty, saving or saved and a thumb; a Haze group 2 with a setting and a Resin shell holding a Haze track, the selected tint when dirty, saving or saved and a thumb; a flat symbol well (an alert glyph when dirty or a check glyph when saved) when dirty or saved; a status when dirty or saved; and a save button. It uses the switch. Dirty marks the symbol well with the attention pair. Saved marks the symbol well with the success pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, dirty, saving, saved</td></tr>
 <tr><th scope="row">Material</th><td>Haze groups</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a> → <a href="#surface-resin">Resin plane</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>Each group is a labelled region; unsaved changes are announced before navigation.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Group material, the save transition</td></tr>
@@ -4357,12 +4357,12 @@ Grouped preferences with immediate or deferred save.
 
 ### Auth block
 
-Sign in, register, reset and verification.
+Sign in, register, reset and verification. A Resin panel holding a Haze card fill, a card title, a field label, a Resin shell holding a dipped Haze well and the value and an alert glyph and a line of text when error, a field label and a Resin shell holding a dipped Haze well, the value and an eye glyph and a submit button. It uses the text input and the password input. Error marks the helper with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, submitting, error, locked</td></tr>
 <tr><th scope="row">Material</th><td>Haze card on the Plastic foundation</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-plastic">Plastic foundation</a> → <a href="#surface-frost-haze">Static frame</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-plastic">Plastic foundation</a> → <a href="#surface-frost-haze">Static frame</a> → <a href="#surface-resin">Resin plane</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>Real form semantics with autocomplete tokens; failures never reveal which factor was wrong.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Card material, field recipes</td></tr>
@@ -4372,12 +4372,12 @@ Sign in, register, reset and verification.
 
 ### Profile block
 
-Identity, avatar, contact details and account actions.
+Identity, avatar, contact details and account actions. A Resin panel holding a Haze profile with an avatar; a name; a role; a field label, a focus halo, a focus core and a Resin shell holding a dipped Haze well, a caret and the value when editing or saving; an edit button when at rest; a cancel button when editing; and a save button when editing or saving.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, editing, saving</td></tr>
 <tr><th scope="row">Material</th><td>Haze content fill on the surrounding material</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a> → <a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>Destructive actions confirm and say what they remove.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, avatar geometry</td></tr>
@@ -4387,12 +4387,12 @@ Identity, avatar, contact details and account actions.
 
 ### Activity feed
 
-Chronological events with actors and actions.
+Chronological events with actors and actions. A Resin panel holding a block title; a flat symbol well (an info glyph) when live; a live when live; a Haze row 1 with the selected tint when live, an avatar, an initials, a row text and a row time when at rest or live; a Haze row 2 with an avatar, an initials, a row text and a row time when at rest or live; a Haze row 3 with an avatar, an initials, a row text and a row time when at rest or live; and a Haze placeholder with four bones when loading, an empty title when empty and an empty body when empty when loading or empty. Live marks the symbol well with the info pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, loading, empty, live</td></tr>
 <tr><th scope="row">Material</th><td>Haze rows</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost-haze">Static frame</a> → <a href="#surface-resin">Resin plane</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>Live updates are announced politely and never steal focus.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Row material, the insert motion</td></tr>
@@ -4403,7 +4403,7 @@ Chronological events with actors and actions.
 
 ### Notification centre
 
-Grouped notifications with read state and actions.
+Grouped notifications with read state and actions. A Frost panel holding a block title; an action; a raised Haze row 1 with an avatar, an initials, a row text and a row time when at rest, unread or focus visible; a raised Haze row 2 with an avatar, an initials, a row text and a row time when at rest, unread or focus visible; a raised Haze row 3 with an avatar, an initials, a row text and a row time when at rest, unread or focus visible; a raised Haze empty row with an empty title when empty; and two unreads when unread. Unread paints the unread with the info pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, unread, empty, focus-visible</td></tr>
@@ -4419,7 +4419,7 @@ Grouped notifications with read state and actions.
 
 ### Player shell
 
-A media surface with transport, queue and metadata.
+A media surface with transport, queue and metadata. A panel, a big play button when idle and a Resin panel holding a play button; a track holding a value fill when playing, paused, buffering or full screen and a buffered when buffering; a Haze time with a time readout; a captions button; and a settings button. When idle, playing, paused or buffering, a Resin panel holding a Haze metadata with a title and a meta. It uses the video player.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>idle, playing, paused, buffering, full-screen</td></tr>
@@ -4434,12 +4434,12 @@ A media surface with transport, queue and metadata.
 
 ### Playlist block
 
-An ordered, reorderable queue with now-playing state.
+An ordered, reorderable queue with now-playing state. A Resin panel holding a block title and three rows.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, playing, dragging, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Haze rows</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a> → <a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>Reorder works by keyboard; the now-playing row is aria-current.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Row material, the drag lift and settle</td></tr>
@@ -4450,12 +4450,12 @@ An ordered, reorderable queue with now-playing state.
 
 ### Storefront block
 
-Product grid with filters, sort and pagination.
+Product grid with filters, sort and pagination. When at rest, loading or empty, a count. When filtering, a status. When at rest, loading or filtering, a Resin panel holding a Haze card fill with a product image when at rest or filtering, a product name when at rest or filtering, a price when at rest or filtering and three bones when loading and a Resin panel holding a Haze card fill with a product image when at rest or filtering, a product name when at rest or filtering, a price when at rest or filtering and three bones when loading. When empty, a Frost panel holding a raised Haze reading fill with a search glyph, a title and a body and an action button. It uses the product card and the empty state.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, loading, empty, filtering</td></tr>
 <tr><th scope="row">Material</th><td>Inherits from its cards and panels</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-frost">Frost panel</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Grid gap from the scale; reflows by container width.</td></tr>
 <tr><th scope="row">Semantics</th><td>Result count is announced on filter change; the grid is a labelled list.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Card and panel materials, the filter transition</td></tr>
@@ -4465,12 +4465,12 @@ Product grid with filters, sort and pagination.
 
 ### Product detail block
 
-Gallery, variants, price, stock and purchase action.
+Gallery, variants, price, stock and purchase action. A Resin panel holding a main image and four thumbnails, a product name and a price, a was price, a strike and three column prices and an add button. It uses the product gallery and the price.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, unavailable, adding</td></tr>
 <tr><th scope="row">Material</th><td>Inherits from its parts</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>Variant changes update price and stock together, and say so.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Composition of materials, the add-to-cart transition</td></tr>
@@ -4480,12 +4480,12 @@ Gallery, variants, price, stock and purchase action.
 
 ### Checkout block
 
-Steps, address, shipping, payment and the order summary.
+Steps, address, shipping, payment and the order summary. A Frost panel holding a block title and a field label and a Resin shell holding a dipped Haze well and the value, a field label and a Resin shell holding a dipped Haze well and the value, an alert glyph and a line of text when error and a submit button. It uses the address form. Error marks the helper with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, validating, submitting, error</td></tr>
 <tr><th scope="row">Material</th><td>Haze sections in a Frost panel</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>Each step is a labelled region; errors summarise and link; raw card data never touches this component.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Section materials, step transitions</td></tr>
@@ -4495,12 +4495,12 @@ Steps, address, shipping, payment and the order summary.
 
 ### Cart drawer
 
-The basket as a drawer, with items, totals and checkout.
+The basket as a drawer, with items, totals and checkout. When closed, the product’s view. When open, updating or empty, the product’s page, the overlay and a Frost panel holding a drawer title; a raised Haze item row with a thumbnail when open or updating, an item when open or updating, a price when open and a note that nothing is there yet when empty; and a checkout button when open or updating.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>closed, open, updating, empty</td></tr>
 <tr><th scope="row">Material</th><td>Frost drawer with Haze rows</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-overlay">Overlay</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Drawer keeps panel radius on its inner edge.</td></tr>
 <tr><th scope="row">Semantics</th><td>Opening moves focus in and returns it on close; total changes are announced.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Drawer material, the enter and exit recipes</td></tr>
@@ -4511,12 +4511,12 @@ The basket as a drawer, with items, totals and checkout.
 
 ### Pricing block
 
-Plan comparison with features and a call to action.
+Plan comparison with features and a call to action. A Resin panel holding a Haze plan 1 with a plan, a plan price and a choose button; a Haze plan 2 when at rest or focus visible; a raised Haze plan 2 raised when recommended; a plan 2 name; a plan 2 price; and a choose button. Recommended marks plan 2 raised with the info pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, recommended, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Haze content fill on the surrounding material</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a> → <a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; spacing from the scale.</td></tr>
 <tr><th scope="row">Semantics</th><td>The recommended plan is stated in words, not only styled.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Card materials, emphasis treatment</td></tr>
@@ -4526,12 +4526,12 @@ Plan comparison with features and a call to action.
 
 ### Onboarding block
 
-A guided first-run sequence with progress.
+A guided first-run sequence with progress. A Frost panel holding a panel title, a step, a connector, a step, a connector, a step and a next button. When at rest, active, complete or skipped, the product’s page and the overlay. Complete marks step 3 with the success pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, active, complete, skipped</td></tr>
 <tr><th scope="row">Material</th><td>Frost panel over the product's overlay</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-overlay">Overlay</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-overlay">Overlay</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Panel radius; the highlight follows the target radius.</td></tr>
 <tr><th scope="row">Semantics</th><td>Escapable at every step; progress announced; focus moves with the step.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Panel and scrim materials, step motion, focus management</td></tr>
@@ -4542,12 +4542,12 @@ A guided first-run sequence with progress.
 
 ### Search block
 
-Search with suggestions, recent queries and results.
+Search with suggestions, recent queries and results. When at rest, the product’s view. When open, loading, empty or focus visible, the product’s page, the overlay and a Resin panel holding a Haze search well with a search glyph when open, empty or focus visible and a query; a held note when loading; a group when open or focus visible; a raised Haze highlighted when open or focus visible; two results when open or focus visible; a note that nothing is there yet when empty; and a keyboard hints. It uses the command palette.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, open, loading, empty, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Frost overlay with Haze rows</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-overlay">Overlay</a> → <a href="#surface-resin">Resin plane</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Overlay keeps panel radius; rows reach 44px.</td></tr>
 <tr><th scope="row">Semantics</th><td>A combobox: results are announced by count, and arrow keys move without losing the typed value.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Overlay material, the open motion, row treatment</td></tr>
@@ -4558,7 +4558,7 @@ Search with suggestions, recent queries and results.
 
 ### Editor block
 
-A rich text surface with its toolbar and selection toolbar, a save state in words, and the save action.
+A rich text surface with its toolbar and selection toolbar, a save state in words, and the save action. A Frost panel holding a bold button, an italic button, a link button, a flat symbol well (an alert glyph when dirty or a check glyph when saved) when dirty or saved, a status when dirty, saving or saved and a raised Haze surface with a line of text. Dirty marks the symbol well with the attention pair. Saved marks the symbol well with the success pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, focus-visible, dirty, saving, saved</td></tr>
