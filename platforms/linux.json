@@ -64,6 +64,10 @@
     "status": {
       "semantics": "AT-SPI ROLE_NOTIFICATION (ROLE_ALERT when urgent), ROLE_PROGRESS_BAR or ROLE_LEVEL_BAR with the Value interface",
       "status": "proposed"
+    },
+    "chart": {
+      "semantics": "The img accessible role with a label, and a table alternative",
+      "status": "proposed"
     }
   }
 }

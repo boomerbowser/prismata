@@ -1,0 +1,3770 @@
+{
+ "$description": "The component model for charts. Generated from baseline/record/components/charts.json; do not edit.",
+ "category": "charts",
+ "components": [
+  {
+   "id": "chart-surface",
+   "name": "Chart surface",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Chart title",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Plot",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Tick 1",
+         "kind": "segment",
+         "parts": [
+          {
+           "name": "Gridline",
+           "kind": "mark"
+          },
+          {
+           "name": "Axis label",
+           "kind": "label",
+           "type": "caption"
+          }
+         ],
+         "when": [
+          "at-rest",
+          "focus-visible"
+         ]
+        },
+        {
+         "name": "Tick 2",
+         "kind": "segment",
+         "parts": [
+          {
+           "name": "Gridline",
+           "kind": "mark"
+          },
+          {
+           "name": "Axis label",
+           "kind": "label",
+           "type": "caption"
+          }
+         ],
+         "when": [
+          "at-rest",
+          "focus-visible"
+         ]
+        },
+        {
+         "name": "Tick 3",
+         "kind": "segment",
+         "parts": [
+          {
+           "name": "Gridline",
+           "kind": "mark"
+          },
+          {
+           "name": "Axis label",
+           "kind": "label",
+           "type": "caption"
+          }
+         ],
+         "when": [
+          "at-rest",
+          "focus-visible"
+         ]
+        },
+        {
+         "name": "Tick 4",
+         "kind": "segment",
+         "parts": [
+          {
+           "name": "Gridline",
+           "kind": "mark"
+          },
+          {
+           "name": "Axis label",
+           "kind": "label",
+           "type": "caption"
+          }
+         ],
+         "when": [
+          "at-rest",
+          "focus-visible"
+         ]
+        },
+        {
+         "name": "X label",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Axis label",
+         "repeats": 5,
+         "when": [
+          "at-rest",
+          "focus-visible"
+         ]
+        },
+        {
+         "name": "Bone",
+         "kind": "mark",
+         "repeats": 3,
+         "when": [
+          "loading"
+         ]
+        },
+        {
+         "name": "Empty title",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Empty body",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "empty"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "loading": {
+     "family": "held"
+    },
+    "empty": {
+     "family": "content"
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Plot": {
+       "family": "focus"
+      }
+     }
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "bar-chart",
+   "name": "Bar chart",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Chart title",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Plot",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Data",
+         "kind": "region",
+         "when": [
+          "at-rest",
+          "hover",
+          "focus-visible"
+         ],
+         "parts": [
+          {
+           "name": "Tick 1",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tick 2",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tick 3",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tick 4",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Bar 1",
+           "kind": "mark",
+           "drawnAs": "Bar"
+          },
+          {
+           "name": "Bar 2",
+           "kind": "mark",
+           "drawnAs": "Bar"
+          },
+          {
+           "name": "Bar 3",
+           "kind": "mark",
+           "drawnAs": "Bar"
+          },
+          {
+           "name": "Bar 4",
+           "kind": "mark",
+           "drawnAs": "Bar"
+          },
+          {
+           "name": "Bar 5",
+           "kind": "mark",
+           "drawnAs": "Bar"
+          },
+          {
+           "name": "X label",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Axis label",
+           "repeats": 5
+          }
+         ]
+        },
+        {
+         "name": "Empty title",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Empty body",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "empty"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Bar 4": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Bar 4": {
+       "family": "focus"
+      }
+     }
+    },
+    "empty": {
+     "family": "content"
+    }
+   },
+   "motion": [
+    "mark-in"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "line-chart",
+   "name": "Line chart",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Chart title",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Plot",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Data",
+         "kind": "region",
+         "when": [
+          "at-rest",
+          "hover",
+          "focus-visible"
+         ],
+         "parts": [
+          {
+           "name": "Tick 1",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tick 2",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tick 3",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tick 4",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Line",
+           "kind": "mark"
+          },
+          {
+           "name": "Point 1",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 2",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 3",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 4",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 5",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Crosshair",
+           "kind": "mark",
+           "when": [
+            "hover"
+           ]
+          },
+          {
+           "name": "X label",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Axis label",
+           "repeats": 5
+          }
+         ]
+        },
+        {
+         "name": "Empty title",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Empty body",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "empty"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Crosshair": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Point 5": {
+       "family": "focus"
+      }
+     }
+    },
+    "empty": {
+     "family": "content"
+    }
+   },
+   "motion": [
+    "mark-in"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "area-chart",
+   "name": "Area chart",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Chart title",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Plot",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Data",
+         "kind": "region",
+         "when": [
+          "at-rest",
+          "hover",
+          "focus-visible"
+         ],
+         "parts": [
+          {
+           "name": "Tick 1",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tick 2",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tick 3",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tick 4",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Area",
+           "kind": "mark"
+          },
+          {
+           "name": "Line",
+           "kind": "mark"
+          },
+          {
+           "name": "Point 1",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 2",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 3",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 4",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 5",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Crosshair",
+           "kind": "mark",
+           "when": [
+            "hover"
+           ]
+          },
+          {
+           "name": "X label",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Axis label",
+           "repeats": 5
+          }
+         ]
+        },
+        {
+         "name": "Empty title",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Empty body",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "empty"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Crosshair": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Point 5": {
+       "family": "focus"
+      }
+     }
+    },
+    "empty": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "pie-chart",
+   "name": "Pie chart",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Chart title",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Plot",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Data",
+         "kind": "region",
+         "when": [
+          "at-rest",
+          "hover",
+          "focus-visible"
+         ],
+         "parts": [
+          {
+           "name": "Segment",
+           "kind": "mark",
+           "repeats": 4
+          },
+          {
+           "name": "Legend 1",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Mark",
+             "kind": "mark"
+            },
+            {
+             "name": "Legend",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Legend 2",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Mark",
+             "kind": "mark"
+            },
+            {
+             "name": "Legend",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Legend 3",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Mark",
+             "kind": "mark"
+            },
+            {
+             "name": "Legend",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Legend 4",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Mark",
+             "kind": "mark"
+            },
+            {
+             "name": "Legend",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "Empty title",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Empty body",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "empty"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Legend 1": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Legend 1": {
+       "family": "focus"
+      }
+     }
+    },
+    "empty": {
+     "family": "content"
+    }
+   },
+   "motion": [
+    "mark-in"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "donut-chart",
+   "name": "Donut chart",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Chart title",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Plot",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Data",
+         "kind": "region",
+         "when": [
+          "at-rest",
+          "hover",
+          "focus-visible"
+         ],
+         "parts": [
+          {
+           "name": "Segment",
+           "kind": "mark",
+           "repeats": 4
+          },
+          {
+           "name": "Centre",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Hole",
+             "kind": "mark",
+             "drawnAs": "Centre"
+            },
+            {
+             "name": "Summary",
+             "kind": "label",
+             "type": "label"
+            }
+           ]
+          },
+          {
+           "name": "Legend 1",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Mark",
+             "kind": "mark"
+            },
+            {
+             "name": "Legend",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Legend 2",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Mark",
+             "kind": "mark"
+            },
+            {
+             "name": "Legend",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Legend 3",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Mark",
+             "kind": "mark"
+            },
+            {
+             "name": "Legend",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Legend 4",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Mark",
+             "kind": "mark"
+            },
+            {
+             "name": "Legend",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "Empty title",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Empty body",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "empty"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Centre": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Centre": {
+       "family": "focus"
+      }
+     }
+    },
+    "empty": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "scatter-chart",
+   "name": "Scatter chart",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Chart title",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Plot",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Data",
+         "kind": "region",
+         "when": [
+          "at-rest",
+          "hover",
+          "focus-visible"
+         ],
+         "parts": [
+          {
+           "name": "Tick 1",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tick 2",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tick 3",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tick 4",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Point 1",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 2",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 3",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 4",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 5",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 6",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 7",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 8",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 9",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 10",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 11",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 12",
+           "kind": "mark",
+           "drawnAs": "Point"
+          }
+         ]
+        },
+        {
+         "name": "Empty title",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Empty body",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "empty"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Point 7": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Point 7": {
+       "family": "focus"
+      }
+     }
+    },
+    "empty": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "radar-chart",
+   "name": "Radar chart",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Chart title",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Plot",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Data",
+         "kind": "region",
+         "when": [
+          "at-rest",
+          "hover",
+          "focus-visible"
+         ],
+         "parts": [
+          {
+           "name": "Grid ring",
+           "kind": "mark",
+           "repeats": 3
+          },
+          {
+           "name": "Spoke 1",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Spoke",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Spoke 2",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Spoke",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Spoke 3",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Spoke",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Spoke 4",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Spoke",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Spoke 5",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Spoke",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Series",
+           "kind": "mark"
+          },
+          {
+           "name": "Point 1",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 2",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 3",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 4",
+           "kind": "mark",
+           "drawnAs": "Point"
+          },
+          {
+           "name": "Point 5",
+           "kind": "mark",
+           "drawnAs": "Point"
+          }
+         ]
+        },
+        {
+         "name": "Empty title",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Empty body",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "empty"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Point 5": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Point 5": {
+       "family": "focus"
+      }
+     }
+    },
+    "empty": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "spark-line",
+   "name": "Spark line",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Figure",
+     "kind": "label",
+     "type": "label"
+    },
+    {
+     "name": "Spark line",
+     "kind": "mark",
+     "when": [
+      "at-rest"
+     ]
+    },
+    {
+     "name": "Flat line",
+     "kind": "mark",
+     "drawnAs": "No trend",
+     "when": [
+      "empty"
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "empty": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "gauge",
+   "name": "Gauge",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Dial",
+     "kind": "frame",
+     "drawnAs": "Clip",
+     "parts": [
+      {
+       "name": "Ring track",
+       "kind": "mark"
+      },
+      {
+       "name": "Value arc",
+       "kind": "mark"
+      },
+      {
+       "name": "Gauge value",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Range",
+       "kind": "label",
+       "type": "caption",
+       "repeats": 2
+      }
+     ]
+    }
+   ],
+   "states": {
+    "determinate": {
+     "family": "content"
+    },
+    "empty": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "heatmap",
+   "name": "Heatmap",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Chart title",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Plot",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Data",
+         "kind": "region",
+         "when": [
+          "at-rest",
+          "hover",
+          "focus-visible"
+         ],
+         "parts": [
+          {
+           "name": "Row 1",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            },
+            {
+             "name": "Cell",
+             "kind": "mark",
+             "repeats": 8
+            }
+           ]
+          },
+          {
+           "name": "Row 2",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            },
+            {
+             "name": "Cell",
+             "kind": "mark",
+             "repeats": 8
+            }
+           ]
+          },
+          {
+           "name": "Row 3",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            },
+            {
+             "name": "Cell",
+             "kind": "mark",
+             "repeats": 8
+            }
+           ]
+          },
+          {
+           "name": "Row 4",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            },
+            {
+             "name": "Cell",
+             "kind": "mark",
+             "repeats": 8
+            }
+           ]
+          },
+          {
+           "name": "Row 5",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            },
+            {
+             "name": "Cell",
+             "kind": "mark",
+             "repeats": 8
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "Empty title",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Empty body",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "empty"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Row 5": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Row 5": {
+       "family": "focus"
+      }
+     }
+    },
+    "empty": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "funnel-chart",
+   "name": "Funnel chart",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Chart title",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Plot",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Data",
+         "kind": "region",
+         "when": [
+          "at-rest",
+          "hover",
+          "focus-visible"
+         ],
+         "parts": [
+          {
+           "name": "Stage 1",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Stage",
+             "kind": "mark"
+            },
+            {
+             "name": "Stage label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Stage 2",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Stage",
+             "kind": "mark"
+            },
+            {
+             "name": "Stage label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Stage 3",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Stage",
+             "kind": "mark"
+            },
+            {
+             "name": "Stage label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Stage 4",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Stage",
+             "kind": "mark"
+            },
+            {
+             "name": "Stage label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "Empty title",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Empty body",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "empty"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Stage 3": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Stage 3": {
+       "family": "focus"
+      }
+     }
+    },
+    "empty": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "chart-legend",
+   "name": "Chart legend",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Entry 1",
+       "kind": "segment",
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [
+          {
+           "name": "Mark",
+           "kind": "mark"
+          },
+          {
+           "name": "Entry label",
+           "kind": "label",
+           "type": "label"
+          }
+         ]
+        }
+       ],
+       "role": "toggle"
+      },
+      {
+       "name": "Entry 2",
+       "kind": "segment",
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [
+          {
+           "name": "Mark",
+           "kind": "mark"
+          },
+          {
+           "name": "Entry label",
+           "kind": "label",
+           "type": "label"
+          }
+         ]
+        },
+        {
+         "name": "Strike",
+         "kind": "mark",
+         "when": [
+          "toggled-off"
+         ]
+        }
+       ],
+       "role": "toggle"
+      },
+      {
+       "name": "Entry 3",
+       "kind": "segment",
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [
+          {
+           "name": "Mark",
+           "kind": "mark"
+          },
+          {
+           "name": "Entry label",
+           "kind": "label",
+           "type": "label"
+          }
+         ]
+        }
+       ],
+       "role": "toggle"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "toggled-off": {
+     "family": "rest"
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Entry 1": {
+       "family": "focus"
+      }
+     }
+    }
+   },
+   "motion": [
+    "selection"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "chart-tooltip",
+   "name": "Chart tooltip",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Chart title",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Plot",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Line",
+         "kind": "mark"
+        },
+        {
+         "name": "Point",
+         "kind": "mark",
+         "when": [
+          "shown"
+         ]
+        },
+        {
+         "name": "Tooltip",
+         "kind": "frame",
+         "drawnAs": "Frost",
+         "surface": "frost",
+         "level": "panel",
+         "geometry": {
+          "corner": "shape.frostRadius"
+         },
+         "parts": [
+          {
+           "name": "Tooltip title",
+           "kind": "label",
+           "type": "caption"
+          },
+          {
+           "name": "Mark",
+           "kind": "mark"
+          },
+          {
+           "name": "Tooltip value",
+           "kind": "label",
+           "type": "label"
+          }
+         ],
+         "when": [
+          "shown"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "hidden": {
+     "family": "quiet"
+    },
+    "shown": {
+     "family": "rest"
+    }
+   },
+   "motion": [
+    "tooltip-in",
+    "tooltip-out"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "calendar-heatmap",
+   "name": "Calendar heatmap",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Chart title",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Plot",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Data",
+         "kind": "region",
+         "when": [
+          "at-rest",
+          "hover",
+          "focus-visible"
+         ],
+         "parts": [
+          {
+           "name": "Cell",
+           "kind": "mark",
+           "repeats": 70
+          },
+          {
+           "name": "Month label",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Axis label",
+           "repeats": 2
+          }
+         ]
+        },
+        {
+         "name": "Empty title",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Empty body",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "empty"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Month label": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Month label": {
+       "family": "focus"
+      }
+     }
+    },
+    "empty": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "treemap",
+   "name": "Treemap",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Chart title",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Plot",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Data",
+         "kind": "region",
+         "when": [
+          "at-rest",
+          "hover",
+          "focus-visible"
+         ],
+         "parts": [
+          {
+           "name": "Tile 1",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Tile",
+             "kind": "mark"
+            },
+            {
+             "name": "Tile label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tile 2",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Tile",
+             "kind": "mark"
+            },
+            {
+             "name": "Tile label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tile 3",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Tile",
+             "kind": "mark"
+            },
+            {
+             "name": "Tile label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tile 4",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Tile",
+             "kind": "mark"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "Empty title",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Empty body",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "empty"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Tile 3": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Tile 3": {
+       "family": "focus"
+      }
+     }
+    },
+    "empty": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "sankey",
+   "name": "Sankey",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Chart title",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Plot",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Data",
+         "kind": "region",
+         "when": [
+          "at-rest",
+          "hover",
+          "focus-visible"
+         ],
+         "parts": [
+          {
+           "name": "Link",
+           "kind": "mark",
+           "repeats": 4
+          },
+          {
+           "name": "Node 1",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Node",
+             "kind": "mark"
+            },
+            {
+             "name": "Node label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Node 2",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Node",
+             "kind": "mark"
+            },
+            {
+             "name": "Node label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Node 3",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Node",
+             "kind": "mark"
+            },
+            {
+             "name": "Node label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Node 4",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Node",
+             "kind": "mark"
+            },
+            {
+             "name": "Node label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "Empty title",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Empty body",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "empty"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Node 4": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Node 4": {
+       "family": "focus"
+      }
+     }
+    },
+    "empty": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "candlestick-chart",
+   "name": "Candlestick chart",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Chart title",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Plot",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Data",
+         "kind": "region",
+         "when": [
+          "at-rest",
+          "hover",
+          "focus-visible"
+         ],
+         "parts": [
+          {
+           "name": "Tick 1",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tick 2",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tick 3",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tick 4",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Candle 1",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Wick",
+             "kind": "mark"
+            },
+            {
+             "name": "Body",
+             "kind": "mark"
+            }
+           ]
+          },
+          {
+           "name": "Candle 2",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Wick",
+             "kind": "mark"
+            },
+            {
+             "name": "Body",
+             "kind": "mark"
+            }
+           ]
+          },
+          {
+           "name": "Candle 3",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Wick",
+             "kind": "mark"
+            },
+            {
+             "name": "Body",
+             "kind": "mark"
+            }
+           ]
+          },
+          {
+           "name": "Candle 4",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Wick",
+             "kind": "mark"
+            },
+            {
+             "name": "Body",
+             "kind": "mark"
+            }
+           ]
+          },
+          {
+           "name": "Candle 5",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Wick",
+             "kind": "mark"
+            },
+            {
+             "name": "Body",
+             "kind": "mark"
+            }
+           ]
+          },
+          {
+           "name": "Candle 6",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Wick",
+             "kind": "mark"
+            },
+            {
+             "name": "Body",
+             "kind": "mark"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "Empty title",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Empty body",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "empty"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Candle 4": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Candle 4": {
+       "family": "focus"
+      }
+     }
+    },
+    "empty": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "waterfall-chart",
+   "name": "Waterfall chart",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Chart title",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Plot",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Data",
+         "kind": "region",
+         "when": [
+          "at-rest",
+          "hover",
+          "focus-visible"
+         ],
+         "parts": [
+          {
+           "name": "Step 1",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Bar",
+             "kind": "mark"
+            },
+            {
+             "name": "Connector",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Step 2",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Bar",
+             "kind": "mark"
+            },
+            {
+             "name": "Connector",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Step 3",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Bar",
+             "kind": "mark"
+            },
+            {
+             "name": "Connector",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Step 4",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Bar",
+             "kind": "mark"
+            },
+            {
+             "name": "Connector",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Step 5",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Bar",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "Empty title",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Empty body",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "empty"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Step 4": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Step 4": {
+       "family": "focus"
+      }
+     }
+    },
+    "empty": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "bullet-chart",
+   "name": "Bullet chart",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Measure",
+     "kind": "label",
+     "type": "label"
+    },
+    {
+     "name": "Target label",
+     "kind": "label",
+     "type": "caption"
+    },
+    {
+     "name": "Range band",
+     "kind": "mark",
+     "repeats": 3
+    },
+    {
+     "name": "Measure bar",
+     "kind": "mark",
+     "when": [
+      "at-rest",
+      "focus-visible"
+     ]
+    },
+    {
+     "name": "Target",
+     "kind": "mark"
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Target": {
+       "family": "focus"
+      }
+     }
+    },
+    "empty": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "box-plot",
+   "name": "Box plot",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Chart title",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Plot",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Data",
+         "kind": "region",
+         "when": [
+          "at-rest",
+          "hover",
+          "focus-visible"
+         ],
+         "parts": [
+          {
+           "name": "Tick 1",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tick 2",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tick 3",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tick 4",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Box 1",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Whisker",
+             "kind": "mark",
+             "repeats": 2
+            },
+            {
+             "name": "Cap",
+             "kind": "mark",
+             "repeats": 2
+            },
+            {
+             "name": "Box",
+             "kind": "mark"
+            },
+            {
+             "name": "Median",
+             "kind": "mark"
+            }
+           ]
+          },
+          {
+           "name": "Box 2",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Whisker",
+             "kind": "mark",
+             "repeats": 2
+            },
+            {
+             "name": "Cap",
+             "kind": "mark",
+             "repeats": 2
+            },
+            {
+             "name": "Box",
+             "kind": "mark"
+            },
+            {
+             "name": "Median",
+             "kind": "mark"
+            }
+           ]
+          },
+          {
+           "name": "Box 3",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Whisker",
+             "kind": "mark",
+             "repeats": 2
+            },
+            {
+             "name": "Cap",
+             "kind": "mark",
+             "repeats": 2
+            },
+            {
+             "name": "Box",
+             "kind": "mark"
+            },
+            {
+             "name": "Median",
+             "kind": "mark"
+            }
+           ]
+          },
+          {
+           "name": "Outlier",
+           "kind": "mark"
+          }
+         ]
+        },
+        {
+         "name": "Empty title",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Empty body",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "empty"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Box 3": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Box 3": {
+       "family": "focus"
+      }
+     }
+    },
+    "empty": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "histogram",
+   "name": "Histogram",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Chart title",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Plot",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Data",
+         "kind": "region",
+         "when": [
+          "at-rest",
+          "hover",
+          "focus-visible"
+         ],
+         "parts": [
+          {
+           "name": "Tick 1",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tick 2",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tick 3",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Tick 4",
+           "kind": "segment",
+           "parts": [
+            {
+             "name": "Gridline",
+             "kind": "mark"
+            },
+            {
+             "name": "Axis label",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          },
+          {
+           "name": "Bin 1",
+           "kind": "mark",
+           "drawnAs": "Bin"
+          },
+          {
+           "name": "Bin 2",
+           "kind": "mark",
+           "drawnAs": "Bin"
+          },
+          {
+           "name": "Bin 3",
+           "kind": "mark",
+           "drawnAs": "Bin"
+          },
+          {
+           "name": "Bin 4",
+           "kind": "mark",
+           "drawnAs": "Bin"
+          },
+          {
+           "name": "Bin 5",
+           "kind": "mark",
+           "drawnAs": "Bin"
+          },
+          {
+           "name": "Bin 6",
+           "kind": "mark",
+           "drawnAs": "Bin"
+          },
+          {
+           "name": "Bin 7",
+           "kind": "mark",
+           "drawnAs": "Bin"
+          },
+          {
+           "name": "Bin 8",
+           "kind": "mark",
+           "drawnAs": "Bin"
+          }
+         ]
+        },
+        {
+         "name": "Empty title",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Empty body",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "empty"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Bin 5": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Bin 5": {
+       "family": "focus"
+      }
+     }
+    },
+    "empty": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "geo-map",
+   "name": "Geographic map",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Chart title",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Plot",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Data",
+         "kind": "region",
+         "when": [
+          "at-rest",
+          "hover",
+          "focus-visible"
+         ],
+         "parts": [
+          {
+           "name": "Region 1",
+           "kind": "mark",
+           "drawnAs": "Region"
+          },
+          {
+           "name": "Region 2",
+           "kind": "mark",
+           "drawnAs": "Region"
+          },
+          {
+           "name": "Region 3",
+           "kind": "mark",
+           "drawnAs": "Region"
+          },
+          {
+           "name": "Region 4",
+           "kind": "mark",
+           "drawnAs": "Region"
+          },
+          {
+           "name": "Region 5",
+           "kind": "mark",
+           "drawnAs": "Region"
+          },
+          {
+           "name": "Region 6",
+           "kind": "mark",
+           "drawnAs": "Region"
+          },
+          {
+           "name": "Region 7",
+           "kind": "mark",
+           "drawnAs": "Region"
+          },
+          {
+           "name": "Region 8",
+           "kind": "mark",
+           "drawnAs": "Region"
+          },
+          {
+           "name": "Scale",
+           "kind": "label",
+           "type": "caption"
+          },
+          {
+           "name": "Scale ramp",
+           "kind": "mark"
+          }
+         ]
+        },
+        {
+         "name": "Empty title",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Empty body",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "empty"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Region 5": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Region 5": {
+       "family": "focus"
+      }
+     }
+    },
+    "empty": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "network-graph",
+   "name": "Network graph",
+   "category": "charts",
+   "role": "chart",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Chart title",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Plot",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Data",
+         "kind": "region",
+         "when": [
+          "at-rest",
+          "hover",
+          "focus-visible"
+         ],
+         "parts": [
+          {
+           "name": "Edge",
+           "kind": "mark",
+           "repeats": 7
+          },
+          {
+           "name": "Node 1",
+           "kind": "mark",
+           "drawnAs": "Node"
+          },
+          {
+           "name": "Node 2",
+           "kind": "mark",
+           "drawnAs": "Node"
+          },
+          {
+           "name": "Node 3",
+           "kind": "mark",
+           "drawnAs": "Node"
+          },
+          {
+           "name": "Node 4",
+           "kind": "mark",
+           "drawnAs": "Node"
+          },
+          {
+           "name": "Node 5",
+           "kind": "mark",
+           "drawnAs": "Node"
+          },
+          {
+           "name": "Node 6",
+           "kind": "mark",
+           "drawnAs": "Node"
+          }
+         ]
+        },
+        {
+         "name": "Empty title",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Empty body",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "empty"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Node 3": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Node 3": {
+       "family": "focus"
+      }
+     }
+    },
+    "empty": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  }
+ ]
+}

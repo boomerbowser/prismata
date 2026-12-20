@@ -18,6 +18,36 @@
    ]
   },
   {
+   "category": "charts",
+   "file": "charts.json",
+   "components": [
+    "chart-surface",
+    "bar-chart",
+    "line-chart",
+    "area-chart",
+    "pie-chart",
+    "donut-chart",
+    "scatter-chart",
+    "radar-chart",
+    "spark-line",
+    "gauge",
+    "heatmap",
+    "funnel-chart",
+    "chart-legend",
+    "chart-tooltip",
+    "calendar-heatmap",
+    "treemap",
+    "sankey",
+    "candlestick-chart",
+    "waterfall-chart",
+    "bullet-chart",
+    "box-plot",
+    "histogram",
+    "geo-map",
+    "network-graph"
+   ]
+  },
+  {
    "category": "data-display",
    "file": "data-display.json",
    "components": [
@@ -266,7 +296,6 @@
  ],
  "pending": [
   "blocks",
-  "charts",
   "commerce",
   "screens"
  ]

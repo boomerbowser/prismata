@@ -76,6 +76,10 @@
     "status": {
       "semantics": "role status (a polite live region) for a message that arrives, role alert only when it is urgent; role progressbar with aria-valuenow for progress (no value while indeterminate); role meter for a proportion",
       "status": "proposed"
+    },
+    "chart": {
+      "semantics": "An <svg> or canvas with role img and an accessible name, and the same data as a table for assistive technology",
+      "status": "proposed"
     }
   }
 }
