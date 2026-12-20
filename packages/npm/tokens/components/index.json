@@ -18,6 +18,32 @@
    ]
   },
   {
+   "category": "blocks",
+   "file": "blocks.json",
+   "components": [
+    "dashboard-shell",
+    "metrics-row",
+    "analytics-panel",
+    "data-table-block",
+    "crud-form-block",
+    "settings-block",
+    "auth-block",
+    "profile-block",
+    "activity-feed",
+    "notification-centre",
+    "player-shell",
+    "playlist-block",
+    "storefront-block",
+    "product-detail-block",
+    "checkout-block",
+    "cart-drawer",
+    "pricing-block",
+    "onboarding-block",
+    "search-block",
+    "editor-block"
+   ]
+  },
+  {
    "category": "charts",
    "file": "charts.json",
    "components": [
@@ -345,7 +371,5 @@
    ]
   }
  ],
- "pending": [
-  "blocks"
- ]
+ "pending": []
 }
