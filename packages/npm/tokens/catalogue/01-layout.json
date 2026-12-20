@@ -122,7 +122,7 @@
     {
       "id": "group",
       "name": "Group",
-      "anatomy": "Three control buttons and a bound region.",
+      "anatomy": "Two control buttons, a control button in the primary colour and a bound region.",
       "states": [
         "default",
         "wrapped"
@@ -218,7 +218,7 @@
     {
       "id": "center",
       "name": "Center",
-      "anatomy": "A bound region and a control button.",
+      "anatomy": "A bound region and a control button in the primary colour.",
       "states": [
         "default"
       ],
