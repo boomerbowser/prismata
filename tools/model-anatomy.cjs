@@ -112,7 +112,7 @@ function phrase(p, patterns, parentWhen) {
       return p.content ? 'the overlay it belongs to, which gives it its material' : `${a(`${MATERIAL[p.surface] || ''} panel`.trim())}${holding}`;
     case 'pad': return `${a(`${p.form === 'raised' ? 'raised ' : ''}${MATERIAL[p.surface] || ''} ${FILL[lower(p.name)] || lower(p.name)}`.replace(/\s+/g, ' ').trim())}${withIt}`;
     case 'label': return p.name === 'Arrived content' ? 'the content that has arrived' : p.name === 'Text' ? (n > 1 ? `${NUMBER[n]} lines of text` : 'a line of text') : p.name === 'Value' ? 'the value' : p.name === 'Empty' ? 'a note that nothing is there yet' : many(lower(p.name));
-    case 'symbol': return a(['Icon', 'Glyph'].includes(p.name) ? 'glyph' : `${(p.drawnAs || lower(p.name)).replace(/-/g, ' ')} glyph`);
+    case 'symbol': return many(['Icon', 'Glyph'].includes(p.name) ? 'glyph' : `${(p.drawnAs || lower(p.name)).replace(/-/g, ' ')} glyph`);
     case 'shell': return `${a(`${MATERIAL[p.surface] || ''} shell`.trim())}${holding}`;
     case 'well':
       // a well that only shows a glyph: which one it shows, in brackets
