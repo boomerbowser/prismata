@@ -900,6 +900,9 @@
           {
            "name": "Checkout",
            "pattern": "button",
+           "geometry": {
+            "height": "control.minTarget"
+           },
            "variant": "primary",
            "with": {
             "Label": true
@@ -984,6 +987,9 @@
       {
        "name": "Apply",
        "pattern": "button",
+       "geometry": {
+        "height": "control.minTarget"
+       },
        "with": {
         "Label": [
          "at-rest",
@@ -1495,7 +1501,7 @@
        },
        "parts": [
         {
-         "name": "Well",
+         "name": "Postcode well",
          "kind": "well",
          "surface": "haze",
          "level": "dipped",
@@ -1539,6 +1545,9 @@
     {
      "name": "Submit",
      "pattern": "button",
+     "geometry": {
+      "height": "control.minTarget"
+     },
      "variant": "primary",
      "with": {
       "Label": true
@@ -1555,6 +1564,9 @@
     },
     "invalid": {
      "parts": {
+      "Postcode well": {
+       "signal": "danger"
+      },
       "Helper": {
        "signal": "danger"
       }
@@ -1905,6 +1917,9 @@
     {
      "name": "Wishlist",
      "pattern": "button",
+     "geometry": {
+      "height": "control.minTarget"
+     },
      "with": {
       "Icon": true
      }
@@ -2246,7 +2261,7 @@
            "surface": "control",
            "level": "float",
            "geometry": {
-            "height": "control.height",
+            "height": "control.minTarget",
             "corner": "control.shell.corner",
             "rim": "control.shell.rim",
             "minTarget": "control.minTarget"
@@ -2279,7 +2294,7 @@
            "surface": "control",
            "level": "float",
            "geometry": {
-            "height": "control.height",
+            "height": "control.minTarget",
             "corner": "control.shell.corner",
             "rim": "control.shell.rim",
             "minTarget": "control.minTarget"
@@ -2320,7 +2335,7 @@
            "surface": "control",
            "level": "float",
            "geometry": {
-            "height": "control.height",
+            "height": "control.minTarget",
             "corner": "control.shell.corner",
             "rim": "control.shell.rim",
             "minTarget": "control.minTarget"
@@ -2367,7 +2382,7 @@
            "surface": "control",
            "level": "float",
            "geometry": {
-            "height": "control.height",
+            "height": "control.minTarget",
             "corner": "control.shell.corner",
             "rim": "control.shell.rim",
             "minTarget": "control.minTarget"
@@ -2400,7 +2415,7 @@
            "surface": "control",
            "level": "float",
            "geometry": {
-            "height": "control.height",
+            "height": "control.minTarget",
             "corner": "control.shell.corner",
             "rim": "control.shell.rim",
             "minTarget": "control.minTarget"

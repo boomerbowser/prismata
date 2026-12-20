@@ -3853,7 +3853,7 @@ Choice among stored or new payment methods. A Resin panel holding two options. W
 
 ### Address form
 
-A locale-aware address, with the right fields per country. A label and a Resin shell holding a dipped Haze well and the value, a label, a Resin shell holding a dipped Haze well and the value and an alert glyph and a line of text when invalid and a submit button in the primary colour. Invalid marks the helper with the danger pair.
+A locale-aware address, with the right fields per country. A label and a Resin shell holding a dipped Haze well and the value, a label, a Resin shell holding a dipped Haze postcode well and the value and an alert glyph and a line of text when invalid and a submit button in the primary colour. Invalid marks the postcode well and the helper with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, validating, invalid, submitting</td></tr>

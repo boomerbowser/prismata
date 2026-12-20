@@ -7090,7 +7090,7 @@
         {
           "id": "address-form",
           "name": "Address form",
-          "anatomy": "A label and a Resin shell holding a dipped Haze well and the value, a label, a Resin shell holding a dipped Haze well and the value and an alert glyph and a line of text when invalid and a submit button in the primary colour. Invalid marks the helper with the danger pair.",
+          "anatomy": "A label and a Resin shell holding a dipped Haze well and the value, a label, a Resin shell holding a dipped Haze postcode well and the value and an alert glyph and a line of text when invalid and a submit button in the primary colour. Invalid marks the postcode well and the helper with the danger pair.",
           "states": [
             "at-rest",
             "validating",
