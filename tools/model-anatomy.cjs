@@ -57,7 +57,7 @@ function changes(c) {
   return out;
 }
 
-const MATERIAL = { frost: 'Frost', resin: 'Resin', 'resin-panel': 'Resin', dialog: 'Resin', control: 'Resin', haze: 'Haze', stone: 'Stone', field: 'Resin' };
+const MATERIAL = { plastic: 'Plastic', frost: 'Frost', resin: 'Resin', 'resin-panel': 'Resin', dialog: 'Resin', control: 'Resin', haze: 'Haze', stone: 'Stone', field: 'Resin' };
 const FILL = { reading: 'reading fill', content: 'content fill' };
 /* Items drawn one after another under one name (Item 1, Item 2 …) are counted. */
 /* So are labels drawn alike (a toolbar's tools), and items drawn in the same states. */
@@ -84,7 +84,7 @@ const lower = (s) => s.toLowerCase();
 /* Any part, in words: what it is, then what it holds. */
 function phrase(p, patterns, parentWhen) {
   if (p.standIn) return STAND_IN[p.standIn] || lower(p.name);
-  const n = typeof p.repeats === 'number' ? p.repeats : 1, many = (w) => (n > 1 ? `${NUMBER[n]} ${plural(w)}` : a(w));
+  const n = typeof p.repeats === 'number' ? p.repeats : 1, many = (w) => (n > 1 ? `${NUMBER[n] || n} ${plural(w)}` : a(w));
   // a part drawn only in some states is named with them, when they are few; a well drawn flat
   // in one state (its "Flat well" twin) is named once
   const kids = p.parts || [], twin = kids.find((q) => q.name === 'Flat well');
