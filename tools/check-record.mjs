@@ -137,7 +137,9 @@ function checkStates({ record, want, env, mode, palette, compare }) {
   for (const st of ['default', 'hover', 'pressed', 'loading']) {
     const S = K[st] || {};
     const boost = neutral && ruled.q9.buttonStates.includes(st) ? ruled.q9.boost : 1;
-    const exp = expectedState(want, mode, S.elevation, boost);
+    /* The shell's inner layers start at its outer edge, under the 1px rim, as Sketch strokes it
+       inside the shape; in CSS the rim is a border, so they carry a -1px spread (prismata.js). */
+    const exp = expectedState(want, mode, S.elevation, boost).map((l) => (l.inner ? { ...l, spread: -1 } : l));
     compare(`button ${st} shadow`, `${exp.length} layers`, () => {
       const css = env[`--pr-button-${st}-shadow`];
       return { value: css, same: sameShadows(layers(css, env), exp) };
