@@ -1,0 +1,605 @@
+{
+ "$about": "Prismata's component model: typography. Written from the drawings of 06 Data display and typography (the Typography page). Each part is named as the drawing names its layer, or says so with drawnAs; geometry is references into record/seed.json. Most typography components are text on whatever they sit on; a blockquote sets its quote apart on raised Haze in a Frost frame, a code block on Haze in Resin with core's copy button.",
+ "category": "typography",
+ "components": [
+  {
+   "id": "title",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Title",
+     "kind": "label",
+     "type": "label"
+    }
+   ]
+  },
+  {
+   "id": "text",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "First line",
+     "kind": "label",
+     "type": "body",
+     "drawnAs": "Text"
+    },
+    {
+     "name": "Second line",
+     "kind": "label",
+     "type": "body",
+     "drawnAs": "Text",
+     "when": [
+      "default",
+      "muted",
+      "clamped",
+      "underlined",
+      "struck-through"
+     ]
+    },
+    {
+     "name": "Underline",
+     "kind": "mark",
+     "when": [
+      "underlined"
+     ]
+    },
+    {
+     "name": "Strike",
+     "kind": "mark",
+     "when": [
+      "struck-through"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blockquote",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Reading fill",
+       "kind": "pad",
+       "drawnAs": "Haze raised",
+       "surface": "haze",
+       "form": "raised",
+       "parts": [
+        {
+         "name": "Leading rule",
+         "kind": "mark",
+         "drawnAs": "Mark / leading rule"
+        },
+        {
+         "name": "Quote",
+         "kind": "label",
+         "type": "body",
+         "repeats": 2
+        },
+        {
+         "name": "Cite",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "attributed"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mark",
+   "role": "display",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Mark fill",
+     "kind": "mark"
+    },
+    {
+     "name": "Leading text",
+     "kind": "label",
+     "type": "body",
+     "drawnAs": "Text"
+    },
+    {
+     "name": "Marked run",
+     "kind": "label",
+     "type": "body",
+     "drawnAs": "Marked"
+    },
+    {
+     "name": "Trailing text",
+     "kind": "label",
+     "type": "body",
+     "drawnAs": "Text"
+    }
+   ]
+  },
+  {
+   "id": "prose",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Heading",
+     "kind": "label",
+     "type": "label"
+    },
+    {
+     "name": "Paragraph",
+     "kind": "label",
+     "type": "body",
+     "repeats": 2
+    },
+    {
+     "name": "Item 1",
+     "kind": "segment",
+     "parts": [
+      {
+       "name": "Bullet",
+       "kind": "mark"
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "body",
+       "drawnAs": "Item"
+      }
+     ]
+    },
+    {
+     "name": "Item 2",
+     "kind": "segment",
+     "parts": [
+      {
+       "name": "Bullet",
+       "kind": "mark"
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "body",
+       "drawnAs": "Item"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "highlight",
+   "role": "display",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Results",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Highlight",
+       "kind": "mark",
+       "drawnAs": "Highlight fill"
+      },
+      {
+       "name": "Leading text",
+       "kind": "label",
+       "type": "body",
+       "drawnAs": "Result"
+      },
+      {
+       "name": "Matched run",
+       "kind": "label",
+       "type": "body",
+       "drawnAs": "Match"
+      },
+      {
+       "name": "Trailing text",
+       "kind": "label",
+       "type": "body",
+       "drawnAs": "Result"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "number-formatter",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Figure",
+     "kind": "label",
+     "type": "body"
+    }
+   ]
+  },
+  {
+   "id": "display",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Statement",
+     "kind": "label",
+     "type": "label",
+     "drawnAs": "Display"
+    }
+   ]
+  },
+  {
+   "id": "heading",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "First-level heading",
+     "kind": "label",
+     "type": "label",
+     "drawnAs": "H1"
+    },
+    {
+     "name": "Second-level heading",
+     "kind": "label",
+     "type": "label",
+     "drawnAs": "H2"
+    },
+    {
+     "name": "Third-level heading",
+     "kind": "label",
+     "type": "label",
+     "drawnAs": "H3"
+    }
+   ]
+  },
+  {
+   "id": "lead",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Lead",
+     "kind": "label",
+     "type": "body",
+     "repeats": 2
+    }
+   ]
+  },
+  {
+   "id": "prose-list",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Item 1",
+     "kind": "segment",
+     "parts": [
+      {
+       "name": "Bullet",
+       "kind": "mark",
+       "when": [
+        "at-rest"
+       ]
+      },
+      {
+       "name": "Chosen",
+       "kind": "face",
+       "drawnAs": "Dipped",
+       "when": [
+        "checked",
+        "unchecked"
+       ]
+      },
+      {
+       "name": "Tint",
+       "kind": "face",
+       "drawnAs": "Selected tint",
+       "when": [
+        "checked"
+       ]
+      },
+      {
+       "name": "Check",
+       "kind": "symbol",
+       "drawnAs": "check",
+       "when": [
+        "checked",
+        "unchecked"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "body",
+       "drawnAs": "Item"
+      }
+     ]
+    },
+    {
+     "name": "Item 2",
+     "kind": "segment",
+     "parts": [
+      {
+       "name": "Bullet",
+       "kind": "mark",
+       "when": [
+        "at-rest"
+       ]
+      },
+      {
+       "name": "Chosen",
+       "kind": "face",
+       "drawnAs": "Dipped",
+       "when": [
+        "checked"
+       ]
+      },
+      {
+       "name": "Tint",
+       "kind": "face",
+       "drawnAs": "Selected tint",
+       "when": [
+        "checked"
+       ]
+      },
+      {
+       "name": "Check",
+       "kind": "symbol",
+       "drawnAs": "check",
+       "when": [
+        "checked"
+       ]
+      },
+      {
+       "name": "Box",
+       "kind": "mark",
+       "when": [
+        "unchecked"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "body",
+       "drawnAs": "Item"
+      }
+     ]
+    },
+    {
+     "name": "Item 3",
+     "kind": "segment",
+     "parts": [
+      {
+       "name": "Bullet",
+       "kind": "mark",
+       "when": [
+        "at-rest"
+       ]
+      },
+      {
+       "name": "Box",
+       "kind": "mark",
+       "when": [
+        "checked",
+        "unchecked"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "body",
+       "drawnAs": "Item"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "code-block",
+   "role": "display",
+   "layout": {
+    "direction": "layer"
+   },
+   "uses": [
+    "copy-button"
+   ],
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Fill",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Code line",
+         "kind": "label",
+         "type": "body",
+         "repeats": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Copy",
+     "pattern": "button",
+     "with": {
+      "Icon": true,
+      "Label": true
+     }
+    }
+   ],
+   "states": {
+    "focus-visible": {
+     "parts": {
+      "Copy": {
+       "family": "focus"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "truncate",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Line",
+     "kind": "label",
+     "type": "body",
+     "repeats": 2
+    },
+    {
+     "name": "Third line",
+     "kind": "label",
+     "type": "body",
+     "drawnAs": "Line",
+     "when": [
+      "expanded"
+     ]
+    },
+    {
+     "name": "Toggle",
+     "kind": "label",
+     "type": "label",
+     "role": "action"
+    }
+   ]
+  },
+  {
+   "id": "cite",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Quote",
+     "kind": "label",
+     "type": "body"
+    },
+    {
+     "name": "Cite",
+     "kind": "label",
+     "type": "caption"
+    }
+   ]
+  },
+  {
+   "id": "abbreviation",
+   "role": "display",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Leading text",
+     "kind": "label",
+     "type": "body",
+     "drawnAs": "Text"
+    },
+    {
+     "name": "Abbreviation",
+     "kind": "label",
+     "type": "body"
+    },
+    {
+     "name": "Trailing text",
+     "kind": "label",
+     "type": "body",
+     "drawnAs": "Text"
+    },
+    {
+     "name": "Expansion",
+     "kind": "label",
+     "type": "caption",
+     "when": [
+      "focus-visible"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "text-balance",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Line",
+     "kind": "label",
+     "type": "body",
+     "repeats": 2
+    }
+   ]
+  },
+  {
+   "id": "gradient-text",
+   "role": "display",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Glyph mask",
+     "kind": "mark",
+     "drawnAs": "Glyphs (mask)"
+    },
+    {
+     "name": "Palette gradient",
+     "kind": "mark"
+    }
+   ]
+  }
+ ]
+}
