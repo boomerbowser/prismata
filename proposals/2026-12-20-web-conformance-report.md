@@ -10,7 +10,7 @@
 | Perceptual depth: the all-palettes button board read as `read-depth-palettes.mjs` reads it | every sign agrees; light within 1.0 L\*, dark within 1.5 L\* of `depth-reading-palettes.txt` | **160 of 160**: every sign agrees and every reading is within tolerance, the 27 readings ruled as drawn (R-51 1a) included |
 | Loading motion and skeleton | exact | **5 of 5**: the timing tokens as ruled, the ring's 1200ms linear turn, one glint per skeleton group, and both still under reduced motion (R-12) |
 | Overlays | exact values; the accessible form without blur (R-60) | **20 of 20**: each of the five paints its token in both modes, and its accessible form, unblurred, when transparency is reduced |
-| Glass refraction and overlays as pixels | outer 1.3, inside 0.7, nested 1.2, overlays 2.0 levels | **Not measured yet** (see below) |
+| Glass as pixels: the button board with core's full fidelity tier (the measured bend) against Sketch's export | outer 10pt within 1.3 levels, inside within 0.7 | **Not met.** Light: outer 2.17, inside 0.93. Dark: outer 3.98, inside 1.54. 9 of 120 light shells and none of 120 dark are within both (see below) |
 
 ## What the measurements found in core, and the fixes
 
@@ -35,10 +35,34 @@ The record check still matches 1968 of 1968 values; it now reads them as the boa
 
 Its shadow lists are in the record's order, measured from the shell's inner edge. To draw them in CSS, use Sketch's order, a -1px spread under the rim, and 0.87 of the inner blur, as above.
 
+## Glass as pixels (P-51 A, item 2)
+
+The runner's glass section renders the all-palettes button board with core's full fidelity tier, so every shell carries the measured bend. It compares the result with Sketch's own export of the board, exported from a copy of the document. Each shell is held to the board's width: Sketch rounds a label's frame up to whole points, and that moved a button's far end by up to a point. The label is left out, because it is type, not glass. Levels are out of 255.
+
+| | Outer 10pt | Of which the 2pt rim band | Inside |
+|---|---|---|---|
+| Light | 2.17 | 2.82 | 0.93 |
+| Dark | 3.98 | 10.7 | 1.54 |
+
+Default buttons come closest (light 1.42 outer, 0.67 inside). Two causes stand out:
+
+- **The rim, in dark.** Sketch strokes the rim over the shell's inner shadows, so their light shows through it. CSS draws the rim as a border, and an inset shadow never paints under a border. Drawing the rim as an inset layer instead brought the dark rim band from 10.7 to 5.2. That change needs the shell's padding to absorb the border, and in a trial it broke the depth readings, so it is the next work, not part of this branch.
+- **Hover and quiet, inside.** Hover reads 1.34 light and 2.71 dark inside, quiet 1.71 and 4.01. Both carry the bulge and the dark lift; the next step is a difference map of these alone.
+
+The bend itself barely moves these numbers (light outer 3.05 without it, 2.95 with it, before the widths were held). What lies behind the buttons is mostly smooth Plastic. Measuring the bend on its own needs a scene with detail behind the glass, as on 13 December, and the runner does not draw one yet. The overlays were checked by value (20 of 20); as pixels over the boards' overlay scenes they are not measured yet.
+
+## The action sheets
+
+The alignment pass on the split button and button group found four differences, all now fixed (`dc8e07e` and the commit after it):
+
+- the planes were 50pt and 58pt tall;
+- the focus ring sat 3px inside at radius 8, where the board draws it 2pt outside at radius 13 over a halo;
+- the split button's whole plane did not swell on hover;
+- the open action's dip was not round.
+
 ## Not covered yet
 
-- **Glass and overlay pixel differences** (P-51 A, item 2). This needs Resin, Frost and the overlays rendered over the boards' own scenes and compared in levels. The runner does not draw those scenes yet. This is the next work for B-7.
-- **Alignment pass on the action sheets.** It found differences that are not fixed yet. The split button's whole plane does not swell on hover. Its focus ring lacks the board's halo around the round action, and the open state's dip is a different shape. Button group's focus ring is thinner than the board's. These are core's next fixes, in the same branch.
+- The glass tolerances above, and the overlays as pixels.
 - **Other platforms.** Nothing here measures Rust, SwiftUI, Compose or Native. They take these tolerances once Meridian signs B-7 off.
 
 ## Proposed for sign-off
