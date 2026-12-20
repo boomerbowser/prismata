@@ -255,7 +255,7 @@
     {
       "id": "code-block",
       "name": "Code block",
-      "anatomy": "A Resin panel holding a Haze fill with three code lines and a copy button. It uses the copy button.",
+      "anatomy": "A Resin panel holding a Haze fill with three code lines and a copy button. It uses the copy button. Copied paints the pad with the success pair.",
       "states": [
         "at-rest",
         "copied",

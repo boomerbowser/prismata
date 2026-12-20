@@ -2718,7 +2718,7 @@ Ordered and unordered lists inside running text, with Prismata markers, and chec
 
 ### Code block
 
-A multi-line code sample with optional highlighting. A Resin panel holding a Haze fill with three code lines and a copy button. It uses the copy button.
+A multi-line code sample with optional highlighting. A Resin panel holding a Haze fill with three code lines and a copy button. It uses the copy button. Copied paints the pad with the success pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, copied, focus-visible</td></tr>
