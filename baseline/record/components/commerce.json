@@ -49,21 +49,16 @@
    "id": "discount-badge",
    "role": "status",
    "layout": {
-    "direction": "layer"
+    "direction": "row"
    },
    "parts": [
     {
      "name": "Shell",
      "kind": "shell",
-     "drawnAs": "Shell",
-     "surface": "control",
-     "level": "float",
-     "geometry": {
-      "corner": "shape.pill"
-     },
+     "surface": "status",
      "parts": [
       {
-       "name": "Pill",
+       "name": "Fill",
        "kind": "pad",
        "drawnAs": "Haze",
        "surface": "haze",
@@ -80,7 +75,15 @@
      ]
     }
    ],
-   "states": {}
+   "states": {
+    "at-rest": {
+     "parts": {
+      "Badge count": {
+       "signal": "success"
+      }
+     }
+    }
+   }
   },
   {
    "id": "quantity-stepper",
@@ -446,6 +449,12 @@
      "parts": {
       "Symbol well": {
        "signal": "success"
+      },
+      "Check": {
+       "signal": "success"
+      },
+      "Stock": {
+       "signal": "success"
       }
      }
     },
@@ -453,13 +462,25 @@
      "parts": {
       "Symbol well": {
        "signal": "attention"
+      },
+      "Alert": {
+       "signal": "attention"
+      },
+      "Stock": {
+       "signal": "attention"
       }
      }
     },
     "backorder": {
      "parts": {
       "Symbol well": {
-       "signal": "info"
+       "signal": "attention"
+      },
+      "Alert": {
+       "signal": "attention"
+      },
+      "Stock": {
+       "signal": "attention"
       }
      }
     }
@@ -906,7 +927,16 @@
       }
      ]
     }
-   ]
+   ],
+   "states": {
+    "updating": {
+     "parts": {
+      "Checkout": {
+       "family": "held"
+      }
+     }
+    }
+   }
   },
   {
    "id": "coupon-input",
@@ -926,12 +956,6 @@
       "corner": "shape.wellRadius"
      },
      "parts": [
-      {
-       "name": "Label",
-       "kind": "label",
-       "type": "caption",
-       "drawnAs": "Field label"
-      },
       {
        "name": "Well",
        "kind": "well",
@@ -972,6 +996,13 @@
      ]
     },
     {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label",
+     "drawnWithin": "Shell"
+    },
+    {
      "name": "Helper",
      "kind": "region",
      "when": [
@@ -1001,8 +1032,18 @@
       }
      }
     },
+    "applying": {
+     "parts": {
+      "Apply": {
+       "family": "held"
+      }
+     }
+    },
     "applied": {
      "parts": {
+      "Well": {
+       "signal": "success"
+      },
       "Helper": {
        "signal": "success"
       }
@@ -1011,6 +1052,9 @@
     "invalid": {
      "parts": {
       "Well": {
+       "signal": "danger"
+      },
+      "Helper": {
        "signal": "danger"
       }
      }
@@ -1093,7 +1137,7 @@
          ]
         },
         {
-         "name": "Done",
+         "name": "Completed",
          "kind": "symbol",
          "drawnAs": "check",
          "when": [
@@ -1157,13 +1201,19 @@
     },
     "complete": {
      "parts": {
-      "Done": {
+      "Step 2": {
+       "signal": "success"
+      },
+      "Completed": {
        "signal": "success"
       }
      }
     },
     "error": {
      "parts": {
+      "Step 2": {
+       "signal": "danger"
+      },
       "Alert": {
        "signal": "danger"
       }
@@ -1356,6 +1406,9 @@
     },
     "invalid": {
      "parts": {
+      "Option 1": {
+       "signal": "danger"
+      },
       "Helper": {
        "signal": "danger"
       }
@@ -1493,10 +1546,24 @@
     }
    ],
    "states": {
+    "validating": {
+     "parts": {
+      "Field 2": {
+       "family": "held"
+      }
+     }
+    },
     "invalid": {
      "parts": {
       "Helper": {
        "signal": "danger"
+      }
+     }
+    },
+    "submitting": {
+     "parts": {
+      "Submit": {
+       "family": "held"
       }
      }
     }
@@ -1599,6 +1666,12 @@
     "shipped": {
      "parts": {
       "Symbol well": {
+       "signal": "success"
+      },
+      "Shipped": {
+       "signal": "success"
+      },
+      "Status": {
        "signal": "success"
       }
      }
@@ -1977,6 +2050,7 @@
            "name": "Track",
            "kind": "well",
            "drawnAs": "Well",
+           "surface": "haze",
            "level": "dipped"
           },
           {
@@ -2006,6 +2080,7 @@
            "name": "Track",
            "kind": "well",
            "drawnAs": "Well",
+           "surface": "haze",
            "level": "dipped"
           },
           {
@@ -2035,6 +2110,7 @@
            "name": "Track",
            "kind": "well",
            "drawnAs": "Well",
+           "surface": "haze",
            "level": "dipped"
           },
           {
@@ -2064,6 +2140,7 @@
            "name": "Track",
            "kind": "well",
            "drawnAs": "Well",
+           "surface": "haze",
            "level": "dipped"
           },
           {
@@ -2093,6 +2170,7 @@
            "name": "Track",
            "kind": "well",
            "drawnAs": "Well",
+           "surface": "haze",
            "level": "dipped"
           },
           {
@@ -2353,15 +2431,15 @@
          ]
         }
        ]
-      },
-      {
-       "name": "Applied note",
-       "kind": "label",
-       "type": "caption",
-       "when": [
-        "applied"
-       ]
       }
+     ]
+    },
+    {
+     "name": "Applied note",
+     "kind": "label",
+     "type": "caption",
+     "when": [
+      "applied"
      ]
     }
    ],
@@ -2373,6 +2451,13 @@
       },
       "Chip Sand": {
        "tint": "selected"
+      }
+     }
+    },
+    "loading": {
+     "parts": {
+      "Size": {
+       "family": "held"
       }
      }
     },
@@ -2585,10 +2670,16 @@
            "type": "label"
           },
           {
-           "name": "Cell",
+           "name": "Cell 1",
            "kind": "label",
            "type": "body",
-           "repeats": 2
+           "drawnAs": "Cell"
+          },
+          {
+           "name": "Cell 2",
+           "kind": "label",
+           "type": "body",
+           "drawnAs": "Cell"
           },
           {
            "name": "Difference mark",
@@ -2630,7 +2721,7 @@
    "states": {
     "focus-visible": {
      "parts": {
-      "Fill": {
+      "Cell 1": {
        "family": "focus"
       }
      }
