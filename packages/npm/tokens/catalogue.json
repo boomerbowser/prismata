@@ -6534,7 +6534,7 @@
         {
           "id": "video-player",
           "name": "Video player",
-          "anatomy": "A media stage at a set aspect ratio holding the video, a caption cue above the transport, and the transport inset from the stage: play, skip, the scrubber with its two time readouts, mute and volume, then a settings menu (playback speed, subtitles and captions, caption style, audio track, quality), picture in picture and full screen.",
+          "anatomy": "When picture in picture, a page region, a floating video and a pause glyph. When idle, playing, paused, buffering, ended, focus visible, captions on, settings open or full screen, the overlay it belongs to, which gives it its material and a Resin panel holding a play button; a progress track when buffering; a progress arc when buffering; a dipped track holding a value fill when playing, paused, buffering, ended, focus visible, captions on, settings open or full screen and a buffered when buffering; a Haze thumb; a time readout; a captions button; and a settings button. When settings open, a Frost panel holding three rows. It uses the media controls. Captions on and settings open take the selected tint.",
           "states": [
             "idle",
             "playing",
@@ -6566,12 +6566,13 @@
           "parity": [
             "primereact:galleria",
             "mui:CardMedia"
-          ]
+          ],
+          "summary": "A media stage at a set aspect ratio holding the video, a caption cue above the transport, and the transport inset from the stage: play, skip, the scrubber with its two time readouts, mute and volume, then a settings menu (playback speed, subtitles and captions, caption style, audio track, quality), picture in picture and full screen."
         },
         {
           "id": "audio-player",
           "name": "Audio player",
-          "anatomy": "A Haze card holding the title and any secondary line (artist, episode, chapter), with the transport inset from its edge: play, skip, the scrubber with its two time readouts, mute and volume, and a settings menu for playback speed.",
+          "anatomy": "A Resin panel holding a Haze fill with a cover art, a track title and a track artist and a Resin panel holding a play button; a progress track when buffering; a progress arc when buffering; a dipped track holding a value fill when playing, paused, buffering, ended, focus visible or settings open and a buffered when buffering; a Haze thumb; a time readout; and a settings button. When settings open, a Frost panel holding two rows. It uses the media controls. Settings open takes the selected tint.",
           "states": [
             "idle",
             "playing",
@@ -6598,12 +6599,13 @@
           ],
           "parity": [
             "mantine:Audio"
-          ]
+          ],
+          "summary": "A Haze card holding the title and any secondary line (artist, episode, chapter), with the transport inset from its edge: play, skip, the scrubber with its two time readouts, mute and volume, and a settings menu for playback speed."
         },
         {
           "id": "media-controls",
           "name": "Media controls",
-          "anatomy": "The shared transport used by both players: play, skip, the scrubber between two time readouts, mute and volume, then the controls a player adds (settings, picture in picture, full screen).",
+          "anatomy": "A Resin panel holding a play button; a progress track when buffering; a progress arc when buffering; a dipped track holding a value fill when playing, paused, buffering or focus visible and a buffered when buffering; a Haze thumb; and a time readout.",
           "states": [
             "idle",
             "playing",
@@ -6622,12 +6624,13 @@
           "product": "Which controls appear",
           "parity": [
             "mui:CardActions"
-          ]
+          ],
+          "summary": "The shared transport used by both players: play, skip, the scrubber between two time readouts, mute and volume, then the controls a player adds (settings, picture in picture, full screen)."
         },
         {
           "id": "gallery",
           "name": "Gallery",
-          "anatomy": "A set of media with a full-screen viewer.",
+          "anatomy": "When at rest or focus visible, a Resin panel holding six tiles. When open, the product’s page, the overlay, a viewer and a counter. It uses the lightbox.",
           "states": [
             "at-rest",
             "open",
@@ -6636,7 +6639,9 @@
           "material": "Thumbnails are Haze; the viewer sits on the product's overlay",
           "surface": [
             "compact",
-            "overlay"
+            "overlay",
+            "resin",
+            "haze"
           ],
           "geometry": "Thumbnails keep the content radius; the viewer is full-bleed within the scrim.",
           "semantics": "The viewer is a dialog: focus is contained, Escape closes, and arrows move between items with position announced.",
@@ -6650,12 +6655,13 @@
           "parity": [
             "primereact:galleria",
             "mui:ImageList"
-          ]
+          ],
+          "summary": "A set of media with a full-screen viewer."
         },
         {
           "id": "lightbox",
           "name": "Lightbox",
-          "anatomy": "A single media item enlarged over a scrim.",
+          "anatomy": "When hidden, the product’s view. When open or focus visible, the product’s page, the overlay, an item and a Resin shell holding a glyph.",
           "states": [
             "hidden",
             "open",
@@ -6663,7 +6669,8 @@
           ],
           "material": "The product's overlay; the item sits above it",
           "surface": [
-            "overlay"
+            "overlay",
+            "control"
           ],
           "geometry": "The item keeps its own aspect; the scrim is full-bleed.",
           "semantics": "A dialog. Zoom and pan are keyboard reachable, and closing returns focus to the thumbnail.",
@@ -6675,7 +6682,8 @@
           ],
           "parity": [
             "primereact:image"
-          ]
+          ],
+          "summary": "A single media item enlarged over a scrim."
         }
       ]
     },

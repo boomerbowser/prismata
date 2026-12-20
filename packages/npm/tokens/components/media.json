@@ -1,0 +1,897 @@
+{
+ "$description": "The component model for media. Generated from baseline/record/components/media.json; do not edit.",
+ "category": "media",
+ "components": [
+  {
+   "id": "video-player",
+   "name": "Video player",
+   "category": "media",
+   "role": "media",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Page",
+     "kind": "frame",
+     "drawnAs": "Region / page",
+     "when": [
+      "picture-in-picture"
+     ],
+     "content": "The page the picture floats over"
+    },
+    {
+     "name": "Stage",
+     "kind": "frame",
+     "drawnAs": "Stage / video",
+     "surface": "none",
+     "when": [
+      "idle",
+      "playing",
+      "paused",
+      "buffering",
+      "ended",
+      "focus-visible",
+      "captions-on",
+      "settings-open",
+      "full-screen"
+     ],
+     "content": "The video",
+     "parts": [
+      {
+       "name": "Big play",
+       "pattern": "button",
+       "with": {
+        "Icon": true
+       },
+       "when": [
+        "idle"
+       ]
+      },
+      {
+       "name": "Caption backing",
+       "kind": "pad",
+       "drawnAs": "Stone",
+       "surface": "stone",
+       "when": [
+        "captions-on"
+       ],
+       "parts": [
+        {
+         "name": "Caption",
+         "kind": "label",
+         "type": "caption"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Bar",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Play",
+       "pattern": "button",
+       "with": {
+        "Icon": [
+         "idle",
+         "playing",
+         "paused",
+         "ended",
+         "focus-visible",
+         "captions-on",
+         "settings-open",
+         "full-screen"
+        ]
+       },
+       "role": "action"
+      },
+      {
+       "name": "Progress track",
+       "kind": "mark",
+       "when": [
+        "buffering"
+       ]
+      },
+      {
+       "name": "Progress arc",
+       "kind": "mark",
+       "when": [
+        "buffering"
+       ]
+      },
+      {
+       "name": "Track",
+       "kind": "well",
+       "drawnAs": "Well",
+       "level": "dipped",
+       "role": "range",
+       "parts": [
+        {
+         "name": "Value fill",
+         "kind": "mark",
+         "when": [
+          "playing",
+          "paused",
+          "buffering",
+          "ended",
+          "focus-visible",
+          "captions-on",
+          "settings-open",
+          "full-screen"
+         ]
+        },
+        {
+         "name": "Buffered",
+         "kind": "mark",
+         "when": [
+          "buffering"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Thumb",
+       "kind": "thumb",
+       "drawnAs": "Haze",
+       "surface": "haze"
+      },
+      {
+       "name": "Time readout",
+       "kind": "label",
+       "type": "caption"
+      },
+      {
+       "name": "Captions",
+       "pattern": "button",
+       "with": {
+        "Label": true
+       }
+      },
+      {
+       "name": "Settings",
+       "pattern": "button",
+       "with": {
+        "Icon": true
+       }
+      }
+     ],
+     "when": [
+      "idle",
+      "playing",
+      "paused",
+      "buffering",
+      "ended",
+      "focus-visible",
+      "captions-on",
+      "settings-open",
+      "full-screen"
+     ]
+    },
+    {
+     "name": "Menu",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Row",
+       "kind": "label",
+       "type": "body",
+       "repeats": 3
+      }
+     ],
+     "when": [
+      "settings-open"
+     ]
+    },
+    {
+     "name": "Floating video",
+     "kind": "mark",
+     "drawnAs": "Stage / picture in picture",
+     "when": [
+      "picture-in-picture"
+     ]
+    },
+    {
+     "name": "Pip glyph",
+     "kind": "symbol",
+     "drawnAs": "pause",
+     "when": [
+      "picture-in-picture"
+     ]
+    }
+   ],
+   "states": {
+    "idle": {
+     "family": "rest"
+    },
+    "playing": {
+     "family": "dipped"
+    },
+    "paused": {
+     "family": "quiet"
+    },
+    "buffering": {
+     "family": "held"
+    },
+    "ended": {
+     "family": "quiet"
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Play": {
+       "family": "focus"
+      }
+     }
+    },
+    "captions-on": {
+     "family": "dipped",
+     "parts": {
+      "Captions": {
+       "family": "dipped",
+       "tint": "selected"
+      }
+     }
+    },
+    "settings-open": {
+     "family": "dipped",
+     "parts": {
+      "Settings": {
+       "family": "dipped",
+       "tint": "selected"
+      }
+     }
+    },
+    "picture-in-picture": {
+     "family": "content"
+    },
+    "full-screen": {
+     "family": "content"
+    }
+   },
+   "motion": [
+    "media-in",
+    "menu-in",
+    "menu-out"
+   ],
+   "uses": [
+    "media-controls"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "audio-player",
+   "name": "Audio player",
+   "category": "media",
+   "role": "media",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Card",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Fill",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Cover art",
+         "kind": "mark"
+        },
+        {
+         "name": "Track title",
+         "kind": "label",
+         "type": "label"
+        },
+        {
+         "name": "Track artist",
+         "kind": "label",
+         "type": "caption"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Bar",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Play",
+       "pattern": "button",
+       "with": {
+        "Icon": [
+         "idle",
+         "playing",
+         "paused",
+         "ended",
+         "focus-visible",
+         "settings-open"
+        ]
+       },
+       "role": "action"
+      },
+      {
+       "name": "Progress track",
+       "kind": "mark",
+       "when": [
+        "buffering"
+       ]
+      },
+      {
+       "name": "Progress arc",
+       "kind": "mark",
+       "when": [
+        "buffering"
+       ]
+      },
+      {
+       "name": "Track",
+       "kind": "well",
+       "drawnAs": "Well",
+       "level": "dipped",
+       "role": "range",
+       "parts": [
+        {
+         "name": "Value fill",
+         "kind": "mark",
+         "when": [
+          "playing",
+          "paused",
+          "buffering",
+          "ended",
+          "focus-visible",
+          "settings-open"
+         ]
+        },
+        {
+         "name": "Buffered",
+         "kind": "mark",
+         "when": [
+          "buffering"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Thumb",
+       "kind": "thumb",
+       "drawnAs": "Haze",
+       "surface": "haze"
+      },
+      {
+       "name": "Time readout",
+       "kind": "label",
+       "type": "caption"
+      },
+      {
+       "name": "Settings",
+       "pattern": "button",
+       "with": {
+        "Icon": true
+       }
+      }
+     ]
+    },
+    {
+     "name": "Menu",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Row",
+       "kind": "label",
+       "type": "body",
+       "repeats": 2
+      }
+     ],
+     "when": [
+      "settings-open"
+     ]
+    }
+   ],
+   "states": {
+    "idle": {
+     "family": "rest"
+    },
+    "playing": {
+     "family": "dipped"
+    },
+    "paused": {
+     "family": "quiet"
+    },
+    "buffering": {
+     "family": "held"
+    },
+    "ended": {
+     "family": "quiet"
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Play": {
+       "family": "focus"
+      }
+     }
+    },
+    "settings-open": {
+     "family": "dipped",
+     "parts": {
+      "Settings": {
+       "family": "dipped",
+       "tint": "selected"
+      }
+     }
+    }
+   },
+   "motion": [
+    "media-in",
+    "menu-in",
+    "menu-out"
+   ],
+   "uses": [
+    "media-controls"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "media-controls",
+   "name": "Media controls",
+   "category": "media",
+   "role": "media",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Bar",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Play",
+       "pattern": "button",
+       "with": {
+        "Icon": [
+         "idle",
+         "playing",
+         "paused",
+         "focus-visible"
+        ]
+       },
+       "role": "action"
+      },
+      {
+       "name": "Progress track",
+       "kind": "mark",
+       "when": [
+        "buffering"
+       ]
+      },
+      {
+       "name": "Progress arc",
+       "kind": "mark",
+       "when": [
+        "buffering"
+       ]
+      },
+      {
+       "name": "Track",
+       "kind": "well",
+       "drawnAs": "Well",
+       "level": "dipped",
+       "role": "range",
+       "parts": [
+        {
+         "name": "Value fill",
+         "kind": "mark",
+         "when": [
+          "playing",
+          "paused",
+          "buffering",
+          "focus-visible"
+         ]
+        },
+        {
+         "name": "Buffered",
+         "kind": "mark",
+         "when": [
+          "buffering"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Thumb",
+       "kind": "thumb",
+       "drawnAs": "Haze",
+       "surface": "haze"
+      },
+      {
+       "name": "Time readout",
+       "kind": "label",
+       "type": "caption"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "idle": {
+     "family": "rest"
+    },
+    "playing": {
+     "family": "dipped"
+    },
+    "paused": {
+     "family": "quiet"
+    },
+    "buffering": {
+     "family": "held"
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Play": {
+       "family": "focus"
+      }
+     }
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "gallery",
+   "name": "Gallery",
+   "category": "media",
+   "role": "media",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Tile 1",
+       "kind": "segment",
+       "role": "action",
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [
+          {
+           "name": "Thumbnail image",
+           "kind": "mark"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Tile 2",
+       "kind": "segment",
+       "role": "action",
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [
+          {
+           "name": "Thumbnail image",
+           "kind": "mark"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Tile 3",
+       "kind": "segment",
+       "role": "action",
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [
+          {
+           "name": "Thumbnail image",
+           "kind": "mark"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Tile 4",
+       "kind": "segment",
+       "role": "action",
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [
+          {
+           "name": "Thumbnail image",
+           "kind": "mark"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Tile 5",
+       "kind": "segment",
+       "role": "action",
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [
+          {
+           "name": "Thumbnail image",
+           "kind": "mark"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Tile 6",
+       "kind": "segment",
+       "role": "action",
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [
+          {
+           "name": "Thumbnail image",
+           "kind": "mark"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "when": [
+      "at-rest",
+      "focus-visible"
+     ]
+    },
+    {
+     "name": "Page",
+     "kind": "slot",
+     "standIn": "page",
+     "when": [
+      "open"
+     ],
+     "content": "The view the gallery opens over"
+    },
+    {
+     "name": "Overlay",
+     "kind": "scrim",
+     "surface": "overlay",
+     "drawnAs": "@overlays.defaultName",
+     "when": [
+      "open"
+     ]
+    },
+    {
+     "name": "Viewer",
+     "kind": "mark",
+     "drawnAs": "Viewer / image",
+     "when": [
+      "open"
+     ]
+    },
+    {
+     "name": "Counter",
+     "kind": "label",
+     "type": "caption",
+     "when": [
+      "open"
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "open": {
+     "family": "rest"
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Tile 3": {
+       "family": "focus"
+      }
+     }
+    }
+   },
+   "motion": [
+    "media-in",
+    "caption-in",
+    "selection"
+   ],
+   "uses": [
+    "lightbox"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "lightbox",
+   "name": "Lightbox",
+   "category": "media",
+   "role": "overlay",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Scene",
+     "kind": "slot",
+     "standIn": "scene",
+     "when": [
+      "hidden"
+     ],
+     "content": "The view with the trigger"
+    },
+    {
+     "name": "Page",
+     "kind": "slot",
+     "standIn": "page",
+     "when": [
+      "open",
+      "focus-visible"
+     ],
+     "content": "The view the lightbox opens over"
+    },
+    {
+     "name": "Overlay",
+     "kind": "scrim",
+     "surface": "overlay",
+     "drawnAs": "@overlays.defaultName",
+     "when": [
+      "open",
+      "focus-visible"
+     ]
+    },
+    {
+     "name": "Item",
+     "kind": "mark",
+     "drawnAs": "Item / own aspect",
+     "when": [
+      "open",
+      "focus-visible"
+     ]
+    },
+    {
+     "name": "Close",
+     "kind": "shell",
+     "drawnAs": "Shell",
+     "surface": "control",
+     "level": "float",
+     "role": "action",
+     "when": [
+      "open",
+      "focus-visible"
+     ],
+     "parts": [
+      {
+       "name": "Glyph",
+       "kind": "symbol",
+       "drawnAs": "close"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "hidden": {
+     "family": "quiet"
+    },
+    "open": {
+     "family": "rest"
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Close": {
+       "family": "focus"
+      }
+     }
+    }
+   },
+   "motion": [
+    "media-in",
+    "caption-in"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  }
+ ]
+}

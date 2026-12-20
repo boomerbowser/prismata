@@ -32,6 +32,7 @@ export const DRAWN = {
   navigation: { document: '05 Navigation, overlays and feedback', page: 'Navigation', board: (m) => `Navigation / Prism / ${m}`, cell: (id, st) => `Comp / ${id} / ${st}` },
   'data-display': { document: '06 Data display and typography', page: 'Data display', board: (m) => `Data display / Prism / ${m}`, cell: (id, st) => `Comp / ${id} / ${st}` },
   typography: { document: '06 Data display and typography', page: 'Typography', board: (m) => `Typography / Prism / ${m}`, cell: (id, st) => `Comp / ${id} / ${st}` },
+  media: { document: '09 Media and commerce', page: 'Media', board: (m) => `Media / Prism / ${m}`, cell: (id, st) => `Comp / ${id} / ${st}` },
   utility: { document: '07 Layout and utility', page: 'Utility', board: (m) => `Utility / Prism / ${m}`, cell: (id, st) => `Comp / ${id} / ${st}` },
   layout: { document: '07 Layout and utility', page: 'Layout', board: (m) => `Layout / Prism / ${m}`, cell: (id, st) => `Comp / ${id} / ${st}` },
   inputs: { document: '04 Actions and inputs', page: 'Inputs', board: (m) => new RegExp(`^Inputs / .+ / Prism / ${m}$`), cell: (id, st) => `Input / ${id} / ${st}` },
