@@ -2941,7 +2941,15 @@ folder served only the proposal: `hosts.mjs` and `check-placement.mjs` placed th
 copies of 04, 05 and 09 for its own document, and `artifact/` made its companion page. Meridian's
 words were already in this file, and its questions and plan are in `questions/` and `plan/`. The
 folder went to the Trash as `prismata-proposal-icons-IC1-2026-12-20`. Nothing in the record's
-values, the builder or the ten documents changed for this. The companion page is still published;
-whether to delete it is put to Meridian. IC-1's status in `refinements.json` stays "ruled": that
+values, the builder or the ten documents changed for this. Asked whether to delete the companion
+page (recommended), Meridian answered:
+
+> Delete the page but replace it with a proper addition to the docs and the design system website
+
+What the page showed that the docs lacked goes to core's icon chapter (`docs/icons.md`, with its
+gallery, `assets/icons.js`) and to the website's Icons page, drawn live from the sprite and
+`record/icons.json`; no board export goes into core or the site (c30ty). Core's half is #51 and the
+website's is prismata-preview #18. The page was deleted on 20 December 2026, once both were open.
+IC-1's status in `refinements.json` stays "ruled": that
 status is copied into `seed.json`, which the build stamps hash, so editing it would mark all ten
 documents stale with no value changed.
