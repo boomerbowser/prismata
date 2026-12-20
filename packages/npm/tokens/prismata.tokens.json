@@ -4466,8 +4466,8 @@
     "scrollbar": {
       "width": {
         "$type": "dimension",
-        "$value": "10px",
-        "$description": "Scrollbar track width"
+        "$value": "6px",
+        "$description": "Scrollbar width: the track and the thumb are one 6pt bar with fully round ends, as the scroll area draws it"
       },
       "thumbMinLength": {
         "$type": "dimension",
@@ -4476,8 +4476,8 @@
       },
       "inset": {
         "$type": "dimension",
-        "$value": "2px",
-        "$description": "Gap between the thumb and the track edge"
+        "$value": "0px",
+        "$description": "Gap between the thumb and the track edge: none, the thumb fills the track across"
       }
     },
     "scrollArea": {
@@ -4485,6 +4485,11 @@
         "$type": "dimension",
         "$value": "24px",
         "$description": "Depth of the scroll area edge fade, and the scroll padding that keeps focus clear of it"
+      },
+      "inset": {
+        "$type": "dimension",
+        "$value": "8px",
+        "$description": "Gap between a scroll area's drawn scrollbar and the viewport's edges, at its side and at both ends"
       }
     },
     "layout": {

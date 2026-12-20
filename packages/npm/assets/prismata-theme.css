@@ -103,10 +103,11 @@
   --pr-content-muted: #4B3D71;
   --pr-content-own-text: #341767;
   --pr-stone-feather: 1.95px;
-  --pr-scrollbar-width: 10px;
+  --pr-scrollbar-width: 6px;
   --pr-scrollbar-thumb-min: 32px;
-  --pr-scrollbar-inset: 2px;
+  --pr-scrollbar-inset: 0px;
   --pr-scroll-fade: 24px;
+  --pr-scroll-area-inset: 8px;
   --pr-overlay-arrow-size: 14px;
   --pr-overlay-arrow-radius: 3px;
   --pr-overlay-max-width: 480px;
@@ -158,6 +159,8 @@
   --pr-scrollbar-frost-thumb: rgba(28, 21, 47, 0.55);
   --pr-scrollbar-resin-thumb: rgba(124, 79, 216, 0.8);
   --pr-scrollbar-track: rgba(111, 95, 160, 0.12);
+  --pr-scroll-area-thumb: rgba(75, 61, 113, 0.6);
+  --pr-scroll-area-track: rgba(75, 61, 113, 0.16);
   --pr-overlay-dim: rgba(17, 21, 37, 0.38);
   --pr-mirage-fill: rgba(17, 21, 37, 0.38);
   --pr-label-fill: rgba(254, 254, 255, 0.55);
@@ -395,10 +398,11 @@
   --pr-content-muted: #4B3D71;
   --pr-content-own-text: #341767;
   --pr-stone-feather: 1.95px;
-  --pr-scrollbar-width: 10px;
+  --pr-scrollbar-width: 6px;
   --pr-scrollbar-thumb-min: 32px;
-  --pr-scrollbar-inset: 2px;
+  --pr-scrollbar-inset: 0px;
   --pr-scroll-fade: 24px;
+  --pr-scroll-area-inset: 8px;
   --pr-overlay-arrow-size: 14px;
   --pr-overlay-arrow-radius: 3px;
   --pr-overlay-max-width: 480px;
@@ -450,6 +454,8 @@
   --pr-scrollbar-frost-thumb: rgba(28, 21, 47, 0.55);
   --pr-scrollbar-resin-thumb: rgba(124, 79, 216, 0.8);
   --pr-scrollbar-track: rgba(111, 95, 160, 0.12);
+  --pr-scroll-area-thumb: rgba(75, 61, 113, 0.6);
+  --pr-scroll-area-track: rgba(75, 61, 113, 0.16);
   --pr-overlay-dim: rgba(17, 21, 37, 0.38);
   --pr-mirage-fill: rgba(17, 21, 37, 0.38);
   --pr-label-fill: rgba(254, 254, 255, 0.55);
@@ -679,10 +685,11 @@
   --pr-content-muted: #CCC5E9;
   --pr-content-own-text: #DFD8FF;
   --pr-stone-feather: 1.95px;
-  --pr-scrollbar-width: 10px;
+  --pr-scrollbar-width: 6px;
   --pr-scrollbar-thumb-min: 32px;
-  --pr-scrollbar-inset: 2px;
+  --pr-scrollbar-inset: 0px;
   --pr-scroll-fade: 24px;
+  --pr-scroll-area-inset: 8px;
   --pr-overlay-arrow-size: 14px;
   --pr-overlay-arrow-radius: 3px;
   --pr-overlay-max-width: 480px;
@@ -734,6 +741,8 @@
   --pr-scrollbar-frost-thumb: rgba(244, 242, 252, 0.55);
   --pr-scrollbar-resin-thumb: rgba(184, 165, 249, 0.8);
   --pr-scrollbar-track: rgba(155, 142, 200, 0.12);
+  --pr-scroll-area-thumb: rgba(204, 197, 233, 0.6);
+  --pr-scroll-area-track: rgba(204, 197, 233, 0.16);
   --pr-overlay-dim: rgba(17, 21, 37, 0.38);
   --pr-mirage-fill: rgba(17, 21, 37, 0.38);
   --pr-label-fill: rgba(26, 22, 41, 0.6);
