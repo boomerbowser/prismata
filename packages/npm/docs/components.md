@@ -308,6 +308,7 @@ A status shows its signal on one small part, never on the panel that holds it, w
 | `.pr-progress` | The bar: a dipped groove, its fill `--pr-progress-value` wide. With a signal, the fill takes its ink. |
 | `.pr-progress-ring`, `.pr-progress-ring.half` | The ring and the half ring: an arc of `--pr-progress-value`, `--pr-progress-ring-stroke` thick, `--pr-progress-ring-size` across. Its reading or its glyph is its content. |
 | `.pr-loader` | The loading ring on its own, 24px across and 3px thick (`--pr-loader-size`, `--pr-loader-stroke`). |
+| `[aria-busy=true] > .pr-loading-ring` | A row, card or summary held while its work runs: the button's ring, 16px across and 2px thick, shown and turning while its parent is busy. It holds still under reduced motion. |
 | `.pr-meter` with `.pr-meter-segment` | Shares of one whole. Each segment's `--pr-meter-value` is its share, coloured in the chart series' order. |
 | `.pr-unread-mark` | The 10px dot before an unread message's title. |
 | `.pr-target-highlight` | The ring a tour draws 5px outside its target. Put it in the target, or over it, with `--pr-target-radius` as the target's corner. |

@@ -219,10 +219,45 @@ dialog.pr-dialog{position:fixed}
    comes after them, so it wins on order alone without raising specificity. */
 .pr-scroll-x{overflow-x:auto;overflow-y:hidden;scrollbar-gutter:auto;overscroll-behavior-x:contain}
 
+/* A scroller with no material of its own takes the scroll area's scrollbar, the one the
+   baseline draws: the palette's muted ink, the thumb at 60% on a track at 16%. Frost and
+   Resin, below, replace it. */
+.pr-scroll{scrollbar-color:var(--pr-scroll-area-thumb) var(--pr-scroll-area-track)}
 /* A dialog is a reading surface, so it takes the Frost scrollbar; the table
    scroller is a Resin plane and takes the Resin one. */
 .pr-scroll-frost,.pr-dialog{scrollbar-color:var(--pr-scrollbar-frost-thumb) var(--pr-scrollbar-track)}
 .pr-scroll-resin,.pr-table-scroll{scrollbar-color:var(--pr-scrollbar-resin-thumb) var(--pr-scrollbar-track)}
+
+/* Scroll area (the layout catalogue's scroll-area). A bounded region whose scrollbar is
+ * drawn as real elements, so it is the baseline's bar on every engine: one 6pt bar
+ * (`--pr-scrollbar-width`) with round ends, 8pt in from the viewport's side and from both
+ * ends (`--pr-scroll-area-inset`), the thumb in muted ink at 60% on a track at 16%.
+ *
+ *   <div class="pr-scroll-area">
+ *     <div class="pr-scroll-area-viewport" tabindex="0">…content…</div>
+ *     <div class="pr-scroll-area-track" aria-hidden="true"><div class="pr-scroll-area-thumb"></div></div>
+ *   </div>
+ *
+ * `@prismata/core/core/scroll-area` sizes and places the thumb, lets it be dragged, and
+ * marks the region `data-scroll-area` (`at-start`, `scrolling`, `at-end`), the states the
+ * catalogue names. Until it runs, the drawn bar stays hidden and the viewport keeps a
+ * native scrollbar in the same inks, so nothing is lost without script. */
+.pr-scroll-area{position:relative;border-radius:inherit}
+.pr-scroll-area-viewport{overflow:auto;max-block-size:inherit;block-size:100%;border-radius:inherit;
+  scrollbar-width:thin;scrollbar-color:var(--pr-scroll-area-thumb) var(--pr-scroll-area-track);
+  scroll-padding-block:var(--pr-scroll-fade);touch-action:pan-x pan-y}
+.pr-scroll-area-track{display:none;position:absolute;inset-block:var(--pr-scroll-area-inset);
+  inset-inline-end:var(--pr-scroll-area-inset);inline-size:var(--pr-scrollbar-width);
+  border-radius:calc(var(--pr-scrollbar-width) / 2);background:var(--pr-scroll-area-track)}
+.pr-scroll-area-thumb{position:absolute;inset-inline:0;inset-block-start:var(--pr-scroll-area-thumb-offset,0px);
+  block-size:var(--pr-scroll-area-thumb-length,40%);min-block-size:var(--pr-scrollbar-thumb-min);
+  border-radius:inherit;background:var(--pr-scroll-area-thumb);touch-action:none}
+.pr-scroll-area[data-scroll-area] > .pr-scroll-area-viewport{scrollbar-width:none}
+.pr-scroll-area[data-scroll-area]:not([data-scroll-area=none]) > .pr-scroll-area-track{display:block}
+@media(forced-colors:active){
+  .pr-scroll-area-track{background:Canvas;outline:1px solid CanvasText}
+  .pr-scroll-area-thumb{background:CanvasText}
+}
 
 /* Reduced transparency and forced colours: keep the shape, drop the translucency. */
 [data-effects=opaque] :is(.pr-scroll-frost,.pr-scroll-resin){
@@ -318,6 +353,10 @@ dialog.pr-dialog{position:fixed}
     background-clip:padding-box;
     min-height:var(--pr-scrollbar-thumb-min);min-width:var(--pr-scrollbar-thumb-min);
   }
+  .pr-scroll::-webkit-scrollbar-track{background:var(--pr-scroll-area-track)}
+  /* An engine without scrollbar-width hides the native bar this way once the drawn one shows. */
+  .pr-scroll-area[data-scroll-area] > .pr-scroll-area-viewport::-webkit-scrollbar{display:none}
+  .pr-scroll::-webkit-scrollbar-thumb{background-color:var(--pr-scroll-area-thumb)}
   :is(.pr-scroll-frost,.pr-dialog)::-webkit-scrollbar-thumb{background-color:var(--pr-scrollbar-frost-thumb)}
   :is(.pr-scroll-resin,.pr-table-scroll)::-webkit-scrollbar-thumb{background-color:var(--pr-scrollbar-resin-thumb)}
   :is(.pr-scroll-frost,.pr-scroll-resin)::-webkit-scrollbar-thumb:hover{
@@ -1518,6 +1557,14 @@ span.pr-field-shell::after {
     opacity:1;
     animation:pr-loading-turn var(--pr-flow) linear infinite
 }
+/* A ring on its own: a row, a card or a summary held while its work runs (the baseline
+ * draws it in a cart line, an order summary, a delivery estimate and a filter group, 16pt
+ * across and 2pt thick, as in a button). The element whose work it is carries aria-busy,
+ * and the ring is its child. */
+[aria-busy=true] > .pr-loading-ring {
+    opacity:1;
+    animation:pr-loading-turn var(--pr-flow) linear infinite
+}
 @keyframes pr-loading-turn {
     from { transform:rotate(var(--pr-loading-ring-still-rotation,0deg)) }
     to { transform:rotate(calc(var(--pr-loading-ring-still-rotation,0deg) + 360deg)) }
@@ -1584,7 +1631,9 @@ span.pr-field-shell::after {
  * its arc at the rest rotation, and an indeterminate bar holds a segment 40% of
  * its track wide, centred, touching neither end so it never reads as progress. */
 @media(prefers-reduced-motion:reduce) {
-:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true] > .pr-loading-ring {
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true] > .pr-loading-ring,
+.pr-field-shell[aria-busy=true] .pr-loading-ring,
+[aria-busy=true] > .pr-loading-ring {
     animation:none;
     transform:rotate(var(--pr-loading-ring-still-rotation,0deg))
 }
@@ -1595,7 +1644,9 @@ span.pr-field-shell::after {
     transform:none
 }
 }
-html[data-motion=reduce] :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true] > .pr-loading-ring {
+html[data-motion=reduce] :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true] > .pr-loading-ring,
+html[data-motion=reduce] .pr-field-shell[aria-busy=true] .pr-loading-ring,
+html[data-motion=reduce] [aria-busy=true] > .pr-loading-ring {
     animation:none;
     transform:rotate(var(--pr-loading-ring-still-rotation,0deg))
 }
