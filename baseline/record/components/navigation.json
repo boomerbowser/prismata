@@ -47,7 +47,7 @@
     {
      "name": "Icon",
      "kind": "symbol",
-     "drawnAs": "square"
+     "drawnAs": "folder"
     },
     {
      "name": "Label",
@@ -98,7 +98,7 @@
         {
          "name": "Icon",
          "kind": "symbol",
-         "drawnAs": "ring"
+         "drawnAs": "dashboard"
         },
         {
          "name": "Label",
@@ -126,7 +126,7 @@
         {
          "name": "Icon",
          "kind": "symbol",
-         "drawnAs": "square"
+         "drawnAs": "folder"
         },
         {
          "name": "Label",
@@ -147,7 +147,7 @@
         {
          "name": "Icon",
          "kind": "symbol",
-         "drawnAs": "copy"
+         "drawnAs": "chart-bar"
         },
         {
          "name": "Label",
@@ -168,7 +168,7 @@
         {
          "name": "Icon",
          "kind": "symbol",
-         "drawnAs": "bars"
+         "drawnAs": "settings"
         },
         {
          "name": "Label",
@@ -1260,7 +1260,7 @@
         {
          "name": "Icon",
          "kind": "symbol",
-         "drawnAs": "square"
+         "drawnAs": "home"
         },
         {
          "name": "Label",
@@ -1328,7 +1328,7 @@
         {
          "name": "Icon",
          "kind": "symbol",
-         "drawnAs": "ring"
+         "drawnAs": "user"
         },
         {
          "name": "Label",
