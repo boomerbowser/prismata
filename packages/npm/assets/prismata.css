@@ -33,7 +33,7 @@
 :is(.pr-frost,.pr-acrylic)::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;background-color:var(--pr-frost-fill);background-image:url('grain-overlay.svg');-webkit-backdrop-filter:blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness));backdrop-filter:blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))}
 :is(.pr-resin,.pr-glass){border-radius:999px;box-shadow:var(--pr-shadow-float)}
 .pr-well{background:var(--pr-surface);border-radius:calc(var(--pr-radius) - 7px);color:var(--pr-text);border:1px solid var(--pr-edge)}
-.pr-button{min-height:48px;padding:15px 24px;border-radius:999px;border:1px solid transparent;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;line-height:1.3}
+.pr-button{min-height:48px;padding:12px 24px;border-radius:999px;border:1px solid transparent;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;line-height:1.3}
 /* The button vocabulary is five names, and each names a colour role Prismata
    defines.
 
@@ -429,12 +429,17 @@ dialog.pr-dialog{position:fixed}
    adoption and not a redesign.
    --------------------------------------------------------------------------- */
 @layer prismata.component {
+:root {
+    /* A control's rim: Sketch strokes it 1pt inside the shell. CSS draws it as a border, so
+       whatever the boards measure from the shell's outer edge subtracts it. */
+    --pr-rim-width:1px
+}
 :is(button,a.pr-button,.pr-control,.pr-field-shell,.pr-resin-haze,.pr-status) {
     position: relative;
     isolation: isolate;
     background: var(--pr-resin-fill);
     color: var(--pr-text);
-    border: 1px solid var(--pr-rim);
+    border: var(--pr-rim-width) solid var(--pr-rim);
     box-shadow: var(--pr-shadow-float);
     -webkit-backdrop-filter: blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness));
     backdrop-filter: blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness));
@@ -443,7 +448,7 @@ dialog.pr-dialog{position:fixed}
 :is(button,a.pr-button,.pr-control,.pr-field-shell,.pr-resin-haze,.pr-status)::before {
     content: '';
     position: absolute;
-    inset: var(--pr-haze-inset);
+    inset: calc(var(--pr-haze-inset) - var(--pr-rim-width, 1px));
     z-index: -1;
     pointer-events: none;
     border-radius: inherit;
@@ -1000,7 +1005,8 @@ span.pr-field-shell::after {
 }
 
 :is(button,a.pr-button,.pr-control)::after {
-    inset:2px;
+    /* 2pt in from the outer edge, inside the 1px rim (the boards' Light layer) */
+    inset:calc(2px - var(--pr-rim-width, 1px));
     filter:blur(2px);
     box-shadow:none
 }
@@ -1086,10 +1092,6 @@ span.pr-field-shell::after {
 :is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:hover:not(:disabled) .pr-button-face::before {
     opacity:1
 }
-:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.quiet:hover:not(:disabled) {
-    background-image:var(--pr-button-hover-convex),linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent));
-    --pr-state-image:var(--pr-button-hover-convex),linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent))
-}
 /* R-44 3A: in dark, the danger boundary stays red over hover's lights. The
  * token is `initial` in light, which leaves the variable unset, so the bare
  * button keeps the boundary it has and the face's rim is not drawn. Sketch
@@ -1118,7 +1120,7 @@ span.pr-field-shell::after {
     opacity:var(--pr-button-pressed-light-opacity,0.4)
 }
 :is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:active:not(:disabled)::before {
-    inset:calc(var(--pr-haze-inset) + var(--pr-button-pressed-pad-squeeze,1px))
+    inset:calc(var(--pr-haze-inset) - var(--pr-rim-width, 1px) + var(--pr-button-pressed-pad-squeeze,1px))
 }
 
 /* Keyboard focus keeps its ring over hover and press: the ring is the recipe
@@ -1161,19 +1163,26 @@ span.pr-field-shell::after {
 }
 
 /* R-44 2A: in dark, a white wash at 7% over the quiet and danger buttons' face.
- * The token is transparent in light. Quiet has no pad, so its wash is on the
- * shell, under hover's gradient; danger has a pad, so the wash is on the pad. */
-.pr-button.quiet {
-    background-image:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent));
-    --pr-state-image:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent))
+ * The token is transparent in light. The boards draw it as its own layer over the
+ * whole shell in every state ("Resting face lift", document 04): above the shell's
+ * fills and inner shadows, under its light, the pad and the bulge. In CSS that is an
+ * inset layer at the head of the state's shadow list, filling the shell. */
+.pr-button:is(.quiet,.danger) {
+    --pr-button-lift:inset 0 0 0 999px var(--pr-quiet-dark-wash,transparent)
 }
-:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.quiet:active:not(:disabled) {
-    background-image:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent));
-    --pr-state-image:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent))
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:is(.quiet,.danger) {
+    box-shadow:var(--pr-button-lift),var(--pr-button-default-shadow,var(--pr-shadow-float))
 }
-.pr-button.danger::before {
-    background:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent)),var(--pr-haze-fill);
-    --pr-pad-image:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent))
+@media(hover:hover) {
+:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:is(.quiet,.danger):hover:not(:disabled) {
+    box-shadow:var(--pr-button-lift),var(--pr-button-hover-shadow)
+}
+}
+:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:is(.quiet,.danger):active:not(:disabled) {
+    box-shadow:var(--pr-button-lift),var(--pr-button-pressed-shadow)
+}
+:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:is(.quiet,.danger)[aria-busy=true]:not(:disabled,:focus-visible) {
+    box-shadow:var(--pr-button-lift),var(--pr-button-loading-shadow)
 }
 
 /* Held, and loading (Stage 3, task 6: R-6, R-8, R-11, R-12, R-13, R-50).
@@ -1196,14 +1205,10 @@ span.pr-field-shell::after {
 /* Hover does not slide a held button's light, and a press does not squeeze its
  * pad: these rules tie with hover's and press's and come after them. */
 :is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true]:not(:disabled)::before {
-    inset:var(--pr-haze-inset)
+    inset:calc(var(--pr-haze-inset) - var(--pr-rim-width, 1px))
 }
 :is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true]:not(:disabled) .pr-button-face::before {
     opacity:0
-}
-:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.quiet[aria-busy=true]:not(:disabled) {
-    background-image:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent));
-    --pr-state-image:linear-gradient(var(--pr-quiet-dark-wash,transparent),var(--pr-quiet-dark-wash,transparent))
 }
 :where(:root:not([data-prismata-modality=pointer])) :is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true]:focus-visible:not(:disabled) {
     box-shadow:inset 0 2px 1px var(--pr-rim),var(--pr-focus-ring)
@@ -1275,9 +1280,19 @@ span.pr-field-shell::after {
     padding:0; /* the minimum size gives the height: padding above and below would overflow the round and push the glyph down */
     justify-content:center
 }
+/* A plane is the 48pt shell, its segments filling it inside the rim (document 04: Button group
+ * and Split button, each plane 48pt tall). The round action at a plane's end is 44pt, 2pt in from
+ * the plane's outer edge (the open split button's dip, 44 x 44 at 2, 2). */
+.pr-group > :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button {
+    min-height:calc(48px - 2 * var(--pr-rim-width, 1px));
+    padding-block:0
+}
 .pr-group > :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.icon-only {
     border-radius:50%;
-    margin:4px
+    min-height:44px;
+    block-size:44px;
+    inline-size:44px;
+    margin:calc(2px - var(--pr-rim-width, 1px))
 }
 
 /* Selected (R-31, R-39, R-40; Stage 3, task 7).
@@ -1309,7 +1324,7 @@ span.pr-field-shell::after {
     /* Sketch lays the tint at the pad's own inset, 8px, crisp, over the
        squeezed and feathered pad; the tint covers that pad, so this draws the
        tint and the Haze under it as one crisp layer at 8px. */
-    inset:var(--pr-haze-inset);
+    inset:calc(var(--pr-haze-inset) - var(--pr-rim-width, 1px));
     background:linear-gradient(var(--pr-selected-tint),var(--pr-selected-tint)),var(--pr-haze-fill);
     --pr-pad-image:linear-gradient(var(--pr-selected-tint),var(--pr-selected-tint));
     filter:none
@@ -1322,7 +1337,7 @@ span.pr-field-shell::after {
  * raised shell, light and pad, and the selected tint lies over the pad alone, crisp at the
  * pad's inset. Put .pr-applied on a toggle chip that is aria-pressed. */
 :is(button,a.pr-button).pr-applied:is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true])::before {
-    inset:var(--pr-haze-inset);
+    inset:calc(var(--pr-haze-inset) - var(--pr-rim-width, 1px));
     background:linear-gradient(var(--pr-selected-tint),var(--pr-selected-tint)),var(--pr-haze-fill);
     --pr-pad-image:linear-gradient(var(--pr-selected-tint),var(--pr-selected-tint));
     filter:none
@@ -1408,7 +1423,7 @@ span.pr-field-shell::after {
     opacity:var(--pr-button-pressed-light-opacity,0.4)
 }
 :is(button,a.pr-button,.pr-control,.pr-field-shell,.pr-resin-haze,.pr-status)[data-prismata-state=dipped]::before {
-    inset:calc(var(--pr-haze-inset) + var(--pr-button-pressed-pad-squeeze,1px))
+    inset:calc(var(--pr-haze-inset) - var(--pr-rim-width, 1px) + var(--pr-button-pressed-pad-squeeze,1px))
 }
 :is(button,a.pr-button,.pr-control,.pr-field-shell,.pr-resin-haze,.pr-status,.pr-choice)[data-prismata-state=held] {
     transform:translateY(var(--pr-button-loading-offset,0px));
@@ -1419,6 +1434,10 @@ span.pr-field-shell::after {
 :is(button,a.pr-button,.pr-control,.pr-field-shell,.pr-resin-haze,.pr-status)[data-prismata-state=held]::after {
     opacity:var(--pr-button-loading-light-opacity,0.5)
 }
+.pr-button:is(.quiet,.danger)[data-prismata-state=rest] { box-shadow:var(--pr-button-lift),var(--pr-button-default-shadow,var(--pr-shadow-float)) }
+.pr-button:is(.quiet,.danger)[data-prismata-state=convex] { box-shadow:var(--pr-button-lift),var(--pr-button-hover-shadow) }
+.pr-button:is(.quiet,.danger)[data-prismata-state=dipped] { box-shadow:var(--pr-button-lift),var(--pr-button-pressed-shadow) }
+.pr-button:is(.quiet,.danger)[data-prismata-state=held] { box-shadow:var(--pr-button-lift),var(--pr-button-loading-shadow) }
 :is(button,a.pr-button,.pr-control,.pr-field-shell,.pr-resin-haze,.pr-status,.pr-choice)[data-prismata-state=quiet] {
     opacity:var(--pr-state-quiet-opacity,0.55)
 }
@@ -2070,7 +2089,7 @@ input[type=file]::file-selector-button {
     cursor:pointer
 }
 .pr-button {
-    padding:15px 24px
+    padding:12px 24px
 }
 .pr-dock {
     position:relative;

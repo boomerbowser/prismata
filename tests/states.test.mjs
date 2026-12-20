@@ -108,10 +108,11 @@ const PALETTES = Object.keys(flat().palettes);
 const MODES = ['light', 'dark'];
 const STATES = ['default', 'hover', 'pressed', 'loading'];
 const shadowList = (css) => css.split(/,(?![^(]*\))/).map((part) => {
-  const m = /^\s*(inset\s+)?(\S+)\s+(\S+)\s+(\S+)\s+rgba\(([^)]*)\)\s*$/.exec(part);
+  // an inner layer of a shell carries -1px spread: it starts under the 1px rim, at the outer edge
+  const m = /^\s*(inset\s+)?(\S+)\s+(\S+)\s+(\S+)(?:\s+(-?[\d.]+px))?\s+rgba\(([^)]*)\)\s*$/.exec(part);
   assert.ok(m, `a shadow layer: ${part}`);
-  const [r, g, b, a] = m[5].split(',').map(Number);
-  return { inner: !!m[1], x: parseFloat(m[2]), y: parseFloat(m[3]), blur: parseFloat(m[4]), rgb: [r, g, b], alpha: a };
+  const [r, g, b, a] = m[6].split(',').map(Number);
+  return { inner: !!m[1], x: parseFloat(m[2]), y: parseFloat(m[3]), blur: parseFloat(m[4]), spread: m[5] ? parseFloat(m[5]) : 0, rgb: [r, g, b], alpha: a };
 });
 const geometry = (l) => [l.inner, l.x, l.y, l.blur].join('|');
 
@@ -137,12 +138,14 @@ test('state shadows are aligned: default, hover, pressed and loading share one g
         if (l.alpha === 0) assert.ok(lists.some((o) => o[i].alpha > 0), `${where} ${STATES[k]}: a twin of slot ${i}`);
       });
     });
-    // a state draws exactly the layers the record gives it, in the record's own order within inner and outer
+    // a state draws exactly the layers the record gives it, painted as Sketch paints them: Sketch
+    // puts the record's last layer on top and CSS its first, so CSS lists them in reverse
     STATES.forEach((st, k) => {
       const S = values.control.states[st] || {};
       const record = seed.palettes[palette][mode];
       if (elevation !== 125) return;
-      const want = expectedState(record, mode, S.elevation, 1);
+      // an inner layer is written at 0.87 of its blur: Sketch draws radius R as sigma 0.435R (build.js)
+      const want = expectedState(record, mode, S.elevation, 1).map((l) => (l.inner ? { ...l, blur: l.blur * 0.87 } : l));
       const drawn = lists[k].filter((l) => l.alpha > 0);
       assert.equal(drawn.length, want.length, `${where} ${st}: drawn layers`);
       for (const inner of [false, true]) {
@@ -151,7 +154,7 @@ test('state shadows are aligned: default, hover, pressed and loading share one g
         const gotOrder = order(drawn);
         assert.deepEqual(gotOrder.slice().sort(), wantOrder.slice().sort(), `${where} ${st}: ${inner ? 'inner' : 'outer'} layers`);
         if (palette === 'prism') {
-          assert.deepEqual(gotOrder, wantOrder, `${where} ${st}: ${inner ? 'inner' : 'outer'} painting order`);
+          assert.deepEqual(gotOrder, wantOrder.slice().reverse(), `${where} ${st}: ${inner ? 'inner' : 'outer'} painting order`);
         }
       }
     });
@@ -378,7 +381,7 @@ test('pressed is concave: +2px, contact shadow, light at 40%, pad squeezed 1px, 
   const rules = cssRules(COMPONENT);
   assert.ok(ruleWith(rules, /\.pr-button:active:not\(:disabled\)$/, 'transform:translateY(var(--pr-button-pressed-offset', 'box-shadow:var(--pr-button-pressed-shadow'), 'press');
   assert.ok(ruleWith(rules, /\.pr-button:active:not\(:disabled\)::after/, 'opacity:var(--pr-button-pressed-light-opacity'), 'light dims');
-  assert.ok(ruleWith(rules, /\.pr-button:active:not\(:disabled\)::before/, 'inset:calc(var(--pr-haze-inset)+var(--pr-button-pressed-pad-squeeze'), 'pad squeeze');
+  assert.ok(ruleWith(rules, /\.pr-button:active:not\(:disabled\)::before/, 'inset:calc(var(--pr-haze-inset)-var(--pr-rim-width,1px)+var(--pr-button-pressed-pad-squeeze'), 'pad squeeze');
   assert.ok(!ruleWith(rules, /\.pr-button:active:not\(:disabled\) \.pr-button-face::before/, 'opacity:1'), 'the bulge goes while pressed');
   assert.ok(/^button\{transition[^}]*\}|button:active:not\(:disabled\)\{transform:translateY\(var\(--pr-button-pressed-offset/.test(read(COMPONENT).replace(/\s+/g, '')), 'the reset layer reads the token, not 1px');
   assert.ok(!/button:active:not\(:disabled\)\{transform:translateY\(1px\)\}/.test(read(COMPONENT)), 'no hardcoded 1px press');
@@ -386,8 +389,11 @@ test('pressed is concave: +2px, contact shadow, light at 40%, pad squeezed 1px, 
 
 test('R-44 2A and 3A: a 7% dark wash on quiet and danger, and a danger rim that survives hover in dark', () => {
   const rules = cssRules(COMPONENT);
-  assert.ok(ruleWith(rules, /\.pr-button\.quiet$/, 'var(--pr-quiet-dark-wash,transparent)'), 'quiet wash');
-  assert.ok(ruleWith(rules, /\.pr-button\.danger::before/, 'var(--pr-quiet-dark-wash,transparent)'), 'danger wash');
+  // the boards draw the wash as its own layer over the whole shell in every state, above the shell's
+  // inner shadows ("Resting face lift", document 04): an inset layer at the head of each list
+  assert.ok(ruleWith(rules, /^\.pr-button:is\(\.quiet,\.danger\)$/, '--pr-button-lift:inset000999pxvar(--pr-quiet-dark-wash,transparent)'), 'quiet and danger lift');
+  for (const [st, list] of [['rest', 'default'], ['convex', 'hover'], ['dipped', 'pressed'], ['held', 'loading']])
+    assert.ok(ruleWith(rules, new RegExp(`^\\.pr-button:is\\(\\.quiet,\\.danger\\)\\[data-prismata-state=${st}\\]$`), `box-shadow:var(--pr-button-lift),var(--pr-button-${list}-shadow`), `the lift kept: ${st}`);
   assert.ok(ruleWith(rules, /\.pr-button\.danger:hover:not\(:disabled\)$/, 'border-color:var(--pr-button-danger-hover-rim,var(--pr-danger-ink))'), 'danger rim on hover');
   assert.ok(ruleWith(rules, /\.pr-button\.danger:hover:not\(:disabled\) \.pr-button-face::after$/, 'border:1pxsolidvar(--pr-button-danger-hover-rim,transparent)'), 'the rim is drawn above the face, as Sketch draws it');
 });
@@ -439,9 +445,9 @@ test('held: a busy button keeps the float, takes the shallow dip and half light,
   assert.ok(held, 'held rule beats hover and press');
   assert.ok(!/opacity/.test(held.body), 'a busy button is not dimmed like a disabled one');
   assert.ok(ruleWith(rules, /\.pr-button\[aria-busy=true\]:not\(:disabled\)(:not\(\[aria-disabled=true\]\))?::after$/, 'opacity:var(--pr-button-loading-light-opacity', 'background-position:100%0'), 'light at 0.5, and hover does not slide it');
-  assert.ok(ruleWith(rules, /\.pr-button\[aria-busy=true\]:not\(:disabled\)::before$/, 'inset:var(--pr-haze-inset)'), 'a press does not squeeze a held pad');
+  assert.ok(ruleWith(rules, /\.pr-button\[aria-busy=true\]:not\(:disabled\)::before$/, 'inset:calc(var(--pr-haze-inset)-var(--pr-rim-width,1px))'), 'a press does not squeeze a held pad');
   assert.ok(ruleWith(rules, /\.pr-button\[aria-busy=true\]:not\(:disabled\)[^,]* \.pr-button-face::before$/, 'opacity:0'), 'no bulge while held');
-  assert.ok(ruleWith(rules, /\.pr-button\.quiet\[aria-busy=true\]/, 'var(--pr-quiet-dark-wash,transparent)'), 'quiet keeps its wash, not hover\'s gradient');
+  assert.ok(ruleWith(rules, /\.pr-button:is\(\.quiet,\.danger\)\[aria-busy=true\]/, 'box-shadow:var(--pr-button-lift),var(--pr-button-loading-shadow)'), 'quiet and danger keep their lift when held');
   assert.ok(rules.some((r) => /:focus-visible/.test(r.selector) && busy.test(r.selector) && r.body.includes('var(--pr-focus-ring)')), 'a busy button keeps its focus ring');
 });
 
@@ -632,7 +638,7 @@ test('selected ties with hover and press, a selected segment and a toggle set\'s
   const shell = rules.find((r) => /^:is\(button,a\.pr-button,\.pr-control\):is\(\[aria-pressed=true\]/.test(r.selector) && !/::/.test(r.selector) && r.body.includes('box-shadow:var(--pr-button-pressed-shadow'));
   assert.ok(/:not\(:disabled,\[aria-disabled=true\],\[aria-busy=true\]\):not\(\[data-swatch\],\.pr-swatch,\.pr-applied\)/.test(shell.selector), 'two :not() for hover\'s (0,4,1), and held stays held');
   // an applied filter chip stays raised, the tint on its pad (Meridian, 20 December 2026: "Keep it raised as 09 draws it")
-  assert.ok(ruleWith(rules, /^:is\(button,a\.pr-button\)\.pr-applied:is\(\[aria-pressed=true\].*::before$/, 'inset:var(--pr-haze-inset)', 'background:linear-gradient(var(--pr-selected-tint),var(--pr-selected-tint)),var(--pr-haze-fill)'), 'an applied chip: raised, the tint on its pad');
+  assert.ok(ruleWith(rules, /^:is\(button,a\.pr-button\)\.pr-applied:is\(\[aria-pressed=true\].*::before$/, 'inset:calc(var(--pr-haze-inset)-var(--pr-rim-width,1px))', 'background:linear-gradient(var(--pr-selected-tint),var(--pr-selected-tint)),var(--pr-haze-fill)'), 'an applied chip: raised, the tint on its pad');
   assert.ok(ruleWith(rules, /^\.pr-button:is\(\.primary,\.secondary\):is\(\[aria-pressed=true\]/, 'color:var(--pr-text)'), 'a tinted variant\'s label takes the text over the tint');
   assert.ok(ruleWith(rules, /^\.pr-group > .*:not\(\[data-swatch\],\.pr-swatch,\.pr-applied\).*::before$/, 'inset:4px', 'border-radius:999px', 'box-shadow:inset00099pxvar(--pr-selected-tint),var(--pr-shadow-dipped)'), 'segment: the patch 4px in, tint over dip');
   assert.ok(ruleWith(rules, /^\.pr-group > \.pr-indicator\.pill$/, 'border:4pxsolidtransparent', 'box-shadow:inset00099pxvar(--pr-selected-tint),var(--pr-shadow-dipped)'), 'the toggle set\'s pill is the same patch');

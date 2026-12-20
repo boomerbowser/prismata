@@ -147,7 +147,7 @@ public enum PrismataToken {
     public static let overlayAccessibleOpacity = "0.88"
     public static let actionRadius = "999px"
     public static let actionMinTarget = "48px"
-    public static let actionPaddingBlock = "15px"
+    public static let actionPaddingBlock = "12px"
     public static let actionPaddingInline = "24px"
     public static let actionGap = "9px"
     public static let actionDisabledOpacity = "0.55"
