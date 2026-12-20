@@ -46,6 +46,14 @@ Moved to its own session (Meridian, 20 December 2026). What it covered, and wher
 - [ ] Run `read-depth-palettes.mjs` on the site's screenshots and diff signs & magnitudes against `baseline/exports/review/depth-reading-palettes.txt`.
 - [ ] Write the `B-7` Web Conformance Report + side-by-side diffs (`proposals/2026-12-XX-web-conformance-report.md`) for Meridian's `B-7` sign-off, run `research` reviewer (`P-36 A`), open PRs cleanly, and hand off to Meridian for sibling library rollouts (`rust/`, `swiftui/`, `compose/`, `native/`).
 
+### Task 5: Foundations pages on the site (added 20 December 2026)
+Meridian: "Add to the end of Stage 7 that there should be examples in the Foundations pages (A Studies section for the Principles, Materials, Colour, Typography & Icons, Elevation, Spacing, and Motion pages respectively that shows what's described), and that the Foundations Overview page and in-page navigation bar both need to be updated to support the other's contents (i.e. Atmosphere and Overlays should be replaced with Principles (which should be the first box on the Overview page) and Tokens respectively. Atmosphere itself should be within the contents of Colour, and Overlays should be within the contents of Materials. Typography and Icons should be grouped together as one page, and Accessibility should be within the contents of Principles.)"
+
+- [ ] A **Studies** section on each of Principles, Materials, Colour, Typography & Icons, Elevation, Spacing and Motion, with live examples of what the page describes, drawn with core's classes.
+- [ ] The Overview grid and the in-page navigation list the same pages: Principles (first box), Materials, Colour, Typography & Icons, Elevation, Spacing, Motion, Tokens. Atmosphere and Overlays leave the Overview.
+- [ ] Atmosphere moves into Colour, Overlays into Materials, Accessibility into Principles; Typography and Icons become one page.
+- [ ] The site's checks pass, every page loads without console errors, and the spacing measure finds nothing.
+
 ---
 
 ## Not in this plan
