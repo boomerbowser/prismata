@@ -4631,7 +4631,9 @@
       "category": "screens",
       "surface": [
         "plastic",
-        "frost"
+        "frost",
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -4661,7 +4663,10 @@
       "name": "View stack",
       "category": "screens",
       "surface": [
-        "none"
+        "plastic",
+        "frost",
+        "resin",
+        "haze"
       ],
       "motion": [
         "view-push-in",
@@ -4681,7 +4686,9 @@
       "category": "screens",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "plastic",
+        "resin"
       ],
       "motion": [
         "page-in"
@@ -4699,7 +4706,10 @@
       "name": "Split view",
       "category": "screens",
       "surface": [
-        "none"
+        "plastic",
+        "resin",
+        "haze",
+        "control"
       ],
       "motion": [
         "resize-settle"
@@ -4717,7 +4727,8 @@
       "name": "Command bar",
       "category": "screens",
       "surface": [
-        "dock"
+        "dock",
+        "resin"
       ],
       "status": {
         "web": "implemented",
@@ -4749,7 +4760,8 @@
       "category": "screens",
       "surface": [
         "plastic",
-        "frost"
+        "frost",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -4764,7 +4776,9 @@
       "name": "Focus mode",
       "category": "screens",
       "surface": [
-        "none"
+        "plastic",
+        "frost",
+        "haze"
       ],
       "motion": [
         "page-in",
@@ -4783,7 +4797,8 @@
       "name": "Empty screen",
       "category": "screens",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "plastic"
       ],
       "motion": [
         "empty-in"
@@ -4801,7 +4816,8 @@
       "name": "Error screen",
       "category": "screens",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "plastic"
       ],
       "motion": [
         "page-in"
@@ -4819,7 +4835,9 @@
       "name": "Loading screen",
       "category": "screens",
       "surface": [
-        "none"
+        "plastic",
+        "resin",
+        "haze"
       ],
       "motion": [
         "skeleton-resolve"
@@ -4837,7 +4855,8 @@
       "name": "Offline screen",
       "category": "screens",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "plastic"
       ],
       "motion": [
         "page-in"
@@ -4855,7 +4874,8 @@
       "name": "Not found screen",
       "category": "screens",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "plastic"
       ],
       "motion": [
         "page-in"
@@ -4873,7 +4893,8 @@
       "name": "Permission screen",
       "category": "screens",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "plastic"
       ],
       "motion": [
         "page-in"
