@@ -1280,9 +1280,19 @@ span.pr-field-shell::after {
     padding:0; /* the minimum size gives the height: padding above and below would overflow the round and push the glyph down */
     justify-content:center
 }
+/* A plane is the 48pt shell, its segments filling it inside the rim (document 04: Button group
+ * and Split button, each plane 48pt tall). The round action at a plane's end is 44pt, 2pt in from
+ * the plane's outer edge (the open split button's dip, 44 x 44 at 2, 2). */
+.pr-group > :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button {
+    min-height:calc(48px - 2 * var(--pr-rim-width, 1px));
+    padding-block:0
+}
 .pr-group > :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.icon-only {
     border-radius:50%;
-    margin:4px
+    min-height:44px;
+    block-size:44px;
+    inline-size:44px;
+    margin:calc(2px - var(--pr-rim-width, 1px))
 }
 
 /* Selected (R-31, R-39, R-40; Stage 3, task 7).
