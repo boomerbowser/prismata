@@ -97,6 +97,26 @@
    ]
   },
   {
+   "category": "layout",
+   "file": "layout.json",
+   "components": [
+    "app-shell",
+    "container",
+    "grid",
+    "simple-grid",
+    "stack",
+    "group",
+    "divider",
+    "aspect-ratio",
+    "scroll-area",
+    "center",
+    "space",
+    "app-bar",
+    "masonry",
+    "overflow-list"
+   ]
+  },
+  {
    "category": "navigation",
    "file": "navigation.json",
    "components": [
@@ -142,7 +162,6 @@
   "charts",
   "commerce",
   "data-display",
-  "layout",
   "media",
   "screens",
   "typography",

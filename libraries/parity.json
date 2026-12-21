@@ -34,7 +34,9 @@
       "surface": [
         "plastic",
         "frost",
-        "dock"
+        "dock",
+        "control",
+        "stone"
       ],
       "status": {
         "web": "implemented",
@@ -229,8 +231,8 @@
       "name": "Overflow list",
       "category": "layout",
       "surface": [
-        "none",
-        "frost"
+        "frost",
+        "control"
       ],
       "status": {
         "web": "implemented",
