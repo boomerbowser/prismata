@@ -220,6 +220,37 @@
     "text-balance",
     "gradient-text"
    ]
+  },
+  {
+   "category": "utility",
+   "file": "utility.json",
+   "components": [
+    "visually-hidden",
+    "skip-link",
+    "focus-trap",
+    "transition",
+    "direction-provider",
+    "theme-provider",
+    "reduced-effects",
+    "resizable",
+    "watermark",
+    "qr-code",
+    "click-away",
+    "animate-on-scroll",
+    "no-ssr",
+    "global-styles",
+    "terminal",
+    "border-beam",
+    "pressable",
+    "focusable",
+    "drag-handle",
+    "drop-indicator",
+    "virtualizer",
+    "shared-element-transition",
+    "toolbar",
+    "router-provider",
+    "ssr-provider"
+   ]
   }
  ],
  "pending": [
@@ -227,7 +258,6 @@
   "charts",
   "commerce",
   "media",
-  "screens",
-  "utility"
+  "screens"
  ]
 }
