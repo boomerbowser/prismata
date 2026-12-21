@@ -33,6 +33,18 @@ jobs:
           node-version: 22
       - run: npm ci --no-audit --no-fund
 
+      # main is the release branch: from 4.0.0 (20 December 2026) it carries a release,
+      # which the publish workflow puts on latest, never a pre-release. A pre-release
+      # (X.Y.Z-alpha.N) is made on next and published under next.
+      - name: main carries a release, not a pre-release
+        if: github.ref == 'refs/heads/main' || github.base_ref == 'main'
+        run: |
+          v="$(node -p "require('./packages/npm/package.json').version")"
+          case "$v" in
+            *-*) echo "::error::main carries $v, a pre-release; main publishes to latest, so its version must be X.Y.Z"; exit 1 ;;
+            *) echo "main carries $v, a release" ;;
+          esac
+
       # Builds everything the library generates (tokens, catalogue, the
       # exported theme and the reference sections in packages/npm/docs/), then runs the
       # core contracts, the token validator (contrast included), the motion
