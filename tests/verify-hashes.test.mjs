@@ -26,3 +26,26 @@ test('a damaged, a missing and an unlisted picture each fail, by name', () => {
   assert.ok(fails.includes(`${missing}: missing`));
   assert.ok(fails.includes('unlisted.png: not in the manifest'));
 });
+
+// The review of 20 December: stale pictures and a silently shrunk set are caught without Sketch.
+test('a changed source document, and a picture dropped with its manifest row, each fail', () => {
+  const tmp = fs.mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'ref-stale-'));
+  const docs = path.join(tmp, 'docs'); fs.mkdirSync(docs);
+  const src = path.join(path.dirname(REFERENCE), '..', 'Prismata Baseline');
+  for (const f of fs.readdirSync(src)) if (f.endsWith('.sketch')) fs.symlinkSync(path.join(src, f), path.join(docs, f));
+  // A changed document that still reads: the same archive with a one-byte ZIP comment.
+  fs.unlinkSync(path.join(docs, '03 Motion.sketch'));
+  const changed = Buffer.concat([fs.readFileSync(path.join(src, '03 Motion.sketch')), Buffer.from([0x21])]);
+  changed.writeUInt16LE(1, changed.length - 1 - 22 + 20);
+  fs.writeFileSync(path.join(docs, '03 Motion.sketch'), changed);
+  // A picture and its row removed together.
+  const record = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
+  const dropped = Object.keys(record.pictures)[0];
+  delete record.pictures[dropped];
+  const manifest = path.join(tmp, 'manifest.json'); fs.writeFileSync(manifest, JSON.stringify(record));
+  const dir = path.join(tmp, 'png'); fs.mkdirSync(dir);
+  for (const n of Object.keys(record.pictures)) fs.symlinkSync(path.join(REFERENCE, n), path.join(dir, n));
+  const { fails } = verifyHashes(dir, manifest, docs);
+  assert.ok(fails.some((f) => f.startsWith('03 Motion: changed since the pictures were exported')), fails.join('\n'));
+  assert.ok(fails.includes(`${dropped}: in the reference set, not in the manifest`), fails.join('\n'));
+});
