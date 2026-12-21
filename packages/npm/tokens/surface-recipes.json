@@ -138,7 +138,7 @@
       "haze": null,
       "feather": null,
       "extras": {
-        "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
+        "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse 134.35% 124.45% at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse 135.76% 124.45% at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
         "background-image": "var(--pr-atmosphere-image)",
         "isolation": "isolate"
       },
@@ -4978,7 +4978,7 @@
       "haze": null,
       "feather": null,
       "extras": {
-        "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
+        "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse 134.35% 124.45% at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse 135.76% 124.45% at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
         "isolation": "isolate",
         "position": "relative"
       },
@@ -5136,7 +5136,7 @@
             "--_reverie": "var(--pr-overlay-is-reverie) var(--_p-reverie)",
             "--_sky": "var(--pr-overlay-is-sky) var(--_p-sky)",
             "--_sky-filter": "var(--pr-overlay-is-sky) opacity(.88)",
-            "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
+            "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse 134.35% 124.45% at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse 135.76% 124.45% at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
             "backdrop-filter": "var(--_f-reverie,var(--_f-glimmer,none))",
             "filter": "var(--_sky-filter,none)"
           },
@@ -5273,7 +5273,7 @@
       "haze": null,
       "feather": null,
       "extras": {
-        "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
+        "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse 134.35% 124.45% at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse 135.76% 124.45% at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
         "isolation": "isolate",
         "position": "relative"
       },
@@ -5431,7 +5431,7 @@
             "--_reverie": "var(--pr-overlay-is-reverie) var(--_p-reverie)",
             "--_sky": "var(--pr-overlay-is-sky) var(--_p-sky)",
             "--_sky-filter": "var(--pr-overlay-is-sky) opacity(.88)",
-            "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
+            "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse 134.35% 124.45% at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse 135.76% 124.45% at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
             "backdrop-filter": "var(--_f-reverie,var(--_f-glimmer,none))",
             "filter": "var(--_sky-filter,none)"
           },
@@ -5618,7 +5618,7 @@
           "--_reverie": "var(--pr-overlay-is-reverie) var(--_p-reverie)",
           "--_sky": "var(--pr-overlay-is-sky) var(--_p-sky)",
           "--_sky-filter": "var(--pr-overlay-is-sky) opacity(.88)",
-          "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
+          "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse 134.35% 124.45% at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse 135.76% 124.45% at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
           "-webkit-backdrop-filter": "var(--_f-reverie,var(--_f-glimmer,none))",
           "backdrop-filter": "var(--_f-reverie,var(--_f-glimmer,none))",
           "background": "var(--_reverie,var(--_oasis,var(--_aura,var(--_sky,var(--_glimmer)))))",

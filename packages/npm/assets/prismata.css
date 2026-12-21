@@ -22,7 +22,11 @@
    blurring live. It is substituted here, so it carries this scope's palette.
    --pr-atmosphere-base is set only where the base is not --pr-canvas: the
    inactive window below. */
-:is(.pr-plastic,.pr-foundation,.pr-overlay,.pr-mirage),.pr-dialog::backdrop{--pr-atmosphere-image:radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse at 96% 88%,var(--pr-atmosphere-two),transparent 63%)}
+/* The atmosphere as the baseline draws it: each corner light's ellipse reaches √2 times the
+   farther edge on each axis (134.35% by 124.45% from 5% 12%; 135.76% by 124.45% from 96% 88%),
+   the size build.js gives it on every board. CSS's own farthest-corner ellipse is narrower and
+   fades out sooner, which left a page paler than its board. */
+:is(.pr-plastic,.pr-foundation,.pr-overlay,.pr-mirage),.pr-dialog::backdrop{--pr-atmosphere-image:radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse 134.35% 124.45% at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse 135.76% 124.45% at 96% 88%,var(--pr-atmosphere-two),transparent 63%)}
 :is(.pr-plastic,.pr-foundation){background-color:var(--pr-canvas);background-image:var(--pr-atmosphere-image);isolation:isolate}
 :is(.pr-haze,.pr-surface){background:var(--pr-surface);border:1px solid var(--pr-edge);border-radius:var(--pr-radius);box-shadow:var(--pr-shadow-content);color:var(--pr-text)}
 :is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass){position:relative;isolation:isolate;border:1px solid var(--pr-rim);box-shadow:var(--pr-shadow-panel);border-radius:calc(var(--pr-radius) + 6px)}
@@ -219,10 +223,45 @@ dialog.pr-dialog{position:fixed}
    comes after them, so it wins on order alone without raising specificity. */
 .pr-scroll-x{overflow-x:auto;overflow-y:hidden;scrollbar-gutter:auto;overscroll-behavior-x:contain}
 
+/* A scroller with no material of its own takes the scroll area's scrollbar, the one the
+   baseline draws: the palette's muted ink, the thumb at 60% on a track at 16%. Frost and
+   Resin, below, replace it. */
+.pr-scroll{scrollbar-color:var(--pr-scroll-area-thumb) var(--pr-scroll-area-track)}
 /* A dialog is a reading surface, so it takes the Frost scrollbar; the table
    scroller is a Resin plane and takes the Resin one. */
 .pr-scroll-frost,.pr-dialog{scrollbar-color:var(--pr-scrollbar-frost-thumb) var(--pr-scrollbar-track)}
 .pr-scroll-resin,.pr-table-scroll{scrollbar-color:var(--pr-scrollbar-resin-thumb) var(--pr-scrollbar-track)}
+
+/* Scroll area (the layout catalogue's scroll-area). A bounded region whose scrollbar is
+ * drawn as real elements, so it is the baseline's bar on every engine: one 6pt bar
+ * (`--pr-scrollbar-width`) with round ends, 8pt in from the viewport's side and from both
+ * ends (`--pr-scroll-area-inset`), the thumb in muted ink at 60% on a track at 16%.
+ *
+ *   <div class="pr-scroll-area">
+ *     <div class="pr-scroll-area-viewport" tabindex="0">…content…</div>
+ *     <div class="pr-scroll-area-track" aria-hidden="true"><div class="pr-scroll-area-thumb"></div></div>
+ *   </div>
+ *
+ * `@prismata/core/core/scroll-area` sizes and places the thumb, lets it be dragged, and
+ * marks the region `data-scroll-area` (`at-start`, `scrolling`, `at-end`), the states the
+ * catalogue names. Until it runs, the drawn bar stays hidden and the viewport keeps a
+ * native scrollbar in the same inks, so nothing is lost without script. */
+.pr-scroll-area{position:relative;border-radius:inherit}
+.pr-scroll-area-viewport{overflow:auto;max-block-size:inherit;block-size:100%;border-radius:inherit;
+  scrollbar-width:thin;scrollbar-color:var(--pr-scroll-area-thumb) var(--pr-scroll-area-track);
+  scroll-padding-block:var(--pr-scroll-fade);touch-action:pan-x pan-y}
+.pr-scroll-area-track{display:none;position:absolute;inset-block:var(--pr-scroll-area-inset);
+  inset-inline-end:var(--pr-scroll-area-inset);inline-size:var(--pr-scrollbar-width);
+  border-radius:calc(var(--pr-scrollbar-width) / 2);background:var(--pr-scroll-area-track)}
+.pr-scroll-area-thumb{position:absolute;inset-inline:0;inset-block-start:var(--pr-scroll-area-thumb-offset,0px);
+  block-size:var(--pr-scroll-area-thumb-length,40%);min-block-size:var(--pr-scrollbar-thumb-min);
+  border-radius:inherit;background:var(--pr-scroll-area-thumb);touch-action:none}
+.pr-scroll-area[data-scroll-area] > .pr-scroll-area-viewport{scrollbar-width:none}
+.pr-scroll-area[data-scroll-area]:not([data-scroll-area=none]) > .pr-scroll-area-track{display:block}
+@media(forced-colors:active){
+  .pr-scroll-area-track{background:Canvas;outline:1px solid CanvasText}
+  .pr-scroll-area-thumb{background:CanvasText}
+}
 
 /* Reduced transparency and forced colours: keep the shape, drop the translucency. */
 [data-effects=opaque] :is(.pr-scroll-frost,.pr-scroll-resin){
@@ -318,6 +357,10 @@ dialog.pr-dialog{position:fixed}
     background-clip:padding-box;
     min-height:var(--pr-scrollbar-thumb-min);min-width:var(--pr-scrollbar-thumb-min);
   }
+  .pr-scroll::-webkit-scrollbar-track{background:var(--pr-scroll-area-track)}
+  /* An engine without scrollbar-width hides the native bar this way once the drawn one shows. */
+  .pr-scroll-area[data-scroll-area] > .pr-scroll-area-viewport::-webkit-scrollbar{display:none}
+  .pr-scroll::-webkit-scrollbar-thumb{background-color:var(--pr-scroll-area-thumb)}
   :is(.pr-scroll-frost,.pr-dialog)::-webkit-scrollbar-thumb{background-color:var(--pr-scrollbar-frost-thumb)}
   :is(.pr-scroll-resin,.pr-table-scroll)::-webkit-scrollbar-thumb{background-color:var(--pr-scrollbar-resin-thumb)}
   :is(.pr-scroll-frost,.pr-scroll-resin)::-webkit-scrollbar-thumb:hover{
@@ -1252,17 +1295,17 @@ span.pr-field-shell::after {
  * further, and a held one stays held. A
  * dock, a navigation entry and a toggle set with a placed pill keep their own
  * selection, and a swatch takes no tint (16A). */
-:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *)) {
+:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch,.pr-applied):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *)) {
     transform:translateY(var(--pr-button-pressed-offset,2px));
     box-shadow:var(--pr-button-pressed-shadow);
     background-image:none;
     --pr-state-image:none
 }
-:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *))::after {
+:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch,.pr-applied):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *))::after {
     opacity:var(--pr-button-pressed-light-opacity,0.4);
     background-position:100% 0
 }
-:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *))::before {
+:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch,.pr-applied):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *))::before {
     /* Sketch lays the tint at the pad's own inset, 8px, crisp, over the
        squeezed and feathered pad; the tint covers that pad, so this draws the
        tint and the Haze under it as one crisp layer at 8px. */
@@ -1271,8 +1314,18 @@ span.pr-field-shell::after {
     --pr-pad-image:linear-gradient(var(--pr-selected-tint),var(--pr-selected-tint));
     filter:none
 }
-:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *)) .pr-button-face::before {
+:is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch,.pr-applied):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,:is(.pr-dock,.pr-dock-inner,.pr-group:has(> .pr-indicator.pill[data-placed])) *)) .pr-button-face::before {
     opacity:0
+}
+/* An applied filter chip (Meridian, 20 December 2026: "Keep it raised as 09 draws it").
+ * 09's filter panel draws an applied chip as "Chip / applied / default": the chip keeps its
+ * raised shell, light and pad, and the selected tint lies over the pad alone, crisp at the
+ * pad's inset. Put .pr-applied on a toggle chip that is aria-pressed. */
+:is(button,a.pr-button).pr-applied:is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true])::before {
+    inset:var(--pr-haze-inset);
+    background:linear-gradient(var(--pr-selected-tint),var(--pr-selected-tint)),var(--pr-haze-fill);
+    --pr-pad-image:linear-gradient(var(--pr-selected-tint),var(--pr-selected-tint));
+    filter:none
 }
 /* A tinted variant's label sat on its own colour; over the tint it takes the
  * text, as the neutral label does. */
@@ -1282,15 +1335,15 @@ span.pr-field-shell::after {
 /* A selected segment stays on the plane (Sketch, segmentedCell): the dipped
  * recipe's inner layers and the tint over them, 4px inside the segment with a
  * pill's ends, and the label in on-primary-soft. */
-.pr-group > :is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)) {
+.pr-group > :is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch,.pr-applied):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)) {
     transform:none;
     box-shadow:none;
     color:var(--pr-on-primary-soft)
 }
-.pr-group > :is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle))::after {
+.pr-group > :is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch,.pr-applied):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle))::after {
     opacity:var(--pr-button-default-light-opacity,1)
 }
-.pr-group > :is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle))::before {
+.pr-group > :is(button,a.pr-button,.pr-control):is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-prismata-state=selected]):not(:disabled,[aria-disabled=true],[aria-busy=true]):not([data-swatch],.pr-swatch,.pr-applied):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle))::before {
     inset:4px;
     border-radius:999px;
     background:transparent;
@@ -1518,6 +1571,14 @@ span.pr-field-shell::after {
     opacity:1;
     animation:pr-loading-turn var(--pr-flow) linear infinite
 }
+/* A ring on its own: a row, a card or a summary held while its work runs (the baseline
+ * draws it in a cart line, an order summary, a delivery estimate and a filter group, 16pt
+ * across and 2pt thick, as in a button). The element whose work it is carries aria-busy,
+ * and the ring is its child. */
+[aria-busy=true] > .pr-loading-ring {
+    opacity:1;
+    animation:pr-loading-turn var(--pr-flow) linear infinite
+}
 @keyframes pr-loading-turn {
     from { transform:rotate(var(--pr-loading-ring-still-rotation,0deg)) }
     to { transform:rotate(calc(var(--pr-loading-ring-still-rotation,0deg) + 360deg)) }
@@ -1584,7 +1645,9 @@ span.pr-field-shell::after {
  * its arc at the rest rotation, and an indeterminate bar holds a segment 40% of
  * its track wide, centred, touching neither end so it never reads as progress. */
 @media(prefers-reduced-motion:reduce) {
-:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true] > .pr-loading-ring {
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true] > .pr-loading-ring,
+.pr-field-shell[aria-busy=true] .pr-loading-ring,
+[aria-busy=true] > .pr-loading-ring {
     animation:none;
     transform:rotate(var(--pr-loading-ring-still-rotation,0deg))
 }
@@ -1595,7 +1658,9 @@ span.pr-field-shell::after {
     transform:none
 }
 }
-html[data-motion=reduce] :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true] > .pr-loading-ring {
+html[data-motion=reduce] :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true] > .pr-loading-ring,
+html[data-motion=reduce] .pr-field-shell[aria-busy=true] .pr-loading-ring,
+html[data-motion=reduce] [aria-busy=true] > .pr-loading-ring {
     animation:none;
     transform:rotate(var(--pr-loading-ring-still-rotation,0deg))
 }

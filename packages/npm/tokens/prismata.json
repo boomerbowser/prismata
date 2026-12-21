@@ -1357,12 +1357,13 @@
       "disabledOpacity": 0.55
     },
     "scrollbar": {
-      "width": 10,
+      "width": 6,
       "thumbMinLength": 32,
-      "inset": 2
+      "inset": 0
     },
     "scrollArea": {
-      "fadeDepth": 24
+      "fadeDepth": 24,
+      "inset": 8
     },
     "layout": {
       "containerMax": 1536,
