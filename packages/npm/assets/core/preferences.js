@@ -13,7 +13,8 @@
   'use strict';
 
   const RANGES = {
-    atmosphere: [15, 90],
+    /* 15-100 since 4.0 (R-52 3A); the record's semantic.range is the source. */
+    atmosphere: [15, 100],
     translucency: [35, 85],
     elevation: [60, 150],
     radius: [14, 28],
@@ -24,6 +25,8 @@
     mode: ['light', 'dark', 'system'],
     density: ['comfortable', 'compact'],
     font: ['manrope', 'system'],
+    /* The five overlays (R-20); Glimmer is the default. */
+    overlay: ['glimmer', 'reverie', 'oasis', 'aura', 'sky'],
   };
 
   const FLAGS = ['reduced', 'reduceMotion'];
