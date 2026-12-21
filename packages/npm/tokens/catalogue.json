@@ -355,7 +355,7 @@
         {
           "id": "app-shell",
           "name": "App shell",
-          "anatomy": "Plastic foundation, optional Frost sidebar and header, a content region, and a floating Resin destination group.",
+          "anatomy": "A Plastic viewport, a Frost panel holding a title and a search glyph and a content region. When expanded or collapsed, a Frost panel holding three destinations. When narrow, a Resin shell holding its light, a Stone backing and three destinations. It uses the nav rail, the app bar and the dock.",
           "states": [
             "expanded",
             "collapsed",
@@ -365,7 +365,9 @@
           "surface": [
             "plastic",
             "frost",
-            "dock"
+            "dock",
+            "control",
+            "stone"
           ],
           "geometry": "Panel radius = content radius + 6px",
           "semantics": "Landmark roles: banner, navigation, main, contentinfo. One main per view.",
@@ -375,12 +377,13 @@
             "mantine:AppShell",
             "antd:Layout",
             "mui:Box+Drawer"
-          ]
+          ],
+          "summary": "Plastic foundation, optional Frost sidebar and header, a content region, and a floating Resin destination group."
         },
         {
           "id": "container",
           "name": "Container",
-          "anatomy": "Max-width reading column with responsive gutters.",
+          "anatomy": "The viewport, with no material of its own and a container region holding a content title and a content body.",
           "states": [
             "default"
           ],
@@ -396,12 +399,13 @@
             "mantine:Container",
             "mui:Container",
             "antd:Layout.Content"
-          ]
+          ],
+          "summary": "Max-width reading column with responsive gutters."
         },
         {
           "id": "grid",
           "name": "Grid",
-          "anatomy": "Column grid with a consistent gutter and responsive column counts.",
+          "anatomy": "Four cell regions holding a span.",
           "states": [
             "default"
           ],
@@ -417,12 +421,13 @@
             "mantine:Grid",
             "mui:Grid",
             "antd:Row+Col"
-          ]
+          ],
+          "summary": "Column grid with a consistent gutter and responsive column counts."
         },
         {
           "id": "simple-grid",
           "name": "Simple grid",
-          "anatomy": "Equal-width auto-flowing cells.",
+          "anatomy": "Five item regions holding a label.",
           "states": [
             "default"
           ],
@@ -438,12 +443,13 @@
             "mantine:SimpleGrid",
             "mui:Grid",
             "antd:Row"
-          ]
+          ],
+          "summary": "Equal-width auto-flowing cells."
         },
         {
           "id": "stack",
           "name": "Stack",
-          "anatomy": "Vertical arrangement with one spacing value between children.",
+          "anatomy": "Three item regions holding a label.",
           "states": [
             "default"
           ],
@@ -459,12 +465,13 @@
             "mantine:Stack",
             "mui:Stack",
             "antd:Space"
-          ]
+          ],
+          "summary": "Vertical arrangement with one spacing value between children."
         },
         {
           "id": "group",
           "name": "Group",
-          "anatomy": "Horizontal arrangement with wrapping and alignment control.",
+          "anatomy": "Two control buttons, a control button in the primary colour and a bound region.",
           "states": [
             "default",
             "wrapped"
@@ -481,12 +488,13 @@
             "mantine:Group",
             "mui:Stack",
             "antd:Space"
-          ]
+          ],
+          "summary": "Horizontal arrangement with wrapping and alignment control."
         },
         {
           "id": "divider",
           "name": "Divider",
-          "anatomy": "A hairline rule, optionally with a centred or leading label.",
+          "anatomy": "A hairline. When plain or labelled, an above and a below. When vertical, a leading item and a trailing item. When labelled, a divider label and a hairline.",
           "states": [
             "plain",
             "labelled",
@@ -506,12 +514,13 @@
             "antd:Divider",
             "material3:Divider",
             "fluent:Divider"
-          ]
+          ],
+          "summary": "A hairline rule, optionally with a centred or leading label."
         },
         {
           "id": "aspect-ratio",
           "name": "Aspect ratio",
-          "anatomy": "A box that reserves a fixed ratio before its content loads.",
+          "anatomy": "A ratio box region holding a ratio.",
           "states": [
             "default"
           ],
@@ -527,12 +536,13 @@
             "mantine:AspectRatio",
             "mui:Box",
             "antd:—"
-          ]
+          ],
+          "summary": "A box that reserves a fixed ratio before its content loads."
         },
         {
           "id": "scroll-area",
           "name": "Scroll area",
-          "anatomy": "A bounded scrolling region with a Prismata scrollbar and edge fades.",
+          "anatomy": "The viewport, with no material of its own, four rows, a scroll track and a scroll thumb.",
           "states": [
             "at-start",
             "scrolling",
@@ -551,12 +561,13 @@
             "mui:Box",
             "antd:—",
             "hig:Scroll views"
-          ]
+          ],
+          "summary": "A bounded scrolling region with a Prismata scrollbar and edge fades."
         },
         {
           "id": "center",
           "name": "Center",
-          "anatomy": "Centres a single child on both axes.",
+          "anatomy": "A bound region and a control button in the primary colour.",
           "states": [
             "default"
           ],
@@ -572,12 +583,13 @@
             "mantine:Center",
             "mui:Box",
             "antd:Flex"
-          ]
+          ],
+          "summary": "Centres a single child on both axes."
         },
         {
           "id": "space",
           "name": "Space",
-          "anatomy": "An explicit gap from the spacing scale.",
+          "anatomy": "An above region holding a label, a dimension, a dimension value and a below region holding a label.",
           "states": [
             "default"
           ],
@@ -593,12 +605,13 @@
             "mantine:Space",
             "mui:Box",
             "antd:Space"
-          ]
+          ],
+          "summary": "An explicit gap from the spacing scale."
         },
         {
           "id": "app-bar",
           "name": "App bar",
-          "anatomy": "A Frost band across the top of a view, holding a title, navigation affordances and actions.",
+          "anatomy": "A Frost panel holding a title, a user glyph and a search glyph. When scrolled, a line under the bar.",
           "states": [
             "at-rest",
             "scrolled",
@@ -618,12 +631,13 @@
             "hig:Navigation bars",
             "material3:Top app bar",
             "fluent:Toolbar"
-          ]
+          ],
+          "summary": "A Frost band across the top of a view, holding a title, navigation affordances and actions."
         },
         {
           "id": "masonry",
           "name": "Masonry",
-          "anatomy": "A column layout that packs items of unequal height without stretching them.",
+          "anatomy": "Six tile regions.",
           "states": [
             "at-rest",
             "reflowing"
@@ -639,12 +653,13 @@
           "parity": [
             "antd:Masonry",
             "mui:Masonry"
-          ]
+          ],
+          "summary": "A column layout that packs items of unequal height without stretching them."
         },
         {
           "id": "overflow-list",
           "name": "Overflow list",
-          "anatomy": "A single row that measures itself and moves what does not fit into a menu.",
+          "anatomy": "Two item buttons and a bound region. When all visible, an item button. When overflowing, an overflow trigger button. When menu open, a Resin shell holding an overflow label and a Frost panel holding a row. It uses the menu.",
           "states": [
             "all-visible",
             "overflowing",
@@ -652,8 +667,8 @@
           ],
           "material": "Children keep theirs; the overflow menu is Frost",
           "surface": [
-            "none",
-            "frost"
+            "frost",
+            "control"
           ],
           "geometry": "Overflow trigger is a pill and reaches 44px.",
           "semantics": "The overflow trigger names how many items it holds; hidden items stay reachable.",
@@ -661,7 +676,8 @@
           "product": "Item content, priority order",
           "parity": [
             "mantine:OverflowList"
-          ]
+          ],
+          "summary": "A single row that measures itself and moves what does not fit into a menu."
         }
       ]
     },
@@ -854,7 +870,7 @@
         {
           "id": "pagination",
           "name": "Pagination",
-          "anatomy": "A previous button, a page: a Resin shell holding its light, a Haze pad, the selected tint when default, disabled, hover or focus and a label, a page 2 button, a page 3 button, an ellipsis and a next button. Current takes the selected tint.",
+          "anatomy": "A previous button, a page: a Resin shell holding its light, a Haze pad, the selected tint when default, disabled, hover or focus and a label, two page buttons, an ellipsis and a next button. Current takes the selected tint.",
           "states": [
             "default",
             "current",

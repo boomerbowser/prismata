@@ -187,7 +187,7 @@
     {
       "id": "pagination",
       "name": "Pagination",
-      "anatomy": "A previous button, a page: a Resin shell holding its light, a Haze pad, the selected tint when default, disabled, hover or focus and a label, a page 2 button, a page 3 button, an ellipsis and a next button. Current takes the selected tint.",
+      "anatomy": "A previous button, a page: a Resin shell holding its light, a Haze pad, the selected tint when default, disabled, hover or focus and a label, two page buttons, an ellipsis and a next button. Current takes the selected tint.",
       "states": [
         "default",
         "current",

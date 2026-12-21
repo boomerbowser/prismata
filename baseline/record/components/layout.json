@@ -1,0 +1,833 @@
+{
+ "$about": "Prismata's component model: layout. Written from the drawings of 07 Layout and utility (the Layout page). Each part is named as the drawing names its layer, or says so with drawnAs; geometry is references into record/seed.json. Most layout components have no material: the boards draw their regions as outlines (Region / …) and their notes, which say so. The app shell holds a sidebar, an app bar and, when narrow, a destination dock.",
+ "category": "layout",
+ "components": [
+  {
+   "id": "app-shell",
+   "role": "container",
+   "layout": {
+    "direction": "layer"
+   },
+   "uses": [
+    "nav-rail",
+    "app-bar",
+    "dock"
+   ],
+   "parts": [
+    {
+     "name": "Viewport",
+     "kind": "frame",
+     "surface": "plastic",
+     "level": "content"
+    },
+    {
+     "name": "Sidebar",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "when": [
+      "expanded",
+      "collapsed"
+     ],
+     "parts": [
+      {
+       "name": "Destination 1",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "face",
+         "drawnAs": "Shell"
+        },
+        {
+         "name": "Tint",
+         "kind": "face",
+         "drawnAs": "Selected tint"
+        },
+        {
+         "name": "Icon",
+         "kind": "symbol",
+         "drawnAs": "home"
+        },
+        {
+         "name": "Label",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "expanded"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Destination 2",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Icon",
+         "kind": "symbol",
+         "drawnAs": "folder"
+        },
+        {
+         "name": "Label",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "expanded"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Destination 3",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Icon",
+         "kind": "symbol",
+         "drawnAs": "users"
+        },
+        {
+         "name": "Label",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "expanded"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "App bar",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Title",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "App bar title"
+      },
+      {
+       "name": "Search",
+       "kind": "symbol",
+       "drawnAs": "search",
+       "role": "action"
+      }
+     ]
+    },
+    {
+     "name": "Content region",
+     "kind": "slot",
+     "content": "The view the shell holds",
+     "parts": [
+      {
+       "name": "Content title",
+       "kind": "label",
+       "type": "body"
+      },
+      {
+       "name": "Content body",
+       "kind": "label",
+       "type": "caption"
+      }
+     ]
+    },
+    {
+     "name": "Dock",
+     "kind": "shell",
+     "drawnAs": "Shell",
+     "surface": "control",
+     "level": "float",
+     "when": [
+      "narrow"
+     ],
+     "geometry": {
+      "corner": "control.shell.corner",
+      "rim": "control.shell.rim"
+     },
+     "parts": [
+      {
+       "name": "Light",
+       "kind": "sheen",
+       "geometry": {
+        "inset": "control.light.inset",
+        "blur": "control.light.blur"
+       }
+      },
+      {
+       "name": "Backing",
+       "kind": "pad",
+       "drawnAs": "Stone",
+       "surface": "stone"
+      },
+      {
+       "name": "Destination 1",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Chosen",
+         "kind": "face",
+         "drawnAs": "Dipped"
+        },
+        {
+         "name": "Tint",
+         "kind": "face",
+         "drawnAs": "Selected tint"
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "label",
+         "drawnAs": "Label"
+        }
+       ]
+      },
+      {
+       "name": "Destination 2",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "label",
+         "drawnAs": "Label"
+        }
+       ]
+      },
+      {
+       "name": "Destination 3",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "label",
+         "drawnAs": "Label"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "container",
+   "role": "container",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Viewport",
+     "kind": "frame",
+     "content": "The surface beneath; the container has no material"
+    },
+    {
+     "name": "Container",
+     "kind": "frame",
+     "drawnAs": "Region / Container",
+     "parts": [
+      {
+       "name": "Content title",
+       "kind": "label",
+       "type": "body"
+      },
+      {
+       "name": "Content body",
+       "kind": "label",
+       "type": "caption"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grid",
+   "role": "container",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Cell 1",
+     "kind": "frame",
+     "drawnAs": "Region / Cell",
+     "parts": [
+      {
+       "name": "Span",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Region label"
+      }
+     ]
+    },
+    {
+     "name": "Cell 2",
+     "kind": "frame",
+     "drawnAs": "Region / Cell",
+     "parts": [
+      {
+       "name": "Span",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Region label"
+      }
+     ]
+    },
+    {
+     "name": "Cell 3",
+     "kind": "frame",
+     "drawnAs": "Region / Cell",
+     "parts": [
+      {
+       "name": "Span",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Region label"
+      }
+     ]
+    },
+    {
+     "name": "Cell 4",
+     "kind": "frame",
+     "drawnAs": "Region / Cell",
+     "parts": [
+      {
+       "name": "Span",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Region label"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "simple-grid",
+   "role": "container",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Item 1",
+     "kind": "frame",
+     "drawnAs": "Region / Item",
+     "parts": [
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Region label"
+      }
+     ]
+    },
+    {
+     "name": "Item 2",
+     "kind": "frame",
+     "drawnAs": "Region / Item",
+     "parts": [
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Region label"
+      }
+     ]
+    },
+    {
+     "name": "Item 3",
+     "kind": "frame",
+     "drawnAs": "Region / Item",
+     "parts": [
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Region label"
+      }
+     ]
+    },
+    {
+     "name": "Item 4",
+     "kind": "frame",
+     "drawnAs": "Region / Item",
+     "parts": [
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Region label"
+      }
+     ]
+    },
+    {
+     "name": "Item 5",
+     "kind": "frame",
+     "drawnAs": "Region / Item",
+     "parts": [
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Region label"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stack",
+   "role": "container",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Item 1",
+     "kind": "frame",
+     "drawnAs": "Region / Item",
+     "parts": [
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Region label"
+      }
+     ]
+    },
+    {
+     "name": "Item 2",
+     "kind": "frame",
+     "drawnAs": "Region / Item",
+     "parts": [
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Region label"
+      }
+     ]
+    },
+    {
+     "name": "Item 3",
+     "kind": "frame",
+     "drawnAs": "Region / Item",
+     "parts": [
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Region label"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "group",
+   "role": "container",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Control 1",
+     "pattern": "button",
+     "with": {
+      "Label": true
+     }
+    },
+    {
+     "name": "Control 2",
+     "pattern": "button",
+     "with": {
+      "Label": true
+     }
+    },
+    {
+     "name": "Control 3",
+     "pattern": "button",
+     "with": {
+      "Label": true
+     },
+     "variant": "primary"
+    },
+    {
+     "name": "Bound",
+     "kind": "frame",
+     "drawnAs": "Region / Bound"
+    }
+   ]
+  },
+  {
+   "id": "divider",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Above",
+     "kind": "label",
+     "type": "body",
+     "when": [
+      "plain",
+      "labelled"
+     ]
+    },
+    {
+     "name": "Leading item",
+     "kind": "label",
+     "type": "body",
+     "drawnAs": "Item",
+     "when": [
+      "vertical"
+     ]
+    },
+    {
+     "name": "Hairline",
+     "kind": "divider"
+    },
+    {
+     "name": "Divider label",
+     "kind": "label",
+     "type": "caption",
+     "when": [
+      "labelled"
+     ]
+    },
+    {
+     "name": "Second hairline",
+     "kind": "divider",
+     "drawnAs": "Hairline",
+     "when": [
+      "labelled"
+     ]
+    },
+    {
+     "name": "Below",
+     "kind": "label",
+     "type": "body",
+     "when": [
+      "plain",
+      "labelled"
+     ]
+    },
+    {
+     "name": "Trailing item",
+     "kind": "label",
+     "type": "body",
+     "drawnAs": "Item",
+     "when": [
+      "vertical"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aspect-ratio",
+   "role": "container",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Ratio box",
+     "kind": "frame",
+     "drawnAs": "Region / Ratio box",
+     "parts": [
+      {
+       "name": "Ratio",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Region label"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scroll-area",
+   "role": "container",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Viewport",
+     "kind": "frame",
+     "content": "The clipped region; the scroll area has no material"
+    },
+    {
+     "name": "Row",
+     "kind": "label",
+     "type": "body",
+     "repeats": 4,
+     "content": "Rows of the scrolled content"
+    },
+    {
+     "name": "Scroll track",
+     "kind": "track"
+    },
+    {
+     "name": "Scroll thumb",
+     "kind": "thumb"
+    }
+   ],
+   "states": {
+    "at-start": {
+     "parts": {
+      "Scroll thumb": {
+       "at": "start"
+      }
+     }
+    },
+    "at-end": {
+     "parts": {
+      "Scroll thumb": {
+       "at": "end"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "center",
+   "role": "container",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Bound",
+     "kind": "frame",
+     "drawnAs": "Region / Bound"
+    },
+    {
+     "name": "Control",
+     "pattern": "button",
+     "with": {
+      "Label": true
+     },
+     "variant": "primary"
+    }
+   ]
+  },
+  {
+   "id": "space",
+   "role": "container",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Above",
+     "kind": "frame",
+     "drawnAs": "Region / Item",
+     "parts": [
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Region label"
+      }
+     ]
+    },
+    {
+     "name": "Dimension",
+     "kind": "mark"
+    },
+    {
+     "name": "Dimension value",
+     "kind": "label",
+     "type": "caption"
+    },
+    {
+     "name": "Below",
+     "kind": "frame",
+     "drawnAs": "Region / Item",
+     "parts": [
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Region label"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "app-bar",
+   "role": "navigation",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Line under the bar",
+     "kind": "label",
+     "type": "body",
+     "drawnAs": "Content under",
+     "when": [
+      "scrolled"
+     ],
+     "content": "The view passing under the bar"
+    },
+    {
+     "name": "Bar",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Title",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "App bar title"
+      },
+      {
+       "name": "Account",
+       "kind": "symbol",
+       "drawnAs": "user",
+       "role": "action"
+      },
+      {
+       "name": "Search",
+       "kind": "symbol",
+       "drawnAs": "search",
+       "role": "action"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "masonry",
+   "role": "container",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Tile",
+     "kind": "frame",
+     "drawnAs": "Region / Tile",
+     "repeats": 6,
+     "content": "Tiles of mixed height"
+    }
+   ]
+  },
+  {
+   "id": "overflow-list",
+   "role": "container",
+   "layout": {
+    "direction": "row"
+   },
+   "uses": [
+    "menu"
+   ],
+   "parts": [
+    {
+     "name": "Item 1",
+     "pattern": "button",
+     "with": {
+      "Label": true
+     }
+    },
+    {
+     "name": "Item 2",
+     "pattern": "button",
+     "with": {
+      "Label": true
+     }
+    },
+    {
+     "name": "Item 3",
+     "pattern": "button",
+     "with": {
+      "Label": true
+     },
+     "when": [
+      "all-visible"
+     ]
+    },
+    {
+     "name": "Overflow trigger",
+     "pattern": "button",
+     "with": {
+      "Label": true
+     },
+     "when": [
+      "overflowing"
+     ]
+    },
+    {
+     "name": "Open trigger",
+     "kind": "shell",
+     "drawnAs": "Shell",
+     "surface": "control",
+     "level": "float",
+     "when": [
+      "menu-open"
+     ],
+     "parts": [
+      {
+       "name": "Overflow label",
+       "kind": "label",
+       "type": "label"
+      }
+     ]
+    },
+    {
+     "name": "Menu",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "when": [
+      "menu-open"
+     ],
+     "parts": [
+      {
+       "name": "Row",
+       "kind": "label",
+       "type": "body"
+      }
+     ]
+    },
+    {
+     "name": "Bound",
+     "kind": "frame",
+     "drawnAs": "Region / Bound"
+    }
+   ]
+  }
+ ]
+}
