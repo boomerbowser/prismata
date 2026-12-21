@@ -30,6 +30,10 @@ anything else happens.
 | `tools/seed-record.mjs` | Regenerates the record from the refinements and core 3.2.2, which is frozen in `record/core-3.2.2/` because core's own values follow the record from 4.0. Re-run it after any refinement changes, then run `check.mjs`. | `node tools/seed-record.mjs` |
 | `tools/build-stamp.mjs` | Every document of the folder was built by the current builder from the current record, and is the file that build wrote. The folder is built one document at a time, so a change reaches only the documents rebuilt after it; `check.mjs` fails any other (8 December: a document not rebuilt since R-53 still had the old rim; it passed the pixel check at 3:1, and no check compared its value with the record). | `node tools/build-stamp.mjs` (`build-folder.sh` writes the stamps) |
 | `tools/state-map.mjs` | Writes `record/state-map.md` from the seed: every catalogue state by family, with its components; contested states marked ⚑. Re-run after `seed-record.mjs`. | `node tools/state-map.mjs` |
+| `tools/extract-record.mjs` | Reads the ten documents with Node alone (P-53 A), through each archive's central directory, checking every entry's size and CRC-32, and confirms each document is the file its build stamp names. `check.mjs` reads the documents through it. | `node tools/extract-record.mjs` |
+| `tools/check.mjs --json-only` | Every comparison `check.mjs` makes between the documents' JSON and the record, on a machine without Sketch. It leaves out only the two checks that read Sketch's exported pixels (R-53's dialog rim, R-52's atmosphere depth) and names them in its output. Linux CI runs it through `npm test`. | `node tools/check.mjs --json-only` |
+| `tools/export-reference.mjs` | Exports the conformance reference pictures (`record/reference/`, P-54 A; the set is `tools/reference-set.mjs`) from copies of the documents and writes their SHA-256 manifest (`record/reference-hashes.json`). Sketch's export is deterministic, so `--check` re-exports and fails if a picture no longer matches. Needs Sketch. | `node tools/export-reference.mjs [--check]` |
+| `tools/verify-hashes.mjs` | The committed reference pictures match their manifest: none missing, damaged or unlisted. Node alone; Linux CI runs it through `npm test`. | `node tools/verify-hashes.mjs` |
 
 Every check in `check.mjs` was tested by planting errors and confirming it catches them.
 Keep that habit: a new check is not trusted until it has failed on purpose.
@@ -46,6 +50,13 @@ each to its own output file, and never queued in front of a result someone is wa
 minute each) run their own check inside the tool. `plant-batch3-motion` and
 `plant-proposals` stop with an error since their study boards were retired;
 `plant-neumorphic-study` and `plant-dark-edge` have not been run since.
+
+**With Sketch and without it (Stage 8).** Linux CI has no Sketch. Through `npm test` it reads
+the documents with Node, compares them with the record (`check.mjs --json-only`) and checks the
+reference pictures against their manifest. What only Sketch can do stays on a Mac: the two pixel
+checks inside `check.mjs` (run it without `--json-only`) and `export-reference.mjs --check`. When
+Meridian changes the baseline and the documents are rebuilt, run both on a Mac, then re-export the
+reference pictures and commit them with the documents.
 
 ## 3. Acceptance per change
 
