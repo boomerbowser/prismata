@@ -2021,16 +2021,9 @@ input[type=file]::file-selector-button {
     -webkit-backdrop-filter:blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness));
     backdrop-filter:blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))
 }
-.pr-dock::after {
-    content:'';
-    position:absolute;
-    inset:var(--pr-haze-inset);
-    border-radius:inherit;
-    z-index:-1;
-    background:var(--pr-haze-fill);
-    filter:blur(var(--pr-haze-feather));
-    pointer-events:none
-}
+/* The dock's Resin plane holds no Haze: the baseline draws its Stone label
+   backing 16pt inside the plane (05 dock, Label backing / Stone) and nothing
+   between them, so the plane keeps its own colour in dark. */
 .pr-dock button {
     border:0;
     background:transparent;
@@ -2224,8 +2217,7 @@ input:is([type=checkbox],[type=radio])::after {
     border:1px solid ButtonText;
     box-shadow:none
 }
-.pr-dock::before,
-.pr-dock::after {
+.pr-dock::before {
     display:none;
     -webkit-backdrop-filter:none;
     backdrop-filter:none
@@ -2437,15 +2429,16 @@ span.pr-status>span {
     display: inline-flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 10px;
+    gap: 20px;
     min-height: 44px;
-    padding: 10px max(14px, var(--pr-floor-text-edge, 24px));
+    padding: 10px max(24px, var(--pr-floor-text-edge, 24px)) 10px 20px;
     border: 1px solid transparent;
     border-radius: 999px;
     background: transparent;
-    color: var(--pr-muted);
-    font-size: 14px;
-    font-weight: 650;
+    box-shadow: none;
+    color: var(--pr-text);
+    font-size: 16px;
+    font-weight: 600;
     line-height: 1.35;
     text-align: start;
     text-decoration: none;
@@ -2458,27 +2451,73 @@ span.pr-status>span {
     content: none;
     display: none;
 }
-.pr-nav-item:not(:focus-visible) {
-    box-shadow: none;
+/* The dock's destinations as the baseline draws them (05 Navigation, the dock; R-64): the
+   selected one dips into the Stone backing under the selected tint, its label in
+   on-primary-soft; hover raises the convex face. These replace the primary pill. */
+.pr-dock :is(button:is([aria-pressed=true],[aria-selected=true]), [role=tab][aria-selected=true], a[aria-current]:not([aria-current=false]), label:has(input[type=radio]:checked)) {
+    background: linear-gradient(var(--pr-selected-tint), var(--pr-selected-tint));
+    color: var(--pr-on-primary-soft);
+    box-shadow: var(--pr-shadow-dipped);
+    font-weight: 800;
 }
-.pr-nav-item:hover:not([aria-disabled=true]) {
-    background: var(--pr-surface-alt);
+.pr-dock :is(button:not([aria-pressed=true],[aria-selected=true]), [role=tab]:not([aria-selected=true]), a:not([aria-current]:not([aria-current=false])), label:has(input[type=radio]:not(:checked))):is(:hover,[data-prismata-state=convex]) {
+    background: var(--pr-button-hover-convex);
+    box-shadow: var(--pr-button-hover-face-shadow);
+}
+/* A link's focus as the baseline draws it (05 Navigation, the anchor): the core line 9px out from
+   the text, its corners 13px, so the ring clears the underline. Core's own classed links keep
+   theirs. */
+:where(:root:not([data-prismata-modality=pointer])) a:not([class*=pr-]):focus-visible,
+a:not([class*=pr-])[data-prismata-state=focus] {
+    outline: var(--pr-focus-core-width, 2px) solid var(--pr-focus-core, var(--pr-primary));
+    outline-offset: 7px;
+    border-radius: 4px;
+    box-shadow: var(--pr-focus-ring);
+}
+/* The entry's states as the baseline draws them (05 Navigation, the nav link; R-64): hover is
+   the button's own Resin shell with its convex face; the current entry is that shell dipped,
+   the selected tint 4px inside it and the label in on-primary-soft at 800; focus is the focus
+   ring around the pill. A state the page holds still (data-prismata-state) draws the same. */
+.pr-nav-item:is(:hover,[data-prismata-state=convex]):not([aria-disabled=true],[aria-current]:not([aria-current=false]),[aria-selected=true],[aria-pressed=true]) {
+    background: var(--pr-button-hover-convex), var(--pr-resin-fill);
+    border-color: var(--pr-rim);
+    box-shadow: var(--pr-button-hover-shadow);
     color: var(--pr-text);
     filter: none;
 }
 .pr-nav-item:is([aria-current]:not([aria-current=false]),[aria-selected=true],[aria-pressed=true]) {
-    background: var(--pr-surface-alt);
-    color: var(--pr-text);
+    isolation: isolate;
+    background: var(--pr-resin-fill);
+    border-color: var(--pr-rim);
+    box-shadow: var(--pr-shadow-dipped);
+    color: var(--pr-on-primary-soft);
     font-weight: 800;
 }
+.pr-nav-item:is([aria-current]:not([aria-current=false]),[aria-selected=true],[aria-pressed=true])::after {
+    content: '';
+    display: block;
+    position: absolute;
+    inset: 3px;
+    z-index: -1;
+    border-radius: 18px;
+    background: var(--pr-selected-tint);
+    pointer-events: none;
+}
+:where(:root:not([data-prismata-modality=pointer])) .pr-nav-item:focus-visible,
+.pr-nav-item[data-prismata-state=focus] {
+    outline: var(--pr-focus-core-width, 2px) solid var(--pr-focus-core, var(--pr-primary));
+    outline-offset: var(--pr-focus-core-offset, 3px);
+    box-shadow: var(--pr-focus-ring);
+}
 /* The location dot. 6px is twice `component.indicator.lineWidth`, so a dot and a
-   marking line read as one weight of mark. */
+   marking line read as one weight of mark. The baseline draws it 16px from the entry's end
+   (05 Navigation), which replaces the inline start of D-22. */
 .pr-nav-item:is([aria-current]:not([aria-current=false]))::before {
     content: '';
     display: block;
     position: absolute;
     inset-block-start: 50%;
-    inset-inline-start: 4px;
+    inset-inline-end: 16px;
     width: 6px;
     height: 6px;
     border-radius: 50%;
@@ -2487,6 +2526,8 @@ span.pr-status>span {
     pointer-events: none;
 }
 .pr-nav-item.stacked {
+    /* a rounded rectangle, not a pill, as the narrow rail draws it (05 Navigation: 18px, its tint 14px) */
+    border-radius: 18px;
     flex-direction: column;
     justify-content: center;
     gap: 4px;
@@ -2495,9 +2536,13 @@ span.pr-status>span {
     font-size: 12px;
     line-height: 1.25;
 }
+/* the baseline's entry glyph is 18px (05 Navigation: a 10.8px square in its 18px box) */
 .pr-nav-item svg {
-    width: 24px;
-    height: 24px;
+    width: 18px;
+    height: 18px;
+}
+.pr-nav-item.stacked:is([aria-current]:not([aria-current=false]),[aria-selected=true],[aria-pressed=true])::after {
+    border-radius: 14px;
 }
 /* Stacked, the inline start is beside the icon, so the dot sits above it instead,
    centred in the entry's own block-start padding. */
@@ -2824,6 +2869,13 @@ input[type=checkbox][role=switch] {
     border-radius: inherit;
     background: var(--pr-haze-fill);
     filter: blur(var(--pr-haze-feather));
+}
+/* A strip of choices (a segmented control, a tab strip) is Resin alone: the
+   baseline lays the Haze pad 8pt inside a button group's plane, and none in
+   these, where the chosen segment's dip and tint sit on the Resin itself
+   (04 segmented-control, 05 tabs). */
+.pr-group:is([role=tablist], [role=radiogroup], :has(> :is([role=tab], [role=radio])))::before {
+    display: none;
 }
 .pr-group > :is(button, a.pr-button, .pr-button, .pr-control) {
     border-radius: 0;

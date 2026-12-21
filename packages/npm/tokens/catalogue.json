@@ -255,15 +255,15 @@
       "name": "Dock",
       "materials": [
         "Resin",
-        "Haze",
         "Stone"
       ],
       "class": ".pr-dock",
       "also": [
         ".pr-dock-inner"
       ],
-      "use": "A Resin plane with a Haze perimeter, holding labelled controls on one Stone label backing (`.pr-dock-inner`), so every label reads on the same protected ground: a dock of destinations, and the strips that group controls the same way (tab strips, segmented controls, toolbars, command and action bars). The controls inside are transparent; the current or selected one takes weight 800 and the primary fill, whether it is a dock's destination, a tab or a segment. The controls may be buttons, tabs (`[role=tab]`, selected by `aria-selected`), radio labels (selected by `:checked`) or links (current by `aria-current`); only buttons were reached before 2.3.0.",
+      "use": "A Resin plane holding labelled controls on one Stone label backing (`.pr-dock-inner`), so every label reads on the same protected ground: a dock of destinations, a toolbar or a command bar. A tab strip and a segmented control are Resin alone, and an action bar is a group with a Haze pad, as the baseline draws them. The controls inside are transparent; the current or selected one takes weight 800 and dips under the selected tint (05 Navigation), whether it is a dock's destination, a tab or a segment. The controls may be buttons, tabs (`[role=tab]`, selected by `aria-selected`), radio labels (selected by `:checked`) or links (current by `aria-current`); only buttons were reached before 2.3.0.",
       "partial": {
+        ".pr-dock": "The Resin plane. Its Stone label backing is `.pr-dock-inner`, 16pt inside it; the plane itself paints no Haze or Stone, as the baseline draws it (05 dock).",
         ".pr-dock-inner": "The Stone label backing inside the dock. The dock carries the Resin blur, and Resin never contains Resin, so the inner fill has none."
       }
     },
@@ -283,9 +283,14 @@
     {
       "id": "nav-item",
       "name": "Navigation entry",
-      "materials": [],
+      "materials": [
+        "Resin"
+      ],
+      "partial": {
+        ".pr-nav-item": "At rest an entry has no material of its own; it wears the Resin shell only on hover and when selected or current, as the baseline draws the nav link (05 Navigation)."
+      },
       "class": ".pr-nav-item",
-      "use": "An entry in side navigation, a rail or a tree of destinations. It has no material of its own, sits on the panel beneath it, and carries selection by label weight alone. Pill hit area, 44px target. `.stacked` puts the icon above the label for a rail. Adopted from the documentation site's side menu, which docs/components.md names as the reference implementation of selection."
+      "use": "An entry in side navigation, a rail or a tree of destinations. At rest it has no material of its own and sits on the panel beneath it. Hover raises the button's Resin shell with its convex face, and the selected or current entry dips that shell under the selected tint at weight 800, as the baseline draws the nav link (05 Navigation). Pill hit area, 44px target. `.stacked` puts the icon above the label for a rail, in an 18px rounded rectangle."
     },
     {
       "id": "bare",
@@ -668,7 +673,7 @@
         {
           "id": "anchor",
           "name": "Anchor",
-          "anatomy": "Inline text link with an offset underline.",
+          "anatomy": "A link and an underline. When external, an external glyph.",
           "states": [
             "default",
             "hover",
@@ -689,12 +694,13 @@
             "mui:Link",
             "antd:Typography.Link",
             "fluent:Link"
-          ]
+          ],
+          "summary": "Inline text link with an offset underline."
         },
         {
           "id": "nav-link",
           "name": "Nav link",
-          "anatomy": "Pill-shaped destination with optional icon, label and current-location dot.",
+          "anatomy": "A glyph and a label. When hover or current, a fill. When current, a location dot.",
           "states": [
             "default",
             "hover",
@@ -702,7 +708,7 @@
             "current",
             "disabled"
           ],
-          "material": "None of its own: a navigation entry is furniture on the panel beneath it. Selection is label weight alone; hover and the current entry take the surface-alt fill",
+          "material": "None of its own at rest: a navigation entry is furniture on the panel beneath it. Hover raises the button's Resin shell; the current entry dips it under the selected tint, at weight 800, with the location dot at its end",
           "surface": [
             "nav-item"
           ],
@@ -717,18 +723,19 @@
             "mantine:NavLink",
             "mui:ListItemButton",
             "antd:Menu.Item"
-          ]
+          ],
+          "summary": "Pill-shaped destination with optional icon, label and current-location dot."
         },
         {
           "id": "nav-rail",
           "name": "Navigation rail",
-          "anatomy": "A vertical Frost panel of nav links, collapsible to icons.",
+          "anatomy": "A Frost panel holding four destinations.",
           "states": [
             "expanded",
             "collapsed",
             "narrow"
           ],
-          "material": "Frost panel; its destinations are navigation entries, the current one at weight 800 on the surface-alt fill with the location dot",
+          "material": "Frost panel; its destinations are navigation entries, the current one dipped under the selected tint at weight 800 with the location dot",
           "surface": [
             "frost",
             "nav-item"
@@ -747,21 +754,24 @@
             "hig:Sidebars",
             "material3:Navigation rail",
             "fluent:Nav"
-          ]
+          ],
+          "summary": "A vertical Frost panel of nav links, collapsible to icons."
         },
         {
           "id": "dock",
           "name": "Destination dock",
-          "anatomy": "One floating Resin plane holding labelled destinations on a shared Stone label group.",
+          "anatomy": "A Resin shell holding its light, a Stone backing and three destinations. Selected takes the selected tint.",
           "states": [
             "default",
             "selected",
             "hover",
             "focus"
           ],
-          "material": "Resin plane, Stone label backing, the primary pill behind the selected destination",
+          "material": "Resin plane, Stone label backing; the selected destination dips under the selected tint",
           "surface": [
-            "dock"
+            "dock",
+            "control",
+            "stone"
           ],
           "geometry": "Pill; 52px minimum destination height",
           "semantics": "nav landmark; aria-pressed or aria-current on the destination",
@@ -775,12 +785,13 @@
             "antd:Menu",
             "mantine:SegmentedControl"
           ],
-          "note": "One plane, not three separate glass objects. This is an approved-baseline requirement."
+          "note": "One plane, not three separate glass objects. This is an approved-baseline requirement.",
+          "summary": "One floating Resin plane holding labelled destinations on a shared Stone label group."
         },
         {
           "id": "breadcrumbs",
           "name": "Breadcrumbs",
-          "anatomy": "Ordered trail of anchors with a separator, collapsing in the middle when space is short.",
+          "anatomy": "A crumb, a chevron right glyph, a chevron right glyph and a current page. When default or current, a crumb. When collapsed, a collapsed crumb.",
           "states": [
             "default",
             "collapsed",
@@ -802,12 +813,13 @@
             "mui:Breadcrumbs",
             "antd:Breadcrumb",
             "fluent:Breadcrumb"
-          ]
+          ],
+          "summary": "Ordered trail of anchors with a separator, collapsing in the middle when space is short."
         },
         {
           "id": "tabs",
           "name": "Tabs",
-          "anatomy": "A Resin tab strip with a selected tab and an associated panel.",
+          "anatomy": "A Resin shell, its light, three tabs and a Frost panel holding a panel text. Selected takes the selected tint.",
           "states": [
             "default",
             "hover",
@@ -815,9 +827,11 @@
             "selected",
             "disabled"
           ],
-          "material": "Resin strip, the primary pill behind the selected tab",
+          "material": "Resin strip; the selected tab dips under the selected tint",
           "surface": [
-            "dock"
+            "resin",
+            "control",
+            "frost"
           ],
           "geometry": "Pill tabs inside a pill strip; 44px minimum",
           "semantics": "role=tablist/tab/tabpanel with arrow-key, Home and End navigation and aria-selected",
@@ -834,12 +848,13 @@
             "hig:Tab bars",
             "material3:Tabs",
             "fluent:TabList"
-          ]
+          ],
+          "summary": "A Resin tab strip with a selected tab and an associated panel."
         },
         {
           "id": "pagination",
           "name": "Pagination",
-          "anatomy": "Page controls with previous and next, numbered pills and an ellipsis for elided ranges.",
+          "anatomy": "A previous button, a page: a Resin shell holding its light, a Haze pad, the selected tint when default, disabled, hover or focus and a label, a page 2 button, a page 3 button, an ellipsis and a next button. Current takes the selected tint.",
           "states": [
             "default",
             "current",
@@ -849,7 +864,8 @@
           ],
           "material": "Resin shells with Haze fill",
           "surface": [
-            "control"
+            "control",
+            "haze"
           ],
           "geometry": "Pill; 44px minimum target",
           "semantics": "nav landmark with an accessible name; aria-current=\"page\" on the active page",
@@ -862,12 +878,13 @@
             "mantine:Pagination",
             "mui:Pagination",
             "antd:Pagination"
-          ]
+          ],
+          "summary": "Page controls with previous and next, numbered pills and an ellipsis for elided ranges."
         },
         {
           "id": "stepper",
           "name": "Stepper",
-          "anatomy": "Ordered steps with a connector, each showing its own completion state.",
+          "anatomy": "Two steps, a first connector, a step: a Resin shell, a number and a step label and a second connector. Current takes the selected tint. Error marks step 2 with the danger pair.",
           "states": [
             "upcoming",
             "current",
@@ -878,7 +895,8 @@
           "material": "Resin step markers on a Haze track",
           "surface": [
             "control",
-            "haze"
+            "haze",
+            "resin"
           ],
           "geometry": "Circular markers; connector 2px",
           "semantics": "Ordered list; the current step carries aria-current=\"step\"; state is announced in text, not by colour",
@@ -893,12 +911,13 @@
             "mui:Stepper",
             "antd:Steps"
           ],
-          "note": "A completed step may use a check mark: that is information display about validation, not a selection cue."
+          "note": "A completed step may use a check mark: that is information display about validation, not a selection cue.",
+          "summary": "Ordered steps with a connector, each showing its own completion state."
         },
         {
           "id": "burger",
           "name": "Burger",
-          "anatomy": "An icon-only control that discloses navigation on narrow viewports.",
+          "anatomy": "A Resin shell, its light, a Haze pad and a glyph.",
           "states": [
             "closed",
             "open",
@@ -920,12 +939,13 @@
             "mantine:Burger",
             "mui:IconButton",
             "antd:Button"
-          ]
+          ],
+          "summary": "An icon-only control that discloses navigation on narrow viewports."
         },
         {
           "id": "command-palette",
           "name": "Command palette",
-          "anatomy": "An overlay from the product's option holding a Resin frame, a Haze reading surface, a dipped search well, raised Haze highlighted rows, and keyboard hints.",
+          "anatomy": "When closed, the product’s view. When open, searching, empty or loading, the product’s page, the overlay and a Resin panel holding a dipped Haze search, a search glyph when open or empty, a query, a group heading when open, raised Haze when open, two results when open, a held note when searching or loading, a note that nothing is there yet when empty and a shortcut hint. It uses the scrim.",
           "states": [
             "closed",
             "open",
@@ -937,7 +957,9 @@
           "surface": [
             "overlay",
             "dialog",
-            "field"
+            "field",
+            "resin",
+            "haze"
           ],
           "geometry": "Panel radius (34px) and 16px padding on the Resin frame; 18px radius on the Haze reading surface; dipped search well and raised Haze highlighted row",
           "semantics": "Modal dialog with a combobox; aria-activedescendant for the highlighted result",
@@ -951,12 +973,13 @@
             "mantine:Spotlight",
             "mui:—",
             "antd:—"
-          ]
+          ],
+          "summary": "An overlay from the product's option holding a Resin frame, a Haze reading surface, a dipped search well, raised Haze highlighted rows, and keyboard hints."
         },
         {
           "id": "tree-view",
           "name": "Tree view",
-          "anatomy": "Nested disclosure rows with indentation guides and expand controls.",
+          "anatomy": "A Resin panel holding a parent row, a first child when expanded, selected, focus, disabled or loading, a hairline when expanded, selected, focus, disabled or loading, a second child when expanded, selected, focus or disabled, a hairline when expanded, selected, focus or disabled and a sibling row.",
           "states": [
             "collapsed",
             "expanded",
@@ -967,7 +990,8 @@
           ],
           "material": "Haze rows on the surrounding surface",
           "surface": [
-            "haze"
+            "haze",
+            "resin"
           ],
           "geometry": "Indent step 20px; guides use the edge token",
           "semantics": "role=treegrid/row/gridcell with aria-expanded, aria-level, aria-posinset, aria-setsize and full arrow-key navigation. Not role=tree: a treeitem is a single navigable unit, so it cannot contain the expand control this anatomy requires, and treegrid is the pattern ARIA provides for a row that holds its own control. See M-3.",
@@ -983,12 +1007,13 @@
             "hig:Outline views",
             "fluent:Tree"
           ],
-          "partOf": "nav-rail"
+          "partOf": "nav-rail",
+          "summary": "Nested disclosure rows with indentation guides and expand controls."
         },
         {
           "id": "affix",
           "name": "Affix",
-          "anatomy": "An element that pins to the viewport past a scroll threshold.",
+          "anatomy": "The product’s page and an affix label. When pinned, a Resin panel.",
           "states": [
             "inline",
             "pinned"
@@ -1005,12 +1030,13 @@
             "antd:Affix",
             "mantine:Affix",
             "mui:—"
-          ]
+          ],
+          "summary": "An element that pins to the viewport past a scroll threshold."
         },
         {
           "id": "bottom-navigation",
           "name": "Bottom navigation",
-          "anatomy": "A Resin destination group pinned to the bottom of a narrow view.",
+          "anatomy": "A Resin shell holding its light and three destinations.",
           "states": [
             "at-rest",
             "selected",
@@ -1019,7 +1045,9 @@
           ],
           "material": "Resin plane holding Haze label fills",
           "surface": [
-            "dock"
+            "dock",
+            "control",
+            "haze"
           ],
           "geometry": "Pill; targets at least 44px; respects the safe area.",
           "semantics": "role=\"navigation\"; the current destination carries aria-current=\"page\".",
@@ -1033,12 +1061,13 @@
             "hig:Tab bars",
             "material3:Navigation bar",
             "fluent:TabList"
-          ]
+          ],
+          "summary": "A Resin destination group pinned to the bottom of a narrow view."
         },
         {
           "id": "navigation-menu",
           "name": "Navigation menu",
-          "anatomy": "A horizontal menu whose items open rich panels beneath them.",
+          "anatomy": "Three items. When open, a Frost panel holding two links.",
           "states": [
             "closed",
             "open",
@@ -1063,12 +1092,13 @@
             "hig:Sidebars",
             "material3:Navigation drawer",
             "fluent:Nav"
-          ]
+          ],
+          "summary": "A horizontal menu whose items open rich panels beneath them."
         },
         {
           "id": "table-of-contents",
           "name": "Table of contents",
-          "anatomy": "A list of the headings in a document, marking the one in view.",
+          "anatomy": "A Resin panel holding a Haze fill with four entries. Active takes the selected tint.",
           "states": [
             "at-rest",
             "active",
@@ -1076,7 +1106,8 @@
           ],
           "material": "Haze content fill",
           "surface": [
-            "haze"
+            "haze",
+            "resin"
           ],
           "geometry": "Indentation follows heading depth; label weight marks the active entry.",
           "semantics": "role=\"navigation\" with an accessible name; the active entry uses aria-current=\"location\".",
@@ -1088,12 +1119,13 @@
           "parity": [
             "mantine:TableOfContents"
           ],
-          "partOf": "nav-rail"
+          "partOf": "nav-rail",
+          "summary": "A list of the headings in a document, marking the one in view."
         },
         {
           "id": "menubar",
           "name": "Menubar",
-          "anatomy": "A horizontal bar of menu triggers, each opening its own menu.",
+          "anatomy": "Three items. When open, a Frost panel holding three rows.",
           "states": [
             "closed",
             "open",
@@ -1117,20 +1149,22 @@
             "primereact:menubar",
             "antd:Menu"
           ],
-          "note": "Each menu the bar opens is the product's child, a menu entry of its own. The bar owns the triggers and their roving focus; menu-in and menu-out are played by the menu the product renders, not by the bar."
+          "note": "Each menu the bar opens is the product's child, a menu entry of its own. The bar owns the triggers and their roving focus; menu-in and menu-out are played by the menu the product renders, not by the bar.",
+          "summary": "A horizontal bar of menu triggers, each opening its own menu."
         },
         {
           "id": "submenu",
           "name": "Submenu",
-          "anatomy": "A menu opened from an item inside another menu.",
+          "anatomy": "A Frost panel holding a first row, raised Haze when open or focus visible, an open row and a last row. When open or focus visible, a Frost panel holding two rows.",
           "states": [
             "closed",
             "open",
             "focus-visible"
           ],
-          "material": "Frost panel",
+          "material": "Frost panel; raised Haze behind the open row",
           "surface": [
-            "frost"
+            "frost",
+            "haze"
           ],
           "geometry": "Offset from its parent item; flips at the viewport edge.",
           "semantics": "The parent item carries aria-haspopup and aria-expanded; the submenu is reachable by arrow key and closes with Escape without closing its parent.",
@@ -1143,7 +1177,8 @@
           "parity": [
             "react-aria:SubmenuTrigger",
             "primereact:tieredmenu"
-          ]
+          ],
+          "summary": "A menu opened from an item inside another menu."
         }
       ]
     },
@@ -1394,7 +1429,7 @@
           ],
           "material": "Resin plane",
           "surface": [
-            "dock"
+            "group"
           ],
           "geometry": "Pill; floats above content with the floating elevation.",
           "semantics": "role=\"toolbar\"; announces how many items are selected.",
@@ -1974,7 +2009,7 @@
           ],
           "material": "One Resin plane; the primary pill behind the selected segment",
           "surface": [
-            "dock",
+            "resin",
             "control"
           ],
           "geometry": "Pill strip and pill segments; 44px minimum",

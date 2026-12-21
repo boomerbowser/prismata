@@ -29,6 +29,7 @@ export const DRAWN = {
   actions: { document: '04 Actions and inputs', page: 'Actions', board: (m) => `Actions / Prism / ${m}`, cell: (id, st) => `Action / ${id} / ${st}` },
   overlays: { document: '05 Navigation, overlays and feedback', page: 'Overlay components', board: (m) => `Overlay components / Prism / ${m}`, cell: (id, st) => `Comp / ${id} / ${st}` },
   feedback: { document: '05 Navigation, overlays and feedback', page: 'Feedback', board: (m) => `Feedback / Prism / ${m}`, cell: (id, st) => `Comp / ${id} / ${st}` },
+  navigation: { document: '05 Navigation, overlays and feedback', page: 'Navigation', board: (m) => `Navigation / Prism / ${m}`, cell: (id, st) => `Comp / ${id} / ${st}` },
   inputs: { document: '04 Actions and inputs', page: 'Inputs', board: (m) => new RegExp(`^Inputs / .+ / Prism / ${m}$`), cell: (id, st) => `Input / ${id} / ${st}` },
 };
 

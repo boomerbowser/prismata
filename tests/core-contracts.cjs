@@ -853,12 +853,12 @@ check('every surface publishes its recipe as token references, and the file is c
   }
 
   /* Haze and Stone are feathered paint: the element is transparent and the
-     fill is on an isolated pseudo-element (::after on dock, ::before elsewhere),
-     which is the layer a platform reproduces. */
+     fill is on an isolated pseudo-element (::before), which is the layer a
+     platform reproduces. The dock's Resin plane holds no Haze: the baseline
+     draws only its Stone label backing inside it (05 dock). */
   const feathered = {
     haze: { layer: ':is(.pr-haze,.pr-surface)::before,.pr-well::before,.pr-bubble::before,.pr-content-fill::before', radius: ':is(.pr-haze,.pr-surface)', pseudo: '::before' },
     stone: { layer: '.pr-stone::before,.pr-dock-inner::before', radius: null, pseudo: '::before' },
-    dock: { layer: '.pr-dock::after {', radius: '.pr-dock {', pseudo: '::after' },
     group: { layer: '.pr-group::before {', radius: '.pr-group {', pseudo: '::before' },
     field: { layer: coat + '::before', radius: '.pr-field-shell {', pseudo: '::before' },
   };
@@ -871,6 +871,7 @@ check('every surface publishes its recipe as token references, and the file is c
     assert.equal(r.layers[where.pseudo].background, r.haze.fill, `${id}: layer and haze disagree`);
     if (where.radius) assert.equal(r.radius, decl(where.radius, 'border-radius'), `${id}: radius`);
   }
+  assert.ok(!fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8').includes('.pr-dock::after {'), 'the dock lays a Haze fill the baseline does not draw');
   assert.equal(recipe('haze').fill, 'transparent', 'haze: the element itself must not paint the reading fill');
   assert.equal(recipe('stone').fill, 'transparent', 'stone: the element itself must not paint the label backing');
   /* Stone sets no radius of its own; the record must say so rather than invent one. */
@@ -1193,7 +1194,8 @@ check('a navigation entry is selected by label weight and never by a mark', () =
   assert.match(current, /font-weight:\s*800/);
   assert.ok(!/content:/.test(current), 'the current entry draws something');
   const rest = block(':is(button, a, [role=link], .pr-nav-item).pr-nav-item');
-  assert.match(rest, /font-weight:\s*650/);
+  /* 600 at rest, as the baseline draws the nav link (05 Navigation; R-64 over D-22's 650) */
+  assert.match(rest, /font-weight:\s*600/);
   assert.match(rest, /background:\s*transparent/, 'an entry is furniture, not a Resin capsule');
   assert.match(rest, /backdrop-filter:\s*none/);
 });
@@ -1201,8 +1203,9 @@ check('a navigation entry is selected by label weight and never by a mark', () =
 /* D-22: current location is a dot and selection is weight; they are two
    indicators. The dot is keyed on aria-current alone, because a selected or
    pressed entry is selection and must not gain it. It is flat (no shadow, no
-   blur, no material), and it sits inside the entry's own inline-start padding
-   so the label never moves. */
+   blur, no material), and it sits inside the entry's own padding so the label
+   never moves: at the inline end, 16px in, as the baseline draws it (05
+   Navigation; R-64 over D-22's inline start). */
 check('a navigation entry marks its current location with a flat dot inside its padding', () => {
   const selector = '.pr-nav-item:is([aria-current]:not([aria-current=false]))::before';
   const dot = block(selector);
@@ -1210,12 +1213,12 @@ check('a navigation entry marks its current location with a flat dot inside its 
   assert.match(dot, /position:\s*absolute/, 'a dot in the flow would move the label');
   assert.match(dot, /background:\s*var\(--pr-primary\)/);
   assert.ok(!/box-shadow|backdrop-filter|filter:/.test(dot), 'the dot carries material or elevation');
-  const start = Number(/inset-inline-start:\s*(\d+)px/.exec(dot)?.[1]);
+  const start = Number(/inset-inline-end:\s*(\d+)px/.exec(dot)?.[1]);
   const size = Number(/width:\s*(\d+)px/.exec(dot)?.[1]);
   const rest = block(':is(button, a, [role=link], .pr-nav-item).pr-nav-item');
   /* The inline padding is a floor clamp since Stage 5 (S-1): its least value is the first. */
   const padding = Number(/padding:\s*\d+px\s+(?:max\(\s*)?(\d+)px/.exec(rest)?.[1]);
-  assert.ok(start + size < padding, `the dot ends at ${start + size}px and the label starts at ${padding}px`);
+  assert.ok(start + size < padding, `the dot ends ${start + size}px from the end and the label ends ${padding}px from it`);
   for (const selection of ['[aria-selected', '[aria-pressed']) {
     assert.ok(!selector.includes(selection), `the dot is keyed on ${selection}, which is selection`);
   }
@@ -1825,6 +1828,16 @@ check('the check, close and search symbols are the baseline\'s, 2px at every siz
     assert.deepEqual(entries.map((e) => e.source), ['prismata'], `${id} is not one original in the manifest`);
   }
   assert.ok(!fs.existsSync(path.join(__dirname, '../packages/npm/assets/icons/search.svg')), 'a sourced search file still competes with the sprite');
+});
+
+/* The baseline lays a Haze pad 8pt inside a button group's plane (04
+   button-group, Pad) and none in a strip of choices (04 segmented-control,
+   05 tabs), so core's group drops its pad when it holds tabs or radios. */
+check('a strip of choices is Resin alone, and a button group keeps its Haze pad', () => {
+  const css = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
+  assert.ok(/\.pr-group::before \{[^}]*background: var\(--pr-haze-fill\)/.test(css), 'the button group lost its pad');
+  const strip = /\.pr-group:is\(\[role=tablist\], \[role=radiogroup\], :has\(> :is\(\[role=tab\], \[role=radio\]\)\)\)::before \{\s*display: none;/;
+  assert.ok(strip.test(css), 'a tab strip or segmented control still draws the pad');
 });
 
 /* Task 14 (P-34 A): new code names say `overlay`, keeping `mirage*` working as
