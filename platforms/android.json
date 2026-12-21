@@ -40,6 +40,22 @@
     "navigation": {
       "semantics": "A clickable with Role.Button and a link annotation (LinkAnnotation in text)",
       "status": "proposed"
+    },
+    "text-entry": {
+      "semantics": "EditText (Compose TextField, OutlinedTextField); contentDescription from the label",
+      "status": "proposed"
+    },
+    "choice": {
+      "semantics": "Checkbox, RadioButton, Spinner (Compose Checkbox, RadioButton, ExposedDropdownMenuBox); Modifier.selectable / toggleable with Role.Checkbox, Role.RadioButton, Role.DropdownList",
+      "status": "proposed"
+    },
+    "toggle": {
+      "semantics": "Switch (Compose Switch); Modifier.toggleable(role = Role.Switch)",
+      "status": "proposed"
+    },
+    "range": {
+      "semantics": "Slider (Compose Slider); semantics progressBarRangeInfo and setProgress",
+      "status": "proposed"
     }
   }
 }

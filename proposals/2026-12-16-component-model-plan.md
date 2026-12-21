@@ -194,3 +194,35 @@ Meridian, answering the six calls listed at the top of PR #43 ("Needs your word"
 - the `component` and `repeats` fields on a part;
 - `.pr-overlay-arrow` in core, drawn as the baseline draws it;
 - the roles `overlay`, `display` and `navigation` in every platform register, proposed.
+
+## Direction, 17 December 2026 (during PR 3, inputs)
+
+> A lot of your components have centering issues
+
+> Some components like this Text Editor are missing further details (in this case the top control bar the editor buttons live inside of, and the buttons are at least 4pt too high up)
+
+> Once you're done fixing the Text Editor, make sure that every component family you draw for core has an alignment pass (where you double-check the baseline and make sure the components are drawn correctly and not missing features). Add this pass for any component families you have already covered as well
+
+Meridian, about the live specimens on the design-system site. Each category's PR now ends with
+an alignment pass: every state's Sketch cell beside its specimen (the site's
+`tools/alignment-sheet.mjs`), read and measured, fixes made before the PR opens. Actions and
+overlays get the same pass in this stretch of work.
+
+## Answer, 17 December 2026 (PR #44's ten calls)
+
+> We approve the calls
+
+Meridian, answering the ten calls listed at the top of PR #44 ("Needs your word"):
+- glyphs read by name, from the `glyphs` table in `patterns.json`, with `drawnAs` on symbol parts;
+- a state's layer tied to the leaves of the part its state names;
+- "Flat well" as the well's twin part for a read-only field;
+- the segmented control drawn as a plane (`Plane` and `Light`), not a row of buttons;
+- the roles `text-entry`, `choice`, `toggle` and `range` in every platform register, proposed;
+- core's CSS changes from the alignment pass (field signals, flat read-only well, badge room
+  only with an indicator, well corner 21px and shell corner 33px, held field ring, switch
+  thumb in the surface colour, native choice focus and invalid ring, segment states in a
+  group, round icon-only buttons);
+- the dipped well's softness held for the B-7 report, core's values unchanged;
+- the rich text editor following the baseline on the site, with core's D-40 recipe unchanged;
+- core's six missing icons (minus, eye, eye-off, upload, chevron-right, star) left for a later PR;
+- the state-claim corrections in `actions.json` and `overlays.json` carried in this PR.

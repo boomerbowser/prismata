@@ -290,6 +290,11 @@ state for display, so a specimen can show every state the baseline draws: `focus
 `success`, `attention`, `danger` or `info`, paints its pad and label with that signal pair
 (R-30).
 
+A field's signal draws the well's edge in the signal's ink, 1.5px inside it, as the baseline
+draws a signal on a well: `aria-invalid="true"` on the field draws it in the danger ink, and
+`data-prismata-signal` on the `.pr-field-shell` names any other signal (an attention for a
+field at its limit, say).
+
 The overlay arrow is `.pr-overlay-arrow`: a square of `--pr-overlay-arrow-size` turned 45°,
 in Frost's fill with the rim and `--pr-overlay-arrow-radius` corners. Place it on the
 overlay's edge, under the overlay, so only its point shows.

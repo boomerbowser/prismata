@@ -52,6 +52,22 @@
     "navigation": {
       "semantics": "A native <a href>",
       "status": "proposed"
+    },
+    "text-entry": {
+      "semantics": "A native <input> or <textarea> with a <label>; aria-invalid and aria-describedby for the helper",
+      "status": "proposed"
+    },
+    "choice": {
+      "semantics": "Native <input type=checkbox|radio> or <select>; a custom list is role listbox (combobox for a typed field) with role option rows and aria-selected",
+      "status": "proposed"
+    },
+    "toggle": {
+      "semantics": "A native <input type=checkbox role=switch>, or a <button> with aria-pressed",
+      "status": "proposed"
+    },
+    "range": {
+      "semantics": "A native <input type=range>; a custom one is role slider with aria-valuemin, aria-valuemax and aria-valuenow",
+      "status": "proposed"
     }
   }
 }

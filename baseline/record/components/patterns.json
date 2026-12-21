@@ -1,5 +1,5 @@
 {
- "$about": "Shared patterns of Prismata's component model (2A, Meridian, 16 December 2026): parts drawn the same way by several components, written once. Geometry is references into record/seed.json only. A pattern's variants are the record's own (control.pad.fills). stateLayers: layers a state family, a dark refinement or a material draws, not a part (approved 16 December 2026). notes: the baseline's own captions on a cell. standIns: product content an overlay or a part is drawn with, and its leaves.",
+ "$about": "Shared patterns of Prismata's component model (2A, Meridian, 16 December 2026): parts drawn the same way by several components, written once. Geometry is references into record/seed.json only. A pattern's variants are the record's own (control.pad.fills). stateLayers: layers a state family, a dark refinement or a material draws, not a part (approved 16 December 2026). notes: the baseline's own captions on a cell. standIns: product content an overlay or a part is drawn with, and its leaves. glyphs: each glyph the builder draws (GLYPH in build.js) and its strokes in drawing order, so a drawing is read as named glyphs.",
  "patterns": {
   "button": {
    "about": "The control: a Resin shell, its light, a Haze pad, then an optional glyph and label. Drawn by button() in the builder.",
@@ -201,5 +201,94 @@
     "Underline"
    ]
   }
+ },
+ "glyphs": {
+  "plus": [
+   "plus h",
+   "plus v"
+  ],
+  "minus": [
+   "minus"
+  ],
+  "close": [
+   "close a",
+   "close b"
+  ],
+  "chevron": [
+   "chevron a",
+   "chevron b"
+  ],
+  "chevron-right": [
+   "chevron right"
+  ],
+  "chevron-left": [
+   "chevron left"
+  ],
+  "check": [
+   "check a",
+   "check b"
+  ],
+  "copy": [
+   "copy 0",
+   "copy 1"
+  ],
+  "alert": [
+   "alert",
+   "alert dot"
+  ],
+  "info": [
+   "info stem",
+   "info dot"
+  ],
+  "search": [
+   "search ring",
+   "search handle"
+  ],
+  "eye": [
+   "eye",
+   "pupil"
+  ],
+  "eye-off": [
+   "eye",
+   "pupil",
+   "eye slash"
+  ],
+  "calendar": [
+   "calendar",
+   "calendar bar"
+  ],
+  "upload": [
+   "upload stem",
+   "upload head"
+  ],
+  "bars": [
+   "bar 0",
+   "bar 1",
+   "bar 2"
+  ],
+  "square": [
+   "square"
+  ],
+  "ring": [
+   "ring"
+  ],
+  "play": [
+   "play"
+  ],
+  "pause": [
+   "pause"
+  ],
+  "replay": [
+   "replay"
+  ],
+  "settings": [
+   "settings"
+  ],
+  "heart": [
+   "heart"
+  ],
+  "external": [
+   "external"
+  ]
  }
 }

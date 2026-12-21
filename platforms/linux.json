@@ -40,6 +40,22 @@
     "navigation": {
       "semantics": "AT-SPI ROLE_LINK",
       "status": "proposed"
+    },
+    "text-entry": {
+      "semantics": "GtkEntry / GtkTextView (GTK 4); AT-SPI role entry or text",
+      "status": "proposed"
+    },
+    "choice": {
+      "semantics": "GtkCheckButton, GtkDropDown (GTK 4); AT-SPI roles check box, radio button, combo box",
+      "status": "proposed"
+    },
+    "toggle": {
+      "semantics": "GtkSwitch (GTK 4); AT-SPI role toggle button with state checked",
+      "status": "proposed"
+    },
+    "range": {
+      "semantics": "GtkScale (GTK 4); AT-SPI role slider with the Value interface",
+      "status": "proposed"
     }
   }
 }

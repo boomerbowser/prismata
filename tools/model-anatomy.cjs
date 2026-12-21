@@ -34,38 +34,54 @@ function segmentPhrase(p) {
   return inner && inner.kind === 'symbol' ? 'an action with a glyph' : 'an action with a label';
 }
 
+// a part that is a button pattern's instance: its signal paints the button's pad
+function buttonPart(c, name) { let hit = false; (function walk(ps) { for (const p of ps || []) { if (p.name === name && p.pattern) hit = true; walk(p.parts); } })(c.parts); return hit; }
 function changes(c) {
   const out = [];
   const by = {};
   for (const [s, v] of Object.entries(c.states || {})) for (const [part, ch] of Object.entries(v.parts || {})) {
     if (ch.tint) (by[`takes the selected tint`] = by[`takes the selected tint`] || []).push(s);
-    if (ch.signal) (by[`paints the pad with the ${ch.signal} pair`] = by[`paints the pad with the ${ch.signal} pair`] || []).push(s);
+    if (ch.signal) { const k = buttonPart(c, part) ? `paints the pad with the ${ch.signal} pair` : `marks the ${lower(part)} with the ${ch.signal} pair`; (by[k] = by[k] || []).push(s); }
   }
-  for (const [what, ss] of Object.entries(by)) out.push(`${cap(states(ss))} ${what}.`);
+  // "Checked and indeterminate take", "Today marks cell 2"
+  for (const [what, ss] of Object.entries(by)) out.push(`${cap(states(ss))} ${ss.length > 1 ? what.replace(/^(\w+)s /, '$1 ') : what}.`.replace(/the (\w+ \d+) /, '$1 '));
   return out;
 }
 
 const MATERIAL = { frost: 'Frost', resin: 'Resin', 'resin-panel': 'Resin', dialog: 'Resin', control: 'Resin', haze: 'Haze', stone: 'Stone', field: 'Resin' };
 const FILL = { reading: 'reading fill', content: 'content fill' };
 /* Items drawn one after another under one name (Item 1, Item 2 …) are counted. */
+/* So are labels drawn alike (a toolbar's tools), and items drawn in the same states. */
+const sameWhen = (p, q) => String(p.when || '') === String(q.when || '');
 function merge(parts) {
   const out = [];
   for (const p of parts) {
     const last = out[out.length - 1];
-    if (last && p.kind === 'segment' && last.kind === 'segment' && !p.when && !last.when && p.name.replace(/ \d+$/, '') === last.name.replace(/ \d+$/, '')) { last.repeats = (last.repeats || 1) + 1; continue; }
+    if (last && p.kind === 'segment' && last.kind === 'segment' && sameWhen(p, last) && p.name.replace(/ \d+$/, '') === last.name.replace(/ \d+$/, '')) { last.repeats = (last.repeats || 1) + 1; continue; }
+    const base = (q) => (q.drawnAs || '').replace(/ \/.*$/, '');
+    if (last && p.kind === 'label' && last.kind === 'label' && p.drawnAs && base(p) === base(last) && sameWhen(p, last) && !['Field label', 'Helper', 'Value'].includes(p.drawnAs)) { last.repeats = (last.repeats || 1) + 1; last.name = base(p); continue; }
     out.push(Object.assign({}, p));
   }
   return out;
 }
+const plural = (w) => (/(s|x|ch|sh)$/.test(w) ? w + 'es' : w + 's');
 const STAND_IN = { scene: 'the product\u2019s view', anchor: 'a link' };
 const a = (w) => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w;
 const lower = (s) => s.toLowerCase();
 
 /* Any part, in words: what it is, then what it holds. */
-function phrase(p, patterns) {
+function phrase(p, patterns, parentWhen) {
   if (p.standIn) return STAND_IN[p.standIn] || lower(p.name);
-  const n = typeof p.repeats === 'number' ? p.repeats : 1, many = (w) => (n > 1 ? `${NUMBER[n]} ${w}s` : a(w));
-  const inside = merge((p.parts || []).filter((q) => !q.when)).map((q) => phrase(q, patterns));
+  const n = typeof p.repeats === 'number' ? p.repeats : 1, many = (w) => (n > 1 ? `${NUMBER[n]} ${plural(w)}` : a(w));
+  // a part drawn only in some states is named with them, when they are few; a well drawn flat
+  // in one state (its "Flat well" twin) is named once
+  const kids = p.parts || [], twin = kids.find((q) => q.name === 'Flat well');
+  const own = p.when || parentWhen;
+  const inside = merge(kids.filter((q) => q !== twin)).map((q) => {
+    if (twin && q.name === 'Well') return `${phrase(Object.assign({}, q, { when: undefined }), patterns)}, flat when ${states(twin.when, 'or')}`;
+    const said = q.when && !(own && String(q.when) === String(own)); // a part drawn whenever its holder is says nothing more
+    return said ? `${phrase(q, patterns, q.when)} when ${states(q.when, 'or')}` : phrase(q, patterns, q.when || own);
+  });
   const holding = inside.length ? ` holding ${list(inside)}` : '', withIt = inside.length ? ` with ${list(inside)}` : '';
   if (p.pattern) {
     const v = p.variant === 'primary' ? ' in the primary colour' : '', q = p.variant === 'quiet' ? 'quiet ' : '';
@@ -75,9 +91,17 @@ function phrase(p, patterns) {
     case 'scrim': return 'the overlay';
     case 'frame': return p.content ? 'the overlay it belongs to, which gives it its material' : `${a(`${MATERIAL[p.surface] || ''} panel`.trim())}${holding}`;
     case 'pad': return `${a(`${p.form === 'raised' ? 'raised ' : ''}${MATERIAL[p.surface] || ''} ${FILL[lower(p.name)] || lower(p.name)}`.replace(/\s+/g, ' ').trim())}${withIt}`;
-    case 'label': return p.name === 'Text' ? (n > 1 ? `${NUMBER[n]} lines of text` : 'a line of text') : many(lower(p.name));
-    case 'symbol': return a(['Icon', 'Glyph'].includes(p.name) ? 'glyph' : `${lower(p.name)} glyph`);
-    case 'segment': return many(lower(p.name.replace(/ \d+$/, '')));
+    case 'label': return p.name === 'Text' ? (n > 1 ? `${NUMBER[n]} lines of text` : 'a line of text') : p.name === 'Value' ? 'the value' : p.name === 'Empty' ? 'a note that nothing is there yet' : many(lower(p.name));
+    case 'symbol': return a(['Icon', 'Glyph'].includes(p.name) ? 'glyph' : `${(p.drawnAs || lower(p.name)).replace(/-/g, ' ')} glyph`);
+    case 'shell': return `${a(`${MATERIAL[p.surface] || ''} shell`.trim())}${holding}`;
+    case 'well': return `${a(`${p.level === 'dipped' ? 'dipped ' : p.level === 'flat' ? 'flat ' : ''}${MATERIAL[p.surface] || ''} ${p.name === 'Well' || p.name === 'Flat well' ? 'well' : lower(p.name)}`.replace(/\s+/g, ' ').trim())}${holding}`;
+    case 'face': return p.drawnAs === 'Selected tint' ? 'the selected tint' : p.drawnAs === 'Haze raised' ? 'raised Haze' : p.level === 'dipped' ? 'dipped Haze' : a(`${MATERIAL[p.surface] || ''} ${p.name === 'Face' ? 'face' : lower(p.name)}`.replace(/\s+/g, ' ').trim());
+    case 'track': return `${a(`${p.level === 'dipped' ? 'dipped ' : MATERIAL[p.surface] ? MATERIAL[p.surface] + ' ' : ''}${lower(p.name)}`)}${holding}`;
+    case 'thumb': return a(`${MATERIAL[p.surface] ? MATERIAL[p.surface] + ' ' : ''}${lower(p.name)}${p.name === 'Thumb' || p.name === 'Body' ? '' : ' thumb'}`);
+    case 'divider': return 'a hairline';
+    case 'sheen': return 'its light';
+    // a segment that is a control of its own (a checkbox's box) says what it is made of
+    case 'segment': return many(lower(p.name.replace(/ \d+$/, ''))) + (n === 1 && kids.some((q) => ['shell', 'well', 'track'].includes(q.kind)) ? `: ${list(inside)}` : '');
     case 'region': return (p.parts || []).every((q) => q.kind === 'mark') ? a(lower(p.name)) : list(inside);
     default: return many(lower(p.name));
   }
@@ -131,7 +155,7 @@ function anatomy(c, patterns) {
    and the parts of a pattern are not counted. */
 function surfaces(c) {
   const out = [];
-  (function walk(ps) { for (const p of ps || []) { if (!p.pattern && !p.content && p.surface && ['frame', 'pad', 'scrim', 'well'].includes(p.kind) && !out.includes(p.surface)) out.push(p.surface); walk(p.parts); } })(c.parts);
+  (function walk(ps) { for (const p of ps || []) { if (!p.pattern && !p.content && p.surface && ['frame', 'pad', 'scrim', 'well', 'shell'].includes(p.kind) && !out.includes(p.surface)) out.push(p.surface); walk(p.parts); } })(c.parts);
   return out;
 }
 

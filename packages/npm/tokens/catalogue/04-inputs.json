@@ -6,7 +6,7 @@
     {
       "id": "text-input",
       "name": "Text input",
-      "anatomy": "Visible label, Resin field shell with an inset Haze well, the native control, a circular state badge, and helper or error text.",
+      "anatomy": "A label and a Resin shell holding a dipped Haze well, flat when read only, a caret when focus and the value. When invalid or read only, an alert glyph when invalid and a line of text. Invalid marks the well with the danger pair.",
       "states": [
         "idle",
         "hover",
@@ -18,7 +18,9 @@
       ],
       "material": "Resin shell, Haze well; the native field keeps its functional boundary",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "geometry": "Field well radius = content radius − 7px; shell 20px; 44px minimum height",
       "semantics": "Native input with a programmatically associated label, aria-invalid and aria-describedby for errors",
@@ -36,12 +38,13 @@
         "hig:Text fields",
         "material3:Text fields",
         "fluent:Input"
-      ]
+      ],
+      "summary": "Visible label, Resin field shell with an inset Haze well, the native control, a circular state badge, and helper or error text."
     },
     {
       "id": "textarea",
       "name": "Textarea",
-      "anatomy": "Text input anatomy with a multi-line well and an optional resize affordance.",
+      "anatomy": "A label and a Resin shell holding a dipped Haze well, flat when read only, a caret when focus and the value. When invalid or read only, an alert glyph when invalid and a line of text. Invalid marks the well with the danger pair.",
       "states": [
         "idle",
         "hover",
@@ -53,7 +56,9 @@
       ],
       "material": "Resin shell, Haze well",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "geometry": "Well radius = content radius − 7px; minimum three visible lines",
       "semantics": "Native textarea with an associated label; autosize must not trap the caret",
@@ -69,12 +74,13 @@
         "hig:Text fields",
         "material3:Text fields",
         "fluent:Textarea"
-      ]
+      ],
+      "summary": "Text input anatomy with a multi-line well and an optional resize affordance."
     },
     {
       "id": "number-input",
       "name": "Number input",
-      "anatomy": "Text input anatomy with increment and decrement controls.",
+      "anatomy": "A label and a Resin shell holding a dipped Haze well, a caret when focus, the value, a hairline, a minus glyph and a plus glyph. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair.",
       "states": [
         "idle",
         "focus",
@@ -85,7 +91,9 @@
       ],
       "material": "Resin shell; steppers share the plane rather than floating separately",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "geometry": "Stepper targets meet 44px even when visually compact",
       "semantics": "A text input with inputmode=numeric whose bounds are announced when reached; arrow keys must step. Not role=spinbutton, which VoiceOver cannot focus.",
@@ -102,12 +110,13 @@
         "antd:InputNumber",
         "hig:Steppers",
         "fluent:SpinButton"
-      ]
+      ],
+      "summary": "Text input anatomy with increment and decrement controls."
     },
     {
       "id": "password-input",
       "name": "Password input",
-      "anatomy": "Text input anatomy with a reveal toggle and optional strength meter.",
+      "anatomy": "A label and a Resin shell holding a dipped Haze well, a caret when focus, the value, an eye off glyph when revealed and an eye glyph when idle, focus, invalid or disabled. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair.",
       "states": [
         "idle",
         "focus",
@@ -117,7 +126,9 @@
       ],
       "material": "Resin shell; the toggle shares the shell",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "geometry": "Toggle meets the 44px floor",
       "semantics": "The reveal toggle is a button with aria-pressed and a real accessible name; never a decorative icon",
@@ -132,12 +143,13 @@
         "mantine:PasswordInput",
         "mui:TextField",
         "antd:Input.Password"
-      ]
+      ],
+      "summary": "Text input anatomy with a reveal toggle and optional strength meter."
     },
     {
       "id": "search-input",
       "name": "Search input",
-      "anatomy": "Text input anatomy with a leading search icon and a clear control.",
+      "anatomy": "A label and a Resin shell holding a dipped Haze well, a search glyph when idle, focus, filled or disabled, a caret when focus, the value and a close glyph when filled.",
       "states": [
         "idle",
         "focus",
@@ -147,7 +159,9 @@
       ],
       "material": "Resin shell, Haze well",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "geometry": "Pill well is permitted here, as search reads as an action surface",
       "semantics": "role=searchbox or type=search inside a search landmark; the clear control is a named button",
@@ -165,12 +179,13 @@
         "hig:Search fields",
         "material3:Search",
         "fluent:SearchBox"
-      ]
+      ],
+      "summary": "Text input anatomy with a leading search icon and a clear control."
     },
     {
       "id": "select",
       "name": "Select",
-      "anatomy": "Labelled Resin shell containing a native select, with the platform disclosure preserved.",
+      "anatomy": "A label and a Resin shell holding a dipped Haze well, a caret when focus, the value and a chevron glyph. When invalid, an alert glyph and a line of text. When open, a Frost panel holding three options. Invalid marks the well with the danger pair.",
       "states": [
         "idle",
         "focus",
@@ -182,7 +197,9 @@
       "material": "Resin shell, Haze well",
       "surface": [
         "field",
-        "frost"
+        "frost",
+        "haze",
+        "control"
       ],
       "geometry": "Well radius = content radius − 7px",
       "semantics": "Native select wherever the option set allows it; the badge never covers the platform arrow",
@@ -202,12 +219,13 @@
         "hig:Pop-up buttons",
         "material3:Menus",
         "fluent:Dropdown"
-      ]
+      ],
+      "summary": "Labelled Resin shell containing a native select, with the platform disclosure preserved."
     },
     {
       "id": "combobox",
       "name": "Combobox",
-      "anatomy": "A text field with a filtered popover list, keyboard highlight and optional creation.",
+      "anatomy": "A label and a Resin shell holding a dipped Haze well, a caret when focus, the value and a chevron glyph. When invalid, an alert glyph and a line of text. When open, filtering or empty, a Frost panel holding an option when open or empty, an option when open or filtering and an option when open. Invalid marks the well with the danger pair.",
       "states": [
         "idle",
         "focus",
@@ -221,7 +239,9 @@
       "material": "Resin field shell, Frost popover with Haze rows (R15e)",
       "surface": [
         "field",
-        "frost"
+        "frost",
+        "haze",
+        "control"
       ],
       "geometry": "Popover content radius; rows inset 8px",
       "semantics": "role=combobox with aria-expanded, aria-controls and aria-activedescendant; the list is never focus-stealing",
@@ -237,12 +257,13 @@
         "antd:AutoComplete",
         "hig:Combo boxes",
         "fluent:Combobox"
-      ]
+      ],
+      "summary": "A text field with a filtered popover list, keyboard highlight and optional creation."
     },
     {
       "id": "multi-select",
       "name": "Multi select",
-      "anatomy": "Combobox anatomy whose value is a set of removable chips inside the field shell.",
+      "anatomy": "A label and a Resin shell holding two tags when open, filled, at limit or invalid, a tag when at limit, a dipped Haze well, the value when idle, focus or disabled and a chevron glyph. When at limit or invalid, an alert glyph and a line of text. When open, a Frost panel holding three options. At limit marks the well with the attention pair. Invalid marks the well with the danger pair.",
       "states": [
         "idle",
         "focus",
@@ -256,7 +277,9 @@
       "surface": [
         "field",
         "compact",
-        "frost"
+        "frost",
+        "haze",
+        "control"
       ],
       "geometry": "Chips are pills; the shell grows in whole line steps",
       "semantics": "Each chip's remove control is a named button; removal must be reachable by keyboard",
@@ -275,12 +298,13 @@
         "mantine:MultiSelect",
         "mui:Autocomplete multiple",
         "antd:Select mode=multiple"
-      ]
+      ],
+      "summary": "Combobox anatomy whose value is a set of removable chips inside the field shell."
     },
     {
       "id": "checkbox",
       "name": "Checkbox",
-      "anatomy": "A luminous Resin box with a contained contrast-bearing mark, plus its label.",
+      "anatomy": "A box: a Resin shell holding a dipped Haze well, a dash when indeterminate and a check glyph when checked and a line of text. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair. Checked and indeterminate take the selected tint.",
       "states": [
         "unchecked",
         "checked",
@@ -291,7 +315,9 @@
       ],
       "material": "Resin box, primary fill when checked",
       "surface": [
-        "choice"
+        "choice",
+        "haze",
+        "control"
       ],
       "geometry": "26px box, 9px radius; the whole label is a target meeting 44px",
       "semantics": "Native checkbox; indeterminate set through the property, not a class",
@@ -309,12 +335,13 @@
         "material3:Checkbox",
         "fluent:Checkbox"
       ],
-      "note": "The checked mark is a check glyph. That is the control's own semantics (a validated, entered value), not a selection badge placed over a focused item."
+      "note": "The checked mark is a check glyph. That is the control's own semantics (a validated, entered value), not a selection badge placed over a focused item.",
+      "summary": "A luminous Resin box with a contained contrast-bearing mark, plus its label."
     },
     {
       "id": "checkbox-group",
       "name": "Checkbox group",
-      "anatomy": "A labelled fieldset of related checkboxes with shared helper or error text.",
+      "anatomy": "A label and three options. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair.",
       "states": [
         "default",
         "invalid",
@@ -322,7 +349,8 @@
       ],
       "material": "Inherits the surrounding surface",
       "surface": [
-        "none"
+        "haze",
+        "control"
       ],
       "geometry": "Spacing from the 4px rhythm",
       "semantics": "fieldset and legend, or role=group with an accessible name; errors describe the group",
@@ -332,12 +360,13 @@
         "mantine:Checkbox.Group",
         "mui:FormGroup",
         "antd:Checkbox.Group"
-      ]
+      ],
+      "summary": "A labelled fieldset of related checkboxes with shared helper or error text."
     },
     {
       "id": "radio",
       "name": "Radio",
-      "anatomy": "A circular Resin control with a contained centre mark, plus its label.",
+      "anatomy": "A box: a Resin shell holding a dipped Haze well and a dot when selected and a line of text. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair. Selected takes the selected tint.",
       "states": [
         "unselected",
         "selected",
@@ -347,7 +376,9 @@
       ],
       "material": "Resin circle, primary centre when selected",
       "surface": [
-        "choice"
+        "choice",
+        "haze",
+        "control"
       ],
       "geometry": "26px circle; label target meets 44px",
       "semantics": "Native radio in a named group; arrow keys move within the group",
@@ -363,12 +394,13 @@
         "antd:Radio",
         "material3:Radio button",
         "fluent:RadioGroup"
-      ]
+      ],
+      "summary": "A circular Resin control with a contained centre mark, plus its label."
     },
     {
       "id": "radio-group",
       "name": "Radio group",
-      "anatomy": "A labelled fieldset of mutually exclusive options.",
+      "anatomy": "A label and three options. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair.",
       "states": [
         "default",
         "invalid",
@@ -376,7 +408,8 @@
       ],
       "material": "Inherits",
       "surface": [
-        "none"
+        "haze",
+        "control"
       ],
       "geometry": "4px rhythm",
       "semantics": "fieldset and legend, or role=radiogroup with an accessible name",
@@ -388,12 +421,13 @@
         "antd:Radio.Group",
         "material3:Radio button",
         "fluent:RadioGroup"
-      ]
+      ],
+      "summary": "A labelled fieldset of mutually exclusive options."
     },
     {
       "id": "switch",
       "name": "Switch",
-      "anatomy": "A Resin track with a contrast-bearing thumb that moves between two ends.",
+      "anatomy": "A Resin track holding a dipped Haze well and a thumb and a line of text. On takes the selected tint.",
       "states": [
         "off",
         "on",
@@ -403,7 +437,8 @@
       ],
       "material": "Resin track, primary-soft track when on, opaque thumb",
       "surface": [
-        "choice"
+        "choice",
+        "haze"
       ],
       "geometry": "44x28px track, circular thumb; 44px target",
       "semantics": "Native checkbox with role=switch, or a button with aria-checked; state must not rely on position alone",
@@ -420,12 +455,13 @@
         "hig:Toggles",
         "material3:Switch",
         "fluent:Switch"
-      ]
+      ],
+      "summary": "A Resin track with a contrast-bearing thumb that moves between two ends."
     },
     {
       "id": "slider",
       "name": "Slider",
-      "anatomy": "A value-driven track with a marked glass thumb, optional ticks and a visible value.",
+      "anatomy": "A label, a reading, a dipped track, a fill and a Resin thumb.",
       "states": [
         "default",
         "hover",
@@ -451,12 +487,13 @@
         "hig:Sliders",
         "material3:Slider",
         "fluent:Slider"
-      ]
+      ],
+      "summary": "A value-driven track with a marked glass thumb, optional ticks and a visible value."
     },
     {
       "id": "range-slider",
       "name": "Range slider",
-      "anatomy": "Slider anatomy with two thumbs bounding a filled span.",
+      "anatomy": "A label, a reading, a dipped track, a fill, a Resin start thumb and a Resin end thumb.",
       "states": [
         "default",
         "focus",
@@ -479,12 +516,13 @@
         "mantine:RangeSlider",
         "mui:Slider range",
         "antd:Slider range"
-      ]
+      ],
+      "summary": "Slider anatomy with two thumbs bounding a filled span."
     },
     {
       "id": "segmented-control",
       "name": "Segmented control",
-      "anatomy": "A pill strip of mutually exclusive options sharing one Resin plane.",
+      "anatomy": "A Resin shell, its light, a segment, a hairline, a segment, a hairline and a segment. Selected takes the selected tint.",
       "states": [
         "default",
         "hover",
@@ -494,7 +532,8 @@
       ],
       "material": "One Resin plane; the primary pill behind the selected segment",
       "surface": [
-        "dock"
+        "dock",
+        "control"
       ],
       "geometry": "Pill strip and pill segments; 44px minimum",
       "semantics": "Radio group semantics, or aria-pressed on buttons; never aria-selected outside a tablist",
@@ -510,12 +549,13 @@
         "hig:Segmented controls",
         "material3:Segmented buttons",
         "fluent:TabList"
-      ]
+      ],
+      "summary": "A pill strip of mutually exclusive options sharing one Resin plane."
     },
     {
       "id": "rating",
       "name": "Rating",
-      "anatomy": "An ordered set of symbols expressing a score, with optional fractional fill.",
+      "anatomy": "Five symbols.",
       "states": [
         "empty",
         "partial",
@@ -542,12 +582,13 @@
         "antd:Rate",
         "hig:Rating indicators",
         "fluent:Rating"
-      ]
+      ],
+      "summary": "An ordered set of symbols expressing a score, with optional fractional fill."
     },
     {
       "id": "pin-input",
       "name": "PIN input",
-      "anatomy": "A row of single-character Resin wells that advance automatically.",
+      "anatomy": "A label and four digits. When invalid, an alert glyph and a line of text. Invalid marks the digits with the danger pair.",
       "states": [
         "empty",
         "partial",
@@ -558,7 +599,9 @@
       ],
       "material": "Resin shells with Haze wells",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "geometry": "Square-ish wells at the field radius; 44px minimum",
       "semantics": "One labelled group; paste must fill the whole value; backspace must move back",
@@ -573,12 +616,13 @@
         "mantine:PinInput",
         "mui:—",
         "antd:Input.OTP"
-      ]
+      ],
+      "summary": "A row of single-character Resin wells that advance automatically."
     },
     {
       "id": "tags-input",
       "name": "Tags input",
-      "anatomy": "A field shell whose value is a set of removable chips created as you type.",
+      "anatomy": "A label and a Resin shell holding two tags when filled, at limit, duplicate or invalid, a tag when at limit, a dipped Haze well and the value when empty, focus or duplicate. When at limit, duplicate or invalid, an alert glyph and a line of text. At limit and duplicate mark the well with the attention pair. Invalid marks the well with the danger pair.",
       "states": [
         "empty",
         "filled",
@@ -590,7 +634,9 @@
       "material": "Resin shell, Haze chips",
       "surface": [
         "field",
-        "compact"
+        "compact",
+        "haze",
+        "control"
       ],
       "geometry": "Pill chips; shell grows in whole line steps",
       "semantics": "Each chip has a named remove control; additions and removals are announced",
@@ -607,12 +653,13 @@
         "mantine:TagsInput",
         "mui:Autocomplete freeSolo",
         "antd:Select tags"
-      ]
+      ],
+      "summary": "A field shell whose value is a set of removable chips created as you type."
     },
     {
       "id": "chip",
       "name": "Chip",
-      "anatomy": "A compact pill representing a value, filter or selection, optionally removable.",
+      "anatomy": "A Resin shell holding a Haze face, a line of text and a close glyph when removable. Selected takes the selected tint.",
       "states": [
         "default",
         "selected",
@@ -639,12 +686,13 @@
         "antd:Tag",
         "material3:Chips",
         "fluent:Tag"
-      ]
+      ],
+      "summary": "A compact pill representing a value, filter or selection, optionally removable."
     },
     {
       "id": "color-input",
       "name": "Colour input",
-      "anatomy": "A field shell with a colour swatch, a text value and an optional picker surface.",
+      "anatomy": "A label and a Resin shell holding a dipped Haze well, a caret when focus, a swatch, the value and a chevron glyph. When invalid, an alert glyph and a line of text. When open, a Frost panel holding three options. Invalid marks the well with the danger pair.",
       "states": [
         "idle",
         "focus",
@@ -654,7 +702,10 @@
       ],
       "material": "Resin shell; the swatch is specimen content, not a reading well",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "frost",
+        "control"
       ],
       "geometry": "Circular swatch; picker at content radius",
       "semantics": "A text value must always be editable; colour alone is never the only representation",
@@ -671,12 +722,13 @@
         "antd:ColorPicker",
         "hig:Color wells",
         "fluent:ColorPicker"
-      ]
+      ],
+      "summary": "A field shell with a colour swatch, a text value and an optional picker surface."
     },
     {
       "id": "date-input",
       "name": "Date input",
-      "anatomy": "A field shell with segmented or free-text date entry and a calendar disclosure.",
+      "anatomy": "A label and a Resin shell holding a dipped Haze well, a caret when focus, the value and a calendar glyph. When invalid, an alert glyph and a line of text. When open, a Frost panel holding three options. Invalid marks the well with the danger pair.",
       "states": [
         "idle",
         "focus",
@@ -687,7 +739,10 @@
       ],
       "material": "Resin shell, Haze well",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "frost",
+        "control"
       ],
       "geometry": "Field radius; calendar at content radius",
       "semantics": "Typing must always be possible; the calendar is an enhancement, never the only route",
@@ -702,12 +757,13 @@
         "mantine:DateInput",
         "mui:DatePicker",
         "antd:DatePicker"
-      ]
+      ],
+      "summary": "A field shell with segmented or free-text date entry and a calendar disclosure."
     },
     {
       "id": "date-picker",
       "name": "Date picker",
-      "anatomy": "A calendar surface with month navigation, a day grid and today and selected treatments.",
+      "anatomy": "A Resin panel holding a head and four cells. Selected takes the selected tint. Today marks cell 2 with the info pair.",
       "states": [
         "default",
         "selected",
@@ -720,7 +776,8 @@
       "surface": [
         "field",
         "frost",
-        "haze"
+        "haze",
+        "resin"
       ],
       "geometry": "Circular day cells; 44px targets",
       "semantics": "role=grid with full arrow-key navigation; the selected date is announced in words",
@@ -742,12 +799,13 @@
         "hig:Pickers",
         "material3:Date pickers",
         "fluent:DatePicker"
-      ]
+      ],
+      "summary": "A calendar surface with month navigation, a day grid and today and selected treatments."
     },
     {
       "id": "date-range-picker",
       "name": "Date range picker",
-      "anatomy": "Date picker anatomy with a start, an end and a filled span between them.",
+      "anatomy": "A Resin panel holding a head and four cells. Start selected, complete, complete and hover preview take the selected tint.",
       "states": [
         "empty",
         "start-selected",
@@ -759,7 +817,8 @@
       "surface": [
         "field",
         "frost",
-        "haze"
+        "haze",
+        "resin"
       ],
       "geometry": "Span fill joins cells without breaking the 44px target",
       "semantics": "Start and end are separately named and separately announced",
@@ -778,12 +837,13 @@
         "mantine:DatePicker type=range",
         "mui:DateRangePicker",
         "antd:RangePicker"
-      ]
+      ],
+      "summary": "Date picker anatomy with a start, an end and a filled span between them."
     },
     {
       "id": "time-input",
       "name": "Time input",
-      "anatomy": "A field shell with hour, minute and optional period segments.",
+      "anatomy": "A label and a Resin shell holding a dipped Haze well, a caret when focus and the value. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair.",
       "states": [
         "idle",
         "focus",
@@ -793,7 +853,9 @@
       ],
       "material": "Resin shell, Haze well",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "geometry": "Field radius; segment targets meet 44px",
       "semantics": "Segments are individually focusable and individually announced",
@@ -811,12 +873,13 @@
         "hig:Pickers",
         "material3:Time pickers",
         "fluent:TimePicker"
-      ]
+      ],
+      "summary": "A field shell with hour, minute and optional period segments."
     },
     {
       "id": "file-input",
       "name": "File input",
-      "anatomy": "A named file action with selected-file rows and per-file removal.",
+      "anatomy": "A choose button. When selected, uploading or error, a Resin panel holding a Haze row, a name and a close glyph. When empty, disabled or pressed, a note that nothing is there yet. Error marks the row with the danger pair.",
       "states": [
         "empty",
         "selected",
@@ -828,7 +891,8 @@
       "material": "Resin action, Haze file rows",
       "surface": [
         "control",
-        "haze"
+        "haze",
+        "resin"
       ],
       "geometry": "Pill action; rows at content radius",
       "semantics": "Native file input with a real label; progress and errors reach a live region",
@@ -844,12 +908,13 @@
         "mui:—",
         "antd:Upload"
       ],
-      "note": "Prismata supplies appearance only. A file input that does not upload must not be presented as working."
+      "note": "Prismata supplies appearance only. A file input that does not upload must not be presented as working.",
+      "summary": "A named file action with selected-file rows and per-file removal."
     },
     {
       "id": "dropzone",
       "name": "Dropzone",
-      "anatomy": "A bounded region accepting dragged files, with idle, hovering and rejecting states.",
+      "anatomy": "A Resin shell holding a dipped Haze well holding an upload glyph when idle, accepting, rejecting or disabled and a message. Rejecting marks the well with the danger pair.",
       "states": [
         "idle",
         "accepting",
@@ -859,7 +924,9 @@
       ],
       "material": "Haze surface with a dashed edge at rest, primary-soft while accepting",
       "surface": [
-        "compact"
+        "compact",
+        "haze",
+        "control"
       ],
       "geometry": "Content radius; minimum 120px height",
       "semantics": "Must have a keyboard-reachable file action; drag and drop is never the only route",
@@ -873,12 +940,13 @@
         "mantine:Dropzone",
         "mui:—",
         "antd:Upload.Dragger"
-      ]
+      ],
+      "summary": "A bounded region accepting dragged files, with idle, hovering and rejecting states."
     },
     {
       "id": "form-field",
       "name": "Form field",
-      "anatomy": "The wrapper binding a label, control, helper text and error message together.",
+      "anatomy": "A label, a Resin shell holding a dipped Haze well and the value and an alert glyph when required or invalid and a line of text. Required marks the label with the attention pair. Invalid marks the well with the danger pair.",
       "states": [
         "default",
         "required",
@@ -887,7 +955,8 @@
       ],
       "material": "Inherits",
       "surface": [
-        "none"
+        "haze",
+        "control"
       ],
       "geometry": "Label to control 7px; control to helper 6px",
       "semantics": "Programmatic association through label, aria-describedby and aria-invalid. Errors are text, never colour alone.",
@@ -898,12 +967,13 @@
         "mui:FormControl",
         "antd:Form.Item",
         "fluent:Field"
-      ]
+      ],
+      "summary": "The wrapper binding a label, control, helper text and error message together."
     },
     {
       "id": "fieldset",
       "name": "Fieldset",
-      "anatomy": "A named group of related fields with an optional description.",
+      "anatomy": "A Frost panel holding a legend, a Resin shell holding a dipped Haze well and the value and an alert glyph and a line of text when invalid. Invalid marks the well with the danger pair.",
       "states": [
         "default",
         "disabled",
@@ -911,7 +981,10 @@
       ],
       "material": "Optional Haze panel for visually grouped sections",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "frost",
+        "haze",
+        "control"
       ],
       "geometry": "Content radius when a surface is used",
       "semantics": "Native fieldset and legend; disabling the set disables its controls",
@@ -921,12 +994,13 @@
         "mantine:Fieldset",
         "mui:FormControl",
         "antd:Form"
-      ]
+      ],
+      "summary": "A named group of related fields with an optional description."
     },
     {
       "id": "transfer",
       "name": "Transfer",
-      "anatomy": "Two lists with controls that move items between them.",
+      "anatomy": "A Resin panel holding a note that nothing is there yet when empty, an item when default, selected, filtering or disabled and two items when default, selected or disabled, a Resin panel holding an item and a move button.",
       "states": [
         "default",
         "selected",
@@ -937,7 +1011,8 @@
       "material": "Haze list panels, Resin move actions",
       "surface": [
         "haze",
-        "control"
+        "control",
+        "resin"
       ],
       "geometry": "Content radius panels; pill actions",
       "semantics": "Each list is separately named; moves are announced; keyboard must move items without drag",
@@ -950,12 +1025,13 @@
         "antd:Transfer",
         "mui:—",
         "mantine:TransferList"
-      ]
+      ],
+      "summary": "Two lists with controls that move items between them."
     },
     {
       "id": "cascader",
       "name": "Cascader",
-      "anatomy": "Progressive columns narrowing a hierarchical selection.",
+      "anatomy": "A label and a Resin shell holding a dipped Haze well, the value and a chevron glyph. When open, a Frost panel holding two options, two options and a hairline.",
       "states": [
         "idle",
         "open",
@@ -968,7 +1044,8 @@
       "surface": [
         "field",
         "frost",
-        "haze"
+        "haze",
+        "control"
       ],
       "geometry": "Content radius; columns separated by a hairline",
       "semantics": "Each column is a listbox; the composed value is announced as a path",
@@ -985,12 +1062,13 @@
         "antd:Cascader",
         "mui:—",
         "mantine:—"
-      ]
+      ],
+      "summary": "Progressive columns narrowing a hierarchical selection."
     },
     {
       "id": "mentions",
       "name": "Mentions",
-      "anatomy": "A text surface that offers a filtered list after a trigger character.",
+      "anatomy": "A label and a Resin shell holding a dipped Haze well and the value. When triggered, filtering or empty, a Frost panel holding an option and an option when triggered.",
       "states": [
         "idle",
         "triggered",
@@ -1001,7 +1079,8 @@
       "material": "Frost popover with Haze rows over the field (R15e)",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "control"
       ],
       "geometry": "Popover at content radius, anchored to the caret",
       "semantics": "Combobox semantics attached to the text surface; the inserted value is announced",
@@ -1015,12 +1094,13 @@
         "antd:Mentions",
         "mui:—",
         "mantine:—"
-      ]
+      ],
+      "summary": "A text surface that offers a filtered list after a trigger character."
     },
     {
       "id": "rich-text-surface",
       "name": "Rich text surface",
-      "anatomy": "A formatting toolbar and an editable surface. The toolbar holds Prismata's format vocabulary in groups: the block type (paragraph, headings two to four, bulleted list, numbered list, checklist, quotation, code block), the marks (bold, italic, underline, strikethrough, inline code, highlight, link, subscript, superscript) and history (undo, redo). A selection toolbar of the commonest marks floats over highlighted text.",
+      "anatomy": "A label and a Resin shell holding five tools, a dipped Haze well, flat when read only, a selection when selection active or selection toolbar open and the value. When selection toolbar open, a Frost panel holding three tools.",
       "states": [
         "idle",
         "focus",
@@ -1033,7 +1113,9 @@
       "material": "Resin toolbar, Haze editing surface; Frost selection toolbar",
       "surface": [
         "field",
-        "frost"
+        "frost",
+        "haze",
+        "control"
       ],
       "geometry": "Toolbar controls are 48px pills in separated groups on the field shell's Haze well; the surface keeps the content radius and the card padding (20px). On a fine pointer the toolbar sits above the text; on a coarse pointer it sits below the text and sticks above the on-screen keyboard.",
       "semantics": "Toolbar actions use aria-pressed for active formatting, and the block type is a single control naming the current type. A format changed by a keyboard shortcut while focus is in the text is announced politely. The editor exposes its own semantics: real headings, lists and checkboxes in the document, so a screen reader navigates it as it would the published page.",
@@ -1051,12 +1133,13 @@
         "field-valid",
         "menu-in",
         "menu-out"
-      ]
+      ],
+      "summary": "A formatting toolbar and an editable surface. The toolbar holds Prismata's format vocabulary in groups: the block type (paragraph, headings two to four, bulleted list, numbered list, checklist, quotation, code block), the marks (bold, italic, underline, strikethrough, inline code, highlight, link, subscript, superscript) and history (undo, redo). A selection toolbar of the commonest marks floats over highlighted text."
     },
     {
       "id": "helper-text",
       "name": "Helper text",
-      "anatomy": "Guidance beneath a field, replaced by an error message when the field is invalid.",
+      "anatomy": "When error, an alert glyph. When visible or error, a line of text.",
       "states": [
         "hidden",
         "visible",
@@ -1079,12 +1162,13 @@
         "mui:FormHelperText",
         "antd:Form.Item extra"
       ],
-      "note": "Guidance is removed only after the field is complete, and never while the field is focused."
+      "note": "Guidance is removed only after the field is complete, and never while the field is focused.",
+      "summary": "Guidance beneath a field, replaced by an error message when the field is invalid."
     },
     {
       "id": "autocomplete",
       "name": "Autocomplete",
-      "anatomy": "A text field that suggests values as it is typed, allowing free text.",
+      "anatomy": "A label and a Resin shell holding a dipped Haze well, a caret when focus visible and the value. When invalid, an alert glyph and a line of text. When open, a Frost panel holding three options. Invalid marks the well with the danger pair.",
       "states": [
         "at-rest",
         "focus-visible",
@@ -1096,7 +1180,9 @@
       "material": "Haze field fill inside a Resin shell; Frost popover",
       "surface": [
         "field",
-        "frost"
+        "frost",
+        "haze",
+        "control"
       ],
       "geometry": "Field radius is the content radius; the popover keeps panel radius.",
       "semantics": "combobox with aria-autocomplete=\"list\"; the input keeps its own value.",
@@ -1112,12 +1198,13 @@
       "parity": [
         "antd:AutoComplete",
         "mui:Autocomplete"
-      ]
+      ],
+      "summary": "A text field that suggests values as it is typed, allowing free text."
     },
     {
       "id": "native-select",
       "name": "Native select",
-      "anatomy": "A platform select, for cases where the native picker is the right answer.",
+      "anatomy": "A label and a Resin shell holding a dipped Haze well, a caret when focus visible, the value and a chevron glyph. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair.",
       "states": [
         "at-rest",
         "focus-visible",
@@ -1126,7 +1213,9 @@
       ],
       "material": "Haze field fill inside a Resin shell",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "geometry": "Matches the text field; the indicator sits in the trailing inline edge.",
       "semantics": "A real <select>. Its options are the platform's and are never restyled.",
@@ -1142,12 +1231,13 @@
       "parity": [
         "mantine:NativeSelect",
         "mui:NativeSelect"
-      ]
+      ],
+      "summary": "A platform select, for cases where the native picker is the right answer."
     },
     {
       "id": "date-time-picker",
       "name": "Date and time picker",
-      "anatomy": "One control that resolves both a date and a time.",
+      "anatomy": "A label and a Resin shell holding a dipped Haze well, a caret when focus visible, the value and a calendar glyph. When invalid, an alert glyph and a line of text. When open, a Frost panel holding three options. Invalid marks the well with the danger pair.",
       "states": [
         "at-rest",
         "focus-visible",
@@ -1158,7 +1248,9 @@
       "material": "Haze field fill; Frost panel",
       "surface": [
         "field",
-        "frost"
+        "frost",
+        "haze",
+        "control"
       ],
       "geometry": "Segments are individually focusable; the panel keeps panel radius.",
       "semantics": "Segmented input semantics; each segment announces its own role and bounds.",
@@ -1176,12 +1268,13 @@
       "parity": [
         "mui-x-date-pickers:DateTimePicker",
         "primereact:datepicker"
-      ]
+      ],
+      "summary": "One control that resolves both a date and a time."
     },
     {
       "id": "month-picker",
       "name": "Month picker",
-      "anatomy": "A grid of months within a year.",
+      "anatomy": "A Frost panel holding a Resin panel holding a head and four cells. Selected takes the selected tint.",
       "states": [
         "at-rest",
         "selected",
@@ -1191,7 +1284,8 @@
       "material": "Frost panel with Haze cells",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "resin"
       ],
       "geometry": "Cells are square-ish and reach 44px.",
       "semantics": "A grid; the selected month uses aria-selected, never a check mark.",
@@ -1203,12 +1297,13 @@
       ],
       "parity": [
         "mui-x-date-pickers:MonthCalendar"
-      ]
+      ],
+      "summary": "A grid of months within a year."
     },
     {
       "id": "year-picker",
       "name": "Year picker",
-      "anatomy": "A scrolling grid of years.",
+      "anatomy": "A Frost panel holding a Resin panel holding a head and four cells. Selected takes the selected tint.",
       "states": [
         "at-rest",
         "selected",
@@ -1218,7 +1313,8 @@
       "material": "Frost panel with Haze cells",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "resin"
       ],
       "geometry": "Matches the month picker.",
       "semantics": "A grid; selection is announced, and the current year is marked as current.",
@@ -1230,12 +1326,13 @@
       ],
       "parity": [
         "mui-x-date-pickers:YearCalendar"
-      ]
+      ],
+      "summary": "A scrolling grid of years."
     },
     {
       "id": "digital-clock",
       "name": "Digital clock",
-      "anatomy": "A list of selectable times at a fixed interval.",
+      "anatomy": "A Frost panel holding a Resin panel holding a head and four cells. Selected takes the selected tint.",
       "states": [
         "at-rest",
         "selected",
@@ -1245,7 +1342,8 @@
       "material": "Frost panel with Haze rows",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "resin"
       ],
       "geometry": "Rows reach 44px; the list scrolls to the selected value.",
       "semantics": "A listbox; the selected row is aria-selected and carries label weight.",
@@ -1256,12 +1354,13 @@
       ],
       "parity": [
         "mui-x-date-pickers:DigitalClock"
-      ]
+      ],
+      "summary": "A list of selectable times at a fixed interval."
     },
     {
       "id": "angle-slider",
       "name": "Angle slider",
-      "anatomy": "A circular control for an angle.",
+      "anatomy": "A Resin shell holding a dipped Haze groove, a reading and a Resin thumb.",
       "states": [
         "at-rest",
         "dragging",
@@ -1270,7 +1369,9 @@
       ],
       "material": "Resin track with a Resin thumb",
       "surface": [
-        "resin"
+        "resin",
+        "haze",
+        "control"
       ],
       "geometry": "Circular; the thumb reaches 44px including its hit area.",
       "semantics": "role=\"slider\" with aria-valuenow in degrees and a text equivalent.",
@@ -1281,12 +1382,13 @@
       ],
       "parity": [
         "mantine:AngleSlider"
-      ]
+      ],
+      "summary": "A circular control for an angle."
     },
     {
       "id": "knob",
       "name": "Knob",
-      "anatomy": "A rotary control for a bounded value.",
+      "anatomy": "A Resin shell holding a dipped Haze groove holding a value track and a value arc, a Resin body and a pointer.",
       "states": [
         "at-rest",
         "dragging",
@@ -1295,7 +1397,9 @@
       ],
       "material": "Resin body with a primary value arc",
       "surface": [
-        "resin"
+        "resin",
+        "haze",
+        "control"
       ],
       "geometry": "Circular; keyboard steps match the slider contract.",
       "semantics": "role=\"slider\"; the value is readable as text, not only as an arc.",
@@ -1306,12 +1410,13 @@
       ],
       "parity": [
         "primereact:knob"
-      ]
+      ],
+      "summary": "A rotary control for a bounded value."
     },
     {
       "id": "mask-input",
       "name": "Mask input",
-      "anatomy": "A text field that formats as it is typed.",
+      "anatomy": "A label and a Resin shell holding a dipped Haze well, a caret when focus visible and the value. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair.",
       "states": [
         "at-rest",
         "focus-visible",
@@ -1320,7 +1425,9 @@
       ],
       "material": "Haze field fill inside a Resin shell",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "geometry": "Matches the text field exactly.",
       "semantics": "The mask never traps a screen reader; the raw value is what submits.",
@@ -1334,12 +1441,13 @@
       "parity": [
         "mantine:MaskInput",
         "primereact:inputmask"
-      ]
+      ],
+      "summary": "A text field that formats as it is typed."
     },
     {
       "id": "json-input",
       "name": "JSON input",
-      "anatomy": "A textarea that validates and formats JSON.",
+      "anatomy": "A label and a Resin shell holding a dipped Haze well, a caret when focus visible and the value. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair.",
       "states": [
         "at-rest",
         "focus-visible",
@@ -1348,7 +1456,9 @@
       ],
       "material": "Haze field fill inside a Resin shell",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "geometry": "Monospace; matches the textarea otherwise.",
       "semantics": "Parse errors are described in text and associated with the field.",
@@ -1361,12 +1471,13 @@
       ],
       "parity": [
         "mantine:JsonInput"
-      ]
+      ],
+      "summary": "A textarea that validates and formats JSON."
     },
     {
       "id": "color-area",
       "name": "Colour area",
-      "anatomy": "A two-dimensional field for saturation and brightness.",
+      "anatomy": "A dipped field and a Resin thumb.",
       "states": [
         "at-rest",
         "dragging",
@@ -1384,12 +1495,13 @@
       "motion": [],
       "parity": [
         "react-aria:ColorArea"
-      ]
+      ],
+      "summary": "A two-dimensional field for saturation and brightness."
     },
     {
       "id": "color-slider",
       "name": "Colour slider",
-      "anatomy": "One channel of a colour, as a track.",
+      "anatomy": "A label, a reading, a dipped track and a Resin thumb.",
       "states": [
         "at-rest",
         "dragging",
@@ -1407,12 +1519,13 @@
       "motion": [],
       "parity": [
         "react-aria:ColorSlider"
-      ]
+      ],
+      "summary": "One channel of a colour, as a track."
     },
     {
       "id": "color-wheel",
       "name": "Colour wheel",
-      "anatomy": "Hue as a ring.",
+      "anatomy": "A dipped field and a Resin thumb.",
       "states": [
         "at-rest",
         "dragging",
@@ -1430,12 +1543,13 @@
       "motion": [],
       "parity": [
         "react-aria:ColorWheel"
-      ]
+      ],
+      "summary": "Hue as a ring."
     },
     {
       "id": "color-swatch",
       "name": "Colour swatch",
-      "anatomy": "One colour, shown as a surface.",
+      "anatomy": "A swatch.",
       "states": [
         "at-rest",
         "selected",
@@ -1454,12 +1568,13 @@
       ],
       "parity": [
         "react-aria:ColorSwatch"
-      ]
+      ],
+      "summary": "One colour, shown as a surface."
     },
     {
       "id": "color-swatch-picker",
       "name": "Colour swatch picker",
-      "anatomy": "A set of swatches, one selectable.",
+      "anatomy": "Four swatches.",
       "states": [
         "at-rest",
         "selected",
@@ -1478,12 +1593,13 @@
       ],
       "parity": [
         "react-aria:ColorSwatchPicker"
-      ]
+      ],
+      "summary": "A set of swatches, one selectable."
     },
     {
       "id": "token-field",
       "name": "Token field",
-      "anatomy": "A text field whose committed values become removable tokens.",
+      "anatomy": "A label and a Resin shell holding two tags when invalid, a dipped Haze well and the value when at rest, focus visible or disabled. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair.",
       "states": [
         "at-rest",
         "focus-visible",
@@ -1493,7 +1609,9 @@
       "material": "Haze field fill; tokens are Haze chips",
       "surface": [
         "field",
-        "compact"
+        "compact",
+        "haze",
+        "control"
       ],
       "geometry": "Field keeps the content radius; tokens are pills.",
       "semantics": "Each token is removable by keyboard and announces its removal; the field keeps its own value.",
@@ -1511,12 +1629,13 @@
         "mantine:PillsInput",
         "hig:Token fields",
         "fluent:TagPicker"
-      ]
+      ],
+      "summary": "A text field whose committed values become removable tokens."
     },
     {
       "id": "upload",
       "name": "Upload",
-      "anatomy": "A file input with progress, retry and per-file status.",
+      "anatomy": "A choose button. When uploading, succeeded or failed, a Resin panel holding a Haze row, a name and a close glyph. When idle, selecting or focus visible, a note that nothing is there yet. Succeeded marks the row with the success pair. Failed marks the row with the danger pair.",
       "states": [
         "idle",
         "selecting",
@@ -1528,7 +1647,8 @@
       "material": "Resin control with Haze file rows",
       "surface": [
         "control",
-        "haze"
+        "haze",
+        "resin"
       ],
       "geometry": "Rows keep the content radius; the trigger is a pill.",
       "semantics": "Progress is announced politely; a failure is announced assertively and is retryable by keyboard.",
@@ -1542,12 +1662,13 @@
       "parity": [
         "primereact:fileupload",
         "antd:Upload"
-      ]
+      ],
+      "summary": "A file input with progress, retry and per-file status."
     },
     {
       "id": "upload-zone",
       "name": "Upload zone",
-      "anatomy": "A drop target that accepts files by drag, paste or browse.",
+      "anatomy": "A Resin shell holding a dipped Haze well holding an upload glyph when idle, drag over, rejected or focus visible and a message. Rejected marks the well with the danger pair.",
       "states": [
         "idle",
         "drag-over",
@@ -1557,7 +1678,9 @@
       ],
       "material": "Haze fill with a dashed rim",
       "surface": [
-        "compact"
+        "compact",
+        "haze",
+        "control"
       ],
       "geometry": "Content radius; the whole zone is a 44px-plus target.",
       "semantics": "Dragging is never the only route: the zone is also a button, and paste works. Rejections say why.",
@@ -1571,7 +1694,8 @@
         "react-aria:DropZone",
         "primereact:fileupload",
         "antd:Upload.Dragger"
-      ]
+      ],
+      "summary": "A drop target that accepts files by drag, paste or browse."
     }
   ]
 }
