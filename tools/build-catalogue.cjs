@@ -188,7 +188,7 @@ function chapter(categories, stats, surfaces) {
   const lines = [];
   lines.push('# Component catalogue');
   lines.push('');
-  lines.push(`Prismata specifies ${total} components across ${categories.length} categories. Parity is measured against Mantine, Ant Design and MUI, and each entry names the components it corresponds to in them.`);
+  lines.push(`Prismata specifies ${total} components across ${categories.length} categories. Parity is measured against Mantine, Ant Design and MUI, and against each platform's own system, Apple's HIG, Material 3 and Fluent (B-11); each entry names the components it corresponds to in them.`);
   lines.push('');
   lines.push('Prismata specifies appearance: anatomy, states, material, geometry and the semantics a correct implementation must expose. It does not ship focus management, menu keyboard behaviour, date arithmetic or a rich-text engine. Products bring their own accessible primitives and style them with Prismata. Every entry says which parts Prismata supplies and which parts the product owns.');
   lines.push('');
@@ -264,7 +264,8 @@ function manifest(categories, stats, status) {
     $description:
       'Per-platform implementation status for every component Prismata specifies. Generated from ' +
       'packages/npm/tokens/catalogue/ with status merged from libraries/status/<platform>.json. A component present ' +
-      'in one library is expected in the others, with the same states, semantics, surfaces and token bindings.',
+      'in one library is expected in the others, with the same states, semantics, surfaces and token bindings, unless ' +
+      'the platform register (platforms/<platform>.json) gives it another availability with a ruling (B-8).',
     generated: 'tools/build-catalogue.cjs',
     benchmarks: BENCHMARKS,
     platforms: PLATFORMS,
