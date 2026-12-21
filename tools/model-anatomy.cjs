@@ -74,8 +74,8 @@ function merge(parts) {
   }
   return out;
 }
-const plural = (w) => (/(s|x|ch|sh)$/.test(w) ? w + 'es' : w + 's');
-const STAND_IN = { scene: 'the product\u2019s view', anchor: 'a link' };
+const plural = (w) => (/(s|x|ch|sh)$/.test(w) ? w + 'es' : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : w + 's');
+const STAND_IN = { scene: 'the product\u2019s view', page: 'the product\u2019s page', anchor: 'a link' };
 const a = (w) => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w;
 const lower = (s) => s.toLowerCase();
 
