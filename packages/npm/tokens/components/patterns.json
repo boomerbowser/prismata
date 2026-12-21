@@ -1,0 +1,70 @@
+{
+ "$description": "Parts shared by several components (2A). Generated from baseline/record/components/patterns.json; do not edit.",
+ "patterns": {
+  "button": {
+   "about": "The control: a Resin shell, its light, a Haze pad, then an optional glyph and label. Drawn by button() in the builder.",
+   "defaultVariant": "neutral",
+   "variantsFrom": "control.pad.fills",
+   "variants": {
+    "neutral": {},
+    "primary": {},
+    "secondary": {},
+    "quiet": {
+     "hidden": [
+      "Pad"
+     ]
+    },
+    "danger": {
+     "rim": "control.boundary.danger"
+    }
+   },
+   "parts": [
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "height": "control.height",
+      "corner": "control.shell.corner",
+      "rim": "control.shell.rim",
+      "minTarget": "control.minTarget"
+     }
+    },
+    {
+     "name": "Light",
+     "kind": "sheen",
+     "geometry": {
+      "inset": "control.light.inset",
+      "blur": "control.light.blur"
+     }
+    },
+    {
+     "name": "Pad",
+     "kind": "pad",
+     "surface": "haze",
+     "geometry": {
+      "inset": "control.pad.inset",
+      "fill": "control.pad.fills"
+     }
+    },
+    {
+     "name": "Icon",
+     "kind": "symbol",
+     "optional": true
+    },
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "label",
+     "optional": true,
+     "geometry": {
+      "padX": "control.padX",
+      "weight": "control.labelWeight",
+      "ink": "control.labelInk"
+     }
+    }
+   ]
+  }
+ }
+}

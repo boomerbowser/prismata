@@ -1315,6 +1315,29 @@ span.pr-field-shell::after {
 :is(button,a.pr-button,.pr-control,.pr-field-shell,.pr-resin-haze,.pr-status,.pr-choice)[data-prismata-state=quiet] {
     opacity:var(--pr-state-quiet-opacity,0.55)
 }
+
+/* Focus and signal held for display (the component model's specimens, 5A, Meridian, 16
+ * December 2026). A specimen shows every state the baseline draws, without a keyboard or an
+ * outcome: focus draws exactly what :focus-visible draws, and signal paints the pad and the
+ * label with the signal pair the state names (R-30), set as data-prismata-signal. */
+:is(button,a.pr-button,.pr-control,.pr-field-shell,.pr-resin-haze,.pr-status,.pr-choice)[data-prismata-state=focus] {
+    outline:var(--pr-focus-core-width,2px) solid var(--pr-focus-core,var(--pr-primary));
+    outline-offset:var(--pr-focus-core-offset,3px);
+    box-shadow:var(--pr-focus-ring,0 0 6px 1px var(--pr-focus-feather-1,color-mix(in srgb,var(--pr-primary) 46%,transparent)),0 0 16px 3px var(--pr-focus-feather-2,color-mix(in srgb,var(--pr-primary) 30%,transparent)),0 0 30px 6px var(--pr-focus-feather-3,color-mix(in srgb,var(--pr-primary) 17%,transparent)),0 0 54px 11px var(--pr-focus-feather-4,color-mix(in srgb,var(--pr-primary) 8%,transparent)),0 8px 18px var(--pr-focus-feather-2,color-mix(in srgb,var(--pr-primary) 30%,transparent)),0 22px 40px var(--pr-focus-shadow,color-mix(in srgb,var(--pr-decorative) 27%,transparent)))
+}
+
+.pr-button[data-prismata-state=signal]:is([data-prismata-signal=success],[data-prismata-signal=attention],[data-prismata-signal=danger],[data-prismata-signal=info]) {
+    color:var(--_signal-ink)
+}
+
+.pr-button[data-prismata-state=signal]:is([data-prismata-signal=success],[data-prismata-signal=attention],[data-prismata-signal=danger],[data-prismata-signal=info])::before {
+    background:var(--_signal-surface)
+}
+
+.pr-button[data-prismata-signal=success] { --_signal-surface:var(--pr-success-surface); --_signal-ink:var(--pr-success-ink) }
+.pr-button[data-prismata-signal=attention] { --_signal-surface:var(--pr-attention-surface); --_signal-ink:var(--pr-attention-ink) }
+.pr-button[data-prismata-signal=danger] { --_signal-surface:var(--pr-danger-surface); --_signal-ink:var(--pr-danger-ink) }
+.pr-button[data-prismata-signal=info] { --_signal-surface:var(--pr-info-surface); --_signal-ink:var(--pr-info-ink) }
 :is(button,a.pr-button,.pr-control,.pr-field-shell,.pr-resin-haze,.pr-status,.pr-choice)[data-prismata-state=lift] {
     background:var(--pr-surface);
     box-shadow:var(--pr-shadow-float)
