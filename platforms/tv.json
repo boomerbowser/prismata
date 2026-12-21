@@ -1,5 +1,5 @@
 {
-  "$description": "The platform register for tvOS, Android TV, Amazon and Roku TVs (B-9, baseline-outside-the-web s4.4). materials: each material's technique (prismata | native | native-adjusted | degraded). components: only entries whose availability is not the default, prismata (B-8: native-styled | native-substitute | platform-only | not-applicable), each with its ruling, evidence and the OS it was reviewed for. technologies: platform services used in place of Prismata's own, with what each replaces and its fallback. No entry has been ruled yet, so every material is Prismata's own rendering and nothing differs from the catalogue.",
+  "$description": "The platform register for tvOS, Android TV, Amazon and Roku TVs (B-9, baseline-outside-the-web s4.4). materials: each material's technique (prismata | native | native-adjusted | degraded). components: only entries whose availability is not the default, prismata (B-8: native-styled | native-substitute | platform-only | not-applicable), each with its ruling, evidence and the OS it was reviewed for. technologies: platform services used in place of Prismata's own, with what each replaces and its fallback. No entry has been ruled yet, so every material is Prismata's own rendering and nothing differs from the catalogue. roles: how this platform presents each role of the component model (3A, Meridian, 16 December 2026), proposed and not yet ruled.",
   "platform": "tv",
   "materials": {
     "plastic": {
@@ -19,5 +19,55 @@
     }
   },
   "components": {},
-  "technologies": {}
+  "technologies": {},
+  "roles": {
+    "action": {
+      "semantics": "tvOS: UIAccessibilityTraits.button; Android TV and Amazon: Role.Button; Roku: a focusable Button node",
+      "status": "proposed"
+    },
+    "container": {
+      "semantics": "tvOS: a focus section (UIFocusGuide) that is a semantic group; Android TV and Amazon: isTraversalGroup; Roku: a Group node that moves focus between its children",
+      "status": "proposed"
+    },
+    "overlay": {
+      "semantics": "tvOS: a modal presentation; Android TV and Amazon: a Dialog; Roku: a Dialog node that takes focus",
+      "status": "proposed"
+    },
+    "display": {
+      "semantics": "Not focusable and hidden from the screen reader",
+      "status": "proposed"
+    },
+    "media": {
+      "semantics": "An image with an accessibility label; focusable only when it acts",
+      "status": "proposed"
+    },
+    "navigation": {
+      "semantics": "tvOS: UIAccessibilityTraits.link; Android TV and Amazon: a focusable link; Roku: a focusable node that navigates",
+      "status": "proposed"
+    },
+    "text-entry": {
+      "semantics": "The platform text field, which opens the system keyboard (tvOS TextField, Android TV EditText, Roku VoiceTextEditBox)",
+      "status": "proposed"
+    },
+    "choice": {
+      "semantics": "A focusable row or button whose selected state is announced (tvOS Picker, Android TV RadioButton or Leanback list)",
+      "status": "proposed"
+    },
+    "toggle": {
+      "semantics": "A focusable toggle (tvOS Toggle, Android TV Switch)",
+      "status": "proposed"
+    },
+    "range": {
+      "semantics": "Discrete steps moved with the remote (tvOS has no slider: a stepped control; Android TV Slider with D-pad steps)",
+      "status": "proposed"
+    },
+    "status": {
+      "semantics": "tvOS: UIAccessibility.post(.announcement) and a UIProgressView value; Android TV and Amazon: liveRegion and progressBarRangeInfo; Roku: roAudioGuide speaks the message",
+      "status": "proposed"
+    },
+    "chart": {
+      "semantics": "A label summarising the data; points are focusable only when they act",
+      "status": "proposed"
+    }
+  }
 }

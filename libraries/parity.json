@@ -34,7 +34,9 @@
       "surface": [
         "plastic",
         "frost",
-        "dock"
+        "dock",
+        "control",
+        "stone"
       ],
       "status": {
         "web": "implemented",
@@ -229,8 +231,8 @@
       "name": "Overflow list",
       "category": "layout",
       "surface": [
-        "none",
-        "frost"
+        "frost",
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -297,7 +299,9 @@
       "name": "Destination dock",
       "category": "navigation",
       "surface": [
-        "dock"
+        "dock",
+        "control",
+        "stone"
       ],
       "motion": [
         "selection-travel"
@@ -333,7 +337,9 @@
       "name": "Tabs",
       "category": "navigation",
       "surface": [
-        "dock"
+        "resin",
+        "control",
+        "frost"
       ],
       "motion": [
         "tab-in",
@@ -352,7 +358,8 @@
       "name": "Pagination",
       "category": "navigation",
       "surface": [
-        "control"
+        "control",
+        "haze"
       ],
       "motion": [
         "selection"
@@ -371,7 +378,8 @@
       "category": "navigation",
       "surface": [
         "control",
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "selection",
@@ -410,7 +418,9 @@
       "surface": [
         "overlay",
         "dialog",
-        "field"
+        "field",
+        "resin",
+        "haze"
       ],
       "motion": [
         "menu-in",
@@ -429,7 +439,8 @@
       "name": "Tree view",
       "category": "navigation",
       "surface": [
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "accordion-in"
@@ -462,7 +473,9 @@
       "name": "Bottom navigation",
       "category": "navigation",
       "surface": [
-        "dock"
+        "dock",
+        "control",
+        "haze"
       ],
       "motion": [
         "selection-travel"
@@ -500,7 +513,8 @@
       "name": "Table of contents",
       "category": "navigation",
       "surface": [
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "selection"
@@ -538,7 +552,8 @@
       "name": "Submenu",
       "category": "navigation",
       "surface": [
-        "frost"
+        "frost",
+        "haze"
       ],
       "motion": [
         "menu-in",
@@ -694,7 +709,7 @@
       "name": "Action bar",
       "category": "actions",
       "surface": [
-        "dock"
+        "group"
       ],
       "motion": [
         "press"
@@ -732,7 +747,9 @@
       "name": "Text input",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -752,7 +769,9 @@
       "name": "Textarea",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus"
@@ -770,7 +789,9 @@
       "name": "Number input",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -790,7 +811,9 @@
       "name": "Password input",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -810,7 +833,9 @@
       "name": "Search input",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -831,7 +856,9 @@
       "category": "inputs",
       "surface": [
         "field",
-        "frost"
+        "frost",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -854,7 +881,9 @@
       "category": "inputs",
       "surface": [
         "field",
-        "frost"
+        "frost",
+        "haze",
+        "control"
       ],
       "motion": [
         "popover-in",
@@ -875,7 +904,9 @@
       "surface": [
         "field",
         "compact",
-        "frost"
+        "frost",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -899,7 +930,9 @@
       "name": "Checkbox",
       "category": "inputs",
       "surface": [
-        "choice"
+        "choice",
+        "haze",
+        "control"
       ],
       "motion": [
         "check",
@@ -918,7 +951,8 @@
       "name": "Checkbox group",
       "category": "inputs",
       "surface": [
-        "none"
+        "haze",
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -933,7 +967,9 @@
       "name": "Radio",
       "category": "inputs",
       "surface": [
-        "choice"
+        "choice",
+        "haze",
+        "control"
       ],
       "motion": [
         "check",
@@ -952,7 +988,8 @@
       "name": "Radio group",
       "category": "inputs",
       "surface": [
-        "none"
+        "haze",
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -967,7 +1004,8 @@
       "name": "Switch",
       "category": "inputs",
       "surface": [
-        "choice"
+        "choice",
+        "haze"
       ],
       "motion": [
         "switch-on",
@@ -1022,7 +1060,8 @@
       "name": "Segmented control",
       "category": "inputs",
       "surface": [
-        "dock"
+        "resin",
+        "control"
       ],
       "motion": [
         "selection-travel"
@@ -1058,7 +1097,9 @@
       "name": "PIN input",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1079,7 +1120,9 @@
       "category": "inputs",
       "surface": [
         "field",
-        "compact"
+        "compact",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1120,7 +1163,10 @@
       "name": "Colour input",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "frost",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1140,7 +1186,10 @@
       "name": "Date input",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "frost",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1162,7 +1211,8 @@
       "surface": [
         "field",
         "frost",
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "field-focus",
@@ -1188,7 +1238,8 @@
       "surface": [
         "field",
         "frost",
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "field-focus",
@@ -1212,7 +1263,9 @@
       "name": "Time input",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1233,7 +1286,8 @@
       "category": "inputs",
       "surface": [
         "control",
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "list-in",
@@ -1253,7 +1307,9 @@
       "name": "Dropzone",
       "category": "inputs",
       "surface": [
-        "compact"
+        "compact",
+        "haze",
+        "control"
       ],
       "motion": [
         "drag-pickup",
@@ -1272,7 +1328,8 @@
       "name": "Form field",
       "category": "inputs",
       "surface": [
-        "none"
+        "haze",
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -1287,7 +1344,10 @@
       "name": "Fieldset",
       "category": "inputs",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "frost",
+        "haze",
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -1303,7 +1363,8 @@
       "category": "inputs",
       "surface": [
         "haze",
-        "control"
+        "control",
+        "resin"
       ],
       "motion": [
         "list-in"
@@ -1323,7 +1384,8 @@
       "surface": [
         "field",
         "frost",
-        "haze"
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1346,7 +1408,8 @@
       "category": "inputs",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "control"
       ],
       "motion": [
         "menu-in",
@@ -1366,7 +1429,9 @@
       "category": "inputs",
       "surface": [
         "field",
-        "frost"
+        "frost",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1408,7 +1473,9 @@
       "category": "inputs",
       "surface": [
         "field",
-        "frost"
+        "frost",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1430,7 +1497,9 @@
       "name": "Native select",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1453,7 +1522,9 @@
       "category": "inputs",
       "surface": [
         "field",
-        "frost"
+        "frost",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1478,7 +1549,8 @@
       "category": "inputs",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "selection",
@@ -1498,7 +1570,8 @@
       "category": "inputs",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "selection",
@@ -1518,7 +1591,8 @@
       "category": "inputs",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "selection"
@@ -1536,7 +1610,9 @@
       "name": "Angle slider",
       "category": "inputs",
       "surface": [
-        "resin"
+        "resin",
+        "haze",
+        "control"
       ],
       "motion": [
         "slider-step"
@@ -1554,7 +1630,9 @@
       "name": "Knob",
       "category": "inputs",
       "surface": [
-        "resin"
+        "resin",
+        "haze",
+        "control"
       ],
       "motion": [
         "slider-step"
@@ -1572,7 +1650,9 @@
       "name": "Mask input",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1592,7 +1672,9 @@
       "name": "JSON input",
       "category": "inputs",
       "surface": [
-        "field"
+        "field",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1694,7 +1776,9 @@
       "category": "inputs",
       "surface": [
         "field",
-        "compact"
+        "compact",
+        "haze",
+        "control"
       ],
       "motion": [
         "field-focus",
@@ -1717,7 +1801,8 @@
       "category": "inputs",
       "surface": [
         "control",
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "list-in",
@@ -1737,7 +1822,9 @@
       "name": "Upload zone",
       "category": "inputs",
       "surface": [
-        "compact"
+        "compact",
+        "haze",
+        "control"
       ],
       "motion": [
         "drag-pickup",
@@ -1756,7 +1843,10 @@
       "name": "Card",
       "category": "data-display",
       "surface": [
-        "compact"
+        "compact",
+        "frost",
+        "haze",
+        "resin"
       ],
       "motion": [
         "list-in",
@@ -1775,7 +1865,9 @@
       "name": "Table",
       "category": "data-display",
       "surface": [
-        "table"
+        "table",
+        "resin",
+        "haze"
       ],
       "motion": [
         "list-in",
@@ -1795,7 +1887,9 @@
       "name": "Data table",
       "category": "data-display",
       "surface": [
-        "table"
+        "table",
+        "resin",
+        "haze"
       ],
       "motion": [
         "list-in",
@@ -1814,7 +1908,9 @@
       "name": "List",
       "category": "data-display",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "motion": [
         "list-in",
@@ -1879,7 +1975,9 @@
       "name": "Badge",
       "category": "data-display",
       "surface": [
-        "compact"
+        "compact",
+        "control",
+        "haze"
       ],
       "motion": [
         "highlight",
@@ -1917,7 +2015,10 @@
       "name": "Indicator",
       "category": "data-display",
       "surface": [
-        "indicator"
+        "indicator",
+        "resin",
+        "haze",
+        "field"
       ],
       "status": {
         "web": "implemented",
@@ -1932,7 +2033,8 @@
       "name": "Image",
       "category": "data-display",
       "surface": [
-        "haze"
+        "haze",
+        "frost"
       ],
       "motion": [
         "media-in"
@@ -1950,7 +2052,8 @@
       "name": "Timeline",
       "category": "data-display",
       "surface": [
-        "resin"
+        "resin",
+        "control"
       ],
       "motion": [
         "list-in",
@@ -1969,7 +2072,9 @@
       "name": "Accordion",
       "category": "data-display",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "motion": [
         "accordion-in",
@@ -2026,7 +2131,8 @@
       "category": "data-display",
       "surface": [
         "control",
-        "haze"
+        "haze",
+        "frost"
       ],
       "motion": [
         "carousel-next",
@@ -2045,7 +2151,8 @@
       "name": "Statistic",
       "category": "data-display",
       "surface": [
-        "haze"
+        "haze",
+        "frost"
       ],
       "motion": [
         "highlight"
@@ -2063,7 +2170,7 @@
       "name": "Code",
       "category": "data-display",
       "surface": [
-        "none"
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -2078,7 +2185,8 @@
       "name": "Keyboard key",
       "category": "data-display",
       "surface": [
-        "compact"
+        "compact",
+        "resin"
       ],
       "status": {
         "web": "implemented",
@@ -2109,7 +2217,9 @@
       "category": "data-display",
       "surface": [
         "frost",
-        "bubble"
+        "bubble",
+        "resin",
+        "haze"
       ],
       "motion": [
         "message-in"
@@ -2127,7 +2237,8 @@
       "name": "Caption",
       "category": "data-display",
       "surface": [
-        "stone"
+        "stone",
+        "frost"
       ],
       "motion": [
         "caption-in"
@@ -2146,7 +2257,8 @@
       "category": "data-display",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "control"
       ],
       "motion": [
         "selection",
@@ -2165,7 +2277,9 @@
       "name": "Data view",
       "category": "data-display",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "motion": [
         "list-in",
@@ -2184,7 +2298,9 @@
       "name": "Image list",
       "category": "data-display",
       "surface": [
-        "compact"
+        "compact",
+        "frost",
+        "haze"
       ],
       "motion": [
         "media-in"
@@ -2202,7 +2318,9 @@
       "name": "Organization chart",
       "category": "data-display",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "motion": [
         "accordion-in"
@@ -2235,7 +2353,8 @@
       "name": "Image compare",
       "category": "data-display",
       "surface": [
-        "resin"
+        "resin",
+        "control"
       ],
       "motion": [
         "drag-pickup",
@@ -2254,7 +2373,7 @@
       "name": "Marquee",
       "category": "data-display",
       "surface": [
-        "none"
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -2269,7 +2388,8 @@
       "name": "Overlay badge",
       "category": "data-display",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "resin"
       ],
       "motion": [
         "attention"
@@ -2287,7 +2407,8 @@
       "name": "Navigation tree",
       "category": "data-display",
       "surface": [
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "accordion-in"
@@ -2305,7 +2426,9 @@
       "name": "Resizable table",
       "category": "data-display",
       "surface": [
-        "table"
+        "table",
+        "resin",
+        "haze"
       ],
       "motion": [
         "list-in",
@@ -2343,7 +2466,9 @@
       "name": "KPI tile",
       "category": "data-display",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "motion": [
         "highlight"
@@ -2379,7 +2504,8 @@
       "name": "Delta badge",
       "category": "data-display",
       "surface": [
-        "haze"
+        "haze",
+        "status"
       ],
       "motion": [
         "highlight"
@@ -2657,7 +2783,7 @@
       "name": "Banner",
       "category": "feedback",
       "surface": [
-        "compact"
+        "frost-haze"
       ],
       "motion": [
         "toast-in",
@@ -2678,7 +2804,8 @@
       "category": "overlays",
       "surface": [
         "dialog",
-        "overlay"
+        "overlay",
+        "haze"
       ],
       "motion": [
         "overlay",
@@ -2780,7 +2907,8 @@
       "name": "Hover card",
       "category": "overlays",
       "surface": [
-        "frost"
+        "frost",
+        "haze"
       ],
       "motion": [
         "popover-in",
@@ -2853,7 +2981,8 @@
       "name": "Floating window",
       "category": "overlays",
       "surface": [
-        "resin-panel"
+        "resin-panel",
+        "haze"
       ],
       "motion": [
         "drawer-in",
@@ -2966,7 +3095,8 @@
       "name": "Highlight",
       "category": "typography",
       "surface": [
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "highlight"
@@ -3059,7 +3189,9 @@
       "name": "Code block",
       "category": "typography",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -3149,7 +3281,7 @@
       "name": "Visually hidden",
       "category": "utility",
       "surface": [
-        "none"
+        "frost"
       ],
       "status": {
         "web": "implemented",
@@ -3164,7 +3296,8 @@
       "name": "Skip link",
       "category": "utility",
       "surface": [
-        "compact"
+        "compact",
+        "resin"
       ],
       "status": {
         "web": "implemented",
@@ -3194,7 +3327,7 @@
       "name": "Transition",
       "category": "utility",
       "surface": [
-        "none"
+        "resin"
       ],
       "status": {
         "web": "implemented",
@@ -3209,7 +3342,8 @@
       "name": "Direction provider",
       "category": "utility",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -3224,7 +3358,7 @@
       "name": "Theme provider",
       "category": "utility",
       "surface": [
-        "none"
+        "resin"
       ],
       "status": {
         "web": "implemented",
@@ -3239,7 +3373,8 @@
       "name": "Reduced effects",
       "category": "utility",
       "surface": [
-        "none"
+        "frost",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -3254,7 +3389,9 @@
       "name": "Resizable region",
       "category": "utility",
       "surface": [
-        "resin"
+        "resin",
+        "haze",
+        "control"
       ],
       "motion": [
         "resize-settle"
@@ -3272,7 +3409,8 @@
       "name": "Watermark",
       "category": "utility",
       "surface": [
-        "none"
+        "frost",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -3302,7 +3440,7 @@
       "name": "Click away",
       "category": "utility",
       "surface": [
-        "none"
+        "frost"
       ],
       "status": {
         "web": "implemented",
@@ -3317,7 +3455,7 @@
       "name": "Animate on scroll",
       "category": "utility",
       "surface": [
-        "none"
+        "resin"
       ],
       "status": {
         "web": "implemented",
@@ -3332,7 +3470,7 @@
       "name": "No SSR",
       "category": "utility",
       "surface": [
-        "none"
+        "resin"
       ],
       "status": {
         "web": "implemented",
@@ -3378,7 +3516,7 @@
       "name": "Border beam",
       "category": "utility",
       "surface": [
-        "none"
+        "resin"
       ],
       "status": {
         "web": "not-applicable",
@@ -3394,7 +3532,7 @@
       "name": "Pressable",
       "category": "utility",
       "surface": [
-        "none"
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -3409,7 +3547,7 @@
       "name": "Focusable",
       "category": "utility",
       "surface": [
-        "none"
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -3424,7 +3562,9 @@
       "name": "Drag handle",
       "category": "utility",
       "surface": [
-        "drag-handle"
+        "drag-handle",
+        "resin",
+        "haze"
       ],
       "motion": [
         "drag-pickup",
@@ -3443,7 +3583,8 @@
       "name": "Drop indicator",
       "category": "utility",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -3488,7 +3629,8 @@
       "name": "Toolbar",
       "category": "utility",
       "surface": [
-        "dock"
+        "dock",
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -3533,7 +3675,8 @@
       "name": "Chart surface",
       "category": "charts",
       "surface": [
-        "haze"
+        "haze",
+        "resin"
       ],
       "status": {
         "web": "implemented",
@@ -3548,7 +3691,8 @@
       "name": "Bar chart",
       "category": "charts",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "motion": [
         "mark-in"
@@ -3566,7 +3710,8 @@
       "name": "Line chart",
       "category": "charts",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "motion": [
         "mark-in"
@@ -3584,7 +3729,8 @@
       "name": "Area chart",
       "category": "charts",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -3599,7 +3745,8 @@
       "name": "Pie chart",
       "category": "charts",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "motion": [
         "mark-in"
@@ -3617,7 +3764,8 @@
       "name": "Donut chart",
       "category": "charts",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -3632,7 +3780,8 @@
       "name": "Scatter chart",
       "category": "charts",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -3647,7 +3796,8 @@
       "name": "Radar chart",
       "category": "charts",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -3692,7 +3842,8 @@
       "name": "Heatmap",
       "category": "charts",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -3707,7 +3858,8 @@
       "name": "Funnel chart",
       "category": "charts",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -3722,7 +3874,8 @@
       "name": "Chart legend",
       "category": "charts",
       "surface": [
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "selection"
@@ -3740,7 +3893,9 @@
       "name": "Chart tooltip",
       "category": "charts",
       "surface": [
-        "frost"
+        "frost",
+        "resin",
+        "haze"
       ],
       "motion": [
         "tooltip-in",
@@ -3759,7 +3914,8 @@
       "name": "Calendar heatmap",
       "category": "charts",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -3774,7 +3930,8 @@
       "name": "Treemap",
       "category": "charts",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -3789,7 +3946,8 @@
       "name": "Sankey",
       "category": "charts",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -3804,7 +3962,8 @@
       "name": "Candlestick chart",
       "category": "charts",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -3819,7 +3978,8 @@
       "name": "Waterfall chart",
       "category": "charts",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -3849,7 +4009,8 @@
       "name": "Box plot",
       "category": "charts",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -3864,7 +4025,8 @@
       "name": "Histogram",
       "category": "charts",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -3879,7 +4041,8 @@
       "name": "Geographic map",
       "category": "charts",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -3894,7 +4057,8 @@
       "name": "Network graph",
       "category": "charts",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -3971,7 +4135,9 @@
       "category": "media",
       "surface": [
         "compact",
-        "overlay"
+        "overlay",
+        "resin",
+        "haze"
       ],
       "motion": [
         "media-in",
@@ -3991,7 +4157,8 @@
       "name": "Lightbox",
       "category": "media",
       "surface": [
-        "overlay"
+        "overlay",
+        "control"
       ],
       "motion": [
         "media-in",
@@ -4040,7 +4207,9 @@
       "name": "Discount badge",
       "category": "commerce",
       "surface": [
-        "haze"
+        "haze",
+        "control",
+        "status"
       ],
       "motion": [
         "attention"
@@ -4058,7 +4227,9 @@
       "name": "Quantity stepper",
       "category": "commerce",
       "surface": [
-        "field"
+        "field",
+        "control",
+        "haze"
       ],
       "motion": [
         "slider-step"
@@ -4076,7 +4247,8 @@
       "name": "Variant selector",
       "category": "commerce",
       "surface": [
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "selection"
@@ -4109,7 +4281,10 @@
       "name": "Product card",
       "category": "commerce",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze",
+        "frost"
       ],
       "motion": [
         "list-in",
@@ -4129,7 +4304,9 @@
       "category": "commerce",
       "surface": [
         "compact",
-        "overlay"
+        "overlay",
+        "resin",
+        "haze"
       ],
       "motion": [
         "media-in",
@@ -4148,7 +4325,9 @@
       "name": "Cart item",
       "category": "commerce",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "motion": [
         "list-in",
@@ -4167,7 +4346,8 @@
       "name": "Cart summary",
       "category": "commerce",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "resin"
       ],
       "status": {
         "web": "implemented",
@@ -4182,7 +4362,9 @@
       "name": "Coupon input",
       "category": "commerce",
       "surface": [
-        "field"
+        "field",
+        "control",
+        "haze"
       ],
       "motion": [
         "field-focus",
@@ -4202,7 +4384,8 @@
       "name": "Checkout steps",
       "category": "commerce",
       "surface": [
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "selection"
@@ -4220,7 +4403,10 @@
       "name": "Payment method",
       "category": "commerce",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze",
+        "control"
       ],
       "motion": [
         "selection"
@@ -4238,7 +4424,9 @@
       "name": "Address form",
       "category": "commerce",
       "surface": [
-        "field"
+        "field",
+        "control",
+        "haze"
       ],
       "motion": [
         "field-focus",
@@ -4258,7 +4446,8 @@
       "name": "Order summary",
       "category": "commerce",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "resin"
       ],
       "status": {
         "web": "implemented",
@@ -4273,7 +4462,10 @@
       "name": "Shipping selector",
       "category": "commerce",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze",
+        "control"
       ],
       "motion": [
         "selection"
@@ -4344,7 +4536,8 @@
       "name": "Rating summary",
       "category": "commerce",
       "surface": [
-        "haze"
+        "haze",
+        "frost"
       ],
       "status": {
         "web": "implemented",
@@ -4360,7 +4553,8 @@
       "category": "commerce",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -4375,7 +4569,10 @@
       "name": "Sort select",
       "category": "commerce",
       "surface": [
-        "field"
+        "field",
+        "control",
+        "haze",
+        "frost"
       ],
       "motion": [
         "field-focus",
@@ -4397,7 +4594,9 @@
       "name": "Compare table",
       "category": "commerce",
       "surface": [
-        "table"
+        "table",
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -4412,7 +4611,8 @@
       "name": "Recently viewed",
       "category": "commerce",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "motion": [
         "list-in"
@@ -4431,7 +4631,9 @@
       "category": "screens",
       "surface": [
         "plastic",
-        "frost"
+        "frost",
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -4461,7 +4663,10 @@
       "name": "View stack",
       "category": "screens",
       "surface": [
-        "none"
+        "plastic",
+        "frost",
+        "resin",
+        "haze"
       ],
       "motion": [
         "view-push-in",
@@ -4481,7 +4686,9 @@
       "category": "screens",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "plastic",
+        "resin"
       ],
       "motion": [
         "page-in"
@@ -4499,7 +4706,10 @@
       "name": "Split view",
       "category": "screens",
       "surface": [
-        "none"
+        "plastic",
+        "resin",
+        "haze",
+        "control"
       ],
       "motion": [
         "resize-settle"
@@ -4517,7 +4727,8 @@
       "name": "Command bar",
       "category": "screens",
       "surface": [
-        "dock"
+        "dock",
+        "resin"
       ],
       "status": {
         "web": "implemented",
@@ -4549,7 +4760,8 @@
       "category": "screens",
       "surface": [
         "plastic",
-        "frost"
+        "frost",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -4564,7 +4776,9 @@
       "name": "Focus mode",
       "category": "screens",
       "surface": [
-        "none"
+        "plastic",
+        "frost",
+        "haze"
       ],
       "motion": [
         "page-in",
@@ -4583,7 +4797,8 @@
       "name": "Empty screen",
       "category": "screens",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "plastic"
       ],
       "motion": [
         "empty-in"
@@ -4601,7 +4816,8 @@
       "name": "Error screen",
       "category": "screens",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "plastic"
       ],
       "motion": [
         "page-in"
@@ -4619,7 +4835,9 @@
       "name": "Loading screen",
       "category": "screens",
       "surface": [
-        "none"
+        "plastic",
+        "resin",
+        "haze"
       ],
       "motion": [
         "skeleton-resolve"
@@ -4637,7 +4855,8 @@
       "name": "Offline screen",
       "category": "screens",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "plastic"
       ],
       "motion": [
         "page-in"
@@ -4655,7 +4874,8 @@
       "name": "Not found screen",
       "category": "screens",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "plastic"
       ],
       "motion": [
         "page-in"
@@ -4673,7 +4893,8 @@
       "name": "Permission screen",
       "category": "screens",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "plastic"
       ],
       "motion": [
         "page-in"
@@ -4693,7 +4914,8 @@
       "surface": [
         "plastic",
         "frost",
-        "control"
+        "control",
+        "stone"
       ],
       "status": {
         "web": "implemented",
@@ -4708,7 +4930,8 @@
       "name": "Metrics row",
       "category": "blocks",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -4723,7 +4946,8 @@
       "name": "Analytics panel",
       "category": "blocks",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "resin"
       ],
       "status": {
         "web": "implemented",
@@ -4738,7 +4962,9 @@
       "name": "Data table block",
       "category": "blocks",
       "surface": [
-        "table"
+        "table",
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -4754,7 +4980,8 @@
       "category": "blocks",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -4769,7 +4996,9 @@
       "name": "Settings block",
       "category": "blocks",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "resin",
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -4785,7 +5014,9 @@
       "category": "blocks",
       "surface": [
         "plastic",
-        "frost-haze"
+        "frost-haze",
+        "resin",
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -4800,7 +5031,10 @@
       "name": "Profile block",
       "category": "blocks",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze",
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -4815,7 +5049,8 @@
       "name": "Activity feed",
       "category": "blocks",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "resin"
       ],
       "motion": [
         "list-in",
@@ -4872,7 +5107,9 @@
       "name": "Playlist block",
       "category": "blocks",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "motion": [
         "list-in",
@@ -4892,7 +5129,9 @@
       "name": "Storefront block",
       "category": "blocks",
       "surface": [
-        "none"
+        "resin",
+        "haze",
+        "frost"
       ],
       "status": {
         "web": "implemented",
@@ -4907,7 +5146,8 @@
       "name": "Product detail block",
       "category": "blocks",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -4923,7 +5163,8 @@
       "category": "blocks",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -4939,7 +5180,8 @@
       "category": "blocks",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "overlay"
       ],
       "motion": [
         "drawer-in",
@@ -4958,7 +5200,9 @@
       "name": "Pricing block",
       "category": "blocks",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -4974,7 +5218,8 @@
       "category": "blocks",
       "surface": [
         "frost",
-        "overlay"
+        "overlay",
+        "haze"
       ],
       "motion": [
         "page-in",
@@ -4995,7 +5240,9 @@
       "category": "blocks",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "overlay",
+        "resin"
       ],
       "motion": [
         "menu-in",

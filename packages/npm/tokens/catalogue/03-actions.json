@@ -6,7 +6,7 @@
     {
       "id": "button",
       "name": "Button",
-      "anatomy": "Resin shell, 8px-inset Haze reading fill, directional optical sheen, label and optional leading icon.",
+      "anatomy": "A Resin shell, its light, a Haze pad and a label.",
       "states": [
         "default",
         "hover",
@@ -38,12 +38,13 @@
         "hig:Buttons",
         "material3:Common buttons",
         "fluent:Button"
-      ]
+      ],
+      "summary": "Resin shell, 8px-inset Haze reading fill, directional optical sheen, label and optional leading icon."
     },
     {
       "id": "icon-button",
       "name": "Icon button",
-      "anatomy": "Square-ratio Resin shell containing a single 24px icon.",
+      "anatomy": "A Resin shell, its light, a Haze pad and a glyph. Toggled takes the selected tint.",
       "states": [
         "default",
         "hover",
@@ -74,12 +75,13 @@
         "hig:Buttons",
         "material3:Icon buttons",
         "fluent:Button"
-      ]
+      ],
+      "summary": "Square-ratio Resin shell containing a single 24px icon."
     },
     {
       "id": "button-group",
       "name": "Button group",
-      "anatomy": "Adjacent actions sharing one Resin plane with internal hairlines.",
+      "anatomy": "One Resin plane, its light and a Haze pad, holding three actions, each with a label, with hairlines between.",
       "states": [
         "default",
         "hover",
@@ -105,12 +107,13 @@
         "antd:Space.Compact",
         "material3:Button groups",
         "fluent:Toolbar"
-      ]
+      ],
+      "summary": "Adjacent actions sharing one Resin plane with internal hairlines."
     },
     {
       "id": "split-button",
       "name": "Split button",
-      "anatomy": "A default action and an adjacent disclosure that opens related actions.",
+      "anatomy": "One Resin plane, its light and a Haze pad, holding an action with a label and an action with a glyph, with a hairline between. It uses the menu.",
       "states": [
         "default",
         "hover",
@@ -138,12 +141,13 @@
         "material3:Split button",
         "fluent:SplitButton"
       ],
-      "note": "The menu the disclosure opens is the product's child, a menu entry of its own. The split button owns the two segments and the disclosure; menu-in and menu-out are played by the menu the product renders, not by the button."
+      "note": "The menu the disclosure opens is the product's child, a menu entry of its own. The split button owns the two segments and the disclosure; menu-in and menu-out are played by the menu the product renders, not by the button.",
+      "summary": "A default action and an adjacent disclosure that opens related actions."
     },
     {
       "id": "floating-action",
       "name": "Floating action",
-      "anatomy": "A persistent circular Resin action floating above content.",
+      "anatomy": "A Resin shell, its light, a Haze pad in the primary colour, a glyph and a label when extended.",
       "states": [
         "default",
         "hover",
@@ -168,12 +172,13 @@
         "antd:FloatButton",
         "material3:FAB",
         "fluent:CompoundButton"
-      ]
+      ],
+      "summary": "A persistent circular Resin action floating above content."
     },
     {
       "id": "copy-button",
       "name": "Copy button",
-      "anatomy": "An action that copies a value and confirms in place.",
+      "anatomy": "A Resin shell, its light, a Haze pad, a glyph and a label. Copied paints the pad with the success pair. Error paints the pad with the danger pair.",
       "states": [
         "idle",
         "copied",
@@ -198,12 +203,13 @@
         "mui:—",
         "antd:Typography.Paragraph copyable"
       ],
-      "note": "The confirmation may show a check mark: it reports a completed action, which is information display."
+      "note": "The confirmation may show a check mark: it reports a completed action, which is information display.",
+      "summary": "An action that copies a value and confirms in place."
     },
     {
       "id": "close-button",
       "name": "Close button",
-      "anatomy": "A compact icon action that dismisses its container.",
+      "anatomy": "A Resin shell, its light and a glyph.",
       "states": [
         "default",
         "hover",
@@ -225,12 +231,13 @@
         "mantine:CloseButton",
         "mui:IconButton",
         "antd:—"
-      ]
+      ],
+      "summary": "A compact icon action that dismisses its container."
     },
     {
       "id": "action-bar",
       "name": "Action bar",
-      "anatomy": "A Resin group of actions that appears when a selection exists.",
+      "anatomy": "One Resin plane, its light and a Haze pad, holding a label, an action with a label and an action with a glyph, with hairlines between. It is drawn only when shown or focus visible.",
       "states": [
         "hidden",
         "shown",
@@ -238,7 +245,7 @@
       ],
       "material": "Resin plane",
       "surface": [
-        "dock"
+        "group"
       ],
       "geometry": "Pill; floats above content with the floating elevation.",
       "semantics": "role=\"toolbar\"; announces how many items are selected.",
@@ -249,12 +256,13 @@
       ],
       "parity": [
         "mantine:ActionBar"
-      ]
+      ],
+      "summary": "A Resin group of actions that appears when a selection exists."
     },
     {
       "id": "speed-dial",
       "name": "Speed dial",
-      "anatomy": "A floating action that expands into a small set of related actions.",
+      "anatomy": "A Resin shell, its light, a Haze pad in the primary colour and a glyph. When open, three actions above it, each a Resin shell, its light, a Haze pad and a label.",
       "states": [
         "closed",
         "open",
@@ -278,7 +286,8 @@
         "mui:SpeedDial",
         "primereact:speeddial",
         "antd:FloatButton.Group"
-      ]
+      ],
+      "summary": "A floating action that expands into a small set of related actions."
     }
   ]
 }

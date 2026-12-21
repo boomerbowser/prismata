@@ -9,7 +9,7 @@ The package contains working CSS primitives and a bounded interactive reference.
 | Foundation | Opaque canvas and contextual gradients; light/dark | `.pr-plastic`; product chooses composition |
 | Haze content card | 80% fill, 1.95px feathered perimeter, radius, content depth | `.pr-haze`; use semantic article or button according to behavior |
 | Frost panel | Frosted surround, grain, Haze reading wells | `.pr-frost`; app supplies menu/sheet behavior and focus |
-| Resin toolbar | Single floating plane, protected label group, selected destination | `.pr-resin`, `.pr-dock` (a Resin pill, 9px padding, Haze perimeter, 7px when narrow), `.pr-dock-inner`; local preview switches actual scenes; app supplies routing |
+| Resin toolbar | Single floating plane, protected label group, selected destination | `.pr-resin`, `.pr-dock` (a Resin pill, 9px padding, 7px when narrow), `.pr-dock-inner`; local preview switches actual scenes; app supplies routing |
 | Stone label backing | 55% light / 60% dark, 1.95px feather, crisp text | `.pr-stone`; `.pr-dock-inner` shares the recipe |
 | Overlay | Five options in the Mirage family (`glimmer` default, `reverie`, `oasis`, `aura`, `sky`), selectable via `data-prismata-overlay` | `.pr-mirage` and dialog `::backdrop`; standalone paint requires real application modal behavior |
 | Action | Resin shell with the neutral Haze reading fill, optical pressure and light; hover/pressed/focus/disabled | `.pr-button`. Real action and progress/error handling are app-owned |
@@ -84,7 +84,7 @@ The catalogue gives every one of its components a **surface**, which is the mate
 
 | Surface | Recipe | What it is |
 |---|---|---|
-| Navigation entry | `.pr-nav-item`, `.stacked` for a rail | Furniture on the panel beneath it: no material of its own, pill hit area, 44px target, selection by label weight (650 to 800), and current location by a 6px primary dot on `aria-current` only. The dot never appears on `aria-selected` or `aria-pressed`, which are selection. The dot is flat (no material, no elevation) and sits in the entry's inline-start padding, so the label does not move. The recipe is lifted from this site's own side menu, which this page names as the reference implementation of selection. The catalogue added the dot (D-22). |
+| Navigation entry | `.pr-nav-item`, `.stacked` for a rail | Furniture on the panel beneath it at rest: no material of its own, pill hit area, 44px target, its label in text ink at 600 beside an 18px glyph. Hover raises the button's own Resin shell with its convex face. The selected or current entry dips that shell under the selected tint, its label at 800 in on-primary-soft. Current location is also a 6px primary dot on `aria-current` only. The dot never appears on `aria-selected` or `aria-pressed`, which are selection. The dot is flat (no material, no elevation) and sits 16px in from the entry's end, inside its padding, so the label does not move. Stacked, the entry is a rounded rectangle (18px). All of this is as the baseline draws the nav link (05 Navigation; R-64, which replaces D-22's inline start and 650). The recipe is lifted from this site's own side menu, which this page names as the reference implementation of selection. The catalogue added the dot (D-22). |
 | Bare control | `.pr-bare` | A control inside a surface that already has a coat: a disclosure chevron, a chip's remove button, a sort header, a stepper's arrows or a dismiss button. Prismata paints every `<button>` by element in five layers; this removes all five and keeps the target and the focus ring. |
 | Drag handle | `.pr-drag-handle` | A bare control with a grip and a lift while `aria-grabbed` or `data-dragging` is set. Pointer capture, the keyboard alternative and drop validation are the product's. |
 | Resin panel | `.pr-resin.panel` | The Resin plane with the content radius instead of the pill, for a floating window or a wide control bar. |
@@ -139,7 +139,7 @@ Two existing recipes changed in 2.7.0 and evolved in 4.0. `.pr-mirage` and a dia
 
 Use a broad, luminous Resin rim with an 8px inset reading fill and diffuse paired shadows. Avoid thin dark perimeter strokes on ordinary action buttons; native text-entry fields retain a functional boundary and every control retains a visible keyboard focus ring. Standalone actions use generous padding and full pill geometry.
 
-Toolbars, segmented controls and tab groups share one Resin/Haze surface. Their inactive actions have no separate bevel, backdrop filter or raised outline. Only the selected action gains a raised, strongly colored indicator, plus a non-color selection cue. Temporary menus follow the same shared-surface principle. The material motion suite is unchanged by this visual refinement.
+Toolbars and button groups share one Resin surface with a Haze pad inside it. Segmented controls and tab strips are Resin alone, with no pad, as the baseline draws them. Their inactive actions have no separate bevel, backdrop filter or raised outline. The selected action dips under the selected tint, plus a non-color selection cue. Temporary menus follow the same shared-surface principle. The material motion suite is unchanged by this visual refinement.
 
 
 ## Material definition on small and nested surfaces
@@ -284,7 +284,43 @@ are not on the web (P-38 A).
 Native pseudo-classes and ARIA draw the families on their own: `:hover`, `:active`,
 `:disabled`, `:checked`, `aria-busy`, `aria-pressed`, `aria-selected`, `aria-checked`. A
 component they cannot express sets `data-prismata-state` to `rest`, `convex`, `dipped`,
-`selected`, `held`, `quiet`, `raised` or `lift` on any control (P-40 A).
+`selected`, `held`, `quiet`, `raised` or `lift` on any control (P-40 A). Two more hold a
+state for display, so a specimen can show every state the baseline draws: `focus` draws what
+`:focus-visible` draws, and `signal` on a `.pr-button`, with `data-prismata-signal` set to
+`success`, `attention`, `danger` or `info`, paints its pad and label with that signal pair
+(R-30).
+
+A selected control dips, with the selected tint over its pad. An applied filter chip is the
+one exception the baseline draws: add `.pr-applied` to a pressed toggle chip and it stays raised,
+with the tint on its pad alone (09's filter panel; Meridian, 20 December 2026).
+
+A field's signal draws the well's edge in the signal's ink, 1.5px inside it, as the baseline
+draws a signal on a well: `aria-invalid="true"` on the field draws it in the danger ink, and
+`data-prismata-signal` on the `.pr-field-shell` names any other signal (an attention for a
+field at its limit, say).
+
+The overlay arrow is `.pr-overlay-arrow`: a square of `--pr-overlay-arrow-size` turned 45°,
+in Frost's fill with the rim and `--pr-overlay-arrow-radius` corners. Place it on the
+overlay's edge, under the overlay, so only its point shows.
+
+A status shows its signal on one small part, never on the panel that holds it, with
+`data-prismata-signal` naming the pair (R-30):
+
+| Class | What it draws |
+|---|---|
+| `.pr-symbol-well` | A flat 32px round in the signal's surface, holding its glyph in the signal's ink. `--pr-symbol-well-size` sets another size. |
+| `.pr-progress` | The bar: a dipped groove, its fill `--pr-progress-value` wide. With a signal, the fill takes its ink. |
+| `.pr-progress-ring`, `.pr-progress-ring.half` | The ring and the half ring: an arc of `--pr-progress-value`, `--pr-progress-ring-stroke` thick, `--pr-progress-ring-size` across. Its reading or its glyph is its content. |
+| `.pr-loader` | The loading ring on its own, 24px across and 3px thick (`--pr-loader-size`, `--pr-loader-stroke`). |
+| `[aria-busy=true] > .pr-loading-ring` | A row, card or summary held while its work runs: the button's ring, 16px across and 2px thick, shown and turning while its parent is busy. It holds still under reduced motion. |
+| `.pr-meter` with `.pr-meter-segment` | Shares of one whole. Each segment's `--pr-meter-value` is its share, coloured in the chart series' order. |
+| `.pr-unread-mark` | The 10px dot before an unread message's title. |
+| `.pr-target-highlight` | The ring a tour draws 5px outside its target. Put it in the target, or over it, with `--pr-target-radius` as the target's corner. |
+
+Give a bar or a ring `role="progressbar"`. With `aria-valuenow` it shows that share; without it,
+the length is unknown and it moves: the bar's segment travels and the ring's comet turns. Reduced
+motion holds both still. Say the status in words beside it, because colour and a glyph only
+repeat it.
 
 ### Hover, press and held on a button
 
@@ -303,7 +339,7 @@ leaves a button lifted.
 
 A loading button holds a ring in a slot before its label. Put
 `<span class="pr-loading-ring" aria-hidden="true"></span>` first in the button; while
-`aria-busy="true"` the slot opens to 25px (the 16px ring and its 9px gap) and the button
+`aria-busy="true"` the slot opens to 32px (the 16px ring and its 16px gap) and the button
 widens around its own centre. A glyph and a label after the ring stay on one row, so wrap
 a bare text label in a span. An icon-only button, marked `.icon-only`, has no slot: the
 ring replaces the glyph in the centre (R-50). On `.primary` and `.secondary` the ring takes
@@ -365,7 +401,7 @@ selection in most systems.
 Selection is expressed with **label weight**, and on a control's material by the dipped
 shell and the selected tint (see [Selected](#selected)):
 
-- the label at weight 800 instead of 650
+- the label at weight 800 instead of its resting weight (600 on a navigation entry, 650 on a control)
 - `aria-current="page"` for navigation, or `aria-selected` / `aria-pressed` as the control
   demands
 

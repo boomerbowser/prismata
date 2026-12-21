@@ -893,7 +893,7 @@ What a value means: the surface a card sits on, the duration a control settles o
 
 Values that belong to one component family and would be wrong to reuse elsewhere. This tier exists so a component can be specific without inventing a private constant.
 
-61 tokens.
+65 tokens.
 
 ### Component · action
 
@@ -901,7 +901,7 @@ Values that belong to one component family and would be wrong to reuse elsewhere
 | --- | --- | --- | --- |
 | `component.action.radius` | dimension | `999px` | Action controls are pill-shaped, independent of the content radius |
 | `component.action.minTarget` | dimension | `48px` | Minimum interactive target. Above the 44px floor Prismata specifies, which this must never fall below. |
-| `component.action.paddingBlock` | dimension | `15px` | Action control block padding |
+| `component.action.paddingBlock` | dimension | `12px` | Action control block padding: small enough that the 48pt floor sets a one-line button's height, as the boards draw it |
 | `component.action.paddingInline` | dimension | `24px` | Action control inline padding |
 | `component.action.gap` | dimension | `9px` | Gap between an action's icon and its label |
 | `component.action.disabledOpacity` | number | `0.55` | Opacity of a disabled control |
@@ -910,15 +910,16 @@ Values that belong to one component family and would be wrong to reuse elsewhere
 
 | Token | Type | Value | Meaning |
 | --- | --- | --- | --- |
-| `component.scrollbar.width` | dimension | `10px` | Scrollbar track width |
+| `component.scrollbar.width` | dimension | `6px` | Scrollbar width: the track and the thumb are one 6pt bar with fully round ends, as the scroll area draws it |
 | `component.scrollbar.thumbMinLength` | dimension | `32px` | Shortest a thumb may become, so a very long surface stays draggable |
-| `component.scrollbar.inset` | dimension | `2px` | Gap between the thumb and the track edge |
+| `component.scrollbar.inset` | dimension | `0px` | Gap between the thumb and the track edge: none, the thumb fills the track across |
 
 ### Component · scrollArea
 
 | Token | Type | Value | Meaning |
 | --- | --- | --- | --- |
 | `component.scrollArea.fadeDepth` | dimension | `24px` | Depth of the scroll area edge fade, and the scroll padding that keeps focus clear of it |
+| `component.scrollArea.inset` | dimension | `8px` | Gap between a scroll area's drawn scrollbar and the viewport's edges, at its side and at both ends |
 
 ### Component · layout
 
@@ -938,6 +939,9 @@ Values that belong to one component family and would be wrong to reuse elsewhere
 | --- | --- | --- | --- |
 | `component.icon.size` | dimension | `20px` | An icon in running content or beside a label |
 | `component.icon.action` | dimension | `24px` | The single icon inside an icon button |
+| `component.icon.scale` | number | `1.5` | R-65: a glyph is drawn this many times the size of its box, about the box's centre. Strokes stay 2pt. A control's own mark, such as a checkbox's check, keeps its box. R-66: the layout makes room for the glyph's new extent. R-67: inside a control, which keeps its size, the floors are measured to the glyph's box, its extent divided by this factor. |
+| `component.icon.well` | dimension | `4px` | R-66: how much a symbol well or small badge grows so its glyph at R-65's size keeps the 8pt edge floor. |
+| `component.icon.field` | dimension | `50px` | R-67: the well of a field whose glyph at R-65's size would cross the 16pt floor at 44pt (the magnifier, the calendar) grows to this height. |
 
 ### Component · choice
 
@@ -1052,7 +1056,7 @@ Values that belong to one component family and would be wrong to reuse elsewhere
 
 | Token | Type | Value | Meaning |
 | --- | --- | --- | --- |
-| `component.progress.ringStroke` | dimension | `8px` | Stroke of a circular progress ring, and of the gauge arc that the catalogue says matches it. One value so the two cannot drift: a gauge is a progress ring that has been told what it is measuring. |
+| `component.progress.ringStroke` | dimension | `6px` | Stroke of a circular progress ring, and of the gauge arc that the catalogue says matches it. One value so the two cannot drift: a gauge is a progress ring that has been told what it is measuring. |
 
 ### Component · progressBar
 

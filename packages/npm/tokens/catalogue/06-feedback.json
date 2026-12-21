@@ -6,7 +6,7 @@
     {
       "id": "alert",
       "name": "Alert",
-      "anatomy": "An inline banner with a semantic symbol, a title, body text and optional actions.",
+      "anatomy": "A Frost panel holding a raised Haze reading fill with a flat symbol well (a check glyph when success, an alert glyph when attention, a close glyph when danger or an info glyph when info or dismissible), a title and a body; and a quiet dismiss button when dismissible. Success marks the symbol well with the success pair. Attention marks the symbol well with the attention pair. Danger marks the symbol well with the danger pair. Info and dismissible mark the symbol well with the info pair.",
       "states": [
         "success",
         "attention",
@@ -31,12 +31,13 @@
         "antd:Alert",
         "hig:Alerts",
         "fluent:MessageBar"
-      ]
+      ],
+      "summary": "An inline banner with a semantic symbol, a title, body text and optional actions."
     },
     {
       "id": "toast",
       "name": "Toast",
-      "anatomy": "A transient floating Frost notification with a message and an optional single action.",
+      "anatomy": "A Frost panel holding a raised Haze reading fill with a message; a quiet action button when entering, visible, leaving or stacked; and a quiet dismiss button when persistent. When stacked, two more Frost panels behind it.",
       "states": [
         "entering",
         "visible",
@@ -63,12 +64,13 @@
         "antd:message",
         "material3:Snackbar",
         "fluent:Toast"
-      ]
+      ],
+      "summary": "A transient floating Frost notification with a message and an optional single action."
     },
     {
       "id": "notification",
       "name": "Notification",
-      "anatomy": "A persistent, dismissible message with a title, body, timestamp and actions.",
+      "anatomy": "When unread or read, a Frost panel holding a raised Haze reading fill with an unread mark when unread, a title, a body and a timestamp; and a quiet dismiss button. Unread paints the unread mark with the info pair.",
       "states": [
         "unread",
         "read",
@@ -91,12 +93,13 @@
         "antd:notification",
         "mantine:Notification",
         "mui:Alert"
-      ]
+      ],
+      "summary": "A persistent, dismissible message with a title, body, timestamp and actions."
     },
     {
       "id": "progress",
       "name": "Progress",
-      "anatomy": "A determinate or indeterminate track showing work in flight.",
+      "anatomy": "A dipped track and a note. When determinate, complete, error or paused, a fill. When indeterminate, a still segment. When complete, a check glyph. When error, a close glyph. Complete paints the fill and the note with the success pair. Error paints the fill and the note with the danger pair.",
       "states": [
         "determinate",
         "indeterminate",
@@ -123,12 +126,13 @@
         "hig:Progress indicators",
         "material3:Progress indicators",
         "fluent:ProgressBar"
-      ]
+      ],
+      "summary": "A determinate or indeterminate track showing work in flight."
     },
     {
       "id": "ring-progress",
       "name": "Ring progress",
-      "anatomy": "A circular track with a filled arc and an optional centre label.",
+      "anatomy": "When determinate, complete or error, a track and a value arc. When indeterminate, an activity track and an activity arc. When determinate, a reading. When complete, a check glyph. When error, a close glyph. It uses the loader. Complete paints the value arc with the success pair. Error paints the value arc with the danger pair.",
       "states": [
         "determinate",
         "indeterminate",
@@ -151,12 +155,13 @@
         "mantine:RingProgress",
         "mui:CircularProgress",
         "antd:Progress type=circle"
-      ]
+      ],
+      "summary": "A circular track with a filled arc and an optional centre label."
     },
     {
       "id": "loader",
       "name": "Loader",
-      "anatomy": "A compact indeterminate activity mark.",
+      "anatomy": "When visible, a track and an arc.",
       "states": [
         "visible",
         "hidden"
@@ -179,12 +184,13 @@
         "hig:Progress indicators",
         "material3:Loading indicator",
         "fluent:Spinner"
-      ]
+      ],
+      "summary": "A compact indeterminate activity mark."
     },
     {
       "id": "skeleton",
       "name": "Skeleton",
-      "anatomy": "Placeholder shapes matching the layout of content that is loading.",
+      "anatomy": "An avatar bone and a line bone. When loading, a title bone. When resolving, the content that has arrived.",
       "states": [
         "loading",
         "resolving"
@@ -207,12 +213,13 @@
         "antd:Skeleton",
         "fluent:Skeleton"
       ],
-      "note": "A skeleton must match the real layout. One that resolves into a different shape is a worse experience than a spinner."
+      "note": "A skeleton must match the real layout. One that resolves into a different shape is a worse experience than a spinner.",
+      "summary": "Placeholder shapes matching the layout of content that is loading."
     },
     {
       "id": "loading-overlay",
       "name": "Loading overlay",
-      "anatomy": "A scrim over a region with a centred activity mark, blocking interaction.",
+      "anatomy": "The product’s view. When visible, the overlay, an activity track and an activity arc and a line of text. It uses the loader and the scrim.",
       "states": [
         "hidden",
         "visible"
@@ -229,12 +236,13 @@
         "mantine:LoadingOverlay",
         "mui:Backdrop",
         "antd:Spin"
-      ]
+      ],
+      "summary": "A scrim over a region with a centred activity mark, blocking interaction."
     },
     {
       "id": "empty-state",
       "name": "Empty state",
-      "anatomy": "An explanation of why a region is empty, with the action that would fill it.",
+      "anatomy": "A Frost panel holding a raised Haze reading fill with a folder glyph when empty, a search glyph when no results, a flat symbol well (a close glyph) when error or unauthorised, a title and a body; and an action button. Error and unauthorised mark the symbol well with the danger pair.",
       "states": [
         "empty",
         "no-results",
@@ -256,12 +264,13 @@
         "antd:Empty",
         "mui:—",
         "mantine:—"
-      ]
+      ],
+      "summary": "An explanation of why a region is empty, with the action that would fill it."
     },
     {
       "id": "result",
       "name": "Result",
-      "anatomy": "A full-region outcome with a status symbol, title, explanation and next actions.",
+      "anatomy": "A Frost panel holding a raised Haze reading fill with a flat symbol well (a check glyph when success, a close glyph when error or unauthorised, an alert glyph when warning or an info glyph when info or not found), a title and a body; and an action button. Success marks the symbol well with the success pair. Error and unauthorised mark the symbol well with the danger pair. Warning marks the symbol well with the attention pair. Info and not found mark the symbol well with the info pair.",
       "states": [
         "success",
         "error",
@@ -285,12 +294,13 @@
         "antd:Result",
         "mui:—",
         "mantine:—"
-      ]
+      ],
+      "summary": "A full-region outcome with a status symbol, title, explanation and next actions."
     },
     {
       "id": "popconfirm",
       "name": "Inline confirm",
-      "anatomy": "A small popover asking for confirmation next to the control that triggered it.",
+      "anatomy": "A trigger button. When open or pending, an arrow and a Frost panel holding a raised Haze reading fill with a line of text; a cancel button; and a confirm button. It uses the overlay arrow.",
       "states": [
         "closed",
         "open",
@@ -314,12 +324,13 @@
         "mui:—",
         "mantine:—"
       ],
-      "note": "Consequential and irreversible actions belong in a dialog, not an inline confirm."
+      "note": "Consequential and irreversible actions belong in a dialog, not an inline confirm.",
+      "summary": "A small popover asking for confirmation next to the control that triggered it."
     },
     {
       "id": "tour",
       "name": "Tour",
-      "anatomy": "A sequence of steps that points at parts of the interface.",
+      "anatomy": "The product’s view. When active or focus visible, the overlay, a target button in the primary colour, a highlight and a Frost panel holding a count, a title and a next button in the primary colour. It uses the scrim.",
       "states": [
         "hidden",
         "active",
@@ -341,12 +352,13 @@
       "parity": [
         "antd:Tour",
         "primereact:tour"
-      ]
+      ],
+      "summary": "A sequence of steps that points at parts of the interface."
     },
     {
       "id": "semi-circle-progress",
       "name": "Semi-circle progress",
-      "anatomy": "A half-ring showing progress toward a value.",
+      "anatomy": "A half ring holding a track when determinate, a value arc when determinate and an activity track and an activity arc when indeterminate. When determinate, a reading. It uses the loader.",
       "states": [
         "determinate",
         "indeterminate"
@@ -364,12 +376,13 @@
       ],
       "parity": [
         "mantine:SemiCircleProgress"
-      ]
+      ],
+      "summary": "A half-ring showing progress toward a value."
     },
     {
       "id": "meter-group",
       "name": "Meter group",
-      "anatomy": "Several proportions shown on one bar.",
+      "anatomy": "A meter holding a track and three segments and a legend.",
       "states": [
         "at-rest",
         "focus-visible"
@@ -387,12 +400,13 @@
       ],
       "parity": [
         "primereact:metergroup"
-      ]
+      ],
+      "summary": "Several proportions shown on one bar."
     },
     {
       "id": "banner",
       "name": "Banner",
-      "anatomy": "A full-width message pinned to the top of a region.",
+      "anatomy": "When shown or focus visible, a Frost panel holding a raised Haze reading fill with a flat symbol well (an info glyph) and a message; and a quiet dismiss button. Shown and focus visible mark the symbol well with the info pair.",
       "states": [
         "hidden",
         "shown",
@@ -401,7 +415,7 @@
       ],
       "material": "Haze fill with a status accent",
       "surface": [
-        "compact"
+        "frost-haze"
       ],
       "geometry": "Full-bleed within its region; the dismiss control is a 44px pill.",
       "semantics": "role=\"status\" for information, role=\"alert\" for urgency. Dismissal returns focus sensibly.",
@@ -417,7 +431,8 @@
         "mantine:Notification",
         "material3:Banner",
         "fluent:MessageBar"
-      ]
+      ],
+      "summary": "A full-width message pinned to the top of a region."
     }
   ]
 }

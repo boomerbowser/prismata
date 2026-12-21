@@ -1,0 +1,1659 @@
+{
+ "$description": "The component model for screens. Generated from baseline/record/components/screens.json; do not edit.",
+ "category": "screens",
+ "components": [
+  {
+   "id": "screen",
+   "name": "Screen",
+   "category": "screens",
+   "role": "container",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Screen",
+     "kind": "frame",
+     "drawnAs": "Clip",
+     "parts": [
+      {
+       "name": "Ground",
+       "kind": "frame",
+       "drawnAs": "Plastic",
+       "surface": "plastic",
+       "level": "content"
+      },
+      {
+       "name": "Top bar",
+       "kind": "frame",
+       "drawnAs": "Frost",
+       "surface": "frost",
+       "level": "panel",
+       "geometry": {
+        "corner": "shape.frostRadius"
+       },
+       "parts": []
+      },
+      {
+       "name": "Screen title",
+       "kind": "label",
+       "type": "title"
+      },
+      {
+       "name": "Content",
+       "kind": "frame",
+       "drawnAs": "Resin",
+       "surface": "resin",
+       "level": "content",
+       "parts": [
+        {
+         "name": "Content fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [
+          {
+           "name": "Content title",
+           "kind": "label",
+           "type": "label",
+           "when": [
+            "at-rest"
+           ]
+          },
+          {
+           "name": "Content body",
+           "kind": "label",
+           "type": "body",
+           "when": [
+            "at-rest"
+           ]
+          },
+          {
+           "name": "Bone",
+           "kind": "mark",
+           "repeats": 4,
+           "when": [
+            "loading"
+           ]
+          },
+          {
+           "name": "Symbol well",
+           "kind": "well",
+           "level": "flat",
+           "parts": [
+            {
+             "name": "Cross",
+             "kind": "symbol",
+             "drawnAs": "close"
+            }
+           ],
+           "when": [
+            "error"
+           ]
+          },
+          {
+           "name": "Error",
+           "kind": "label",
+           "type": "label",
+           "when": [
+            "error"
+           ]
+          },
+          {
+           "name": "Retry",
+           "pattern": "button",
+           "with": {
+            "Label": true
+           },
+           "when": [
+            "error"
+           ],
+           "role": "action"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "loading": {
+     "family": "held"
+    },
+    "error": {
+     "family": "signal",
+     "parts": {
+      "Symbol well": {
+       "signal": "danger"
+      }
+     }
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "page-header",
+   "name": "Page header",
+   "category": "screens",
+   "role": "container",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Header",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Page title",
+       "kind": "label",
+       "type": "title"
+      },
+      {
+       "name": "Action 1",
+       "pattern": "button",
+       "with": {
+        "Label": true
+       },
+       "drawnAs": "Action",
+       "role": "action",
+       "variant": "primary"
+      },
+      {
+       "name": "Action 2",
+       "pattern": "button",
+       "with": {
+        "Label": true
+       },
+       "drawnAs": "Action",
+       "role": "action"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "condensed": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "view-stack",
+   "name": "View stack",
+   "category": "screens",
+   "role": "navigation",
+   "layout": {
+    "direction": "stack"
+   },
+   "parts": [
+    {
+     "name": "Screen",
+     "kind": "frame",
+     "drawnAs": "Clip",
+     "parts": [
+      {
+       "name": "Ground",
+       "kind": "frame",
+       "drawnAs": "Plastic",
+       "surface": "plastic",
+       "level": "content"
+      },
+      {
+       "name": "Top bar",
+       "kind": "frame",
+       "drawnAs": "Frost",
+       "surface": "frost",
+       "level": "panel",
+       "geometry": {
+        "corner": "shape.frostRadius"
+       },
+       "parts": []
+      },
+      {
+       "name": "Screen title",
+       "kind": "label",
+       "type": "title"
+      },
+      {
+       "name": "Back",
+       "pattern": "button",
+       "with": {
+        "Icon": true
+       },
+       "role": "navigation"
+      },
+      {
+       "name": "View",
+       "kind": "frame",
+       "drawnAs": "Resin",
+       "surface": "resin",
+       "level": "content",
+       "parts": [
+        {
+         "name": "View fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [
+          {
+           "name": "View title",
+           "kind": "label",
+           "type": "label"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "pushing": {
+     "family": "content"
+    },
+    "popping": {
+     "family": "content"
+    }
+   },
+   "motion": [
+    "view-push-in",
+    "view-push-out"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "master-detail",
+   "name": "Master detail",
+   "category": "screens",
+   "role": "container",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Screen",
+     "kind": "frame",
+     "drawnAs": "Clip",
+     "parts": [
+      {
+       "name": "Ground",
+       "kind": "frame",
+       "drawnAs": "Plastic",
+       "surface": "plastic",
+       "level": "content"
+      },
+      {
+       "name": "List pane",
+       "kind": "frame",
+       "drawnAs": "Frost",
+       "surface": "frost",
+       "level": "panel",
+       "geometry": {
+        "corner": "shape.frostRadius"
+       },
+       "parts": [
+        {
+         "name": "Row 1",
+         "kind": "segment",
+         "role": "choice",
+         "parts": [
+          {
+           "name": "Row fill",
+           "kind": "pad",
+           "drawnAs": "Haze raised",
+           "surface": "haze",
+           "form": "raised",
+           "parts": []
+          },
+          {
+           "name": "Chosen",
+           "kind": "face",
+           "drawnAs": "Dipped",
+           "when": [
+            "at-rest"
+           ]
+          },
+          {
+           "name": "Tint",
+           "kind": "face",
+           "drawnAs": "Selected tint",
+           "when": [
+            "at-rest"
+           ]
+          },
+          {
+           "name": "Row label",
+           "kind": "label",
+           "type": "label",
+           "drawnAs": "Row"
+          }
+         ]
+        },
+        {
+         "name": "Row 2",
+         "kind": "segment",
+         "role": "choice",
+         "parts": [
+          {
+           "name": "Row fill",
+           "kind": "pad",
+           "drawnAs": "Haze raised",
+           "surface": "haze",
+           "form": "raised",
+           "parts": []
+          },
+          {
+           "name": "Row label",
+           "kind": "label",
+           "type": "label",
+           "drawnAs": "Row"
+          }
+         ]
+        },
+        {
+         "name": "Row 3",
+         "kind": "segment",
+         "role": "choice",
+         "parts": [
+          {
+           "name": "Row fill",
+           "kind": "pad",
+           "drawnAs": "Haze raised",
+           "surface": "haze",
+           "form": "raised",
+           "parts": []
+          },
+          {
+           "name": "Row label",
+           "kind": "label",
+           "type": "label",
+           "drawnAs": "Row"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Detail frame",
+       "kind": "frame",
+       "drawnAs": "Resin",
+       "surface": "resin",
+       "level": "content",
+       "parts": [
+        {
+         "name": "Detail",
+         "kind": "region",
+         "parts": [
+          {
+           "name": "Detail fill",
+           "kind": "pad",
+           "drawnAs": "Haze",
+           "surface": "haze",
+           "parts": [
+            {
+             "name": "Detail title",
+             "kind": "label",
+             "type": "label"
+            },
+            {
+             "name": "Detail body",
+             "kind": "label",
+             "type": "caption"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "when": [
+        "at-rest",
+        "empty-selection"
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "empty-selection": {
+     "family": "quiet",
+     "parts": {
+      "Detail": {
+       "family": "quiet"
+      }
+     }
+    },
+    "narrow": {
+     "family": "content"
+    }
+   },
+   "motion": [
+    "page-in"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "split-view",
+   "name": "Split view",
+   "category": "screens",
+   "role": "container",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Screen",
+     "kind": "frame",
+     "drawnAs": "Clip",
+     "parts": [
+      {
+       "name": "Ground",
+       "kind": "frame",
+       "drawnAs": "Plastic",
+       "surface": "plastic",
+       "level": "content"
+      },
+      {
+       "name": "Pane 1",
+       "kind": "frame",
+       "drawnAs": "Resin",
+       "surface": "resin",
+       "level": "content",
+       "parts": [
+        {
+         "name": "Pane fill 1",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [
+          {
+           "name": "Pane title 1",
+           "kind": "label",
+           "type": "label",
+           "drawnAs": "Pane title"
+          }
+         ]
+        }
+       ],
+       "when": [
+        "at-rest",
+        "resizing",
+        "focus-visible"
+       ]
+      },
+      {
+       "name": "Divider",
+       "kind": "segment",
+       "role": "range",
+       "parts": [
+        {
+         "name": "Divider shell",
+         "kind": "shell",
+         "drawnAs": "Shell",
+         "surface": "control",
+         "level": "float",
+         "when": [
+          "resizing"
+         ],
+         "geometry": {
+          "minTarget": "control.minTarget"
+         }
+        },
+        {
+         "name": "Grip",
+         "kind": "face",
+         "drawnAs": "Dipped",
+         "when": [
+          "resizing"
+         ],
+         "content": "The 44pt target, pressed while the divider is dragged"
+        },
+        {
+         "name": "Divider handle",
+         "kind": "mark"
+        }
+       ]
+      },
+      {
+       "name": "Pane 2",
+       "kind": "frame",
+       "drawnAs": "Resin",
+       "surface": "resin",
+       "level": "content",
+       "parts": [
+        {
+         "name": "Pane fill 2",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [
+          {
+           "name": "Pane title 2",
+           "kind": "label",
+           "type": "label",
+           "drawnAs": "Pane title"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "resizing": {
+     "family": "content"
+    },
+    "collapsed": {
+     "family": "rest"
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Divider handle": {
+       "family": "focus"
+      }
+     }
+    }
+   },
+   "motion": [
+    "resize-settle"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "command-bar",
+   "name": "Command bar",
+   "category": "screens",
+   "role": "container",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Bar",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Bold",
+       "pattern": "button",
+       "with": {
+        "Label": true
+       },
+       "drawnAs": "Command",
+       "role": "action"
+      },
+      {
+       "name": "Italic",
+       "pattern": "button",
+       "with": {
+        "Label": true
+       },
+       "drawnAs": "Command",
+       "role": "action"
+      },
+      {
+       "name": "Link",
+       "pattern": "button",
+       "with": {
+        "Label": true
+       },
+       "drawnAs": "Command",
+       "role": "action",
+       "when": [
+        "at-rest",
+        "focus-visible"
+       ]
+      },
+      {
+       "name": "Overflow",
+       "pattern": "button",
+       "with": {
+        "Label": true
+       },
+       "role": "action",
+       "when": [
+        "overflowing"
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Bold": {
+       "family": "focus"
+      }
+     }
+    },
+    "overflowing": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "status-bar",
+   "name": "Status bar",
+   "category": "screens",
+   "role": "status",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Window chrome",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Bar",
+       "kind": "frame",
+       "drawnAs": "Stone",
+       "surface": "stone",
+       "level": "content",
+       "parts": [
+        {
+         "name": "Alert",
+         "kind": "symbol",
+         "drawnAs": "alert",
+         "when": [
+          "error"
+         ]
+        },
+        {
+         "name": "Status",
+         "kind": "label",
+         "type": "caption"
+        },
+        {
+         "name": "Position",
+         "kind": "label",
+         "type": "caption"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "busy": {
+     "family": "held",
+     "parts": {
+      "Bar": {
+       "family": "held"
+      }
+     }
+    },
+    "error": {
+     "family": "signal",
+     "parts": {
+      "Alert": {
+       "signal": "danger"
+      },
+      "Status": {
+       "signal": "danger"
+      }
+     }
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "workspace",
+   "name": "Workspace",
+   "category": "screens",
+   "role": "container",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Screen",
+     "kind": "frame",
+     "drawnAs": "Clip",
+     "parts": [
+      {
+       "name": "Ground",
+       "kind": "frame",
+       "drawnAs": "Plastic",
+       "surface": "plastic",
+       "level": "content"
+      },
+      {
+       "name": "Sidebar",
+       "kind": "frame",
+       "drawnAs": "Frost",
+       "surface": "frost",
+       "level": "panel",
+       "geometry": {
+        "corner": "shape.frostRadius"
+       },
+       "parts": [],
+       "when": [
+        "at-rest"
+       ]
+      },
+      {
+       "name": "Inspector",
+       "kind": "frame",
+       "drawnAs": "Frost",
+       "surface": "frost",
+       "level": "panel",
+       "geometry": {
+        "corner": "shape.frostRadius"
+       },
+       "parts": [],
+       "when": [
+        "at-rest"
+       ]
+      },
+      {
+       "name": "Sidebar label",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Panel label",
+       "when": [
+        "at-rest"
+       ]
+      },
+      {
+       "name": "Inspector label",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Panel label",
+       "when": [
+        "at-rest"
+       ]
+      },
+      {
+       "name": "Canvas",
+       "kind": "frame",
+       "drawnAs": "Frost",
+       "surface": "frost",
+       "level": "panel",
+       "geometry": {
+        "corner": "shape.frostRadius"
+       },
+       "parts": [
+        {
+         "name": "Document",
+         "kind": "pad",
+         "drawnAs": "Haze raised",
+         "surface": "haze",
+         "form": "raised",
+         "parts": [
+          {
+           "name": "Document title",
+           "kind": "label",
+           "type": "title"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "focus-mode": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "focus-mode",
+   "name": "Focus mode",
+   "category": "screens",
+   "role": "toggle",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Screen",
+     "kind": "frame",
+     "drawnAs": "Clip",
+     "parts": [
+      {
+       "name": "Ground",
+       "kind": "frame",
+       "drawnAs": "Plastic",
+       "surface": "plastic",
+       "level": "content"
+      },
+      {
+       "name": "Top bar",
+       "kind": "frame",
+       "drawnAs": "Frost",
+       "surface": "frost",
+       "level": "panel",
+       "geometry": {
+        "corner": "shape.frostRadius"
+       },
+       "parts": [],
+       "when": [
+        "off"
+       ]
+      },
+      {
+       "name": "Screen title",
+       "kind": "label",
+       "type": "title",
+       "when": [
+        "off"
+       ]
+      },
+      {
+       "name": "Canvas",
+       "kind": "frame",
+       "drawnAs": "Frost",
+       "surface": "frost",
+       "level": "panel",
+       "geometry": {
+        "corner": "shape.frostRadius"
+       },
+       "parts": [
+        {
+         "name": "Document",
+         "kind": "pad",
+         "drawnAs": "Haze raised",
+         "surface": "haze",
+         "form": "raised",
+         "parts": [
+          {
+           "name": "Document title",
+           "kind": "label",
+           "type": "title"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Focus toggle",
+       "pattern": "button",
+       "with": {
+        "Icon": true
+       },
+       "role": "toggle"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "off": {
+     "family": "rest"
+    },
+    "on": {
+     "family": "dipped",
+     "parts": {
+      "Focus toggle": {
+       "family": "dipped",
+       "tint": "selected"
+      }
+     }
+    },
+    "transitioning": {
+     "family": "content"
+    }
+   },
+   "motion": [
+    "page-in",
+    "page-out"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "empty-screen",
+   "name": "Empty screen",
+   "category": "screens",
+   "role": "status",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Screen",
+     "kind": "frame",
+     "drawnAs": "Clip",
+     "parts": [
+      {
+       "name": "Ground",
+       "kind": "frame",
+       "drawnAs": "Plastic",
+       "surface": "plastic",
+       "level": "content"
+      },
+      {
+       "name": "Outcome",
+       "kind": "region",
+       "component": "empty-state",
+       "parts": [
+        {
+         "name": "Panel",
+         "kind": "frame",
+         "drawnAs": "Frost",
+         "surface": "frost",
+         "level": "panel",
+         "geometry": {
+          "corner": "shape.frostRadius"
+         },
+         "parts": [
+          {
+           "name": "Reading",
+           "kind": "pad",
+           "drawnAs": "Haze raised",
+           "surface": "haze",
+           "form": "raised",
+           "parts": [
+            {
+             "name": "Empty glyph",
+             "kind": "symbol",
+             "drawnAs": "folder"
+            },
+            {
+             "name": "Title",
+             "kind": "label",
+             "type": "label",
+             "drawnAs": "Outcome title"
+            },
+            {
+             "name": "Body",
+             "kind": "label",
+             "type": "caption",
+             "drawnAs": "Outcome body"
+            }
+           ],
+           "geometry": {
+            "inset": "spacingProposal.densities.comfortable.floors.nest"
+           }
+          }
+         ]
+        },
+        {
+         "name": "Action",
+         "pattern": "button",
+         "with": {
+          "Label": true
+         },
+         "drawnAs": "Outcome action",
+         "role": "action"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    }
+   },
+   "motion": [
+    "empty-in"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "error-screen",
+   "name": "Error screen",
+   "category": "screens",
+   "role": "status",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Screen",
+     "kind": "frame",
+     "drawnAs": "Clip",
+     "parts": [
+      {
+       "name": "Ground",
+       "kind": "frame",
+       "drawnAs": "Plastic",
+       "surface": "plastic",
+       "level": "content"
+      },
+      {
+       "name": "Outcome",
+       "kind": "region",
+       "component": "result",
+       "parts": [
+        {
+         "name": "Panel",
+         "kind": "frame",
+         "drawnAs": "Frost",
+         "surface": "frost",
+         "level": "panel",
+         "geometry": {
+          "corner": "shape.frostRadius"
+         },
+         "parts": [
+          {
+           "name": "Reading",
+           "kind": "pad",
+           "drawnAs": "Haze raised",
+           "surface": "haze",
+           "form": "raised",
+           "parts": [
+            {
+             "name": "Symbol well",
+             "kind": "well",
+             "level": "flat",
+             "parts": [
+              {
+               "name": "Cross",
+               "kind": "symbol",
+               "drawnAs": "close"
+              }
+             ]
+            },
+            {
+             "name": "Title",
+             "kind": "label",
+             "type": "label",
+             "drawnAs": "Outcome title"
+            },
+            {
+             "name": "Body",
+             "kind": "label",
+             "type": "caption",
+             "drawnAs": "Outcome body"
+            }
+           ],
+           "geometry": {
+            "inset": "spacingProposal.densities.comfortable.floors.nest"
+           }
+          }
+         ]
+        },
+        {
+         "name": "Action",
+         "pattern": "button",
+         "with": {
+          "Label": true
+         },
+         "drawnAs": "Outcome action",
+         "role": "action"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest",
+     "parts": {
+      "Symbol well": {
+       "signal": "danger"
+      }
+     }
+    }
+   },
+   "motion": [
+    "page-in"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "loading-screen",
+   "name": "Loading screen",
+   "category": "screens",
+   "role": "status",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Screen",
+     "kind": "frame",
+     "drawnAs": "Clip",
+     "parts": [
+      {
+       "name": "Ground",
+       "kind": "frame",
+       "drawnAs": "Plastic",
+       "surface": "plastic",
+       "level": "content"
+      },
+      {
+       "name": "Content",
+       "kind": "frame",
+       "drawnAs": "Resin",
+       "surface": "resin",
+       "level": "content",
+       "parts": [
+        {
+         "name": "Content fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [
+          {
+           "name": "Bone",
+           "kind": "mark",
+           "repeats": 5
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    }
+   },
+   "motion": [
+    "skeleton-resolve"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "offline-screen",
+   "name": "Offline screen",
+   "category": "screens",
+   "role": "status",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Screen",
+     "kind": "frame",
+     "drawnAs": "Clip",
+     "parts": [
+      {
+       "name": "Ground",
+       "kind": "frame",
+       "drawnAs": "Plastic",
+       "surface": "plastic",
+       "level": "content"
+      },
+      {
+       "name": "Outcome",
+       "kind": "region",
+       "component": "empty-state",
+       "parts": [
+        {
+         "name": "Panel",
+         "kind": "frame",
+         "drawnAs": "Frost",
+         "surface": "frost",
+         "level": "panel",
+         "geometry": {
+          "corner": "shape.frostRadius"
+         },
+         "parts": [
+          {
+           "name": "Reading",
+           "kind": "pad",
+           "drawnAs": "Haze raised",
+           "surface": "haze",
+           "form": "raised",
+           "parts": [
+            {
+             "name": "Symbol well",
+             "kind": "well",
+             "level": "flat",
+             "parts": [
+              {
+               "name": "Cross",
+               "kind": "symbol",
+               "drawnAs": "close"
+              }
+             ]
+            },
+            {
+             "name": "Title",
+             "kind": "label",
+             "type": "label",
+             "drawnAs": "Outcome title"
+            },
+            {
+             "name": "Body",
+             "kind": "label",
+             "type": "caption",
+             "drawnAs": "Outcome body"
+            }
+           ],
+           "geometry": {
+            "inset": "spacingProposal.densities.comfortable.floors.nest"
+           }
+          }
+         ]
+        },
+        {
+         "name": "Action",
+         "pattern": "button",
+         "with": {
+          "Label": true
+         },
+         "drawnAs": "Outcome action",
+         "role": "action"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest",
+     "parts": {
+      "Symbol well": {
+       "signal": "danger"
+      }
+     }
+    },
+    "reconnecting": {
+     "family": "held",
+     "parts": {
+      "Symbol well": {
+       "signal": "danger"
+      },
+      "Screen": {
+       "family": "held"
+      }
+     }
+    }
+   },
+   "motion": [
+    "page-in"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "not-found-screen",
+   "name": "Not found screen",
+   "category": "screens",
+   "role": "status",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Screen",
+     "kind": "frame",
+     "drawnAs": "Clip",
+     "parts": [
+      {
+       "name": "Ground",
+       "kind": "frame",
+       "drawnAs": "Plastic",
+       "surface": "plastic",
+       "level": "content"
+      },
+      {
+       "name": "Outcome",
+       "kind": "region",
+       "component": "result",
+       "parts": [
+        {
+         "name": "Panel",
+         "kind": "frame",
+         "drawnAs": "Frost",
+         "surface": "frost",
+         "level": "panel",
+         "geometry": {
+          "corner": "shape.frostRadius"
+         },
+         "parts": [
+          {
+           "name": "Reading",
+           "kind": "pad",
+           "drawnAs": "Haze raised",
+           "surface": "haze",
+           "form": "raised",
+           "parts": [
+            {
+             "name": "Symbol well",
+             "kind": "well",
+             "level": "flat",
+             "parts": [
+              {
+               "name": "Info",
+               "kind": "symbol",
+               "drawnAs": "info"
+              }
+             ]
+            },
+            {
+             "name": "Title",
+             "kind": "label",
+             "type": "label",
+             "drawnAs": "Outcome title"
+            },
+            {
+             "name": "Body",
+             "kind": "label",
+             "type": "caption",
+             "drawnAs": "Outcome body"
+            }
+           ],
+           "geometry": {
+            "inset": "spacingProposal.densities.comfortable.floors.nest"
+           }
+          }
+         ]
+        },
+        {
+         "name": "Action",
+         "pattern": "button",
+         "with": {
+          "Label": true
+         },
+         "drawnAs": "Outcome action",
+         "role": "action"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest",
+     "parts": {
+      "Symbol well": {
+       "signal": "info"
+      }
+     }
+    }
+   },
+   "motion": [
+    "page-in"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "permission-screen",
+   "name": "Permission screen",
+   "category": "screens",
+   "role": "status",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Screen",
+     "kind": "frame",
+     "drawnAs": "Clip",
+     "parts": [
+      {
+       "name": "Ground",
+       "kind": "frame",
+       "drawnAs": "Plastic",
+       "surface": "plastic",
+       "level": "content"
+      },
+      {
+       "name": "Outcome",
+       "kind": "region",
+       "component": "result",
+       "parts": [
+        {
+         "name": "Panel",
+         "kind": "frame",
+         "drawnAs": "Frost",
+         "surface": "frost",
+         "level": "panel",
+         "geometry": {
+          "corner": "shape.frostRadius"
+         },
+         "parts": [
+          {
+           "name": "Reading",
+           "kind": "pad",
+           "drawnAs": "Haze raised",
+           "surface": "haze",
+           "form": "raised",
+           "parts": [
+            {
+             "name": "Symbol well",
+             "kind": "well",
+             "level": "flat",
+             "parts": [
+              {
+               "name": "Cross",
+               "kind": "symbol",
+               "drawnAs": "close"
+              }
+             ]
+            },
+            {
+             "name": "Title",
+             "kind": "label",
+             "type": "label",
+             "drawnAs": "Outcome title"
+            },
+            {
+             "name": "Body",
+             "kind": "label",
+             "type": "caption",
+             "drawnAs": "Outcome body"
+            }
+           ],
+           "geometry": {
+            "inset": "spacingProposal.densities.comfortable.floors.nest"
+           }
+          }
+         ]
+        },
+        {
+         "name": "Action",
+         "pattern": "button",
+         "with": {
+          "Label": true
+         },
+         "drawnAs": "Outcome action",
+         "role": "action"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "denied": {
+     "family": "quiet",
+     "parts": {
+      "Symbol well": {
+       "signal": "danger"
+      },
+      "Outcome": {
+       "family": "quiet"
+      }
+     }
+    },
+    "requesting": {
+     "family": "held",
+     "parts": {
+      "Symbol well": {
+       "signal": "danger"
+      },
+      "Screen": {
+       "family": "held"
+      }
+     }
+    }
+   },
+   "motion": [
+    "page-in"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  }
+ ]
+}

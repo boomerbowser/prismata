@@ -879,12 +879,12 @@ check('every surface publishes its recipe as token references, and the file is c
   }
 
   /* Haze and Stone are feathered paint: the element is transparent and the
-     fill is on an isolated pseudo-element (::after on dock, ::before elsewhere),
-     which is the layer a platform reproduces. */
+     fill is on an isolated pseudo-element (::before), which is the layer a
+     platform reproduces. The dock's Resin plane holds no Haze: the baseline
+     draws only its Stone label backing inside it (05 dock). */
   const feathered = {
     haze: { layer: ':is(.pr-haze,.pr-surface)::before,.pr-well::before,.pr-bubble::before,.pr-content-fill::before', radius: ':is(.pr-haze,.pr-surface)', pseudo: '::before' },
     stone: { layer: '.pr-stone::before,.pr-dock-inner::before', radius: null, pseudo: '::before' },
-    dock: { layer: '.pr-dock::after {', radius: '.pr-dock {', pseudo: '::after' },
     group: { layer: '.pr-group::before {', radius: '.pr-group {', pseudo: '::before' },
     field: { layer: coat + '::before', radius: '.pr-field-shell {', pseudo: '::before' },
   };
@@ -897,6 +897,7 @@ check('every surface publishes its recipe as token references, and the file is c
     assert.equal(r.layers[where.pseudo].background, r.haze.fill, `${id}: layer and haze disagree`);
     if (where.radius) assert.equal(r.radius, decl(where.radius, 'border-radius'), `${id}: radius`);
   }
+  assert.ok(!fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8').includes('.pr-dock::after {'), 'the dock lays a Haze fill the baseline does not draw');
   assert.equal(recipe('haze').fill, 'transparent', 'haze: the element itself must not paint the reading fill');
   assert.equal(recipe('stone').fill, 'transparent', 'stone: the element itself must not paint the label backing');
   /* Stone sets no radius of its own; the record must say so rather than invent one. */
@@ -1114,7 +1115,8 @@ check('the library registry covers the parity platforms', () => {
   const { platforms } = require('../libraries/parity.json');
   assert.deepEqual(libraries.map((l) => l.platform), platforms, 'libraries.json platforms differ from parity.json');
   for (const l of libraries) {
-    assert.ok(['built', 'planned'].includes(l.status), `${l.platform}: status "${l.status}"`);
+    assert.ok(['built', 'in-development', 'planned'].includes(l.status), `${l.platform}: status "${l.status}"`);
+    if (l.status === 'in-development') assert.ok(l.name && l.repository, `${l.platform}: a library in development names itself and its repository`);
     if (l.status === 'built') assert.ok(l.package && l.registry && l.repository, `${l.platform}: a built library names its package, registry and repository`);
   }
 });
@@ -1219,7 +1221,8 @@ check('a navigation entry is selected by label weight and never by a mark', () =
   assert.match(current, /font-weight:\s*800/);
   assert.ok(!/content:/.test(current), 'the current entry draws something');
   const rest = block(':is(button, a, [role=link], .pr-nav-item).pr-nav-item');
-  assert.match(rest, /font-weight:\s*650/);
+  /* 600 at rest, as the baseline draws the nav link (05 Navigation; R-64 over D-22's 650) */
+  assert.match(rest, /font-weight:\s*600/);
   assert.match(rest, /background:\s*transparent/, 'an entry is furniture, not a Resin capsule');
   assert.match(rest, /backdrop-filter:\s*none/);
 });
@@ -1227,8 +1230,9 @@ check('a navigation entry is selected by label weight and never by a mark', () =
 /* D-22: current location is a dot and selection is weight; they are two
    indicators. The dot is keyed on aria-current alone, because a selected or
    pressed entry is selection and must not gain it. It is flat (no shadow, no
-   blur, no material), and it sits inside the entry's own inline-start padding
-   so the label never moves. */
+   blur, no material), and it sits inside the entry's own padding so the label
+   never moves: at the inline end, 16px in, as the baseline draws it (05
+   Navigation; R-64 over D-22's inline start). */
 check('a navigation entry marks its current location with a flat dot inside its padding', () => {
   const selector = '.pr-nav-item:is([aria-current]:not([aria-current=false]))::before';
   const dot = block(selector);
@@ -1236,12 +1240,12 @@ check('a navigation entry marks its current location with a flat dot inside its 
   assert.match(dot, /position:\s*absolute/, 'a dot in the flow would move the label');
   assert.match(dot, /background:\s*var\(--pr-primary\)/);
   assert.ok(!/box-shadow|backdrop-filter|filter:/.test(dot), 'the dot carries material or elevation');
-  const start = Number(/inset-inline-start:\s*(\d+)px/.exec(dot)?.[1]);
+  const start = Number(/inset-inline-end:\s*(\d+)px/.exec(dot)?.[1]);
   const size = Number(/width:\s*(\d+)px/.exec(dot)?.[1]);
   const rest = block(':is(button, a, [role=link], .pr-nav-item).pr-nav-item');
   /* The inline padding is a floor clamp since Stage 5 (S-1): its least value is the first. */
   const padding = Number(/padding:\s*\d+px\s+(?:max\(\s*)?(\d+)px/.exec(rest)?.[1]);
-  assert.ok(start + size < padding, `the dot ends at ${start + size}px and the label starts at ${padding}px`);
+  assert.ok(start + size < padding, `the dot ends ${start + size}px from the end and the label ends ${padding}px from it`);
   for (const selection of ['[aria-selected', '[aria-pressed']) {
     assert.ok(!selector.includes(selection), `the dot is keyed on ${selection}, which is selection`);
   }
@@ -1829,6 +1833,53 @@ check('the icon gallery addresses its files relative to the package', () => {
   assert.ok(fs.existsSync(path.join(__dirname, '../packages/npm/docs', manifest[1])), `icons.md addresses ${manifest[1]}, which is not in the package`);
   const script = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/icons.js'), 'utf8');
   assert.ok(!/['"`]\.\.\/assets\/icons\.svg/.test(script), 'icons.js addresses the sprite relative to the page');
+});
+
+/* IC-1 (Meridian, 19 December 2026): the sprite draws Prismata's own icons from the baseline's
+   record, baseline/record/icons.json, each path 2px at every size; each is one original in the
+   manifest, no sourced file of the same name competes, and the Lucide files that draw the same
+   thing under another name have left the set (IC-1.4). Lucide is drawn 24/22 about its centre,
+   2px at every size (IC-1.5). */
+check('the sprite draws the record\'s icons, 2px at every size, and Lucide follows', () => {
+  const sprite = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/icons.svg'), 'utf8');
+  const set = require('../baseline/record/icons.json');
+  const manifest = require('../packages/npm/assets/icons/manifest.json');
+  const drawn = (sym) => sym.replace(/ stroke-width="2" vector-effect="non-scaling-stroke"/g, '');
+  for (const i of set.icons) for (const [id, d] of [[i.id, i.d], ...(i.s ? [[i.id + '-16', i.s]] : [])]) {
+    const sym = new RegExp(`<symbol id="${id}"[^>]*>(.*?)</symbol>`).exec(sprite);
+    assert.ok(sym, `the sprite has no ${id}`);
+    assert.equal(drawn(sym[1]), d, `${id} is not the record's drawing`);
+    for (const el of sym[1].match(/<(path|circle|rect)\b[^>]*>/g)) if (!/stroke="none"/.test(el)) assert.ok(/stroke-width="2"/.test(el) && /vector-effect="non-scaling-stroke"/.test(el), `${id}'s stroke scales with the icon`);
+    assert.deepEqual(manifest.icons.filter((e) => e.id === id).map((e) => e.source), ['prismata'], `${id} is not one original in the manifest`);
+    assert.ok(!fs.existsSync(path.join(__dirname, '../packages/npm/assets/icons', `${id}.svg`)), `a sourced ${id} file still competes with the sprite`);
+  }
+  for (const id of ['x', 'circle-check', 'circle-help', 'circle-question-mark', 'alert-triangle', 'external-link', 'arrow-up-down', 'trending-up', 'rotate-ccw', 'ellipsis', 'wifi-off', 'volume-x', 'minimize', 'shopping-cart', 'shopping-bag', 'credit-card', 'pencil', 'sliders', 'bar-chart', 'user-round'])
+    assert.ok(!fs.existsSync(path.join(__dirname, '../packages/npm/assets/icons', `${id}.svg`)), `Lucide's ${id} draws what one of ours draws and is still in the set`);
+  for (const e of manifest.icons.filter((x) => x.source === 'lucide').slice(0, 50)) {
+    const f = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/icons', `${e.id}.svg`), 'utf8');
+    assert.ok(/viewBox="1 1 22 22"/.test(f), `Lucide's ${e.id} is not drawn 24/22 about its centre`);
+    assert.ok(!/<(path|circle|rect|line|polyline|polygon|ellipse)\b(?![^>]*vector-effect="non-scaling-stroke")[^>]*>/.test(f.replace(/<[^>]*stroke="none"[^>]*>/g, '')), `Lucide's ${e.id} has a stroke that scales`);
+  }
+  const css = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
+  assert.ok(/svg:has\(> use\[href\*="icons\.svg#"\]\) \{\s*overflow: visible;/.test(css), 'an icon svg clips a glyph that reaches past its box');
+  assert.ok(/overflow: visible;[\s\S]*?margin: calc\(\(var\(--pr-icon-scale, 1\.5\) - 1\) \/ 2 \* 20px\);/.test(css), 'an icon svg gives its glyph no room (R-66)');
+  // R-67 ("2A"): controls keep 44; a symbol well and a field holding the magnifier or calendar grow to their 1.5x glyph
+  const tokens = JSON.parse(fs.readFileSync(path.join(__dirname, '../packages/npm/tokens/prismata.json'), 'utf8'));
+  const icon = tokens.component.icon;
+  assert.ok(!('control' in icon), 'an icon-only control size survives R-67, which keeps controls at 44');
+  assert.ok(/inline-size:var\(--pr-symbol-well-size,36px\);/.test(css), 'the symbol well is not 36, as the boards draw it around its 1.5x glyph (R-67)');
+  assert.ok(/\.pr-field-shell:has\(use:is\(\[href\$="#search"\], \[href\$="#eye"\], \[href\$="#eye-off"\], \[href\$="#minus"\], \[href\$="#plus"\]\)\) :is\(input,select\) \{\s*min-height: var\(--pr-icon-field, 50px\);/.test(css), 'a field holding the magnifier, the eye or a stepper keeps a 44 well, where the boards draw 50 (R-67)');
+  assert.ok(/\.pr-field-shell:has\(use\[href\$="#calendar"\]\) :is\(input,select\) \{\s*min-height: max\(var\(--pr-icon-field, 50px\), 52px\);/.test(css), 'a field holding the calendar is not the 52 the boards draw (R-67)');
+});
+
+/* The baseline lays a Haze pad 8pt inside a button group's plane (04
+   button-group, Pad) and none in a strip of choices (04 segmented-control,
+   05 tabs), so core's group drops its pad when it holds tabs or radios. */
+check('a strip of choices is Resin alone, and a button group keeps its Haze pad', () => {
+  const css = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
+  assert.ok(/\.pr-group::before \{[^}]*background: var\(--pr-haze-fill\)/.test(css), 'the button group lost its pad');
+  const strip = /\.pr-group:is\(\[role=tablist\], \[role=radiogroup\], :has\(> :is\(\[role=tab\], \[role=radio\]\)\)\)::before \{\s*display: none;/;
+  assert.ok(strip.test(css), 'a tab strip or segmented control still draws the pad');
 });
 
 /* Task 14 (P-34 A): new code names say `overlay`, keeping `mirage*` working as

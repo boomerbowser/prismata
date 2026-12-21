@@ -4,3 +4,6 @@ exports/
 .DS_Store
 .impeccable/
 build-log.json
+
+# Measuring output of tools/icons/render.mjs (the drawings themselves are record/icons.json)
+tools/icons/build/

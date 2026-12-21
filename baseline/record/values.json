@@ -4481,9 +4481,9 @@
       },
       "paddingBlock": {
         "$type": "dimension",
-        "value": 15,
+        "value": 12,
         "unit": "pt",
-        "$description": "Action control block padding"
+        "$description": "Action control block padding: small enough that the 48pt floor sets a one-line button's height, as the boards draw it"
       },
       "paddingInline": {
         "$type": "dimension",
@@ -4506,9 +4506,9 @@
     "scrollbar": {
       "width": {
         "$type": "dimension",
-        "value": 10,
+        "value": 6,
         "unit": "pt",
-        "$description": "Scrollbar track width"
+        "$description": "Scrollbar width: the track and the thumb are one 6pt bar with fully round ends, as the scroll area draws it"
       },
       "thumbMinLength": {
         "$type": "dimension",
@@ -4518,9 +4518,9 @@
       },
       "inset": {
         "$type": "dimension",
-        "value": 2,
+        "value": 0,
         "unit": "pt",
-        "$description": "Gap between the thumb and the track edge"
+        "$description": "Gap between the thumb and the track edge: none, the thumb fills the track across"
       }
     },
     "scrollArea": {
@@ -4529,6 +4529,12 @@
         "value": 24,
         "unit": "pt",
         "$description": "Depth of the scroll area edge fade, and the scroll padding that keeps focus clear of it"
+      },
+      "inset": {
+        "$type": "dimension",
+        "value": 8,
+        "unit": "pt",
+        "$description": "Gap between a scroll area's drawn scrollbar and the viewport's edges, at its side and at both ends"
       }
     },
     "layout": {
@@ -4587,6 +4593,23 @@
         "value": 24,
         "unit": "pt",
         "$description": "The single icon inside an icon button"
+      },
+      "scale": {
+        "$type": "number",
+        "value": 1.5,
+        "$description": "R-65: a glyph is drawn this many times the size of its box, about the box's centre. Strokes stay 2pt. A control's own mark, such as a checkbox's check, keeps its box. R-66: the layout makes room for the glyph's new extent. R-67: inside a control, which keeps its size, the floors are measured to the glyph's box, its extent divided by this factor."
+      },
+      "well": {
+        "$type": "dimension",
+        "value": 4,
+        "unit": "pt",
+        "$description": "R-66: how much a symbol well or small badge grows so its glyph at R-65's size keeps the 8pt edge floor."
+      },
+      "field": {
+        "$type": "dimension",
+        "value": 50,
+        "unit": "pt",
+        "$description": "R-67: the well of a field whose glyph at R-65's size would cross the 16pt floor at 44pt (the magnifier, the calendar) grows to this height."
       }
     },
     "choice": {
@@ -4842,7 +4865,7 @@
     "progress": {
       "ringStroke": {
         "$type": "dimension",
-        "value": 8,
+        "value": 6,
         "unit": "pt",
         "$description": "Stroke of a circular progress ring, and of the gauge arc that the catalogue says matches it. One value so the two cannot drift: a gauge is a progress ring that has been told what it is measuring."
       }
@@ -5211,7 +5234,7 @@
         "progress": {
           "size": 16,
           "stroke": 2,
-          "gap": 9,
+          "gap": 16,
           "position": "leading",
           "track": {
             "role": "edge"
@@ -5321,7 +5344,7 @@
             ]
           },
           "parts": {
-            "width": "the space for the ring and its gap (25pt) opens or closes; the label slides by half of it, the button stays centred",
+            "width": "the space for the ring and its gap (32pt) opens or closes; the label slides by half of it, the button stays centred",
             "shape": "the dip, the sheen and the offset move between the two states (pressed or default, and loading)",
             "ring": "the ring fades in or out; it turns from the moment the work starts"
           },

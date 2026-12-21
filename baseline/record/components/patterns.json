@@ -1,0 +1,572 @@
+{
+ "$about": "Shared patterns of Prismata's component model (2A, Meridian, 16 December 2026): parts drawn the same way by several components, written once. Geometry is references into record/seed.json only. A pattern's variants are the record's own (control.pad.fills). stateLayers: layers a state family, a dark refinement or a material draws, not a part (approved 16 December 2026). notes: the baseline's own captions on a cell. standIns: product content an overlay or a part is drawn with, and its leaves. glyphs: each glyph the builder draws (GLYPH in build.js) and its strokes in drawing order, so a drawing is read as named glyphs.",
+ "patterns": {
+  "button": {
+   "about": "The control: a Resin shell, its light, a Haze pad, then an optional glyph and label. Drawn by button() in the builder.",
+   "defaultVariant": "neutral",
+   "variantsFrom": "control.pad.fills",
+   "variants": {
+    "neutral": {},
+    "primary": {},
+    "secondary": {},
+    "quiet": {
+     "hidden": [
+      "Pad"
+     ]
+    },
+    "danger": {
+     "rim": "control.boundary.danger"
+    }
+   },
+   "parts": [
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "height": "control.height",
+      "corner": "control.shell.corner",
+      "rim": "control.shell.rim",
+      "minTarget": "control.minTarget"
+     }
+    },
+    {
+     "name": "Light",
+     "kind": "sheen",
+     "geometry": {
+      "inset": "control.light.inset",
+      "blur": "control.light.blur"
+     }
+    },
+    {
+     "name": "Pad",
+     "kind": "pad",
+     "surface": "haze",
+     "geometry": {
+      "inset": "control.pad.inset",
+      "fill": "control.pad.fills"
+     }
+    },
+    {
+     "name": "Icon",
+     "kind": "symbol",
+     "optional": true
+    },
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "label",
+     "optional": true,
+     "geometry": {
+      "padX": "control.padX",
+      "weight": "control.labelWeight",
+      "ink": "control.labelInk"
+     }
+    }
+   ]
+  }
+ },
+ "stateLayers": [
+  {
+   "name": "Focus halo",
+   "from": "focus",
+   "families": [
+    "focus"
+   ]
+  },
+  {
+   "name": "Focus core",
+   "from": "focus",
+   "families": [
+    "focus"
+   ]
+  },
+  {
+   "name": "Face",
+   "from": "control.states.hover.face",
+   "families": [
+    "convex"
+   ]
+  },
+  {
+   "name": "Dipped",
+   "from": "dipped",
+   "families": [
+    "dipped"
+   ]
+  },
+  {
+   "name": "Selected tint",
+   "from": "selectedTint",
+   "families": [
+    "dipped"
+   ]
+  },
+  {
+   "name": "Progress track",
+   "from": "control.states.loading.progress",
+   "families": [
+    "held"
+   ]
+  },
+  {
+   "name": "Progress arc",
+   "from": "control.states.loading.progress",
+   "families": [
+    "held"
+   ]
+  },
+  {
+   "name": "Sweep",
+   "from": "control.states.loading.sweep",
+   "families": [
+    "held"
+   ]
+  },
+  {
+   "name": "Resting face lift",
+   "from": "darkProposals.ruled.q10",
+   "modes": [
+    "dark"
+   ]
+  },
+  {
+   "name": "Danger rim",
+   "from": "darkProposals.ruled.q14",
+   "modes": [
+    "dark"
+   ]
+  },
+  {
+   "name": "Hidden",
+   "from": "stateFamilies.families.content",
+   "families": [
+    "content"
+   ]
+  },
+  {
+   "name": "Haze raised",
+   "from": "hazeRaised",
+   "families": [
+    "convex"
+   ]
+  },
+  {
+   "name": "Grain",
+   "from": "palettes.prism.light.materials.frost.grain",
+   "follows": "Frost"
+  },
+  {
+   "name": "Where it was",
+   "from": "stateFamilies.families.lift",
+   "families": [
+    "lift"
+   ]
+  },
+  {
+   "name": "Size before",
+   "from": "stateFamilies.families.content",
+   "families": [
+    "content"
+   ]
+  }
+ ],
+ "notes": [
+  "Transition note",
+  "Part-way note",
+  "Note",
+  "No appearance",
+  "Not shown",
+  "Room for the 21A drawing"
+ ],
+ "standIns": {
+  "scene": {
+   "about": "The product's view an overlay opens over: a Plastic ground with a Resin card, its Haze, a title, a line and a button. Product content, drawn as a stand-in.",
+   "leaves": [
+    "Clip",
+    "Plastic",
+    "Resin",
+    "Haze",
+    "Scene title",
+    "Scene body",
+    "Shell",
+    "Light",
+    "Pad",
+    "Label"
+   ]
+  },
+  "anchor": {
+   "about": "The link a hover card opens from: the anchor component, drawn as a stand-in until navigation is modelled.",
+   "leaves": [
+    "Link",
+    "Underline"
+   ]
+  },
+  "page": {
+   "about": "The product's view with no control on it: a Plastic ground with a Resin card, its Haze, a title and a line. Where an overlay covers the scene's button, or a page has none. Product content, drawn as a stand-in.",
+   "leaves": [
+    "Clip",
+    "Plastic",
+    "Resin",
+    "Haze",
+    "Scene title",
+    "Scene body"
+   ]
+  }
+ },
+ "glyphs": {
+  "check": [
+   "check a",
+   "check b"
+  ],
+  "close": [
+   "close"
+  ],
+  "plus": [
+   "plus"
+  ],
+  "minus": [
+   "minus"
+  ],
+  "alert": [
+   "alert"
+  ],
+  "info": [
+   "info"
+  ],
+  "check-circle": [
+   "check-circle"
+  ],
+  "close-circle": [
+   "close-circle"
+  ],
+  "info-circle": [
+   "info-circle"
+  ],
+  "attention": [
+   "attention"
+  ],
+  "help": [
+   "help"
+  ],
+  "chevron": [
+   "chevron"
+  ],
+  "chevron-up": [
+   "chevron-up"
+  ],
+  "chevron-left": [
+   "chevron-left"
+  ],
+  "chevron-right": [
+   "chevron-right"
+  ],
+  "chevrons-left": [
+   "chevrons-left"
+  ],
+  "chevrons-right": [
+   "chevrons-right"
+  ],
+  "arrow-left": [
+   "arrow-left"
+  ],
+  "arrow-right": [
+   "arrow-right"
+  ],
+  "arrow-up": [
+   "arrow-up"
+  ],
+  "arrow-down": [
+   "arrow-down"
+  ],
+  "external": [
+   "external"
+  ],
+  "sort": [
+   "sort"
+  ],
+  "trend-up": [
+   "trend-up"
+  ],
+  "trend-down": [
+   "trend-down"
+  ],
+  "undo": [
+   "undo"
+  ],
+  "redo": [
+   "redo"
+  ],
+  "refresh": [
+   "refresh"
+  ],
+  "copy": [
+   "copy"
+  ],
+  "edit": [
+   "edit"
+  ],
+  "trash": [
+   "trash"
+  ],
+  "download": [
+   "download"
+  ],
+  "upload": [
+   "upload"
+  ],
+  "share": [
+   "share"
+  ],
+  "filter": [
+   "filter"
+  ],
+  "link": [
+   "link"
+  ],
+  "unlink": [
+   "unlink"
+  ],
+  "more": [
+   "more"
+  ],
+  "more-vertical": [
+   "more-vertical"
+  ],
+  "grip": [
+   "grip"
+  ],
+  "search": [
+   "search"
+  ],
+  "zoom-in": [
+   "zoom-in"
+  ],
+  "zoom-out": [
+   "zoom-out"
+  ],
+  "eye": [
+   "eye"
+  ],
+  "eye-off": [
+   "eye-off"
+  ],
+  "eye-closed": [
+   "eye-closed"
+  ],
+  "lock": [
+   "lock"
+  ],
+  "unlock": [
+   "unlock"
+  ],
+  "home": [
+   "home"
+  ],
+  "dashboard": [
+   "dashboard"
+  ],
+  "folder": [
+   "folder"
+  ],
+  "file": [
+   "file"
+  ],
+  "document": [
+   "document"
+  ],
+  "settings": [
+   "settings"
+  ],
+  "user": [
+   "user"
+  ],
+  "users": [
+   "users"
+  ],
+  "bell": [
+   "bell"
+  ],
+  "mail": [
+   "mail"
+  ],
+  "calendar": [
+   "calendar"
+  ],
+  "clock": [
+   "clock"
+  ],
+  "workspace": [
+   "workspace"
+  ],
+  "layers": [
+   "layers"
+  ],
+  "library": [
+   "library"
+  ],
+  "directions": [
+   "directions"
+  ],
+  "conversation": [
+   "conversation"
+  ],
+  "image": [
+   "image"
+  ],
+  "inbox": [
+   "inbox"
+  ],
+  "offline": [
+   "offline"
+  ],
+  "terminal": [
+   "terminal"
+  ],
+  "star": [
+   "star"
+  ],
+  "star-filled": [
+   "star-filled"
+  ],
+  "heart": [
+   "heart"
+  ],
+  "heart-filled": [
+   "heart-filled"
+  ],
+  "colour": [
+   "colour"
+  ],
+  "at": [
+   "at"
+  ],
+  "attach": [
+   "attach"
+  ],
+  "tag": [
+   "tag"
+  ],
+  "code": [
+   "code"
+  ],
+  "sun": [
+   "sun"
+  ],
+  "moon": [
+   "moon"
+  ],
+  "contrast": [
+   "contrast"
+  ],
+  "play": [
+   "play"
+  ],
+  "pause": [
+   "pause"
+  ],
+  "stop": [
+   "stop"
+  ],
+  "skip-back": [
+   "skip-back"
+  ],
+  "skip-forward": [
+   "skip-forward"
+  ],
+  "volume": [
+   "volume"
+  ],
+  "volume-off": [
+   "volume-off"
+  ],
+  "captions": [
+   "captions"
+  ],
+  "fullscreen": [
+   "fullscreen"
+  ],
+  "fullscreen-exit": [
+   "fullscreen-exit"
+  ],
+  "picture-in-picture": [
+   "picture-in-picture"
+  ],
+  "cart": [
+   "cart"
+  ],
+  "bag": [
+   "bag"
+  ],
+  "percent": [
+   "percent"
+  ],
+  "truck": [
+   "truck"
+  ],
+  "card": [
+   "card"
+  ],
+  "package": [
+   "package"
+  ],
+  "chart-bar": [
+   "chart-bar"
+  ],
+  "chart-line": [
+   "chart-line"
+  ],
+  "chart-pie": [
+   "chart-pie"
+  ],
+  "list": [
+   "list"
+  ],
+  "list-ordered": [
+   "list-ordered"
+  ],
+  "bold": [
+   "bold"
+  ],
+  "italic": [
+   "italic"
+  ],
+  "underline": [
+   "underline"
+  ],
+  "strikethrough": [
+   "strikethrough"
+  ],
+  "heading-2": [
+   "heading-2"
+  ],
+  "heading-3": [
+   "heading-3"
+  ],
+  "heading-4": [
+   "heading-4"
+  ],
+  "quote": [
+   "quote"
+  ],
+  "subscript": [
+   "subscript"
+  ],
+  "prismata": [
+   "prismata"
+  ],
+  "sparkle": [
+   "sparkle"
+  ],
+  "bars": [
+   "bars"
+  ],
+  "square": [
+   "square"
+  ],
+  "ring": [
+   "ring"
+  ]
+ }
+}

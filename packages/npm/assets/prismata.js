@@ -66,6 +66,23 @@
   const mixRgb=(base,target,amount)=>base.map((v,i)=>Math.round(v+(target[i]-v)*amount));
   const fmt=n=>Number(n.toFixed(4));
   const rgbaOf=(c,alpha)=>`rgba(${c[0]}, ${c[1]}, ${c[2]}, ${fmt(alpha)})`;
+  /* How the boards render what the record holds (Stage 7 conformance, B-7). build.js gives Sketch
+     an inner shadow's blur as written, and Sketch draws a blur radius R as a Gaussian of
+     sigma 0.435R (SHADOW_SIGMA_PER_BLUR) where CSS draws sigma R/2: an inner layer is written
+     at 0.87 of its blur. (Outer layers build.js converts, so they stay as written.) */
+  const INNER_BLUR=2*0.435;
+  /* Sketch interpolates a gradient's colour and alpha separately; CSS interpolates
+     premultiplied, which drags a stop's colour toward a transparent neighbour's. Eight steps a
+     segment, each a straight mix, draw the boards' gradient within 1/255. */
+  const straightStops=stops=>{
+    const out=[];
+    stops.forEach((st,i)=>{
+      const nx=stops[i+1];
+      if(!nx){out.push(`${rgbaOf(st.c,st.a)} ${fmt(st.at*100)}%`);return;}
+      for(let k=0;k<8;k++){const t=k/8,c=st.c.map((v,j)=>Math.round(v+(nx.c[j]-v)*t)),a=st.a+(nx.a-st.a)*t;out.push(`${rgbaOf(c,a)} ${fmt((st.at+(nx.at-st.at)*t)*100)}%`);}
+    });
+    return out.join(', ');
+  };
   const px=n=>n===0?'0':fmt(n)+'px';
   function stateTokens(s,mode,p,tokens,e,layerInk){
     const dark=mode==='dark',ctl=data.control,ruled=ctl.darkProposals.ruled,out={};
@@ -107,7 +124,13 @@
       }
       return list;
     };
-    const layerCss=l=>`${l.inner?'inset ':''}${px(l.x)} ${px(l.y)} ${px(l.blur)} ${rgbaOf(l.rgb,l.alpha)}`;
+    /* Sketch paints a layer list last-on-top and CSS first-on-top, so every list is written in
+       the reverse of the record's order (Stage 7 conformance, B-7). A control's shell carries a
+       1px rim: Sketch strokes it inside the shape, over the fill and its inner shadows, while CSS
+       makes it a border and starts inset shadows at the padding edge, 1px in. A -1px spread
+       starts them at the outer edge again, under the rim, as the boards draw them. */
+    const layerCss=(l,rimmed)=>`${l.inner?'inset ':''}${px(l.x)} ${px(l.y)} ${px(l.inner?Number((l.blur*INNER_BLUR).toFixed(4)):l.blur)}${rimmed&&l.inner?' -1px':''} ${rgbaOf(l.rgb,l.alpha)}`;
+    const sketchOrder=(list,rimmed)=>list.slice().reverse().map(l=>layerCss(l,rimmed)).join(', ');
     /* CSS animates two box-shadow lists layer by layer. The four states are put on one list of
        slots, a slot being a geometry (inset, x, y, blur); a state with no layer for a slot gets
        a transparent twin of another state's. Each list keeps its own painting order. */
@@ -135,18 +158,21 @@
     const aligned=align(states.map(st=>boost(layersOf(specs[st]),st)));
     states.forEach((st,k)=>{
       const S=K[st]||{};
-      out[`--pr-button-${st}-shadow`]=aligned[k].map(layerCss).join(', ');
+      out[`--pr-button-${st}-shadow`]=sketchOrder(aligned[k],true);
+      /* The same list for a shell with no border, whose rim is the list's own top layer
+         (prismata.css, "The rim as Sketch strokes it"): its inner layers start at the edge. */
+      out[`--pr-button-${st}-glass`]=sketchOrder(aligned[k],false);
       out[`--pr-button-${st}-offset`]=`${fmt(S.translateY||0)}px`;
       out[`--pr-button-${st}-light-opacity`]=String(S.lightOpacity==null?1:S.lightOpacity);
     });
     out['--pr-button-pressed-pad-squeeze']=`${K.pressed.padSqueeze}px`;
     /* Hover's convex shell, and the bulge across the pad (the face), whose edges are inner layers. */
-    const stopCss=(st,at)=>`${rgbaOf(inkOf(st),forMode(st.alpha))} ${fmt(at*100)}%`;
     const convex=forMode(K.hover.convex);
-    out['--pr-button-hover-convex']=`linear-gradient(${K.hover.convex.angle}deg, ${stopCss(convex.from,0)}, ${stopCss(convex.to,1)})`;
+    const stopOf=(st,at)=>({c:inkOf(st),a:forMode(st.alpha),at});
+    out['--pr-button-hover-convex']=`linear-gradient(${K.hover.convex.angle}deg, ${straightStops([stopOf(convex.from,0),stopOf(convex.to,1)])})`;
     const face=K.hover.face[mode];
-    out['--pr-button-hover-face']=`linear-gradient(${K.hover.face.angle}deg, ${face.stops.map(st=>stopCss(st,st.at)).join(', ')})`;
-    out['--pr-button-hover-face-shadow']=boost(face.inner.map(l=>({inner:true,x:l.x,y:l.y,blur:l.blur,rgb:inkOf(l),alpha:l.alpha})),'face').map(layerCss).join(', ');
+    out['--pr-button-hover-face']=`linear-gradient(${K.hover.face.angle}deg, ${straightStops(face.stops.map(st=>stopOf(st,st.at)))})`;
+    out['--pr-button-hover-face-shadow']=sketchOrder(boost(face.inner.map(l=>({inner:true,x:l.x,y:l.y,blur:l.blur,rgb:inkOf(l),alpha:l.alpha})),'face'),false);
     /* R-44 2A, 3A and 4A. */
     out['--pr-quiet-dark-wash']=dark?rgbaOf(ruled.q10.lift.rgb,ruled.q10.lift.alpha):'transparent';
     out['--pr-button-danger-hover-rim']=dark?tokens['--pr-'+ruled.q14.rim]:'initial';
@@ -165,14 +191,15 @@
     const bone=ctl.skeleton.bone[mode];
     out['--pr-skeleton-bone']=bone.toward?`rgb(${inkOf(bone).join(', ')})`:tokens['--pr-'+bone.role];
     const glint=ctl.skeleton.glint[mode].stops;
-    out['--pr-skeleton-glint']=`linear-gradient(90deg, ${glint.map(([at,role,a])=>`${rgbaOf(roleRgb(role),a)} ${fmt(at*100)}%`).join(', ')})`;
+    out['--pr-skeleton-glint']=`linear-gradient(90deg, ${straightStops(glint.map(([at,role,a])=>({c:roleRgb(role),a,at})))})`;
     out['--pr-skeleton-glint-width']=fmt(ctl.skeleton.glint.width*100)+'%';
     /* The band as a fraction of the group's width, for the band's own size and travel (02-mechanisms s10). */
     out['--pr-skeleton-band']=String(ctl.skeleton.glint.width);
     /* The loading ring (R-6, R-12): the prismatic comet on an edge track, or on a tinted pad
        a comet of the label's ink on a track of it. */
     const P=K.loading.progress;
-    const comet=rgbOf=>`conic-gradient(${P.arc.map(([at,role,a])=>`${rgbaOf(rgbOf(role),a)} ${fmt(at*100)}%`).join(', ')})`;
+    /* the record's arc starts where Sketch's angular gradient does, at three o'clock; CSS starts at twelve */
+    const comet=rgbOf=>`conic-gradient(from 90deg, ${P.arc.map(([at,role,a])=>`${rgbaOf(rgbOf(role),a)} ${fmt(at*100)}%`).join(', ')})`;
     out['--pr-loading-ring-arc-ink']=comet(roleRgb);
     const track=roleColour(P.track.role);
     out['--pr-loading-ring-track-ink']=rgbaOf(track.rgb,track.alpha);
@@ -323,6 +350,11 @@
       '--pr-chart-link-opacity':String(data.component.chart.linkOpacity),
       '--pr-chart-gauge-sweep':data.component.chart.gaugeSweep+'deg',
       '--pr-progress-ring-stroke':data.component.progress.ringStroke+'px',
+      /* R-65: a glyph is drawn this many times its box (the sprite's paths carry it); R-66 gives it room */
+      '--pr-icon-scale':String(data.component.icon.scale),
+      /* R-66: a symbol well grows by icon.well around its 1.5x glyph; R-67: a field holding the magnifier or calendar takes icon.field */
+      '--pr-symbol-well-size':(32+data.component.icon.well)+'px',
+      '--pr-icon-field':data.component.icon.field+'px',
       '--pr-content-muted':p.muted,
       '--pr-content-own-text':p.onPrimarySoft,
       '--pr-stone-feather':s.reduced?'0px':data.material.stoneFeather+'px',
@@ -339,6 +371,9 @@
       '--pr-scrollbar-thumb-min':data.component.scrollbar.thumbMinLength+'px',
       '--pr-scrollbar-inset':data.component.scrollbar.inset+'px',
       '--pr-scroll-fade':data.component.scrollArea.fadeDepth+'px',
+      /* The scroll area's own scrollbar, the one the baseline draws: 6pt across, 8pt in
+         from the viewport's side and from both ends. */
+      '--pr-scroll-area-inset':data.component.scrollArea.inset+'px',
       /* An overlay's pointer, and the widths past which an anchored surface stops
          being anchored to anything. */
       '--pr-overlay-arrow-size':data.component.overlayArrow.size+'px',
@@ -440,6 +475,10 @@
       '--pr-scrollbar-frost-thumb':s.reduced?p.text:rgba(p.text,0.55),
       '--pr-scrollbar-resin-thumb':s.reduced?p.primary:rgba(p.primary,0.80),
       '--pr-scrollbar-track':s.reduced?p.surfaceAlt:rgba(p.outline,0.12),
+      /* A scroll area has no material, so its scrollbar is neither Frost's nor Resin's: the
+         baseline draws it in the palette's muted ink, the thumb at 60% on a track at 16%. */
+      '--pr-scroll-area-thumb':s.reduced?p.muted:rgba(p.muted,0.60),
+      '--pr-scroll-area-track':s.reduced?p.surfaceAlt:rgba(p.muted,0.16),
       '--pr-overlay-dim':rgba(data.material.mirageColor,data.material.mirageOpacity),
       '--pr-mirage-fill':rgba(data.material.mirageColor,data.material.mirageOpacity),
       '--pr-label-fill':s.reduced?p.surface:rgba(p.surface,dark?data.material.labelVeilDark:data.material.labelVeil),

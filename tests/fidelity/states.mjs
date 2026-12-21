@@ -130,7 +130,7 @@ function checkButtons(where, { m }, P) {
   const cy = (k) => k.rect.y + k.rect.h / 2;
   const svgKids = E['l-svg'].kids;
   if (!svgKids.every((k) => near(cy(k), cy(svgKids[0]), 1.5))) fail(where, `l-svg's ring, glyph and label are not on one row: ${svgKids.map((k) => cy(k).toFixed(1)).join(', ')}`);
-  /* The slot: 25px before the label when held, none at rest, none on an icon-only control. */
+  /* The slot: 32px before the label when held, none at rest, none on an icon-only control. */
   const slot = (id) => E[id].kids[1].rect.x - E[id].kids[0].rect.x;
   if (!near(E['l-busy'].kids[1].rect.x - E['l-busy'].rect.x - (E['l-rest'].kids[1].rect.x - E['l-rest'].rect.x), parseFloat(m.tok['--pr-loading-ring-slot']))) fail(where, `held slot does not open by ${m.tok['--pr-loading-ring-slot']}`);
   void slot;
