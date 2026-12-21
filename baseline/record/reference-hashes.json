@@ -1,5 +1,9 @@
 {
  "about": "Conformance reference pictures (Stage 8, P-54 A), exported by baseline/tools/export-reference.mjs from the committed documents and checked by baseline/tools/verify-hashes.mjs.",
+ "documents": {
+  "01 Foundations": "977d33af35952ce6d1a6c2ee438f2eec04904e76b5f8e866169089aa1afec4a3",
+  "03 Motion": "5bc27cb19ecf0439c8df511e41b6467e490e9508139a8ea0dff15e39670069c9"
+ },
  "pictures": {
   "bar-still-frame-prism-dark.png": {
    "board": "Bar still frame / Prism / Dark",
