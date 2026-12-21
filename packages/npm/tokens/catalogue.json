@@ -3861,7 +3861,7 @@
         {
           "id": "calendar",
           "name": "Calendar",
-          "anatomy": "A Frost panel holding a month; a Resin shell holding its light and a glyph; a Resin shell holding its light and a glyph; and a raised Haze grid with seven weekdays, a chosen when selected or in range, the selected tint when selected or in range, a today ring when today and undefined days.",
+          "anatomy": "A Frost panel holding a month; a Resin shell holding its light and a glyph; a Resin shell holding its light and a glyph; and a raised Haze grid with seven weekdays, a chosen when selected or in range, the selected tint when selected or in range, a today ring when today and 14 days.",
           "states": [
             "at-rest",
             "selected",
@@ -5399,14 +5399,14 @@
         {
           "id": "visually-hidden",
           "name": "Visually hidden",
-          "anatomy": "Content available to assistive technology and hidden from sight.",
+          "anatomy": "A control button. When hidden, a hidden box and a spoken name. When focusable, a Frost panel holding a shown label.",
           "states": [
             "hidden",
             "focusable"
           ],
           "material": "None",
           "surface": [
-            "none"
+            "frost"
           ],
           "geometry": "None",
           "semantics": "Must not use display:none. Focusable variants become visible when focused, as the skip link does.",
@@ -5416,19 +5416,21 @@
             "mantine:VisuallyHidden",
             "mui:visuallyHidden",
             "antd:—"
-          ]
+          ],
+          "summary": "Content available to assistive technology and hidden from sight."
         },
         {
           "id": "skip-link",
           "name": "Skip link",
-          "anatomy": "A visually hidden link that appears on focus and jumps to the main region.",
+          "anatomy": "The viewport, with no material of its own. When focused, a Resin panel holding a skip link label.",
           "states": [
             "hidden",
             "focused"
           ],
           "material": "Surface fill when visible",
           "surface": [
-            "compact"
+            "compact",
+            "resin"
           ],
           "geometry": "Pill; appears at the top-left inset",
           "semantics": "First focusable element in the document; its target must be focusable",
@@ -5436,12 +5438,13 @@
           "product": "The target region",
           "parity": [
             "—"
-          ]
+          ],
+          "summary": "A visually hidden link that appears on focus and jumps to the main region."
         },
         {
           "id": "focus-trap",
           "name": "Focus trap",
-          "anatomy": "A region that contains keyboard focus while active.",
+          "anatomy": "A trap boundary, an inside button and an inside button in the primary colour. When active, a held ground.",
           "states": [
             "inactive",
             "active"
@@ -5458,12 +5461,13 @@
             "mantine:FocusTrap",
             "mui:FocusTrap",
             "antd:—"
-          ]
+          ],
+          "summary": "A region that contains keyboard focus while active."
         },
         {
           "id": "transition",
           "name": "Transition",
-          "anatomy": "Entry and exit choreography bound to Prismata's timings and easings.",
+          "anatomy": "A resting place. When entering, entered or exiting, a Resin panel holding a subject label.",
           "states": [
             "entering",
             "entered",
@@ -5472,7 +5476,7 @@
           ],
           "material": "None",
           "surface": [
-            "none"
+            "resin"
           ],
           "geometry": "Travel from the motion scale: 5-30px ordinary, up to 50px expressive",
           "semantics": "Reduced motion removes spatial change and keeps state feedback; transitions are interruptible and never delay a semantic change",
@@ -5482,19 +5486,21 @@
             "mantine:Transition",
             "mui:Fade/Grow/Slide",
             "antd:—"
-          ]
+          ],
+          "summary": "Entry and exit choreography bound to Prismata's timings and easings."
         },
         {
           "id": "direction-provider",
           "name": "Direction provider",
-          "anatomy": "The scope declaring text direction for its subtree.",
+          "anatomy": "A Resin panel holding a Haze fill with a message.",
           "states": [
             "ltr",
             "rtl"
           ],
           "material": "None",
           "surface": [
-            "none"
+            "resin",
+            "haze"
           ],
           "geometry": "Mirrors directional geometry: bubble corners, range tracks, drawer edges, drop indicators",
           "semantics": "Sets a real dir attribute; logical properties do the rest",
@@ -5504,12 +5510,13 @@
             "mantine:DirectionProvider",
             "mui:—",
             "antd:ConfigProvider"
-          ]
+          ],
+          "summary": "The scope declaring text direction for its subtree."
         },
         {
           "id": "theme-provider",
           "name": "Theme provider",
-          "anatomy": "The scope supplying resolved Prismata tokens to its subtree.",
+          "anatomy": "When light or system, a light. When dark or system, a dark.",
           "states": [
             "light",
             "dark",
@@ -5517,7 +5524,7 @@
           ],
           "material": "Supplies every material's resolved values",
           "surface": [
-            "none"
+            "resin"
           ],
           "geometry": "Supplies the content radius and spacing scale",
           "semantics": "Sets color-scheme so native controls and scrollbars match; respects the system preference when set to system",
@@ -5527,12 +5534,13 @@
             "mantine:MantineProvider",
             "mui:ThemeProvider",
             "antd:ConfigProvider"
-          ]
+          ],
+          "summary": "The scope supplying resolved Prismata tokens to its subtree."
         },
         {
           "id": "reduced-effects",
           "name": "Reduced effects",
-          "anatomy": "The scope that replaces translucency and diffusion with solid equivalents.",
+          "anatomy": "When full, a Frost panel holding a raised Haze fill with a panel text. When reduced or forced colors, a panel holding a solid fill with a panel text.",
           "states": [
             "full",
             "reduced",
@@ -5540,7 +5548,8 @@
           ],
           "material": "Solid surfaces replacing every translucent fill; hierarchy preserved by tone and contour",
           "surface": [
-            "none"
+            "frost",
+            "haze"
           ],
           "geometry": "Unchanged. Shapes, silhouettes and spacing never change with effects.",
           "semantics": "Honours prefers-reduced-transparency and forced-colors, and an explicit product preference",
@@ -5549,12 +5558,13 @@
           "parity": [
             "—"
           ],
-          "note": "A compliant fallback never excuses an inaccessible default. Both presentations must pass."
+          "note": "A compliant fallback never excuses an inaccessible default. Both presentations must pass.",
+          "summary": "The scope that replaces translucency and diffusion with solid equivalents."
         },
         {
           "id": "resizable",
           "name": "Resizable region",
-          "anatomy": "A region whose size the person controls, with a visible grab handle.",
+          "anatomy": "A Resin panel holding a Haze first pane, a Haze second pane and a Resin shell holding a face when hover and a grip glyph.",
           "states": [
             "idle",
             "hover",
@@ -5565,7 +5575,9 @@
           ],
           "material": "Resin handle on the region's own surface",
           "surface": [
-            "resin"
+            "resin",
+            "haze",
+            "control"
           ],
           "geometry": "Handle meets 44px even when the visible grip is narrower",
           "semantics": "role=separator with aria-valuenow and arrow-key resizing. Pointer dragging is never the only route.",
@@ -5579,18 +5591,20 @@
             "mui:—",
             "antd:Splitter"
           ],
-          "note": "Layout settles after a measured size change; focus and hover states never animate."
+          "note": "Layout settles after a measured size change; focus and hover states never animate.",
+          "summary": "A region whose size the person controls, with a visible grab handle."
         },
         {
           "id": "watermark",
           "name": "Watermark",
-          "anatomy": "A repeating mark layered over content.",
+          "anatomy": "A Frost panel holding a raised Haze reading fill with a document title and a watermark.",
           "states": [
             "at-rest"
           ],
           "material": "None of its own; sits above the content material",
           "surface": [
-            "none"
+            "frost",
+            "haze"
           ],
           "geometry": "Never intercepts pointer events.",
           "semantics": "aria-hidden; it is decoration and must not be read.",
@@ -5598,12 +5612,13 @@
           "product": "The mark and its density",
           "parity": [
             "antd:Watermark"
-          ]
+          ],
+          "summary": "A repeating mark layered over content."
         },
         {
           "id": "qr-code",
           "name": "QR code",
-          "anatomy": "Renders a value as a scannable code.",
+          "anatomy": "A Frost panel holding a raised Haze reading fill with a quiet zone when at rest or expired, 143 modules when at rest or expired and a bone when loading.",
           "states": [
             "at-rest",
             "loading",
@@ -5619,19 +5634,20 @@
           "product": "The value and error correction level",
           "parity": [
             "antd:QRCode"
-          ]
+          ],
+          "summary": "Renders a value as a scannable code."
         },
         {
           "id": "click-away",
           "name": "Click away",
-          "anatomy": "Calls back when a pointer or focus leaves a subtree.",
+          "anatomy": "A trigger button. When listening, a Frost panel holding two rows and an outside.",
           "states": [
             "listening",
             "idle"
           ],
           "material": "None",
           "surface": [
-            "none"
+            "frost"
           ],
           "geometry": "None.",
           "semantics": "Never the only way to dismiss something; Escape always works too.",
@@ -5639,19 +5655,20 @@
           "product": "What dismissal does",
           "parity": [
             "mui:ClickAwayListener"
-          ]
+          ],
+          "summary": "Calls back when a pointer or focus leaves a subtree."
         },
         {
           "id": "animate-on-scroll",
           "name": "Animate on scroll",
-          "anatomy": "Plays an entry recipe when an element first enters the viewport.",
+          "anatomy": "A resting place and a Resin panel holding a subject label.",
           "states": [
             "pending",
             "played"
           ],
           "material": "Inherits",
           "surface": [
-            "none"
+            "resin"
           ],
           "geometry": "None.",
           "semantics": "Content is present and readable before the animation runs, never revealed by it.",
@@ -5659,19 +5676,20 @@
           "product": "Thresholds and which elements opt in",
           "parity": [
             "primereact:animateonscroll"
-          ]
+          ],
+          "summary": "Plays an entry recipe when an element first enters the viewport."
         },
         {
           "id": "no-ssr",
           "name": "No SSR",
-          "anatomy": "Defers rendering a subtree until the client.",
+          "anatomy": "When server, a reserved space. When client, a Resin panel holding a widget label.",
           "states": [
             "server",
             "client"
           ],
           "material": "None",
           "surface": [
-            "none"
+            "resin"
           ],
           "geometry": "Reserves the final size so nothing shifts on hydration.",
           "semantics": "Falls back to content, not to emptiness, wherever it can.",
@@ -5679,12 +5697,13 @@
           "product": "What is deferred and why",
           "parity": [
             "mui:NoSsr"
-          ]
+          ],
+          "summary": "Defers rendering a subtree until the client."
         },
         {
           "id": "global-styles",
           "name": "Global styles",
-          "anatomy": "Applies Prismata's reset and base typography to a document.",
+          "anatomy": "A document holding a Plastic panel and three properties.",
           "states": [
             "at-rest"
           ],
@@ -5699,12 +5718,13 @@
           "parity": [
             "mui:CssBaseline",
             "mantine:Global"
-          ]
+          ],
+          "summary": "Applies Prismata's reset and base typography to a document."
         },
         {
           "id": "terminal",
           "name": "Terminal",
-          "anatomy": "A shell emulator.",
+          "anatomy": "A panel holding three terminal lines.",
           "states": [
             "at-rest"
           ],
@@ -5720,18 +5740,19 @@
             "primereact:terminal"
           ],
           "status": "not-applicable",
-          "why": "A shell emulator is an application, not a design-system component."
+          "why": "A shell emulator is an application, not a design-system component.",
+          "summary": "A shell emulator."
         },
         {
           "id": "border-beam",
           "name": "Border beam",
-          "anatomy": "A travelling highlight around a border.",
+          "anatomy": "A Resin panel holding a beam and a card label.",
           "states": [
             "at-rest"
           ],
           "material": "n/a",
           "surface": [
-            "none"
+            "resin"
           ],
           "geometry": "n/a",
           "semantics": "n/a",
@@ -5741,12 +5762,13 @@
             "antd:border-beam"
           ],
           "status": "not-applicable",
-          "why": "Prismata specifies edge treatment as the Resin optical rim. A second, unrelated mechanism for a moving border would contradict the material spec, and the ambient tier that would have owned it is deferred."
+          "why": "Prismata specifies edge treatment as the Resin optical rim. A second, unrelated mechanism for a moving border would contradict the material spec, and the ambient tier that would have owned it is deferred.",
+          "summary": "A travelling highlight around a border."
         },
         {
           "id": "pressable",
           "name": "Pressable",
-          "anatomy": "Makes any element respond to press across pointer, keyboard and touch.",
+          "anatomy": "A Resin shell holding a tile label and a chevron right glyph.",
           "states": [
             "at-rest",
             "pressed",
@@ -5755,7 +5777,7 @@
           ],
           "material": "None of its own",
           "surface": [
-            "none"
+            "control"
           ],
           "geometry": "Enforces the 44px minimum target on whatever it wraps.",
           "semantics": "Gives its child button semantics unless told otherwise; never swallows keyboard activation.",
@@ -5763,12 +5785,13 @@
           "product": "What the press does",
           "parity": [
             "react-aria:Pressable"
-          ]
+          ],
+          "summary": "Makes any element respond to press across pointer, keyboard and touch."
         },
         {
           "id": "focusable",
           "name": "Focusable",
-          "anatomy": "Makes any element focusable with Prismata's focus ring.",
+          "anatomy": "A Resin shell holding a tile label and a chevron right glyph.",
           "states": [
             "at-rest",
             "focus-visible",
@@ -5776,7 +5799,7 @@
           ],
           "material": "None of its own",
           "surface": [
-            "none"
+            "control"
           ],
           "geometry": "Focus ring at the documented offset.",
           "semantics": "Adds a tab stop without inventing a role.",
@@ -5784,12 +5807,13 @@
           "product": "Why the element is focusable",
           "parity": [
             "react-aria:Focusable"
-          ]
+          ],
+          "summary": "Makes any element focusable with Prismata's focus ring."
         },
         {
           "id": "drag-handle",
           "name": "Drag handle",
-          "anatomy": "Click-and-drag reordering and transfer, by pointer and by keyboard.",
+          "anatomy": "A Resin panel holding two rows.",
           "states": [
             "at-rest",
             "dragging",
@@ -5798,7 +5822,9 @@
           ],
           "material": "No material of its own: the opaque surface with the float shadow while lifted, and a drop indicator in `--pr-haze-fill`",
           "surface": [
-            "drag-handle"
+            "drag-handle",
+            "resin",
+            "haze"
           ],
           "geometry": "Handle is a 44px target; the lifted item keeps its own radius.",
           "semantics": "Keyboard drag is required, not optional: Enter lifts, arrows move, Enter drops, Escape cancels. Every state is announced.",
@@ -5811,12 +5837,13 @@
           "parity": [
             "react-aria:useDragAndDrop",
             "mui-x-tree-view:TreeItemDragAndDropOverlay"
-          ]
+          ],
+          "summary": "Click-and-drag reordering and transfer, by pointer and by keyboard."
         },
         {
           "id": "drop-indicator",
           "name": "Drop indicator",
-          "anatomy": "Shows where a dragged item will land.",
+          "anatomy": "A Resin panel holding a Haze first row with a row label; a Haze second row with a row label; a drop line when shown or invalid target; and a drop end when shown or invalid target. Invalid target paints the drop line with the danger pair.",
           "states": [
             "hidden",
             "shown",
@@ -5824,7 +5851,8 @@
           ],
           "material": "A 2px line in `--pr-primary`, or `--pr-danger-ink` where the drop is refused: a control affordance, not a material",
           "surface": [
-            "none"
+            "resin",
+            "haze"
           ],
           "geometry": "Follows the gap between items rather than covering one.",
           "semantics": "Announced as the drag moves, so a keyboard drag is followable without sight.",
@@ -5832,12 +5860,13 @@
           "product": "Valid targets",
           "parity": [
             "react-aria:DropIndicator"
-          ]
+          ],
+          "summary": "Shows where a dragged item will land."
         },
         {
           "id": "virtualizer",
           "name": "Virtualizer",
-          "anatomy": "Renders only what is near the viewport, for lists, grids and tables.",
+          "anatomy": "The viewport, with no material of its own and three rows. When at rest or scrolling, a fourth row. When loading, a bone.",
           "states": [
             "at-rest",
             "scrolling",
@@ -5854,12 +5883,13 @@
           "parity": [
             "react-aria:Virtualizer",
             "primereact:virtualscroller"
-          ]
+          ],
+          "summary": "Renders only what is near the viewport, for lists, grids and tables."
         },
         {
           "id": "shared-element-transition",
           "name": "Shared element transition",
-          "anatomy": "Carries one element between two views so it reads as the same object.",
+          "anatomy": "A picture. When transitioning, a destination and a moving picture.",
           "states": [
             "idle",
             "transitioning"
@@ -5874,19 +5904,21 @@
           "product": "Which elements are shared",
           "parity": [
             "react-aria:SharedElementTransition"
-          ]
+          ],
+          "summary": "Carries one element between two views so it reads as the same object."
         },
         {
           "id": "toolbar",
           "name": "Toolbar",
-          "anatomy": "A grouped set of controls with one tab stop.",
+          "anatomy": "A Resin shell holding its light and three tools.",
           "states": [
             "at-rest",
             "focus-visible"
           ],
           "material": "Resin plane or inherits",
           "surface": [
-            "dock"
+            "dock",
+            "control"
           ],
           "geometry": "Controls are pills; the group reaches 44px.",
           "semantics": "role=\"toolbar\": one tab stop, arrows move within, orientation declared.",
@@ -5898,12 +5930,13 @@
             "hig:Toolbars",
             "material3:Bottom app bar",
             "fluent:Toolbar"
-          ]
+          ],
+          "summary": "A grouped set of controls with one tab stop."
         },
         {
           "id": "router-provider",
           "name": "Router provider",
-          "anatomy": "Hands the library the host application's navigation function.",
+          "anatomy": "Nothing of its own is drawn.",
           "states": [
             "at-rest"
           ],
@@ -5917,12 +5950,13 @@
           "product": "Which router, and how it navigates",
           "parity": [
             "react-aria:RouterProvider"
-          ]
+          ],
+          "summary": "Hands the library the host application's navigation function."
         },
         {
           "id": "ssr-provider",
           "name": "SSR provider",
-          "anatomy": "Keeps generated ids stable across server and client.",
+          "anatomy": "Nothing of its own is drawn.",
           "states": [
             "at-rest"
           ],
@@ -5936,7 +5970,8 @@
           "product": "Where it is mounted",
           "parity": [
             "react-aria:SSRProvider"
-          ]
+          ],
+          "summary": "Keeps generated ids stable across server and client."
         }
       ]
     },
