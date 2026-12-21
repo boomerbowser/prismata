@@ -85,7 +85,7 @@ Use a 4px base rhythm with 8, 12, 16, 20, 24, 32 and 48px spacing. The default c
 
 An authored bubble uses 6 / R / R / R corners. A counterpart uses R / 6 / R / R; mirror the direction for RTL. Do not use asymmetric corners indiscriminately on controls.
 
-The playground moves its inspector below the canvas under 850px and stacks components under 600px. These breakpoints belong to the demonstration. Product layouts should adapt to content and input modality, preserving navigation and avoiding horizontal page scroll at 320 CSS pixels.
+The reference site's own layout breakpoints belong to that site. Product layouts should adapt to content and input modality, preserving navigation and avoiding horizontal page scroll at 320 CSS pixels.
 
 ## Icons and motion
 
