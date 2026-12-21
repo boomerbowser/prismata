@@ -34,8 +34,8 @@ Every component is made of one or more of these surfaces. Its Surface row names 
 | --- | --- | --- | --- | --- |
 | <a id="surface-plastic"></a>**Plastic foundation** `plastic` | Plastic | <code>.pr-plastic</code> | 6 | The root scene or window. One contextual, opaque foundation per view; never a component. |
 | <a id="surface-frost"></a>**Frost panel** `frost` | Frost | <code>.pr-frost</code> | 63 | Intermediate task frames and every transient surface that opens over content: side panels, drawers, sheets and app bars, and menus, popovers, tooltips and toasts (R15e). Reading content inside it sits on Haze. `.pr-frost.bar` is a transient overlay shaped as a row of controls, a pill with 4px padding: the selection toolbar over highlighted text. `.pane` takes the content radius, for a pane beside content: a navigation rail, a filter panel, a workspace pane. `.flat` drops the grain. `.docked` is a pane docked to the window's edges, with no rim, radius or shadow: an app bar, a sidebar. `.sheet` slides over content from an edge, with the `--pr-edge` rim, the content radius and the float shadow: a drawer. `.reading` holds a Haze reading fill on `::after`, inset by `--pr-frost-reading-inset` (default `--pr-haze-inset`): a toast, a popover. `.flat` composes with `.pane`, `.docked` and `.sheet` (2.7.0). |
-| <a id="surface-haze"></a>**Haze reading surface** `haze` | Haze | <code>.pr-haze</code> | 102 | Anything read: cards, rows, panels, wells, forms, messages, decisions. 80% fill, 1.95px feather on an isolated paint layer, crisp foreground. `.pr-well` is the same recipe recessed into a Frost or Resin frame. `.pr-haze.overlay` is the recessed overlay: a transient overlay opened inside a pane that is already lifted, drawn as a flat Haze fill with the `--pr-edge` rim and the content shadow, so it can be told from the pane it sits in. `.inset` is a reading card with no border box, its fill inset by `--pr-haze-inset` and no shadow under it: an alert, a result, a product card. `.flush` is the same card filled to its own edge: a thumbnail, a slide, a chart node. `.flat` is the fill on the element itself, with no feather and no layer: a list or accordion row. `.flat.sunken` falls back to the alternate surface instead of the surface: a placeholder. `.raised` gives raised elevation; `.dipped` sinks inward with inner layers only. |
-| <a id="surface-resin"></a>**Resin plane** `resin` | Resin | <code>.pr-resin</code> | 53 | One floating Resin plane with no reading fill of its own, pill-shaped unless it is a panel: a player's transport bar, a pinned element, a Resin handle over imagery or between regions. Its glass sits on `::before` beside its content so controls inside it keep their own glass (P-35 A), while a nested Resin plane still loses its backdrop filter. A plane whose controls are labels to be read holds a Haze fill as well, and is a dock. `.pr-resin.transport` is the media transport: the pill with 4px block and 12px inline padding around its 48px controls (58px tall with its rim), with tabular time readouts, wrapping to a second row in a player narrower than 420px. `.pr-media` is the stage it sits on (the content radius, the letterbox, `--pr-media-aspect` and `--pr-media-fit`), and `.pr-media-bar` is the region inset 12px, or the safe area in full screen, that holds the transport. `.flat` drops the sheen layers, for a plane that is a mark rather than a control: a step or timeline marker. `.divider` is the handle between resizable regions: the Resin fill and blur only, with no rim, shadow or sheen, falling back to the outline colour (2.7.0). |
+| <a id="surface-haze"></a>**Haze reading surface** `haze` | Haze | <code>.pr-haze</code> | 121 | Anything read: cards, rows, panels, wells, forms, messages, decisions. 80% fill, 1.95px feather on an isolated paint layer, crisp foreground. `.pr-well` is the same recipe recessed into a Frost or Resin frame. `.pr-haze.overlay` is the recessed overlay: a transient overlay opened inside a pane that is already lifted, drawn as a flat Haze fill with the `--pr-edge` rim and the content shadow, so it can be told from the pane it sits in. `.inset` is a reading card with no border box, its fill inset by `--pr-haze-inset` and no shadow under it: an alert, a result, a product card. `.flush` is the same card filled to its own edge: a thumbnail, a slide, a chart node. `.flat` is the fill on the element itself, with no feather and no layer: a list or accordion row. `.flat.sunken` falls back to the alternate surface instead of the surface: a placeholder. `.raised` gives raised elevation; `.dipped` sinks inward with inner layers only. |
+| <a id="surface-resin"></a>**Resin plane** `resin` | Resin | <code>.pr-resin</code> | 74 | One floating Resin plane with no reading fill of its own, pill-shaped unless it is a panel: a player's transport bar, a pinned element, a Resin handle over imagery or between regions. Its glass sits on `::before` beside its content so controls inside it keep their own glass (P-35 A), while a nested Resin plane still loses its backdrop filter. A plane whose controls are labels to be read holds a Haze fill as well, and is a dock. `.pr-resin.transport` is the media transport: the pill with 4px block and 12px inline padding around its 48px controls (58px tall with its rim), with tabular time readouts, wrapping to a second row in a player narrower than 420px. `.pr-media` is the stage it sits on (the content radius, the letterbox, `--pr-media-aspect` and `--pr-media-fit`), and `.pr-media-bar` is the region inset 12px, or the safe area in full screen, that holds the transport. `.flat` drops the sheen layers, for a plane that is a mark rather than a control: a step or timeline marker. `.divider` is the handle between resizable regions: the Resin fill and blur only, with no rim, shadow or sheen, falling back to the outline colour (2.7.0). |
 | <a id="surface-resin-panel"></a>**Resin panel** `resin-panel` | Resin | <code>.pr-resin.panel</code> | 1 | The Resin plane with the content radius instead of the pill, for a floating control plane that is a rectangle: a floating window, a media control bar wider than it is tall. Same fill, rim, blur and float shadow; only the geometry changes. |
 | <a id="surface-control"></a>**Resin control** `control` | Resin + Haze | <code>.pr-button</code> | 65 | An action: a Resin shell with the 8px-inset Haze reading pad and the optical sheen. Pill geometry with `.pr-button`, which coats a `button` or an `a`; `.pr-control` coats any element. `.primary` tints the pad, `.quiet` removes it, `.danger` adds the destructive boundary. Selected state is the primary pad plus label weight 800. |
 | <a id="surface-field"></a>**Field shell** `field` | Resin + Haze | <code>.pr-field-shell</code> | 29 | The Resin surround of a native text entry, with the Haze well the value is read on and the circular field-state badge. The native control keeps its functional boundary and semantics. `.pr-editor` is the editable surface inside a rich text field: the shared prose vocabulary (headings, lists, checklists, marks, insertions and deletions) with the primary caret and a 28% primary selection, distinct from the primary-soft highlight (D-34). `.pr-editor-toolbar` is its toolbar, above the text on a fine pointer and below it, clear of the touch keyboard, on a coarse one. `.block` is the shell as a block that fills its row, for a field laid out in a form (2.7.0). |
@@ -56,7 +56,7 @@ Every component is made of one or more of these surfaces. Its Surface row names 
 | <a id="surface-drag-handle"></a>**Drag handle** `drag-handle` | None | <code>.pr-drag-handle</code> | 1 | A bare control with a grip glyph and a lift while dragging. Keyboard drag is the product's; the handle only says it can be grabbed and when it has been. |
 | <a id="surface-choice"></a>**Selection control** `choice` | Resin | <code>input:is([type=checkbox],[type=radio])</code> | 5 | Native checkbox, radio, switch and range, styled by element: a Resin box, circle or track with a contained mark, and the marked glass thumb. Semantics stay native. `.pr-choice` is the same box on any element, for a library that keeps the input visually hidden and draws the box itself (2.8.0); `.radio` is the circle, and a switch's track is the box at the track's size with the pill radius. The mark and the selected colour are the component's. `.pr-choice.outline` is the outlined box: the `--pr-outline` boundary, the plain Resin fill and a single inset rim (2.8.0). In opaque mode and under reduced transparency the box, native or not, becomes the surface with no backdrop (2.8.0). |
 | <a id="surface-native"></a>**Native control furniture** `native` | None | <code>select option</code> | 0 | Parts of native controls the browser draws and Prismata tints: select options, the file button. Platform-owned popups keep platform drawing. |
-| <a id="surface-none"></a>**No surface of its own** `none` | None | None | 87 | Layout, typography, behaviour and drawing components that inherit whatever they sit on. A chart's marks, a divider, a provider. |
+| <a id="surface-none"></a>**No surface of its own** `none` | None | None | 69 | Layout, typography, behaviour and drawing components that inherit whatever they sit on. A chart's marks, a divider, a provider. |
 
 ## Layout and structure
 
@@ -3197,12 +3197,12 @@ Data visualisation on one shared surface. Prismata named no charting component b
 
 ### Chart surface
 
-The shared frame every chart draws into: plot area, axes, grid, legend and tooltip slots.
+The shared frame every chart draws into: plot area, axes, grid, legend and tooltip slots. A Resin panel holding a chart title and a Haze plot with four ticks when at rest or focus visible, five x labels when at rest or focus visible, three bones when loading, an empty title when empty and an empty body when empty.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, loading, empty, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Haze plot fill on the surrounding material</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a> → <a href="#surface-resin">Resin plane</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Plot area keeps the content radius; the legend is a list of pills.</td></tr>
 <tr><th scope="row">Semantics</th><td>Each chart has an accessible name and a table equivalent of its data.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Materials, grid and axis colour, focus order, empty and loading surfaces</td></tr>
@@ -3212,12 +3212,12 @@ The shared frame every chart draws into: plot area, axes, grid, legend and toolt
 
 ### Bar chart
 
-Categorical values as bars, grouped or stacked.
+Categorical values as bars, grouped or stacked. A Resin panel holding a chart title and a Haze plot with four ticks, five bars and five x labels when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, empty</td></tr>
 <tr><th scope="row">Material</th><td>Inherits the chart surface</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Bars keep a small radius on the value end only.</td></tr>
 <tr><th scope="row">Semantics</th><td>Every series is named; values are reachable as text.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Bar geometry, series colour from the palette, enter motion</td></tr>
@@ -3228,12 +3228,12 @@ Categorical values as bars, grouped or stacked.
 
 ### Line chart
 
-Continuous values as lines, with optional points.
+Continuous values as lines, with optional points. A Resin panel holding a chart title and a Haze plot with four ticks, a line, five points, a crosshair when hover and five x labels when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, empty</td></tr>
 <tr><th scope="row">Material</th><td>Inherits the chart surface</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Line weight follows the stroke scale; points reach 44px of hit area.</td></tr>
 <tr><th scope="row">Semantics</th><td>Series are distinguishable without colour alone.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Stroke scale, point geometry, enter motion (mark-in)</td></tr>
@@ -3244,12 +3244,12 @@ Continuous values as lines, with optional points.
 
 ### Area chart
 
-A line chart with the region beneath it filled.
+A line chart with the region beneath it filled. A Resin panel holding a chart title and a Haze plot with four ticks, an area, a line, five points, a crosshair when hover and five x labels when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, empty</td></tr>
 <tr><th scope="row">Material</th><td>The series colour at `--pr-chart-fill-opacity` beneath the line</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Fill never obscures gridlines beneath it.</td></tr>
 <tr><th scope="row">Semantics</th><td>As the line chart.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Fill material and opacity so overlaps stay readable</td></tr>
@@ -3259,12 +3259,12 @@ A line chart with the region beneath it filled.
 
 ### Pie chart
 
-Parts of a whole as segments.
+Parts of a whole as segments. A Resin panel holding a chart title and a Haze plot with a pie and four legends when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, empty</td></tr>
 <tr><th scope="row">Material</th><td>Inherits the chart surface</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Segments separated by a hairline in the surface colour.</td></tr>
 <tr><th scope="row">Semantics</th><td>Each segment is labelled with its value; the total is stated.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Segment colour ordering, separation, enter motion</td></tr>
@@ -3275,12 +3275,12 @@ Parts of a whole as segments.
 
 ### Donut chart
 
-A pie with a hole, often carrying a summary value.
+A pie with a hole, often carrying a summary value. A Resin panel holding a chart title and a Haze plot with a donut and four legends when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, empty</td></tr>
 <tr><th scope="row">Material</th><td>A centre fill in `--pr-haze-fill`</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Ring thickness is a declared proportion of the radius.</td></tr>
 <tr><th scope="row">Semantics</th><td>The centre value is text, not an image.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Ring geometry, centre material</td></tr>
@@ -3290,12 +3290,12 @@ A pie with a hole, often carrying a summary value.
 
 ### Scatter chart
 
-Points in two dimensions.
+Points in two dimensions. A Resin panel holding a chart title and a Haze plot with four ticks and 12 points when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, empty</td></tr>
 <tr><th scope="row">Material</th><td>Inherits the chart surface</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Point size is a scale, not an arbitrary radius.</td></tr>
 <tr><th scope="row">Semantics</th><td>Dense regions remain describable; a table equivalent is required.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Point geometry, overlap treatment</td></tr>
@@ -3305,12 +3305,12 @@ Points in two dimensions.
 
 ### Radar chart
 
-Several measures on radial axes.
+Several measures on radial axes. A Resin panel holding a chart title and a Haze plot with three grid rings, five spokes, a series and five points when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, empty</td></tr>
 <tr><th scope="row">Material</th><td>The series colour at `--pr-chart-fill-opacity` inside each series polygon</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Axis labels sit outside the outer ring.</td></tr>
 <tr><th scope="row">Semantics</th><td>Axes are labelled; series are named.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Fill opacity so overlapping series stay readable</td></tr>
@@ -3320,7 +3320,7 @@ Several measures on radial axes.
 
 ### Spark line
 
-A small trend line with no axes, sized to sit inside text or a cell.
+A small trend line with no axes, sized to sit inside text or a cell. A figure. When at rest, a spark line. When empty, a flat line.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, empty</td></tr>
@@ -3335,7 +3335,7 @@ A small trend line with no axes, sized to sit inside text or a cell.
 
 ### Gauge
 
-A single value against a range, drawn as an arc.
+A single value against a range, drawn as an arc. A dial holding a ring track, a value arc, a gauge value and two ranges.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>determinate, empty</td></tr>
@@ -3350,12 +3350,12 @@ A single value against a range, drawn as an arc.
 
 ### Heatmap
 
-A matrix of values shown as cell intensity.
+A matrix of values shown as cell intensity. A Resin panel holding a chart title and a Haze plot with five rows when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, empty</td></tr>
 <tr><th scope="row">Material</th><td>Inherits the chart surface</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Cells are square with a hairline gap.</td></tr>
 <tr><th scope="row">Semantics</th><td>Intensity is paired with a value; colour alone never carries meaning.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Scale construction, contrast floor at every step</td></tr>
@@ -3365,12 +3365,12 @@ A matrix of values shown as cell intensity.
 
 ### Funnel chart
 
-Sequential stages narrowing toward an outcome.
+Sequential stages narrowing toward an outcome. A Resin panel holding a chart title and a Haze plot with four stages when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, empty</td></tr>
 <tr><th scope="row">Material</th><td>Inherits the chart surface</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Stages meet without gaps; labels sit outside when they do not fit.</td></tr>
 <tr><th scope="row">Semantics</th><td>Each stage states its absolute and relative value.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Stage geometry, label placement</td></tr>
@@ -3380,12 +3380,12 @@ Sequential stages narrowing toward an outcome.
 
 ### Chart legend
 
-Names the series in a chart and toggles them.
+Names the series in a chart and toggles them. A Resin panel holding three entries.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, toggled-off, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Haze entry fills</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a> → <a href="#surface-resin">Resin plane</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Entries are pills and reach 44px.</td></tr>
 <tr><th scope="row">Semantics</th><td>Toggles are buttons with a pressed state; hidden series are announced.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Entry material, pressed state, selection by weight</td></tr>
@@ -3396,12 +3396,12 @@ Names the series in a chart and toggles them.
 
 ### Chart tooltip
 
-Values at a position, following the pointer or the focused item.
+Values at a position, following the pointer or the focused item. A Resin panel holding a chart title and a Haze plot with a line, a point when shown and a Frost panel holding a tooltip title, a mark and a tooltip value when shown.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>hidden, shown</td></tr>
 <tr><th scope="row">Material</th><td>Frost panel</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Panel radius; never covers the point it describes.</td></tr>
 <tr><th scope="row">Semantics</th><td>Mirrors the tooltip contract: reachable by keyboard, dismissible with Escape.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, follow motion, placement</td></tr>
@@ -3412,12 +3412,12 @@ Values at a position, following the pointer or the focused item.
 
 ### Calendar heatmap
 
-Daily values across weeks and months.
+Daily values across weeks and months. A Resin panel holding a chart title and a Haze plot with 31 cells, an active cell, 38 cells and two month labels when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, empty</td></tr>
 <tr><th scope="row">Material</th><td>Inherits the chart surface</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Square cells with a hairline gap; week and month labels outside.</td></tr>
 <tr><th scope="row">Semantics</th><td>Every cell states its date and value; intensity is paired with a number.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Scale construction and the contrast floor at every step</td></tr>
@@ -3427,12 +3427,12 @@ Daily values across weeks and months.
 
 ### Treemap
 
-Nested proportions as nested rectangles.
+Nested proportions as nested rectangles. A Resin panel holding a chart title and a Haze plot with four tiles when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, empty</td></tr>
 <tr><th scope="row">Material</th><td>Inherits the chart surface</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Hairline separation; labels drop out rather than overflow.</td></tr>
 <tr><th scope="row">Semantics</th><td>Navigable as a tree, with each node stating its share.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Nesting depth rendering, label policy</td></tr>
@@ -3442,12 +3442,12 @@ Nested proportions as nested rectangles.
 
 ### Sankey
 
-Flow between stages, with width as volume.
+Flow between stages, with width as volume. A Resin panel holding a chart title and a Haze plot with four links and four nodes when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, empty</td></tr>
 <tr><th scope="row">Material</th><td>Inherits the chart surface</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Link opacity keeps crossings readable.</td></tr>
 <tr><th scope="row">Semantics</th><td>Each link states its endpoints and volume as text.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Link material and opacity so overlaps stay legible</td></tr>
@@ -3457,12 +3457,12 @@ Flow between stages, with width as volume.
 
 ### Candlestick chart
 
-Open, high, low and close per period.
+Open, high, low and close per period. A Resin panel holding a chart title and a Haze plot with four ticks and six candles when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, empty</td></tr>
 <tr><th scope="row">Material</th><td>Inherits the chart surface</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Wick and body share one x centre; body has no radius.</td></tr>
 <tr><th scope="row">Semantics</th><td>Each period is reachable and states all four values.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Rise and fall colour from the status tokens, never red and green alone</td></tr>
@@ -3472,12 +3472,12 @@ Open, high, low and close per period.
 
 ### Waterfall chart
 
-Cumulative effect of sequential changes.
+Cumulative effect of sequential changes. A Resin panel holding a chart title and a Haze plot with five steps when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, empty</td></tr>
 <tr><th scope="row">Material</th><td>Inherits the chart surface</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Connectors align with bar edges.</td></tr>
 <tr><th scope="row">Semantics</th><td>Each step states its delta and the running total.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Increase, decrease and total colour from the status tokens</td></tr>
@@ -3487,7 +3487,7 @@ Cumulative effect of sequential changes.
 
 ### Bullet chart
 
-A measure against a target and qualitative ranges.
+A measure against a target and qualitative ranges. A measure, a target label, three range bands and a target. When at rest or focus visible, a measure bar.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, focus-visible, empty</td></tr>
@@ -3502,12 +3502,12 @@ A measure against a target and qualitative ranges.
 
 ### Box plot
 
-Distribution summary: quartiles, median and outliers.
+Distribution summary: quartiles, median and outliers. A Resin panel holding a chart title and a Haze plot with four ticks, three boxes and an outlier when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, empty</td></tr>
 <tr><th scope="row">Material</th><td>Inherits the chart surface</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Whisker caps align with the box width.</td></tr>
 <tr><th scope="row">Semantics</th><td>Each summary statistic is reachable as text; outliers are counted, not only drawn.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Box and whisker geometry</td></tr>
@@ -3517,12 +3517,12 @@ Distribution summary: quartiles, median and outliers.
 
 ### Histogram
 
-Frequency across bins.
+Frequency across bins. A Resin panel holding a chart title and a Haze plot with four ticks and eight bins when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, empty</td></tr>
 <tr><th scope="row">Material</th><td>Inherits the chart surface</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Bins meet without gaps; the value end keeps a small radius.</td></tr>
 <tr><th scope="row">Semantics</th><td>Bin bounds and counts are text.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Bin geometry, series colour</td></tr>
@@ -3532,12 +3532,12 @@ Frequency across bins.
 
 ### Geographic map
 
-Values by region on a projected map.
+Values by region on a projected map. A Resin panel holding a chart title and a Haze plot with eight regions, a scale and a scale ramp when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, empty</td></tr>
 <tr><th scope="row">Material</th><td>Inherits the chart surface</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Region borders are hairlines in the rim colour.</td></tr>
 <tr><th scope="row">Semantics</th><td>Regions are reachable by keyboard and state their name and value; a table equivalent is required.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Scale construction, border treatment, contrast floor</td></tr>
@@ -3547,12 +3547,12 @@ Values by region on a projected map.
 
 ### Network graph
 
-Nodes and the edges between them.
+Nodes and the edges between them. A Resin panel holding a chart title and a Haze plot with a data when at rest, hover or focus visible, an empty title when empty and an empty body when empty.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, empty</td></tr>
 <tr><th scope="row">Material</th><td>Node fills in `--pr-haze-fill`</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-none">No surface of its own</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Node size is a scale; edges are hairlines.</td></tr>
 <tr><th scope="row">Semantics</th><td>Nodes are reachable by keyboard; each states its degree and neighbours.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Node material, edge treatment, focus ring on a node</td></tr>

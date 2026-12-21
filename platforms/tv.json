@@ -64,6 +64,10 @@
     "status": {
       "semantics": "tvOS: UIAccessibility.post(.announcement) and a UIProgressView value; Android TV and Amazon: liveRegion and progressBarRangeInfo; Roku: roAudioGuide speaks the message",
       "status": "proposed"
+    },
+    "chart": {
+      "semantics": "A label summarising the data; points are focusable only when they act",
+      "status": "proposed"
     }
   }
 }

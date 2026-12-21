@@ -64,6 +64,10 @@
     "status": {
       "semantics": "NSAccessibility.post(.announcementRequested) when it arrives; NSAccessibility.Role.progressIndicator or .levelIndicator with its value",
       "status": "proposed"
+    },
+    "chart": {
+      "semantics": "An accessibility element with a label and an AXChartDescriptor",
+      "status": "proposed"
     }
   }
 }
