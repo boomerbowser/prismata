@@ -4,67 +4,301 @@
  "title": "Prismata's component model, one category",
  "description": "The shape of record/components/<category>.json (design: proposals/2026-12-16-component-model-design.md, approved by Meridian 16 December 2026). Closed lists are also in PrismataBaseline.sketchplugin/Contents/Sketch/model.js, which the builder and the checks share; core's tools/validate-components.cjs checks every reference against the record.",
  "type": "object",
- "required": ["category", "components"],
+ "required": [
+  "category",
+  "components"
+ ],
  "properties": {
-  "$about": { "type": "string" },
-  "category": { "type": "string" },
-  "components": { "type": "array", "items": { "$ref": "#/$defs/component" } }
+  "$about": {
+   "type": "string"
+  },
+  "category": {
+   "type": "string"
+  },
+  "components": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/component"
+   }
+  }
  },
  "additionalProperties": false,
  "$defs": {
   "component": {
    "type": "object",
-   "required": ["id", "role", "layout", "parts"],
+   "required": [
+    "id",
+    "role",
+    "layout",
+    "parts"
+   ],
    "properties": {
-    "id": { "type": "string" },
-    "role": { "$ref": "#/$defs/role" },
-    "layout": { "$ref": "#/$defs/layout" },
-    "uses": { "type": "array", "items": { "type": "string" } },
-    "parts": { "type": "array", "items": { "$ref": "#/$defs/part" } },
-    "states": { "type": "object", "additionalProperties": { "type": "object", "properties": { "parts": { "type": "object", "additionalProperties": { "$ref": "#/$defs/change" } } }, "additionalProperties": false } }
+    "id": {
+     "type": "string"
+    },
+    "role": {
+     "$ref": "#/$defs/role"
+    },
+    "layout": {
+     "$ref": "#/$defs/layout"
+    },
+    "uses": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "parts": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/part"
+     }
+    },
+    "states": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "parts": {
+        "type": "object",
+        "additionalProperties": {
+         "$ref": "#/$defs/change"
+        }
+       }
+      },
+      "additionalProperties": false
+     }
+    }
    },
    "additionalProperties": false
   },
   "part": {
    "type": "object",
-   "required": ["name"],
+   "required": [
+    "name"
+   ],
    "properties": {
-    "name": { "type": "string", "description": "As the drawing names its layer." },
-    "kind": { "enum": ["frame", "shell", "pad", "face", "sheen", "well", "track", "thumb", "mark", "label", "symbol", "divider", "segment", "slot", "region", "scrim"] },
-    "pattern": { "type": "string", "description": "An instance of a shared pattern (patterns.json); it has no kind of its own." },
-    "variant": { "type": "string" },
-    "with": { "type": "object", "description": "The pattern's optional parts this instance draws: true, or the states it draws them in.", "additionalProperties": { "oneOf": [ { "const": true }, { "type": "array", "items": { "type": "string" } } ] } },
-    "drawnAs": { "type": "string", "description": "The drawing's layer name, where it differs from the part's name." },
-    "surface": { "type": "string" },
-    "form": { "enum": ["raised", "dipped"] },
-    "level": { "enum": ["dipped", "flat", "content", "panel", "float"] },
-    "geometry": { "type": "object", "description": "Paths into record/seed.json only.", "additionalProperties": { "type": "string" } },
-    "layout": { "type": "object", "description": "Layout numbers, marked as layout: never a value that changes how Prismata looks.", "additionalProperties": { "type": "number" } },
-    "type": { "type": "string" },
-    "role": { "$ref": "#/$defs/role" },
-    "when": { "type": "array", "items": { "type": "string" } },
-    "optional": { "const": true },
-    "repeats": { "oneOf": [ { "type": "integer", "minimum": 1 }, { "type": "object", "required": ["data"], "properties": { "data": { "const": true }, "drawn": { "type": "integer" } } } ] },
-    "content": { "type": "string" },
-    "component": { "type": "string" },
-    "parts": { "type": "array", "items": { "$ref": "#/$defs/part" } }
+    "name": {
+     "type": "string",
+     "description": "As the drawing names its layer."
+    },
+    "kind": {
+     "enum": [
+      "frame",
+      "shell",
+      "pad",
+      "face",
+      "sheen",
+      "well",
+      "track",
+      "thumb",
+      "mark",
+      "label",
+      "symbol",
+      "divider",
+      "segment",
+      "slot",
+      "region",
+      "scrim"
+     ]
+    },
+    "pattern": {
+     "type": "string",
+     "description": "An instance of a shared pattern (patterns.json); it has no kind of its own."
+    },
+    "variant": {
+     "type": "string"
+    },
+    "with": {
+     "type": "object",
+     "description": "The pattern's optional parts this instance draws: true, or the states it draws them in.",
+     "additionalProperties": {
+      "oneOf": [
+       {
+        "const": true
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      ]
+     }
+    },
+    "drawnAs": {
+     "type": "string",
+     "description": "The drawing's layer name, where it differs from the part's name."
+    },
+    "surface": {
+     "type": "string"
+    },
+    "form": {
+     "enum": [
+      "raised",
+      "dipped"
+     ]
+    },
+    "level": {
+     "enum": [
+      "dipped",
+      "flat",
+      "content",
+      "panel",
+      "float"
+     ]
+    },
+    "geometry": {
+     "type": "object",
+     "description": "Paths into record/seed.json only.",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "layout": {
+     "type": "object",
+     "description": "Layout numbers, marked as layout: never a value that changes how Prismata looks.",
+     "additionalProperties": {
+      "type": "number"
+     }
+    },
+    "type": {
+     "type": "string"
+    },
+    "role": {
+     "$ref": "#/$defs/role"
+    },
+    "when": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "optional": {
+     "const": true
+    },
+    "repeats": {
+     "oneOf": [
+      {
+       "type": "integer",
+       "minimum": 1
+      },
+      {
+       "type": "object",
+       "required": [
+        "data"
+       ],
+       "properties": {
+        "data": {
+         "const": true
+        },
+        "drawn": {
+         "type": "integer"
+        }
+       }
+      }
+     ]
+    },
+    "content": {
+     "type": "string"
+    },
+    "component": {
+     "type": "string"
+    },
+    "parts": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/part"
+     }
+    },
+    "standIn": {
+     "type": "string",
+     "description": "Product content drawn as a stand-in (patterns.json standIns), for a slot."
+    }
    },
    "additionalProperties": false
   },
   "change": {
    "type": "object",
    "properties": {
-    "family": { "enum": ["rest", "convex", "dipped", "held", "quiet", "signal", "focus", "lift", "content", "raised"] },
-    "appears": { "const": true },
-    "hidden": { "const": true },
-    "tint": { "const": "selected" },
-    "signal": { "enum": ["success", "attention", "danger", "info"] },
-    "at": { "enum": ["start", "end"] },
-    "lift": { "const": true }
+    "family": {
+     "enum": [
+      "rest",
+      "convex",
+      "dipped",
+      "held",
+      "quiet",
+      "signal",
+      "focus",
+      "lift",
+      "content",
+      "raised"
+     ]
+    },
+    "appears": {
+     "const": true
+    },
+    "hidden": {
+     "const": true
+    },
+    "tint": {
+     "const": "selected"
+    },
+    "signal": {
+     "enum": [
+      "success",
+      "attention",
+      "danger",
+      "info"
+     ]
+    },
+    "at": {
+     "enum": [
+      "start",
+      "end"
+     ]
+    },
+    "lift": {
+     "const": true
+    }
    },
    "additionalProperties": false
   },
-  "role": { "enum": ["action", "toggle", "text-entry", "choice", "range", "navigation", "status", "container", "overlay", "media", "chart", "display"] },
-  "layout": { "type": "object", "required": ["direction"], "properties": { "direction": { "enum": ["row", "column", "stack", "layer"] }, "gap": { "type": "string" } }, "additionalProperties": false }
+  "role": {
+   "enum": [
+    "action",
+    "toggle",
+    "text-entry",
+    "choice",
+    "range",
+    "navigation",
+    "status",
+    "container",
+    "overlay",
+    "media",
+    "chart",
+    "display"
+   ]
+  },
+  "layout": {
+   "type": "object",
+   "required": [
+    "direction"
+   ],
+   "properties": {
+    "direction": {
+     "enum": [
+      "row",
+      "column",
+      "stack",
+      "layer"
+     ]
+    },
+    "gap": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  }
  }
 }

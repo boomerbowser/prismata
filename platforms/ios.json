@@ -28,6 +28,18 @@
     "container": {
       "semantics": "accessibilityContainerType .semanticGroup (SwiftUI .accessibilityElement(children: .contain))",
       "status": "proposed"
+    },
+    "overlay": {
+      "semantics": "A modal presentation (.sheet, .fullScreenCover) or a popover (.popover); UIAccessibility.post(.screenChanged) on open",
+      "status": "proposed"
+    },
+    "display": {
+      "semantics": "accessibilityHidden(true) where it only decorates",
+      "status": "proposed"
+    },
+    "navigation": {
+      "semantics": "UIAccessibilityTraits.link (SwiftUI Link)",
+      "status": "proposed"
     }
   }
 }

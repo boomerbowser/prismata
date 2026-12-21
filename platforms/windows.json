@@ -28,6 +28,18 @@
     "container": {
       "semantics": "UI Automation ControlType.Group",
       "status": "proposed"
+    },
+    "overlay": {
+      "semantics": "UI Automation ControlType.Window (modal) or a Flyout / Popup with ControlType.Menu or ToolTip",
+      "status": "proposed"
+    },
+    "display": {
+      "semantics": "Not a control or content element in UI Automation",
+      "status": "proposed"
+    },
+    "navigation": {
+      "semantics": "UI Automation ControlType.Hyperlink",
+      "status": "proposed"
     }
   }
 }

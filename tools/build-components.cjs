@@ -66,7 +66,7 @@ function build() {
   write(path.join(OUT, 'patterns.json'), pub);
   write(path.join(OUT, 'index.json'), index);
   // the catalogue's anatomy, for every modelled component, is the model's in words
-  const { anatomy } = require('./model-anatomy.cjs');
+  const { anatomy, surfaces } = require('./model-anatomy.cjs');
   for (const f of fs.readdirSync(CATALOGUE).filter((x) => x.endsWith('.json')).sort()) {
     const file = path.join(CATALOGUE, f), raw = fs.readFileSync(file, 'utf8'), cat = JSON.parse(raw);
     const mine = categories.find((c) => c.category === cat.id);
@@ -75,6 +75,8 @@ function build() {
     for (const c of cat.components) {
       const m = mine.components.find((x) => x.id === c.id); if (!m) continue;
       const a = anatomy(m, patterns.patterns);
+      // a surface the drawing uses and the catalogue does not name is added (the baseline outranks the older list)
+      for (const s of surfaces(m)) if (!(c.surface || []).includes(s)) { c.surface = (c.surface || []).filter((x) => x !== 'none').concat([s]); changed = true; }
       if (c.anatomy === a) continue;
       // the first time: the authored sentence says what the component is for, which the
       // model does not; it is kept as the summary, and the anatomy becomes the model's

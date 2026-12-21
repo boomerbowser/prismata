@@ -28,6 +28,18 @@
     "container": {
       "semantics": "AT-SPI ROLE_GROUPING (ROLE_PANEL where the toolkit has no grouping)",
       "status": "proposed"
+    },
+    "overlay": {
+      "semantics": "AT-SPI ROLE_DIALOG, ROLE_POPUP_MENU or ROLE_TOOL_TIP as the overlay is",
+      "status": "proposed"
+    },
+    "display": {
+      "semantics": "Not exposed (AT-SPI ROLE_REDUNDANT_OBJECT where the toolkit needs a role)",
+      "status": "proposed"
+    },
+    "navigation": {
+      "semantics": "AT-SPI ROLE_LINK",
+      "status": "proposed"
     }
   }
 }
