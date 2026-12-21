@@ -12,6 +12,13 @@ P-54 A was asked with the repository at 495 MB, so it also answers the storage c
 
 **How Task 2 is met.** `baseline/tools/check.mjs` already compares the documents' JSON with the record (swatches, material styles, text, palettes, states, spacing, motion, overlays and the rest). Task 2 therefore makes that check read the documents with Node and adds `--json-only` for a machine with no Sketch, in place of a second comparer. The two checks that read Sketch's exported pixels (R-53's dialog rim, R-52's atmosphere depth) stay on macOS. Core's tests live in `tests/`, so the extractor's test is `tests/extract-record.test.mjs`.
 
+**Tasks 3 and 4 (20 December 2026).** The reference set is 34 pictures at 2x, 22.2 MB:
+- the overlays and their accessible forms;
+- glass ("Scene / Material hierarchy") and nested glass ("Scene / Frost on Resin");
+- the docs hero chip, button loading, and the ring and bar still frames.
+
+The committed documents hold no board called "7-shape glass", so the two scenes above stand in for it. The two all-palettes button boards would add 30 MB at 2x, which goes past the size P-54 A was answered on, so they wait for Meridian. Linux CI runs every check that needs only Node, through `npm test`. GitHub's hosted Mac runners have no Sketch, so the checks that need it are a documented step on a Mac (`baseline/handoff/04-verification.md`), not a CI job.
+
 **Goal:** Deliver **Stage 8 (`M3`)**: make the Sketch baseline self-verifying without opening Sketch.app on Linux CI by implementing a pure-Node `.sketch` ZIP/JSON extractor (`baseline/tools/extract-record.mjs`) that reads all **10** Sketch documents in `baseline/Prismata Baseline/`, verifies `baseline/record/seed.json` and `baseline/record/values.json` against the drawn documents, commits cryptographic SHA-256 reference image hashes for Sketch conformance exports, and wires automated Sketch-to-record integrity checks into `.github/workflows/verify.yml` (with Sketch-only 2× dark rim PNG pixel export runs scoped cleanly to macOS runners where Sketch 2026.3.1 runs).
 
 **Architecture:** Sketch `.sketch` files are standard ZIP archives containing `document.json`, `meta.json`, `user.json`, and `pages/*.json`. Because `core` runs Node 22 with zero extra runtime dependencies required (or standard ZIP central-directory inflation via Node's built-in `node:zlib`), `baseline/tools/extract-record.mjs` reads every layer style, shared swatch, text style, color, shadow list, artboard geometry, and stamp directly out of the committed `.sketch` archives. CI compares extracted values against `record/seed.json` + `record/values.json` on every PR and verifies conformance reference screenshots against a committed `baseline/record/reference-hashes.json`.
