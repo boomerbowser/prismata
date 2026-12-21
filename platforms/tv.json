@@ -37,6 +37,10 @@
       "semantics": "Not focusable and hidden from the screen reader",
       "status": "proposed"
     },
+    "media": {
+      "semantics": "An image with an accessibility label; focusable only when it acts",
+      "status": "proposed"
+    },
     "navigation": {
       "semantics": "tvOS: UIAccessibilityTraits.link; Android TV and Amazon: a focusable link; Roku: a focusable node that navigates",
       "status": "proposed"

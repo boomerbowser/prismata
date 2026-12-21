@@ -37,6 +37,10 @@
       "semantics": "No semantics: clearAndSetSemantics { } where it only decorates",
       "status": "proposed"
     },
+    "media": {
+      "semantics": "An Image with a contentDescription; decorative pictures null",
+      "status": "proposed"
+    },
     "navigation": {
       "semantics": "A clickable with Role.Button and a link annotation (LinkAnnotation in text)",
       "status": "proposed"

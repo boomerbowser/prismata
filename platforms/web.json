@@ -49,6 +49,10 @@
       "semantics": "No role: presentational (aria-hidden where it only decorates)",
       "status": "proposed"
     },
+    "media": {
+      "semantics": "An <img> with alt text, or a <figure> with its <figcaption>; decorative pictures alt=\"\"",
+      "status": "proposed"
+    },
     "navigation": {
       "semantics": "A native <a href>",
       "status": "proposed"
