@@ -2,7 +2,15 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans or subagent-driven-development. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status: proposed 15 December 2026 (awaiting Meridian's approval & answers to P-53 to P-54).**
+**Status: started 20 December 2026.** Meridian asked to "make headway into Stage 8" and answered both open questions the same day:
+
+> P-53: "A: Node built-in (Recommended)"
+>
+> P-54: "A: Commit PNGs + hashes (Recommended)"
+
+P-54 A was asked with the repository at 495 MB, so it also answers the storage check of P-3 A for this set.
+
+**How Task 2 is met.** `baseline/tools/check.mjs` already compares the documents' JSON with the record (swatches, material styles, text, palettes, states, spacing, motion, overlays and the rest). Task 2 therefore makes that check read the documents with Node and adds `--json-only` for a machine with no Sketch, in place of a second comparer. The two checks that read Sketch's exported pixels (R-53's dialog rim, R-52's atmosphere depth) stay on macOS. Core's tests live in `tests/`, so the extractor's test is `tests/extract-record.test.mjs`.
 
 **Goal:** Deliver **Stage 8 (`M3`)**: make the Sketch baseline self-verifying without opening Sketch.app on Linux CI by implementing a pure-Node `.sketch` ZIP/JSON extractor (`baseline/tools/extract-record.mjs`) that reads all **10** Sketch documents in `baseline/Prismata Baseline/`, verifies `baseline/record/seed.json` and `baseline/record/values.json` against the drawn documents, commits cryptographic SHA-256 reference image hashes for Sketch conformance exports, and wires automated Sketch-to-record integrity checks into `.github/workflows/verify.yml` (with Sketch-only 2× dark rim PNG pixel export runs scoped cleanly to macOS runners where Sketch 2026.3.1 runs).
 

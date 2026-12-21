@@ -19,21 +19,31 @@ import { checkRingCentre } from './check-ring-centre.mjs';
 import { checkDialogRim } from './check-dialog-rim.mjs';
 import { checkAtmosphere } from './check-atmosphere.mjs';
 import { checkIcons } from './check-icons.mjs';
-import { resolveBaseline } from './baseline-file.mjs';
+import { resolveBaseline, FOLDER } from './baseline-file.mjs';
+import { mergedBaseline, readSketch } from './extract-record.mjs';
 import { checkStamps } from './build-stamp.mjs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import os from 'node:os';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
-const FILE = resolveBaseline(process.argv[2], process.env.TMPDIR); // the folder of documents (step 11), merged; or one .sketch
+// --json-only (Stage 8): read the documents and nothing else, for a machine with no Sketch (Linux
+// CI). The two checks that read pixels Sketch exports (R-53's dialog rim, R-52's atmosphere
+// depth) are left to a run with Sketch, and the output says so.
+const JSON_ONLY = process.argv.includes('--json-only');
+const TARGET = process.argv.slice(2).find((a) => !a.startsWith('--'));
 const seed = JSON.parse(fs.readFileSync(process.env.SEED || path.join(ROOT, 'record/seed.json'), 'utf8'));
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pr-check-'));
-execFileSync('unzip', ['-q', '-o', FILE, '-d', tmp]);
-const doc = JSON.parse(fs.readFileSync(path.join(tmp, 'document.json'), 'utf8'));
-const pages = fs.readdirSync(path.join(tmp, 'pages')).map((f) => JSON.parse(fs.readFileSync(path.join(tmp, 'pages', f), 'utf8')));
+// The documents are read with Node (extract-record.mjs, P-53 A): the folder merged in memory, or
+// one .sketch. Pages are taken in the order of their ids, the order the merged folder's pages
+// directory listed them in before.
+const { document: doc, pages } = (() => {
+  const t = path.resolve(TARGET || FOLDER);
+  if (fs.statSync(t).isDirectory()) { const m = mergedBaseline(t); return { document: m.document, pages: m.pages.sort((a, b) => (a.do_objectID < b.do_objectID ? -1 : 1)) }; }
+  const d = readSketch(t); return { document: d.document, pages: d.pages.sort((a, b) => (a.do_objectID < b.do_objectID ? -1 : 1)) };
+})();
+// Sketch exports what the pixel checks read from a file: the folder merged to one, or the file given.
+let merged = null;
+const FILE = () => (merged ??= resolveBaseline(TARGET, process.env.TMPDIR));
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 const fails = [], counts = { swatches: 0, styles: 0, text: 0, layers: 0 };
 const near = (a, b, e = 0.002) => Math.abs(a - b) <= e;
@@ -469,7 +479,6 @@ for (const [p, P] of Object.entries(seed.palettes)) for (const m of ['light', 'd
   for (const [k, v] of Object.entries(o)) if (v && typeof v === 'object') walk(v, o.name ? where + '/' + o.name : where);
 })(pages, '');
 
-fs.rmSync(tmp, { recursive: true, force: true });
 // Nesting (R-9): on the Frost on Resin boards no Stone or Haze sits directly in the Frost
 // pane's area; each chip is framed in Resin and the static label in Plastic, Stone inside.
 counts.nesting = 0;
@@ -590,9 +599,11 @@ console.log(`checked ${counts.nesting} framed elements on nested Frost`);
   console.log(`checked ${n} accessible overlay boards (R-60)`);
 }
 // R-53 (2A): the rim's 3:1 itself, read from the pixels at every 4pt along each dark dialog's edge
-{ const r = checkDialogRim(FILE, pages, seed, fails, process.env.TMPDIR); console.log(`checked ${r.dialogs} dark dialog rims over overlays at ${r.points} points along their edges, lowest ${r.lowest ? r.lowest.v.toFixed(2) + ':1' : 'none'} (R-26, R-53)`); }
+if (JSON_ONLY) console.log('dark dialog rims over overlays (R-26, R-53): read from Sketch\'s pixels, left to a run with Sketch');
+else { const r = checkDialogRim(FILE(), pages, seed, fails, process.env.TMPDIR); console.log(`checked ${r.dialogs} dark dialog rims over overlays at ${r.points} points along their edges, lowest ${r.lowest ? r.lowest.v.toFixed(2) + ':1' : 'none'} (R-26, R-53)`); }
 // colour atmosphere below 100 (R-52, R-54): the guide page draws the rule, and the rule holds
-{ const r = checkAtmosphere(pages, seed, fails, { file: FILE, tmp: process.env.TMPDIR });
+{ const r = checkAtmosphere(pages, seed, fails, { file: JSON_ONLY ? null : FILE(), tmp: process.env.TMPDIR });
+  if (JSON_ONLY) console.log('colour atmosphere depth (R-52): read from Sketch\'s pixels, left to a run with Sketch');
   console.log(`checked colour atmosphere: ${r.boards} boards, ${r.cells} cells below 100, ${r.colours} colours against the rule (${r.changed} changed), ${r.sky} dialogs over Sky; pressed depth kept at ${seed.colourAtmosphere.setting.min}, lowest ${r.depthLowest ? r.depthLowest.v.toFixed(2) : 'none'}; text over the faded ground, lowest ${r.textLowest ? r.textLowest.v.toFixed(2) + ':1' : 'none'} (R-54)`); }
 
 // The elevation guide (Meridian, 4 December): six levels, deepest to highest, each specimen
@@ -1276,7 +1287,7 @@ if (RETIRED) console.log(`retired (step 10): ${RETIRED_MOTION.join(', ')}, the M
 { const n = checkProposals(pages, seed, fails, RETIRED); console.log(`checked ${n.timing} motion timing rows (M-6, option C ruled by R-42), ${n.spacing} spacing tiles and pairs (SP-1, ruled R-41) and ${n.dark} dark proposal cells (DK-3, a proposal)`); }
 // every document of the folder comes from the current builder and record (tools/build-stamp.mjs);
 // read only when the check is on the folder itself, not on a copy or with another record
-if (!process.argv[2] && !process.env.SEED) { const n = checkStamps(fails); console.log(`checked ${n} documents were built by the current builder from the current record`); }
+if (!TARGET && !process.env.SEED) { const n = checkStamps(fails); console.log(`checked ${n} documents were built by the current builder from the current record`); }
 if (counts.chosen) console.log(`checked ${counts.chosen} palette values against the chosen design (R-33)`);
 console.log(`checked ${counts.swatches} swatches, ${counts.styles} material styles, ${counts.text} text styles, ${counts.scenes} Haze over Resin scenes, ${counts.buttons} button states, ${counts.transitions} loading transition frames, ${counts.extra} raised-Haze and overlay styles, ${counts.layers} layers against record (core ${seed.core})`);
 if (fails.length) { console.log(`${fails.length} mismatch(es):`); fails.slice(0, 40).forEach((f) => console.log('  - ' + f)); if (fails.length > 40) console.log(`  … ${fails.length - 40} more`); process.exit(1); }
