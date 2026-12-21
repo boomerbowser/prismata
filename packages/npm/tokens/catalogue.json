@@ -4940,7 +4940,7 @@
         {
           "id": "title",
           "name": "Title",
-          "anatomy": "A heading at one of six levels, with tightened tracking at display sizes.",
+          "anatomy": "A title.",
           "states": [
             "default"
           ],
@@ -4956,12 +4956,13 @@
             "mantine:Title",
             "mui:Typography",
             "antd:Typography.Title"
-          ]
+          ],
+          "summary": "A heading at one of six levels, with tightened tracking at display sizes."
         },
         {
           "id": "text",
           "name": "Text",
-          "anatomy": "Body copy with size, weight, colour role, decoration (underline, strikethrough) and truncation options.",
+          "anatomy": "A first line. When default, muted, clamped, underlined or struck through, a second line. When underlined, an underline. When struck through, a strike.",
           "states": [
             "default",
             "muted",
@@ -4982,12 +4983,13 @@
             "mantine:Text",
             "mui:Typography",
             "antd:Typography.Text"
-          ]
+          ],
+          "summary": "Body copy with size, weight, colour role, decoration (underline, strikethrough) and truncation options."
         },
         {
           "id": "blockquote",
           "name": "Blockquote",
-          "anatomy": "Quoted content with a leading rule and optional attribution.",
+          "anatomy": "A Frost panel holding a raised Haze reading fill with a leading rule, two quotes and a cite when attributed.",
           "states": [
             "default",
             "attributed"
@@ -5004,12 +5006,13 @@
             "mantine:Blockquote",
             "mui:—",
             "antd:—"
-          ]
+          ],
+          "summary": "Quoted content with a leading rule and optional attribution."
         },
         {
           "id": "mark",
           "name": "Mark",
-          "anatomy": "Inline highlighted text, typically a search match.",
+          "anatomy": "A mark fill, a leading text, a marked run and a trailing text.",
           "states": [
             "default"
           ],
@@ -5028,12 +5031,13 @@
             "mantine:Mark",
             "mui:—",
             "antd:—"
-          ]
+          ],
+          "summary": "Inline highlighted text, typically a search match."
         },
         {
           "id": "prose",
           "name": "Prose",
-          "anatomy": "Long-form content with consistent rhythm across headings, lists and checklists, quotations, tables, code and media, and the inline marks: links, emphasis, underline, strikethrough, insertions and deletions, highlights, inline code, keys, subscript and superscript.",
+          "anatomy": "A heading, two paragraphs and two items.",
           "states": [
             "default"
           ],
@@ -5049,18 +5053,20 @@
             "mui:—",
             "mantine:TypographyStylesProvider",
             "antd:Typography"
-          ]
+          ],
+          "summary": "Long-form content with consistent rhythm across headings, lists and checklists, quotations, tables, code and media, and the inline marks: links, emphasis, underline, strikethrough, insertions and deletions, highlights, inline code, keys, subscript and superscript."
         },
         {
           "id": "highlight",
           "name": "Highlight",
-          "anatomy": "Marks matching substrings inside a run of text.",
+          "anatomy": "A Resin panel holding a highlight, a leading text, a matched run and a trailing text.",
           "states": [
             "at-rest"
           ],
           "material": "Haze fill behind the matched run",
           "surface": [
-            "haze"
+            "haze",
+            "resin"
           ],
           "geometry": "Fill hugs the text; no radius change at line breaks.",
           "semantics": "Uses <mark>; the surrounding sentence remains readable as one string.",
@@ -5072,12 +5078,13 @@
           "parity": [
             "mantine:Highlight"
           ],
-          "partOf": "card"
+          "partOf": "card",
+          "summary": "Marks matching substrings inside a run of text."
         },
         {
           "id": "number-formatter",
           "name": "Number formatter",
-          "anatomy": "Renders a number under a locale and unit.",
+          "anatomy": "A figure.",
           "states": [
             "at-rest"
           ],
@@ -5091,12 +5098,13 @@
           "product": "Locale, unit, precision",
           "parity": [
             "mantine:NumberFormatter"
-          ]
+          ],
+          "summary": "Renders a number under a locale and unit."
         },
         {
           "id": "display",
           "name": "Display",
-          "anatomy": "The largest type step, for a single statement per view.",
+          "anatomy": "A statement.",
           "states": [
             "at-rest"
           ],
@@ -5111,12 +5119,13 @@
           "parity": [
             "mantine:Title",
             "mui:Typography"
-          ]
+          ],
+          "summary": "The largest type step, for a single statement per view."
         },
         {
           "id": "heading",
           "name": "Heading",
-          "anatomy": "Section headings, levels two to six.",
+          "anatomy": "A first-level heading, a second-level heading and a third-level heading.",
           "states": [
             "at-rest"
           ],
@@ -5131,12 +5140,13 @@
           "parity": [
             "mantine:Title",
             "antd:Typography.Title"
-          ]
+          ],
+          "summary": "Section headings, levels two to six."
         },
         {
           "id": "lead",
           "name": "Lead",
-          "anatomy": "The standfirst paragraph beneath a title.",
+          "anatomy": "Two leads.",
           "states": [
             "at-rest"
           ],
@@ -5150,12 +5160,13 @@
           "product": "The words",
           "parity": [
             "mantine:Text"
-          ]
+          ],
+          "summary": "The standfirst paragraph beneath a title."
         },
         {
           "id": "prose-list",
           "name": "Prose list",
-          "anatomy": "Ordered and unordered lists inside running text, with Prismata markers, and checklists whose markers are checkboxes.",
+          "anatomy": "Three items.",
           "states": [
             "at-rest",
             "checked",
@@ -5172,12 +5183,13 @@
           "parity": [
             "mantine:List",
             "antd:Typography"
-          ]
+          ],
+          "summary": "Ordered and unordered lists inside running text, with Prismata markers, and checklists whose markers are checkboxes."
         },
         {
           "id": "code-block",
           "name": "Code block",
-          "anatomy": "A multi-line code sample with optional highlighting.",
+          "anatomy": "A Resin panel holding a Haze fill with three code lines and a copy button. It uses the copy button. Copied paints the pad with the success pair.",
           "states": [
             "at-rest",
             "copied",
@@ -5185,7 +5197,9 @@
           ],
           "material": "Haze fill with a crisp monospace face",
           "surface": [
-            "compact"
+            "compact",
+            "resin",
+            "haze"
           ],
           "geometry": "Content radius; the copy control is a pill.",
           "semantics": "Focusable and scrollable by keyboard; the language is announced; the copy button says what it copied.",
@@ -5194,12 +5208,13 @@
           "parity": [
             "mantine:CodeHighlight",
             "primereact:editor"
-          ]
+          ],
+          "summary": "A multi-line code sample with optional highlighting."
         },
         {
           "id": "truncate",
           "name": "Truncate",
-          "anatomy": "Clamps text to a line count with an accessible full value.",
+          "anatomy": "Two lines and a toggle. When expanded, a third line.",
           "states": [
             "clamped",
             "expanded"
@@ -5215,12 +5230,13 @@
           "parity": [
             "mantine:Spoiler",
             "antd:Typography.Paragraph"
-          ]
+          ],
+          "summary": "Clamps text to a line count with an accessible full value."
         },
         {
           "id": "cite",
           "name": "Cite",
-          "anatomy": "An attribution attached to a quotation.",
+          "anatomy": "A quote and a cite.",
           "states": [
             "at-rest"
           ],
@@ -5234,12 +5250,13 @@
           "product": "The attribution",
           "parity": [
             "mantine:Blockquote"
-          ]
+          ],
+          "summary": "An attribution attached to a quotation."
         },
         {
           "id": "abbreviation",
           "name": "Abbreviation",
-          "anatomy": "An abbreviation with its expansion available.",
+          "anatomy": "A leading text, an abbreviation and a trailing text. When focus visible, an expansion.",
           "states": [
             "at-rest",
             "focus-visible"
@@ -5254,12 +5271,13 @@
           "product": "The expansion text",
           "parity": [
             "antd:Typography.Text"
-          ]
+          ],
+          "summary": "An abbreviation with its expansion available."
         },
         {
           "id": "text-balance",
           "name": "Balanced text",
-          "anatomy": "Headings wrapped so lines are even rather than ragged.",
+          "anatomy": "Two lines.",
           "states": [
             "at-rest"
           ],
@@ -5273,12 +5291,13 @@
           "product": "The words",
           "parity": [
             "mantine:Title"
-          ]
+          ],
+          "summary": "Headings wrapped so lines are even rather than ragged."
         },
         {
           "id": "gradient-text",
           "name": "Gradient text",
-          "anatomy": "Text filled with a palette gradient.",
+          "anatomy": "A glyph mask and a palette gradient.",
           "states": [
             "at-rest"
           ],
@@ -5292,7 +5311,8 @@
           "product": "Which text warrants it",
           "parity": [
             "mantine:Text"
-          ]
+          ],
+          "summary": "Text filled with a palette gradient."
         }
       ]
     },

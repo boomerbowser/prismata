@@ -34,8 +34,8 @@ Every component is made of one or more of these surfaces. Its Surface row names 
 | --- | --- | --- | --- | --- |
 | <a id="surface-plastic"></a>**Plastic foundation** `plastic` | Plastic | <code>.pr-plastic</code> | 6 | The root scene or window. One contextual, opaque foundation per view; never a component. |
 | <a id="surface-frost"></a>**Frost panel** `frost` | Frost | <code>.pr-frost</code> | 53 | Intermediate task frames and every transient surface that opens over content: side panels, drawers, sheets and app bars, and menus, popovers, tooltips and toasts (R15e). Reading content inside it sits on Haze. `.pr-frost.bar` is a transient overlay shaped as a row of controls, a pill with 4px padding: the selection toolbar over highlighted text. `.pane` takes the content radius, for a pane beside content: a navigation rail, a filter panel, a workspace pane. `.flat` drops the grain. `.docked` is a pane docked to the window's edges, with no rim, radius or shadow: an app bar, a sidebar. `.sheet` slides over content from an edge, with the `--pr-edge` rim, the content radius and the float shadow: a drawer. `.reading` holds a Haze reading fill on `::after`, inset by `--pr-frost-reading-inset` (default `--pr-haze-inset`): a toast, a popover. `.flat` composes with `.pane`, `.docked` and `.sheet` (2.7.0). |
-| <a id="surface-haze"></a>**Haze reading surface** `haze` | Haze | <code>.pr-haze</code> | 81 | Anything read: cards, rows, panels, wells, forms, messages, decisions. 80% fill, 1.95px feather on an isolated paint layer, crisp foreground. `.pr-well` is the same recipe recessed into a Frost or Resin frame. `.pr-haze.overlay` is the recessed overlay: a transient overlay opened inside a pane that is already lifted, drawn as a flat Haze fill with the `--pr-edge` rim and the content shadow, so it can be told from the pane it sits in. `.inset` is a reading card with no border box, its fill inset by `--pr-haze-inset` and no shadow under it: an alert, a result, a product card. `.flush` is the same card filled to its own edge: a thumbnail, a slide, a chart node. `.flat` is the fill on the element itself, with no feather and no layer: a list or accordion row. `.flat.sunken` falls back to the alternate surface instead of the surface: a placeholder. `.raised` gives raised elevation; `.dipped` sinks inward with inner layers only. |
-| <a id="surface-resin"></a>**Resin plane** `resin` | Resin | <code>.pr-resin</code> | 27 | One floating Resin plane with no reading fill of its own, pill-shaped unless it is a panel: a player's transport bar, a pinned element, a Resin handle over imagery or between regions. Its glass sits on `::before` beside its content so controls inside it keep their own glass (P-35 A), while a nested Resin plane still loses its backdrop filter. A plane whose controls are labels to be read holds a Haze fill as well, and is a dock. `.pr-resin.transport` is the media transport: the pill with 4px block and 12px inline padding around its 48px controls (58px tall with its rim), with tabular time readouts, wrapping to a second row in a player narrower than 420px. `.pr-media` is the stage it sits on (the content radius, the letterbox, `--pr-media-aspect` and `--pr-media-fit`), and `.pr-media-bar` is the region inset 12px, or the safe area in full screen, that holds the transport. `.flat` drops the sheen layers, for a plane that is a mark rather than a control: a step or timeline marker. `.divider` is the handle between resizable regions: the Resin fill and blur only, with no rim, shadow or sheen, falling back to the outline colour (2.7.0). |
+| <a id="surface-haze"></a>**Haze reading surface** `haze` | Haze | <code>.pr-haze</code> | 82 | Anything read: cards, rows, panels, wells, forms, messages, decisions. 80% fill, 1.95px feather on an isolated paint layer, crisp foreground. `.pr-well` is the same recipe recessed into a Frost or Resin frame. `.pr-haze.overlay` is the recessed overlay: a transient overlay opened inside a pane that is already lifted, drawn as a flat Haze fill with the `--pr-edge` rim and the content shadow, so it can be told from the pane it sits in. `.inset` is a reading card with no border box, its fill inset by `--pr-haze-inset` and no shadow under it: an alert, a result, a product card. `.flush` is the same card filled to its own edge: a thumbnail, a slide, a chart node. `.flat` is the fill on the element itself, with no feather and no layer: a list or accordion row. `.flat.sunken` falls back to the alternate surface instead of the surface: a placeholder. `.raised` gives raised elevation; `.dipped` sinks inward with inner layers only. |
+| <a id="surface-resin"></a>**Resin plane** `resin` | Resin | <code>.pr-resin</code> | 29 | One floating Resin plane with no reading fill of its own, pill-shaped unless it is a panel: a player's transport bar, a pinned element, a Resin handle over imagery or between regions. Its glass sits on `::before` beside its content so controls inside it keep their own glass (P-35 A), while a nested Resin plane still loses its backdrop filter. A plane whose controls are labels to be read holds a Haze fill as well, and is a dock. `.pr-resin.transport` is the media transport: the pill with 4px block and 12px inline padding around its 48px controls (58px tall with its rim), with tabular time readouts, wrapping to a second row in a player narrower than 420px. `.pr-media` is the stage it sits on (the content radius, the letterbox, `--pr-media-aspect` and `--pr-media-fit`), and `.pr-media-bar` is the region inset 12px, or the safe area in full screen, that holds the transport. `.flat` drops the sheen layers, for a plane that is a mark rather than a control: a step or timeline marker. `.divider` is the handle between resizable regions: the Resin fill and blur only, with no rim, shadow or sheen, falling back to the outline colour (2.7.0). |
 | <a id="surface-resin-panel"></a>**Resin panel** `resin-panel` | Resin | <code>.pr-resin.panel</code> | 1 | The Resin plane with the content radius instead of the pill, for a floating control plane that is a rectangle: a floating window, a media control bar wider than it is tall. Same fill, rim, blur and float shadow; only the geometry changes. |
 | <a id="surface-control"></a>**Resin control** `control` | Resin + Haze | <code>.pr-button</code> | 54 | An action: a Resin shell with the 8px-inset Haze reading pad and the optical sheen. Pill geometry with `.pr-button`, which coats a `button` or an `a`; `.pr-control` coats any element. `.primary` tints the pad, `.quiet` removes it, `.danger` adds the destructive boundary. Selected state is the primary pad plus label weight 800. |
 | <a id="surface-field"></a>**Field shell** `field` | Resin + Haze | <code>.pr-field-shell</code> | 28 | The Resin surround of a native text entry, with the Haze well the value is read on and the circular field-state badge. The native control keeps its functional boundary and semantics. `.pr-editor` is the editable surface inside a rich text field: the shared prose vocabulary (headings, lists, checklists, marks, insertions and deletions) with the primary caret and a 28% primary selection, distinct from the primary-soft highlight (D-34). `.pr-editor-toolbar` is its toolbar, above the text on a fine pointer and below it, clear of the touch keyboard, on a coarse one. `.block` is the shell as a block that fills its row, for a field laid out in a form (2.7.0). |
@@ -2551,7 +2551,7 @@ Reading. Reading text stays 16px/24px on every platform, and text scaling always
 
 ### Title
 
-A heading at one of six levels, with tightened tracking at display sizes.
+A heading at one of six levels, with tightened tracking at display sizes. A title.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default</td></tr>
@@ -2566,7 +2566,7 @@ A heading at one of six levels, with tightened tracking at display sizes.
 
 ### Text
 
-Body copy with size, weight, colour role, decoration (underline, strikethrough) and truncation options.
+Body copy with size, weight, colour role, decoration (underline, strikethrough) and truncation options. A first line. When default, muted, clamped, underlined or struck through, a second line. When underlined, an underline. When struck through, a strike.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, muted, truncated, clamped, underlined, struck-through</td></tr>
@@ -2581,7 +2581,7 @@ Body copy with size, weight, colour role, decoration (underline, strikethrough) 
 
 ### Blockquote
 
-Quoted content with a leading rule and optional attribution.
+Quoted content with a leading rule and optional attribution. A Frost panel holding a raised Haze reading fill with a leading rule, two quotes and a cite when attributed.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, attributed</td></tr>
@@ -2596,7 +2596,7 @@ Quoted content with a leading rule and optional attribution.
 
 ### Mark
 
-Inline highlighted text, typically a search match.
+Inline highlighted text, typically a search match. A mark fill, a leading text, a marked run and a trailing text.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default</td></tr>
@@ -2612,7 +2612,7 @@ Inline highlighted text, typically a search match.
 
 ### Prose
 
-Long-form content with consistent rhythm across headings, lists and checklists, quotations, tables, code and media, and the inline marks: links, emphasis, underline, strikethrough, insertions and deletions, highlights, inline code, keys, subscript and superscript.
+Long-form content with consistent rhythm across headings, lists and checklists, quotations, tables, code and media, and the inline marks: links, emphasis, underline, strikethrough, insertions and deletions, highlights, inline code, keys, subscript and superscript. A heading, two paragraphs and two items.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default</td></tr>
@@ -2627,12 +2627,12 @@ Long-form content with consistent rhythm across headings, lists and checklists, 
 
 ### Highlight
 
-Marks matching substrings inside a run of text.
+Marks matching substrings inside a run of text. A Resin panel holding a highlight, a leading text, a matched run and a trailing text.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest</td></tr>
 <tr><th scope="row">Material</th><td>Haze fill behind the matched run</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-haze">Haze reading surface</a> → <a href="#surface-resin">Resin plane</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Fill hugs the text; no radius change at line breaks.</td></tr>
 <tr><th scope="row">Semantics</th><td>Uses &lt;mark&gt;; the surrounding sentence remains readable as one string.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Fill material, contrast against the surface</td></tr>
@@ -2643,7 +2643,7 @@ Marks matching substrings inside a run of text.
 
 ### Number formatter
 
-Renders a number under a locale and unit.
+Renders a number under a locale and unit. A figure.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest</td></tr>
@@ -2658,7 +2658,7 @@ Renders a number under a locale and unit.
 
 ### Display
 
-The largest type step, for a single statement per view.
+The largest type step, for a single statement per view. A statement.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest</td></tr>
@@ -2673,7 +2673,7 @@ The largest type step, for a single statement per view.
 
 ### Heading
 
-Section headings, levels two to six.
+Section headings, levels two to six. A first-level heading, a second-level heading and a third-level heading.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest</td></tr>
@@ -2688,7 +2688,7 @@ Section headings, levels two to six.
 
 ### Lead
 
-The standfirst paragraph beneath a title.
+The standfirst paragraph beneath a title. Two leads.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest</td></tr>
@@ -2703,7 +2703,7 @@ The standfirst paragraph beneath a title.
 
 ### Prose list
 
-Ordered and unordered lists inside running text, with Prismata markers, and checklists whose markers are checkboxes.
+Ordered and unordered lists inside running text, with Prismata markers, and checklists whose markers are checkboxes. Three items.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, checked, unchecked</td></tr>
@@ -2718,12 +2718,12 @@ Ordered and unordered lists inside running text, with Prismata markers, and chec
 
 ### Code block
 
-A multi-line code sample with optional highlighting.
+A multi-line code sample with optional highlighting. A Resin panel holding a Haze fill with three code lines and a copy button. It uses the copy button. Copied paints the pad with the success pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, copied, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Haze fill with a crisp monospace face</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-compact">Compact display</a> → <a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Content radius; the copy control is a pill.</td></tr>
 <tr><th scope="row">Semantics</th><td>Focusable and scrollable by keyboard; the language is announced; the copy button says what it copied.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Fill material, the monospace pairing, copy feedback motion</td></tr>
@@ -2733,7 +2733,7 @@ A multi-line code sample with optional highlighting.
 
 ### Truncate
 
-Clamps text to a line count with an accessible full value.
+Clamps text to a line count with an accessible full value. Two lines and a toggle. When expanded, a third line.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>clamped, expanded</td></tr>
@@ -2748,7 +2748,7 @@ Clamps text to a line count with an accessible full value.
 
 ### Cite
 
-An attribution attached to a quotation.
+An attribution attached to a quotation. A quote and a cite.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest</td></tr>
@@ -2763,7 +2763,7 @@ An attribution attached to a quotation.
 
 ### Abbreviation
 
-An abbreviation with its expansion available.
+An abbreviation with its expansion available. A leading text, an abbreviation and a trailing text. When focus visible, an expansion.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, focus-visible</td></tr>
@@ -2778,7 +2778,7 @@ An abbreviation with its expansion available.
 
 ### Balanced text
 
-Headings wrapped so lines are even rather than ragged.
+Headings wrapped so lines are even rather than ragged. Two lines.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest</td></tr>
@@ -2793,7 +2793,7 @@ Headings wrapped so lines are even rather than ragged.
 
 ### Gradient text
 
-Text filled with a palette gradient.
+Text filled with a palette gradient. A glyph mask and a palette gradient.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest</td></tr>
