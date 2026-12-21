@@ -64,6 +64,10 @@
     "status": {
       "semantics": "UI Automation LiveSetting Polite (Assertive when urgent) with the LiveRegionChanged event; ControlType.ProgressBar with the RangeValue pattern",
       "status": "proposed"
+    },
+    "chart": {
+      "semantics": "AutomationProperties.Name summarising the data, with a data grid alternative",
+      "status": "proposed"
     }
   }
 }

@@ -64,6 +64,10 @@
     "status": {
       "semantics": "liveRegion (LiveRegionMode.Polite, Assertive only when urgent) in Compose semantics; progressBarRangeInfo for progress",
       "status": "proposed"
+    },
+    "chart": {
+      "semantics": "A view with a contentDescription summarising the data, and a data table alternative",
+      "status": "proposed"
     }
   }
 }
