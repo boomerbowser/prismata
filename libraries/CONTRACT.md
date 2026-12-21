@@ -52,7 +52,7 @@ What a library writes by hand is upstreamed, as R-28 requires, but into the Sket
 
 ## 3. Implement the full catalogue.
 
-`parity.json` lists every component Prismata specifies, with per-platform status. A component present in one library is expected in the others, with the same states, semantics and token bindings. Parity is measured against Mantine, Ant Design and MUI, named per component in the catalogue so the claim is checkable.
+`parity.json` lists every component Prismata specifies, with per-platform status. A component present in one library is expected in the others, with the same states, semantics and token bindings. Parity is measured against Mantine, Ant Design and MUI, and against each platform's own system, Apple's HIG, Material 3 and Fluent (B-11), named per component in the catalogue so the claim is checkable. A component's availability on a platform is `prismata` unless that platform's register, `platforms/<platform>.json`, rules otherwise (B-8: `native-styled`, `native-substitute`, `platform-only` or `not-applicable`), each with its ruling, evidence and the OS it was reviewed for.
 
 Prismata specifies appearance. Products bring their own accessible primitives: focus management, menu keyboard behaviour, date arithmetic, rich-text engines. Do not rebuild complex behaviour to obtain a surface style. Wrap a maintained primitive and style it.
 

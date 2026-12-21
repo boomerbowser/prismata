@@ -18,6 +18,20 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
   rows name Rust on every system it targets. Nothing in the tokens, recipes or
   catalogue changes.
 
+## [4.0.0-alpha.2] - 2026-12-16
+
+The second 4.0 pre-release, so the web libraries and the documentation site build against the
+preferences fix below. Like alpha.1 it goes out under `next`, through CI, once Meridian tags it.
+
+### Fixed
+
+- **`core/preferences`** clamps atmosphere to 15–100, as the record and `Prismata.normalize`
+  have since 4.0 (R-52 3A); alpha.1 still clamped it to 3.x's 90. It also keeps the `overlay`
+  choice (`CHOICES.overlay`: `glimmer`, `reverie`, `oasis`, `aura`, `sky`; R-20). A check now
+  reads every headless range from the record and the resolver, so they cannot drift again.
+- `CONTRACT.md` §3, the catalogue's opening line and `parity.json`'s description name Apple's
+  HIG, Material 3 and Fluent (B-11), and point to `platforms/<platform>.json` for availability (B-8).
+
 ## [4.0.0-alpha.1] - 2026-12-15
 
 The first 4.0 pre-release (P-16, P-50 A), cut at the end of the realignment's stage 6 so the
