@@ -37,6 +37,10 @@
       "semantics": "Ignored by accessibility (accessibilityElement(false)) where it only decorates",
       "status": "proposed"
     },
+    "media": {
+      "semantics": "An Image with an accessibility label; decorative pictures hidden from VoiceOver",
+      "status": "proposed"
+    },
     "navigation": {
       "semantics": "NSAccessibility.Role.link",
       "status": "proposed"

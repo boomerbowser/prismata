@@ -37,6 +37,10 @@
       "semantics": "Not exposed (AT-SPI ROLE_REDUNDANT_OBJECT where the toolkit needs a role)",
       "status": "proposed"
     },
+    "media": {
+      "semantics": "A GtkPicture with the img accessible role and a label",
+      "status": "proposed"
+    },
     "navigation": {
       "semantics": "AT-SPI ROLE_LINK",
       "status": "proposed"

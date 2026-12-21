@@ -37,6 +37,10 @@
       "semantics": "Not a control or content element in UI Automation",
       "status": "proposed"
     },
+    "media": {
+      "semantics": "An Image with AutomationProperties.Name; decorative pictures excluded from the tree",
+      "status": "proposed"
+    },
     "navigation": {
       "semantics": "UI Automation ControlType.Hyperlink",
       "status": "proposed"

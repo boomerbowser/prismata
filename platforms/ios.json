@@ -37,6 +37,10 @@
       "semantics": "accessibilityHidden(true) where it only decorates",
       "status": "proposed"
     },
+    "media": {
+      "semantics": "An Image with an accessibility label; decorative pictures hidden from VoiceOver",
+      "status": "proposed"
+    },
     "navigation": {
       "semantics": "UIAccessibilityTraits.link (SwiftUI Link)",
       "status": "proposed"
