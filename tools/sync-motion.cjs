@@ -91,8 +91,9 @@ function ruled(current) {
   }
   /* Entering and leaving loading (R-7): three parts, each with the record's delay, its own
      confirmed length and easing; the keyframes are the slot that opens before the label. */
-  const L = values.control.states.loading.transitions;
-  for (const [id, way, label, from, to] of [['loading-in', 'enter', 'Entering loading', '0px', '25px'], ['loading-out', 'exit', 'Leaving loading', '25px', '0px']]) {
+  const L = values.control.states.loading.transitions, ring = values.control.states.loading.progress;
+  const slot = `${ring.size + ring.gap}px`; // the ring and its gap (R-63)
+  for (const [id, way, label, from, to] of [['loading-in', 'enter', 'Entering loading', '0px', slot], ['loading-out', 'exit', 'Leaving loading', slot, '0px']]) {
     const prior = byId.get(id) || {};
     const parts = L[way].tracks.map((t) => ({ part: t.part, delay: t.delay, duration: t.ms, easing: t.easing }));
     const next = {

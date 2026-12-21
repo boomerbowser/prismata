@@ -24,7 +24,9 @@ const MEASURE = {
   compact: { inline: 'textEdge' },
   'frost-haze': { inline: 'textEdge' },
   bubble: { inline: 'textEdge' },
-  'nav-item': { inline: 'textEdge' },
+  /* the entry leads with its glyph (S-3) and ends on its label (S-1), as the baseline draws the
+     nav link (05 Navigation): 20px to the glyph, 24px after the label */
+  'nav-item': { left: 'edge', right: 'textEdge' },
   status: { inline: 'textEdge', small: true },
   dialog: { all: 'nest' },
   dock: { all: 'nest' },
@@ -75,9 +77,13 @@ function checkSpacing(recipes, floors) {
         continue;
       }
       const table = m.small ? floors[density].small : floors[density];
-      const want = table[m.inline || m.all];
-      const which = m.inline ? ['left', 'right'] : ['top', 'right', 'bottom', 'left'];
-      for (const side of which) if (p[side] < want - 0.01) found.push(`${s.id} (${density}): ${side} padding ${p[side]}px, under the ${m.small ? 'small ' : ''}${m.inline || m.all} floor ${want}px`);
+      // a measure names one floor for the sides it covers, or one floor per side (left, right)
+      const per = m.left || m.right ? { left: m.left, right: m.right } : null;
+      const which = per ? Object.keys(per).filter((k) => per[k]) : m.inline ? ['left', 'right'] : ['top', 'right', 'bottom', 'left'];
+      for (const side of which) {
+        const floor = per ? per[side] : m.inline || m.all, want = table[floor];
+        if (p[side] < want - 0.01) found.push(`${s.id} (${density}): ${side} padding ${p[side]}px, under the ${m.small ? 'small ' : ''}${floor} floor ${want}px`);
+      }
     }
   }
   return found;

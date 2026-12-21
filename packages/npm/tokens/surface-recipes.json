@@ -138,7 +138,7 @@
       "haze": null,
       "feather": null,
       "extras": {
-        "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
+        "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse 134.35% 124.45% at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse 135.76% 124.45% at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
         "background-image": "var(--pr-atmosphere-image)",
         "isolation": "isolate"
       },
@@ -2945,7 +2945,7 @@
       "rim": "1px solid transparent",
       "shadow": null,
       "radius": "999px",
-      "padding": "15px 24px",
+      "padding": "12px 24px",
       "haze": null,
       "feather": null,
       "extras": {
@@ -2996,13 +2996,13 @@
           "fill": "var(--pr-resin-fill)",
           "blur": "var(--pr-resin-blur)",
           "saturation": "var(--pr-resin-saturation)",
-          "rim": "1px solid var(--pr-rim)",
+          "rim": "var(--pr-rim-width) solid var(--pr-rim)",
           "shadow": "var(--pr-shadow-float)",
           "radius": null,
           "padding": null,
           "haze": {
             "layer": "::before",
-            "inset": "var(--pr-haze-inset)",
+            "inset": "calc(var(--pr-haze-inset) - var(--pr-rim-width, 1px))",
             "fill": "var(--pr-haze-fill)",
             "feather": "var(--pr-haze-feather)",
             "radius": "inherit"
@@ -3024,7 +3024,7 @@
               "box-shadow": "none",
               "content": "''",
               "filter": "blur(2px)",
-              "inset": "2px",
+              "inset": "calc(2px - var(--pr-rim-width, 1px))",
               "pointer-events": "none",
               "position": "absolute",
               "z-index": "-2"
@@ -3035,7 +3035,7 @@
               "box-shadow": "none",
               "content": "''",
               "filter": "blur(var(--pr-haze-feather))",
-              "inset": "var(--pr-haze-inset)",
+              "inset": "calc(var(--pr-haze-inset) - var(--pr-rim-width, 1px))",
               "pointer-events": "none",
               "position": "absolute",
               "z-index": "-1"
@@ -3118,13 +3118,13 @@
           "fill": "var(--pr-resin-fill)",
           "blur": "var(--pr-resin-blur)",
           "saturation": "var(--pr-resin-saturation)",
-          "rim": "1px solid var(--pr-rim)",
+          "rim": "var(--pr-rim-width) solid var(--pr-rim)",
           "shadow": "var(--pr-shadow-float)",
           "radius": null,
           "padding": null,
           "haze": {
             "layer": "::before",
-            "inset": "var(--pr-haze-inset)",
+            "inset": "calc(var(--pr-haze-inset) - var(--pr-rim-width, 1px))",
             "fill": "var(--pr-haze-fill)",
             "feather": "var(--pr-haze-feather)",
             "radius": "inherit"
@@ -3151,7 +3151,7 @@
               "box-shadow": "none",
               "content": "''",
               "filter": "blur(2px)",
-              "inset": "2px",
+              "inset": "calc(2px - var(--pr-rim-width, 1px))",
               "pointer-events": "none",
               "position": "absolute",
               "z-index": "-2"
@@ -3162,7 +3162,7 @@
               "box-shadow": "none",
               "content": "''",
               "filter": "blur(var(--pr-haze-feather))",
-              "inset": "var(--pr-haze-inset)",
+              "inset": "calc(var(--pr-haze-inset) - var(--pr-rim-width, 1px))",
               "pointer-events": "none",
               "position": "absolute",
               "z-index": "-1"
@@ -3245,13 +3245,13 @@
           "fill": "var(--pr-resin-fill)",
           "blur": "var(--pr-resin-blur)",
           "saturation": "var(--pr-resin-saturation)",
-          "rim": "1px solid var(--pr-rim)",
+          "rim": "var(--pr-rim-width) solid var(--pr-rim)",
           "shadow": "var(--pr-button-default-shadow,var(--pr-shadow-float))",
           "radius": "999px",
-          "padding": "15px 24px",
+          "padding": "12px 24px",
           "haze": {
             "layer": "::before",
-            "inset": "var(--pr-haze-inset)",
+            "inset": "calc(var(--pr-haze-inset) - var(--pr-rim-width, 1px))",
             "fill": "var(--pr-haze-fill)",
             "feather": "var(--pr-haze-feather)",
             "radius": "inherit"
@@ -3285,7 +3285,7 @@
               "box-shadow": "none",
               "content": "''",
               "filter": "blur(2px)",
-              "inset": "2px",
+              "inset": "calc(2px - var(--pr-rim-width, 1px))",
               "opacity": "var(--pr-button-default-light-opacity,1)",
               "pointer-events": "none",
               "position": "absolute",
@@ -3298,7 +3298,7 @@
               "box-shadow": "none",
               "content": "''",
               "filter": "blur(var(--pr-haze-feather))",
-              "inset": "var(--pr-haze-inset)",
+              "inset": "calc(var(--pr-haze-inset) - var(--pr-rim-width, 1px))",
               "pointer-events": "none",
               "position": "absolute",
               "transition": "inset var(--pr-press) var(--pr-ease-settle)",
@@ -3394,6 +3394,7 @@
         "--pr-resin-fill",
         "--pr-resin-saturation",
         "--pr-rim",
+        "--pr-rim-width",
         "--pr-shadow-float",
         "--pr-state",
         "--pr-surface",
@@ -3412,13 +3413,13 @@
       "fill": "var(--pr-resin-fill)",
       "blur": "var(--pr-resin-blur)",
       "saturation": "var(--pr-resin-saturation)",
-      "rim": "1px solid var(--pr-rim)",
+      "rim": "var(--pr-rim-width) solid var(--pr-rim)",
       "shadow": "var(--pr-shadow-float)",
-      "radius": "20px",
+      "radius": "calc(var(--pr-radius, 28px) - 7px + var(--pr-field-rim, 12px))",
       "padding": "calc(var(--pr-field-rim, 12px) - 1px)",
       "haze": {
         "layer": "::before",
-        "inset": "var(--pr-haze-inset)",
+        "inset": "calc(var(--pr-haze-inset) - var(--pr-rim-width, 1px))",
         "fill": "var(--pr-haze-fill)",
         "feather": "var(--pr-haze-feather)",
         "radius": "inherit"
@@ -3454,7 +3455,7 @@
           "box-shadow": "none",
           "content": "''",
           "filter": "blur(var(--pr-haze-feather))",
-          "inset": "var(--pr-haze-inset)",
+          "inset": "calc(var(--pr-haze-inset) - var(--pr-rim-width, 1px))",
           "pointer-events": "none",
           "position": "absolute",
           "z-index": "-1"
@@ -3594,13 +3595,13 @@
           "fill": "var(--pr-resin-fill)",
           "blur": "var(--pr-resin-blur)",
           "saturation": "var(--pr-resin-saturation)",
-          "rim": "1px solid var(--pr-rim)",
+          "rim": "var(--pr-rim-width) solid var(--pr-rim)",
           "shadow": "var(--pr-shadow-float)",
-          "radius": "20px",
+          "radius": "calc(var(--pr-radius, 28px) - 7px + var(--pr-field-rim, 12px))",
           "padding": "calc(var(--pr-field-rim, 12px) - 1px)",
           "haze": {
             "layer": "::before",
-            "inset": "var(--pr-haze-inset)",
+            "inset": "calc(var(--pr-haze-inset) - var(--pr-rim-width, 1px))",
             "fill": "var(--pr-haze-fill)",
             "feather": "var(--pr-haze-feather)",
             "radius": "inherit"
@@ -3636,7 +3637,7 @@
               "box-shadow": "none",
               "content": "''",
               "filter": "blur(var(--pr-haze-feather))",
-              "inset": "var(--pr-haze-inset)",
+              "inset": "calc(var(--pr-haze-inset) - var(--pr-rim-width, 1px))",
               "pointer-events": "none",
               "position": "absolute",
               "z-index": "-1"
@@ -3722,10 +3723,12 @@
         "--pr-haze-fill",
         "--pr-haze-inset",
         "--pr-primary",
+        "--pr-radius",
         "--pr-resin-blur",
         "--pr-resin-fill",
         "--pr-resin-saturation",
         "--pr-rim",
+        "--pr-rim-width",
         "--pr-shadow-float",
         "--pr-space",
         "--pr-surface",
@@ -3746,13 +3749,13 @@
       "fill": "var(--pr-resin-fill)",
       "blur": "var(--pr-resin-blur)",
       "saturation": "var(--pr-resin-saturation)",
-      "rim": "1px solid var(--pr-rim)",
+      "rim": "var(--pr-rim-width) solid var(--pr-rim)",
       "shadow": "var(--pr-shadow-float)",
       "radius": "18px",
       "padding": "17px 24px",
       "haze": {
         "layer": "::before",
-        "inset": "var(--pr-haze-inset)",
+        "inset": "calc(var(--pr-haze-inset) - var(--pr-rim-width, 1px))",
         "fill": "var(--pr-haze-fill)",
         "feather": "var(--pr-haze-feather)",
         "radius": "inherit"
@@ -3785,7 +3788,7 @@
           "box-shadow": "none",
           "content": "''",
           "filter": "blur(var(--pr-haze-feather))",
-          "inset": "var(--pr-haze-inset)",
+          "inset": "calc(var(--pr-haze-inset) - var(--pr-rim-width, 1px))",
           "pointer-events": "none",
           "position": "absolute",
           "z-index": "-1"
@@ -3917,7 +3920,7 @@
           "fill": "var(--pr-resin-fill)",
           "blur": "var(--pr-resin-blur)",
           "saturation": "var(--pr-resin-saturation)",
-          "rim": "1px solid var(--pr-rim)",
+          "rim": "var(--pr-rim-width) solid var(--pr-rim)",
           "shadow": "var(--pr-shadow-float)",
           "radius": "999px",
           "padding": "0 4px",
@@ -4049,6 +4052,7 @@
         "--pr-resin-fill",
         "--pr-resin-saturation",
         "--pr-rim",
+        "--pr-rim-width",
         "--pr-shadow-float",
         "--pr-surface",
         "--pr-text",
@@ -4977,7 +4981,7 @@
       "haze": null,
       "feather": null,
       "extras": {
-        "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
+        "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse 134.35% 124.45% at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse 135.76% 124.45% at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
         "isolation": "isolate",
         "position": "relative"
       },
@@ -5135,7 +5139,7 @@
             "--_reverie": "var(--pr-overlay-is-reverie) var(--_p-reverie)",
             "--_sky": "var(--pr-overlay-is-sky) var(--_p-sky)",
             "--_sky-filter": "var(--pr-overlay-is-sky) opacity(.88)",
-            "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
+            "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse 134.35% 124.45% at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse 135.76% 124.45% at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
             "backdrop-filter": "var(--_f-reverie,var(--_f-glimmer,none))",
             "filter": "var(--_sky-filter,none)"
           },
@@ -5272,7 +5276,7 @@
       "haze": null,
       "feather": null,
       "extras": {
-        "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
+        "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse 134.35% 124.45% at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse 135.76% 124.45% at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
         "isolation": "isolate",
         "position": "relative"
       },
@@ -5430,7 +5434,7 @@
             "--_reverie": "var(--pr-overlay-is-reverie) var(--_p-reverie)",
             "--_sky": "var(--pr-overlay-is-sky) var(--_p-sky)",
             "--_sky-filter": "var(--pr-overlay-is-sky) opacity(.88)",
-            "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
+            "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse 134.35% 124.45% at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse 135.76% 124.45% at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
             "backdrop-filter": "var(--_f-reverie,var(--_f-glimmer,none))",
             "filter": "var(--_sky-filter,none)"
           },
@@ -5617,7 +5621,7 @@
           "--_reverie": "var(--pr-overlay-is-reverie) var(--_p-reverie)",
           "--_sky": "var(--pr-overlay-is-sky) var(--_p-sky)",
           "--_sky-filter": "var(--pr-overlay-is-sky) opacity(.88)",
-          "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
+          "--pr-atmosphere-image": "radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse 134.35% 124.45% at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse 135.76% 124.45% at 96% 88%,var(--pr-atmosphere-two),transparent 63%)",
           "-webkit-backdrop-filter": "var(--_f-reverie,var(--_f-glimmer,none))",
           "backdrop-filter": "var(--_f-reverie,var(--_f-glimmer,none))",
           "background": "var(--_reverie,var(--_oasis,var(--_aura,var(--_sky,var(--_glimmer)))))",
@@ -6193,13 +6197,13 @@
       "fill": "var(--pr-resin-fill)",
       "blur": "var(--pr-resin-blur)",
       "saturation": "var(--pr-resin-saturation)",
-      "rim": "1px solid var(--pr-rim)",
+      "rim": "var(--pr-rim-width) solid var(--pr-rim)",
       "shadow": "var(--pr-shadow-float)",
       "radius": "9px",
       "padding": "10px max(14px,var(--pr-floor-small-text-edge,16px))",
       "haze": {
         "layer": "::before",
-        "inset": "var(--pr-haze-inset)",
+        "inset": "calc(var(--pr-haze-inset) - var(--pr-rim-width, 1px))",
         "fill": "var(--pr-haze-fill)",
         "feather": "var(--pr-haze-feather)",
         "radius": "inherit"
@@ -6239,7 +6243,7 @@
           "box-shadow": "none",
           "content": "''",
           "filter": "blur(var(--pr-haze-feather))",
-          "inset": "var(--pr-haze-inset)",
+          "inset": "calc(var(--pr-haze-inset) - var(--pr-rim-width, 1px))",
           "pointer-events": "none",
           "position": "absolute",
           "z-index": "-1"
@@ -6313,7 +6317,7 @@
           "layer": null,
           "property": "border",
           "value": "1px solid ButtonText",
-          "by": "1px solid var(--pr-rim)"
+          "by": "var(--pr-rim-width) solid var(--pr-rim)"
         }
       ],
       "diagnostics": [],
@@ -6330,6 +6334,7 @@
         "--pr-resin-fill",
         "--pr-resin-saturation",
         "--pr-rim",
+        "--pr-rim-width",
         "--pr-shadow-float",
         "--pr-surface",
         "--pr-text"
@@ -6737,7 +6742,6 @@
       "name": "Dock",
       "materials": [
         "Resin",
-        "Haze",
         "Stone"
       ],
       "kind": "class",
@@ -6749,14 +6753,8 @@
       "shadow": "var(--pr-shadow-float)",
       "radius": "calc(26px + max(9px,var(--pr-floor-nest,16px)) + 1px)",
       "padding": "max(9px,var(--pr-floor-nest,16px))",
-      "haze": {
-        "layer": "::after",
-        "inset": "var(--pr-haze-inset)",
-        "fill": "var(--pr-haze-fill)",
-        "feather": "var(--pr-haze-feather)",
-        "radius": "inherit"
-      },
-      "feather": "var(--pr-haze-feather)",
+      "haze": null,
+      "feather": null,
       "extras": {
         "align-items": "center",
         "display": "flex",
@@ -6766,16 +6764,6 @@
         "position": "relative"
       },
       "layers": {
-        "::after": {
-          "background": "var(--pr-haze-fill)",
-          "border-radius": "inherit",
-          "content": "''",
-          "filter": "blur(var(--pr-haze-feather))",
-          "inset": "var(--pr-haze-inset)",
-          "pointer-events": "none",
-          "position": "absolute",
-          "z-index": "-1"
-        },
         "::before": {
           "-webkit-backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
           "backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
@@ -6820,11 +6808,6 @@
             "box-shadow": "none"
           },
           "layers": {
-            "::after": {
-              "-webkit-backdrop-filter": "none",
-              "backdrop-filter": "none",
-              "display": "none"
-            },
             "::before": {
               "-webkit-backdrop-filter": "none",
               "backdrop-filter": "none",
@@ -6910,7 +6893,9 @@
       },
       "shadowed": [],
       "diagnostics": [],
-      "missing": [],
+      "missing": [
+        "haze"
+      ],
       "also": {
         ".pr-dock-inner": {
           "selector": ".pr-dock-inner",
@@ -7005,15 +6990,13 @@
           "why": "The Stone label backing inside the dock. The dock carries the Resin blur, and Resin never contains Resin, so the inner fill has none."
         }
       },
+      "why": "The Resin plane. Its Stone label backing is `.pr-dock-inner`, 16pt inside it; the plane itself paints no Haze or Stone, as the baseline draws it (05 dock).",
       "tokens": [
         "--pr-atmosphere-base",
         "--pr-atmosphere-image",
         "--pr-canvas",
         "--pr-floor-nest",
         "--pr-glass-brightness",
-        "--pr-haze-feather",
-        "--pr-haze-fill",
-        "--pr-haze-inset",
         "--pr-lite-h",
         "--pr-lite-under",
         "--pr-lite-w",
@@ -7247,7 +7230,9 @@
     {
       "id": "nav-item",
       "name": "Navigation entry",
-      "materials": [],
+      "materials": [
+        "Resin"
+      ],
       "kind": "class",
       "selector": ".pr-nav-item",
       "fill": "transparent",
@@ -7256,18 +7241,18 @@
       "rim": "1px solid transparent",
       "shadow": "none",
       "radius": "999px",
-      "padding": "10px max(14px, var(--pr-floor-text-edge, 24px))",
+      "padding": "10px max(24px, var(--pr-floor-text-edge, 24px)) 10px 20px",
       "haze": null,
       "feather": null,
       "extras": {
         "align-items": "center",
         "backdrop-filter": "none",
-        "color": "var(--pr-muted)",
+        "color": "var(--pr-text)",
         "display": "inline-flex",
         "filter": "none",
-        "font-size": "14px",
-        "font-weight": "650",
-        "gap": "10px",
+        "font-size": "16px",
+        "font-weight": "600",
+        "gap": "20px",
         "justify-content": "flex-start",
         "line-height": "1.35",
         "min-height": "44px",
@@ -7310,10 +7295,14 @@
       },
       "shadowed": [],
       "diagnostics": [],
-      "missing": [],
+      "missing": [
+        "fill",
+        "blur"
+      ],
+      "why": "At rest an entry has no material of its own; it wears the Resin shell only on hover and when selected or current, as the baseline draws the nav link (05 Navigation).",
       "tokens": [
         "--pr-floor-text-edge",
-        "--pr-muted"
+        "--pr-text"
       ]
     },
     {

@@ -1351,18 +1351,19 @@
     "action": {
       "radius": 999,
       "minTarget": 48,
-      "paddingBlock": 15,
+      "paddingBlock": 12,
       "paddingInline": 24,
       "gap": 9,
       "disabledOpacity": 0.55
     },
     "scrollbar": {
-      "width": 10,
+      "width": 6,
       "thumbMinLength": 32,
-      "inset": 2
+      "inset": 0
     },
     "scrollArea": {
-      "fadeDepth": 24
+      "fadeDepth": 24,
+      "inset": 8
     },
     "layout": {
       "containerMax": 1536,
@@ -1375,7 +1376,10 @@
     },
     "icon": {
       "size": 20,
-      "action": 24
+      "action": 24,
+      "scale": 1.5,
+      "well": 4,
+      "field": 50
     },
     "choice": {
       "boxSize": 26,
@@ -1447,7 +1451,7 @@
       "gaugeSweep": 270
     },
     "progress": {
-      "ringStroke": 8
+      "ringStroke": 6
     },
     "progressBar": {
       "stillSegment": {
@@ -1804,7 +1808,7 @@
         "progress": {
           "size": 16,
           "stroke": 2,
-          "gap": 9,
+          "gap": 16,
           "position": "leading",
           "track": {
             "role": "edge"
@@ -1914,7 +1918,7 @@
             ]
           },
           "parts": {
-            "width": "the space for the ring and its gap (25pt) opens or closes; the label slides by half of it, the button stays centred",
+            "width": "the space for the ring and its gap (32pt) opens or closes; the label slides by half of it, the button stays centred",
             "shape": "the dip, the sheen and the offset move between the two states (pressed or default, and loading)",
             "ring": "the ring fades in or out; it turns from the moment the work starts"
           },

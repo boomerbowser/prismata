@@ -377,8 +377,45 @@ function iconFigures() {
     `${g.linecap} caps and ${g.linejoin} joins, and \`currentColor\` so every icon inherits a ` +
     'tested foreground colour.');
   lines.push('');
-  lines.push(`This site's own interface uses ${ui} of them, inlined as a sprite in ` +
-    '`packages/npm/assets/icons.svg`; the full set is one file per icon under `packages/npm/assets/icons/`.');
+  const own = manifest.icons.filter((i) => i.source === 'prismata');
+  const small = own.filter((i) => i.drawnFor).length;
+  lines.push(`Prismata's own icons are the ${ui} symbols of the sprite \`assets/icons.svg\`: ${own.length - small} icons, ` +
+    `and a 16px drawing for ${small} of them. Lucide's are one file per icon under \`assets/icons/\`, beside the manifest.`);
+  return lines.join('\n');
+}
+
+/* The construction every one of Prismata's own icons is drawn on, from the record (IC-1). */
+function iconConstruction() {
+  const c = read('packages/npm/assets/icons/manifest.json').construction;
+  const k = c.keylines;
+  const box = (b) => `${b.w} by ${b.h} at (${b.x}, ${b.y}), corners ${b.r}`;
+  return [
+    '| Part | Value |',
+    '|---|---|',
+    `| Grid | ${c.grid} by ${c.grid}; a drawing fills it edge to edge (${c.liveArea[0]} to ${c.liveArea[1]}) |`,
+    `| Stroke | ${c.stroke}px at every size, ${c.caps} caps, ${c.joins} joins |`,
+    `| Circle keyline | radius ${k.circle.r} about (${k.circle.cx}, ${k.circle.cy}): its outer edge meets the box |`,
+    `| Square keyline | ${box(k.square)} |`,
+    `| Portrait keyline | ${box(k.portrait)} |`,
+    `| Landscape keyline | ${box(k.landscape)} |`,
+    `| Open strokes | span ${c.openSpan} of ${c.grid} |`,
+    `| Corners | ${c.corner.body} on bodies ${c.corner.partBelow} across or more, ${c.corner.part} on smaller parts |`,
+    `| Dot | a filled circle ${c.dot} across |`,
+    `| Clear space | ${c.clear} between strokes that do not join |`,
+    `| Small drawing | the same grid at a ${c.smallStroke}-unit stroke, for a ${c.smallBox}px box, where a ${c.stroke}px stroke is ${c.smallStroke} units |`,
+  ].join('\n');
+}
+
+/* Prismata's own icons by group, in the record's order (IC-1). */
+function iconGroups() {
+  const m = read('packages/npm/assets/icons/manifest.json');
+  const own = m.icons.filter((i) => i.source === 'prismata' && !i.drawnFor);
+  const lines = ['| Group | Count | Icons |', '|---|---|---|'];
+  for (const g of m.groups) {
+    const ids = own.filter((i) => i.group === g).map((i) => `\`${i.id}\``);
+    lines.push(`| ${esc(g)} | ${ids.length} | ${ids.join(', ')} |`);
+  }
+  lines.push(`| **Total** | **${own.length}** | |`);
   return lines.join('\n');
 }
 
@@ -387,7 +424,7 @@ function librariesTable() {
   const link = (label, href) => (href ? `[${label}](${href})` : '');
   const lines = ['| Platform | Library | Status | Package | Documentation |', '|---|---|---|---|---|'];
   for (const l of libraries) {
-    const status = l.status === 'built' ? `Built${l.stage ? ` (${l.stage})` : ''}` : 'Planned';
+    const status = l.status === 'built' ? `Built${l.stage ? ` (${l.stage})` : ''}` : l.status === 'in-development' ? 'In development' : 'Planned';
     const pkg = l.package ? link(`\`${l.package}\``, l.registry) : 'Not yet published';
     const docs = l.documentation ? link('Documentation', l.documentation) : (l.repository ? `${link('Repository', l.repository)}; no website yet` : 'Not yet');
     lines.push(`| ${l.framework} | ${l.name ?? 'Not yet named'} | ${status} | ${pkg} | ${docs} |`);
@@ -426,6 +463,8 @@ const changed = [
   replaceSection('packages/npm/docs/components.md', 'focus-recipe', focusRecipeTable()),
   replaceSection('packages/npm/docs/accessibility.md', 'contrast', contrastFigures()),
   replaceSection('packages/npm/docs/icons.md', 'icon-counts', iconFigures()),
+  replaceSection('packages/npm/docs/icons.md', 'icon-construction', iconConstruction()),
+  replaceSection('packages/npm/docs/icons.md', 'icon-groups', iconGroups()),
   replaceSection('packages/npm/docs/adoption.md', 'libraries', librariesTable()),
 ];
 console.log(`Generated packages/npm/docs/tokens.md and ${changed.length} reference sections.`);

@@ -33,7 +33,7 @@ The same formula applies to display labels, tags, badges and keyboard caps. Use 
 
 Loading never waits for an animation: the ring shows when the work starts and the button
 returns when it resolves. The slot opens and closes on its own track, so the label slides
-by half of 25px and the button stays centred. The skeleton is one sweep on the group, not
+by half of 32px and the button stays centred. The skeleton is one sweep on the group, not
 one per shape; a library that draws natively draws one gradient across the group and clips
 it to the shapes. Reduced motion holds every loader still: the ring at its rest rotation
 (R-12), an indeterminate bar on a centred segment 40% of its track (R-13), the skeleton on

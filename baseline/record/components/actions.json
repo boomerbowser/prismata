@@ -1,0 +1,466 @@
+{
+ "$about": "Prismata's component model: actions. Written from the builder's drawings of 04 Actions and inputs (actionCell, button). Each part is named as the drawing names its layer; geometry is references into record/seed.json; a number that is not a reference is layout and is marked as layout. A state's family comes from the state map; a state here says only what it changes in a part.",
+ "category": "actions",
+ "components": [
+  {
+   "id": "button",
+   "role": "action",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Button",
+     "pattern": "button",
+     "variant": "neutral",
+     "with": {
+      "Label": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "icon-button",
+   "role": "action",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Button",
+     "pattern": "button",
+     "variant": "neutral",
+     "with": {
+      "Icon": true
+     },
+     "layout": {
+      "iconSize": 22
+     }
+    }
+   ],
+   "states": {
+    "toggled": {
+     "parts": {
+      "Button": {
+       "tint": "selected"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "close-button",
+   "role": "action",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Button",
+     "pattern": "button",
+     "variant": "quiet",
+     "with": {
+      "Icon": true
+     },
+     "geometry": {
+      "height": "control.minTarget"
+     },
+     "layout": {
+      "iconSize": 20
+     }
+    }
+   ]
+  },
+  {
+   "id": "floating-action",
+   "role": "action",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Button",
+     "pattern": "button",
+     "variant": "primary",
+     "with": {
+      "Icon": true,
+      "Label": [
+       "extended"
+      ]
+     },
+     "layout": {
+      "height": 56,
+      "iconSize": 24
+     }
+    }
+   ],
+   "states": {
+    "extended": {
+     "parts": {
+      "Label": {
+       "appears": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "copy-button",
+   "role": "action",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Button",
+     "pattern": "button",
+     "variant": "neutral",
+     "with": {
+      "Icon": true,
+      "Label": true
+     }
+    }
+   ],
+   "states": {
+    "copied": {
+     "parts": {
+      "Button": {
+       "signal": "success"
+      }
+     }
+    },
+    "error": {
+     "parts": {
+      "Button": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "button-group",
+   "role": "container",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Plane",
+     "pattern": "button",
+     "variant": "neutral",
+     "layout": {
+      "width": 204
+     }
+    },
+    {
+     "name": "Segment 1",
+     "kind": "segment",
+     "role": "action",
+     "layout": {
+      "width": 68
+     },
+     "parts": [
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "label"
+      }
+     ]
+    },
+    {
+     "name": "Hairline",
+     "kind": "divider"
+    },
+    {
+     "name": "Segment 2",
+     "kind": "segment",
+     "role": "action",
+     "layout": {
+      "width": 68
+     },
+     "parts": [
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "label"
+      }
+     ]
+    },
+    {
+     "name": "Hairline",
+     "kind": "divider"
+    },
+    {
+     "name": "Segment 3",
+     "kind": "segment",
+     "role": "action",
+     "layout": {
+      "width": 68
+     },
+     "parts": [
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "label"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "hover": {
+     "parts": {
+      "Segment 2": {
+       "family": "convex"
+      }
+     }
+    },
+    "pressed": {
+     "parts": {
+      "Segment 2": {
+       "family": "dipped"
+      }
+     }
+    },
+    "focus": {
+     "parts": {
+      "Segment 2": {
+       "family": "focus"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "split-button",
+   "role": "action",
+   "layout": {
+    "direction": "row"
+   },
+   "uses": [
+    "menu"
+   ],
+   "parts": [
+    {
+     "name": "Plane",
+     "pattern": "button",
+     "variant": "neutral",
+     "layout": {
+      "width": 168
+     }
+    },
+    {
+     "name": "Action",
+     "kind": "segment",
+     "role": "action",
+     "layout": {
+      "width": 120
+     },
+     "parts": [
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "label"
+      }
+     ]
+    },
+    {
+     "name": "Hairline",
+     "kind": "divider"
+    },
+    {
+     "name": "Disclosure",
+     "kind": "segment",
+     "role": "action",
+     "layout": {
+      "width": 48
+     },
+     "parts": [
+      {
+       "name": "Chevron",
+       "kind": "symbol",
+       "drawnAs": "chevron"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "hover": {
+     "parts": {
+      "Plane": {
+       "family": "convex"
+      }
+     }
+    },
+    "open": {
+     "parts": {
+      "Disclosure": {
+       "family": "dipped"
+      }
+     }
+    },
+    "focus": {
+     "parts": {
+      "Disclosure": {
+       "family": "focus"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "action-bar",
+   "role": "container",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Plane",
+     "pattern": "button",
+     "variant": "neutral",
+     "when": [
+      "shown",
+      "focus-visible"
+     ],
+     "layout": {
+      "width": 224
+     }
+    },
+    {
+     "name": "Count",
+     "kind": "label",
+     "type": "label",
+     "when": [
+      "shown",
+      "focus-visible"
+     ],
+     "layout": {
+      "width": 112
+     },
+     "drawnAs": "Label"
+    },
+    {
+     "name": "Hairline",
+     "kind": "divider",
+     "when": [
+      "shown",
+      "focus-visible"
+     ]
+    },
+    {
+     "name": "Move",
+     "kind": "segment",
+     "role": "action",
+     "when": [
+      "shown",
+      "focus-visible"
+     ],
+     "layout": {
+      "width": 68
+     },
+     "parts": [
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "label"
+      }
+     ]
+    },
+    {
+     "name": "Hairline",
+     "kind": "divider",
+     "when": [
+      "shown",
+      "focus-visible"
+     ]
+    },
+    {
+     "name": "Clear",
+     "kind": "segment",
+     "role": "action",
+     "when": [
+      "shown",
+      "focus-visible"
+     ],
+     "layout": {
+      "width": 44
+     },
+     "parts": [
+      {
+       "name": "Close",
+       "kind": "symbol",
+       "drawnAs": "close"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "focus-visible": {
+     "parts": {
+      "Move": {
+       "family": "focus"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "speed-dial",
+   "role": "action",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Action Photo",
+     "pattern": "button",
+     "variant": "neutral",
+     "with": {
+      "Label": true
+     },
+     "when": [
+      "open"
+     ],
+     "role": "action"
+    },
+    {
+     "name": "Action File",
+     "pattern": "button",
+     "variant": "neutral",
+     "with": {
+      "Label": true
+     },
+     "when": [
+      "open"
+     ],
+     "role": "action"
+    },
+    {
+     "name": "Action Link",
+     "pattern": "button",
+     "variant": "neutral",
+     "with": {
+      "Label": true
+     },
+     "when": [
+      "open"
+     ],
+     "role": "action"
+    },
+    {
+     "name": "Trigger",
+     "pattern": "button",
+     "variant": "primary",
+     "with": {
+      "Icon": true
+     },
+     "layout": {
+      "height": 56,
+      "iconSize": 24
+     }
+    }
+   ]
+  }
+ ]
+}

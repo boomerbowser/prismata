@@ -2,11 +2,11 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans or subagent-driven-development. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status: proposed 15 December 2026 (awaiting Meridian's approval & answers to P-51 to P-52).**
+**Status: P-51 A and P-52 A answered (d14c9). Revised 20 December 2026: Prismata React leaves this stage.** Meridian: "Prismata React will be handled by a different session altogether, please remove everything related to Prismata React aside from a handoff from Stage 7 and proceed from there." The handoff is `proposals/2026-12-20-stage-7-react-handoff.md`. Stage 7 here is the design-system site, the conformance runner over the site's specimens, and the B-7 report.
 
-**Goal:** Deliver **Stage 7 (`M5`)**: upgrade Prismata React (`/Users/princess/Development/prismata/web`) and the documentation/preview hub (`/Users/princess/Development/prismata/sites/design-system`) to consume `@prismata/core` `4.0` (`next`), wire every 4.0 surface and state primitive (`.pr-overlay`, `.pr-dialog-reading`, `.pr-frost-haze`, `.pr-button-face`, `[data-prismata-state]`, `S-1`–`S-13` spacing check, `R-50` 12pt field rim, `15–100` colour atmosphere, skeleton group glint), fix the React docs homepage hero chip framing break (`baseline/handoff/03-rules-and-documents.md §4`, `7B`), run full automated Chromium conformance across all **8 palettes × 2 modes** against `baseline/exports/review/` + `read-depth-palettes.mjs`, and propose concrete **`B-7` web tolerances** for Meridian's ruling.
+**Goal:** Deliver **Stage 7 (`M5`)** without Prismata React: bring the documentation and preview hub (`/Users/princess/Development/prismata/sites/design-system`) onto `@prismata/core` `4.0` (the overlay switcher, the `15–100` colour atmosphere, the eight palettes, the state families, the skeleton group glint), run automated Chromium conformance of its specimens across all **8 palettes × 2 modes** against the Sketch boards and `baseline/exports/review/` + `read-depth-palettes.mjs`, and report against the **`B-7` web tolerances** Meridian chose (P-51 A).
 
-**Architecture:** `web/` (`@prismata/react`) and `sites/design-system` consume `@prismata/core` `4.0` via workspace/package imports (`./core`, `./states`, `./surfaces`, `./css`, `./fidelity`, `./motion`). A dedicated conformance runner (`tests/conformance/run.mjs`) renders Sketch conformance scenes in `@prismata/react` and `sites/design-system` in Chromium (`--use-angle=metal`), executes `baseline/tools/read-depth-palettes.mjs` against `baseline/exports/review/depth-reading-palettes.txt`, measures pixel & perceptual delta (`ΔL*`, `ΔC*`, `RGB mean diff`), and outputs a clean conformance report for Meridian's `B-7` ruling before React Native, SwiftUI, Compose, and Rust ports execute their own Stage 7 library plans.
+**Architecture:** `sites/design-system` consumes `@prismata/core` `4.0` (`./css`, `./theme`, `./components`, `./core/*`). Its specimens draw every component's every state from the component model with core's classes. A conformance runner (`tools/conformance.mjs` in the site) renders those specimens in Chromium (`--use-angle=metal`, `2×`), measures them against their board cells (computed values, pixel and perceptual deltas, `ΔL*`), executes `baseline/tools/read-depth-palettes.mjs` against `baseline/exports/review/depth-reading-palettes.txt`, and writes the report for `B-7`.
 
 **Spec:** `baseline/handoff/04-verification.md` (§2–4), `baseline/handoff/05-sequence.md` (§1 Step 7 & Step 9), `baseline/exports/review/depth-reading-palettes.txt`, `proposals/2026-12-03-baseline-outside-the-web.md` (`B-7`), `proposals/2026-12-13-realignment-plan.md` (§92).
 
@@ -25,27 +25,34 @@
     3. Perceptual depth (`read-depth-palettes.mjs`): **every sign agrees with baseline, light `|ΔL*| ≤ 1.0`, dark `|ΔL*| ≤ 1.5`, matching the 27 exceptions in `depth-reading-palettes.txt`**.
   - **B:** Require strict screenshot pixel equivalence even on non-Chromium browsers without edge bending.
 - **P-52. Docs website & React package migration order within Stage 7**
-  - **A (Recommended):** Upgrade `@prismata/react` (`web/`) first (including docs hero chip `.pr-frost-haze` framing fix `7B`, `.pr-button-face`, `[data-prismata-state]`, overlay props, `states.json` integration, `S-13` spacing check in React tests), then upgrade `sites/design-system` (`prismata-preview`) with interactive overlay switcher, `15–100` atmosphere slider, and live state-family specimens.
+  - **A (Recommended):** Upgrade `@prismata/react` (`web/`) first (including docs hero chip `.pr-frost-haze` framing fix `7B`, `.pr-button-face`, `[data-prismata-state]`, overlay props, `states.json` integration, `S-13` spacing check in React tests), then upgrade `sites/design-system` (`prismata-preview`) with interactive overlay switcher, `15–100` atmosphere slider, and live state-family specimens. *(Answered A on 15 December; Prismata React has since moved to its own session, 20 December 2026.)*
   - **B:** Upgrade `sites/design-system` before `@prismata/react`.
 
 ---
 
 ### Task 1: Workspace audit & `@prismata/core` 4.0 linking in `web/` & `sites/design-system`
-- [ ] Audit `web/` (`@prismata/react`) and `sites/design-system` for deprecated `mirage*` symbols, `3.x` `.pr-dialog` markup, `15–90` atmosphere controls, and the React docs homepage hero chip (`7B` framing break).
-- [ ] Point both packages at `@prismata/core` `4.0` (`core-next/packages/npm` or `4.0.0-alpha.1`) cleanly and capture baseline test status before editing components.
+- [ ] Audit `sites/design-system` for deprecated `mirage*` symbols, `3.x` `.pr-dialog` markup and `15–90` atmosphere controls.
+- [ ] Point the site at `@prismata/core` `4.0` cleanly and capture its test status before editing.
 
-### Task 2: Upgrade `@prismata/react` (`web/`) components, states, spacing check & framing (`7B`)
-- [ ] Add `.pr-button-face` inside `Button`, `aria-busy` 3-track loading slot + icon-only centering (`R-50`), `.pr-frost-haze` for static chips (fixing the homepage hero chip framing break `7B`), `Dialog` Resin frame + `DialogReading` Haze surface, `Overlay` / `overlay` preference prop (`glimmer` default + deprecated `mirage*` alias warnings), `data-prismata-state` support using `stateFamilyFor()`, `Skeleton` group width / `--pr-shape-left` glint metrics, and `S-13` spacing test failure gate in React's Vitest/Playwright suite.
-- [ ] Verify every React unit, integration, and Storybook/Playwright component test passes across all 8 palettes × 2 modes.
+### Task 2: Prismata React: handed off
+Moved to its own session (Meridian, 20 December 2026). What it covered, and where React stands, is in `proposals/2026-12-20-stage-7-react-handoff.md`.
 
 ### Task 3: Upgrade `sites/design-system` (`prismata-preview`) showcase & docs pages
 - [ ] Update interactive controls for `overlay` (`glimmer`, `reverie`, `oasis`, `aura`, `sky`), `atmosphere` (`15–100`, default `100`), all `8` palettes (removing `amethyst`, adding `ember`, `graphite`, `fog`), state-family matrices, loading/skeleton interactive demos, and updated rendered specification docs synced from `@prismata/core`.
 - [ ] Verify `sites/design-system` build + Playwright smoke/a11y suite pass with zero console errors.
 
 ### Task 4: Automated Sketch conformance suite & `B-7` tolerance proposal
-- [ ] Render `@prismata/react` conformance scenes in Chromium (`--use-angle=metal`, `2×` DPR) across **all 8 palettes × 2 modes**: button states (`default`, `hover`, `pressed`, `loading`, `selected`, `quiet`), dark R-44 (`Graphite`/`Fog` `1.6×` boost, dark quiet/danger `7%` wash, dark danger hover rim), loading/bar reduced-motion still frames (`R-12`, `R-13`), overlays + R-21 + R-60, dialog rim contrast, and docs hero chip.
-- [ ] Run `read-depth-palettes.mjs` on React's screenshots and diff signs & magnitudes against `baseline/exports/review/depth-reading-palettes.txt`.
+- [ ] Render the design-system site's specimens (core's classes, every component and state from the component model) in Chromium (`--use-angle=metal`, `2×` DPR) across **all 8 palettes × 2 modes**: button states (`default`, `hover`, `pressed`, `loading`, `selected`, `quiet`), dark R-44 (`Graphite`/`Fog` `1.6×` boost, dark quiet/danger `7%` wash, dark danger hover rim), loading/bar reduced-motion still frames (`R-12`, `R-13`), overlays + R-21 + R-60, dialog rim contrast, and the component model's specimens beside their board cells.
+- [ ] Run `read-depth-palettes.mjs` on the site's screenshots and diff signs & magnitudes against `baseline/exports/review/depth-reading-palettes.txt`.
 - [ ] Write the `B-7` Web Conformance Report + side-by-side diffs (`proposals/2026-12-XX-web-conformance-report.md`) for Meridian's `B-7` sign-off, run `research` reviewer (`P-36 A`), open PRs cleanly, and hand off to Meridian for sibling library rollouts (`rust/`, `swiftui/`, `compose/`, `native/`).
+
+### Task 5: Foundations pages on the site (added 20 December 2026)
+Meridian: "Add to the end of Stage 7 that there should be examples in the Foundations pages (A Studies section for the Principles, Materials, Colour, Typography & Icons, Elevation, Spacing, and Motion pages respectively that shows what's described), and that the Foundations Overview page and in-page navigation bar both need to be updated to support the other's contents (i.e. Atmosphere and Overlays should be replaced with Principles (which should be the first box on the Overview page) and Tokens respectively. Atmosphere itself should be within the contents of Colour, and Overlays should be within the contents of Materials. Typography and Icons should be grouped together as one page, and Accessibility should be within the contents of Principles.)"
+
+- [ ] A **Studies** section on each of Principles, Materials, Colour, Typography & Icons, Elevation, Spacing and Motion, with live examples of what the page describes, drawn with core's classes.
+- [ ] The Overview grid and the in-page navigation list the same pages: Principles (first box), Materials, Colour, Typography & Icons, Elevation, Spacing, Motion, Tokens. Atmosphere and Overlays leave the Overview.
+- [ ] Atmosphere moves into Colour, Overlays into Materials, Accessibility into Principles; Typography and Icons become one page.
+- [ ] The site's checks pass, every page loads without console errors, and the spacing measure finds nothing.
 
 ---
 

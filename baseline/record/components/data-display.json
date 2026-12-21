@@ -1,0 +1,3652 @@
+{
+ "$about": "Prismata's component model: data display. Written from the drawings of 06 Data display and typography (the Data display page). Each part is named as the drawing names its layer, or says so with drawnAs; geometry is references into record/seed.json. Haze always sits in a frame: Resin for tables, lists and the interactive card, Frost for the resting card, statistics and media; a state that bends a row, a node or an item names it.",
+ "category": "data-display",
+ "components": [
+  {
+   "id": "card",
+   "role": "container",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Reading fill",
+       "kind": "pad",
+       "drawnAs": "Haze raised",
+       "surface": "haze",
+       "form": "raised",
+       "parts": [
+        {
+         "name": "Card title",
+         "kind": "label",
+         "type": "label"
+        },
+        {
+         "name": "Card body",
+         "kind": "label",
+         "type": "caption"
+        },
+        {
+         "name": "Card action",
+         "kind": "label",
+         "type": "label",
+         "role": "action"
+        }
+       ]
+      }
+     ],
+     "when": [
+      "default"
+     ]
+    },
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Fill",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [],
+       "when": [
+        "interactive",
+        "focus",
+        "disabled"
+       ]
+      },
+      {
+       "name": "Lifted fill",
+       "kind": "pad",
+       "drawnAs": "Haze raised",
+       "surface": "haze",
+       "form": "raised",
+       "parts": [],
+       "when": [
+        "hover"
+       ]
+      },
+      {
+       "name": "Dipped fill",
+       "kind": "pad",
+       "drawnAs": "Haze dipped",
+       "surface": "haze",
+       "form": "dipped",
+       "parts": [],
+       "when": [
+        "selected"
+       ]
+      },
+      {
+       "name": "Tint",
+       "kind": "face",
+       "drawnAs": "Selected tint",
+       "when": [
+        "selected"
+       ]
+      },
+      {
+       "name": "Card title",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Card body",
+       "kind": "label",
+       "type": "caption"
+      },
+      {
+       "name": "Card action",
+       "kind": "label",
+       "type": "label",
+       "role": "action"
+      }
+     ],
+     "when": [
+      "interactive",
+      "hover",
+      "focus",
+      "selected",
+      "disabled"
+     ]
+    }
+   ],
+   "states": {
+    "focus": {
+     "parts": {
+      "Fill": {
+       "family": "focus"
+      }
+     }
+    },
+    "hover": {
+     "parts": {
+      "Lifted fill": {
+       "family": "convex"
+      }
+     }
+    },
+    "selected": {
+     "parts": {
+      "Dipped fill": {
+       "family": "dipped",
+       "tint": "selected"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "table",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Fill",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Header band",
+         "kind": "mark"
+        },
+        {
+         "name": "Header",
+         "kind": "label",
+         "type": "caption",
+         "repeats": 3
+        },
+        {
+         "name": "Row 1",
+         "kind": "segment",
+         "when": [
+          "default",
+          "hover-row",
+          "selected-row",
+          "loading"
+         ],
+         "parts": [
+          {
+           "name": "Cell",
+           "kind": "label",
+           "type": "body",
+           "repeats": 3,
+           "when": [
+            "default",
+            "hover-row",
+            "selected-row"
+           ]
+          },
+          {
+           "name": "Bone",
+           "kind": "mark",
+           "repeats": 3,
+           "when": [
+            "loading"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "Row separator",
+         "kind": "mark",
+         "drawnAs": "Row separator",
+         "when": [
+          "default",
+          "hover-row",
+          "selected-row",
+          "loading"
+         ]
+        },
+        {
+         "name": "Row 2",
+         "kind": "segment",
+         "when": [
+          "default",
+          "hover-row",
+          "selected-row",
+          "loading"
+         ],
+         "parts": [
+          {
+           "name": "Face",
+           "kind": "face",
+           "when": [
+            "hover-row"
+           ]
+          },
+          {
+           "name": "Chosen",
+           "kind": "face",
+           "drawnAs": "Dipped",
+           "when": [
+            "selected-row"
+           ]
+          },
+          {
+           "name": "Tint",
+           "kind": "face",
+           "drawnAs": "Selected tint",
+           "when": [
+            "selected-row"
+           ]
+          },
+          {
+           "name": "Cell",
+           "kind": "label",
+           "type": "body",
+           "repeats": 3,
+           "when": [
+            "default",
+            "hover-row",
+            "selected-row"
+           ]
+          },
+          {
+           "name": "Bone",
+           "kind": "mark",
+           "repeats": 3,
+           "when": [
+            "loading"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "Second separator",
+         "kind": "mark",
+         "drawnAs": "Row separator",
+         "when": [
+          "default",
+          "hover-row",
+          "selected-row",
+          "loading"
+         ]
+        },
+        {
+         "name": "Row 3",
+         "kind": "segment",
+         "when": [
+          "default",
+          "hover-row",
+          "selected-row",
+          "loading"
+         ],
+         "parts": [
+          {
+           "name": "Cell",
+           "kind": "label",
+           "type": "body",
+           "repeats": 3,
+           "when": [
+            "default",
+            "hover-row",
+            "selected-row"
+           ]
+          },
+          {
+           "name": "Bone",
+           "kind": "mark",
+           "repeats": 3,
+           "when": [
+            "loading"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "Empty title",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Empty body",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "empty"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "hover-row": {
+     "parts": {
+      "Row 2": {
+       "family": "convex"
+      }
+     }
+    },
+    "selected-row": {
+     "parts": {
+      "Row 2": {
+       "family": "dipped",
+       "tint": "selected"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "data-table",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Fill",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Header band",
+         "kind": "mark"
+        },
+        {
+         "name": "Header",
+         "kind": "label",
+         "type": "caption",
+         "repeats": 3
+        },
+        {
+         "name": "Sort",
+         "kind": "symbol",
+         "drawnAs": "chevron",
+         "when": [
+          "sorted"
+         ]
+        },
+        {
+         "name": "Filter",
+         "kind": "symbol",
+         "drawnAs": "bars",
+         "when": [
+          "filtered"
+         ]
+        },
+        {
+         "name": "Row 1",
+         "kind": "segment",
+         "when": [
+          "default",
+          "sorted",
+          "filtered",
+          "selected",
+          "loading"
+         ],
+         "parts": [
+          {
+           "name": "Cell",
+           "kind": "label",
+           "type": "body",
+           "repeats": 3,
+           "when": [
+            "default",
+            "sorted",
+            "filtered",
+            "selected"
+           ]
+          },
+          {
+           "name": "Bone",
+           "kind": "mark",
+           "repeats": 3,
+           "when": [
+            "loading"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "Row separator",
+         "kind": "mark",
+         "drawnAs": "Row separator",
+         "when": [
+          "default",
+          "sorted",
+          "filtered",
+          "selected",
+          "loading"
+         ]
+        },
+        {
+         "name": "Row 2",
+         "kind": "segment",
+         "when": [
+          "default",
+          "sorted",
+          "filtered",
+          "selected",
+          "loading"
+         ],
+         "parts": [
+          {
+           "name": "Chosen",
+           "kind": "face",
+           "drawnAs": "Dipped",
+           "when": [
+            "selected"
+           ]
+          },
+          {
+           "name": "Tint",
+           "kind": "face",
+           "drawnAs": "Selected tint",
+           "when": [
+            "selected"
+           ]
+          },
+          {
+           "name": "Cell",
+           "kind": "label",
+           "type": "body",
+           "repeats": 3,
+           "when": [
+            "default",
+            "sorted",
+            "filtered",
+            "selected"
+           ]
+          },
+          {
+           "name": "Bone",
+           "kind": "mark",
+           "repeats": 3,
+           "when": [
+            "loading"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "Second separator",
+         "kind": "mark",
+         "drawnAs": "Row separator",
+         "when": [
+          "default",
+          "sorted",
+          "selected",
+          "loading"
+         ]
+        },
+        {
+         "name": "Row 3",
+         "kind": "segment",
+         "when": [
+          "default",
+          "sorted",
+          "selected",
+          "loading"
+         ],
+         "parts": [
+          {
+           "name": "Cell",
+           "kind": "label",
+           "type": "body",
+           "repeats": 3,
+           "when": [
+            "default",
+            "sorted",
+            "selected"
+           ]
+          },
+          {
+           "name": "Bone",
+           "kind": "mark",
+           "repeats": 3,
+           "when": [
+            "loading"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "Empty title",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Empty body",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Symbol well",
+         "kind": "well",
+         "when": [
+          "error"
+         ],
+         "parts": [
+          {
+           "name": "Symbol",
+           "kind": "symbol",
+           "drawnAs": "close"
+          }
+         ]
+        },
+        {
+         "name": "Error message",
+         "kind": "label",
+         "type": "body",
+         "when": [
+          "error"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "selected": {
+     "parts": {
+      "Row 2": {
+       "family": "dipped",
+       "tint": "selected"
+      }
+     }
+    },
+    "error": {
+     "parts": {
+      "Symbol well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "list",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Fill",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Row 1",
+         "kind": "segment",
+         "role": "action",
+         "when": [
+          "default",
+          "hover",
+          "focus",
+          "selected"
+         ],
+         "parts": [
+          {
+           "name": "Avatar",
+           "kind": "mark"
+          },
+          {
+           "name": "Monogram",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Initials"
+          },
+          {
+           "name": "Row label",
+           "kind": "label",
+           "type": "body"
+          },
+          {
+           "name": "Open",
+           "kind": "symbol",
+           "drawnAs": "chevron-right"
+          }
+         ]
+        },
+        {
+         "name": "Row separator",
+         "kind": "mark",
+         "when": [
+          "default",
+          "hover",
+          "focus",
+          "selected"
+         ]
+        },
+        {
+         "name": "Row 2",
+         "kind": "segment",
+         "role": "action",
+         "when": [
+          "default",
+          "hover",
+          "focus",
+          "selected"
+         ],
+         "parts": [
+          {
+           "name": "Face",
+           "kind": "face",
+           "when": [
+            "hover"
+           ]
+          },
+          {
+           "name": "Chosen",
+           "kind": "face",
+           "drawnAs": "Dipped",
+           "when": [
+            "selected"
+           ]
+          },
+          {
+           "name": "Tint",
+           "kind": "face",
+           "drawnAs": "Selected tint",
+           "when": [
+            "selected"
+           ]
+          },
+          {
+           "name": "Avatar",
+           "kind": "mark"
+          },
+          {
+           "name": "Monogram",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Initials"
+          },
+          {
+           "name": "Row label",
+           "kind": "label",
+           "type": "body"
+          },
+          {
+           "name": "Open",
+           "kind": "symbol",
+           "drawnAs": "chevron-right"
+          }
+         ]
+        },
+        {
+         "name": "Second separator",
+         "kind": "mark",
+         "drawnAs": "Row separator",
+         "when": [
+          "default",
+          "hover",
+          "focus",
+          "selected"
+         ]
+        },
+        {
+         "name": "Row 3",
+         "kind": "segment",
+         "role": "action",
+         "when": [
+          "default",
+          "hover",
+          "focus",
+          "selected"
+         ],
+         "parts": [
+          {
+           "name": "Avatar",
+           "kind": "mark"
+          },
+          {
+           "name": "Monogram",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Initials"
+          },
+          {
+           "name": "Row label",
+           "kind": "label",
+           "type": "body"
+          },
+          {
+           "name": "Open",
+           "kind": "symbol",
+           "drawnAs": "chevron-right"
+          }
+         ]
+        },
+        {
+         "name": "Empty title",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Empty body",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "empty"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "hover": {
+     "parts": {
+      "Row 2": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus": {
+     "parts": {
+      "Row 2": {
+       "family": "focus"
+      }
+     }
+    },
+    "selected": {
+     "parts": {
+      "Row 2": {
+       "family": "dipped",
+       "tint": "selected"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "description-list",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Reading fill",
+       "kind": "pad",
+       "drawnAs": "Haze raised",
+       "surface": "haze",
+       "form": "raised",
+       "parts": [
+        {
+         "name": "Pair 1",
+         "kind": "segment",
+         "parts": [
+          {
+           "name": "Term",
+           "kind": "label",
+           "type": "caption"
+          },
+          {
+           "name": "Value",
+           "kind": "label",
+           "type": "body"
+          }
+         ]
+        },
+        {
+         "name": "Pair 2",
+         "kind": "segment",
+         "parts": [
+          {
+           "name": "Term",
+           "kind": "label",
+           "type": "caption"
+          },
+          {
+           "name": "Value",
+           "kind": "label",
+           "type": "body"
+          }
+         ]
+        },
+        {
+         "name": "Pair 3",
+         "kind": "segment",
+         "parts": [
+          {
+           "name": "Term",
+           "kind": "label",
+           "type": "caption"
+          },
+          {
+           "name": "Value",
+           "kind": "label",
+           "type": "body"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "avatar",
+   "role": "display",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Face",
+     "kind": "mark",
+     "drawnAs": "Avatar",
+     "when": [
+      "image",
+      "initials",
+      "icon",
+      "error"
+     ]
+    },
+    {
+     "name": "Monogram",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Initials",
+     "when": [
+      "initials",
+      "error"
+     ]
+    },
+    {
+     "name": "Person",
+     "kind": "symbol",
+     "drawnAs": "user",
+     "when": [
+      "icon"
+     ]
+    },
+    {
+     "name": "Bone",
+     "kind": "mark",
+     "repeats": 2,
+     "when": [
+      "loading"
+     ]
+    },
+    {
+     "name": "Symbol well",
+     "kind": "well",
+     "when": [
+      "error"
+     ],
+     "parts": [
+      {
+       "name": "Symbol",
+       "kind": "symbol",
+       "drawnAs": "alert"
+      }
+     ]
+    },
+    {
+     "name": "Name",
+     "kind": "label",
+     "type": "label",
+     "when": [
+      "image",
+      "initials",
+      "icon",
+      "error"
+     ]
+    },
+    {
+     "name": "Role",
+     "kind": "label",
+     "type": "caption",
+     "when": [
+      "image",
+      "initials",
+      "icon",
+      "error"
+     ]
+    },
+    {
+     "name": "Size 2",
+     "kind": "segment",
+     "when": [
+      "initials"
+     ],
+     "parts": [
+      {
+       "name": "Face",
+       "kind": "mark",
+       "drawnAs": "Avatar"
+      },
+      {
+       "name": "Monogram",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Initials"
+      }
+     ]
+    },
+    {
+     "name": "Size 3",
+     "kind": "segment",
+     "when": [
+      "initials"
+     ],
+     "parts": [
+      {
+       "name": "Face",
+       "kind": "mark",
+       "drawnAs": "Avatar"
+      },
+      {
+       "name": "Monogram",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Initials"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "error": {
+     "parts": {
+      "Symbol well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "avatar-group",
+   "role": "display",
+   "layout": {
+    "direction": "row"
+   },
+   "uses": [
+    "avatar"
+   ],
+   "parts": [
+    {
+     "name": "Avatar",
+     "kind": "mark",
+     "repeats": 4
+    },
+    {
+     "name": "Overflow count",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Initials",
+     "when": [
+      "overflowing"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "badge",
+   "role": "status",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Host",
+     "kind": "shell",
+     "drawnAs": "Shell",
+     "surface": "control",
+     "level": "float",
+     "parts": [
+      {
+       "name": "Light",
+       "kind": "sheen"
+      },
+      {
+       "name": "Pad",
+       "kind": "pad",
+       "surface": "haze"
+      },
+      {
+       "name": "Glyph",
+       "kind": "symbol",
+       "drawnAs": "ring"
+      }
+     ],
+     "role": "action"
+    },
+    {
+     "name": "Host label",
+     "kind": "label",
+     "type": "label"
+    },
+    {
+     "name": "Badge",
+     "kind": "shell",
+     "drawnAs": "Shell",
+     "surface": "control",
+     "level": "float",
+     "parts": [
+      {
+       "name": "Fill",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Badge count",
+         "kind": "label",
+         "type": "caption"
+        }
+       ]
+      }
+     ],
+     "when": [
+      "count",
+      "zero",
+      "overflow"
+     ]
+    },
+    {
+     "name": "Dot",
+     "kind": "mark",
+     "drawnAs": "Mark",
+     "when": [
+      "dot"
+     ]
+    },
+    {
+     "name": "Empty place",
+     "kind": "mark",
+     "drawnAs": "Where it would be",
+     "when": [
+      "hidden"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "status-badge",
+   "role": "status",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "status",
+     "parts": [
+      {
+       "name": "Symbol well",
+       "kind": "well",
+       "parts": [
+        {
+         "name": "Symbol",
+         "kind": "symbol"
+        }
+       ]
+      },
+      {
+       "name": "Status word",
+       "kind": "label",
+       "type": "label"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "success": {
+     "parts": {
+      "Shell": {
+       "signal": "success"
+      }
+     }
+    },
+    "attention": {
+     "parts": {
+      "Shell": {
+       "signal": "attention"
+      }
+     }
+    },
+    "danger": {
+     "parts": {
+      "Shell": {
+       "signal": "danger"
+      }
+     }
+    },
+    "info": {
+     "parts": {
+      "Shell": {
+       "signal": "info"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "indicator",
+   "role": "status",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Host",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Host label",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Mark",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Check",
+         "kind": "symbol",
+         "drawnAs": "check",
+         "when": [
+          "selection"
+         ]
+        },
+        {
+         "name": "Progress track",
+         "kind": "mark",
+         "when": [
+          "busy"
+         ]
+        },
+        {
+         "name": "Progress arc",
+         "kind": "mark",
+         "when": [
+          "busy"
+         ]
+        }
+       ],
+       "when": [
+        "selection",
+        "busy"
+       ]
+      },
+      {
+       "name": "Current mark",
+       "kind": "pad",
+       "drawnAs": "Haze dipped",
+       "surface": "haze",
+       "form": "dipped",
+       "parts": [],
+       "when": [
+        "current"
+       ]
+      },
+      {
+       "name": "Tint",
+       "kind": "face",
+       "drawnAs": "Selected tint",
+       "when": [
+        "current"
+       ]
+      }
+     ],
+     "when": [
+      "selection",
+      "current",
+      "busy"
+     ]
+    },
+    {
+     "name": "Field",
+     "kind": "shell",
+     "drawnAs": "Shell",
+     "surface": "field",
+     "level": "float",
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "pad",
+       "drawnAs": "Haze dipped",
+       "surface": "haze",
+       "form": "dipped",
+       "parts": []
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body"
+      },
+      {
+       "name": "Indicator",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [],
+       "when": [
+        "field-idle",
+        "required",
+        "invalid"
+       ]
+      },
+      {
+       "name": "Focused indicator",
+       "kind": "pad",
+       "drawnAs": "Haze dipped",
+       "surface": "haze",
+       "form": "dipped",
+       "parts": [],
+       "when": [
+        "field-focused"
+       ]
+      },
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "required",
+        "invalid"
+       ]
+      }
+     ],
+     "when": [
+      "field-idle",
+      "field-focused",
+      "required",
+      "invalid"
+     ]
+    }
+   ],
+   "states": {
+    "required": {
+     "parts": {
+      "Alert": {
+       "signal": "attention"
+      }
+     }
+    },
+    "invalid": {
+     "parts": {
+      "Alert": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "image",
+   "role": "media",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Placeholder",
+       "kind": "pad",
+       "drawnAs": "Haze raised",
+       "surface": "haze",
+       "form": "raised",
+       "parts": [
+        {
+         "name": "Progress track",
+         "kind": "mark",
+         "when": [
+          "loading"
+         ]
+        },
+        {
+         "name": "Progress arc",
+         "kind": "mark",
+         "when": [
+          "loading"
+         ]
+        },
+        {
+         "name": "Symbol well",
+         "kind": "well",
+         "when": [
+          "error"
+         ],
+         "parts": [
+          {
+           "name": "Symbol",
+           "kind": "symbol",
+           "drawnAs": "close"
+          }
+         ]
+        },
+        {
+         "name": "Fallback text",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "error"
+         ]
+        }
+       ],
+       "when": [
+        "loading",
+        "error"
+       ]
+      },
+      {
+       "name": "Picture",
+       "kind": "mark",
+       "drawnAs": "Image",
+       "when": [
+        "loaded"
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "error": {
+     "parts": {
+      "Symbol well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "timeline",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Connector",
+     "kind": "mark"
+    },
+    {
+     "name": "Event 1",
+     "kind": "segment",
+     "parts": [
+      {
+       "name": "Marker",
+       "kind": "frame",
+       "drawnAs": "Resin",
+       "surface": "resin",
+       "level": "content",
+       "parts": [
+        {
+         "name": "Completion",
+         "kind": "symbol",
+         "drawnAs": "check"
+        }
+       ]
+      },
+      {
+       "name": "Event",
+       "kind": "label",
+       "type": "body"
+      },
+      {
+       "name": "When",
+       "kind": "label",
+       "type": "caption"
+      }
+     ]
+    },
+    {
+     "name": "Event 2",
+     "kind": "segment",
+     "parts": [
+      {
+       "name": "Marker",
+       "kind": "frame",
+       "drawnAs": "Resin",
+       "surface": "resin",
+       "level": "content",
+       "parts": [
+        {
+         "name": "Completion",
+         "kind": "symbol",
+         "drawnAs": "check",
+         "when": [
+          "complete"
+         ]
+        },
+        {
+         "name": "Dot",
+         "kind": "mark",
+         "drawnAs": "Mark",
+         "when": [
+          "upcoming"
+         ]
+        },
+        {
+         "name": "Failure",
+         "kind": "symbol",
+         "drawnAs": "alert",
+         "when": [
+          "error"
+         ]
+        }
+       ],
+       "when": [
+        "complete",
+        "upcoming",
+        "error"
+       ]
+      },
+      {
+       "name": "Current marker",
+       "kind": "shell",
+       "drawnAs": "Shell",
+       "surface": "control",
+       "level": "float",
+       "parts": [
+        {
+         "name": "Tint",
+         "kind": "face",
+         "drawnAs": "Selected tint"
+        },
+        {
+         "name": "Dot",
+         "kind": "mark",
+         "drawnAs": "Mark"
+        }
+       ],
+       "when": [
+        "current"
+       ]
+      },
+      {
+       "name": "Event",
+       "kind": "label",
+       "type": "body"
+      },
+      {
+       "name": "When",
+       "kind": "label",
+       "type": "caption"
+      }
+     ]
+    },
+    {
+     "name": "Event 3",
+     "kind": "segment",
+     "parts": [
+      {
+       "name": "Marker",
+       "kind": "frame",
+       "drawnAs": "Resin",
+       "surface": "resin",
+       "level": "content",
+       "parts": [
+        {
+         "name": "Dot",
+         "kind": "mark",
+         "drawnAs": "Mark"
+        }
+       ]
+      },
+      {
+       "name": "Event",
+       "kind": "label",
+       "type": "body"
+      },
+      {
+       "name": "When",
+       "kind": "label",
+       "type": "caption"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "current": {
+     "parts": {
+      "Current marker": {
+       "tint": "selected"
+      }
+     }
+    },
+    "error": {
+     "parts": {
+      "Failure": {
+       "signal": "danger"
+      }
+     }
+    },
+    "complete": {
+     "parts": {
+      "Completion": {
+       "signal": "success"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "accordion",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Item 1",
+       "kind": "segment",
+       "role": "action",
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [],
+         "when": [
+          "collapsed",
+          "focus",
+          "disabled"
+         ]
+        },
+        {
+         "name": "Lifted fill",
+         "kind": "pad",
+         "drawnAs": "Haze raised",
+         "surface": "haze",
+         "form": "raised",
+         "parts": [],
+         "when": [
+          "hover"
+         ]
+        },
+        {
+         "name": "Open fill",
+         "kind": "pad",
+         "drawnAs": "Haze dipped",
+         "surface": "haze",
+         "form": "dipped",
+         "parts": [],
+         "when": [
+          "expanded"
+         ]
+        },
+        {
+         "name": "Header",
+         "kind": "label",
+         "type": "label"
+        },
+        {
+         "name": "Closed",
+         "kind": "symbol",
+         "drawnAs": "chevron-right",
+         "when": [
+          "collapsed",
+          "hover",
+          "focus",
+          "disabled"
+         ]
+        },
+        {
+         "name": "Opened",
+         "kind": "symbol",
+         "drawnAs": "chevron",
+         "when": [
+          "expanded"
+         ]
+        },
+        {
+         "name": "Panel",
+         "kind": "label",
+         "type": "body",
+         "when": [
+          "expanded"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Item 2",
+       "kind": "segment",
+       "role": "action",
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": []
+        },
+        {
+         "name": "Header",
+         "kind": "label",
+         "type": "label"
+        },
+        {
+         "name": "Closed",
+         "kind": "symbol",
+         "drawnAs": "chevron-right"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "expanded": {
+     "parts": {
+      "Item 1": {
+       "family": "dipped"
+      }
+     }
+    },
+    "hover": {
+     "parts": {
+      "Item 1": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus": {
+     "parts": {
+      "Item 1": {
+       "family": "focus"
+      }
+     }
+    },
+    "disabled": {
+     "parts": {
+      "Item 1": {
+       "family": "quiet"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "collapse",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Trigger",
+     "pattern": "button",
+     "with": {
+      "Label": true
+     }
+    },
+    {
+     "name": "Clip",
+     "kind": "frame",
+     "drawnAs": "Clip",
+     "when": [
+      "transitioning"
+     ],
+     "parts": [
+      {
+       "name": "Content",
+       "kind": "label",
+       "type": "body",
+       "repeats": 2
+      }
+     ]
+    },
+    {
+     "name": "Content",
+     "kind": "label",
+     "type": "body",
+     "repeats": 2,
+     "when": [
+      "expanded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spoiler",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Line",
+     "kind": "label",
+     "type": "body",
+     "repeats": 3
+    },
+    {
+     "name": "Fourth line",
+     "kind": "label",
+     "type": "body",
+     "drawnAs": "Line",
+     "when": [
+      "expanded"
+     ]
+    },
+    {
+     "name": "Toggle",
+     "kind": "label",
+     "type": "label",
+     "role": "action"
+    }
+   ]
+  },
+  {
+   "id": "carousel",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Slide",
+       "kind": "pad",
+       "drawnAs": "Haze raised",
+       "surface": "haze",
+       "form": "raised",
+       "parts": []
+      },
+      {
+       "name": "Next slide",
+       "kind": "pad",
+       "drawnAs": "Haze raised",
+       "surface": "haze",
+       "form": "raised",
+       "parts": [],
+       "when": [
+        "scrolling"
+       ]
+      },
+      {
+       "name": "Slide title",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Next slide title",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "Slide title",
+       "when": [
+        "scrolling"
+       ]
+      },
+      {
+       "name": "Slide body",
+       "kind": "label",
+       "type": "caption",
+       "when": [
+        "at-start",
+        "at-end",
+        "single-slide"
+       ]
+      },
+      {
+       "name": "Previous",
+       "pattern": "button",
+       "with": {
+        "Icon": true
+       },
+       "when": [
+        "at-start",
+        "at-end"
+       ]
+      },
+      {
+       "name": "Next",
+       "pattern": "button",
+       "with": {
+        "Icon": true
+       },
+       "when": [
+        "at-start",
+        "at-end"
+       ]
+      },
+      {
+       "name": "Dot",
+       "kind": "mark",
+       "drawnAs": "Mark",
+       "repeats": 3,
+       "when": [
+        "at-start",
+        "at-end"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "statistic",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Reading fill",
+       "kind": "pad",
+       "drawnAs": "Haze raised",
+       "surface": "haze",
+       "form": "raised",
+       "parts": [
+        {
+         "name": "Label",
+         "kind": "label",
+         "type": "caption"
+        },
+        {
+         "name": "Figure",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "default",
+          "positive",
+          "negative"
+         ]
+        },
+        {
+         "name": "Bone",
+         "kind": "mark",
+         "repeats": 2,
+         "when": [
+          "loading"
+         ]
+        },
+        {
+         "name": "Note line",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "default"
+         ]
+        },
+        {
+         "name": "Trend",
+         "kind": "symbol",
+         "drawnAs": "upload",
+         "when": [
+          "positive",
+          "negative"
+         ]
+        },
+        {
+         "name": "Change",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "positive",
+          "negative"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "positive": {
+     "parts": {
+      "Trend": {
+       "signal": "success"
+      }
+     }
+    },
+    "negative": {
+     "parts": {
+      "Trend": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "code",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Leading prose",
+     "kind": "label",
+     "type": "body",
+     "drawnAs": "Prose",
+     "when": [
+      "inline"
+     ]
+    },
+    {
+     "name": "Code fill",
+     "kind": "mark",
+     "drawnAs": "Code",
+     "when": [
+      "inline"
+     ]
+    },
+    {
+     "name": "Code text",
+     "kind": "label",
+     "type": "body",
+     "when": [
+      "inline"
+     ]
+    },
+    {
+     "name": "Trailing prose",
+     "kind": "label",
+     "type": "body",
+     "drawnAs": "Prose",
+     "when": [
+      "inline"
+     ]
+    },
+    {
+     "name": "Block",
+     "kind": "frame",
+     "drawnAs": "Code block",
+     "when": [
+      "block",
+      "with-copy"
+     ],
+     "parts": [
+      {
+       "name": "Code line",
+       "kind": "label",
+       "type": "body",
+       "repeats": 3
+      }
+     ]
+    },
+    {
+     "name": "Copy",
+     "kind": "shell",
+     "drawnAs": "Shell",
+     "surface": "control",
+     "level": "float",
+     "parts": [
+      {
+       "name": "Light",
+       "kind": "sheen"
+      },
+      {
+       "name": "Copy glyph",
+       "kind": "symbol",
+       "drawnAs": "copy"
+      }
+     ],
+     "when": [
+      "with-copy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kbd",
+   "role": "display",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Leading prose",
+     "kind": "label",
+     "type": "body",
+     "drawnAs": "Prose"
+    },
+    {
+     "name": "Key 1",
+     "kind": "segment",
+     "parts": [
+      {
+       "name": "Lower rim",
+       "kind": "mark"
+      },
+      {
+       "name": "Cap",
+       "kind": "frame",
+       "drawnAs": "Resin",
+       "surface": "resin",
+       "level": "content",
+       "parts": [
+        {
+         "name": "Key",
+         "kind": "label",
+         "type": "label"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Key 2",
+     "kind": "segment",
+     "parts": [
+      {
+       "name": "Lower rim",
+       "kind": "mark"
+      },
+      {
+       "name": "Cap",
+       "kind": "frame",
+       "drawnAs": "Resin",
+       "surface": "resin",
+       "level": "content",
+       "parts": [
+        {
+         "name": "Key",
+         "kind": "label",
+         "type": "label"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Trailing prose",
+     "kind": "label",
+     "type": "body",
+     "drawnAs": "Prose"
+    }
+   ]
+  },
+  {
+   "id": "theme-icon",
+   "role": "display",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Light",
+     "kind": "segment",
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "mark",
+       "drawnAs": "Theme icon"
+      },
+      {
+       "name": "Glyph",
+       "kind": "symbol",
+       "drawnAs": "square"
+      }
+     ]
+    },
+    {
+     "name": "Dark",
+     "kind": "segment",
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "mark",
+       "drawnAs": "Theme icon"
+      },
+      {
+       "name": "Glyph",
+       "kind": "symbol",
+       "drawnAs": "ring"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "authored-bubble",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Bubble",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Message",
+         "kind": "label",
+         "type": "body"
+        }
+       ],
+       "when": [
+        "incoming",
+        "grouped"
+       ]
+      },
+      {
+       "name": "Own bubble",
+       "kind": "pad",
+       "drawnAs": "Bubble / own",
+       "surface": "bubble",
+       "when": [
+        "own",
+        "pending",
+        "failed"
+       ],
+       "parts": [
+        {
+         "name": "Message",
+         "kind": "label",
+         "type": "body"
+        }
+       ]
+      },
+      {
+       "name": "Second bubble",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Message",
+         "kind": "label",
+         "type": "body"
+        }
+       ],
+       "when": [
+        "grouped"
+       ]
+      },
+      {
+       "name": "Progress track",
+       "kind": "mark",
+       "when": [
+        "pending"
+       ]
+      },
+      {
+       "name": "Progress arc",
+       "kind": "mark",
+       "when": [
+        "pending"
+       ]
+      },
+      {
+       "name": "Failure",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "failed"
+       ]
+      },
+      {
+       "name": "Delivery",
+       "kind": "label",
+       "type": "caption",
+       "when": [
+        "pending",
+        "failed"
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "failed": {
+     "parts": {
+      "Failure": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "caption",
+   "role": "media",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Picture",
+       "kind": "mark",
+       "drawnAs": "Image"
+      },
+      {
+       "name": "Backing",
+       "kind": "pad",
+       "drawnAs": "Stone",
+       "surface": "stone",
+       "when": [
+        "overlaid"
+       ],
+       "parts": [
+        {
+         "name": "Caption",
+         "kind": "label",
+         "type": "caption"
+        }
+       ]
+      },
+      {
+       "name": "Caption",
+       "kind": "label",
+       "type": "caption",
+       "when": [
+        "visible"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calendar",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Month",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Previous",
+       "kind": "shell",
+       "drawnAs": "Shell",
+       "surface": "control",
+       "level": "float",
+       "parts": [
+        {
+         "name": "Light",
+         "kind": "sheen"
+        },
+        {
+         "name": "Glyph",
+         "kind": "symbol",
+         "drawnAs": "chevron-left"
+        }
+       ],
+       "role": "action"
+      },
+      {
+       "name": "Next",
+       "kind": "shell",
+       "drawnAs": "Shell",
+       "surface": "control",
+       "level": "float",
+       "parts": [
+        {
+         "name": "Light",
+         "kind": "sheen"
+        },
+        {
+         "name": "Glyph",
+         "kind": "symbol",
+         "drawnAs": "chevron-right"
+        }
+       ],
+       "role": "action"
+      },
+      {
+       "name": "Grid",
+       "kind": "pad",
+       "drawnAs": "Haze raised",
+       "surface": "haze",
+       "form": "raised",
+       "parts": [
+        {
+         "name": "Weekday",
+         "kind": "label",
+         "type": "caption",
+         "repeats": 7
+        },
+        {
+         "name": "Chosen",
+         "kind": "face",
+         "drawnAs": "Dipped",
+         "when": [
+          "selected",
+          "in-range"
+         ]
+        },
+        {
+         "name": "Tint",
+         "kind": "face",
+         "drawnAs": "Selected tint",
+         "when": [
+          "selected",
+          "in-range"
+         ]
+        },
+        {
+         "name": "Today ring",
+         "kind": "mark",
+         "when": [
+          "today"
+         ]
+        },
+        {
+         "name": "Day",
+         "kind": "label",
+         "type": "body",
+         "repeats": 14
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data-view",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Item 1",
+       "kind": "segment",
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [
+          {
+           "name": "Item title",
+           "kind": "label",
+           "type": "label",
+           "when": [
+            "at-rest",
+            "focus-visible"
+           ]
+          },
+          {
+           "name": "Item body",
+           "kind": "label",
+           "type": "caption",
+           "when": [
+            "at-rest",
+            "focus-visible"
+           ]
+          },
+          {
+           "name": "Bone",
+           "kind": "mark",
+           "repeats": 2,
+           "when": [
+            "loading"
+           ]
+          },
+          {
+           "name": "Empty title",
+           "kind": "label",
+           "type": "label",
+           "when": [
+            "empty"
+           ]
+          },
+          {
+           "name": "Empty body",
+           "kind": "label",
+           "type": "caption",
+           "when": [
+            "empty"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Item 2",
+       "kind": "segment",
+       "when": [
+        "at-rest",
+        "loading",
+        "focus-visible"
+       ],
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [
+          {
+           "name": "Item title",
+           "kind": "label",
+           "type": "label",
+           "when": [
+            "at-rest",
+            "focus-visible"
+           ]
+          },
+          {
+           "name": "Item body",
+           "kind": "label",
+           "type": "caption",
+           "when": [
+            "at-rest",
+            "focus-visible"
+           ]
+          },
+          {
+           "name": "Bone",
+           "kind": "mark",
+           "repeats": 2,
+           "when": [
+            "loading"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Item 3",
+       "kind": "segment",
+       "when": [
+        "at-rest",
+        "loading",
+        "focus-visible"
+       ],
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [
+          {
+           "name": "Item title",
+           "kind": "label",
+           "type": "label",
+           "when": [
+            "at-rest",
+            "focus-visible"
+           ]
+          },
+          {
+           "name": "Item body",
+           "kind": "label",
+           "type": "caption",
+           "when": [
+            "at-rest",
+            "focus-visible"
+           ]
+          },
+          {
+           "name": "Bone",
+           "kind": "mark",
+           "repeats": 2,
+           "when": [
+            "loading"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Item 4",
+       "kind": "segment",
+       "when": [
+        "at-rest",
+        "loading",
+        "focus-visible"
+       ],
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [
+          {
+           "name": "Item title",
+           "kind": "label",
+           "type": "label",
+           "when": [
+            "at-rest",
+            "focus-visible"
+           ]
+          },
+          {
+           "name": "Item body",
+           "kind": "label",
+           "type": "caption",
+           "when": [
+            "at-rest",
+            "focus-visible"
+           ]
+          },
+          {
+           "name": "Bone",
+           "kind": "mark",
+           "repeats": 2,
+           "when": [
+            "loading"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "focus-visible": {
+     "parts": {
+      "Item 1": {
+       "family": "focus"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "image-list",
+   "role": "media",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Tile 1",
+       "kind": "segment",
+       "parts": [
+        {
+         "name": "Picture",
+         "kind": "mark",
+         "drawnAs": "Image"
+        },
+        {
+         "name": "Caption fill",
+         "kind": "pad",
+         "drawnAs": "Haze raised",
+         "surface": "haze",
+         "form": "raised",
+         "parts": [
+          {
+           "name": "Image caption",
+           "kind": "label",
+           "type": "caption"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Tile 2",
+       "kind": "segment",
+       "parts": [
+        {
+         "name": "Picture",
+         "kind": "mark",
+         "drawnAs": "Image"
+        },
+        {
+         "name": "Caption fill",
+         "kind": "pad",
+         "drawnAs": "Haze raised",
+         "surface": "haze",
+         "form": "raised",
+         "parts": [
+          {
+           "name": "Image caption",
+           "kind": "label",
+           "type": "caption"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "focus-visible": {
+     "parts": {
+      "Tile 1": {
+       "family": "focus"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "organization-chart",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Root",
+       "kind": "segment",
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [
+          {
+           "name": "Node name",
+           "kind": "label",
+           "type": "label"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Connector",
+       "kind": "mark",
+       "repeats": 4,
+       "when": [
+        "at-rest",
+        "selected",
+        "focus-visible"
+       ]
+      },
+      {
+       "name": "Branch 1",
+       "kind": "segment",
+       "when": [
+        "at-rest",
+        "selected",
+        "focus-visible"
+       ],
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [],
+         "when": [
+          "at-rest",
+          "focus-visible"
+         ]
+        },
+        {
+         "name": "Chosen fill",
+         "kind": "pad",
+         "drawnAs": "Haze dipped",
+         "surface": "haze",
+         "form": "dipped",
+         "parts": [],
+         "when": [
+          "selected"
+         ]
+        },
+        {
+         "name": "Tint",
+         "kind": "face",
+         "drawnAs": "Selected tint",
+         "when": [
+          "selected"
+         ]
+        },
+        {
+         "name": "Node name",
+         "kind": "label",
+         "type": "label"
+        }
+       ]
+      },
+      {
+       "name": "Branch 2",
+       "kind": "segment",
+       "when": [
+        "at-rest",
+        "selected",
+        "focus-visible"
+       ],
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [
+          {
+           "name": "Node name",
+           "kind": "label",
+           "type": "label"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "selected": {
+     "parts": {
+      "Branch 1": {
+       "family": "dipped",
+       "tint": "selected"
+      }
+     }
+    },
+    "focus-visible": {
+     "parts": {
+      "Root": {
+       "family": "focus"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "rolling-number",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Figure",
+     "kind": "label",
+     "type": "label"
+    },
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption"
+    }
+   ]
+  },
+  {
+   "id": "image-compare",
+   "role": "media",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Before",
+     "kind": "mark",
+     "drawnAs": "Image / before"
+    },
+    {
+     "name": "After",
+     "kind": "mark",
+     "drawnAs": "Image / after"
+    },
+    {
+     "name": "Divider",
+     "kind": "divider"
+    },
+    {
+     "name": "Handle",
+     "kind": "shell",
+     "drawnAs": "Shell",
+     "surface": "control",
+     "level": "float",
+     "parts": [
+      {
+       "name": "Left",
+       "kind": "symbol",
+       "drawnAs": "chevron-left"
+      },
+      {
+       "name": "Right",
+       "kind": "symbol",
+       "drawnAs": "chevron-right"
+      }
+     ],
+     "role": "range"
+    },
+    {
+     "name": "Before label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Side"
+    },
+    {
+     "name": "After label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Side"
+    }
+   ],
+   "states": {
+    "focus-visible": {
+     "parts": {
+      "Handle": {
+       "family": "focus"
+      }
+     }
+    },
+    "dragging": {
+     "parts": {
+      "Handle": {
+       "family": "dipped"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "marquee",
+   "role": "display",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Item",
+     "kind": "label",
+     "type": "body",
+     "repeats": 5
+    },
+    {
+     "name": "Pause",
+     "kind": "shell",
+     "drawnAs": "Shell",
+     "surface": "control",
+     "level": "float",
+     "parts": [
+      {
+       "name": "Glyph",
+       "kind": "symbol",
+       "drawnAs": "pause"
+      }
+     ],
+     "role": "action",
+     "when": [
+      "playing"
+     ]
+    },
+    {
+     "name": "Play",
+     "pattern": "button",
+     "with": {
+      "Icon": true
+     },
+     "when": [
+      "paused"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlay-badge",
+   "role": "display",
+   "layout": {
+    "direction": "layer"
+   },
+   "uses": [
+    "avatar"
+   ],
+   "parts": [
+    {
+     "name": "Host",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Avatar",
+       "kind": "mark"
+      },
+      {
+       "name": "Monogram",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Initials"
+      },
+      {
+       "name": "Name",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Badge",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Check",
+         "kind": "symbol",
+         "drawnAs": "check"
+        }
+       ],
+       "when": [
+        "at-rest"
+       ]
+      },
+      {
+       "name": "Empty place",
+       "kind": "mark",
+       "drawnAs": "Where it would be",
+       "when": [
+        "hidden"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "navigation-tree",
+   "role": "navigation",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Node 1",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": []
+        },
+        {
+         "name": "Chosen",
+         "kind": "face",
+         "drawnAs": "Dipped",
+         "when": [
+          "expanded"
+         ]
+        },
+        {
+         "name": "Disclosure",
+         "kind": "symbol",
+         "drawnAs": "chevron"
+        },
+        {
+         "name": "Label",
+         "kind": "label",
+         "type": "label"
+        }
+       ]
+      },
+      {
+       "name": "Node 2",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": [],
+         "when": [
+          "at-rest",
+          "expanded",
+          "focus-visible"
+         ]
+        },
+        {
+         "name": "Current fill",
+         "kind": "pad",
+         "drawnAs": "Haze dipped",
+         "surface": "haze",
+         "form": "dipped",
+         "parts": [],
+         "when": [
+          "current"
+         ]
+        },
+        {
+         "name": "Tint",
+         "kind": "face",
+         "drawnAs": "Selected tint",
+         "when": [
+          "current"
+         ]
+        },
+        {
+         "name": "Label",
+         "kind": "label",
+         "type": "label"
+        }
+       ]
+      },
+      {
+       "name": "Node 3",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": []
+        },
+        {
+         "name": "Label",
+         "kind": "label",
+         "type": "label"
+        }
+       ]
+      },
+      {
+       "name": "Node 4",
+       "kind": "segment",
+       "role": "navigation",
+       "parts": [
+        {
+         "name": "Fill",
+         "kind": "pad",
+         "drawnAs": "Haze",
+         "surface": "haze",
+         "parts": []
+        },
+        {
+         "name": "Label",
+         "kind": "label",
+         "type": "label"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "expanded": {
+     "parts": {
+      "Node 1": {
+       "family": "dipped"
+      }
+     }
+    },
+    "current": {
+     "parts": {
+      "Node 2": {
+       "family": "dipped",
+       "tint": "selected"
+      }
+     }
+    },
+    "focus-visible": {
+     "parts": {
+      "Node 2": {
+       "family": "focus"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "resizable-table",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Fill",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Header band",
+         "kind": "mark"
+        },
+        {
+         "name": "Header",
+         "kind": "label",
+         "type": "caption",
+         "repeats": 3
+        },
+        {
+         "name": "Resizer grip",
+         "kind": "mark"
+        },
+        {
+         "name": "Resize line",
+         "kind": "mark",
+         "when": [
+          "resizing"
+         ]
+        },
+        {
+         "name": "Row 1",
+         "kind": "segment",
+         "when": [
+          "at-rest",
+          "resizing",
+          "focus-visible"
+         ],
+         "parts": [
+          {
+           "name": "Cell",
+           "kind": "label",
+           "type": "body",
+           "repeats": 3,
+           "when": [
+            "at-rest",
+            "resizing",
+            "focus-visible"
+           ]
+          },
+          {
+           "name": "Bone",
+           "kind": "mark",
+           "repeats": 3,
+           "when": []
+          }
+         ]
+        },
+        {
+         "name": "Row separator",
+         "kind": "mark",
+         "drawnAs": "Row separator",
+         "when": [
+          "at-rest",
+          "resizing",
+          "focus-visible"
+         ]
+        },
+        {
+         "name": "Row 2",
+         "kind": "segment",
+         "when": [
+          "at-rest",
+          "resizing",
+          "focus-visible"
+         ],
+         "parts": [
+          {
+           "name": "Cell",
+           "kind": "label",
+           "type": "body",
+           "repeats": 3,
+           "when": [
+            "at-rest",
+            "resizing",
+            "focus-visible"
+           ]
+          },
+          {
+           "name": "Bone",
+           "kind": "mark",
+           "repeats": 3,
+           "when": []
+          }
+         ]
+        },
+        {
+         "name": "Second separator",
+         "kind": "mark",
+         "drawnAs": "Row separator",
+         "when": [
+          "at-rest",
+          "resizing",
+          "focus-visible"
+         ]
+        },
+        {
+         "name": "Row 3",
+         "kind": "segment",
+         "when": [
+          "at-rest",
+          "resizing",
+          "focus-visible"
+         ],
+         "parts": [
+          {
+           "name": "Cell",
+           "kind": "label",
+           "type": "body",
+           "repeats": 3,
+           "when": [
+            "at-rest",
+            "resizing",
+            "focus-visible"
+           ]
+          },
+          {
+           "name": "Bone",
+           "kind": "mark",
+           "repeats": 3,
+           "when": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "focus-visible": {
+     "parts": {
+      "Resizer grip": {
+       "family": "focus"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "stat-card",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
+     "level": "panel",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Reading fill",
+       "kind": "pad",
+       "drawnAs": "Haze raised",
+       "surface": "haze",
+       "form": "raised",
+       "parts": [
+        {
+         "name": "Label",
+         "kind": "label",
+         "type": "caption"
+        },
+        {
+         "name": "Figure",
+         "kind": "label",
+         "type": "label",
+         "when": [
+          "at-rest",
+          "empty"
+         ]
+        },
+        {
+         "name": "Bone",
+         "kind": "mark",
+         "repeats": 2,
+         "when": [
+          "loading"
+         ]
+        },
+        {
+         "name": "Note line",
+         "kind": "label",
+         "type": "caption",
+         "when": [
+          "at-rest",
+          "empty"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kpi-tile",
+   "role": "display",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "drawnAs": "Resin",
+     "surface": "resin",
+     "level": "content",
+     "parts": [
+      {
+       "name": "Fill",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [],
+       "when": [
+        "at-rest",
+        "off-target",
+        "loading"
+       ]
+      },
+      {
+       "name": "Lifted fill",
+       "kind": "pad",
+       "drawnAs": "Haze raised",
+       "surface": "haze",
+       "form": "raised",
+       "parts": [],
+       "when": [
+        "on-target"
+       ]
+      },
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "caption"
+      },
+      {
+       "name": "Figure",
+       "kind": "label",
+       "type": "label",
+       "when": [
+        "at-rest",
+        "on-target",
+        "off-target"
+       ]
+      },
+      {
+       "name": "Bone",
+       "kind": "mark",
+       "repeats": 2,
+       "when": [
+        "loading"
+       ]
+      },
+      {
+       "name": "On target",
+       "kind": "symbol",
+       "drawnAs": "check",
+       "when": [
+        "on-target"
+       ]
+      },
+      {
+       "name": "Target",
+       "kind": "label",
+       "type": "caption",
+       "when": [
+        "at-rest",
+        "on-target",
+        "off-target"
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "on-target": {
+     "parts": {
+      "On target": {
+       "signal": "success"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "trend-indicator",
+   "role": "status",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Figure",
+     "kind": "label",
+     "type": "label"
+    },
+    {
+     "name": "Trend",
+     "kind": "symbol"
+    },
+    {
+     "name": "Change",
+     "kind": "label",
+     "type": "caption"
+    }
+   ],
+   "states": {
+    "up": {
+     "parts": {
+      "Trend": {
+       "signal": "success"
+      }
+     }
+    },
+    "down": {
+     "parts": {
+      "Trend": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "delta-badge",
+   "role": "status",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "status",
+     "parts": [
+      {
+       "name": "Fill",
+       "kind": "pad",
+       "drawnAs": "Haze",
+       "surface": "haze",
+       "parts": [
+        {
+         "name": "Trend",
+         "kind": "symbol"
+        },
+        {
+         "name": "Delta",
+         "kind": "label",
+         "type": "caption"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "positive": {
+     "parts": {
+      "Shell": {
+       "signal": "success"
+      }
+     }
+    },
+    "negative": {
+     "parts": {
+      "Shell": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  }
+ ]
+}

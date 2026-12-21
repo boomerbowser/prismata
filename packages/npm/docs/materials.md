@@ -301,12 +301,13 @@ The steps reach CSS as `--pr-text-<step>-size`, `-leading` and `-tracking`. Dens
 
 ## Scrolling
 
-A scrollbar belongs to the material it scrolls. There are two scrollbars, and the hierarchy decides which one a surface takes.
+A scrollbar belongs to the material it scrolls. Frost and Resin each have one, and the hierarchy decides which one a surface takes. A scroller with no material of its own, `.pr-scroll` alone or the scroll area, takes the scrollbar the baseline draws: the palette's muted ink, the thumb at 60% on a track at 16%. Every scrollbar is one 6px bar with round ends (`--pr-scrollbar-width`), the thumb filling the track across.
 
 | Class | Material | Thumb | Use it on |
 |---|---|---|---|
 | `.pr-scroll-frost` | Frost | palette ink at 55% | Panels, side navigation, long reading surfaces, and dialogs. Frost is the intermediate surface, so its scrollbar belongs to the panel the way the panel's own text does. |
 | `.pr-scroll-resin` | Resin | palette primary at 80% | Floating control planes, menus, popovers, and compact or horizontal scrollers such as `.pr-table-scroll`. Resin is the control plane, so a scrollbar there is tinted like a control. |
+| `.pr-scroll-area` | none | palette muted at 60%, on a track at 16% | A bounded region that draws its own scrollbar as real elements, 8px in from the viewport's side and from both ends (`--pr-scroll-area-inset`), so it is the baseline's bar on every engine. `@prismata/core/core/scroll-area` sizes, places and drags the thumb and marks the region `data-scroll-area` (`at-start`, `scrolling`, `at-end`). Without script the viewport keeps a native scrollbar in the same inks. |
 
 `.pr-scroll` carries the behaviour both build on, and can be applied on its own to any scroll container:
 

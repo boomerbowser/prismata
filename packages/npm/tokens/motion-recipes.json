@@ -4949,7 +4949,7 @@
           "offset": 0
         },
         {
-          "--pr-loading-slot": "25px",
+          "--pr-loading-slot": "32px",
           "offset": 1
         }
       ],
@@ -5008,7 +5008,7 @@
       "engine": "Motion",
       "keyframes": [
         {
-          "--pr-loading-slot": "25px",
+          "--pr-loading-slot": "32px",
           "offset": 0
         },
         {

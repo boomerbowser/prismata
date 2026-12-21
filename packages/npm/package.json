@@ -25,6 +25,8 @@
     ".": "./exports/prismata-tokens.ts",
     "./tokens": "./tokens/prismata.tokens.json",
     "./states": "./tokens/states.json",
+    "./components": "./tokens/components/index.json",
+    "./components/*": "./tokens/components/*",
     "./css": "./assets/prismata.css",
     "./theme": "./assets/prismata-theme.css",
     "./fidelity": "./assets/prismata-fidelity.css",
@@ -45,6 +47,10 @@
     "./core/modality": {
       "types": "./assets/core/modality.d.ts",
       "default": "./assets/core/modality.js"
+    },
+    "./core/scroll-area": {
+      "types": "./assets/core/scroll-area.d.ts",
+      "default": "./assets/core/scroll-area.js"
     },
     "./core/fidelity": {
       "types": "./assets/core/fidelity.d.ts",

@@ -38,6 +38,12 @@ jobs:
       # core contracts, the token validator (contrast included), the motion
       # validator, the documentation drift gate and the package boundary.
       #
+      # It also checks the Sketch baseline without Sketch (Stage 8): the ten
+      # documents are read with Node and compared with the record
+      # (baseline/tools/check.mjs --json-only), and the reference pictures are
+      # held to their SHA-256 manifest (baseline/tools/verify-hashes.mjs). The
+      # checks that need Sketch run on a Mac (baseline/handoff/04-verification.md).
+      #
       # These are the gates `publish.yml` runs before publishing, which is why
       # they stay in this repository. The website's own gates (the pages, the
       # links, scrolling, interactions and the visual baselines) live in
