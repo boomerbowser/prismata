@@ -28,7 +28,7 @@ Use these settings as Prismata’s recommended starting point across products:
 | Overlay | `glimmer` | None |
 <!-- /generated:defaults -->
 
-The canonical tokens, generated theme and playground’s **Reset** action use these values. Saved user preferences remain customizable. Frost’s existing recipe adds 10 percentage points to its base tint, so the recommended 35% base produces a 45% surface fill. Resin remains fixed at 20% fill opacity; opaque accessibility fallbacks take precedence.
+The canonical tokens and generated theme use these values. Saved user preferences remain customizable. Frost’s existing recipe adds 10 percentage points to its base tint, so the recommended 35% base produces a 45% surface fill. Resin remains fixed at 20% fill opacity; opaque accessibility fallbacks take precedence.
 
 ## Material family and inspiration
 
@@ -143,8 +143,6 @@ The reusable `.pr-plastic[data-window-active="false"]` state removes contextual 
 ## Frost: Acrylic inspiration and adaptation
 
 Frost adapts Acrylic’s broad backdrop diffusion; the light version has milky tint, while the dark version has charcoal tint, with background color and large shapes still visible. The shared extension increases Frost diffusion to 40px, uses 125% saturation and fine grain at .045 opacity. Resin has a sharper rim and a 6px blur, so what is behind it shows through and the two materials are easy to tell apart. These authored web values are visual targets, not extracted Microsoft constants.
-
-The playground includes a layered, adjustable material study.
 
 ## Resin: Liquid Glass inspiration and adaptation
 
@@ -520,7 +518,7 @@ Under reduced transparency and in opaque mode the caption's backing becomes the 
 
 ## See it working
 
-The [Playground](../playground.html#foundations) renders the full hierarchy live, with
-atmosphere, Frost tint, elevation and content radius adjustable. The
-[supporting materials section](../playground.html#supporting-materials) shows Haze, Stone
-and the Mirage family of overlays in the compositions each is intended for.
+The live compositions on this page show the hierarchy, and the reference site's
+component pages draw every component on the material it is assigned. Haze, Stone and the
+Mirage family of overlays appear in the sections above, in the compositions each is
+intended for.
