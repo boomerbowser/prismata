@@ -24394,6 +24394,55 @@
    },
    "core": "25pt (R-7)",
    "why": "The slot is the 16pt ring and its 16pt gap. The tracks and their lengths are R-7's, unchanged."
+  },
+  {
+   "id": "R-65",
+   "status": "ruled: icons are drawn 1.5x the size they were, for readability; Meridian gave a range of 1.5x to 2x and asked Claude to choose. Every glyph is drawn at 1.5x about the centre of its box, its strokes stay 2pt, and a control's own mark (a checkbox's check) keeps its box.",
+   "date": "2026-12-18",
+   "key": "icon",
+   "value": {
+    "scale": 1.5,
+    "stroke": 2
+   },
+   "core": "core's icons render in 18-24px boxes at a 1.8px stroke; the baseline's own glyphs are 2pt at every size (call 4A)",
+   "why": "Beside 16pt text the drawn glyphs were 8-12pt across, smaller than the text's cap height. At 1.5x a 20pt box holds a 12-18pt glyph, which reads at arm's length and still sits inside a 44pt target with room around it; at 2x the plus in a 44pt icon button would fill 60% of it and the tree's chevron would crowd its 36pt row."
+  },
+  {
+   "id": "R-66",
+   "status": "ruled (core PR #47, question 1, A): R-65's 1.5x stands and every spacing floor holds. A layout measures a glyph by the box it is drawn in now and makes room: an icon-only control whose glyph would cross the edge floor grows to 50pt, a symbol well or small badge grows by 4pt, and a glyph's inset and its gap to a label are measured from its new extent.",
+   "date": "2026-12-18",
+   "key": "icon",
+   "value": {
+    "control": 50,
+    "well": 4
+   },
+   "core": "icon-only controls 44pt; symbol wells 24 and 28pt",
+   "why": "At 1.5x about the centre a glyph crossed the spacing floors (R-46, 10A) in 40 places across 27 components. 50 is the smallest even size that keeps the 16pt edge floor around an 18pt chevron or a 16pt copy glyph at 1.5x; 4pt more keeps the 8pt floor in a symbol well."
+  },
+  {
+   "id": "R-67",
+   "status": "ruled (core PR #47, question 2, A): controls keep 44pt. Inside a control (a Shell no taller than control.height) a glyph's edge and corner floors are measured to its box, its drawn extent divided by icon.scale about its centre, so it may reach a quarter of its box past it. Wells, gaps, fields and every glyph outside a control still grow as R-66 answered. The controls R-66 grew to 50pt return to 44.",
+   "date": "2026-12-19",
+   "key": "icon",
+   "value": {
+    "control": 44,
+    "inControl": "box",
+    "field": 50
+   },
+   "core": "R-66: icon-only controls grew to 50pt",
+   "why": "At 1.5x a glyph's frame is 16 to 24pt across, and a 44pt control keeps 16pt above and below only up to 12pt. Measured to its box, every glyph in a 44pt control holds the floor, so rows stay even, targets stay 44 and every glyph stays 1.5x. Outside a control a field's well grows to hold its glyph: 50 is the smallest even size that keeps 16pt above and below the 1.5x magnifier (16pt box) and calendar (18pt box); the builder measures it from the glyph's drawing."
+  },
+  {
+   "id": "IC-1",
+   "status": "ruled (questions/2026-12-18-icons-questions.md, all A; plan/2026-12-19-icons-plan.md, 1A 2A): Prismata draws its own 117 icons on one construction, from record/icons.json",
+   "date": "2026-12-19",
+   "key": "icon",
+   "value": {
+    "set": "record/icons.json",
+    "grid": 24
+   },
+   "core": "R-65: the builder drew bars and ovals and scaled each glyph by icon.scale about its box",
+   "why": "Each icon is drawn from record/icons.json into the box its caller gives, with a 2pt stroke at every size and its 16pt drawing at 16pt and under. The drawings carry the 1.5x of R-65, so the builder no longer scales them; icon.scale stays as R-67 measures a glyph inside a control to its box divided by it. Eye, eye-off, copy, calendar and search keep R-65 extent (IC-2.1 A)."
   }
  ],
  "explorations": {
@@ -36694,6 +36743,16 @@
   "checks": {
    "depthKeptAt15": 0.85
   }
+ },
+ "icon": {
+  "scale": 1.5,
+  "stroke": 2,
+  "control": 44,
+  "well": 4,
+  "inControl": "box",
+  "field": 50,
+  "set": "record/icons.json",
+  "grid": 24
  },
  "components": [
   {

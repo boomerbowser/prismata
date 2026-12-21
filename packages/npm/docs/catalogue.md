@@ -2255,7 +2255,7 @@ A scrim over a region with a centred activity mark, blocking interaction. The pr
 
 ### Empty state
 
-An explanation of why a region is empty, with the action that would fill it. A Frost panel holding a raised Haze reading fill with a square glyph when empty, a search glyph when no results, a flat symbol well (a close glyph) when error or unauthorised, a title and a body; and an action button. Error and unauthorised mark the symbol well with the danger pair.
+An explanation of why a region is empty, with the action that would fill it. A Frost panel holding a raised Haze reading fill with a folder glyph when empty, a search glyph when no results, a flat symbol well (a close glyph) when error or unauthorised, a title and a body; and an action button. Error and unauthorised mark the symbol well with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>empty, no-results, error, unauthorised</td></tr>

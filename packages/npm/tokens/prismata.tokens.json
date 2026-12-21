@@ -4534,6 +4534,21 @@
         "$type": "dimension",
         "$value": "24px",
         "$description": "The single icon inside an icon button"
+      },
+      "scale": {
+        "$type": "number",
+        "$value": 1.5,
+        "$description": "R-65: a glyph is drawn this many times the size of its box, about the box's centre. Strokes stay 2pt. A control's own mark, such as a checkbox's check, keeps its box. R-66: the layout makes room for the glyph's new extent. R-67: inside a control, which keeps its size, the floors are measured to the glyph's box, its extent divided by this factor."
+      },
+      "well": {
+        "$type": "dimension",
+        "$value": "4px",
+        "$description": "R-66: how much a symbol well or small badge grows so its glyph at R-65's size keeps the 8pt edge floor."
+      },
+      "field": {
+        "$type": "dimension",
+        "$value": "50px",
+        "$description": "R-67: the well of a field whose glyph at R-65's size would cross the 16pt floor at 44pt (the magnifier, the calendar) grows to this height."
       }
     },
     "choice": {

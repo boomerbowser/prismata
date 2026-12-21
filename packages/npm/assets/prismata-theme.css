@@ -97,6 +97,9 @@
   --pr-chart-link-opacity: 0.45;
   --pr-chart-gauge-sweep: 270deg;
   --pr-progress-ring-stroke: 6px;
+  --pr-icon-scale: 1.5;
+  --pr-symbol-well-size: 36px;
+  --pr-icon-field: 50px;
   --pr-content-muted: #4B3D71;
   --pr-content-own-text: #341767;
   --pr-stone-feather: 1.95px;
@@ -386,6 +389,9 @@
   --pr-chart-link-opacity: 0.45;
   --pr-chart-gauge-sweep: 270deg;
   --pr-progress-ring-stroke: 6px;
+  --pr-icon-scale: 1.5;
+  --pr-symbol-well-size: 36px;
+  --pr-icon-field: 50px;
   --pr-content-muted: #4B3D71;
   --pr-content-own-text: #341767;
   --pr-stone-feather: 1.95px;
@@ -667,6 +673,9 @@
   --pr-chart-link-opacity: 0.45;
   --pr-chart-gauge-sweep: 270deg;
   --pr-progress-ring-stroke: 6px;
+  --pr-icon-scale: 1.5;
+  --pr-symbol-well-size: 36px;
+  --pr-icon-field: 50px;
   --pr-content-muted: #CCC5E9;
   --pr-content-own-text: #DFD8FF;
   --pr-stone-feather: 1.95px;
