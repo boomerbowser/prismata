@@ -159,6 +159,9 @@
     states.forEach((st,k)=>{
       const S=K[st]||{};
       out[`--pr-button-${st}-shadow`]=sketchOrder(aligned[k],true);
+      /* The same list for a shell with no border, whose rim is the list's own top layer
+         (prismata.css, "The rim as Sketch strokes it"): its inner layers start at the edge. */
+      out[`--pr-button-${st}-glass`]=sketchOrder(aligned[k],false);
       out[`--pr-button-${st}-offset`]=`${fmt(S.translateY||0)}px`;
       out[`--pr-button-${st}-light-opacity`]=String(S.lightOpacity==null?1:S.lightOpacity);
     });
