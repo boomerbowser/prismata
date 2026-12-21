@@ -33,6 +33,7 @@ export const DRAWN = {
   'data-display': { document: '06 Data display and typography', page: 'Data display', board: (m) => `Data display / Prism / ${m}`, cell: (id, st) => `Comp / ${id} / ${st}` },
   typography: { document: '06 Data display and typography', page: 'Typography', board: (m) => `Typography / Prism / ${m}`, cell: (id, st) => `Comp / ${id} / ${st}` },
   charts: { document: '08 Charts', page: 'Charts', board: (m) => `Charts / Prism / ${m}`, cell: (id, st) => `Comp / ${id} / ${st}` },
+  commerce: { document: '09 Media and commerce', page: 'Commerce', board: (m) => `Commerce / Prism / ${m}`, cell: (id, st) => `Comp / ${id} / ${st}` },
   media: { document: '09 Media and commerce', page: 'Media', board: (m) => `Media / Prism / ${m}`, cell: (id, st) => `Comp / ${id} / ${st}` },
   utility: { document: '07 Layout and utility', page: 'Utility', board: (m) => `Utility / Prism / ${m}`, cell: (id, st) => `Comp / ${id} / ${st}` },
   layout: { document: '07 Layout and utility', page: 'Layout', board: (m) => `Layout / Prism / ${m}`, cell: (id, st) => `Comp / ${id} / ${st}` },
