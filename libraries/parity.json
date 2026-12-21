@@ -3056,7 +3056,8 @@
       "name": "Highlight",
       "category": "typography",
       "surface": [
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "highlight"
@@ -3149,7 +3150,9 @@
       "name": "Code block",
       "category": "typography",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",

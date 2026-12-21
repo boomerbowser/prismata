@@ -155,6 +155,29 @@
     "floating-window",
     "overlay-arrow"
    ]
+  },
+  {
+   "category": "typography",
+   "file": "typography.json",
+   "components": [
+    "title",
+    "text",
+    "blockquote",
+    "mark",
+    "prose",
+    "highlight",
+    "number-formatter",
+    "display",
+    "heading",
+    "lead",
+    "prose-list",
+    "code-block",
+    "truncate",
+    "cite",
+    "abbreviation",
+    "text-balance",
+    "gradient-text"
+   ]
   }
  ],
  "pending": [
@@ -164,7 +187,6 @@
   "data-display",
   "media",
   "screens",
-  "typography",
   "utility"
  ]
 }
