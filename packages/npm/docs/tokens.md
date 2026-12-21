@@ -893,7 +893,7 @@ What a value means: the surface a card sits on, the duration a control settles o
 
 Values that belong to one component family and would be wrong to reuse elsewhere. This tier exists so a component can be specific without inventing a private constant.
 
-64 tokens.
+65 tokens.
 
 ### Component · action
 
@@ -910,15 +910,16 @@ Values that belong to one component family and would be wrong to reuse elsewhere
 
 | Token | Type | Value | Meaning |
 | --- | --- | --- | --- |
-| `component.scrollbar.width` | dimension | `10px` | Scrollbar track width |
+| `component.scrollbar.width` | dimension | `6px` | Scrollbar width: the track and the thumb are one 6pt bar with fully round ends, as the scroll area draws it |
 | `component.scrollbar.thumbMinLength` | dimension | `32px` | Shortest a thumb may become, so a very long surface stays draggable |
-| `component.scrollbar.inset` | dimension | `2px` | Gap between the thumb and the track edge |
+| `component.scrollbar.inset` | dimension | `0px` | Gap between the thumb and the track edge: none, the thumb fills the track across |
 
 ### Component · scrollArea
 
 | Token | Type | Value | Meaning |
 | --- | --- | --- | --- |
 | `component.scrollArea.fadeDepth` | dimension | `24px` | Depth of the scroll area edge fade, and the scroll padding that keeps focus clear of it |
+| `component.scrollArea.inset` | dimension | `8px` | Gap between a scroll area's drawn scrollbar and the viewport's edges, at its side and at both ends |
 
 ### Component · layout
 

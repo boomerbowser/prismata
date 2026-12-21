@@ -2315,7 +2315,9 @@
            "drawnAs": "Selected tint",
            "when": [
             "applied"
-           ]
+           ],
+           "drawnWithin": "Pad",
+           "content": "Raised when applied, as 09 draws it (Meridian, 20 December 2026): the tint lies on the pad, the chip is not dipped"
           },
           {
            "name": "Label",
@@ -2436,7 +2438,9 @@
            "drawnAs": "Selected tint",
            "when": [
             "applied"
-           ]
+           ],
+           "drawnWithin": "Pad",
+           "content": "Raised when applied, as 09 draws it (Meridian, 20 December 2026): the tint lies on the pad, the chip is not dipped"
           },
           {
            "name": "Label",

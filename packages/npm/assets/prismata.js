@@ -345,6 +345,9 @@
       '--pr-scrollbar-thumb-min':data.component.scrollbar.thumbMinLength+'px',
       '--pr-scrollbar-inset':data.component.scrollbar.inset+'px',
       '--pr-scroll-fade':data.component.scrollArea.fadeDepth+'px',
+      /* The scroll area's own scrollbar, the one the baseline draws: 6pt across, 8pt in
+         from the viewport's side and from both ends. */
+      '--pr-scroll-area-inset':data.component.scrollArea.inset+'px',
       /* An overlay's pointer, and the widths past which an anchored surface stops
          being anchored to anything. */
       '--pr-overlay-arrow-size':data.component.overlayArrow.size+'px',
@@ -446,6 +449,10 @@
       '--pr-scrollbar-frost-thumb':s.reduced?p.text:rgba(p.text,0.55),
       '--pr-scrollbar-resin-thumb':s.reduced?p.primary:rgba(p.primary,0.80),
       '--pr-scrollbar-track':s.reduced?p.surfaceAlt:rgba(p.outline,0.12),
+      /* A scroll area has no material, so its scrollbar is neither Frost's nor Resin's: the
+         baseline draws it in the palette's muted ink, the thumb at 60% on a track at 16%. */
+      '--pr-scroll-area-thumb':s.reduced?p.muted:rgba(p.muted,0.60),
+      '--pr-scroll-area-track':s.reduced?p.surfaceAlt:rgba(p.muted,0.16),
       '--pr-overlay-dim':rgba(data.material.mirageColor,data.material.mirageOpacity),
       '--pr-mirage-fill':rgba(data.material.mirageColor,data.material.mirageOpacity),
       '--pr-label-fill':s.reduced?p.surface:rgba(p.surface,dark?data.material.labelVeilDark:data.material.labelVeil),

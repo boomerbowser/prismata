@@ -290,6 +290,10 @@ state for display, so a specimen can show every state the baseline draws: `focus
 `success`, `attention`, `danger` or `info`, paints its pad and label with that signal pair
 (R-30).
 
+A selected control dips, with the selected tint over its pad. An applied filter chip is the
+one exception the baseline draws: add `.pr-applied` to a pressed toggle chip and it stays raised,
+with the tint on its pad alone (09's filter panel; Meridian, 20 December 2026).
+
 A field's signal draws the well's edge in the signal's ink, 1.5px inside it, as the baseline
 draws a signal on a well: `aria-invalid="true"` on the field draws it in the danger ink, and
 `data-prismata-signal` on the `.pr-field-shell` names any other signal (an attention for a
@@ -308,6 +312,7 @@ A status shows its signal on one small part, never on the panel that holds it, w
 | `.pr-progress` | The bar: a dipped groove, its fill `--pr-progress-value` wide. With a signal, the fill takes its ink. |
 | `.pr-progress-ring`, `.pr-progress-ring.half` | The ring and the half ring: an arc of `--pr-progress-value`, `--pr-progress-ring-stroke` thick, `--pr-progress-ring-size` across. Its reading or its glyph is its content. |
 | `.pr-loader` | The loading ring on its own, 24px across and 3px thick (`--pr-loader-size`, `--pr-loader-stroke`). |
+| `[aria-busy=true] > .pr-loading-ring` | A row, card or summary held while its work runs: the button's ring, 16px across and 2px thick, shown and turning while its parent is busy. It holds still under reduced motion. |
 | `.pr-meter` with `.pr-meter-segment` | Shares of one whole. Each segment's `--pr-meter-value` is its share, coloured in the chart series' order. |
 | `.pr-unread-mark` | The 10px dot before an unread message's title. |
 | `.pr-target-highlight` | The ring a tour draws 5px outside its target. Put it in the target, or over it, with `--pr-target-radius` as the target's corner. |

@@ -38,6 +38,9 @@
     { "path": "component.progress.ringStroke", "ruling": "R-63", "why": "Progress rings, the half ring and the gauge are 6 thick, as the board draws them; 3.2.2 had 8." },
     { "path": "component.icon.scale", "ruling": "R-65", "why": "Icons are drawn 1.5 times the size of their box, for readability; 3.2.2 had no such factor." },
     { "path": "component.icon.well", "ruling": "R-66", "why": "A symbol well or small badge grows 4pt so its glyph at 1.5x keeps the 8pt floor; 3.2.2 had no such step." },
-    { "path": "component.icon.field", "ruling": "R-67", "why": "A field holding the magnifier or the calendar at 1.5x has a 50pt well so 16pt holds above and below it; 3.2.2 had no such height." }
+    { "path": "component.icon.field", "ruling": "R-67", "why": "A field holding the magnifier or the calendar at 1.5x has a 50pt well so 16pt holds above and below it; 3.2.2 had no such height." },
+    { "path": "component.scrollbar.width", "ruling": "R-64", "why": "The baseline draws one scrollbar, the scroll area's: a 6pt bar, track and thumb the same width with round ends. 3.2.2 had a 10px track." },
+    { "path": "component.scrollbar.inset", "ruling": "R-64", "why": "The drawn thumb fills its track across (no gap). 3.2.2 inset it 2px." },
+    { "path": "component.scrollArea.inset", "ruling": "R-64", "why": "The scroll area draws its scrollbar 8pt in from the viewport's side and from both ends; 3.2.2 had no drawn scrollbar." }
   ]
 }
