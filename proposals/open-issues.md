@@ -5,11 +5,36 @@ not fixed. Each entry says what is wrong, why it matters, where it is, and what
 closing it would take.
 
 <!-- rulings-summary -->
-**No entry is open.** Every decision from the media, text and recipe work of 2 October
-2026 ([`2026-10-02-media-text-and-recipe-parity.md`](2026-10-02-media-text-and-recipe-parity.md))
-and every decision left on 29 September 2026 ([`2026-09-29-rulings.md`](2026-09-29-rulings.md))
-was ruled on and is built.
+**One entry is open:** D-43, glass parity on the web, for a release after 4.0.
 <!-- /rulings-summary -->
+
+## Open
+
+### D-43. Glass on the web is the closest approximation of the baseline, not full parity
+
+**What is wrong.** The B-7 conformance runner (`tools/conformance.mjs` in prismata-preview)
+renders the all-palettes button board with core's full fidelity tier and compares it with
+Sketch's own export. The glass is within 1.85 levels outer and 0.93 inside in light, and 2.26 and
+1.54 in dark. P-51 A's tolerance is 1.3 and 0.7. As pixels, Glimmer (light 2.51, dark 3.26) and
+Reverie light (2.53) miss the 2.0 overlay tolerance; the unblurred overlays are within it.
+
+**What is known.** The Plastic under the glass matches the board within 0.5 levels, the
+ellipses of its three gradients included, so the ground is not the cause. The difference is in
+the glass's colour step: Sketch's glass (blur type 4, with saturation and brightness) against
+the web's `backdrop-filter` and, on the full tier, the bend filter's colour matrix. On the full
+tier, adding (brightness - 1) / 2 to RGB after saturating is the closest of four settings tried
+(/2, /4, none, /1.33). Fitting the parameters of CSS's own filter chain to the Glimmer board
+gave different values per mode and did not converge, so no rule was adopted.
+
+**Why it matters.** Glass is the material Prismata is known by. A platform that renders like
+Sketch takes the record as written; the web is measurably brighter in its blurred glass.
+
+**Closing it.** Model Sketch's glass colour step from a scene drawn for the purpose: a flat
+ground of known colours behind each glass. The rule it gives for the record's saturation and
+brightness has to hold in both modes before it goes into `prismata.css` and `fidelity.js`; the
+runner then shows whether the glass is within 1.3 and 0.7. Meridian, 20 December 2026: "find the closest possible
+approximation of the baseline on the web and designate full parity as an issue for post-4.0
+versions of Prismata".
 
 ## Closed most recently
 
