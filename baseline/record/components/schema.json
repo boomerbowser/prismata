@@ -130,6 +130,10 @@
      "type": "string",
      "description": "The drawing's layer name, where it differs from the part's name."
     },
+    "drawnWithin": {
+     "type": "string",
+     "description": "A sibling part whose own layer this part's layers follow in the drawing, before that sibling's inner parts (the rich-text surface draws its label after the shell, before the tools). Drawing order only: the anatomy keeps the part where it is."
+    },
     "surface": {
      "type": "string"
     },

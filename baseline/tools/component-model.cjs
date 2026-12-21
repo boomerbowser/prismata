@@ -8,7 +8,10 @@
 // (tools/check-model.mjs) and never draws them.
 //
 // A drawing is compared by its leaves: the shapes and texts of a cell, depth first, with
-// groups set aside. A glyph (a layer named "Glyph / …", group or not) is one leaf, "Glyph".
+// groups set aside. A glyph is drawn as strokes (layers named "Glyph / <stroke>", group or
+// not); a run of strokes is read as glyphs by the stroke lists in patterns.json, each glyph one
+// leaf, "Glyph / <glyph>". A symbol part names its glyph with drawnAs; one that does not (a
+// pattern's icon, which each instance chooses) matches any one glyph.
 // The model's leaves are matched in order. A drawn leaf the model does not expect there may
 // be a state layer (drawn by a state family or a dark refinement: each may appear only in the
 // families or modes it names, and a material layer only after the leaf it follows) or one of
@@ -42,6 +45,8 @@
     const SL = patterns.stateLayers || [];
     const NOTES = patterns.notes || [];
     const STAND = patterns.standIns || {};
+    const GLYPHS = patterns.glyphs || {};
+    const GLYPH_LIST = Object.keys(GLYPHS).map((k) => ({ name: k, strokes: GLYPHS[k] })).sort((a, b) => b.strokes.length - a.strokes.length);
     const slByName = {};
     for (const s of SL) slByName[s.name] = s;
 
@@ -61,15 +66,24 @@
 
     const on = (when, state) => !when || when.indexOf(state) !== -1;
 
-    // The leaves a part list draws in a state, in drawing order.
-    function leaves(parts, state, out) {
+    // The leaves a part list draws in a state, in drawing order. owners (optional) gets, for
+    // each leaf, the names of the parts it belongs to, outermost first.
+    function leaves(parts, state, out, owners, path) {
+      path = path || [];
+      const push = (n, names) => { out.push(n); if (owners) owners.push(names); };
       for (const p of parts || []) {
         if (!on(p.when, state)) continue;
-        if (p.pattern) { instanceLeaves(p, state, out); continue; }
-        if (p.standIn) { const s = STAND[p.standIn]; if (!s) throw new Error('model: no stand-in ' + p.standIn); for (const l of s.leaves) out.push(l); continue; }
+        if (p.drawnWithin) { // drawn inside its sibling's run, below
+          if (!parts.some((q) => q.name === p.drawnWithin)) throw new Error('model: ' + p.name + ' is drawn within ' + p.drawnWithin + ', which is not its sibling');
+          continue;
+        }
+        const here = path.concat(p.name);
+        if (p.pattern) { const o = []; instanceLeaves(p, state, o); for (const l of o) push(l, here); continue; }
+        if (p.standIn) { const s = STAND[p.standIn]; if (!s) throw new Error('model: no stand-in ' + p.standIn); for (const l of s.leaves) push(l, here); continue; }
         const n = typeof p.repeats === 'number' ? p.repeats : 1; // a part drawn a fixed number of times
-        if (LEAF_KINDS.indexOf(p.kind) !== -1) for (let k = 0; k < n; k++) out.push(p.kind === 'symbol' ? 'Glyph' : drawn(p));
-        leaves(p.parts, state, out);
+        if (LEAF_KINDS.indexOf(p.kind) !== -1) for (let k = 0; k < n; k++) push(leafName(p), here);
+        for (const q of parts) if (q.drawnWithin === p.name) leaves([Object.assign({}, q, { drawnWithin: undefined })], state, out, owners, path);
+        leaves(p.parts, state, out, owners, here);
       }
       return out;
     }
@@ -81,34 +95,72 @@
         if (hidden.indexOf(p.name) !== -1) continue;
         if (p.optional) { const sel = w[p.name]; if (!sel || (Array.isArray(sel) && sel.indexOf(state) === -1)) continue; }
         if (!on(p.when, state)) continue;
-        out.push(p.kind === 'symbol' ? 'Glyph' : drawn(p));
+        out.push(leafName(p));
       }
+    }
+    function leafName(p) {
+      if (p.kind !== 'symbol') return drawn(p);
+      if (!p.drawnAs) return 'Glyph';
+      if (!GLYPHS[p.drawnAs]) throw new Error('model: ' + p.name + ' draws glyph ' + p.drawnAs + ', which patterns.json does not list');
+      return 'Glyph / ' + p.drawnAs;
     }
     // a drawn name may be a record value ("@overlays.defaultName": the overlay a scrim is drawn as)
     function drawn(p) { const d = p.drawnAs || p.name; return d.charAt(0) === '@' ? String(ref(d.slice(1))) : d; }
     function expected(id, state) { return leaves(component(id).parts, state, []); }
 
     // Leaves of a drawn tree: { name, layers? } nodes.
-    function drawnLeaves(node, out) {
-      out = out || [];
-      for (const l of node.layers || []) {
-        if (/^Glyph \//.test(l.name)) { if (out[out.length - 1] !== 'Glyph') out.push('Glyph'); continue; }
-        if (l.layers && l.layers.length) drawnLeaves(l, out); else if (!l.layers) out.push(l.name);
+    function drawnLeaves(node) {
+      const out = [];
+      let run = [];
+      const flush = () => {
+        let i = 0;
+        while (i < run.length) {
+          const g = GLYPH_LIST.find((x) => x.strokes.every((s, k) => run[i + k] === s));
+          if (g) { out.push('Glyph / ' + g.name); i += g.strokes.length; } else { out.push(GLYPH_LIST.length ? 'Glyph / ?' + run[i] : 'Glyph'); i++; }
+        }
+        run = [];
+      };
+      (function walk(n) {
+        for (const l of n.layers || []) {
+          if (/^Glyph \//.test(l.name)) { run.push(l.name.slice(8)); continue; }
+          if (l.layers && l.layers.length) walk(l); else if (!l.layers) { flush(); out.push(l.name); }
+        }
+      })(node);
+      flush();
+      return out;
+    }
+    const same = (got, want) => got === want || (want === 'Glyph' && /^Glyph \/ [^?]/.test(got));
+
+    // What differs between a drawn cell and the model: [] when they match.
+    // A state that changes one part (its family or its tint) says where that state's layers
+    // are drawn: each layer of that family must sit against that part's leaves (just before,
+    // among or just after them), so a drawing that bends the wrong part fails.
+    function claims(id, state, family) {
+      const st = (component(id).states || {})[state], out = [];
+      for (const name of Object.keys((st && st.parts) || {})) {
+        const ch = st.parts[name];
+        if (ch.family === family || (ch.tint && family === 'dipped')) out.push({ name, family: ch.family, tint: ch.tint });
       }
       return out;
     }
-
-    // What differs between a drawn cell and the model: [] when they match.
     function compareCell(id, state, family, mode, tree) {
-      const got = drawnLeaves(tree), want = expected(id, state), probs = [];
+      const owners = [], got = drawnLeaves(tree), want = leaves(component(id).parts, state, [], owners), probs = [];
+      const cl = claims(id, state, family);
+      const span = (name) => { let a = -1, b = -1; owners.forEach((o, i) => { if (o.indexOf(name) !== -1) { if (a < 0) a = i; b = i; } }); return [a, b]; };
+      const placed = (layer, w) => {
+        const fit = cl.filter((c) => (layer.name === 'Selected tint' ? c.tint || c.family === 'dipped' : c.family && layer.families && layer.families.indexOf(c.family) !== -1));
+        if (!fit.length) return null;
+        for (const c of fit) { const sp = span(c.name); if (sp[0] < 0) return `${id} ${state}: the state names part ${c.name}, which this state does not draw`; if (w >= sp[0] && w <= sp[1] + 1) return null; }
+        return `${id} ${state} (${mode}): "${layer.name}" is drawn by ${owners[w] ? owners[w].join(' / ') : 'the end'}, not by ${fit.map((c) => c.name).join(' or ')}, which the state changes`;
+      };
       let w = 0, prev = null;
       for (let i = 0; i < got.length; i++) {
         const n = got[i];
-        if (w < want.length && n === want[w]) { w++; prev = n; continue; }
+        if (w < want.length && same(n, want[w])) { w++; prev = n; continue; }
         if (n === 'Transition note' && got.indexOf('Part-way note', i) !== -1) {
           // a movement drawn part-way: a run of the cell's own leaves, drawn again
-          const end = got.indexOf('Part-way note', i), run = got.slice(i + 1, end).filter((x) => !(slByName[x] && want.indexOf(x) === -1)).join('|');
-          if (run && want.join('|').indexOf(run) === -1) probs.push(`${id} ${state}: the part-way drawing [${got.slice(i + 1, end).join(', ')}] is not a run of the model's parts`);
+          const end = got.indexOf('Part-way note', i), part = got.slice(i + 1, end).filter((x) => !(slByName[x] && want.indexOf(x) === -1));
+          if (part.length && !want.some((_, k) => part.every((x, j) => k + j < want.length && same(x, want[k + j])))) probs.push(`${id} ${state}: the part-way drawing [${got.slice(i + 1, end).join(', ')}] is not a run of the model's parts`);
           i = end; prev = 'Part-way note'; continue;
         }
         if (NOTES.indexOf(n) !== -1) { prev = n; continue; }
@@ -117,6 +169,7 @@
           if (s.families && s.families.indexOf(family) === -1) probs.push(`${id} ${state}: "${n}" is drawn, but the ${family} family does not draw it`);
           if (s.modes && s.modes.indexOf(mode) === -1) probs.push(`${id} ${state}: "${n}" is drawn in ${mode} mode, which does not draw it`);
           if (s.follows && prev !== s.follows) probs.push(`${id} ${state}: "${n}" is drawn after "${prev}", not after "${s.follows}"`);
+          if (!s.modes) { const pl = placed(s, w); if (pl) probs.push(pl); }
           prev = n; continue;
         }
         probs.push(`${id} ${state} (${mode}): drawn [${got.join(', ')}], the model says [${want.join(', ')}]`);

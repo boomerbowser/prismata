@@ -1,0 +1,5925 @@
+{
+ "$about": "Prismata's component model: inputs. Written from the builder's drawings of 04 Actions and inputs (the input drawers). Each part is named as the drawing names its layer; geometry is references into record/seed.json; a number that is not a reference is layout. A part drawn only in some states says so with when; a part whose material changes with a state (a well drawn flat when read-only, a cell dipped when chosen) is written once for each material.",
+ "category": "inputs",
+ "components": [
+  {
+   "id": "text-input",
+   "role": "text-entry",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.fieldRim",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       },
+       "when": [
+        "idle",
+        "hover",
+        "focus",
+        "filled",
+        "invalid",
+        "disabled"
+       ]
+      },
+      {
+       "name": "Flat well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "flat",
+       "drawnAs": "Haze",
+       "when": [
+        "read-only"
+       ],
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       }
+      },
+      {
+       "name": "Caret",
+       "kind": "mark",
+       "when": [
+        "focus"
+       ]
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body"
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "when": [
+      "invalid",
+      "read-only"
+     ],
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "textarea",
+   "role": "text-entry",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.fieldRim",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       },
+       "when": [
+        "idle",
+        "hover",
+        "focus",
+        "filled",
+        "invalid",
+        "disabled"
+       ]
+      },
+      {
+       "name": "Flat well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "flat",
+       "drawnAs": "Haze",
+       "when": [
+        "read-only"
+       ],
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       }
+      },
+      {
+       "name": "Caret",
+       "kind": "mark",
+       "when": [
+        "focus"
+       ]
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body"
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "when": [
+      "invalid",
+      "read-only"
+     ],
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "number-input",
+   "role": "text-entry",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.fieldRim",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       }
+      },
+      {
+       "name": "Caret",
+       "kind": "mark",
+       "when": [
+        "focus"
+       ]
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body"
+      },
+      {
+       "name": "Divider",
+       "kind": "divider",
+       "drawnAs": "Hairline"
+      },
+      {
+       "name": "Decrease",
+       "kind": "symbol",
+       "role": "action",
+       "drawnAs": "minus"
+      },
+      {
+       "name": "Increase",
+       "kind": "symbol",
+       "role": "action",
+       "drawnAs": "plus"
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "when": [
+      "invalid"
+     ],
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    },
+    "at-min": {
+     "parts": {
+      "Decrease": {
+       "family": "quiet"
+      }
+     }
+    },
+    "at-max": {
+     "parts": {
+      "Increase": {
+       "family": "quiet"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "password-input",
+   "role": "text-entry",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.fieldRim",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       }
+      },
+      {
+       "name": "Caret",
+       "kind": "mark",
+       "when": [
+        "focus"
+       ]
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body"
+      },
+      {
+       "name": "Hide",
+       "kind": "symbol",
+       "role": "action",
+       "drawnAs": "eye-off",
+       "when": [
+        "revealed"
+       ]
+      },
+      {
+       "name": "Reveal",
+       "kind": "symbol",
+       "role": "action",
+       "drawnAs": "eye",
+       "when": [
+        "idle",
+        "focus",
+        "invalid",
+        "disabled"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "when": [
+      "invalid"
+     ],
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "search-input",
+   "role": "text-entry",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.fieldRim",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       }
+      },
+      {
+       "name": "Search",
+       "kind": "symbol",
+       "drawnAs": "search",
+       "when": [
+        "idle",
+        "focus",
+        "filled",
+        "disabled"
+       ]
+      },
+      {
+       "name": "Caret",
+       "kind": "mark",
+       "when": [
+        "focus"
+       ]
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body"
+      },
+      {
+       "name": "Clear",
+       "kind": "symbol",
+       "role": "action",
+       "drawnAs": "close",
+       "when": [
+        "filled"
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {}
+  },
+  {
+   "id": "mask-input",
+   "role": "text-entry",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.fieldRim",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       }
+      },
+      {
+       "name": "Caret",
+       "kind": "mark",
+       "when": [
+        "focus-visible"
+       ]
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body"
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "when": [
+      "invalid"
+     ],
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "json-input",
+   "role": "text-entry",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.fieldRim",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       }
+      },
+      {
+       "name": "Caret",
+       "kind": "mark",
+       "when": [
+        "focus-visible"
+       ]
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body"
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "when": [
+      "invalid"
+     ],
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "pin-input",
+   "role": "text-entry",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Digits",
+     "kind": "region",
+     "geometry": {
+      "gap": "spacingProposal.densities.comfortable.floors.beside"
+     },
+     "parts": [
+      {
+       "name": "Digit 1",
+       "kind": "segment",
+       "role": "text-entry",
+       "parts": [
+        {
+         "name": "Shell",
+         "kind": "shell",
+         "surface": "control",
+         "level": "float",
+         "geometry": {
+          "rim": "spacingProposal.fieldRim",
+          "corner": "shape.wellRadius"
+         },
+         "parts": [
+          {
+           "name": "Well",
+           "kind": "well",
+           "surface": "haze",
+           "level": "dipped",
+           "role": "text-entry",
+           "drawnAs": "Haze dipped",
+           "geometry": {
+            "height": "inputGeometry.field.minH",
+            "corner": "shape.wellRadius",
+            "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+           }
+          },
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "label",
+           "drawnAs": "Digit",
+           "when": [
+            "partial",
+            "complete",
+            "invalid"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Digit 2",
+       "kind": "segment",
+       "role": "text-entry",
+       "parts": [
+        {
+         "name": "Shell",
+         "kind": "shell",
+         "surface": "control",
+         "level": "float",
+         "geometry": {
+          "rim": "spacingProposal.fieldRim",
+          "corner": "shape.wellRadius"
+         },
+         "parts": [
+          {
+           "name": "Well",
+           "kind": "well",
+           "surface": "haze",
+           "level": "dipped",
+           "role": "text-entry",
+           "drawnAs": "Haze dipped",
+           "geometry": {
+            "height": "inputGeometry.field.minH",
+            "corner": "shape.wellRadius",
+            "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+           }
+          },
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "label",
+           "drawnAs": "Digit",
+           "when": [
+            "partial",
+            "complete",
+            "invalid"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Digit 3",
+       "kind": "segment",
+       "role": "text-entry",
+       "parts": [
+        {
+         "name": "Shell",
+         "kind": "shell",
+         "surface": "control",
+         "level": "float",
+         "geometry": {
+          "rim": "spacingProposal.fieldRim",
+          "corner": "shape.wellRadius"
+         },
+         "parts": [
+          {
+           "name": "Well",
+           "kind": "well",
+           "surface": "haze",
+           "level": "dipped",
+           "role": "text-entry",
+           "drawnAs": "Haze dipped",
+           "geometry": {
+            "height": "inputGeometry.field.minH",
+            "corner": "shape.wellRadius",
+            "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+           }
+          },
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "label",
+           "drawnAs": "Digit",
+           "when": [
+            "complete",
+            "invalid"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Digit 4",
+       "kind": "segment",
+       "role": "text-entry",
+       "parts": [
+        {
+         "name": "Shell",
+         "kind": "shell",
+         "surface": "control",
+         "level": "float",
+         "geometry": {
+          "rim": "spacingProposal.fieldRim",
+          "corner": "shape.wellRadius"
+         },
+         "parts": [
+          {
+           "name": "Well",
+           "kind": "well",
+           "surface": "haze",
+           "level": "dipped",
+           "role": "text-entry",
+           "drawnAs": "Haze dipped",
+           "geometry": {
+            "height": "inputGeometry.field.minH",
+            "corner": "shape.wellRadius",
+            "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+           }
+          },
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "label",
+           "drawnAs": "Digit",
+           "when": [
+            "complete",
+            "invalid"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "when": [
+      "invalid"
+     ],
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "focus": {
+     "parts": {
+      "Digit 3": {
+       "family": "focus"
+      }
+     }
+    },
+    "invalid": {
+     "parts": {
+      "Digits": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "tags-input",
+   "role": "text-entry",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.fieldRim",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Tag 1",
+       "kind": "segment",
+       "surface": "haze",
+       "level": "content",
+       "when": [
+        "filled",
+        "at-limit",
+        "duplicate",
+        "invalid"
+       ],
+       "geometry": {
+        "height": "inputGeometry.field.minH"
+       },
+       "parts": [
+        {
+         "name": "Face",
+         "kind": "face",
+         "surface": "haze",
+         "drawnAs": "Haze"
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Tag label"
+        }
+       ]
+      },
+      {
+       "name": "Tag 2",
+       "kind": "segment",
+       "surface": "haze",
+       "level": "content",
+       "when": [
+        "filled",
+        "at-limit",
+        "duplicate",
+        "invalid"
+       ],
+       "geometry": {
+        "height": "inputGeometry.field.minH"
+       },
+       "parts": [
+        {
+         "name": "Face",
+         "kind": "face",
+         "surface": "haze",
+         "drawnAs": "Haze"
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Tag label"
+        }
+       ]
+      },
+      {
+       "name": "Tag 3",
+       "kind": "segment",
+       "surface": "haze",
+       "level": "content",
+       "when": [
+        "at-limit"
+       ],
+       "geometry": {
+        "height": "inputGeometry.field.minH"
+       },
+       "parts": [
+        {
+         "name": "Face",
+         "kind": "face",
+         "surface": "haze",
+         "drawnAs": "Haze"
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Tag label"
+        }
+       ]
+      },
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       }
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body",
+       "when": [
+        "empty",
+        "focus",
+        "duplicate"
+       ],
+       "content": "The placeholder when no tag is chosen; the text being typed (duplicate)"
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "when": [
+      "at-limit",
+      "duplicate",
+      "invalid"
+     ],
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "at-limit",
+        "duplicate",
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-limit": {
+     "parts": {
+      "Well": {
+       "signal": "attention"
+      }
+     }
+    },
+    "duplicate": {
+     "parts": {
+      "Well": {
+       "signal": "attention"
+      }
+     }
+    },
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "token-field",
+   "role": "text-entry",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.fieldRim",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Tag 1",
+       "kind": "segment",
+       "surface": "haze",
+       "level": "content",
+       "when": [
+        "invalid"
+       ],
+       "geometry": {
+        "height": "inputGeometry.field.minH"
+       },
+       "parts": [
+        {
+         "name": "Face",
+         "kind": "face",
+         "surface": "haze",
+         "drawnAs": "Haze"
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Tag label"
+        }
+       ]
+      },
+      {
+       "name": "Tag 2",
+       "kind": "segment",
+       "surface": "haze",
+       "level": "content",
+       "when": [
+        "invalid"
+       ],
+       "geometry": {
+        "height": "inputGeometry.field.minH"
+       },
+       "parts": [
+        {
+         "name": "Face",
+         "kind": "face",
+         "surface": "haze",
+         "drawnAs": "Haze"
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Tag label"
+        }
+       ]
+      },
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       }
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body",
+       "when": [
+        "at-rest",
+        "focus-visible",
+        "disabled"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "when": [
+      "invalid"
+     ],
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "color-input",
+   "role": "text-entry",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.fieldRim",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       }
+      },
+      {
+       "name": "Caret",
+       "kind": "mark",
+       "when": [
+        "focus"
+       ]
+      },
+      {
+       "name": "Swatch",
+       "kind": "mark"
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body"
+      },
+      {
+       "name": "Open",
+       "kind": "symbol",
+       "role": "action",
+       "drawnAs": "chevron"
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "when": [
+      "invalid"
+     ],
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    },
+    {
+     "name": "List",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "when": [
+      "open"
+     ],
+     "geometry": {
+      "inset": "spacingProposal.densities.comfortable.floors.nest",
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Option 1",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        }
+       ]
+      },
+      {
+       "name": "Option 2",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Highlight",
+         "kind": "face",
+         "surface": "haze",
+         "level": "content",
+         "drawnAs": "Haze raised"
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        },
+        {
+         "name": "Check",
+         "kind": "symbol",
+         "drawnAs": "check"
+        }
+       ]
+      },
+      {
+       "name": "Option 3",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "date-input",
+   "role": "text-entry",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.fieldRim",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       }
+      },
+      {
+       "name": "Caret",
+       "kind": "mark",
+       "when": [
+        "focus"
+       ]
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body"
+      },
+      {
+       "name": "Open",
+       "kind": "symbol",
+       "role": "action",
+       "drawnAs": "calendar"
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "when": [
+      "invalid"
+     ],
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    },
+    {
+     "name": "List",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "when": [
+      "open"
+     ],
+     "geometry": {
+      "inset": "spacingProposal.densities.comfortable.floors.nest",
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Option 1",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        }
+       ]
+      },
+      {
+       "name": "Option 2",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Highlight",
+         "kind": "face",
+         "surface": "haze",
+         "level": "content",
+         "drawnAs": "Haze raised"
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        },
+        {
+         "name": "Check",
+         "kind": "symbol",
+         "drawnAs": "check"
+        }
+       ]
+      },
+      {
+       "name": "Option 3",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "time-input",
+   "role": "text-entry",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.fieldRim",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       }
+      },
+      {
+       "name": "Caret",
+       "kind": "mark",
+       "when": [
+        "focus"
+       ]
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body"
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "when": [
+      "invalid"
+     ],
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "rich-text-surface",
+   "role": "text-entry",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label",
+     "drawnWithin": "Shell"
+    },
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.fieldRim",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Tools",
+       "kind": "region",
+       "parts": [
+        {
+         "name": "Tool B",
+         "kind": "label",
+         "type": "label",
+         "role": "action",
+         "drawnAs": "Tool / B"
+        },
+        {
+         "name": "Tool I",
+         "kind": "label",
+         "type": "label",
+         "role": "action",
+         "drawnAs": "Tool / I"
+        },
+        {
+         "name": "Tool U",
+         "kind": "label",
+         "type": "label",
+         "role": "action",
+         "drawnAs": "Tool / U"
+        },
+        {
+         "name": "Tool “",
+         "kind": "label",
+         "type": "label",
+         "role": "action",
+         "drawnAs": "Tool / “"
+        },
+        {
+         "name": "Tool ⋯",
+         "kind": "label",
+         "type": "label",
+         "role": "action",
+         "drawnAs": "Tool / ⋯"
+        }
+       ]
+      },
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       },
+       "when": [
+        "idle",
+        "focus",
+        "selection-active",
+        "selection-toolbar-open",
+        "touch-keyboard-open",
+        "disabled"
+       ]
+      },
+      {
+       "name": "Flat well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "flat",
+       "drawnAs": "Haze",
+       "when": [
+        "read-only"
+       ],
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       }
+      },
+      {
+       "name": "Selection",
+       "kind": "mark",
+       "when": [
+        "selection-active",
+        "selection-toolbar-open"
+       ]
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body"
+      }
+     ]
+    },
+    {
+     "name": "Selection tools",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "when": [
+      "selection-toolbar-open"
+     ],
+     "parts": [
+      {
+       "name": "Bold",
+       "kind": "label",
+       "type": "caption",
+       "role": "action",
+       "drawnAs": "Tool"
+      },
+      {
+       "name": "Italic",
+       "kind": "label",
+       "type": "caption",
+       "role": "action",
+       "drawnAs": "Tool"
+      },
+      {
+       "name": "Link",
+       "kind": "label",
+       "type": "caption",
+       "role": "action",
+       "drawnAs": "Tool"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "touch-keyboard-open": {
+     "parts": {
+      "Tools": {
+       "at": "end"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "mentions",
+   "role": "text-entry",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.fieldRim",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       }
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body"
+      }
+     ]
+    },
+    {
+     "name": "List",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "when": [
+      "triggered",
+      "filtering",
+      "empty"
+     ],
+     "geometry": {
+      "inset": "spacingProposal.densities.comfortable.floors.nest",
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Option 1",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Highlight",
+         "kind": "face",
+         "surface": "haze",
+         "level": "content",
+         "drawnAs": "Haze raised",
+         "when": [
+          "triggered",
+          "filtering"
+         ]
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        }
+       ]
+      },
+      {
+       "name": "Option 2",
+       "kind": "segment",
+       "role": "choice",
+       "when": [
+        "triggered"
+       ],
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {}
+  },
+  {
+   "id": "select",
+   "role": "choice",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.fieldRim",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       }
+      },
+      {
+       "name": "Caret",
+       "kind": "mark",
+       "when": [
+        "focus"
+       ]
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body"
+      },
+      {
+       "name": "Open",
+       "kind": "symbol",
+       "role": "action",
+       "drawnAs": "chevron"
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "when": [
+      "invalid"
+     ],
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    },
+    {
+     "name": "List",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "when": [
+      "open"
+     ],
+     "geometry": {
+      "inset": "spacingProposal.densities.comfortable.floors.nest",
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Option 1",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        }
+       ]
+      },
+      {
+       "name": "Option 2",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Highlight",
+         "kind": "face",
+         "surface": "haze",
+         "level": "content",
+         "drawnAs": "Haze raised"
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        },
+        {
+         "name": "Check",
+         "kind": "symbol",
+         "drawnAs": "check"
+        }
+       ]
+      },
+      {
+       "name": "Option 3",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "native-select",
+   "role": "choice",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.fieldRim",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       }
+      },
+      {
+       "name": "Caret",
+       "kind": "mark",
+       "when": [
+        "focus-visible"
+       ]
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body"
+      },
+      {
+       "name": "Open",
+       "kind": "symbol",
+       "role": "action",
+       "drawnAs": "chevron"
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "when": [
+      "invalid"
+     ],
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "combobox",
+   "role": "choice",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.fieldRim",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       }
+      },
+      {
+       "name": "Caret",
+       "kind": "mark",
+       "when": [
+        "focus"
+       ]
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body"
+      },
+      {
+       "name": "Open",
+       "kind": "symbol",
+       "role": "action",
+       "drawnAs": "chevron"
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "when": [
+      "invalid"
+     ],
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    },
+    {
+     "name": "List",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "when": [
+      "open",
+      "filtering",
+      "empty"
+     ],
+     "geometry": {
+      "inset": "spacingProposal.densities.comfortable.floors.nest",
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Option 1",
+       "kind": "segment",
+       "role": "choice",
+       "when": [
+        "open",
+        "empty"
+       ],
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        }
+       ]
+      },
+      {
+       "name": "Option 2",
+       "kind": "segment",
+       "role": "choice",
+       "when": [
+        "open",
+        "filtering"
+       ],
+       "parts": [
+        {
+         "name": "Highlight",
+         "kind": "face",
+         "surface": "haze",
+         "level": "content",
+         "drawnAs": "Haze raised"
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        },
+        {
+         "name": "Check",
+         "kind": "symbol",
+         "drawnAs": "check",
+         "when": [
+          "open"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Option 3",
+       "kind": "segment",
+       "role": "choice",
+       "when": [
+        "open"
+       ],
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "autocomplete",
+   "role": "choice",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.fieldRim",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       }
+      },
+      {
+       "name": "Caret",
+       "kind": "mark",
+       "when": [
+        "focus-visible"
+       ]
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body"
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "when": [
+      "invalid"
+     ],
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    },
+    {
+     "name": "List",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "when": [
+      "open"
+     ],
+     "geometry": {
+      "inset": "spacingProposal.densities.comfortable.floors.nest",
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Option 1",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        }
+       ]
+      },
+      {
+       "name": "Option 2",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Highlight",
+         "kind": "face",
+         "surface": "haze",
+         "level": "content",
+         "drawnAs": "Haze raised"
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        },
+        {
+         "name": "Check",
+         "kind": "symbol",
+         "drawnAs": "check"
+        }
+       ]
+      },
+      {
+       "name": "Option 3",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "multi-select",
+   "role": "choice",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.fieldRim",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Tag 1",
+       "kind": "segment",
+       "surface": "haze",
+       "level": "content",
+       "when": [
+        "open",
+        "filled",
+        "at-limit",
+        "invalid"
+       ],
+       "geometry": {
+        "height": "inputGeometry.field.minH"
+       },
+       "parts": [
+        {
+         "name": "Face",
+         "kind": "face",
+         "surface": "haze",
+         "drawnAs": "Haze"
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Tag label"
+        }
+       ]
+      },
+      {
+       "name": "Tag 2",
+       "kind": "segment",
+       "surface": "haze",
+       "level": "content",
+       "when": [
+        "open",
+        "filled",
+        "at-limit",
+        "invalid"
+       ],
+       "geometry": {
+        "height": "inputGeometry.field.minH"
+       },
+       "parts": [
+        {
+         "name": "Face",
+         "kind": "face",
+         "surface": "haze",
+         "drawnAs": "Haze"
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Tag label"
+        }
+       ]
+      },
+      {
+       "name": "Tag 3",
+       "kind": "segment",
+       "surface": "haze",
+       "level": "content",
+       "when": [
+        "at-limit"
+       ],
+       "geometry": {
+        "height": "inputGeometry.field.minH"
+       },
+       "parts": [
+        {
+         "name": "Face",
+         "kind": "face",
+         "surface": "haze",
+         "drawnAs": "Haze"
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Tag label"
+        }
+       ]
+      },
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       }
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body",
+       "when": [
+        "idle",
+        "focus",
+        "disabled"
+       ]
+      },
+      {
+       "name": "Open",
+       "kind": "symbol",
+       "role": "action",
+       "drawnAs": "chevron"
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "when": [
+      "at-limit",
+      "invalid"
+     ],
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "at-limit",
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    },
+    {
+     "name": "List",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "when": [
+      "open"
+     ],
+     "geometry": {
+      "inset": "spacingProposal.densities.comfortable.floors.nest",
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Option 1",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        }
+       ]
+      },
+      {
+       "name": "Option 2",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Highlight",
+         "kind": "face",
+         "surface": "haze",
+         "level": "content",
+         "drawnAs": "Haze raised"
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        },
+        {
+         "name": "Check",
+         "kind": "symbol",
+         "drawnAs": "check"
+        }
+       ]
+      },
+      {
+       "name": "Option 3",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-limit": {
+     "parts": {
+      "Well": {
+       "signal": "attention"
+      }
+     }
+    },
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "cascader",
+   "role": "choice",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.fieldRim",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       }
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body"
+      },
+      {
+       "name": "Open",
+       "kind": "symbol",
+       "role": "action",
+       "drawnAs": "chevron"
+      }
+     ]
+    },
+    {
+     "name": "List",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "when": [
+      "open"
+     ],
+     "geometry": {
+      "inset": "spacingProposal.densities.comfortable.floors.nest",
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Column 1",
+       "kind": "region",
+       "parts": [
+        {
+         "name": "Option 1",
+         "kind": "segment",
+         "role": "choice",
+         "parts": [
+          {
+           "name": "Highlight",
+           "kind": "face",
+           "surface": "haze",
+           "level": "content",
+           "drawnAs": "Haze raised"
+          },
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "body",
+           "drawnAs": "Option"
+          }
+         ]
+        },
+        {
+         "name": "Option 2",
+         "kind": "segment",
+         "role": "choice",
+         "parts": [
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "body",
+           "drawnAs": "Option"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Column 2",
+       "kind": "region",
+       "parts": [
+        {
+         "name": "Option 1",
+         "kind": "segment",
+         "role": "choice",
+         "parts": [
+          {
+           "name": "Highlight",
+           "kind": "face",
+           "surface": "haze",
+           "level": "content",
+           "drawnAs": "Haze raised"
+          },
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "body",
+           "drawnAs": "Option"
+          }
+         ]
+        },
+        {
+         "name": "Option 2",
+         "kind": "segment",
+         "role": "choice",
+         "parts": [
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "body",
+           "drawnAs": "Option"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Divider",
+       "kind": "divider",
+       "drawnAs": "Hairline"
+      }
+     ]
+    }
+   ],
+   "states": {}
+  },
+  {
+   "id": "transfer",
+   "role": "choice",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Source",
+     "kind": "frame",
+     "surface": "resin",
+     "level": "content",
+     "drawnAs": "Resin",
+     "geometry": {
+      "rim": "spacingProposal.fieldRim"
+     },
+     "parts": [
+      {
+       "name": "Empty",
+       "kind": "label",
+       "type": "caption",
+       "when": [
+        "empty"
+       ]
+      },
+      {
+       "name": "Item 1",
+       "kind": "segment",
+       "role": "choice",
+       "surface": "haze",
+       "level": "content",
+       "when": [
+        "default",
+        "selected",
+        "filtering",
+        "disabled"
+       ],
+       "parts": [
+        {
+         "name": "Chosen",
+         "kind": "face",
+         "surface": "haze",
+         "level": "dipped",
+         "drawnAs": "Haze dipped",
+         "when": [
+          "selected"
+         ]
+        },
+        {
+         "name": "Tint",
+         "kind": "face",
+         "drawnAs": "Selected tint",
+         "when": [
+          "selected"
+         ]
+        },
+        {
+         "name": "Face",
+         "kind": "face",
+         "surface": "haze",
+         "drawnAs": "Haze",
+         "when": [
+          "default",
+          "filtering",
+          "disabled"
+         ]
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Item"
+        }
+       ]
+      },
+      {
+       "name": "Item 2",
+       "kind": "segment",
+       "role": "choice",
+       "surface": "haze",
+       "level": "content",
+       "when": [
+        "default",
+        "selected",
+        "disabled"
+       ],
+       "parts": [
+        {
+         "name": "Face",
+         "kind": "face",
+         "surface": "haze",
+         "drawnAs": "Haze"
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Item"
+        }
+       ]
+      },
+      {
+       "name": "Item 3",
+       "kind": "segment",
+       "role": "choice",
+       "surface": "haze",
+       "level": "content",
+       "when": [
+        "default",
+        "selected",
+        "disabled"
+       ],
+       "parts": [
+        {
+         "name": "Face",
+         "kind": "face",
+         "surface": "haze",
+         "drawnAs": "Haze"
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Item"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Target",
+     "kind": "frame",
+     "surface": "resin",
+     "level": "content",
+     "drawnAs": "Resin",
+     "geometry": {
+      "rim": "spacingProposal.fieldRim"
+     },
+     "parts": [
+      {
+       "name": "Item 1",
+       "kind": "segment",
+       "role": "choice",
+       "surface": "haze",
+       "level": "content",
+       "parts": [
+        {
+         "name": "Face",
+         "kind": "face",
+         "surface": "haze",
+         "drawnAs": "Haze"
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Item"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Move",
+     "pattern": "button",
+     "variant": "neutral",
+     "with": {
+      "Icon": true
+     },
+     "role": "action"
+    }
+   ]
+  },
+  {
+   "id": "checkbox",
+   "role": "choice",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Box",
+     "kind": "segment",
+     "role": "choice",
+     "parts": [
+      {
+       "name": "Shell",
+       "kind": "shell",
+       "surface": "control",
+       "level": "float",
+       "geometry": {
+        "size": "inputGeometry.checkbox.box",
+        "corner": "inputGeometry.checkbox.radius"
+       },
+       "parts": [
+        {
+         "name": "Well",
+         "kind": "well",
+         "surface": "haze",
+         "level": "dipped",
+         "drawnAs": "Haze dipped"
+        },
+        {
+         "name": "Dash",
+         "kind": "mark",
+         "drawnAs": "Mark / dash",
+         "when": [
+          "indeterminate"
+         ]
+        },
+        {
+         "name": "Check",
+         "kind": "symbol",
+         "drawnAs": "check",
+         "when": [
+          "checked"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "body",
+       "drawnAs": "Label"
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "when": [
+      "invalid"
+     ],
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    },
+    "checked": {
+     "parts": {
+      "Well": {
+       "tint": "selected"
+      }
+     }
+    },
+    "indeterminate": {
+     "parts": {
+      "Well": {
+       "tint": "selected"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "radio",
+   "role": "choice",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Box",
+     "kind": "segment",
+     "role": "choice",
+     "parts": [
+      {
+       "name": "Shell",
+       "kind": "shell",
+       "surface": "control",
+       "level": "float",
+       "geometry": {
+        "size": "inputGeometry.checkbox.box",
+        "corner": "shape.pill"
+       },
+       "parts": [
+        {
+         "name": "Well",
+         "kind": "well",
+         "surface": "haze",
+         "level": "dipped",
+         "drawnAs": "Haze dipped"
+        },
+        {
+         "name": "Dot",
+         "kind": "mark",
+         "drawnAs": "Mark / dot",
+         "when": [
+          "selected"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "body",
+       "drawnAs": "Label"
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "when": [
+      "invalid"
+     ],
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    },
+    "selected": {
+     "parts": {
+      "Well": {
+       "tint": "selected"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "checkbox-group",
+   "role": "choice",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Group label"
+    },
+    {
+     "name": "Option 1",
+     "kind": "segment",
+     "role": "choice",
+     "parts": [
+      {
+       "name": "Shell",
+       "kind": "shell",
+       "surface": "control",
+       "level": "float",
+       "geometry": {
+        "size": "inputGeometry.checkbox.box",
+        "corner": "inputGeometry.checkbox.radius"
+       },
+       "parts": [
+        {
+         "name": "Well",
+         "kind": "well",
+         "surface": "haze",
+         "level": "dipped",
+         "drawnAs": "Haze dipped"
+        },
+        {
+         "name": "Tint",
+         "kind": "face",
+         "drawnAs": "Selected tint"
+        },
+        {
+         "name": "Check",
+         "kind": "symbol",
+         "drawnAs": "check"
+        }
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "body",
+       "drawnAs": "Label"
+      }
+     ]
+    },
+    {
+     "name": "Option 2",
+     "kind": "segment",
+     "role": "choice",
+     "parts": [
+      {
+       "name": "Shell",
+       "kind": "shell",
+       "surface": "control",
+       "level": "float",
+       "geometry": {
+        "size": "inputGeometry.checkbox.box",
+        "corner": "inputGeometry.checkbox.radius"
+       },
+       "parts": [
+        {
+         "name": "Well",
+         "kind": "well",
+         "surface": "haze",
+         "level": "dipped",
+         "drawnAs": "Haze dipped"
+        }
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "body",
+       "drawnAs": "Label"
+      }
+     ]
+    },
+    {
+     "name": "Option 3",
+     "kind": "segment",
+     "role": "choice",
+     "parts": [
+      {
+       "name": "Shell",
+       "kind": "shell",
+       "surface": "control",
+       "level": "float",
+       "geometry": {
+        "size": "inputGeometry.checkbox.box",
+        "corner": "inputGeometry.checkbox.radius"
+       },
+       "parts": [
+        {
+         "name": "Well",
+         "kind": "well",
+         "surface": "haze",
+         "level": "dipped",
+         "drawnAs": "Haze dipped"
+        }
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "body",
+       "drawnAs": "Label"
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "when": [
+      "invalid"
+     ],
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "radio-group",
+   "role": "choice",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Group label"
+    },
+    {
+     "name": "Option 1",
+     "kind": "segment",
+     "role": "choice",
+     "parts": [
+      {
+       "name": "Shell",
+       "kind": "shell",
+       "surface": "control",
+       "level": "float",
+       "geometry": {
+        "size": "inputGeometry.checkbox.box",
+        "corner": "shape.pill"
+       },
+       "parts": [
+        {
+         "name": "Well",
+         "kind": "well",
+         "surface": "haze",
+         "level": "dipped",
+         "drawnAs": "Haze dipped"
+        },
+        {
+         "name": "Tint",
+         "kind": "face",
+         "drawnAs": "Selected tint"
+        },
+        {
+         "name": "Dot",
+         "kind": "mark",
+         "drawnAs": "Mark / dot"
+        }
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "body",
+       "drawnAs": "Label"
+      }
+     ]
+    },
+    {
+     "name": "Option 2",
+     "kind": "segment",
+     "role": "choice",
+     "parts": [
+      {
+       "name": "Shell",
+       "kind": "shell",
+       "surface": "control",
+       "level": "float",
+       "geometry": {
+        "size": "inputGeometry.checkbox.box",
+        "corner": "shape.pill"
+       },
+       "parts": [
+        {
+         "name": "Well",
+         "kind": "well",
+         "surface": "haze",
+         "level": "dipped",
+         "drawnAs": "Haze dipped"
+        }
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "body",
+       "drawnAs": "Label"
+      }
+     ]
+    },
+    {
+     "name": "Option 3",
+     "kind": "segment",
+     "role": "choice",
+     "parts": [
+      {
+       "name": "Shell",
+       "kind": "shell",
+       "surface": "control",
+       "level": "float",
+       "geometry": {
+        "size": "inputGeometry.checkbox.box",
+        "corner": "shape.pill"
+       },
+       "parts": [
+        {
+         "name": "Well",
+         "kind": "well",
+         "surface": "haze",
+         "level": "dipped",
+         "drawnAs": "Haze dipped"
+        }
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "body",
+       "drawnAs": "Label"
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "when": [
+      "invalid"
+     ],
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "switch",
+   "role": "toggle",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Track",
+     "kind": "track",
+     "surface": "control",
+     "level": "float",
+     "drawnAs": "Shell",
+     "geometry": {
+      "width": "inputGeometry.switch.w",
+      "height": "inputGeometry.switch.h"
+     },
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "drawnAs": "Haze dipped"
+      },
+      {
+       "name": "Thumb",
+       "kind": "thumb",
+       "drawnAs": "Mark / thumb",
+       "content": "Opaque, in the palette's surface colour, with the rim"
+      }
+     ]
+    },
+    {
+     "name": "Text",
+     "kind": "label",
+     "type": "body",
+     "drawnAs": "Label"
+    }
+   ],
+   "states": {
+    "on": {
+     "parts": {
+      "Well": {
+       "tint": "selected"
+      },
+      "Thumb": {
+       "at": "end"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "segmented-control",
+   "role": "choice",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Plane",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "drawnAs": "Shell",
+     "geometry": {
+      "height": "control.height",
+      "corner": "control.shell.corner",
+      "rim": "control.shell.rim"
+     }
+    },
+    {
+     "name": "Light",
+     "kind": "sheen",
+     "geometry": {
+      "inset": "control.light.inset",
+      "blur": "control.light.blur"
+     }
+    },
+    {
+     "name": "Segment 1",
+     "kind": "segment",
+     "role": "choice",
+     "parts": [
+      {
+       "name": "Chosen",
+       "kind": "face",
+       "drawnAs": "Dipped",
+       "when": [
+        "default",
+        "hover",
+        "focus",
+        "disabled"
+       ]
+      },
+      {
+       "name": "Tint",
+       "kind": "face",
+       "drawnAs": "Selected tint",
+       "when": [
+        "default",
+        "hover",
+        "focus",
+        "disabled"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "Label"
+      }
+     ]
+    },
+    {
+     "name": "Divider 1",
+     "kind": "divider",
+     "drawnAs": "Hairline"
+    },
+    {
+     "name": "Segment 2",
+     "kind": "segment",
+     "role": "choice",
+     "parts": [
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "Label"
+      }
+     ]
+    },
+    {
+     "name": "Divider 2",
+     "kind": "divider",
+     "drawnAs": "Hairline"
+    },
+    {
+     "name": "Segment 3",
+     "kind": "segment",
+     "role": "choice",
+     "parts": [
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "Label"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "hover": {
+     "parts": {
+      "Segment 2": {
+       "family": "convex"
+      }
+     }
+    },
+    "focus": {
+     "parts": {
+      "Segment 2": {
+       "family": "focus"
+      }
+     }
+    },
+    "selected": {
+     "parts": {
+      "Segment 2": {
+       "family": "dipped",
+       "tint": "selected"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "chip",
+   "role": "toggle",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "height": "inputGeometry.chip.h",
+      "corner": "shape.pill"
+     },
+     "parts": [
+      {
+       "name": "Face",
+       "kind": "face",
+       "surface": "haze",
+       "drawnAs": "Haze"
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Label"
+      },
+      {
+       "name": "Remove",
+       "kind": "symbol",
+       "role": "action",
+       "drawnAs": "close",
+       "when": [
+        "removable"
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "selected": {
+     "parts": {
+      "Face": {
+       "tint": "selected"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "rating",
+   "role": "range",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Symbol",
+     "kind": "mark",
+     "drawnAs": "Mark / star",
+     "repeats": 5,
+     "geometry": {
+      "size": "inputGeometry.rating.symbol"
+     }
+    }
+   ],
+   "states": {
+    "hover": {
+     "parts": {
+      "Symbol": {
+       "family": "convex"
+      }
+     }
+    },
+    "pressed": {
+     "parts": {
+      "Symbol": {
+       "family": "dipped"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "color-swatch",
+   "role": "choice",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Swatch",
+     "kind": "segment",
+     "role": "choice",
+     "parts": [
+      {
+       "name": "Ring",
+       "kind": "mark",
+       "drawnAs": "Selection ring",
+       "when": [
+        "selected"
+       ]
+      },
+      {
+       "name": "Clip",
+       "kind": "frame",
+       "drawnAs": "Clip",
+       "parts": [
+        {
+         "name": "Chequer",
+         "kind": "mark",
+         "drawnAs": "Chequer",
+         "repeats": 2
+        },
+        {
+         "name": "Colour",
+         "kind": "face",
+         "drawnAs": "Colour"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "selected": {
+     "parts": {
+      "Swatch": {
+       "family": "dipped"
+      }
+     }
+    },
+    "focus-visible": {
+     "parts": {
+      "Swatch": {
+       "family": "focus"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "color-swatch-picker",
+   "role": "choice",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Swatch 1",
+     "kind": "segment",
+     "role": "choice",
+     "parts": [
+      {
+       "name": "Ring",
+       "kind": "mark",
+       "drawnAs": "Selection ring",
+       "when": [
+        "at-rest",
+        "focus-visible"
+       ]
+      },
+      {
+       "name": "Clip",
+       "kind": "frame",
+       "drawnAs": "Clip",
+       "parts": [
+        {
+         "name": "Chequer",
+         "kind": "mark",
+         "drawnAs": "Chequer",
+         "repeats": 2
+        },
+        {
+         "name": "Colour",
+         "kind": "face",
+         "drawnAs": "Colour"
+        }
+       ]
+      },
+      {
+       "name": "Chosen",
+       "kind": "face",
+       "drawnAs": "Dipped",
+       "when": [
+        "at-rest",
+        "focus-visible"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Swatch 2",
+     "kind": "segment",
+     "role": "choice",
+     "parts": [
+      {
+       "name": "Ring",
+       "kind": "mark",
+       "drawnAs": "Selection ring",
+       "when": [
+        "selected"
+       ]
+      },
+      {
+       "name": "Clip",
+       "kind": "frame",
+       "drawnAs": "Clip",
+       "parts": [
+        {
+         "name": "Chequer",
+         "kind": "mark",
+         "drawnAs": "Chequer",
+         "repeats": 2
+        },
+        {
+         "name": "Colour",
+         "kind": "face",
+         "drawnAs": "Colour"
+        }
+       ]
+      },
+      {
+       "name": "Chosen",
+       "kind": "face",
+       "drawnAs": "Dipped",
+       "when": [
+        "selected"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Swatch 3",
+     "kind": "segment",
+     "role": "choice",
+     "parts": [
+      {
+       "name": "Clip",
+       "kind": "frame",
+       "drawnAs": "Clip",
+       "parts": [
+        {
+         "name": "Chequer",
+         "kind": "mark",
+         "drawnAs": "Chequer",
+         "repeats": 2
+        },
+        {
+         "name": "Colour",
+         "kind": "face",
+         "drawnAs": "Colour"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Swatch 4",
+     "kind": "segment",
+     "role": "choice",
+     "parts": [
+      {
+       "name": "Clip",
+       "kind": "frame",
+       "drawnAs": "Clip",
+       "parts": [
+        {
+         "name": "Chequer",
+         "kind": "mark",
+         "drawnAs": "Chequer",
+         "repeats": 2
+        },
+        {
+         "name": "Colour",
+         "kind": "face",
+         "drawnAs": "Colour"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "selected": {
+     "parts": {
+      "Swatch 2": {
+       "family": "dipped"
+      }
+     }
+    },
+    "focus-visible": {
+     "parts": {
+      "Swatch 2": {
+       "family": "focus"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "date-picker",
+   "role": "choice",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Surface",
+     "kind": "frame",
+     "surface": "resin",
+     "level": "content",
+     "drawnAs": "Resin",
+     "geometry": {
+      "inset": "spacingProposal.densities.comfortable.floors.nest"
+     },
+     "parts": [
+      {
+       "name": "Head",
+       "kind": "label",
+       "type": "caption"
+      },
+      {
+       "name": "Cell 1",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Chosen",
+         "kind": "face",
+         "surface": "haze",
+         "level": "dipped",
+         "drawnAs": "Haze dipped",
+         "when": [
+          "in-range"
+         ]
+        },
+        {
+         "name": "Face",
+         "kind": "face",
+         "surface": "haze",
+         "level": "content",
+         "drawnAs": "Haze",
+         "when": [
+          "default",
+          "selected",
+          "today",
+          "disabled",
+          "out-of-month"
+         ]
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Label"
+        }
+       ]
+      },
+      {
+       "name": "Cell 2",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Chosen",
+         "kind": "face",
+         "surface": "haze",
+         "level": "dipped",
+         "drawnAs": "Haze dipped",
+         "when": [
+          "selected",
+          "in-range"
+         ]
+        },
+        {
+         "name": "Face",
+         "kind": "face",
+         "surface": "haze",
+         "level": "content",
+         "drawnAs": "Haze",
+         "when": [
+          "default",
+          "today",
+          "disabled",
+          "out-of-month"
+         ]
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Label"
+        }
+       ]
+      },
+      {
+       "name": "Cell 3",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Chosen",
+         "kind": "face",
+         "surface": "haze",
+         "level": "dipped",
+         "drawnAs": "Haze dipped",
+         "when": [
+          "in-range"
+         ]
+        },
+        {
+         "name": "Face",
+         "kind": "face",
+         "surface": "haze",
+         "level": "content",
+         "drawnAs": "Haze",
+         "when": [
+          "default",
+          "selected",
+          "today",
+          "disabled",
+          "out-of-month"
+         ]
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Label"
+        }
+       ]
+      },
+      {
+       "name": "Cell 4",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Chosen",
+         "kind": "face",
+         "surface": "haze",
+         "level": "dipped",
+         "drawnAs": "Haze dipped",
+         "when": [
+          "in-range"
+         ]
+        },
+        {
+         "name": "Face",
+         "kind": "face",
+         "surface": "haze",
+         "level": "content",
+         "drawnAs": "Haze",
+         "when": [
+          "default",
+          "selected",
+          "today",
+          "disabled",
+          "out-of-month"
+         ]
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Label"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "selected": {
+     "parts": {
+      "Cell 2": {
+       "family": "dipped",
+       "tint": "selected"
+      }
+     }
+    },
+    "today": {
+     "parts": {
+      "Cell 2": {
+       "signal": "info"
+      }
+     }
+    },
+    "disabled": {
+     "parts": {
+      "Cell 2": {
+       "family": "quiet"
+      }
+     }
+    },
+    "out-of-month": {
+     "parts": {
+      "Cell 1": {
+       "family": "quiet"
+      },
+      "Cell 2": {
+       "family": "quiet"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "date-range-picker",
+   "role": "choice",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Surface",
+     "kind": "frame",
+     "surface": "resin",
+     "level": "content",
+     "drawnAs": "Resin",
+     "geometry": {
+      "inset": "spacingProposal.densities.comfortable.floors.nest"
+     },
+     "parts": [
+      {
+       "name": "Head",
+       "kind": "label",
+       "type": "caption"
+      },
+      {
+       "name": "Cell 1",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Chosen",
+         "kind": "face",
+         "surface": "haze",
+         "level": "dipped",
+         "drawnAs": "Haze dipped",
+         "when": [
+          "start-selected",
+          "complete",
+          "hover-preview"
+         ]
+        },
+        {
+         "name": "Tint",
+         "kind": "face",
+         "drawnAs": "Selected tint",
+         "when": [
+          "complete",
+          "hover-preview"
+         ]
+        },
+        {
+         "name": "Face",
+         "kind": "face",
+         "surface": "haze",
+         "level": "content",
+         "drawnAs": "Haze",
+         "when": [
+          "empty",
+          "disabled"
+         ]
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Label"
+        }
+       ]
+      },
+      {
+       "name": "Cell 2",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Chosen",
+         "kind": "face",
+         "surface": "haze",
+         "level": "dipped",
+         "drawnAs": "Haze dipped",
+         "when": [
+          "complete"
+         ]
+        },
+        {
+         "name": "Preview",
+         "kind": "face",
+         "surface": "haze",
+         "level": "content",
+         "drawnAs": "Haze raised",
+         "when": [
+          "hover-preview"
+         ]
+        },
+        {
+         "name": "Face",
+         "kind": "face",
+         "surface": "haze",
+         "level": "content",
+         "drawnAs": "Haze",
+         "when": [
+          "empty",
+          "start-selected",
+          "disabled"
+         ]
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Label"
+        }
+       ]
+      },
+      {
+       "name": "Cell 3",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Chosen",
+         "kind": "face",
+         "surface": "haze",
+         "level": "dipped",
+         "drawnAs": "Haze dipped",
+         "when": [
+          "complete"
+         ]
+        },
+        {
+         "name": "Preview",
+         "kind": "face",
+         "surface": "haze",
+         "level": "content",
+         "drawnAs": "Haze raised",
+         "when": [
+          "hover-preview"
+         ]
+        },
+        {
+         "name": "Face",
+         "kind": "face",
+         "surface": "haze",
+         "level": "content",
+         "drawnAs": "Haze",
+         "when": [
+          "empty",
+          "start-selected",
+          "disabled"
+         ]
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Label"
+        }
+       ]
+      },
+      {
+       "name": "Cell 4",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Chosen",
+         "kind": "face",
+         "surface": "haze",
+         "level": "dipped",
+         "drawnAs": "Haze dipped",
+         "when": [
+          "complete"
+         ]
+        },
+        {
+         "name": "Tint",
+         "kind": "face",
+         "drawnAs": "Selected tint",
+         "when": [
+          "complete"
+         ]
+        },
+        {
+         "name": "Face",
+         "kind": "face",
+         "surface": "haze",
+         "level": "content",
+         "drawnAs": "Haze",
+         "when": [
+          "empty",
+          "start-selected",
+          "hover-preview",
+          "disabled"
+         ]
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Label"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "start-selected": {
+     "parts": {
+      "Cell 1": {
+       "family": "dipped",
+       "tint": "selected"
+      }
+     }
+    },
+    "complete": {
+     "parts": {
+      "Cell 1": {
+       "family": "dipped",
+       "tint": "selected"
+      },
+      "Cell 4": {
+       "family": "dipped",
+       "tint": "selected"
+      }
+     }
+    },
+    "hover-preview": {
+     "parts": {
+      "Cell 1": {
+       "family": "dipped",
+       "tint": "selected"
+      },
+      "Cell 2": {
+       "family": "convex"
+      },
+      "Cell 3": {
+       "family": "convex"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "month-picker",
+   "role": "choice",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "parts": [
+      {
+       "name": "Band",
+       "kind": "frame",
+       "surface": "resin",
+       "level": "content",
+       "drawnAs": "Resin",
+       "geometry": {
+        "inset": "spacingProposal.densities.comfortable.floors.nest"
+       },
+       "parts": [
+        {
+         "name": "Head",
+         "kind": "label",
+         "type": "caption"
+        },
+        {
+         "name": "Cell 1",
+         "kind": "segment",
+         "role": "choice",
+         "parts": [
+          {
+           "name": "Face",
+           "kind": "face",
+           "surface": "haze",
+           "level": "content",
+           "drawnAs": "Haze"
+          },
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Label"
+          }
+         ]
+        },
+        {
+         "name": "Cell 2",
+         "kind": "segment",
+         "role": "choice",
+         "parts": [
+          {
+           "name": "Chosen",
+           "kind": "face",
+           "surface": "haze",
+           "level": "dipped",
+           "drawnAs": "Haze dipped",
+           "when": [
+            "selected"
+           ]
+          },
+          {
+           "name": "Face",
+           "kind": "face",
+           "surface": "haze",
+           "level": "content",
+           "drawnAs": "Haze",
+           "when": [
+            "at-rest",
+            "focus-visible",
+            "disabled"
+           ]
+          },
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Label"
+          }
+         ]
+        },
+        {
+         "name": "Cell 3",
+         "kind": "segment",
+         "role": "choice",
+         "parts": [
+          {
+           "name": "Face",
+           "kind": "face",
+           "surface": "haze",
+           "level": "content",
+           "drawnAs": "Haze"
+          },
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Label"
+          }
+         ]
+        },
+        {
+         "name": "Cell 4",
+         "kind": "segment",
+         "role": "choice",
+         "parts": [
+          {
+           "name": "Face",
+           "kind": "face",
+           "surface": "haze",
+           "level": "content",
+           "drawnAs": "Haze"
+          },
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Label"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "selected": {
+     "parts": {
+      "Cell 2": {
+       "family": "dipped",
+       "tint": "selected"
+      }
+     }
+    },
+    "focus-visible": {
+     "parts": {
+      "Cell 2": {
+       "family": "focus"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "year-picker",
+   "role": "choice",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "parts": [
+      {
+       "name": "Band",
+       "kind": "frame",
+       "surface": "resin",
+       "level": "content",
+       "drawnAs": "Resin",
+       "geometry": {
+        "inset": "spacingProposal.densities.comfortable.floors.nest"
+       },
+       "parts": [
+        {
+         "name": "Head",
+         "kind": "label",
+         "type": "caption"
+        },
+        {
+         "name": "Cell 1",
+         "kind": "segment",
+         "role": "choice",
+         "parts": [
+          {
+           "name": "Face",
+           "kind": "face",
+           "surface": "haze",
+           "level": "content",
+           "drawnAs": "Haze"
+          },
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Label"
+          }
+         ]
+        },
+        {
+         "name": "Cell 2",
+         "kind": "segment",
+         "role": "choice",
+         "parts": [
+          {
+           "name": "Chosen",
+           "kind": "face",
+           "surface": "haze",
+           "level": "dipped",
+           "drawnAs": "Haze dipped",
+           "when": [
+            "selected"
+           ]
+          },
+          {
+           "name": "Face",
+           "kind": "face",
+           "surface": "haze",
+           "level": "content",
+           "drawnAs": "Haze",
+           "when": [
+            "at-rest",
+            "focus-visible",
+            "disabled"
+           ]
+          },
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Label"
+          }
+         ]
+        },
+        {
+         "name": "Cell 3",
+         "kind": "segment",
+         "role": "choice",
+         "parts": [
+          {
+           "name": "Face",
+           "kind": "face",
+           "surface": "haze",
+           "level": "content",
+           "drawnAs": "Haze"
+          },
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Label"
+          }
+         ]
+        },
+        {
+         "name": "Cell 4",
+         "kind": "segment",
+         "role": "choice",
+         "parts": [
+          {
+           "name": "Face",
+           "kind": "face",
+           "surface": "haze",
+           "level": "content",
+           "drawnAs": "Haze"
+          },
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Label"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "selected": {
+     "parts": {
+      "Cell 2": {
+       "family": "dipped",
+       "tint": "selected"
+      }
+     }
+    },
+    "focus-visible": {
+     "parts": {
+      "Cell 2": {
+       "family": "focus"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "digital-clock",
+   "role": "choice",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "parts": [
+      {
+       "name": "Band",
+       "kind": "frame",
+       "surface": "resin",
+       "level": "content",
+       "drawnAs": "Resin",
+       "geometry": {
+        "inset": "spacingProposal.densities.comfortable.floors.nest"
+       },
+       "parts": [
+        {
+         "name": "Head",
+         "kind": "label",
+         "type": "caption"
+        },
+        {
+         "name": "Cell 1",
+         "kind": "segment",
+         "role": "choice",
+         "parts": [
+          {
+           "name": "Face",
+           "kind": "face",
+           "surface": "haze",
+           "level": "content",
+           "drawnAs": "Haze"
+          },
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Label"
+          }
+         ]
+        },
+        {
+         "name": "Cell 2",
+         "kind": "segment",
+         "role": "choice",
+         "parts": [
+          {
+           "name": "Chosen",
+           "kind": "face",
+           "surface": "haze",
+           "level": "dipped",
+           "drawnAs": "Haze dipped",
+           "when": [
+            "selected"
+           ]
+          },
+          {
+           "name": "Face",
+           "kind": "face",
+           "surface": "haze",
+           "level": "content",
+           "drawnAs": "Haze",
+           "when": [
+            "at-rest",
+            "focus-visible",
+            "disabled"
+           ]
+          },
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Label"
+          }
+         ]
+        },
+        {
+         "name": "Cell 3",
+         "kind": "segment",
+         "role": "choice",
+         "parts": [
+          {
+           "name": "Face",
+           "kind": "face",
+           "surface": "haze",
+           "level": "content",
+           "drawnAs": "Haze"
+          },
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Label"
+          }
+         ]
+        },
+        {
+         "name": "Cell 4",
+         "kind": "segment",
+         "role": "choice",
+         "parts": [
+          {
+           "name": "Face",
+           "kind": "face",
+           "surface": "haze",
+           "level": "content",
+           "drawnAs": "Haze"
+          },
+          {
+           "name": "Text",
+           "kind": "label",
+           "type": "caption",
+           "drawnAs": "Label"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "selected": {
+     "parts": {
+      "Cell 2": {
+       "family": "dipped",
+       "tint": "selected"
+      }
+     }
+    },
+    "focus-visible": {
+     "parts": {
+      "Cell 2": {
+       "family": "focus"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "date-time-picker",
+   "role": "choice",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.densities.comfortable.floors.nest",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       }
+      },
+      {
+       "name": "Caret",
+       "kind": "mark",
+       "when": [
+        "focus-visible"
+       ]
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body"
+      },
+      {
+       "name": "Open",
+       "kind": "symbol",
+       "role": "action",
+       "drawnAs": "calendar"
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "when": [
+      "invalid"
+     ],
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    },
+    {
+     "name": "List",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "when": [
+      "open"
+     ],
+     "geometry": {
+      "inset": "spacingProposal.densities.comfortable.floors.nest",
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Option 1",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        }
+       ]
+      },
+      {
+       "name": "Option 2",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Highlight",
+         "kind": "face",
+         "surface": "haze",
+         "level": "content",
+         "drawnAs": "Haze raised"
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        },
+        {
+         "name": "Check",
+         "kind": "symbol",
+         "drawnAs": "check"
+        }
+       ]
+      },
+      {
+       "name": "Option 3",
+       "kind": "segment",
+       "role": "choice",
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "body",
+         "drawnAs": "Option"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "slider",
+   "role": "range",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Reading",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Value"
+    },
+    {
+     "name": "Track",
+     "kind": "track",
+     "level": "dipped",
+     "drawnAs": "Well",
+     "geometry": {
+      "height": "inputGeometry.slider.track"
+     }
+    },
+    {
+     "name": "Fill",
+     "kind": "mark",
+     "drawnAs": "Value fill"
+    },
+    {
+     "name": "Thumb",
+     "kind": "thumb",
+     "surface": "control",
+     "level": "float",
+     "role": "range",
+     "drawnAs": "Shell",
+     "geometry": {
+      "size": "inputGeometry.slider.thumb"
+     }
+    }
+   ],
+   "states": {
+    "dragging": {
+     "parts": {
+      "Thumb": {
+       "family": "dipped"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "range-slider",
+   "role": "range",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Reading",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Value"
+    },
+    {
+     "name": "Track",
+     "kind": "track",
+     "level": "dipped",
+     "drawnAs": "Well",
+     "geometry": {
+      "height": "inputGeometry.slider.track"
+     }
+    },
+    {
+     "name": "Fill",
+     "kind": "mark",
+     "drawnAs": "Value fill"
+    },
+    {
+     "name": "Start",
+     "kind": "thumb",
+     "surface": "control",
+     "level": "float",
+     "role": "range",
+     "drawnAs": "Shell",
+     "geometry": {
+      "size": "inputGeometry.slider.thumb"
+     }
+    },
+    {
+     "name": "End",
+     "kind": "thumb",
+     "surface": "control",
+     "level": "float",
+     "role": "range",
+     "drawnAs": "Shell",
+     "geometry": {
+      "size": "inputGeometry.slider.thumb"
+     }
+    }
+   ],
+   "states": {
+    "dragging": {
+     "parts": {
+      "End": {
+       "family": "dipped"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "color-slider",
+   "role": "range",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Reading",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Value"
+    },
+    {
+     "name": "Track",
+     "kind": "track",
+     "level": "dipped",
+     "drawnAs": "Well",
+     "content": "The hue spectrum"
+    },
+    {
+     "name": "Thumb",
+     "kind": "thumb",
+     "surface": "control",
+     "level": "float",
+     "role": "range",
+     "drawnAs": "Shell",
+     "geometry": {
+      "size": "inputGeometry.slider.thumb"
+     }
+    }
+   ]
+  },
+  {
+   "id": "angle-slider",
+   "role": "range",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "parts": [
+      {
+       "name": "Groove",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "inset": "spacingProposal.densities.comfortable.floors.nest"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Reading",
+     "kind": "label",
+     "type": "label",
+     "drawnAs": "Value"
+    },
+    {
+     "name": "Thumb",
+     "kind": "thumb",
+     "surface": "control",
+     "level": "float",
+     "role": "range",
+     "drawnAs": "Shell",
+     "geometry": {}
+    }
+   ],
+   "states": {
+    "dragging": {
+     "parts": {
+      "Thumb": {
+       "family": "dipped"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "knob",
+   "role": "range",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "parts": [
+      {
+       "name": "Groove",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "inset": "spacingProposal.densities.comfortable.floors.nest"
+       },
+       "parts": [
+        {
+         "name": "Value track",
+         "kind": "track",
+         "drawnAs": "Progress track"
+        },
+        {
+         "name": "Value arc",
+         "kind": "mark"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Body",
+     "kind": "thumb",
+     "surface": "control",
+     "level": "float",
+     "role": "range",
+     "drawnAs": "Shell"
+    },
+    {
+     "name": "Pointer",
+     "kind": "mark"
+    }
+   ],
+   "states": {
+    "dragging": {
+     "parts": {
+      "Body": {
+       "family": "dipped"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "color-area",
+   "role": "range",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Field",
+     "kind": "well",
+     "level": "dipped",
+     "drawnAs": "Well",
+     "content": "Saturation across, brightness down"
+    },
+    {
+     "name": "Thumb",
+     "kind": "thumb",
+     "surface": "control",
+     "level": "float",
+     "role": "range",
+     "drawnAs": "Shell",
+     "geometry": {}
+    }
+   ],
+   "states": {
+    "dragging": {
+     "parts": {
+      "Thumb": {
+       "family": "dipped"
+      }
+     }
+    },
+    "focus-visible": {
+     "parts": {
+      "Thumb": {
+       "family": "focus"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "color-wheel",
+   "role": "range",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Field",
+     "kind": "well",
+     "level": "dipped",
+     "drawnAs": "Well",
+     "content": "The hue wheel"
+    },
+    {
+     "name": "Thumb",
+     "kind": "thumb",
+     "surface": "control",
+     "level": "float",
+     "role": "range",
+     "drawnAs": "Shell",
+     "geometry": {}
+    }
+   ],
+   "states": {
+    "dragging": {
+     "parts": {
+      "Thumb": {
+       "family": "dipped"
+      }
+     }
+    },
+    "focus-visible": {
+     "parts": {
+      "Thumb": {
+       "family": "focus"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "file-input",
+   "role": "action",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Choose",
+     "pattern": "button",
+     "variant": "neutral",
+     "with": {
+      "Icon": true,
+      "Label": true
+     },
+     "role": "action"
+    },
+    {
+     "name": "File",
+     "kind": "frame",
+     "surface": "resin",
+     "level": "content",
+     "drawnAs": "Resin",
+     "when": [
+      "selected",
+      "uploading",
+      "error"
+     ],
+     "geometry": {
+      "inset": "spacingProposal.densities.comfortable.floors.nest"
+     },
+     "parts": [
+      {
+       "name": "Row",
+       "kind": "face",
+       "surface": "haze",
+       "level": "content",
+       "drawnAs": "Haze",
+       "geometry": {
+        "corner": "shape.wellRadius"
+       }
+      },
+      {
+       "name": "Name",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "File"
+      },
+      {
+       "name": "Remove",
+       "kind": "symbol",
+       "role": "action",
+       "drawnAs": "close"
+      }
+     ]
+    },
+    {
+     "name": "Empty",
+     "kind": "label",
+     "type": "caption",
+     "when": [
+      "empty",
+      "disabled",
+      "pressed"
+     ]
+    }
+   ],
+   "states": {
+    "pressed": {
+     "parts": {
+      "Choose": {
+       "family": "dipped"
+      }
+     }
+    },
+    "error": {
+     "parts": {
+      "Row": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "upload",
+   "role": "action",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Choose",
+     "pattern": "button",
+     "variant": "neutral",
+     "with": {
+      "Icon": true,
+      "Label": true
+     },
+     "role": "action"
+    },
+    {
+     "name": "File",
+     "kind": "frame",
+     "surface": "resin",
+     "level": "content",
+     "drawnAs": "Resin",
+     "when": [
+      "uploading",
+      "succeeded",
+      "failed"
+     ],
+     "geometry": {
+      "inset": "spacingProposal.densities.comfortable.floors.nest"
+     },
+     "parts": [
+      {
+       "name": "Row",
+       "kind": "face",
+       "surface": "haze",
+       "level": "content",
+       "drawnAs": "Haze",
+       "geometry": {
+        "corner": "shape.wellRadius"
+       }
+      },
+      {
+       "name": "Name",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "File"
+      },
+      {
+       "name": "Remove",
+       "kind": "symbol",
+       "role": "action",
+       "drawnAs": "close"
+      }
+     ]
+    },
+    {
+     "name": "Empty",
+     "kind": "label",
+     "type": "caption",
+     "when": [
+      "idle",
+      "selecting",
+      "focus-visible"
+     ]
+    }
+   ],
+   "states": {
+    "selecting": {
+     "parts": {
+      "Choose": {
+       "family": "dipped"
+      }
+     }
+    },
+    "focus-visible": {
+     "parts": {
+      "Choose": {
+       "family": "focus"
+      }
+     }
+    },
+    "succeeded": {
+     "parts": {
+      "Row": {
+       "signal": "success"
+      }
+     }
+    },
+    "failed": {
+     "parts": {
+      "Row": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "dropzone",
+   "role": "action",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.densities.comfortable.floors.nest",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "minHeight": "inputGeometry.dropzone.minH",
+        "corner": "shape.wellRadius"
+       },
+       "parts": [
+        {
+         "name": "Upload",
+         "kind": "symbol",
+         "drawnAs": "upload",
+         "when": [
+          "idle",
+          "accepting",
+          "rejecting",
+          "disabled"
+         ]
+        },
+        {
+         "name": "Message",
+         "kind": "label",
+         "type": "caption"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "rejecting": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "upload-zone",
+   "role": "action",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.densities.comfortable.floors.nest",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "minHeight": "inputGeometry.dropzone.minH",
+        "corner": "shape.wellRadius"
+       },
+       "parts": [
+        {
+         "name": "Upload",
+         "kind": "symbol",
+         "drawnAs": "upload",
+         "when": [
+          "idle",
+          "drag-over",
+          "rejected",
+          "focus-visible"
+         ]
+        },
+        {
+         "name": "Message",
+         "kind": "label",
+         "type": "caption"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "rejected": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "form-field",
+   "role": "container",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Label",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Field label"
+    },
+    {
+     "name": "Shell",
+     "kind": "shell",
+     "surface": "control",
+     "level": "float",
+     "geometry": {
+      "rim": "spacingProposal.densities.comfortable.floors.nest",
+      "corner": "shape.wellRadius"
+     },
+     "parts": [
+      {
+       "name": "Well",
+       "kind": "well",
+       "surface": "haze",
+       "level": "dipped",
+       "role": "text-entry",
+       "drawnAs": "Haze dipped",
+       "geometry": {
+        "height": "inputGeometry.field.minH",
+        "corner": "shape.wellRadius",
+        "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+       }
+      },
+      {
+       "name": "Value",
+       "kind": "label",
+       "type": "body"
+      }
+     ]
+    },
+    {
+     "name": "Helper",
+     "kind": "region",
+     "parts": [
+      {
+       "name": "Alert",
+       "kind": "symbol",
+       "drawnAs": "alert",
+       "when": [
+        "required",
+        "invalid"
+       ]
+      },
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Helper"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "required": {
+     "parts": {
+      "Label": {
+       "signal": "attention"
+      }
+     }
+    },
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "fieldset",
+   "role": "container",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "geometry": {
+      "inset": "spacingProposal.densities.comfortable.floors.nest"
+     },
+     "parts": [
+      {
+       "name": "Legend",
+       "kind": "label",
+       "type": "label"
+      },
+      {
+       "name": "Shell",
+       "kind": "shell",
+       "surface": "control",
+       "level": "float",
+       "geometry": {
+        "rim": "spacingProposal.densities.comfortable.floors.nest",
+        "corner": "shape.wellRadius"
+       },
+       "parts": [
+        {
+         "name": "Well",
+         "kind": "well",
+         "surface": "haze",
+         "level": "dipped",
+         "role": "text-entry",
+         "drawnAs": "Haze dipped",
+         "geometry": {
+          "height": "inputGeometry.field.minH",
+          "corner": "shape.wellRadius",
+          "textEdge": "spacingProposal.densities.comfortable.floors.textEdge"
+         }
+        },
+        {
+         "name": "Value",
+         "kind": "label",
+         "type": "body"
+        }
+       ]
+      },
+      {
+       "name": "Helper",
+       "kind": "region",
+       "when": [
+        "invalid"
+       ],
+       "parts": [
+        {
+         "name": "Alert",
+         "kind": "symbol",
+         "drawnAs": "alert",
+         "when": [
+          "invalid"
+         ]
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Helper"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "invalid": {
+     "parts": {
+      "Well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "helper-text",
+   "role": "display",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Alert",
+     "kind": "symbol",
+     "drawnAs": "alert",
+     "when": [
+      "error"
+     ]
+    },
+    {
+     "name": "Text",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Helper",
+     "when": [
+      "visible",
+      "error"
+     ]
+    }
+   ],
+   "states": {
+    "hidden": {
+     "parts": {
+      "Text": {
+       "hidden": true
+      }
+     }
+    }
+   }
+  }
+ ]
+}
