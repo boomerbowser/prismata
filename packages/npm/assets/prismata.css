@@ -1068,6 +1068,31 @@ span.pr-field-shell::after {
     transform:translateY(var(--pr-button-default-offset,0px));
     transition:box-shadow var(--pr-state) var(--pr-ease-settle),transform var(--pr-press) var(--pr-ease-settle),background-color var(--pr-state) var(--pr-ease-settle)
 }
+/* The rim as Sketch strokes it (B-7, Stage 7). Sketch strokes a shell's 1pt rim inside the
+ * shape, over its fill and inner shadows, whose light shows through it. CSS paints no inset
+ * shadow under a border, so a button outside a plane has no border: its rim is the top inset
+ * layer of its own shadow list, under R-44's lift, and its inner layers start at the outer
+ * edge as the boards draw them. The pad, the light and the face measure from that edge too.
+ * A plane's segments keep the plane's border (document 04), and forced colours keep the
+ * system's. */
+@media not (forced-colors:active) {
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,.pr-group > *)).pr-button {
+    --pr-rim-width:0px;
+    --pr-button-face-border:0px;
+    --pr-button-rim-ink:var(--pr-rim);
+    --pr-button-rim-layer:inset 0 0 0 1px var(--pr-button-rim-ink);
+    --pr-button-default-shadow:var(--pr-button-rim-layer),var(--pr-button-default-glass);
+    --pr-button-hover-shadow:var(--pr-button-rim-layer),var(--pr-button-hover-glass);
+    --pr-button-pressed-shadow:var(--pr-button-rim-layer),var(--pr-button-pressed-glass);
+    --pr-button-loading-shadow:var(--pr-button-rim-layer),var(--pr-button-loading-glass);
+    border-width:0;
+    padding-block:calc(12px + 1px);
+    padding-inline:calc(24px + 1px)
+}
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle,.pr-group > *)).pr-button.danger {
+    --pr-button-rim-ink:var(--pr-danger-ink)
+}
+}
 :is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button::after {
     opacity:var(--pr-button-default-light-opacity,1);
     transition:opacity var(--pr-state) var(--pr-ease-settle),background-position var(--pr-state) var(--pr-ease-settle)
@@ -1098,7 +1123,8 @@ span.pr-field-shell::after {
  * draws this rim above the face (build.js, "Danger rim"), so a button with a
  * face paints it on the face's own ::after, which sits above the dome. */
 :is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.danger:hover:not(:disabled) {
-    border-color:var(--pr-button-danger-hover-rim,var(--pr-danger-ink))
+    border-color:var(--pr-button-danger-hover-rim,var(--pr-danger-ink));
+    --pr-button-rim-ink:var(--pr-button-danger-hover-rim,var(--pr-danger-ink))
 }
 :is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.danger:hover:not(:disabled) .pr-button-face::after {
     content:'';
@@ -1109,6 +1135,20 @@ span.pr-field-shell::after {
     border:1px solid var(--pr-button-danger-hover-rim,transparent);
     pointer-events:none
 }
+}
+/* The same rim on the drawn hover state (data-prismata-state=convex), as the specimens and the
+ * boards show hover. */
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.danger[data-prismata-state=convex] {
+    --pr-button-rim-ink:var(--pr-button-danger-hover-rim,var(--pr-danger-ink))
+}
+:is(button,a):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.danger[data-prismata-state=convex] .pr-button-face::after {
+    content:'';
+    position:absolute;
+    z-index:-1;
+    inset:calc(-1 * var(--pr-button-face-border,1px));
+    border-radius:inherit;
+    border:1px solid var(--pr-button-danger-hover-rim,transparent);
+    pointer-events:none
 }
 :is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:active:not(:disabled) {
     transform:translateY(var(--pr-button-pressed-offset,2px));
@@ -1126,7 +1166,7 @@ span.pr-field-shell::after {
 /* Keyboard focus keeps its ring over hover and press: the ring is the recipe
  * `:focus-visible` always had, and a button's neumorphic shadow yields to it. */
 :where(:root:not([data-prismata-modality=pointer])) :is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:focus-visible:not(:disabled):is(:hover,:active) {
-    box-shadow:inset 0 2px 1px var(--pr-rim),var(--pr-focus-ring)
+    box-shadow:var(--pr-button-rim-layer,0 0 transparent),inset 0 2px 1px var(--pr-rim),var(--pr-focus-ring)
 }
 
 /* The face: the bulge, the same size as the shell (02-mechanisms §5; Sketch
@@ -1211,7 +1251,7 @@ span.pr-field-shell::after {
     opacity:0
 }
 :where(:root:not([data-prismata-modality=pointer])) :is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button[aria-busy=true]:focus-visible:not(:disabled) {
-    box-shadow:inset 0 2px 1px var(--pr-rim),var(--pr-focus-ring)
+    box-shadow:var(--pr-button-rim-layer,0 0 transparent),inset 0 2px 1px var(--pr-rim),var(--pr-focus-ring)
 }
 
 /* A group is one Resin plane (D-26): its segments never leave it. Sketch draws
@@ -1485,7 +1525,7 @@ span.pr-field-shell::after {
 :is(button,a.pr-button,.pr-control,.pr-field-shell,.pr-resin-haze,.pr-status,.pr-choice,input:is([type=checkbox],[type=radio]))[data-prismata-state=focus] {
     outline:var(--pr-focus-core-width,2px) solid var(--pr-focus-core,var(--pr-primary));
     outline-offset:var(--pr-focus-core-offset,3px);
-    box-shadow:var(--pr-focus-ring,0 0 6px 1px var(--pr-focus-feather-1,color-mix(in srgb,var(--pr-primary) 46%,transparent)),0 0 16px 3px var(--pr-focus-feather-2,color-mix(in srgb,var(--pr-primary) 30%,transparent)),0 0 30px 6px var(--pr-focus-feather-3,color-mix(in srgb,var(--pr-primary) 17%,transparent)),0 0 54px 11px var(--pr-focus-feather-4,color-mix(in srgb,var(--pr-primary) 8%,transparent)),0 8px 18px var(--pr-focus-feather-2,color-mix(in srgb,var(--pr-primary) 30%,transparent)),0 22px 40px var(--pr-focus-shadow,color-mix(in srgb,var(--pr-decorative) 27%,transparent)))
+    box-shadow:var(--pr-button-rim-layer,0 0 transparent),var(--pr-focus-ring,0 0 6px 1px var(--pr-focus-feather-1,color-mix(in srgb,var(--pr-primary) 46%,transparent)),0 0 16px 3px var(--pr-focus-feather-2,color-mix(in srgb,var(--pr-primary) 30%,transparent)),0 0 30px 6px var(--pr-focus-feather-3,color-mix(in srgb,var(--pr-primary) 17%,transparent)),0 0 54px 11px var(--pr-focus-feather-4,color-mix(in srgb,var(--pr-primary) 8%,transparent)),0 8px 18px var(--pr-focus-feather-2,color-mix(in srgb,var(--pr-primary) 30%,transparent)),0 22px 40px var(--pr-focus-shadow,color-mix(in srgb,var(--pr-decorative) 27%,transparent)))
 }
 
 .pr-button[data-prismata-state=signal]:is([data-prismata-signal=success],[data-prismata-signal=attention],[data-prismata-signal=danger],[data-prismata-signal=info]) {
