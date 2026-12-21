@@ -6,21 +6,21 @@ Prismata is the base. A library implements Prismata for a platform; it does not 
 
 ## 1. Consume generated tokens. Never redeclare a value.
 
-The canonical source is `design-system/core/tokens/prismata.tokens.json`, a W3C DTCG file. Generated exports for TypeScript, Swift and Kotlin are emitted from it into `design-system/core/exports/`. A library imports those. There is no Rust export yet: the Rust library for Windows and Linux needs `exports/prismata-tokens.rs` generated the same way before it can meet this requirement ([`rust/PARITY.md`](rust/PARITY.md)). A hard-coded `#7338EF`, `40px` or `1.95px` anywhere in a library is a defect, because it is a value that can no longer be changed centrally.
+The canonical source is `packages/npm/tokens/prismata.tokens.json`, a W3C DTCG file, generated from `baseline/record/values.json`. Generated exports for TypeScript, Swift and Kotlin are emitted from it into `packages/npm/exports/`. A library imports those. There is no Rust export yet: the Rust library for Windows and Linux needs `exports/prismata-tokens.rs` generated the same way before it can meet this requirement ([`rust/PARITY.md`](rust/PARITY.md)). A hard-coded `#7C4FD8`, `40px` or `1.95px` anywhere in a library is a defect, because it is a value that can no longer be changed centrally.
 
 Derived values (elevation-scaled shadows, rgba composites, scaled motion durations) are computed, not stored. Reuse the resolver's arithmetic rather than reimplementing it, because two implementations of the same formula will diverge.
 
 ## 2. Implement all six materials with platform-appropriate techniques.
 
-The six materials are Plastic → Frost → Resin, plus Haze, Stone and Mirage. The contract is their qualities, not the CSS recipe numbers: opacity, diffusion, colour transmission, perimeter definition, feathering, elevation and foreground clarity. The CSS recipe is an approximation and does not specify native optics, so a native renderer is not obliged to reach the same result the same way.
+The five core materials are Plastic → Frost → Resin, plus Haze and Stone, with five overlay options in the Mirage family. The specification is the Sketch baseline and its record (`baseline/record/`): their qualities and their values, which every platform reproduces, the web's CSS among them (B-3, B-10). Opacity, diffusion, colour transmission, perimeter definition, feathering, elevation and foreground clarity are what is measured. A platform reaches them with its own technique, and records that technique in its register (`platforms/<platform>.json`, B-9): Prismata's own rendering by default, a native material only where a ruling allows it, with its evidence and the OS it was reviewed for.
 
 What must survive on every platform: the material order, visibly distinct material behaviour, contextual colour, optical rims, elevation, feathered Haze and Stone paint, and crisp foregrounds. Text, icons, hit areas and focus rings are never blurred.
 
 ### The materials as data: `surface-recipes.json`
 
-A library that cannot wear a CSS selector reads each surface's recipe from `core/tokens/surface-recipes.json`, exported as `@prismata/core/surface-recipes`. It is generated from `prismata.css` and `surfaces.json` on every build, so it cannot drift from what the web renders. There is one record per surface in `surfaces.json`, in the same order. Every value is written as the stylesheet writes it: a token reference (`var(--pr-resin-fill)`), a literal (`999px`) or an expression (`calc(var(--pr-radius) + 6px)`). Resolve the tokens from your platform's export (`exports/prismata-tokens.swift`, `.kt` or `.ts`), never from the values quoted below, which are the Prism light defaults for illustration.
+A library that cannot wear a CSS selector reads each surface's recipe from `packages/npm/tokens/surface-recipes.json`, exported as `@prismata/core/surface-recipes`. It is generated from `prismata.css` and `surfaces.json` on every build: it is the web's register entry for each surface, written in the stylesheet's terms, and the record (`baseline/record/values.json`, the token files) is what a native library reads first. There is one record per surface in `surfaces.json`, in the same order. Every value is written as the stylesheet writes it: a token reference (`var(--pr-resin-fill)`), a literal (`999px`) or an expression (`calc(var(--pr-radius) + 6px)`). Resolve the tokens from your platform's export (`exports/prismata-tokens.swift`, `.kt` or `.ts`), never from the values quoted below, which are the Prism light defaults for illustration.
 
-**The fields a platform draws.** `fill` is the element's own background. `blur` and `saturation` are the arguments of its backdrop filter; when the filter has more functions than those two, the whole of it is in `extras` under `backdrop-filter` (Mirage's brightness is there). `rim` is the border, `shadow` the elevation, `radius` the corner and `padding` the inset. `haze` is a feathered paint layer behind the content: draw `haze.fill` on its own layer, inset by `haze.inset` and blurred by `haze.feather`, and keep text, icons and focus crisp above it. `layers` lists every other painted layer (the Resin sheen, for example). A record with `alternatives` has one recipe per element, for a selector the stylesheet paints differently by element (the checkbox and the radio).
+**The fields a platform draws.** `fill` is the element's own background. `blur` and `saturation` are the arguments of its backdrop filter; when the filter has more functions than those two (such as `glassBrightness`), the whole of it is in `extras` under `backdrop-filter`. `rim` is the border, `shadow` the elevation, `radius` the corner and `padding` the inset. `haze` is a feathered paint layer behind the content: draw `haze.fill` on its own layer, inset by `haze.inset` and blurred by `haze.feather`, and keep text, icons and focus crisp above it. `layers` lists every other painted layer (the Resin sheen, for example). A record with `alternatives` has one recipe per element, for a selector the stylesheet paints differently by element (the checkbox and the radio).
 
 **The four fallbacks a platform must honour.** Each lists only what changes:
 
@@ -39,12 +39,16 @@ A library that cannot wear a CSS selector reads each surface's recipe from `core
 
 - **Plastic** (`plastic`). `fill: var(--pr-canvas)` and nothing else: no blur, rim, shadow or radius. It is the opaque foundation of a view, `#f9f6fe` in Prism light. Under `forcedColors` it becomes `Canvas` with `CanvasText`.
 - **Frost** (`frost`). `fill: var(--pr-frost-fill)`, `blur: var(--pr-frost-blur)`, `saturation: var(--pr-frost-saturation)`, `rim: 1px solid var(--pr-rim)`, `shadow: var(--pr-shadow-panel)`, `radius: calc(var(--pr-radius) + 6px)`. A panel that blurs what is behind it: 45% white at 40px and 125% in Prism light, at 34px radius. `opaque`, `reducedTransparency` and `noBackdropFilter` all replace the fill with `var(--pr-surface)` and drop the blur.
-- **Resin** (`resin`). The same fields as Frost with the Resin tokens: a 20% fill, 20px blur and 165% saturation, the float shadow, and `radius: 999px`, the pill. Its controls lose their own backdrop filter, because Resin never contains Resin.
+- **Resin** (`resin`). The same fields as Frost with the Resin tokens: a 20% fill, 6px blur and 165% saturation, the float shadow, and `radius: 999px`, the pill. Its controls lose their own backdrop filter, because Resin never contains Resin.
 - **Haze** (`haze`). `fill: transparent`, `radius: var(--pr-radius)`, and a `haze` layer: `fill: var(--pr-haze-fill)` (80% white), `feather: var(--pr-haze-feather)` (1.95px), inset `0`, radius inherited. Draw the fill on its own feathered layer behind the content. `opaque` and `reducedTransparency` make that layer `var(--pr-surface)` with no feather.
 - **Stone** (`stone`). As Haze, with `var(--pr-stone-fill)` (55% light, 60% dark) on the feathered layer. It sets no radius, and `why` says so: Stone backs a label and takes the radius of what it backs.
-- **Mirage** (`mirage`). `fill: var(--pr-mirage-fill)`, and the full filter in `extras`: `blur(var(--pr-mirage-blur)) saturate(var(--pr-mirage-saturation)) brightness(var(--pr-mirage-brightness))`, 28px, 165% and 88%. It is the scrim behind a modal. `reducedTransparency`, `forcedColors` and `noBackdropFilter` replace it with `var(--pr-mirage-fallback-fill)` and no filter.
+- **Overlays** (`mirage` surface, Mirage family). Five options selected by `data-prismata-overlay`: `glimmer` (default: Resin over half of `--pr-mirage-fill`), `reverie` (Frost grain + `frost-fill`), `oasis` (`haze-fill` at 85%), `aura` (`stone-fill`), and `sky` (Plastic atmosphere over `canvas` at 0.88). Frost panels (`dialog.pr-frost`, `.pr-mirage:has(> .pr-frost)`) fall back from `reverie` to `glimmer`. Under `opaque` and `reducedTransparency`, each resolves to its `--pr-overlay-<name>-accessible` paint (`0.88` over `canvas`, Sky unchanged); `noBackdropFilter` and `lite` switch Glimmer and Reverie to their accessible paints; `forcedColors` paints `Canvas` at `0.88`.
 
 The compositions (`control`, `field`, `dock`, `table` and the rest) are these materials combined, and their records read the same way: the Resin shell's fields on the element, the Haze pad on its `haze` layer.
+
+### Upstream means into the baseline first (R-28, B-10)
+
+What a library writes by hand is upstreamed, as R-28 requires, but into the Sketch baseline first: drawn and approved there, then carried into the record, then into every library. A difference a library keeps is published as a named variant, drawn too. "Present in one library, expected in the others" holds unless a platform's register says otherwise, with a ruling.
 
 ## 3. Implement the full catalogue.
 
@@ -52,7 +56,7 @@ The compositions (`control`, `field`, `dock`, `table` and the rest) are these ma
 
 Prismata specifies appearance. Products bring their own accessible primitives: focus management, menu keyboard behaviour, date arithmetic, rich-text engines. Do not rebuild complex behaviour to obtain a surface style. Wrap a maintained primitive and style it.
 
-**Measure before assigning.** A surface or a motion enters a catalogue entry only after a component wearing it has been compared with the recipe in a browser: the computed values, not the class names or the prose. The `tools/extend-catalogue-*.cjs` script that makes the assignment cites the measurement beside it: which component, where it was rendered, and what was read. An entry's prose may specify a material before any component wears it. Until one has been measured, the entry keeps the surface it has, and `tools/build-catalogue.cjs` lists it as awaiting a measurement, with the task that closes it. That list fails the build once an entry no longer needs it.
+**Measure before assigning.** A surface or a motion enters a catalogue entry only after a component wearing it has been measured against the baseline (B-10: "measure against the baseline", where 3.x said "in a browser"): the drawn or computed values, not the class names or the prose. The `tools/extend-catalogue-*.cjs` script that makes the assignment cites the measurement beside it: which component, where it was rendered, and what was read. An entry's prose may specify a material before any component wears it. Until one has been measured, the entry keeps the surface it has, and `tools/build-catalogue.cjs` lists it as awaiting a measurement, with the task that closes it. That list fails the build once an entry no longer needs it.
 
 ## 4. Preserve the behavioural contracts.
 
@@ -63,18 +67,31 @@ Prismata specifies appearance. Products bring their own accessible primitives: f
 - **Reduced motion** removes spatial change and keeps state feedback. **Reduced transparency** and **forced colours** remove diffusion while preserving shapes, readable pairs and hierarchy.
 - **Status colours** are independent of brand palettes and are never redefined by them. Meaning is carried by words; symbol and colour reinforce.
 
+### The states as data: `states.json`
+
+`@prismata/core/states` carries the ten state families, the family of each of the 1,012
+catalogue states, the neutral recipes (`control.states`, `selectedTint`, `darkProposals`,
+`skeleton`, `progressBar`) and, for every palette and mode, the resolved layers at the
+default elevation (P-38 A). A library either resolves the recipes for its own elevation
+setting, scaling outer layers and keeping inner ones, or draws the resolved layers. Either
+way it draws a state on the material, as the Sketch baseline does: the face across the
+whole shell on hover, the pad squeezed by 1pt when pressed, the selected tint under the
+label, a held control that never reads as disabled, the R-44 dark refinements, the 25pt
+loading slot, and one skeleton band across the group. A library asks `stateFamilyFor` (or
+reads the map) instead of keeping its own table.
+
 ## 5. Ship your own evidence.
 
-Prismata's verification covers the design-system package: token contrast, static integrity, motion contracts and visual comparison of the reference preview. It says nothing about a library built on it.
+Prismata's verification covers the design-system package: token contrast, static integrity, motion contracts, the record's values, and conformance against the Sketch baseline's reference pictures (`baseline/exports/`). It says nothing about a library built on it.
 
-Each library ships its own accessibility and visual-regression evidence, covering every component across the six palettes, both modes, both densities, full and reduced effects, and both text directions. Native clients require real device review; an HTML specimen is not evidence about a native renderer.
+Each library ships its own accessibility and visual-regression evidence, covering every component across the eight palettes, both modes, both densities, full and reduced effects, and both text directions. Native clients require real device review; an HTML specimen is not evidence about a native renderer.
 
 Record intentional platform compromises with actual device captures and review them. Never resolve a rendering or performance problem by silently substituting flat styling: reduce costly effects on supporting surfaces first, keeping palette, silhouette, contour, readable text and depth hierarchy.
 
 ## 6. Honour the motion physics, not the keyframes.
 
 Prismata's motion is specified as a damped harmonic oscillator. Every recipe in
-`design-system/core/tokens/motion-recipes.json` carries a `spring` block with
+`packages/npm/tokens/motion-recipes.json` carries a `spring` block with
 `stiffness`, `damping` and `mass`, plus a `platform` block that pre-computes the
 parameterisation each platform exposes. Use it and do not re-derive it. Two
 libraries that derive the same spring slightly differently have drifted, and
@@ -105,9 +122,17 @@ than liquid moving. That defect was corrected in 2.0 across seventeen keyframes.
 If your platform expresses deformation differently, preserve the invariant in
 whatever syntax the platform uses.
 
+### The material in motion (NM-2) and the timing rules
+
+A library plays a recipe's `tracks` beside its keyframes: the face bending towards its
+convex or dipped state, an arrival climbing the elevation levels to where it rests, the tint
+and the groove. `presets.materialFrames` computes the shadow at each keyframe from the
+resolved lists, so a library either calls it or reproduces it from the same data. Its own
+recipes meet `motion.timingRules` (T-1 to T-5), and it checks them as core does.
+
 ## 7. Treat the optical layer as an enhancement.
 
-`design-system/core/assets/shaders/manifest.json` is the portable artefact, and the
+`packages/npm/assets/shaders/manifest.json` is the portable artefact, and the
 GLSL files are one implementation of it. Honour the uniform contract rather
 than the GLSL source.
 
@@ -144,14 +169,14 @@ Non-negotiable properties:
 
 ## 8. Ambient motion is deferred.
 
-Prismata 2.0 ships no ambient motion, and a library must not invent any. Materials are
+Prismata ships no ambient motion, and a library must not invent any. Materials are
 still at rest when nothing is happening to them. A surface that moves on its own is not
 Prismata until a later version says how.
 
 Ambient motion was specified, built and measured, and then withdrawn at Meridian's
 direction. `proposals/crystal-2.0-requests.md` R17 through R21 carry the specification,
 the measurements and the reasons. Nothing in this release depends on that work, and a
-platform implementing Prismata 2.0 has nothing to implement here.
+platform implementing Prismata has nothing to implement here.
 
 Two findings from that work will apply again:
 
@@ -267,13 +292,12 @@ reading surfaces and dialogs, because Frost is the intermediate surface and its
 scrollbar belongs to the panel the way the panel's own text does. The Resin scrollbar,
 in the palette's primary, is for control planes, menus, popovers and compact or
 horizontal scrollers, because Resin is the floating control plane and a scrollbar there
-is a control. A dialog takes the Frost one, because a dialog is Haze over Mirage, not
-Resin.
+is a control. A dialog takes the Frost one, because a dialog's reading surface (`.pr-dialog-reading`) is Haze inside a Resin frame over an overlay, not Resin controls.
 
 **The thumb is ink, never the material's own surface colour.** A thumb painted in the
 material's surface, which is the literal reading of "the scrollbar belongs to the
 material", is white at 62% over a white Frost panel, contrast ratio 1.00. Both thumbs
-clear 3:1 against every Prismata surface in all six palettes and both modes.
+clear 3:1 against the surface in all eight palettes and both modes.
 
 **One mechanism per engine.** Where a platform offers both a standard scrollbar API and
 an older vendor one, a library implements exactly one of them per engine. On the web,

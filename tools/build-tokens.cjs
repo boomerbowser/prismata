@@ -1,26 +1,29 @@
 /* Prismata token pipeline.
  *
- * The DTCG file is the authoring format; the flat runtime file is generated from
- * it. Derived values (elevation-scaled shadows, rgba composites, scaled motion)
+ * The flat runtime file is generated from the DTCG file. Derived values (elevation-scaled shadows, rgba composites, scaled motion)
  * stay in the resolver, because DTCG has no computation and reimplementing that
  * arithmetic here would risk changing a material specification.
  *
  *   --migrate   flat runtime tokens -> DTCG source   (one-time, deterministic)
  *   (default)   DTCG source -> flat runtime tokens + platform exports
  *
- * The default path asserts a byte-identical round trip. That assertion is the
- * mechanical proof that restructuring the source changed no material value.
+ * The DTCG source is itself generated, from the Sketch baseline's record
+ * (`generators/values.mjs`). The default path compares the result with core 3.2.2
+ * and refuses any difference that the change list does not name with its ruling.
  */
 const fs = require('node:fs');
 const path = require('node:path');
+const { uncovered } = require('./changes.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
-const FLAT = path.join(ROOT, 'core/tokens/prismata.json');
-const DTCG = path.join(ROOT, 'core/tokens/prismata.tokens.json');
-/* Inside `core/`, because these files are the package's `.` export and ship
+const FLAT = path.join(ROOT, 'packages/npm/tokens/prismata.json');
+const DTCG = path.join(ROOT, 'packages/npm/tokens/prismata.tokens.json');
+const RELEASED = path.join(ROOT, 'baseline/record/core-3.2.2/packages/npm/tokens/prismata.json');
+const CHANGES = path.join(ROOT, 'baseline/record/changes-from-3.2.2.json');
+/* Inside `packages/npm/`, because these files are the package's `.` export and ship
    with it. A bare `exports/` beside the tools is outside the library, and a
    build that writes there refreshes a copy nobody installs. */
-const EXPORTS = path.join(ROOT, 'core/exports');
+const EXPORTS = path.join(ROOT, 'packages/npm/exports');
 
 const MODE_ROLES = {
   canvas: 'Foundation behind every surface',
@@ -32,7 +35,7 @@ const MODE_ROLES = {
   onPrimary: 'Ink on the action colour',
   primarySoft: 'Selected or authored container',
   onPrimarySoft: 'Ink on the soft container',
-  secondary: 'Second action colour, from the companion',
+  secondary: 'Second action colour',
   onSecondary: 'Ink on the second action colour',
   secondarySoft: 'Second soft container',
   onSecondarySoft: 'Ink on the second soft container',
@@ -45,8 +48,12 @@ const MODE_ROLES = {
 const MATERIAL_ROLES = {
   acrylicBlur: ['frost.diffusion', 'dimension', 'Frost backdrop diffusion'],
   acrylicSaturation: ['frost.saturation', 'number', 'Frost backdrop saturation, percent'],
+  frostDistortion: ['frost.distortion', 'number', 'Frost glass distortion'],
+  frostDepth: ['frost.depth', 'number', 'Frost glass depth'],
   glassBlur: ['resin.diffusion', 'dimension', 'Resin backdrop diffusion'],
   glassSaturation: ['resin.saturation', 'number', 'Resin backdrop saturation, percent'],
+  resinDistortion: ['resin.distortion', 'number', 'Resin glass distortion'],
+  resinDepth: ['resin.depth', 'number', 'Resin glass depth'],
   glassOpacity: ['resin.fill', 'number', 'Resin fill opacity, fixed by the material contract'],
   grainOpacity: ['frost.grain', 'number', 'Frost grain opacity'],
   labelVeil: ['stone.fill.light', 'number', 'Stone label backing, light mode'],
@@ -54,206 +61,9 @@ const MATERIAL_ROLES = {
   contentOpacity: ['haze.fill', 'number', 'Haze content fill opacity'],
   contentFeather: ['haze.feather', 'dimension', 'Haze feathered perimeter'],
   stoneFeather: ['stone.feather', 'dimension', 'Stone feathered perimeter'],
-  mirageColor: ['mirage.colour', 'color', 'Mirage scrim colour'],
-  mirageOpacity: ['mirage.opacity', 'number', 'Mirage scrim opacity'],
-  mirageBlur: ['mirage.diffusion', 'dimension', 'Mirage chromatic diffusion'],
-  mirageSaturation: ['mirage.saturation', 'number', 'Mirage saturation, percent'],
-  mirageBrightness: ['mirage.brightness', 'number', 'Mirage brightness, percent'],
-  mirageFallbackOpacity: ['mirage.fallback', 'number', 'Mirage opacity without backdrop filtering'],
+  mirageColor: ['mirage.colour', 'color', 'Overlay dim colour for the Mirage family (half dims Glimmer)'],
+  mirageOpacity: ['mirage.opacity', 'number', 'Overlay dim opacity for the Mirage family (half dims Glimmer)'],
 };
-
-/* ------------------------------------------------- the chart series scale
-
-   Six categorical colours per palette per mode, derived rather than picked.
-   Picking them would mean seventy-two hexes nobody could check, and what has
-   to be true of them is a measurement: every one clears 3:1 against both
-   grounds of its mode, and no two are closer than a visible step apart. An
-   algorithm can be held to that and a swatch cannot.
-
-   This is the one place the pipeline computes a colour rather than copying one.
-   The inputs are tokens (`component.chart.series*`), the output is asserted in
-   `tests/core-contracts.cjs`, and the round-trip guard reports every value it
-   adds.
-
-   The construction: take the palette's own seed hue, turn half a step off it,
-   step six times around the hue circle, and draw all six at one OKLab lightness
-   and one chroma. All six share one lightness because a categorical scale must
-   not imply an order, and a ramp does. Where sRGB cannot hold the chroma at a
-   hue, the chroma is reduced for that hue alone; where a hue cannot clear the
-   contrast floor at that lightness, the lightness moves for that hue alone,
-   because the floor is a promise to a reader and the family resemblance is a
-   preference.
-
-   A series colour is for data marks and nothing else. It is never ink, never an
-   action fill, and never the secondary action colour, which is the companion's
-   tested pair (`docs/colors.md`). */
-
-const OKLAB_M1 = [
-  [0.4122214708, 0.5363325363, 0.0514459929],
-  [0.2119034982, 0.6806995451, 0.1073969566],
-  [0.0883024619, 0.2817188376, 0.6299787005],
-];
-const OKLAB_M2 = [
-  [0.2104542553, 0.7936177850, -0.0040720468],
-  [1.9779984951, -2.4285922050, 0.4505937099],
-  [0.0259040371, 0.7827717662, -0.8086757660],
-];
-const channels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-const toLinear = (v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : (((v / 255) + 0.055) / 1.055) ** 2.4);
-const fromLinear = (v) => {
-  const s = v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055;
-  return Math.max(0, Math.min(255, Math.round(s * 255)));
-};
-const relativeLuminance = (hex) => {
-  const [r, g, b] = channels(hex).map(toLinear);
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-};
-const contrastRatio = (a, b) => {
-  const [lo, hi] = [relativeLuminance(a), relativeLuminance(b)].sort((x, y) => x - y);
-  return (hi + 0.05) / (lo + 0.05);
-};
-const toOklab = (hex) => {
-  const [r, g, b] = channels(hex).map(toLinear);
-  const cone = OKLAB_M1.map((row) => row[0] * r + row[1] * g + row[2] * b)
-    .map((v) => Math.cbrt(v));
-  return OKLAB_M2.map((row) => row[0] * cone[0] + row[1] * cone[1] + row[2] * cone[2]);
-};
-/* The inverse, returning the linear channels too so the caller can ask whether
-   the colour it wanted exists in sRGB at all, instead of taking the clipped
-   one. */
-const fromOklab = ([L, a, b]) => {
-  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
-  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
-  const s = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3;
-  const linear = [
-    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
-    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-    -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s,
-  ];
-  return {
-    hex: '#' + linear.map(fromLinear).map((v) => v.toString(16).padStart(2, '0')).join(''),
-    inGamut: linear.every((v) => v >= -0.001 && v <= 1.001),
-  };
-};
-const seriesHue = (hex) => {
-  const [, a, b] = toOklab(hex);
-  return Math.atan2(b, a);
-};
-/* The most chroma sRGB will hold at this lightness and hue, never more than
-   asked for. Bisection, because the sRGB solid's cross section has no closed
-   formula. */
-const fitChroma = (L, hue, want) => {
-  const at = (C) => fromOklab([L, C * Math.cos(hue), C * Math.sin(hue)]);
-  if (at(want).inGamut) return want;
-  let lo = 0;
-  let hi = want;
-  for (let i = 0; i < 30; i += 1) {
-    const mid = (lo + hi) / 2;
-    if (at(mid).inGamut) lo = mid;
-    else hi = mid;
-  }
-  return lo;
-};
-const seriesColour = (L, hue, chroma) => fromOklab([
-  L, fitChroma(L, hue, chroma) * Math.cos(hue), fitChroma(L, hue, chroma) * Math.sin(hue),
-]).hex;
-
-function chartSeries(seed, roles, mode, policy) {
-  const L0 = policy.lightness[mode];
-  const chroma = policy.chroma;
-  const floor = policy.contrast;
-  /* Toward the ground, until it clears it. In light mode a mark gets darker; in
-     dark mode it gets lighter. The 0.05 margin is a rounding guard: the
-     contract test compares these values at two decimal places, and a value
-     that lands exactly on 3.00 makes that comparison a coin toss. */
-  const step = mode === 'light' ? -0.01 : 0.01;
-  const grounds = [roles.surface, roles.canvas];
-  const clears = (hex) => Math.min(...grounds.map((g) => contrastRatio(hex, g)));
-  const out = {};
-  for (let i = 0; i < policy.count; i += 1) {
-    const hue = seriesHue(seed) + (policy.offset * Math.PI) / 180 + (i * 2 * Math.PI) / policy.count;
-    let L = L0;
-    let hex = seriesColour(L, hue, chroma);
-    for (let guard = 0; clears(hex) < floor + 0.05 && guard < 80; guard += 1) {
-      L += step;
-      hex = seriesColour(L, hue, chroma);
-    }
-    if (clears(hex) < floor) {
-      throw new Error(`No lightness clears ${floor}:1 for series ${i + 1} in ${mode}`);
-    }
-    out[`chartSeries${i + 1}`] = hex.toUpperCase();
-  }
-  return out;
-}
-
-/* ------------------------------------------------ the intensity ramp
-
-   A heatmap cell and a calendar day carry a value by how strongly they are
-   painted. The catalogue puts "scale construction, contrast floor at every step"
-   on Prismata's side of the line for both. A cell is a ground with the value
-   written on it, so the floor that applies is the text one: the ink on each
-   step has to clear 4.5:1.
-
-   So each step ships with its ink. Five steps from a near-ground tint to a strong
-   one along the palette's own seed hue, and for each the better of the mode's two
-   available inks: its body text, or the ink it puts on the action colour.
-
-   The ink is chosen per step and changes partway along in some palettes. A ramp
-   that spans light to dark has to change ink somewhere; one that did not would
-   be too short to read as intensity. The constraint that binds is the gap, a
-   mid-lightness where neither of a mode's inks reaches 4.5:1, and the far end
-   is pulled back until no step falls in it. */
-
-function intensityRamp(seed, roles, mode, steps) {
-  const hue = seriesHue(seed);
-  /* The near end is a tint of the ground rather than a colour on it: a heatmap's
-     lowest bucket should read as "almost nothing here". */
-  const near = mode === 'light' ? 0.955 : 0.225;
-  const [chromaFrom, chromaTo] = mode === 'light' ? [0.02, 0.15] : [0.03, 0.14];
-  const inks = [roles.text, roles.onPrimary];
-  const bestInk = (hex) => inks.reduce((a, b) => (contrastRatio(b, hex) > contrastRatio(a, hex) ? b : a));
-
-  const build = (far) => {
-    const ramp = [];
-    for (let i = 0; i < steps; i += 1) {
-      const t = steps === 1 ? 1 : i / (steps - 1);
-      const L = near + (far - near) * t;
-      ramp.push(seriesColour(L, hue, chromaFrom + (chromaTo - chromaFrom) * t).toUpperCase());
-    }
-    return ramp;
-  };
-
-  /* The far end is pulled back until every step has an ink that clears 4.5:1.
-     A constant far end works for five palettes out of six: Harbor's body ink
-     is a soft grey rather than a near-black, and a ramp that ignored that
-     would be unreadable in that palette. */
-  let far = mode === 'light' ? 0.66 : 0.45;
-  const step = mode === 'light' ? -0.01 : 0.01;
-  let ramp = build(far);
-  for (let guard = 0; guard < 60 && ramp.some((hex) => contrastRatio(bestInk(hex), hex) < 4.5); guard += 1) {
-    far += step;
-    ramp = build(far);
-  }
-
-  const out = {};
-  ramp.forEach((hex, i) => {
-    const ink = bestInk(hex);
-    if (contrastRatio(ink, hex) < 4.5) {
-      throw new Error(`No ink clears 4.5:1 on intensity step ${i + 1} in ${mode} (${hex})`);
-    }
-    out[`chartHeat${i + 1}`] = hex;
-    out[`chartOnHeat${i + 1}`] = ink;
-  });
-  return out;
-}
-
-/* Gridlines and the axis rule. The axis is a boundary and takes the palette's
-   boundary colour. A gridline is a reading aid behind the data and must not
-   compete with it, so it is the body ink at the opacity a hairline needs to be
-   followed and not read. Both are written as rgba colours rather than as an
-   opacity for a consumer to apply, because a chart draws them on whatever
-   material it was put on and an alpha is the only form that survives that. */
-const gridInk = (hex, alpha) => `rgba(${channels(hex).join(', ')}, ${alpha})`;
 
 const leaf = ($type, $value, $description) =>
   $description ? { $type, $value, $description } : { $type, $value };
@@ -287,7 +97,7 @@ function migrate() {
       system: flat.name,
       version: flat.version,
       basis: flat.basis,
-      generatedFrom: 'core/tokens/prismata.json',
+      generatedFrom: 'packages/npm/tokens/prismata.json',
     },
     primitive: {},
     semantic: {},
@@ -318,6 +128,9 @@ function migrate() {
   for (const [mode, value] of Object.entries(m.micaInactive)) {
     set(out.primitive, `material.plasticInactive.${mode}`, leaf('color', value));
   }
+  for (const [mode, value] of Object.entries(m.glassBrightness)) {
+    set(out.primitive, `material.glassBrightness.${mode}`, leaf('number', value));
+  }
 
   const mo = flat.motion;
   for (const key of ['press', 'state', 'spatial', 'exit', 'material', 'liquid', 'flow', 'departure', 'maxDuration']) {
@@ -341,6 +154,10 @@ function migrate() {
     leaf('color', '{primitive.material.plasticInactive.light}', 'Plastic neutral fallback, inactive window'));
   set(out.semantic, 'material.plastic.inactive.dark',
     leaf('color', '{primitive.material.plasticInactive.dark}', 'Plastic neutral fallback, inactive window'));
+  set(out.semantic, 'material.glassBrightness.light',
+    leaf('number', '{primitive.material.glassBrightness.light}', 'Glass brightness in light mode; Sketch adds (value - 1) / 2 to each channel'));
+  set(out.semantic, 'material.glassBrightness.dark',
+    leaf('number', '{primitive.material.glassBrightness.dark}', 'Glass brightness in dark mode; Sketch adds (value - 1) / 2 to each channel'));
 
   /* semantic: feedback pairs, independent of any brand palette */
   for (const [mode, statuses] of Object.entries(flat.status)) {
@@ -554,7 +371,7 @@ function migrate() {
   set(out.semantic, 'shape.contentRadius', leaf('dimension', dim(flat.default.radius),
     'Default content radius; adjustable 14-28px'));
   for (const [key, [min, max]] of Object.entries({
-    atmosphere: [15, 90], translucency: [35, 85], elevation: [60, 150], radius: [14, 28], motionSpeed: [0.25, 2],
+    atmosphere: [15, 100], translucency: [35, 85], elevation: [60, 150], radius: [14, 28], motionSpeed: [0.25, 2],
   })) {
     set(out.semantic, `range.${key}`, {
       $type: 'number',
@@ -594,7 +411,7 @@ function buildFlat(tokens) {
   const meta = tokens.$meta;
   const flat = { version: meta.version, name: meta.system, basis: meta.basis, default: {} };
 
-  for (const key of ['palette', 'mode']) flat.default[key] = tokens.semantic.default[key].$value;
+  for (const key of ['palette', 'mode', 'overlay']) flat.default[key] = tokens.semantic.default[key].$value;
   for (const key of ['atmosphere', 'translucency', 'elevation', 'radius']) {
     flat.default[key] = tokens.semantic.range[key].$value;
   }
@@ -617,22 +434,6 @@ function buildFlat(tokens) {
       for (const [role, node] of Object.entries(palette[mode] ?? {})) {
         if (!(role in entry.modes[mode])) entry.modes[mode][role] = node.$value;
       }
-      /* Derived, and last, so a hand-authored role of the same name wins.
-         Nothing authors these today; the ordering means that if one is ever
-         overridden for a palette that needs it, the override is what ships. */
-      const chart = tokens.component.chart;
-      Object.assign(entry.modes[mode], chartSeries(palette.seed.$value, entry.modes[mode], mode, {
-        count: chart.seriesCount.$value,
-        lightness: { light: chart.seriesLightness.light.$value, dark: chart.seriesLightness.dark.$value },
-        chroma: chart.seriesChroma.$value,
-        offset: chart.seriesHueOffset.$value,
-        contrast: chart.seriesContrast.$value,
-      }));
-      Object.assign(entry.modes[mode], intensityRamp(
-        palette.seed.$value, entry.modes[mode], mode, chart.intensitySteps.$value,
-      ));
-      entry.modes[mode].chartAxis = entry.modes[mode].outline;
-      entry.modes[mode].chartGrid = gridInk(entry.modes[mode].text, mode === 'light' ? 0.12 : 0.16);
     }
     flat.palettes[id] = entry;
   }
@@ -659,6 +460,23 @@ function buildFlat(tokens) {
     light: p.material.plasticInactive.light.$value,
     dark: p.material.plasticInactive.dark.$value,
   };
+  flat.material.glassBrightness = {
+    light: p.material.glassBrightness.light.$value,
+    dark: p.material.glassBrightness.dark.$value,
+  };
+  const projectGroup = (node) => Object.fromEntries(
+    Object.entries(node)
+      .filter(([key]) => !key.startsWith('$'))
+      .map(([key, child]) => [
+        key,
+        '$value' in child ? deref(tokens, child.$value) : projectGroup(child),
+      ]));
+  flat.overlay = projectGroup(tokens.semantic.overlay);
+
+  flat.elevation = {};
+  for (const [level, modes] of Object.entries(p.elevation)) {
+    if (!level.startsWith('$')) flat.elevation[level] = { light: modes.light.$value, dark: modes.dark.$value };
+  }
 
   flat.motion = {};
   for (const key of ['press', 'state', 'spatial', 'exit']) flat.motion[key] = unms(p.duration[key].$value);
@@ -672,6 +490,18 @@ function buildFlat(tokens) {
     flat.motion[key] = unms(p.duration[key].$value);
   }
   flat.motion.maxTravel = unpx(p.distance.maxTravel.$value);
+  /* The timing rules T-1 to T-5 (R-45), carried whole: the bounds a platform's
+     own recipes are checked against, each number as its bare value. */
+  const ruleValues = (node) => JSON.parse(JSON.stringify(node, (key, value) => {
+    if (key.startsWith('$')) return undefined;
+    if (value && typeof value === 'object' && !Array.isArray(value)) {
+      /* A duration is written "160ms" in the DTCG file; the flat file states milliseconds, as motion does. */
+      if ('$value' in value) return value.$type === 'duration' ? unms(value.$value) : value.$value;
+      if ('value' in value) return value.value;
+    }
+    return value;
+  }));
+  if (tokens.semantic.motion.timingRules) flat.motion.timingRules = ruleValues(tokens.semantic.motion.timingRules);
   flat.motion.travelPolicy = p.distance.$travelPolicy;
 
   flat.typography = {
@@ -681,10 +511,9 @@ function buildFlat(tokens) {
   };
   /* Every component token, projected whole.
 
-     The round-trip guard compares the rebuilt flat file against the committed
-     one, so a token the projection skipped could change or vanish with the
-     build still reporting "no token value changed". The whole tier is
-     projected so that the guard covers all of it.
+     The change list compares the rebuilt flat file with core 3.2.2, so a token
+     the projection skipped could change or vanish unreported. The whole tier is
+     projected so that the list covers all of it.
 
      Aliases are dereferenced, because a flat file holding
      `{semantic.shape.contentRadius}` asks every consumer to implement alias
@@ -699,6 +528,25 @@ function buildFlat(tokens) {
         '$value' in child ? unpx(deref(tokens, child.$value)) : projectComponent(child),
       ]));
   flat.component = projectComponent(tokens.component);
+  /* The neutral state inputs (control) and Resin's inner light (light) are recipes in the record's own
+     terms: palette roles, layer geometry and 'toward black|white' mixes, never one palette's colours.
+     They are carried whole, so that each platform resolves them against its own palette and mode. */
+  const recipes = (node) => JSON.parse(JSON.stringify(node, (key, value) => (key.startsWith('$') ? undefined : value)));
+  for (const group of ['control', 'light']) {
+    if (!tokens[group]) throw new Error(`The token source has no "${group}" group (baseline/record/values.json).`);
+    flat[group] = recipes(tokens[group]);
+  }
+  /* The spacing floors (R-41, R-46, R-50) and the colour atmosphere's rule (R-52, R-54), carried
+     whole with each dimension or number as its bare value, for every platform's own check. */
+  const leaves = (node) => JSON.parse(JSON.stringify(node, (key, value) => {
+    if (key.startsWith('$')) return undefined;
+    if (value && typeof value === 'object' && !Array.isArray(value) && '$value' in value) return value.$type === 'dimension' ? unpx(value.$value) : value.$value;
+    return value;
+  }));
+  for (const group of ['floors', 'atmosphere']) {
+    if (!tokens[group]) throw new Error(`The token source has no "${group}" group (baseline/record/values.json).`);
+    flat[group] = leaves(tokens[group]);
+  }
   /* Spacing reaches CSS as custom properties because a product writing plain CSS
      against Prismata needs the same scale the libraries compile against. It does
      not vary with palette, mode or density; `--pr-space` is the density-aware
@@ -711,7 +559,7 @@ function buildFlat(tokens) {
       leading: values.leading.$value,
       tracking: values.tracking.$value,
     }]));
-  flat.schemaNote = 'Generated from core/tokens/prismata.tokens.json (W3C DTCG). Edit the DTCG source, not this file.';
+  flat.schemaNote = 'Generated from baseline/record/values.json, by way of prismata.tokens.json (W3C DTCG). Do not edit by hand.';
   flat.materials = MATERIALS;
   return flat;
 }
@@ -725,7 +573,9 @@ function platformExports(tokens) {
   fs.mkdirSync(EXPORTS, { recursive: true });
   const rows = [];
   const walk = (node, trail) => {
-    if (node && typeof node === 'object' && '$value' in node) {
+    /* Prose in a group (a rule's title and wording) is not a token. */
+    if (!node || typeof node !== 'object') return;
+    if ('$value' in node) {
       rows.push([trail.join('.'), deref(tokens, node.$value), node.$type]);
       return;
     }
@@ -747,7 +597,7 @@ function platformExports(tokens) {
   if (rows.length === semanticCount) throw new Error('Component tier produced no tokens');
 
   const camel = (s) => s.replace(/[.-](\w)/g, (_, c) => c.toUpperCase());
-  const banner = (c) => `${c} Prismata ${tokens.$meta.version} design tokens.\n${c} Generated from core/tokens/prismata.tokens.json. Do not edit by hand.\n`;
+  const banner = (c) => `${c} Prismata ${tokens.$meta.version} design tokens.\n${c} Generated from baseline/record/values.json. Do not edit by hand.\n`;
   const lit = (v) => JSON.stringify(String(v));
 
   fs.writeFileSync(path.join(EXPORTS, 'prismata-tokens.ts'),
@@ -775,80 +625,23 @@ if (process.argv.includes('--migrate')) {
   console.log(`Wrote DTCG source: ${Object.keys(tokens.primitive.palette).length} palettes.`);
 } else {
   const tokens = JSON.parse(fs.readFileSync(DTCG, 'utf8'));
-  /* The version the tokens state is the package's. It was a literal in the
-     token source, and nothing moved it: through 3.2.0 every generated file,
-     `Prismata.version` and the header of every exported theme said 2.0.0. The
-     package is the one place a release is numbered, so the source is stamped
-     from it here and everything generated follows. */
-  const released = JSON.parse(fs.readFileSync(path.join(ROOT, 'core/package.json'), 'utf8')).version;
-  if (tokens.$meta.version !== released) {
-    const source = fs.readFileSync(DTCG, 'utf8');
-    const stamped = source.replace(/("\$meta":\s*\{[^}]*?"version":\s*")[^"]*(")/, `$1${released}$2`);
-    if (stamped === source) throw new Error('Could not stamp $meta.version in the token source.');
-    fs.writeFileSync(DTCG, stamped);
-    tokens.$meta.version = released;
-  }
   const rebuilt = buildFlat(tokens);
-  const current = JSON.parse(fs.readFileSync(FLAT, 'utf8'));
-
-  /* Compare values, not key order. Key order is a formatting choice of the
-     generator; a changed value is a material regression. */
-  const canonical = (v) => {
-    if (Array.isArray(v)) return v.map(canonical);
-    if (v && typeof v === 'object') {
-      return Object.fromEntries(Object.keys(v).sort().map((k) => [k, canonical(v[k])]));
-    }
-    return v;
-  };
-  /* Metadata. The guard exists to prove that no token value changed while the
-     file was restructured; a version string is supposed to change and would
-     otherwise make every release look like a regression. The exemption is
-     narrow: two named metadata keys, nothing that participates in a colour,
-     size or duration. */
-  const strip = (o) => {
-    const c = structuredClone(o);
-    delete c.schemaNote;
-    delete c.version;
-    return canonical(c);
-  };
-  /* An addition is not a regression. A token that is new (absent from the
-     committed flat file, present in the rebuilt one) is somebody deciding to
-     name a value. A token whose value moved is a material specification
-     changing under everybody, which is what this gate exists to catch. A token
-     that disappeared is the same harm from the other direction, so it is fatal
-     too. Treating additions as regressions would make every genuine addition
-     fail the gate. */
-  const changes = [];
-  const additions = [];
-  (function compare(a, b, trail) {
-    if (JSON.stringify(a) === JSON.stringify(b)) return;
-    if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a)) {
-      for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
-        compare(a[key], b[key], [...trail, key]);
-      }
-      return;
-    }
-    const where = trail.join('.');
-    if (b === undefined) additions.push(`${where} = ${JSON.stringify(a)}`);
-    else changes.push(`${where}: ${JSON.stringify(b)} -> ${JSON.stringify(a)}`);
-  })(strip(rebuilt), strip(current), []);
-
-  if (changes.length) {
-    console.error('Round trip mismatch. A token value changed or disappeared:');
-    for (const d of changes.slice(0, 40)) console.error('  ' + d);
-    if (changes.length > 40) console.error(`  ...and ${changes.length - 40} more`);
+  /* A changed value is a design decision, so it is allowed only when the change
+     list names it with its ruling. The reference is core 3.2.2 as published, which
+     is frozen beside the record. The version and the schema note are not values. */
+  const released = JSON.parse(fs.readFileSync(RELEASED, 'utf8'));
+  const { changes } = JSON.parse(fs.readFileSync(CHANGES, 'utf8'));
+  const values = ({ version, schemaNote, ...rest }) => rest;
+  const { unlisted, unused } = uncovered(values(released), values(rebuilt), changes);
+  if (unlisted.length || unused.length) {
+    console.error('The tokens and baseline/record/changes-from-3.2.2.json disagree.');
+    for (const line of unlisted.slice(0, 40)) console.error(`  not listed: ${line}`);
+    if (unlisted.length > 40) console.error(`  ...and ${unlisted.length - 40} more`);
+    for (const path of unused) console.error(`  listed, but nothing changed: ${path}`);
     process.exit(1);
-  }
-
-  /* Announced. Naming a value is a design decision even when the number is not
-     new, and it should be visible in the build log of the commit that does
-     it. */
-  if (additions.length) {
-    console.log(`${additions.length} new token(s):`);
-    for (const a of additions) console.log('  + ' + a);
   }
 
   fs.writeFileSync(FLAT, JSON.stringify(rebuilt, null, 2) + '\n');
   const count = platformExports(tokens);
-  console.log(`Round trip verified: no token value changed. Emitted ${count} semantic/component tokens to TypeScript, Swift and Kotlin.`);
+  console.log(`Every change from 3.2.2 is listed (${changes.length} entries). Emitted ${count} semantic/component tokens to TypeScript, Swift and Kotlin.`);
 }

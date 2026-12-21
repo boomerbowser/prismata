@@ -1,0 +1,333 @@
+{
+  "id": "overlays",
+  "name": "Overlays",
+  "description": "Surfaces that sit above the scene. Prismata supplies the material and the separation; the product supplies real modality, focus containment and focus return.",
+  "components": [
+    {
+      "id": "dialog",
+      "name": "Dialog",
+      "anatomy": "The product’s view. When opening, open or closing, the overlay and a Resin panel holding a Haze decision surface with a title and a body; a cancel button; and a confirm button in the primary colour. It uses the scrim.",
+      "states": [
+        "closed",
+        "opening",
+        "open",
+        "closing"
+      ],
+      "material": "Product's overlay; Resin frame (float shadow, dialog rim) with Haze reading surface inside",
+      "surface": [
+        "dialog",
+        "overlay",
+        "haze"
+      ],
+      "geometry": "Panel radius (34px) and 16px padding on the Resin frame; 18px radius on the Haze reading surface with actions 16px below",
+      "semantics": "Real modal semantics with a named dialog, focus containment, Escape, and focus return to the trigger",
+      "prismata": "Scrim, surface, entrance and exit motion, elevation",
+      "product": "Modality, focus management, the decision itself and its consequences",
+      "motion": [
+        "overlay",
+        "overlay-out",
+        "dismiss",
+        "dialog-in",
+        "dialog-out"
+      ],
+      "parity": [
+        "mantine:Modal",
+        "mui:Dialog",
+        "antd:Modal",
+        "hig:Alerts",
+        "material3:Dialogs",
+        "fluent:Dialog"
+      ],
+      "summary": "A Resin frame over the product's overlay, a Haze reading surface holding title and body, and actions on Resin 16px below."
+    },
+    {
+      "id": "drawer",
+      "name": "Drawer",
+      "anatomy": "The product’s view. When open or dragging, the overlay and a Frost panel holding a label, a quiet close button, three rows and a drag handle when dragging. It uses the scrim.",
+      "states": [
+        "closed",
+        "open",
+        "dragging"
+      ],
+      "material": "The product's overlay and a Frost panel",
+      "surface": [
+        "frost",
+        "overlay"
+      ],
+      "geometry": "Panel radius on the inner edges only",
+      "semantics": "Dialog semantics when modal; a complementary region when not. Modality must be real, not implied.",
+      "prismata": "Panel material, edge geometry, entrance direction",
+      "product": "Modality, focus management and content",
+      "motion": [
+        "drawer-in",
+        "drawer-out"
+      ],
+      "parity": [
+        "mantine:Drawer",
+        "mui:Drawer",
+        "antd:Drawer",
+        "hig:Sheets",
+        "material3:Side sheets",
+        "fluent:Drawer"
+      ],
+      "summary": "An edge-anchored panel over the product's overlay, with a label and a close control."
+    },
+    {
+      "id": "menu",
+      "name": "Menu",
+      "anatomy": "A trigger button. When open, highlighted, disabled item or checked item, a Frost panel holding three items.",
+      "states": [
+        "closed",
+        "open",
+        "highlighted",
+        "disabled-item",
+        "checked-item"
+      ],
+      "material": "Frost panel with Haze rows (R15e)",
+      "surface": [
+        "frost",
+        "haze"
+      ],
+      "geometry": "Content radius; every row reserves leading room for a check mark, so ticking one does not shift its label",
+      "semantics": "role=menu with full keyboard navigation, type-ahead and Escape; checkable items use aria-checked",
+      "prismata": "Surface, row treatment, row geometry, separators",
+      "product": "The menu implementation, actions and dismissal",
+      "motion": [
+        "menu-in",
+        "menu-out"
+      ],
+      "parity": [
+        "mantine:Menu",
+        "mui:Menu",
+        "antd:Dropdown",
+        "hig:Menus",
+        "material3:Menus",
+        "fluent:Menu"
+      ],
+      "summary": "A Frost popover of actions, with optional groups, separators and checkable items."
+    },
+    {
+      "id": "context-menu",
+      "name": "Context menu",
+      "anatomy": "The product’s view. When open, a Frost panel holding three items. It uses the menu.",
+      "states": [
+        "closed",
+        "open"
+      ],
+      "material": "Shared with Menu",
+      "surface": [
+        "frost"
+      ],
+      "geometry": "Repositions to stay within the viewport",
+      "semantics": "Must be reachable by keyboard, not pointer-only; never the sole route to an action",
+      "prismata": "Surface and positioning behaviour",
+      "product": "The actions and the keyboard route",
+      "motion": [
+        "menu-in",
+        "menu-out"
+      ],
+      "parity": [
+        "mantine:Menu",
+        "mui:Menu",
+        "antd:Dropdown",
+        "hig:Context menus",
+        "material3:Menus",
+        "fluent:Menu"
+      ],
+      "summary": "Menu anatomy opened at a pointer position or from a keyboard context key."
+    },
+    {
+      "id": "popover",
+      "name": "Popover",
+      "anatomy": "A trigger button. When open or repositioned, an arrow and a Frost panel holding a raised Haze reading fill with a title and a body. It uses the overlay arrow.",
+      "states": [
+        "closed",
+        "open",
+        "repositioned"
+      ],
+      "material": "Frost panel with Haze reading fill (R15e)",
+      "surface": [
+        "frost",
+        "haze"
+      ],
+      "geometry": "Content radius; flips and shifts to stay in view",
+      "semantics": "The trigger carries aria-expanded and aria-controls; focus moves in for interactive content",
+      "prismata": "Surface, arrow, positioning behaviour",
+      "product": "Content, dismissal and focus policy",
+      "motion": [
+        "popover-in",
+        "popover-out",
+        "popover-reposition"
+      ],
+      "parity": [
+        "mantine:Popover",
+        "mui:Popover",
+        "antd:Popover",
+        "hig:Popovers",
+        "fluent:Popover"
+      ],
+      "summary": "An anchored Frost surface holding arbitrary content, with optional arrow."
+    },
+    {
+      "id": "hover-card",
+      "name": "Hover card",
+      "anatomy": "A link. When opening, open or closing, a Frost panel holding a raised Haze reading fill with an avatar, a title and a body. It uses the anchor and the avatar.",
+      "states": [
+        "closed",
+        "opening",
+        "open",
+        "closing"
+      ],
+      "material": "Shared with Popover",
+      "surface": [
+        "frost",
+        "haze"
+      ],
+      "geometry": "Shared with Popover",
+      "semantics": "Must also open on keyboard focus; never contains the only route to an action",
+      "prismata": "Surface, open and close delays",
+      "product": "Preview content and delay tuning",
+      "motion": [
+        "popover-in",
+        "popover-out",
+        "popover-reposition"
+      ],
+      "parity": [
+        "mantine:HoverCard",
+        "mui:—",
+        "antd:Popover"
+      ],
+      "summary": "A popover that opens on hover or focus after a delay, showing preview content."
+    },
+    {
+      "id": "tooltip",
+      "name": "Tooltip",
+      "anatomy": "A trigger button. When visible, an arrow and a Frost panel holding a line of text. It uses the overlay arrow.",
+      "states": [
+        "hidden",
+        "visible"
+      ],
+      "material": "Frost, as every transient overlay is (R15e); the text sits directly on the panel",
+      "surface": [
+        "frost"
+      ],
+      "geometry": "18px radius (component.overlay.tooltipRadius); compact padding",
+      "semantics": "Never the sole accessible name. Opens on focus as well as hover, dismisses on Escape, and stays while hovered.",
+      "prismata": "Surface, delay, placement",
+      "product": "Content and whether a tooltip is the right disclosure at all",
+      "motion": [
+        "tooltip-in",
+        "tooltip-out"
+      ],
+      "parity": [
+        "mantine:Tooltip",
+        "mui:Tooltip",
+        "antd:Tooltip",
+        "hig:Help tags",
+        "material3:Tooltips",
+        "fluent:Tooltip"
+      ],
+      "summary": "Short supplemental text on a small Frost surface, anchored to its trigger."
+    },
+    {
+      "id": "scrim",
+      "name": "Scrim",
+      "anatomy": "The product’s view. When visible, the overlay.",
+      "states": [
+        "hidden",
+        "visible"
+      ],
+      "material": "One of the five overlay options (`glimmer`, `reverie`, `oasis`, `aura`, `sky`)",
+      "surface": [
+        "overlay"
+      ],
+      "geometry": "Full viewport, or region-scoped for a local overlay",
+      "semantics": "Content beneath is inert; the scrim is not a focus target; clicking it dismisses only when dismissal is safe",
+      "prismata": "The five overlay recipes and their accessible fallbacks",
+      "product": "Inertness, dismissal policy and stack order",
+      "motion": [
+        "overlay",
+        "overlay-out"
+      ],
+      "parity": [
+        "mui:Backdrop",
+        "mantine:Overlay",
+        "antd:—"
+      ],
+      "summary": "The overlay layer separating a modal from the scene beneath it."
+    },
+    {
+      "id": "portal",
+      "name": "Portal",
+      "anatomy": "Nothing of its own is drawn.",
+      "states": [
+        "mounted",
+        "unmounted"
+      ],
+      "material": "None",
+      "surface": [
+        "none"
+      ],
+      "geometry": "None",
+      "semantics": "Portalled content must preserve the logical focus and reading order of its trigger",
+      "prismata": "Stacking contract and layer placement",
+      "product": "The portal implementation",
+      "parity": [
+        "mantine:Portal",
+        "mui:Portal",
+        "antd:—"
+      ],
+      "summary": "A mechanism for rendering an overlay outside its layout parent."
+    },
+    {
+      "id": "floating-window",
+      "name": "Floating window",
+      "anatomy": "A Resin panel holding a title; a close glyph; a Haze content fill with a body; and a resize handle.",
+      "states": [
+        "at-rest",
+        "dragging",
+        "resizing",
+        "focus-visible"
+      ],
+      "material": "Resin panel",
+      "surface": [
+        "resin-panel",
+        "haze"
+      ],
+      "geometry": "Panel radius; the resize handle reaches 44px.",
+      "semantics": "role=\"dialog\" when modal-like; focus is trapped only when it is modal.",
+      "prismata": "Material, elevation, drag and resize motion",
+      "product": "Content, bounds and persistence",
+      "motion": [
+        "drawer-in",
+        "drawer-out",
+        "window-resize"
+      ],
+      "parity": [
+        "mantine:FloatingWindow",
+        "hig:Windows"
+      ],
+      "summary": "A draggable, resizable panel that stays within the viewport."
+    },
+    {
+      "id": "overlay-arrow",
+      "name": "Overlay arrow",
+      "anatomy": "An arrow and the overlay it belongs to, which gives it its material.",
+      "states": [
+        "at-rest"
+      ],
+      "material": "Inherits its overlay",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Follows the overlay radius; flips with placement.",
+      "semantics": "Decorative: hidden from assistive technology.",
+      "prismata": "That it matches the overlay material exactly, including under reduced effects",
+      "product": "Placement",
+      "parity": [
+        "react-aria:OverlayArrow"
+      ],
+      "summary": "The pointer that ties a popover or tooltip to its trigger."
+    }
+  ]
+}

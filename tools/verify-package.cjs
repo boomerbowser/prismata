@@ -34,10 +34,10 @@ const { resolve, join, relative } = require('node:path');
 const { createRequire } = require('node:module');
 const { tmpdir } = require('node:os');
 
-/* The package is `core/`. There are two manifests: `core/package.json` is
+/* The package is `packages/npm/`. There are two manifests: `packages/npm/package.json` is
    @prismata/core and is published, and the one beside `tools/` is private
    machinery that runs the build and is never installed. */
-const root = resolve(__dirname, '..', 'core');
+const root = resolve(__dirname, '..', 'packages/npm');
 const manifest = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
 
 /* Named patterns rather than one regex, so a failure says which rule it broke
@@ -130,6 +130,13 @@ for (const [name, target] of Object.entries(manifest.exports ?? {})) {
     }
   }
 }
+
+/* The portable state data is part of the library: SwiftUI, Compose and Rust read it because they
+   cannot run prismata.js. It must be exported and shipped. */
+if (manifest.exports?.['./states'] !== './tokens/states.json') {
+  failures.push('exports["./states"] must be ./tokens/states.json, the portable state artifact');
+}
+if (!present.has('tokens/states.json')) failures.push('tokens/states.json is not in the tarball');
 
 /* A shipped file can still fail to export, and the difference is invisible
    from inside the repository. `"./shaders/": "./assets/shaders/"` shipped

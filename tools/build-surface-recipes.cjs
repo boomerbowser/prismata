@@ -1,13 +1,13 @@
 /* Publish each surface's recipe as values.
  *
- * `core/tokens/surfaces.json` ties every surface to a selector in
- * `core/assets/prismata.css`. A browser can wear a selector; SwiftUI and Compose
+ * `packages/npm/tokens/surfaces.json` ties every surface to a selector in
+ * `packages/npm/assets/prismata.css`. A browser can wear a selector; SwiftUI and Compose
  * cannot, and a platform library that has to read the stylesheet to learn which
  * tokens a recipe uses will eventually read it wrong. This tool reads the
  * stylesheet the way a browser resolves it for an element that wears only the
  * surface's selector, and writes the result as token references:
- * `core/tokens/surface-recipes.json`. Every platform then resolves the same
- * recipe from its own exported tokens (`core/exports/prismata-tokens.*`).
+ * `packages/npm/tokens/surface-recipes.json`. Every platform then resolves the same
+ * recipe from its own exported tokens (`packages/npm/exports/prismata-tokens.*`).
  *
  * What the resolution does:
  *
@@ -43,12 +43,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
-const SURFACES = path.join(ROOT, 'core/tokens/surfaces.json');
-const STYLESHEET = path.join(ROOT, 'core/assets/prismata.css');
+const SURFACES = path.join(ROOT, 'packages/npm/tokens/surfaces.json');
+const STYLESHEET = path.join(ROOT, 'packages/npm/assets/prismata.css');
 /* The fidelity tiers' rules (3.1). Read after prismata.css, in the order a page
    loads them, and only ever reaching a surface behind a tier scope. */
-const FIDELITY_STYLESHEET = path.join(ROOT, 'core/assets/prismata-fidelity.css');
-const OUTPUT = path.join(ROOT, 'core/tokens/surface-recipes.json');
+const FIDELITY_STYLESHEET = path.join(ROOT, 'packages/npm/assets/prismata-fidelity.css');
+const OUTPUT = path.join(ROOT, 'packages/npm/tokens/surface-recipes.json');
 
 /* ------------------------------------------------------------- tokenising */
 
@@ -387,7 +387,7 @@ const OPAQUE = '[data-effects=opaque]';
    `[data-prismata-fidelity=…]` a fidelity tier. The bare `[data-prismata-fidelity]`
    means any tier, so it is folded into each of them. */
 const SCOPE_ATTR = /^\[data-prismata-(atmosphere|fidelity)(?:=([-\w]+))?\]$/;
-const ATMOSPHERES = require('../core/assets/core/preferences.js').ATMOSPHERE_STYLES.filter((a) => a !== 'aurora');
+const ATMOSPHERES = require('../packages/npm/assets/core/preferences.js').ATMOSPHERE_STYLES.filter((a) => a !== 'aurora');
 const TIERS = ['lite', 'full'];
 const scopeSelector = (scope) => {
   const [kind, value] = scope.split(':');
@@ -609,10 +609,19 @@ function branchShape(branch) {
 
 function normalise(resolved) {
   const own = resolved.base[''] || new Map();
-  const value = (p) => (own.has(p) ? own.get(p).value : null);
+  const before = resolved.base['::before'] || new Map();
+  const value = (p, src = own) => (src.has(p) ? src.get(p).value : null);
   const consumed = new Set();
   const take = (p) => { consumed.add(p); return value(p); };
   const diagnostics = [];
+
+  /* Glass surfaces (Frost, Resin, Dock, Table-scroll) paint their fill and
+     backdrop-filter on `::before` beside their content so nested controls keep
+     their own glass. When the element itself has no backdrop-filter and
+     `::before` has one, `fill`, `blur` and `saturation` come from `::before`. */
+  const beforeBackdrop = value('backdrop-filter', before);
+  const ownBackdrop = value('backdrop-filter', own);
+  const glassOnBefore = ownBackdrop === null && beforeBackdrop !== null && beforeBackdrop !== 'none';
 
   /* Fill is whichever of `background` and `background-color` wins. */
   let fill = null;
@@ -620,18 +629,24 @@ function normalise(resolved) {
   const bgc = own.get('background-color');
   if (bg && (!bgc || compareTuple(bg.key, bgc.key) > 0)) { fill = take('background'); }
   else if (bgc) { fill = take('background-color'); }
+  else if (glassOnBefore) {
+    const bbg = before.get('background');
+    const bbgc = before.get('background-color');
+    if (bbg && (!bbgc || compareTuple(bbg.key, bbgc.key) > 0)) fill = bbg.value;
+    else if (bbgc) fill = bbgc.value;
+  }
 
   let blur = null;
   let saturation = null;
-  const backdrop = value('backdrop-filter');
+  const backdrop = ownBackdrop !== null ? ownBackdrop : (glassOnBefore ? beforeBackdrop : null);
   if (backdrop !== null) {
     const { functions, rest } = filterFunctions(backdrop);
     blur = functions.blur ?? null;
     saturation = functions.saturate ?? null;
     const extra = Object.keys(functions).filter((f) => f !== 'blur' && f !== 'saturate');
-    if (!extra.length && !rest) consumed.add('backdrop-filter');
-    const webkit = value('-webkit-backdrop-filter');
-    if (webkit === backdrop) consumed.add('-webkit-backdrop-filter');
+    if (!glassOnBefore && !extra.length && !rest) consumed.add('backdrop-filter');
+    const webkit = glassOnBefore ? value('-webkit-backdrop-filter', before) : value('-webkit-backdrop-filter');
+    if (!glassOnBefore && webkit === backdrop) consumed.add('-webkit-backdrop-filter');
     else if (webkit === null && backdrop !== 'none') diagnostics.push('backdrop-filter has no -webkit-backdrop-filter twin, so Safari before 18 renders no diffusion');
   }
 
@@ -755,8 +770,21 @@ function missingFor(materials, recipe) {
   const missing = [];
   const allLayers = Object.values(recipe.layers);
   const paints = (v) => v && !TRANSPARENT.has(v);
+  const hasBlurRef = (map, val, seen = new Set()) => {
+    if (!val || typeof val !== 'string') return false;
+    if (/blur\(/.test(val)) return true;
+    for (const m of val.matchAll(/var\(\s*(--_[-\w]+)/g)) {
+      if (!seen.has(m[1]) && map[m[1]]) {
+        seen.add(m[1]);
+        if (hasBlurRef(map, map[m[1]], seen)) return true;
+      }
+    }
+    return false;
+  };
   const anyFill = paints(recipe.fill) || allLayers.some((d) => paints(d.background) || paints(d['background-color']));
-  const anyBlur = recipe.blur !== null || allLayers.some((d) => d['backdrop-filter'] && /blur\(/.test(d['backdrop-filter']));
+  const anyBlur = recipe.blur !== null
+    || allLayers.some((d) => d['backdrop-filter'] && hasBlurRef(d, d['backdrop-filter']))
+    || (recipe.extras && Object.keys(recipe.extras).some((k) => k.startsWith('--_f-') && hasBlurRef(recipe.extras, recipe.extras[k])));
   const needs = new Set(materials);
   if (['Frost', 'Resin', 'Mirage', 'Plastic'].some((m) => needs.has(m)) && !anyFill) missing.push('fill');
   if (['Frost', 'Resin', 'Mirage'].some((m) => needs.has(m)) && !anyBlur) missing.push('blur');
@@ -813,19 +841,22 @@ function buildSurfaceRecipes() {
 
   const document = {
     $description: [
-      'GENERATED by tools/build-surface-recipes.cjs from core/tokens/surfaces.json and core/assets/prismata.css. Never edit it by hand: change the stylesheet or the vocabulary and rebuild. tests/core-contracts.cjs fails when this file is out of date.',
-      'Each surface in surfaces.json has one record. Its recipe is what the stylesheet resolves for an element wearing only the surface selector, written as the stylesheet writes it: token references such as `var(--pr-resin-fill)`, literals such as `999px`, and expressions such as `calc(var(--pr-radius) + 6px)`. A platform resolves the tokens from its own export (core/exports/prismata-tokens.ts, .swift, .kt), so every platform reaches the same values.',
+      'GENERATED by tools/build-surface-recipes.cjs from packages/npm/tokens/surfaces.json and packages/npm/assets/prismata.css. Never edit it by hand: change the stylesheet or the vocabulary and rebuild. tests/core-contracts.cjs fails when this file is out of date.',
+      'Each surface in surfaces.json has one record. Its recipe is what the stylesheet resolves for an element wearing only the surface selector, written as the stylesheet writes it: token references such as `var(--pr-resin-fill)`, literals such as `999px`, and expressions such as `calc(var(--pr-radius) + 6px)`. A platform resolves the tokens from its own export (packages/npm/exports/prismata-tokens.ts, .swift, .kt), so every platform reaches the same values.',
       'Fields: `fill` is the element\'s own background (the winner of `background` and `background-color`). `blur` and `saturation` are the arguments of `blur()` and `saturate()` in its `backdrop-filter`. `rim` is the border the browser draws: the `border` shorthand, with its colour replaced by a `border-color` that cascades after it (noted under `diagnostics`), or `border-color` alone when there is no shorthand. `shadow` is `box-shadow`, `radius` is `border-radius`, `padding` is the `padding` shorthand. `haze` is the feathered paint layer: a pseudo-element that draws a fill through a blur filter, which is how Prismata paints Haze and Stone so the foreground stays crisp. When `haze` is present the element\'s own `fill` is usually `transparent`, and the visible reading fill is `haze.fill`. `feather` is the blur of the feathered paint, on the element or on that layer. `extras` holds every other declaration on the element. `layers` holds every pseudo-element the recipe paints, keyed by its name.',
       '`fallbacks` holds the four adaptations: `opaque` under `[data-effects=opaque]`, `reducedTransparency` under `@media (prefers-reduced-transparency:reduce)`, `forcedColors` under `@media (forced-colors:active)`, and `noBackdropFilter` under `@supports not (backdrop-filter...)`. Each lists only the declarations that change and win, as `declarations` for the element and `layers` for pseudo-elements. A null branch changes nothing. `conditions` holds other conditional branches the same way, keyed by the condition. `shadowed` lists declarations a branch makes that lose to the base recipe in the cascade and therefore never render. `missing` names what the surface\'s materials oblige the recipe to carry and the stylesheet does not supply for this selector, and `why` says why it cannot (the selector is a part of the surface, or takes the value from what it is worn on).',
-      '`variants` (3.1) holds what an ancestor switch changes, in the same shape as a fallback branch: `atmosphere` keyed by style under `[data-prismata-atmosphere=…]` (`aurora`, the default, is the base recipe), and `fidelity` keyed by tier under `[data-prismata-fidelity=…]` (`baseline` is the base recipe). A variant also carries `conditions` that hold only under it, such as a tier restating an accessibility fallback, and `shadowed` for what it makes that loses. A null variant changes nothing for that surface. Rules from core/assets/prismata-fidelity.css are read after prismata.css, as a page loads them. The top-level `fidelity` record says what each tier asks of a platform beyond these declarations.',
+      '`variants` (3.1) holds what an ancestor switch changes, in the same shape as a fallback branch: `atmosphere` keyed by style under `[data-prismata-atmosphere=…]` (`aurora`, the default, is the base recipe), and `fidelity` keyed by tier under `[data-prismata-fidelity=…]` (`baseline` is the base recipe). A variant also carries `conditions` that hold only under it, such as a tier restating an accessibility fallback, and `shadowed` for what it makes that loses. A null variant changes nothing for that surface. Rules from packages/npm/assets/prismata-fidelity.css are read after prismata.css, as a page loads them. The top-level `fidelity` record says what each tier asks of a platform beyond these declarations.',
       'Rules that add a state or a variant the surface selector does not name (`:hover`, `.primary`, `span.pr-field-shell`, descendants such as `.pr-dock button`) are not part of a recipe, because the element described does not wear them. `tokens` lists every `--pr-*` custom property the record references. A selector that expands to elements the stylesheet paints differently, such as the checkbox and the radio, carries `alternatives`: one recipe per element, keyed by the element selector, in place of the top-level fields.',
     ].join(' '),
     layerOrder: parsed.layerOrder,
     fidelity: {
+      baseline: {
+        description: 'Glass edge bend fitted to Sketch Glass refraction (Resin 0.3 / 0.3, Frost 0.5 / 0.5). Direction toward the centre in shape units, (0.5 - x/w, 0.5 - y/h) normalised; magnitude strength * (1 - depth / band)^falloff using blurred-shape depth for corners (zero past band). Chromium applies the bend as an SVG displacement filter in backdrop-filter; native renderers (Metal, AGSL, WGSL) build the same field from `bend`.',
+        bend: require('../packages/npm/assets/core/fidelity.js').BEND,
+      },
       lite: 'No live backdrop blur. Frost and free-standing Resin paint a frozen copy of Plastic\'s atmosphere (`--pr-atmosphere-image` over `--pr-atmosphere-base`) under their own fill. `--pr-lite-w`, `--pr-lite-h`, `--pr-lite-x` and `--pr-lite-y` are the Plastic ground\'s size and the surface\'s offset within it, measured when layout changes and never per frame: a platform supplies them from its own layout, the way Mica samples the wallpaper once. Mirage takes its opaque scrim, and shaders do not run.',
       full: {
-        description: 'Baseline\'s declarations, plus two effects applied at runtime to Resin surfaces and controls, which no selector here can carry: an edge lens through the backdrop, and a specular highlight that follows the pointer (on the rim in light mode, on the reading pad in dark). The web builds the lens as an SVG filter in Chromium; Safari and Firefox keep baseline Resin and the highlight. Native libraries build the lens from `lens` with their own shader (Metal, AGSL, WGSL), when each library is built.',
-        lens: require('../core/assets/core/fidelity.js').LENS,
+        description: 'Baseline\'s declarations and bend, plus subtle rim dispersion ([1, 1.06, 1.12] scales) and a specular highlight that follows the pointer (on the rim in light mode, on the reading pad in dark). Safari and Firefox keep baseline Resin and the highlight.',
       },
     },
     surfaces: records,

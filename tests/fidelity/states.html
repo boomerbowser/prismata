@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" data-prismata-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prismata states: buttons, held, selected, raised, skeleton, dark controls</title>
+<!-- ?tier=baseline|full|lite  ?mode=light|dark  ?palette=prism|fuchsia|ember|ion|harbor|cobalt|graphite|fog
+     ?elevation=60..150  ?motion=reduce
+     Hover and press are held by states.mjs through CDP (CSS.forcePseudoState) on
+     the elements marked data-force, so one picture shows every state. -->
+<link rel="stylesheet" href="../../packages/npm/assets/prismata-theme.css">
+<link rel="stylesheet" href="../../packages/npm/assets/prismata.css">
+<link rel="stylesheet" href="../../packages/npm/assets/prismata-fidelity.css">
+<link rel="stylesheet" href="../../packages/npm/assets/motion.css">
+<style>
+  html, body { margin: 0; font: 16px/1.6 var(--pr-font); color: var(--pr-text); background: var(--pr-canvas); }
+  .scene { width: 1160px; padding: 24px 28px 32px; }
+  h2 { font-size: 13px; letter-spacing: .02em; font-weight: 700; margin: 18px 0 10px; color: var(--pr-muted, var(--pr-text)); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+  .wide { width: 360px; }
+  .field { width: 240px; }
+  .skeleton-demo { width: 420px; display: grid; gap: 10px; }
+  .skeleton-demo .line { height: 14px; border-radius: 7px; }
+  .skeleton-demo .short { width: 60%; }
+  .skeleton-demo .avatar { width: 44px; height: 44px; border-radius: 50%; }
+  .skeleton-demo .head { display: flex; gap: 12px; align-items: center; }
+  .skeleton-demo .head > .line { flex: 1; }
+  .bar { width: 360px; }
+</style>
+<script src="../../packages/npm/assets/tokens.js"></script>
+<script src="../../packages/npm/assets/prismata.js"></script>
+<script src="../../packages/npm/assets/core/fidelity.js"></script>
+</head>
+<body>
+<main class="scene pr-plastic">
+  <h2>Buttons: rest, hover (face and bare), pressed</h2>
+  <div class="row" id="buttons">
+    <button class="pr-button" id="b-rest"><span class="pr-button-face">Rest</span></button>
+    <button class="pr-button" id="b-hover" data-force="hover"><span class="pr-button-face">Hover</span></button>
+    <button class="pr-button" id="b-hover-bare" data-force="hover">Hover, bare</button>
+    <button class="pr-button" id="b-pressed" data-force="active"><span class="pr-button-face">Pressed</span></button>
+    <button class="pr-button" id="b-pressed-bare" data-force="active">Pressed, bare</button>
+    <button class="pr-button" id="b-raised" data-prismata-state="raised"><span class="pr-button-face">Raised</span></button>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="pr-button primary" id="b-primary"><span class="pr-button-face">Primary</span></button>
+    <button class="pr-button secondary" id="b-secondary"><span class="pr-button-face">Secondary</span></button>
+    <button class="pr-button quiet" id="b-quiet"><span class="pr-button-face">Quiet</span></button>
+    <button class="pr-button quiet" id="b-quiet-hover" data-force="hover"><span class="pr-button-face">Quiet hover</span></button>
+    <button class="pr-button danger" id="b-danger"><span class="pr-button-face">Danger</span></button>
+    <button class="pr-button danger" id="b-danger-hover" data-force="hover"><span class="pr-button-face">Danger hover</span></button>
+    <button class="pr-button" id="b-disabled" disabled><span class="pr-button-face">Disabled</span></button>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="pr-button wide" id="b-wide-hover" data-force="hover"><span class="pr-button-face">Stretched hover</span></button>
+    <div class="pr-group" id="group">
+      <button class="pr-button" id="g-1" aria-pressed="true">One</button>
+      <button class="pr-button" id="g-2" data-force="hover">Two</button>
+      <button class="pr-button" id="g-3" data-force="active">Three</button>
+    </div>
+  </div>
+
+  <h2>Held and loading</h2>
+  <div class="row" id="loading">
+    <button class="pr-button" id="l-rest"><span class="pr-loading-ring" aria-hidden="true"></span><span class="pr-button-face">Save</span></button>
+    <button class="pr-button" id="l-busy" aria-busy="true"><span class="pr-loading-ring" aria-hidden="true"></span><span class="pr-button-face">Saving</span></button>
+    <button class="pr-button" id="l-busy-hover" aria-busy="true" data-force="hover"><span class="pr-loading-ring" aria-hidden="true"></span><span class="pr-button-face">Held, hovered</span></button>
+    <button class="pr-button" id="l-busy-active" aria-busy="true" data-force="active"><span class="pr-loading-ring" aria-hidden="true"></span><span class="pr-button-face">Held, pressed</span></button>
+    <button class="pr-button primary" id="l-primary" aria-busy="true"><span class="pr-loading-ring" aria-hidden="true"></span><span class="pr-button-face">Primary</span></button>
+    <button class="pr-button secondary" id="l-secondary" aria-busy="true"><span class="pr-loading-ring" aria-hidden="true"></span><span class="pr-button-face">Secondary</span></button>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="pr-button" id="l-svg" aria-busy="true"><span class="pr-loading-ring" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>With a glyph</span></button>
+    <button class="pr-button icon-only" id="l-icon-rest" aria-label="Add"><span class="pr-loading-ring" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button class="pr-button icon-only" id="l-icon-busy" aria-label="Adding" aria-busy="true"><span class="pr-loading-ring" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button class="pr-button icon-only" id="l-icon-plain" aria-label="Add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+    <div class="bar"><div class="pr-progress" id="progress" role="progressbar" aria-label="Loading"></div></div>
+  </div>
+
+  <h2>Selected (dipped, tinted) and swatches</h2>
+  <div class="row" id="selected">
+    <button class="pr-control" id="chip" aria-pressed="false">Chip</button>
+    <button class="pr-control" id="chip-on" aria-pressed="true">Chip, selected</button>
+    <button class="pr-button" id="btn-on" aria-pressed="true"><span class="pr-button-face">Toggled</span></button>
+    <button class="pr-button" id="btn-on-hover" aria-pressed="true" data-force="hover"><span class="pr-button-face">Toggled, hovered</span></button>
+    <button class="pr-button primary" id="btn-primary-on" aria-pressed="true"><span class="pr-button-face">Primary, toggled</span></button>
+    <span class="pr-choice" id="choice" role="checkbox" aria-checked="false" aria-label="Choice"></span>
+    <span class="pr-choice" id="choice-on" role="checkbox" aria-checked="true" aria-label="Choice, on"></span>
+    <span class="pr-choice radio" id="choice-radio-on" role="radio" aria-checked="true" aria-label="Radio, on"></span>
+    <span class="pr-choice outline" id="choice-outline" role="checkbox" aria-checked="false" aria-label="Outline"></span>
+    <label><input type="checkbox" id="check"> Check</label>
+    <label><input type="checkbox" id="check-on" checked> Checked</label>
+    <label><input type="checkbox" id="check-mixed"> Mixed</label>
+    <label><input type="radio" name="r" id="radio"> Radio</label>
+    <label><input type="radio" name="r" id="radio-on" checked> On</label>
+    <label><input type="checkbox" role="switch" id="switch"> Switch</label>
+    <label><input type="checkbox" role="switch" id="switch-on" checked> Switch, on</label>
+    <button class="pr-swatch" id="swatch" data-swatch aria-pressed="true" aria-label="Swatch" style="width:36px;height:36px;border:0;border-radius:10px;background:var(--pr-decorative)"></button>
+  </div>
+
+  <h2>Universal state attribute</h2>
+  <div class="row" id="universal">
+    <div class="pr-control" id="u-rest" data-prismata-state="rest">rest</div>
+    <div class="pr-control" id="u-convex" data-prismata-state="convex">convex</div>
+    <div class="pr-control" id="u-dipped" data-prismata-state="dipped">dipped</div>
+    <div class="pr-control" id="u-selected" data-prismata-state="selected">selected</div>
+    <div class="pr-control" id="u-held" data-prismata-state="held">held</div>
+    <div class="pr-control" id="u-quiet" data-prismata-state="quiet">quiet</div>
+    <div class="pr-control" id="u-raised" data-prismata-state="raised">raised</div>
+    <div class="pr-control" id="u-lift" data-prismata-state="lift">lift</div>
+  </div>
+
+  <h2>Fields, ranges, wells (dark leftovers)</h2>
+  <div class="row" id="fields">
+    <span class="pr-field-shell field" id="field"><input aria-label="Field" placeholder="Field"></span>
+    <span class="pr-field-shell field" id="field-focus"><input id="field-focus-input" aria-label="Focused field" placeholder="Focused" data-force="focus,focus-visible"></span>
+    <input type="range" id="range" aria-label="Range" value="40">
+    <div class="pr-resin" id="resin" style="padding:18px 24px">Resin</div>
+    <div id="atm-scope" data-prismata-atmosphere-scope style="--pr-atmosphere-level:0.5"><i id="atm-probe" style="color:var(--pr-decorative);background:var(--pr-atmosphere-one)">Scoped at 50</i></div>
+  </div>
+
+  <h2>Skeleton</h2>
+  <div class="skeleton-demo pr-skeleton" id="skeleton" data-prismata-skeleton aria-hidden="true">
+    <div class="head"><div class="avatar pr-skeleton-item" id="sk-avatar"></div><div class="line pr-skeleton-item" id="sk-head"></div></div>
+    <div class="line pr-skeleton-item" id="sk-line"></div>
+    <div class="line short pr-skeleton-item" id="sk-short"></div>
+  </div>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const mode = q.get('mode') || 'light';
+  const palette = q.get('palette') || 'prism';
+  const tier = q.get('tier');
+  const config = { palette };
+  if (q.has('elevation')) config.elevation = Number(q.get('elevation'));
+  if (q.has('density')) config.density = q.get('density');
+  if (q.has('atmosphere')) config.atmosphere = Number(q.get('atmosphere'));
+  document.documentElement.setAttribute('data-prismata-mode', mode);
+  if (q.get('motion') === 'reduce') document.documentElement.setAttribute('data-motion', 'reduce');
+  for (const [k, v] of Object.entries(Prismata.resolve(config, mode))) {
+    document.documentElement.style.setProperty(k, v);
+  }
+  if (tier && tier !== 'baseline') document.documentElement.setAttribute('data-prismata-fidelity', tier);
+  document.getElementById('check-mixed').indeterminate = true;
+  /* A skeleton shape's offset from its group's start edge, as a product sets it (02-mechanisms s10). */
+  const group = document.getElementById('skeleton');
+  for (const shape of group.querySelectorAll('.pr-skeleton-item')) shape.style.setProperty('--pr-shape-left', `${shape.getBoundingClientRect().left - group.getBoundingClientRect().left}px`);
+  PrismataCore.fidelity.enhance(document.documentElement);
+</script>
+</body>
+</html>

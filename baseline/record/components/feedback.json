@@ -1,0 +1,1304 @@
+{
+ "$about": "Prismata's component model: feedback and status. Written from the builder's drawings of 05 Navigation, overlays and feedback (the feedback drawers). Each part is named as the drawing names its layer, or says so with drawnAs; geometry is references into record/seed.json; a number that is not a reference is layout. A status shows its signal on its symbol well, its bar or its arc only, never on the panel.",
+ "category": "feedback",
+ "components": [
+  {
+   "id": "alert",
+   "role": "status",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Reading",
+       "kind": "pad",
+       "surface": "haze",
+       "form": "raised",
+       "drawnAs": "Haze raised",
+       "geometry": {
+        "inset": "spacingProposal.densities.comfortable.floors.nest"
+       },
+       "parts": [
+        {
+         "name": "Symbol well",
+         "kind": "well",
+         "level": "flat",
+         "parts": [
+          {
+           "name": "Check",
+           "kind": "symbol",
+           "drawnAs": "check",
+           "when": [
+            "success"
+           ]
+          },
+          {
+           "name": "Alert",
+           "kind": "symbol",
+           "drawnAs": "alert",
+           "when": [
+            "attention"
+           ]
+          },
+          {
+           "name": "Cross",
+           "kind": "symbol",
+           "drawnAs": "close",
+           "when": [
+            "danger"
+           ]
+          },
+          {
+           "name": "Info",
+           "kind": "symbol",
+           "drawnAs": "info",
+           "when": [
+            "info",
+            "dismissible"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "Title",
+         "kind": "label",
+         "type": "label",
+         "drawnAs": "Alert title"
+        },
+        {
+         "name": "Body",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Alert body"
+        }
+       ]
+      },
+      {
+       "name": "Dismiss",
+       "pattern": "button",
+       "variant": "quiet",
+       "with": {
+        "Icon": true
+       },
+       "role": "action",
+       "layout": {
+        "iconSize": 18
+       },
+       "when": [
+        "dismissible"
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "success": {
+     "parts": {
+      "Symbol well": {
+       "signal": "success"
+      }
+     }
+    },
+    "attention": {
+     "parts": {
+      "Symbol well": {
+       "signal": "attention"
+      }
+     }
+    },
+    "danger": {
+     "parts": {
+      "Symbol well": {
+       "signal": "danger"
+      }
+     }
+    },
+    "info": {
+     "parts": {
+      "Symbol well": {
+       "signal": "info"
+      }
+     }
+    },
+    "dismissible": {
+     "parts": {
+      "Symbol well": {
+       "signal": "info"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "toast",
+   "role": "status",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Behind",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "when": [
+      "stacked"
+     ],
+     "repeats": 2,
+     "geometry": {
+      "corner": "shape.frostRadius",
+      "offset": "batch3.geometry.toastStack"
+     },
+     "content": "The toasts waiting behind this one"
+    },
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Reading",
+       "kind": "pad",
+       "surface": "haze",
+       "form": "raised",
+       "drawnAs": "Haze raised",
+       "geometry": {
+        "inset": "spacingProposal.densities.comfortable.floors.nest",
+        "corner": "shape.pill"
+       },
+       "parts": [
+        {
+         "name": "Message",
+         "kind": "label",
+         "type": "label",
+         "drawnAs": "Toast message"
+        }
+       ]
+      },
+      {
+       "name": "Action",
+       "pattern": "button",
+       "variant": "quiet",
+       "with": {
+        "Label": true
+       },
+       "role": "action",
+       "when": [
+        "entering",
+        "visible",
+        "leaving",
+        "stacked"
+       ]
+      },
+      {
+       "name": "Dismiss",
+       "pattern": "button",
+       "variant": "quiet",
+       "with": {
+        "Icon": true
+       },
+       "role": "action",
+       "layout": {
+        "iconSize": 18
+       },
+       "when": [
+        "persistent"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "notification",
+   "role": "status",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "when": [
+      "unread",
+      "read"
+     ],
+     "parts": [
+      {
+       "name": "Reading",
+       "kind": "pad",
+       "surface": "haze",
+       "form": "raised",
+       "drawnAs": "Haze raised",
+       "geometry": {
+        "inset": "spacingProposal.densities.comfortable.floors.nest"
+       },
+       "parts": [
+        {
+         "name": "Unread mark",
+         "kind": "mark",
+         "when": [
+          "unread"
+         ]
+        },
+        {
+         "name": "Title",
+         "kind": "label",
+         "type": "label",
+         "drawnAs": "Notification title"
+        },
+        {
+         "name": "Body",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Notification body"
+        },
+        {
+         "name": "Timestamp",
+         "kind": "label",
+         "type": "caption"
+        }
+       ]
+      },
+      {
+       "name": "Dismiss",
+       "pattern": "button",
+       "variant": "quiet",
+       "with": {
+        "Icon": true
+       },
+       "role": "action",
+       "layout": {
+        "iconSize": 18
+       }
+      }
+     ]
+    }
+   ],
+   "states": {
+    "unread": {
+     "parts": {
+      "Unread mark": {
+       "signal": "info"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "progress",
+   "role": "status",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Track",
+     "kind": "track",
+     "level": "dipped",
+     "drawnAs": "Well",
+     "geometry": {
+      "height": "progressBar.height",
+      "corner": "progressBar.radius"
+     }
+    },
+    {
+     "name": "Fill",
+     "kind": "mark",
+     "drawnAs": "Bar fill",
+     "when": [
+      "determinate",
+      "complete",
+      "error",
+      "paused"
+     ],
+     "geometry": {
+      "height": "progressBar.height"
+     }
+    },
+    {
+     "name": "Still segment",
+     "kind": "mark",
+     "drawnAs": "Bar segment",
+     "when": [
+      "indeterminate"
+     ],
+     "geometry": {
+      "width": "progressBar.stillSegment.width",
+      "centre": "progressBar.stillSegment.centre"
+     }
+    },
+    {
+     "name": "Check",
+     "kind": "symbol",
+     "drawnAs": "check",
+     "when": [
+      "complete"
+     ]
+    },
+    {
+     "name": "Cross",
+     "kind": "symbol",
+     "drawnAs": "close",
+     "when": [
+      "error"
+     ]
+    },
+    {
+     "name": "Note",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Progress note"
+    }
+   ],
+   "states": {
+    "complete": {
+     "parts": {
+      "Fill": {
+       "signal": "success"
+      },
+      "Note": {
+       "signal": "success"
+      }
+     }
+    },
+    "error": {
+     "parts": {
+      "Fill": {
+       "signal": "danger"
+      },
+      "Note": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "ring-progress",
+   "role": "status",
+   "layout": {
+    "direction": "layer"
+   },
+   "uses": [
+    "loader"
+   ],
+   "parts": [
+    {
+     "name": "Track",
+     "kind": "track",
+     "drawnAs": "Ring track",
+     "when": [
+      "determinate",
+      "complete",
+      "error"
+     ],
+     "geometry": {
+      "size": "batch3.geometry.layout.ring",
+      "stroke": "batch3.geometry.layout.ringStroke"
+     }
+    },
+    {
+     "name": "Value arc",
+     "kind": "mark",
+     "when": [
+      "determinate",
+      "complete",
+      "error"
+     ],
+     "geometry": {
+      "size": "batch3.geometry.layout.ring",
+      "stroke": "batch3.geometry.layout.ringStroke"
+     }
+    },
+    {
+     "name": "Activity",
+     "kind": "region",
+     "component": "loader",
+     "when": [
+      "indeterminate"
+     ],
+     "geometry": {
+      "size": "batch3.geometry.layout.ring",
+      "stroke": "batch3.geometry.layout.ringStroke"
+     },
+     "parts": [
+      {
+       "name": "Activity track",
+       "kind": "track",
+       "drawnAs": "Progress track"
+      },
+      {
+       "name": "Activity arc",
+       "kind": "mark",
+       "drawnAs": "Progress arc"
+      }
+     ]
+    },
+    {
+     "name": "Reading",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Ring label",
+     "when": [
+      "determinate"
+     ]
+    },
+    {
+     "name": "Check",
+     "kind": "symbol",
+     "drawnAs": "check",
+     "when": [
+      "complete"
+     ]
+    },
+    {
+     "name": "Cross",
+     "kind": "symbol",
+     "drawnAs": "close",
+     "when": [
+      "error"
+     ]
+    }
+   ],
+   "states": {
+    "complete": {
+     "parts": {
+      "Value arc": {
+       "signal": "success"
+      }
+     }
+    },
+    "error": {
+     "parts": {
+      "Value arc": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "loader",
+   "role": "status",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Track",
+     "kind": "track",
+     "drawnAs": "Progress track",
+     "when": [
+      "visible"
+     ],
+     "layout": {
+      "size": 24,
+      "stroke": 3
+     }
+    },
+    {
+     "name": "Arc",
+     "kind": "mark",
+     "drawnAs": "Progress arc",
+     "when": [
+      "visible"
+     ],
+     "layout": {
+      "size": 24,
+      "stroke": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "skeleton",
+   "role": "status",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Avatar bone",
+     "kind": "mark",
+     "drawnAs": "Bone"
+    },
+    {
+     "name": "Title bone",
+     "kind": "mark",
+     "drawnAs": "Bone",
+     "when": [
+      "loading"
+     ]
+    },
+    {
+     "name": "Arrived content",
+     "kind": "label",
+     "type": "label",
+     "when": [
+      "resolving"
+     ],
+     "content": "The content that has loaded, in its own place"
+    },
+    {
+     "name": "Line bone",
+     "kind": "mark",
+     "drawnAs": "Bone"
+    }
+   ]
+  },
+  {
+   "id": "loading-overlay",
+   "role": "status",
+   "layout": {
+    "direction": "layer"
+   },
+   "uses": [
+    "loader",
+    "scrim"
+   ],
+   "parts": [
+    {
+     "name": "Scene",
+     "kind": "slot",
+     "standIn": "scene",
+     "content": "The region that is loading"
+    },
+    {
+     "name": "Overlay",
+     "kind": "scrim",
+     "surface": "overlay",
+     "drawnAs": "@overlays.defaultName",
+     "when": [
+      "visible"
+     ]
+    },
+    {
+     "name": "Activity",
+     "kind": "region",
+     "component": "loader",
+     "when": [
+      "visible"
+     ],
+     "geometry": {
+      "size": "control.states.loading.progress.size",
+      "stroke": "control.states.loading.progress.stroke"
+     },
+     "parts": [
+      {
+       "name": "Activity track",
+       "kind": "track",
+       "drawnAs": "Progress track"
+      },
+      {
+       "name": "Activity arc",
+       "kind": "mark",
+       "drawnAs": "Progress arc"
+      }
+     ]
+    },
+    {
+     "name": "Text",
+     "kind": "label",
+     "type": "label",
+     "drawnAs": "Loading text",
+     "when": [
+      "visible"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "empty-state",
+   "role": "status",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Reading",
+       "kind": "pad",
+       "surface": "haze",
+       "form": "raised",
+       "drawnAs": "Haze raised",
+       "geometry": {
+        "inset": "spacingProposal.densities.comfortable.floors.nest"
+       },
+       "parts": [
+        {
+         "name": "Empty glyph",
+         "kind": "symbol",
+         "drawnAs": "folder",
+         "when": [
+          "empty"
+         ]
+        },
+        {
+         "name": "Search glyph",
+         "kind": "symbol",
+         "drawnAs": "search",
+         "when": [
+          "no-results"
+         ]
+        },
+        {
+         "name": "Symbol well",
+         "kind": "well",
+         "level": "flat",
+         "when": [
+          "error",
+          "unauthorised"
+         ],
+         "parts": [
+          {
+           "name": "Cross",
+           "kind": "symbol",
+           "drawnAs": "close"
+          }
+         ]
+        },
+        {
+         "name": "Title",
+         "kind": "label",
+         "type": "label",
+         "drawnAs": "Outcome title"
+        },
+        {
+         "name": "Body",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Outcome body"
+        }
+       ]
+      },
+      {
+       "name": "Action",
+       "pattern": "button",
+       "variant": "neutral",
+       "with": {
+        "Label": true
+       },
+       "role": "action"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "error": {
+     "parts": {
+      "Symbol well": {
+       "signal": "danger"
+      }
+     }
+    },
+    "unauthorised": {
+     "parts": {
+      "Symbol well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "result",
+   "role": "status",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Reading",
+       "kind": "pad",
+       "surface": "haze",
+       "form": "raised",
+       "drawnAs": "Haze raised",
+       "geometry": {
+        "inset": "spacingProposal.densities.comfortable.floors.nest"
+       },
+       "parts": [
+        {
+         "name": "Symbol well",
+         "kind": "well",
+         "level": "flat",
+         "parts": [
+          {
+           "name": "Check",
+           "kind": "symbol",
+           "drawnAs": "check",
+           "when": [
+            "success"
+           ]
+          },
+          {
+           "name": "Cross",
+           "kind": "symbol",
+           "drawnAs": "close",
+           "when": [
+            "error",
+            "unauthorised"
+           ]
+          },
+          {
+           "name": "Alert",
+           "kind": "symbol",
+           "drawnAs": "alert",
+           "when": [
+            "warning"
+           ]
+          },
+          {
+           "name": "Info",
+           "kind": "symbol",
+           "drawnAs": "info",
+           "when": [
+            "info",
+            "not-found"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "Title",
+         "kind": "label",
+         "type": "label",
+         "drawnAs": "Outcome title"
+        },
+        {
+         "name": "Body",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Outcome body"
+        }
+       ]
+      },
+      {
+       "name": "Action",
+       "pattern": "button",
+       "variant": "neutral",
+       "with": {
+        "Label": true
+       },
+       "role": "action"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "success": {
+     "parts": {
+      "Symbol well": {
+       "signal": "success"
+      }
+     }
+    },
+    "error": {
+     "parts": {
+      "Symbol well": {
+       "signal": "danger"
+      }
+     }
+    },
+    "warning": {
+     "parts": {
+      "Symbol well": {
+       "signal": "attention"
+      }
+     }
+    },
+    "info": {
+     "parts": {
+      "Symbol well": {
+       "signal": "info"
+      }
+     }
+    },
+    "not-found": {
+     "parts": {
+      "Symbol well": {
+       "signal": "info"
+      }
+     }
+    },
+    "unauthorised": {
+     "parts": {
+      "Symbol well": {
+       "signal": "danger"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "popconfirm",
+   "role": "overlay",
+   "layout": {
+    "direction": "column"
+   },
+   "uses": [
+    "overlay-arrow"
+   ],
+   "parts": [
+    {
+     "name": "Trigger",
+     "pattern": "button",
+     "variant": "danger",
+     "with": {
+      "Label": true
+     },
+     "role": "action",
+     "geometry": {
+      "height": "control.minTarget"
+     }
+    },
+    {
+     "name": "Arrow",
+     "kind": "mark",
+     "component": "overlay-arrow",
+     "when": [
+      "open",
+      "pending"
+     ],
+     "geometry": {
+      "size": "batch3.geometry.overlayArrow.size",
+      "corner": "batch3.geometry.overlayArrow.radius"
+     }
+    },
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "when": [
+      "open",
+      "pending"
+     ],
+     "parts": [
+      {
+       "name": "Reading",
+       "kind": "pad",
+       "surface": "haze",
+       "form": "raised",
+       "drawnAs": "Haze raised",
+       "geometry": {
+        "inset": "spacingProposal.densities.comfortable.floors.nest",
+        "corner": "shape.pill"
+       },
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "label",
+         "drawnAs": "Confirm text"
+        }
+       ]
+      },
+      {
+       "name": "Cancel",
+       "pattern": "button",
+       "variant": "neutral",
+       "with": {
+        "Label": true
+       },
+       "role": "action"
+      },
+      {
+       "name": "Confirm",
+       "pattern": "button",
+       "variant": "danger",
+       "with": {
+        "Label": true
+       },
+       "role": "action"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "open": {
+     "parts": {
+      "Trigger": {
+       "family": "dipped"
+      }
+     }
+    },
+    "pending": {
+     "parts": {
+      "Trigger": {
+       "family": "dipped"
+      },
+      "Confirm": {
+       "family": "held"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "tour",
+   "role": "overlay",
+   "layout": {
+    "direction": "layer"
+   },
+   "uses": [
+    "scrim"
+   ],
+   "parts": [
+    {
+     "name": "Scene",
+     "kind": "slot",
+     "standIn": "scene",
+     "content": "The product's view the tour points at"
+    },
+    {
+     "name": "Overlay",
+     "kind": "scrim",
+     "surface": "overlay",
+     "drawnAs": "@overlays.defaultName",
+     "when": [
+      "active",
+      "focus-visible"
+     ]
+    },
+    {
+     "name": "Target",
+     "pattern": "button",
+     "variant": "primary",
+     "with": {
+      "Label": true
+     },
+     "role": "action",
+     "when": [
+      "active",
+      "focus-visible"
+     ],
+     "content": "The part of the product the step points at, above the overlay"
+    },
+    {
+     "name": "Highlight",
+     "kind": "mark",
+     "drawnAs": "Target highlight",
+     "when": [
+      "active",
+      "focus-visible"
+     ]
+    },
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "when": [
+      "active",
+      "focus-visible"
+     ],
+     "parts": [
+      {
+       "name": "Count",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Step count"
+      },
+      {
+       "name": "Title",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "Step text"
+      },
+      {
+       "name": "Next",
+       "pattern": "button",
+       "variant": "primary",
+       "with": {
+        "Label": true
+       },
+       "role": "action"
+      }
+     ]
+    }
+   ],
+   "states": {
+    "focus-visible": {
+     "parts": {
+      "Next": {
+       "family": "focus"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "semi-circle-progress",
+   "role": "status",
+   "layout": {
+    "direction": "layer"
+   },
+   "uses": [
+    "loader"
+   ],
+   "parts": [
+    {
+     "name": "Half ring",
+     "kind": "frame",
+     "drawnAs": "Clip",
+     "geometry": {
+      "stroke": "batch3.geometry.layout.ringStroke"
+     },
+     "layout": {
+      "size": 104
+     },
+     "content": "The upper half of a ring",
+     "parts": [
+      {
+       "name": "Track",
+       "kind": "track",
+       "drawnAs": "Ring track",
+       "when": [
+        "determinate"
+       ],
+       "geometry": {
+        "stroke": "batch3.geometry.layout.ringStroke"
+       }
+      },
+      {
+       "name": "Value arc",
+       "kind": "mark",
+       "when": [
+        "determinate"
+       ],
+       "geometry": {
+        "stroke": "batch3.geometry.layout.ringStroke"
+       }
+      },
+      {
+       "name": "Activity",
+       "kind": "region",
+       "component": "loader",
+       "when": [
+        "indeterminate"
+       ],
+       "geometry": {
+        "stroke": "batch3.geometry.layout.ringStroke"
+       },
+       "parts": [
+        {
+         "name": "Activity track",
+         "kind": "track",
+         "drawnAs": "Progress track"
+        },
+        {
+         "name": "Activity arc",
+         "kind": "mark",
+         "drawnAs": "Progress arc"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Reading",
+     "kind": "label",
+     "type": "caption",
+     "drawnAs": "Ring label",
+     "when": [
+      "determinate"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meter-group",
+   "role": "status",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Meter",
+     "kind": "frame",
+     "drawnAs": "Clip",
+     "geometry": {
+      "corner": "shape.pill"
+     },
+     "layout": {
+      "height": 12
+     },
+     "content": "The bar, clipped to its rounded ends",
+     "parts": [
+      {
+       "name": "Track",
+       "kind": "track",
+       "drawnAs": "Meter track"
+      },
+      {
+       "name": "Segment 1",
+       "kind": "mark"
+      },
+      {
+       "name": "Segment 2",
+       "kind": "mark"
+      },
+      {
+       "name": "Segment 3",
+       "kind": "mark"
+      }
+     ]
+    },
+    {
+     "name": "Legend",
+     "kind": "label",
+     "type": "caption"
+    }
+   ],
+   "states": {
+    "focus-visible": {
+     "parts": {
+      "Meter": {
+       "family": "focus"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "banner",
+   "role": "status",
+   "layout": {
+    "direction": "row"
+   },
+   "parts": [
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "when": [
+      "shown",
+      "focus-visible"
+     ],
+     "parts": [
+      {
+       "name": "Reading",
+       "kind": "pad",
+       "surface": "haze",
+       "form": "raised",
+       "drawnAs": "Haze raised",
+       "geometry": {
+        "inset": "spacingProposal.densities.comfortable.floors.nest",
+        "corner": "shape.pill"
+       },
+       "parts": [
+        {
+         "name": "Symbol well",
+         "kind": "well",
+         "level": "flat",
+         "parts": [
+          {
+           "name": "Info",
+           "kind": "symbol",
+           "drawnAs": "info"
+          }
+         ]
+        },
+        {
+         "name": "Message",
+         "kind": "label",
+         "type": "label",
+         "drawnAs": "Banner message"
+        }
+       ]
+      },
+      {
+       "name": "Dismiss",
+       "pattern": "button",
+       "variant": "quiet",
+       "with": {
+        "Icon": true
+       },
+       "role": "action",
+       "geometry": {
+        "height": "control.minTarget"
+       },
+       "layout": {
+        "iconSize": 18
+       }
+      }
+     ]
+    }
+   ],
+   "states": {
+    "shown": {
+     "parts": {
+      "Symbol well": {
+       "signal": "info"
+      }
+     }
+    },
+    "focus-visible": {
+     "parts": {
+      "Symbol well": {
+       "signal": "info"
+      },
+      "Dismiss": {
+       "family": "focus"
+      }
+     }
+    }
+   }
+  }
+ ]
+}

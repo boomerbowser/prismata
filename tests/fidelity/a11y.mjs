@@ -2,7 +2,7 @@
  *
  *   node tests/fidelity/a11y.mjs
  *
- * Renders bench.html and showcase.html in Chromium under reduced transparency,
+ * Renders bench.html, showcase.html, glass.html, overlays.html and states.html in Chromium under reduced transparency,
  * the opaque effects setting and forced colours, once per tier, and requires
  * the full and lite renders to match baseline pixel for pixel (a channel sum
  * difference above 6 counts as a different pixel). The tier attribute is set
@@ -13,10 +13,12 @@
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { playwrightFrom } from '../../tools/playwright-from.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
-const from = process.env.PLAYWRIGHT_FROM ?? path.resolve(root, '../prismata-react/package.json');
+const from = playwrightFrom(root);
+console.error(`playwright: ${from}`);
 const { chromium } = createRequire(from)('playwright');
 
 const settings = {
@@ -33,8 +35,20 @@ async function render(file, tier, setting) {
   const cdp = await page.context().newCDPSession(page);
   await settings[setting](page, cdp);
   await page.goto(`${pathToFileURL(path.join(here, file)).href}?tier=${tier}`);
+  /* Hold every [data-force] element in its pseudo-class (states.html holds hover
+     and press), so the settings are tested on the states, not only at rest. */
+  await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
+  const { root: doc } = await cdp.send('DOM.getDocument', { depth: -1 });
+  const { nodeIds } = await cdp.send('DOM.querySelectorAll', { nodeId: doc.nodeId, selector: '[data-force]' });
+  for (const nodeId of nodeIds) {
+    const { attributes } = await cdp.send('DOM.getAttributes', { nodeId });
+    await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: attributes[attributes.indexOf('data-force') + 1].split(',') });
+  }
   await page.waitForTimeout(600);
-  const png = (await page.screenshot()).toString('base64');
+  /* On states.html the infinite animations (a loading ring, an indeterminate bar,
+     the skeleton's sweep) are cancelled to their first frame, so two loads compare
+     the tier and not the moment. The other pages have none. */
+  const png = (await page.screenshot(file === 'states.html' ? { animations: 'disabled' } : {})).toString('base64');
   await page.close();
   return png;
 }
@@ -51,7 +65,7 @@ const differing = (a, b) => comparer.evaluate(async ([a, b]) => {
 }, [a, b]);
 
 let failures = 0;
-for (const file of ['bench.html', 'showcase.html']) {
+for (const file of ['bench.html', 'showcase.html', 'glass.html', 'overlays.html', 'states.html']) {
   for (const setting of Object.keys(settings)) {
     const baseline = await render(file, 'baseline', setting);
     for (const tier of ['full', 'lite']) {

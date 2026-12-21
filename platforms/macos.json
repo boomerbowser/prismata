@@ -1,0 +1,73 @@
+{
+  "$description": "The platform register for macOS (B-9, baseline-outside-the-web s4.4). materials: each material's technique (prismata | native | native-adjusted | degraded). components: only entries whose availability is not the default, prismata (B-8: native-styled | native-substitute | platform-only | not-applicable), each with its ruling, evidence and the OS it was reviewed for. technologies: platform services used in place of Prismata's own, with what each replaces and its fallback. No entry has been ruled yet, so every material is Prismata's own rendering and nothing differs from the catalogue. roles: how this platform presents each role of the component model (3A, Meridian, 16 December 2026), proposed and not yet ruled.",
+  "platform": "macos",
+  "materials": {
+    "plastic": {
+      "technique": "prismata"
+    },
+    "frost": {
+      "technique": "prismata"
+    },
+    "resin": {
+      "technique": "prismata"
+    },
+    "haze": {
+      "technique": "prismata"
+    },
+    "stone": {
+      "technique": "prismata"
+    }
+  },
+  "components": {},
+  "technologies": {},
+  "roles": {
+    "action": {
+      "semantics": "NSAccessibility.Role.button",
+      "status": "proposed"
+    },
+    "container": {
+      "semantics": "NSAccessibility.Role.group",
+      "status": "proposed"
+    },
+    "overlay": {
+      "semantics": "NSAccessibility.Role.sheet, popover or window as the overlay is",
+      "status": "proposed"
+    },
+    "display": {
+      "semantics": "Ignored by accessibility (accessibilityElement(false)) where it only decorates",
+      "status": "proposed"
+    },
+    "media": {
+      "semantics": "An Image with an accessibility label; decorative pictures hidden from VoiceOver",
+      "status": "proposed"
+    },
+    "navigation": {
+      "semantics": "NSAccessibility.Role.link",
+      "status": "proposed"
+    },
+    "text-entry": {
+      "semantics": "NSTextField / NSTextView (SwiftUI TextField, TextEditor); NSAccessibility.Role.textField",
+      "status": "proposed"
+    },
+    "choice": {
+      "semantics": "NSPopUpButton, NSComboBox, NSButton (checkbox, radio); NSAccessibility.Role.checkBox / .radioButton / .popUpButton",
+      "status": "proposed"
+    },
+    "toggle": {
+      "semantics": "NSSwitch (SwiftUI Toggle); NSAccessibility.Role.checkBox with subrole .switch",
+      "status": "proposed"
+    },
+    "range": {
+      "semantics": "NSSlider (SwiftUI Slider); NSAccessibility.Role.slider",
+      "status": "proposed"
+    },
+    "status": {
+      "semantics": "NSAccessibility.post(.announcementRequested) when it arrives; NSAccessibility.Role.progressIndicator or .levelIndicator with its value",
+      "status": "proposed"
+    },
+    "chart": {
+      "semantics": "An accessibility element with a label and an AXChartDescriptor",
+      "status": "proposed"
+    }
+  }
+}

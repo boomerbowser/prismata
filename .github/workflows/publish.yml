@@ -13,7 +13,7 @@
 # publisher to a package that does not exist yet:
 #
 #   1. Create the @prismata scope on npmjs.com.
-#   2. Publish the first version once by hand, from core/:
+#   2. Publish the first version once by hand, from packages/npm/:
 #        npm publish --access public
 #   3. On the new package: Settings -> Publishing access -> add a trusted
 #      publisher, repository boomerbowser/prismata, workflow
@@ -22,7 +22,7 @@
 # Everything after that is this workflow, from a tag, with no credential.
 #
 # That first version is therefore the one with no provenance attestation:
-# 2.0.0 under the old name, @prismata/core, and 3.0.0 under @prismata/core. npm can
+# 2.0.0 under the old name, @crystal-ui/core, and 3.0.0 under @prismata/core. npm can
 # only generate provenance inside a CI provider it recognises, and step 2
 # cannot run in CI because step 3 has not happened yet. Requiring provenance in
 # the manifest makes step 2 fail after building the tarball, with
@@ -49,21 +49,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      # No registry-url: given one, setup-node writes an .npmrc that authenticates
+      # with NODE_AUTH_TOKEN and sets that to the placeholder XXXXX-XXXXX-XXXXX-XXXXX
+      # when no token is stored. npm then uploads with the placeholder instead of
+      # the Trusted Publishing credential, and the registry answers E404 on the
+      # PUT (v3.2.0 and v4.0.0-alpha.1). npm's default registry is npmjs.org.
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
-          registry-url: 'https://registry.npmjs.org'
       # Runs before anything expensive, because this check decides whether the
       # run may publish at all.
       #
-      # `core/`, because there are two manifests and only one of them is
+      # `packages/npm/`, because there are two manifests and only one of them is
       # published. The other, at the repository root, is private machinery that
       # builds the library and the website and installs nothing for a consumer.
       #
       # Any ref that is not a tag fails here. A guard written as
       # `if [ "$GITHUB_REF_TYPE" = tag ] && [ ... ]` short-circuits when
       # dispatched from a branch, compares nothing, and lets the job publish
-      # whatever version `core/package.json` holds, with no tag for
+      # whatever version `packages/npm/package.json` holds, with no tag for
       # `--provenance` to attest the tarball to and a specification bundle
       # named after the branch.
       #
@@ -73,7 +77,7 @@ jobs:
       #
       #   gh workflow run publish.yml --ref vX.Y.Z
       - name: The tag and the manifest agree
-        working-directory: core
+        working-directory: packages/npm
         run: |
           if [ "$GITHUB_REF_TYPE" != tag ]; then
             echo "::error::publish runs from a tag only; this ref is a $GITHUB_REF_TYPE. Dispatch against the tag: gh workflow run publish.yml --ref vX.Y.Z"
@@ -98,7 +102,7 @@ jobs:
       # match its source, and publishing would ship a package that is not this
       # commit. `validation/token-checks.json` records when the evidence was
       # produced, so its `date` differs on every run; its numbers are held to
-      # the rule like everything else. `core/docs/accessibility.md` quotes that
+      # the rule like everything else. `packages/npm/docs/accessibility.md` quotes that
       # date in its "Checks run" row, so it is exempted the same way and for the
       # same reason. Without that, any publish run on a later day than its
       # commit would fail.
@@ -106,12 +110,12 @@ jobs:
         run: |
           git diff --exit-code -- ':(top)' \
             ':(exclude,top)validation/token-checks.json' \
-            ':(exclude,top)core/docs/accessibility.md' || {
+            ':(exclude,top)packages/npm/docs/accessibility.md' || {
             echo "::error::A build changed a committed file. Publishing would ship a package that does not match this commit."
             exit 1
           }
           drift=$(git diff -U0 -- ':(top)validation/token-checks.json' \
-            ':(top)core/docs/accessibility.md' \
+            ':(top)packages/npm/docs/accessibility.md' \
             | grep -E '^[+-]' | grep -vE '^(\+\+\+|---)' \
             | grep -v '"date"' | grep -v 'Checks run' || true)
           if [ -n "$drift" ]; then
@@ -136,15 +140,34 @@ jobs:
       # A version already on the registry is not published again. That is the
       # first version of a new name, published by hand (above), whose tag still
       # needs the specification bundle and the notice to the followers below.
+      # Trusted Publishing needs npm 11.5.1 or later.
+      - name: npm that can publish through OIDC
+        run: npm install -g npm@latest && npm --version
+
+      # A pre-release (a version with a suffix, 4.0.0-alpha.1) goes out under the
+      # `next` dist-tag, the pre-release line (P-9), so `latest` and everyone who
+      # installs without naming a version stay on the release.
       - name: Publish to npm
-        working-directory: core
+        working-directory: packages/npm
         run: |
           name="$(node -p "require('./package.json').name")"
           version="$(node -p "require('./package.json').version")"
+          # Meridian, 15 December 2026: a pre-release is published with a pre-release
+          # identifier and tag, never onto latest, and keeps alpha ("Keep alpha").
+          # So a version with a suffix must be X.Y.Z-alpha.N, and goes out under next.
+          case "$version" in
+            *-*)
+              if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$'; then
+                echo "::error::$version is a pre-release without the alpha identifier; pre-releases are X.Y.Z-alpha.N (Meridian: \"Keep alpha\")."
+                exit 1
+              fi
+              tag=next ;;
+            *) tag=latest ;;
+          esac
           if [ "$(npm view "$name@$version" version 2>/dev/null)" = "$version" ]; then
             echo "$name@$version is already on npm; building the bundle and notifying the followers only."
           else
-            npm publish --provenance --access public
+            npm publish --provenance --access public --tag "$tag"
           fi
 
       # The part of the release that npm cannot carry.
@@ -160,11 +183,11 @@ jobs:
           set -euo pipefail
           out="prismata-spec-${GITHUB_REF_NAME#v}"
           mkdir -p "$out/tokens" "$out/exports" "$out/libraries"
-          cp core/tokens/prismata.tokens.json core/tokens/prismata.json \
-             core/tokens/catalogue.json core/tokens/motion-recipes.json "$out/tokens/"
-          cp core/exports/prismata-tokens.swift core/exports/prismata-tokens.kt \
-             core/exports/prismata-tokens.ts "$out/exports/"
-          cp libraries/parity.json core/tokens/libraries.json "$out/libraries/"
+          cp packages/npm/tokens/prismata.tokens.json packages/npm/tokens/prismata.json \
+             packages/npm/tokens/catalogue.json packages/npm/tokens/motion-recipes.json "$out/tokens/"
+          cp packages/npm/exports/prismata-tokens.swift packages/npm/exports/prismata-tokens.kt \
+             packages/npm/exports/prismata-tokens.ts "$out/exports/"
+          cp libraries/parity.json packages/npm/tokens/libraries.json "$out/libraries/"
           cp libraries/CONTRACT.md "$out/"
           zip -rq "$out.zip" "$out"
           echo "BUNDLE=$out.zip" >> "$GITHUB_ENV"
@@ -173,6 +196,7 @@ jobs:
         with:
           files: ${{ env.BUNDLE }}
           generate_release_notes: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
 
       # Tell the sites that follow Prismata (prismata-preview and Prismata React's
       # documentation) that a version is on the registry, so each adopts it in

@@ -10,7 +10,7 @@ a platform when that platform's record says `implemented`. A platform with no
 record is `not-started` for every component.
 
 Four more are planned, each a column in `parity.json` and an entry in
-`core/tokens/libraries.json`: React Native, SwiftUI, Jetpack Compose, and Rust.
+`packages/npm/tokens/libraries.json`: React Native, SwiftUI, Jetpack Compose, and Rust.
 The Rust library is Prismata Rust. By Meridian's ruling of 2 December 2026 it
 targets phones, tablets, desktops and televisions (Windows, Linux, macOS, iOS,
 iPadOS, tvOS, Android and Android TV), and overlaps the SwiftUI, Compose and
@@ -22,14 +22,15 @@ React Native libraries on purpose. Its preliminary parity guide is
 The full contract is [`CONTRACT.md`](CONTRACT.md). In outline, a library must:
 
 - Consume Prismata's published tokens and redeclare no value. The canonical source
-  is `core/tokens/prismata.tokens.json`. The catalogue names every component's
-  surface from `core/tokens/surfaces.json`, and a library implements each surface
+  is `packages/npm/tokens/prismata.tokens.json`, generated from the Sketch baseline's record. The catalogue names every component's
+  surface from `packages/npm/tokens/surfaces.json`, and a library implements each surface
   once.
 - Implement the material hierarchy Plastic → Frost → Resin, plus Haze, Stone and
-  Mirage, with techniques that suit the platform. A CSS approximation is not a
-  native optical specification.
+  the Mirage family of overlays, with techniques that suit the platform. The Sketch baseline and the neutral
+  record are the specification; each platform's technique, the web's included, is
+  recorded in its register (`platforms/`, B-9).
 - Preserve the documented focus, selection, geometry, motion and reduced-effects
-  contracts. They are in the specification chapters in `core/docs/`.
+  contracts. They are in the specification chapters in `packages/npm/docs/`.
 - Ship its own accessibility and visual-regression evidence. Prismata's
   verification covers the design system package and says nothing about a library
   built on it.

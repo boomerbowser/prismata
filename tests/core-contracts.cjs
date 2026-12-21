@@ -5,8 +5,8 @@
  * the code.
  */
 const assert = require('node:assert/strict');
-const state = require('../core/assets/core/state.js');
-const preferences = require('../core/assets/core/preferences.js');
+const state = require('../packages/npm/assets/core/state.js');
+const preferences = require('../packages/npm/assets/core/preferences.js');
 
 const results = [];
 function check(name, fn) {
@@ -133,7 +133,7 @@ check('a missing or invalid speed falls back to 1x', () => {
 
 /* ------------------------------------------------------------- springs */
 
-const spring = require('../core/assets/core/spring.js');
+const spring = require('../packages/npm/assets/core/spring.js');
 
 check('a critically damped spring does not overshoot', () => {
   const critical = { stiffness: 180, damping: 2 * Math.sqrt(180), mass: 1 };
@@ -207,7 +207,7 @@ check('the platform mapping round-trips the damping ratio', () => {
    This is a source check because a branch that did not apply leaves nothing in
    the computed style for a runtime check to look at. */
 check('every webkit scrollbar rule sits behind the legacy guard', () => {
-  const source = require('node:fs').readFileSync(require('node:path').join(__dirname, '../core/assets/prismata.css'), 'utf8');
+  const source = require('node:fs').readFileSync(require('node:path').join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
   /* Comments name the pseudo-element in order to explain it. Blanked rather than
      deleted so the offsets below still point at the real line. */
   const css = source.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, ' '));
@@ -233,7 +233,7 @@ check('every webkit scrollbar rule sits behind the legacy guard', () => {
    its content is reachable by keyboard, and it must get Prismata's ring rather
    than the browser's default. */
 check('the focus halo reaches anything focusable, not only native controls', () => {
-  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '../core/assets/prismata.css'), 'utf8');
+  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
   for (const rule of css.match(/[^{}]*:focus-visible[^{}]*\{[^}]*\}/g) ?? []) {
     if (!/outline:[^;]*var\(--pr-focus-core/.test(rule)) continue;
     assert.match(rule, /\[tabindex\]:focus-visible/,
@@ -267,7 +267,7 @@ const FOCUS = {
 
 function focusBlocks() {
   const css = require('node:fs').readFileSync(
-    require('node:path').join(__dirname, '../core/assets/prismata-theme.css'), 'utf8');
+    require('node:path').join(__dirname, '../packages/npm/assets/prismata-theme.css'), 'utf8');
   /* The theme writes a light block and a dark one. Split on the ring so each
      block's feathers are read beside the ring that references them. Otherwise
      both resolve to the first definition in the file and the dark-mode alphas
@@ -343,7 +343,7 @@ check('the feather alphas lift in dark mode and hold in light', () => {
    page may contain both axes. */
 check('only a surface over the page contains its scroll on both axes', () => {
   const css = require('node:fs').readFileSync(
-    require('node:path').join(__dirname, '../core/assets/prismata.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    require('node:path').join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   const OVERLAYS = /^\.pr-(dialog|dialog-body|scroll-contain)$/;
   const offenders = [];
   for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
@@ -363,7 +363,7 @@ check('only a surface over the page contains its scroll on both axes', () => {
    into the resolver and not the stylesheet. */
 check('the stylesheet fallback is the same recipe as the exported theme', () => {
   const css = require('node:fs').readFileSync(
-    require('node:path').join(__dirname, '../core/assets/prismata.css'), 'utf8');
+    require('node:path').join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
   const m = /box-shadow:\s*var\(--pr-focus-ring,([\s\S]*?)\)\}/.exec(css);
   assert.ok(m, 'no --pr-focus-ring fallback in prismata.css');
   const geometry = [...m[1].matchAll(/0\s+(\d+px|0)\s+(\d+px)(?:\s+(\d+px))?/g)]
@@ -421,7 +421,9 @@ function rulesReaching(css, prop) {
        reading pad, and `border-radius: inherit` there is how the pad follows
        the control's radius. */
     if (/::(before|after|placeholder|selection|marker|backdrop)/.test(selector)) continue;
-    const reaches = /pr-button/.test(selector) || /(?<![\w.#-])button(?![\w-])/.test(selector);
+    /* `.pr-button-face` is the span inside a button, not the button: the class
+       name has to end where `pr-button` does. */
+    const reaches = /pr-button(?![\w-])/.test(selector) || /(?<![\w.#-])button(?![\w-])/.test(selector);
     if (!reaches) continue;
     const decl = new RegExp(`(?:^|;)\\s*${prop}\\s*:([^;]*)`).exec(match[2]);
     if (decl) out.push({ selector, value: decl[1].trim().split(/\s+/)[0] });
@@ -433,9 +435,9 @@ check('the stylesheet honours the token values it is bound to', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const tokens = JSON.parse(fs.readFileSync(
-    path.join(__dirname, '../core/tokens/prismata.tokens.json'), 'utf8'));
+    path.join(__dirname, '../packages/npm/tokens/prismata.tokens.json'), 'utf8'));
   const css = fs.readFileSync(
-    path.join(__dirname, '../core/assets/prismata.css'), 'utf8')
+    path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8')
     .replace(/\/\*[\s\S]*?\*\//g, '');
 
   const value = (dotted) => dotted.split('.').reduce((node, key) => {
@@ -503,7 +505,7 @@ check('the button vocabulary is primary, secondary, quiet and danger', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const css = fs.readFileSync(
-    path.join(__dirname, '../core/assets/prismata.css'), 'utf8')
+    path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8')
     .replace(/\/\*[\s\S]*?\*\//g, '');
 
   /* Every rule whose selector names `.pr-button`, in document order. */
@@ -563,7 +565,7 @@ check('the button vocabulary is primary, secondary, quiet and danger', () => {
    prettier, must pass them before it ships. */
 
 const charts = (() => {
-  const tokens = require('../core/tokens/prismata.json');
+  const tokens = require('../packages/npm/tokens/prismata.json');
   const channels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
   const linear = (v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : (((v / 255) + 0.055) / 1.055) ** 2.4);
   const luminance = (hex) => {
@@ -604,7 +606,7 @@ const charts = (() => {
 
 check('every palette and mode carries the full series scale', () => {
   const want = charts.tokens.component.chart.seriesCount;
-  assert.equal(charts.every.length, 12, 'six palettes in two modes');
+  assert.equal(charts.every.length, 16, 'eight palettes in two modes');
   for (const { id, mode, series } of charts.every) {
     assert.equal(series.length, want, `${id} ${mode} has ${series.length} series colours`);
     assert.ok(series.every((hex) => /^#[0-9A-F]{6}$/.test(hex ?? '')),
@@ -649,7 +651,7 @@ check('no two series colours in a scale are closer than a visible step', () => {
    `component.chart.seriesHueOffset` centres the ring of hues on the palette
    rather than starting it there, so that no slot lands on the seed hue at the
    lightness these are drawn at, which is where the primary already is. The
-   closest any of the seventy-two comes to its palette's primary today is 0.050.
+   closest any of the ninety-six comes to its palette's primary today is 0.050.
 
    The threshold here is deliberately far below that. The offset decides how
    near a series may come to the action colour, and a palette added later may
@@ -673,7 +675,7 @@ check('no series colour is the action colour', () => {
    becomes `--pr-chart-series1`, which resolves to nothing in every chart in
    every consumer and throws no error. */
 check('the series scale is published as --pr-chart-series-N, and ends', () => {
-  const prismata = require('../core/assets/prismata.js');
+  const prismata = require('../packages/npm/assets/prismata.js');
   for (const { id, mode, series } of charts.every) {
     const resolved = prismata.resolve({ palette: id }, mode);
     series.forEach((hex, i) => {
@@ -743,12 +745,12 @@ check('the intensity ramp moves one way', () => {
    with no rule in the stylesheet can be read by only one renderer (D-9, R-15
    and D-11 were each this defect), and a catalogue entry naming a surface
    outside the vocabulary names a material Prismata never defined. */
-const surfaces = require('../core/tokens/surfaces.json').surfaces;
-const catalogue = require('node:fs').readdirSync(require('node:path').join(__dirname, '../core/tokens/catalogue'))
+const surfaces = require('../packages/npm/tokens/surfaces.json').surfaces;
+const catalogue = require('node:fs').readdirSync(require('node:path').join(__dirname, '../packages/npm/tokens/catalogue'))
   .filter((f) => f.endsWith('.json')).sort()
-  .flatMap((f) => require(require('node:path').join(__dirname, '../core/tokens/catalogue', f)).components);
+  .flatMap((f) => require(require('node:path').join(__dirname, '../packages/npm/tokens/catalogue', f)).components);
 const stylesheet = require('node:fs').readFileSync(
-  require('node:path').join(__dirname, '../core/assets/prismata.css'), 'utf8');
+  require('node:path').join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
 const stylesheetCode = stylesheet.replace(/\/\*[\s\S]*?\*\//g, '');
 
 check('every surface in the vocabulary has a recipe in prismata.css', () => {
@@ -779,9 +781,9 @@ check('every surface publishes its recipe as token references, and the file is c
   const fs = require('node:fs');
   const path = require('node:path');
   const { buildSurfaceRecipes } = require('../tools/build-surface-recipes.cjs');
-  const file = path.join(__dirname, '../core/tokens/surface-recipes.json');
+  const file = path.join(__dirname, '../packages/npm/tokens/surface-recipes.json');
   const onDisk = fs.readFileSync(file, 'utf8');
-  assert.equal(onDisk, buildSurfaceRecipes(), 'core/tokens/surface-recipes.json is stale: run node tools/build-surface-recipes.cjs');
+  assert.equal(onDisk, buildSurfaceRecipes(), 'packages/npm/tokens/surface-recipes.json is stale: run node tools/build-surface-recipes.cjs');
   const recipes = JSON.parse(onDisk).surfaces;
   /* Every surface resolves fully, or its record says why it cannot (C-S1). */
   const { unexplainedGaps } = require('../tools/build-surface-recipes.cjs');
@@ -797,12 +799,12 @@ check('every surface publishes its recipe as token references, and the file is c
 
   const defined = new Set();
   for (const sheet of ['prismata-theme.css', 'prismata.css', 'prismata-fidelity.css']) {
-    const text = fs.readFileSync(path.join(__dirname, '../core/assets', sheet), 'utf8');
+    const text = fs.readFileSync(path.join(__dirname, '../packages/npm/assets', sheet), 'utf8');
     for (const m of text.matchAll(/(--pr-[-\w]+)\s*:/g)) defined.add(m[1]);
   }
   /* The lite tier's measurements (`--pr-lite-w`, `-h`, `-x`, `-y`) are set by the
      fidelity runtime when layout changes, not by a stylesheet. */
-  const runtime = fs.readFileSync(path.join(__dirname, '../core/assets/core/fidelity.js'), 'utf8');
+  const runtime = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/core/fidelity.js'), 'utf8');
   for (const m of runtime.matchAll(/setProperty\(\s*'(--pr-[-\w]+)'/g)) defined.add(m[1]);
   for (const r of recipes) {
     for (const token of r.tokens) assert.ok(defined.has(token), `${r.id} references ${token}, which no stylesheet defines`);
@@ -833,40 +835,43 @@ check('every surface publishes its recipe as token references, and the file is c
   const recipe = (id) => recipes.find((r) => r.id === id);
   const coat = ':is(button,a.pr-button,.pr-control,.pr-field-shell,.pr-resin-haze,.pr-status)';
 
-  /* The planes paint on the element itself. */
+  /* Panel planes paint glass on ::before; group and field paint on the element itself. */
   const planes = {
-    resin: { fill: ':is(.pr-resin,.pr-glass)', blur: ':is(.pr-resin,.pr-glass)', radius: ':is(.pr-resin,.pr-glass)' },
-    frost: { fill: ':is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass)', blur: ':is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass)', radius: ':is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass)' },
-    dock: { fill: '.pr-dock {', blur: '.pr-dock {', radius: '.pr-dock {' },
+    resin: { fill: ':is(.pr-resin,.pr-glass)::before', blur: ':is(.pr-resin,.pr-glass)::before', radius: ':is(.pr-resin,.pr-glass)' },
+    frost: { fill: ':is(.pr-frost,.pr-acrylic)::before', blur: ':is(.pr-frost,.pr-acrylic)::before', radius: ':is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass)' },
+    dock: { fill: '.pr-dock::before {', blur: '.pr-dock::before {', radius: '.pr-dock {' },
     group: { fill: '.pr-group {', blur: '.pr-group {', radius: '.pr-group {' },
     field: { fill: coat, blur: coat, radius: '.pr-field-shell {' },
   };
   for (const [id, where] of Object.entries(planes)) {
     const r = recipe(id);
     for (const field of ['fill', 'blur', 'radius']) assert.ok(r[field] !== null, `${id}: ${field} did not resolve`);
-    assert.equal(r.fill, decl(where.fill, 'background'), `${id}: fill`);
+    const fillVal = id === 'group' || id === 'field' ? decl(where.fill, 'background') : decl(where.fill, 'background-color');
+    assert.equal(r.fill, fillVal, `${id}: fill`);
     assert.equal(r.blur, blurOf(decl(where.blur, 'backdrop-filter')), `${id}: blur`);
     assert.equal(r.radius, decl(where.radius, 'border-radius'), `${id}: radius`);
   }
 
   /* Haze and Stone are feathered paint: the element is transparent and the
-     fill is on an isolated ::before, which is the layer a platform reproduces. */
+     fill is on an isolated pseudo-element (::before), which is the layer a
+     platform reproduces. The dock's Resin plane holds no Haze: the baseline
+     draws only its Stone label backing inside it (05 dock). */
   const feathered = {
-    haze: { layer: ':is(.pr-haze,.pr-surface)::before,.pr-well::before,.pr-bubble::before,.pr-content-fill::before,.pr-dialog::before', radius: ':is(.pr-haze,.pr-surface)' },
-    stone: { layer: '.pr-stone::before,.pr-dock-inner::before', radius: null },
-    dock: { layer: '.pr-dock::before {', radius: '.pr-dock {' },
-    group: { layer: '.pr-group::before {', radius: '.pr-group {' },
-    field: { layer: coat + '::before', radius: '.pr-field-shell {' },
+    haze: { layer: ':is(.pr-haze,.pr-surface)::before,.pr-well::before,.pr-bubble::before,.pr-content-fill::before', radius: ':is(.pr-haze,.pr-surface)', pseudo: '::before' },
+    stone: { layer: '.pr-stone::before,.pr-dock-inner::before', radius: null, pseudo: '::before' },
+    group: { layer: '.pr-group::before {', radius: '.pr-group {', pseudo: '::before' },
+    field: { layer: coat + '::before', radius: '.pr-field-shell {', pseudo: '::before' },
   };
   for (const [id, where] of Object.entries(feathered)) {
     const r = recipe(id);
     assert.ok(r.haze, `${id}: no feathered paint layer`);
-    assert.equal(r.haze.layer, '::before', `${id}: the feathered paint is not on ::before`);
+    assert.equal(r.haze.layer, where.pseudo, `${id}: the feathered paint is not on ${where.pseudo}`);
     assert.equal(r.haze.fill, decl(where.layer, 'background'), `${id}: feathered fill`);
     assert.equal(r.haze.feather, blurOf(decl(where.layer, 'filter')), `${id}: feather`);
-    assert.equal(r.layers['::before'].background, r.haze.fill, `${id}: layer and haze disagree`);
+    assert.equal(r.layers[where.pseudo].background, r.haze.fill, `${id}: layer and haze disagree`);
     if (where.radius) assert.equal(r.radius, decl(where.radius, 'border-radius'), `${id}: radius`);
   }
+  assert.ok(!fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8').includes('.pr-dock::after {'), 'the dock lays a Haze fill the baseline does not draw');
   assert.equal(recipe('haze').fill, 'transparent', 'haze: the element itself must not paint the reading fill');
   assert.equal(recipe('stone').fill, 'transparent', 'stone: the element itself must not paint the label backing');
   /* Stone sets no radius of its own; the record must say so rather than invent one. */
@@ -875,13 +880,13 @@ check('every surface publishes its recipe as token references, and the file is c
 
   /* The adaptations come through as overrides. */
   assert.equal(recipe('resin').fallbacks.opaque.declarations.background, 'var(--pr-surface)', 'resin: opaque fallback');
-  assert.equal(recipe('resin').fallbacks.reducedTransparency.declarations['backdrop-filter'], 'none', 'resin: reduced transparency');
+  assert.equal(recipe('resin').fallbacks.reducedTransparency.layers['::before']['backdrop-filter'], 'none', 'resin: reduced transparency');
   assert.equal(recipe('haze').fallbacks.forcedColors.layers['::before'].display, 'none', 'haze: forced colours drop the feathered layer');
 });
 
 check('every motion id the catalogue claims is a recipe or a material preset', () => {
-  const recipes = new Set(require('../core/tokens/motion-recipes.json').recipes.map((r) => r.id));
-  const presets = new Set(require('../core/assets/core/presets.js').PRESETS);
+  const recipes = new Set(require('../packages/npm/tokens/motion-recipes.json').recipes.map((r) => r.id));
+  const presets = new Set(require('../packages/npm/assets/core/presets.js').PRESETS);
   for (const c of catalogue) {
     for (const id of c.motion || []) {
       assert.ok(recipes.has(id) || presets.has(id), `${c.id} claims "${id}", which is neither`);
@@ -893,7 +898,7 @@ check('every motion id the catalogue claims is a recipe or a material preset', (
    wrote by hand; published here, each must resolve to the recipe the library
    drew, and keep a route in every mode the base surface has one for. */
 check('the material variants resolve to their recipes in every mode', () => {
-  const recipes = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '../core/tokens/surface-recipes.json'), 'utf8')).surfaces;
+  const recipes = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '../packages/npm/tokens/surface-recipes.json'), 'utf8')).surfaces;
   const of = (id, sel) => {
     const r = recipes.find((x) => x.id === id);
     assert.ok(r.also && r.also[sel], `${id}: no recipe for ${sel}`);
@@ -922,12 +927,25 @@ check('the material variants resolve to their recipes in every mode', () => {
     assert.equal(fb(r, 'reducedTransparency').declarations.background, ground, `${sel}: reduced transparency`);
     assert.equal(fb(r, 'forcedColors').declarations.background, 'Canvas', `${sel}: forced colours`);
   }
-  assert.equal(of('haze', '.pr-haze.raised').layers['::before']['box-shadow'], 'var(--pr-shadow-float)', '.pr-haze.raised: float shadow');
+  assert.equal(of('haze', '.pr-haze.raised').layers['::before']['box-shadow'], 'var(--pr-shadow-raised)', '.pr-haze.raised: raised shadow');
+  assert.equal(of('haze', '.pr-haze.dipped').layers['::before']['box-shadow'], 'var(--pr-shadow-dipped)', '.pr-haze.dipped: dipped shadow');
+  assert.equal(of('stone', '.pr-stone.raised').layers['::before']['box-shadow'], 'var(--pr-shadow-raised)', '.pr-stone.raised: raised shadow');
+  assert.equal(of('stone', '.pr-stone.dipped').layers['::before']['box-shadow'], 'var(--pr-shadow-dipped)', '.pr-stone.dipped: dipped shadow');
+  for (const r of [of('haze', '.pr-haze.raised'), of('haze', '.pr-haze.dipped'), of('stone', '.pr-stone.raised'), of('stone', '.pr-stone.dipped')]) {
+    const want = 'var(--pr-shadow-' + (r.selector.endsWith('.raised') ? 'raised' : 'dipped') + ')';
+    assert.equal(fb(r, 'opaque').layers['::before']?.['box-shadow'] ?? r.layers['::before']['box-shadow'], want, `${r.selector}: opaque keeps shadow`);
+    assert.equal(fb(r, 'reducedTransparency').layers['::before']?.['box-shadow'] ?? r.layers['::before']['box-shadow'], want, `${r.selector}: reducedTransparency keeps shadow`);
+    assert.equal(fb(r, 'forcedColors').declarations['box-shadow'] ?? r.shadow, 'none', `${r.selector}: forcedColors removes shadow`);
+    assert.equal(fb(r, 'forcedColors').declarations.border, '1px solid CanvasText', `${r.selector}: forcedColors adds border`);
+    assert.equal(fb(r, 'forcedColors').layers['::before'].display, 'none', `${r.selector}: forcedColors hides layer`);
+  }
 
   /* Frost. */
   assert.equal(of('frost', '.pr-frost.pane').radius, 'var(--pr-radius)', '.pr-frost.pane: content radius');
-  assert.equal(of('frost', '.pr-frost.flat').layers['::before'].display, 'none', '.pr-frost.flat: no grain');
+  assert.equal(of('frost', '.pr-frost.flat').layers['::before']['background-image'], 'none', '.pr-frost.flat: no grain');
+  assert.notEqual(of('frost', '.pr-frost.flat').layers['::before'].display, 'none', '.pr-frost.flat: ::before keeps the glass');
   assert.notEqual(base('frost').layers['::before'].display, 'none', 'frost: the base panel lost its grain');
+  assert.match(base('frost').layers['::before']['background-image'] || '', /grain-overlay\.svg/, 'frost: pre-faded grain overlay on ::before');
   const docked = of('frost', '.pr-frost.docked');
   assert.deepEqual([docked.rim, docked.radius, docked.shadow], ['0', '0', 'none'], '.pr-frost.docked: no rim, radius or shadow');
   const sheet = of('frost', '.pr-frost.sheet');
@@ -943,8 +961,10 @@ check('the material variants resolve to their recipes in every mode', () => {
 
   /* Resin. */
   const flat = of('resin', '.pr-resin.flat');
+  assert.equal(flat.layers['::before']['background-image'], 'none', '.pr-resin.flat: no sheen on ::before');
+  assert.notEqual(flat.layers['::before'].display, 'none', '.pr-resin.flat: ::before keeps the glass');
+  assert.equal(flat.layers['::after'].display, 'none', '.pr-resin.flat: no sheen on ::after');
   for (const layer of ['::before', '::after']) {
-    assert.equal(flat.layers[layer].display, 'none', `.pr-resin.flat: no sheen on ${layer}`);
     assert.notEqual(base('resin').layers[layer].display, 'none', `resin: the base plane lost its sheen on ${layer}`);
   }
   const divider = of('resin', '.pr-resin.divider');
@@ -956,10 +976,54 @@ check('the material variants resolve to their recipes in every mode', () => {
   assert.equal(fb(divider, 'forcedColors').declarations.background, 'CanvasText', '.pr-resin.divider: forced colours');
   assert.equal(fb(base('resin'), 'forcedColors').declarations.background, 'Canvas', 'resin: the base forced-colours route moved');
 
-  /* Mirage and the dialog backdrop give way in opaque mode as in reduced transparency. */
-  assert.equal(fb(base('mirage'), 'opaque').declarations.background, 'var(--pr-mirage-fallback-fill)', 'mirage: opaque');
-  assert.equal(fb(base('mirage'), 'opaque').declarations['backdrop-filter'], 'none', 'mirage: opaque drops the backdrop');
-  assert.equal(fb(base('dialog'), 'opaque').layers['::backdrop'].background, 'var(--pr-mirage-fallback-fill)', 'dialog: opaque backdrop');
+  /* Task 10: .pr-frost-haze + .count, and Resin .pr-dialog + .pr-dialog-reading + 3.x fallback Haze pad. */
+  const fh = base('frost-haze');
+  assert.equal(fh.layers['::before']['background-color'], 'var(--pr-frost-fill)', '.pr-frost-haze: Frost glass on ::before');
+  assert.match(fh.layers['::before']['backdrop-filter'] || '', /blur\(var\(--pr-frost-blur\)\)/, '.pr-frost-haze: Frost blur on ::before');
+  assert.equal(fh.layers['::after'].background, 'var(--pr-haze-fill)', '.pr-frost-haze: Haze on ::after');
+  assert.equal(fh.layers['::after'].inset, 'var(--pr-haze-inset)', '.pr-frost-haze: 8pt inset');
+  assert.equal(fh.layers['::after']['box-shadow'], 'var(--pr-shadow-raised)', '.pr-frost-haze: raised Haze shadow');
+  assert.equal(of('frost-haze', '.pr-frost-haze.count').layers['::after'].inset, '0', '.pr-frost-haze.count: inset 0');
+
+  const dlg = base('dialog');
+  assert.equal(dlg.rim, '1px solid var(--pr-dialog-rim)', '.pr-dialog: R-53 rim');
+  assert.equal(dlg.padding, '16px', '.pr-dialog: 16px padding');
+  assert.equal(dlg.radius, 'calc(var(--pr-radius) + 6px)', '.pr-dialog: 34px radius');
+  assert.equal(dlg.shadow, 'var(--pr-shadow-float)', '.pr-dialog: float shadow');
+  assert.equal(dlg.layers['::before']['background-color'], 'var(--pr-resin-fill)', '.pr-dialog: Resin glass on ::before');
+  assert.equal(dlg.layers['::after'].background, 'var(--pr-haze-fill)', '.pr-dialog: 3.x fallback Haze pad on ::after');
+  assert.equal(dlg.layers['::after'].inset, '16px', '.pr-dialog: fallback Haze pad 16px inside');
+  assert.equal(dlg.layers['::after']['box-shadow'], 'none', '.pr-dialog: fallback Haze has no outer shadow');
+  const dlgReading = of('dialog', '.pr-dialog-reading');
+  assert.equal(dlgReading.radius, '18px', '.pr-dialog-reading: 18px radius');
+  assert.equal(dlgReading.layers['::before'].background, 'var(--pr-haze-fill)', '.pr-dialog-reading: Haze on ::before');
+  assert.equal(dlgReading.layers['::before']['box-shadow'], 'none', '.pr-dialog-reading: Haze has no outer shadow');
+  for (const mode of ['opaque', 'reducedTransparency', 'noBackdropFilter']) {
+    const f = fb(dlg, mode);
+    assert.equal(f.declarations.background, 'var(--pr-surface)', `.pr-dialog ${mode}: opaque surface`);
+    assert.equal(f.declarations['border-color'], 'var(--pr-outline)', `.pr-dialog ${mode}: outline border`);
+    assert.equal(f.layers['::before'].display, 'none', `.pr-dialog ${mode}: drops glass ::before`);
+    assert.equal(f.layers['::after'].display, 'none', `.pr-dialog ${mode}: drops fallback Haze ::after`);
+    assert.equal(fb(dlgReading, mode).layers['::before'].background, 'var(--pr-surface)', `.pr-dialog-reading ${mode}: opaque surface`);
+  }
+  const dlgFc = fb(dlg, 'forcedColors');
+  assert.equal(dlgFc.declarations.background, 'Canvas', '.pr-dialog forcedColors: Canvas');
+  assert.equal(dlgFc.declarations.border, '1px solid CanvasText', '.pr-dialog forcedColors: CanvasText border');
+  assert.equal(dlgFc.declarations['box-shadow'], 'none', '.pr-dialog forcedColors: no shadow');
+  assert.equal(dlgFc.layers['::before'].display, 'none', '.pr-dialog forcedColors: drops ::before');
+  assert.equal(dlgFc.layers['::after'].display, 'none', '.pr-dialog forcedColors: drops ::after');
+  const readFc = fb(dlgReading, 'forcedColors');
+  assert.equal(readFc.declarations.background, 'Canvas', '.pr-dialog-reading forcedColors: Canvas');
+  assert.equal(readFc.declarations.border, '1px solid CanvasText', '.pr-dialog-reading forcedColors: CanvasText border');
+  assert.equal(readFc.layers['::before'].display, 'none', '.pr-dialog-reading forcedColors: drops ::before');
+  assert.match(stylesheetCode, /\.pr-dialog:has\(> \.pr-dialog-reading\)::after\s*\{/, 'dialog with reading part hides fallback Haze pad');
+
+  /* Mirage and the dialog backdrop give way to accessible overlay paints in opaque mode as in reduced transparency. */
+  assert.equal(fb(base('mirage'), 'opaque').layers['::before']['--_p-glimmer'], 'var(--pr-overlay-glimmer-accessible)', 'mirage: opaque glimmer accessible');
+  assert.equal(fb(base('mirage'), 'opaque').layers['::before']['--_p-reverie'], 'var(--pr-overlay-reverie-accessible)', 'mirage: opaque reverie accessible');
+  assert.equal(fb(base('mirage'), 'opaque').layers['::before']['backdrop-filter'], 'none', 'mirage: opaque drops the backdrop');
+  assert.equal(fb(base('dialog'), 'opaque').layers['::backdrop']['--_p-glimmer'], 'var(--pr-overlay-glimmer-accessible)', 'dialog: opaque backdrop');
+  assert.equal(fb(base('dialog'), 'opaque').layers['::backdrop']['backdrop-filter'], 'none', 'dialog: opaque drops backdrop filter');
 
   /* The choice box as a class (2.8.0): the native box's recipe on any element,
      its outlined variant, and an opaque and reduced-transparency route for both
@@ -970,7 +1034,9 @@ check('the material variants resolve to their recipes in every mode', () => {
   for (const k of ['fill', 'blur', 'rim', 'shadow', 'radius']) assert.equal(box[k], nativeBox[k], `.pr-choice: ${k} is not the native box's`);
   assert.equal(of('choice', '.pr-choice.radio').radius, '50%', '.pr-choice.radio: round');
   const outline = of('choice', '.pr-choice.outline');
-  assert.deepEqual([outline.fill, outline.rim, outline.shadow], ['var(--pr-resin-fill)', '1px solid var(--pr-outline)', 'inset 0 2px 1px var(--pr-rim)'], '.pr-choice.outline');
+  /* Its one rim is the float's top inner light (Stage 3: white in light, the
+     palette's light in dark, R-34 and R-44 4A); 3.x drew white in both. */
+  assert.deepEqual([outline.fill, outline.rim, outline.shadow], ['var(--pr-resin-fill)', '1px solid var(--pr-outline)', 'inset 0 2px 1px var(--pr-shell-rim-light,var(--pr-rim))'], '.pr-choice.outline');
   for (const r of [nativeBox, box, outline]) {
     for (const mode of ['opaque', 'reducedTransparency']) {
       assert.equal(fb(r, mode).declarations.background, 'var(--pr-surface)', `${r.selector}: ${mode} gives the surface`);
@@ -992,15 +1058,39 @@ check('the material variants resolve to their recipes in every mode', () => {
   assert.match(reset, /@media\(forced-colors:active\)\{:is\(\.pr-resin,\.pr-glass\)\.divider\{background:CanvasText!important\}\}/, 'the divider has no forced-colours rule beside the base one');
 });
 
+/* Task 3: Frost's and Resin's glass (fill + backdrop-filter) sits on ::before beside content,
+   not on the panel element itself, in the base recipes and every variant. */
+check('Frost and Resin panels paint glass on ::before, not on the panel element', () => {
+  const recipes = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '../packages/npm/tokens/surface-recipes.json'), 'utf8')).surfaces;
+  const base = (id) => recipes.find((x) => x.id === id);
+  const of = (id, sel) => base(id).also[sel];
+  const targets = [
+    base('frost'),
+    ...['.pr-frost.bar', '.pr-frost.pane', '.pr-frost.flat', '.pr-frost.docked', '.pr-frost.sheet', '.pr-frost.reading'].map((s) => of('frost', s)),
+    base('resin'),
+    base('resin-panel'),
+    ...['.pr-resin.transport', '.pr-resin.flat', '.pr-resin.divider'].map((s) => of('resin', s)),
+    base('dock'),
+    base('table'),
+  ];
+  for (const r of targets) {
+    assert.equal(r.extras['backdrop-filter'], undefined, `${r.selector}: panel element still carries backdrop-filter`);
+    assert.ok(r.layers['::before'] && /blur\(/.test(r.layers['::before']['backdrop-filter'] || ''), `${r.selector}: ::before carries no backdrop-filter`);
+  }
+  assert.ok(!/:is\(\.pr-resin,\.pr-glass,\.pr-resin-haze\)\s*:is\(button,a\.pr-button,\.pr-button,\.pr-control\)/.test(stylesheetCode), 'P-35 A: controls on Resin must keep their glass');
+  assert.match(stylesheetCode, /:is\(\.pr-resin,\.pr-glass,\.pr-resin-haze,\.pr-dock,\.pr-table-scroll\)\s*:is\(\.pr-resin,\.pr-glass,\.pr-dock,\.pr-table-scroll\)::before/, 'nested Resin plane must strip its backdrop-filter');
+});
+
 
 /* The library registry names every platform the parity record does, once, and
    a built library names its package. */
 check('the library registry covers the parity platforms', () => {
-  const { libraries } = require('../core/tokens/libraries.json');
+  const { libraries } = require('../packages/npm/tokens/libraries.json');
   const { platforms } = require('../libraries/parity.json');
   assert.deepEqual(libraries.map((l) => l.platform), platforms, 'libraries.json platforms differ from parity.json');
   for (const l of libraries) {
-    assert.ok(['built', 'planned'].includes(l.status), `${l.platform}: status "${l.status}"`);
+    assert.ok(['built', 'in-development', 'planned'].includes(l.status), `${l.platform}: status "${l.status}"`);
+    if (l.status === 'in-development') assert.ok(l.name && l.repository, `${l.platform}: a library in development names itself and its repository`);
     if (l.status === 'built') assert.ok(l.package && l.registry && l.repository, `${l.platform}: a built library names its package, registry and repository`);
   }
 });
@@ -1030,7 +1120,9 @@ check('a dock is concentric with its pills, so a vertical one is not a capsule',
   const radii = blocks.map((body) => /border-radius\s*:\s*([^;]+)/.exec(body)?.[1]?.trim()).filter(Boolean);
   assert.ok(radii.length > 0, 'the dock declares a radius');
   for (const radius of radii) assert.doesNotMatch(radius, /999px/, `dock radius ${radius} is a capsule`);
-  assert.ok(radii.includes('calc(26px + 9px + 1px)'), 'the dock radius follows its pills, padding and border');
+  /* Stage 5 (S-6, P-47 A): the padding is the nest floor at least, and the radius follows it. */
+  assert.ok(radii.includes('calc(26px + max(9px,var(--pr-floor-nest,16px)) + 1px)'), 'the dock radius follows its pills, padding and border');
+  assert.ok(blocks.some((body) => /padding\s*:\s*max\(9px,var\(--pr-floor-nest,16px\)\)/.test(body)), 'and its padding is the same');
 });
 
 check('every focus ring waits for keyboard modality, and the modality is read from the right keys', () => {
@@ -1046,7 +1138,7 @@ check('every focus ring waits for keyboard modality, and the modality is read fr
       assert.ok(part.trim().startsWith(GATE), `a focus ring drawn whatever the modality: ${part.trim().slice(0, 120)}`);
     }
   }
-  const modality = require('../core/assets/core/modality.js');
+  const modality = require('../packages/npm/assets/core/modality.js');
   const key = (k, extra = {}) => modality.modalityForKey({ key: k, metaKey: false, ctrlKey: false, altKey: false, target: null, ...extra });
   const field = { nodeType: 1, tagName: 'INPUT', isContentEditable: false, getAttribute: () => 'text' };
   assert.equal(key('Tab'), 'keyboard', 'Tab moves focus');
@@ -1103,7 +1195,8 @@ check('a navigation entry is selected by label weight and never by a mark', () =
   assert.match(current, /font-weight:\s*800/);
   assert.ok(!/content:/.test(current), 'the current entry draws something');
   const rest = block(':is(button, a, [role=link], .pr-nav-item).pr-nav-item');
-  assert.match(rest, /font-weight:\s*650/);
+  /* 600 at rest, as the baseline draws the nav link (05 Navigation; R-64 over D-22's 650) */
+  assert.match(rest, /font-weight:\s*600/);
   assert.match(rest, /background:\s*transparent/, 'an entry is furniture, not a Resin capsule');
   assert.match(rest, /backdrop-filter:\s*none/);
 });
@@ -1111,8 +1204,9 @@ check('a navigation entry is selected by label weight and never by a mark', () =
 /* D-22: current location is a dot and selection is weight; they are two
    indicators. The dot is keyed on aria-current alone, because a selected or
    pressed entry is selection and must not gain it. It is flat (no shadow, no
-   blur, no material), and it sits inside the entry's own inline-start padding
-   so the label never moves. */
+   blur, no material), and it sits inside the entry's own padding so the label
+   never moves: at the inline end, 16px in, as the baseline draws it (05
+   Navigation; R-64 over D-22's inline start). */
 check('a navigation entry marks its current location with a flat dot inside its padding', () => {
   const selector = '.pr-nav-item:is([aria-current]:not([aria-current=false]))::before';
   const dot = block(selector);
@@ -1120,11 +1214,12 @@ check('a navigation entry marks its current location with a flat dot inside its 
   assert.match(dot, /position:\s*absolute/, 'a dot in the flow would move the label');
   assert.match(dot, /background:\s*var\(--pr-primary\)/);
   assert.ok(!/box-shadow|backdrop-filter|filter:/.test(dot), 'the dot carries material or elevation');
-  const start = Number(/inset-inline-start:\s*(\d+)px/.exec(dot)?.[1]);
+  const start = Number(/inset-inline-end:\s*(\d+)px/.exec(dot)?.[1]);
   const size = Number(/width:\s*(\d+)px/.exec(dot)?.[1]);
   const rest = block(':is(button, a, [role=link], .pr-nav-item).pr-nav-item');
-  const padding = Number(/padding:\s*\d+px\s+(\d+)px/.exec(rest)?.[1]);
-  assert.ok(start + size < padding, `the dot ends at ${start + size}px and the label starts at ${padding}px`);
+  /* The inline padding is a floor clamp since Stage 5 (S-1): its least value is the first. */
+  const padding = Number(/padding:\s*\d+px\s+(?:max\(\s*)?(\d+)px/.exec(rest)?.[1]);
+  assert.ok(start + size < padding, `the dot ends ${start + size}px from the end and the label ends ${padding}px from it`);
   for (const selection of ['[aria-selected', '[aria-pressed']) {
     assert.ok(!selector.includes(selection), `the dot is keyed on ${selection}, which is selection`);
   }
@@ -1134,12 +1229,12 @@ check('a navigation entry marks its current location with a flat dot inside its 
    part: the token in the theme, the literal only as the fallback. */
 check('the switch and the choice box read their published tokens', () => {
   const theme = require('node:fs').readFileSync(
-    require('node:path').join(__dirname, '../core/assets/prismata-theme.css'), 'utf8');
+    require('node:path').join(__dirname, '../packages/npm/assets/prismata-theme.css'), 'utf8');
   for (const name of ['--pr-switch-track-width', '--pr-switch-track-height', '--pr-choice-box-size', '--pr-choice-box-radius', '--pr-action-disabled-opacity']) {
     assert.ok(theme.includes(name + ':'), `${name} is not exported by the theme`);
     assert.ok(stylesheetCode.includes(`var(${name}`), `${name} is exported and nothing reads it`);
   }
-  const tokens = require('../core/tokens/prismata.tokens.json').component;
+  const tokens = require('../packages/npm/tokens/prismata.tokens.json').component;
   assert.match(theme, new RegExp(`--pr-switch-track-width:\\s*${tokens.switch.trackWidth.$value}`));
   assert.match(theme, new RegExp(`--pr-choice-box-size:\\s*${tokens.choice.boxSize.$value}`));
 });
@@ -1151,7 +1246,7 @@ check('the switch and the choice box read their published tokens', () => {
 check('the rulings of 29 September 2026 hold in the stylesheet', () => {
   const fs = require('node:fs');
   const path = require('node:path');
-  const motionCss = fs.readFileSync(path.join(__dirname, '../core/assets/motion.css'), 'utf8');
+  const motionCss = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/motion.css'), 'utf8');
   /* D-21: the reset hover that never rendered stays deleted. */
   assert.ok(!/\.pr-button:hover\s*\{[^}]*brightness/.test(stylesheetCode),
     'the reset layer brightens a hovered .pr-button again, which prismata.component erases (D-21)');
@@ -1275,8 +1370,8 @@ check('forced colours reset every control surface\'s backdrop-filter, importantl
    itself; this keeps the names from drifting apart. */
 check('the selection pill: stylesheet, runtime and recipe agree', () => {
   const fs = require('node:fs'), path = require('node:path');
-  const motion = fs.readFileSync(path.join(__dirname, '../core/assets/motion.js'), 'utf8');
-  const recipes = JSON.parse(fs.readFileSync(path.join(__dirname, '../core/tokens/motion-recipes.json'), 'utf8')).recipes;
+  const motion = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/motion.js'), 'utf8');
+  const recipes = JSON.parse(fs.readFileSync(path.join(__dirname, '../packages/npm/tokens/motion-recipes.json'), 'utf8')).recipes;
   for (const name of ['x', 'y', 'width', 'height', 'radius']) {
     assert.ok(stylesheetCode.includes(`var(--pr-pill-${name}`), `prismata.css does not read --pr-pill-${name}`);
   }
@@ -1293,7 +1388,7 @@ check('the selection pill: stylesheet, runtime and recipe agree', () => {
 
 const fs = require('node:fs');
 const path = require('node:path');
-const fidelity = require('../core/assets/core/fidelity.js');
+const fidelity = require('../packages/npm/assets/core/fidelity.js');
 
 check('fidelity: baseline is the default and the approved look', () => {
   assert.equal(fidelity.resolveFidelity().tier, 'baseline');
@@ -1340,7 +1435,7 @@ check('fidelity: accessibility settings resolve every request to baseline', () =
 });
 
 check('fidelity: the stylesheet keeps every tier inside the layer it overrides', () => {
-  const sheet = fs.readFileSync(path.join(__dirname, '../core/assets/prismata-fidelity.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const sheet = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata-fidelity.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   /* No rule outside a layer: an unlayered tier rule would outrank every
      accessibility rule in prismata.css whatever its specificity. */
   let depth = 0; let i = 0; const top = [];
@@ -1358,26 +1453,207 @@ check('fidelity: the stylesheet keeps every tier inside the layer it overrides',
     assert.equal(sheet.slice(m.index - 7, m.index), ':where(', `an unscoped tier selector near ${sheet.slice(m.index, m.index + 60)}`);
   }
   /* Lite removes the live blur from every surface prismata.css blurs. */
-  for (const surface of ['.pr-frost', '.pr-resin', '.pr-dock', '.pr-table-scroll', '.pr-mirage', 'button', '.pr-choice', '.pr-group']) {
+  for (const surface of ['.pr-frost', '.pr-resin', '.pr-dock', '.pr-table-scroll', '.pr-frost-haze', '.pr-dialog', '.pr-mirage', 'button', '.pr-choice', '.pr-group']) {
     assert.ok(sheet.includes(surface), `prismata-fidelity.css does not handle ${surface}`);
   }
 });
 
-check('fidelity: the Liquid Glass lens is edge lensing, clear at the centre', () => {
-  /* lensMap needs a canvas, so the profile is checked through the same
-     arithmetic: (1 - t)^2 across the band, zero beyond it. */
-  const weight = (inside, band) => { const t = Math.min(1, Math.max(0, inside / band)); return (1 - t) * (1 - t); };
-  assert.equal(weight(0, 16), 1);
-  assert.equal(weight(16, 16), 0);
-  assert.ok(weight(4, 16) > weight(8, 16) && weight(8, 16) > weight(12, 16));
-  const source = fs.readFileSync(path.join(__dirname, '../core/assets/core/fidelity.js'), 'utf8');
-  assert.ok(source.includes('(1 - t) * (1 - t)'), 'lensMap no longer uses the (1 - t)^2 rim profile');
-  assert.ok(/color-interpolation-filters', 'sRGB'/.test(source), 'the lens filter must interpolate in sRGB or the map is re-encoded');
+check('fidelity: BEND direction, falloff and sRGB filter interpolation', () => {
+  assert.ok(Array.isArray(fidelity.BEND.resin) && fidelity.BEND.resin.length === 7);
+  assert.ok(Array.isArray(fidelity.BEND.frost) && fidelity.BEND.frost.length === 7);
+  const edge = fidelity.bendAt(150, 1, { width: 300, height: 300, radius: 26, material: 'resin' });
+  assert.ok(edge.dy > 10 && Math.abs(edge.dx) < 1e-6);
+  assert.deepEqual(fidelity.bendAt(150, 150, { width: 300, height: 300, radius: 26, material: 'resin' }), { dx: 0, dy: 0 });
+  const source = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/core/fidelity.js'), 'utf8');
+  assert.ok(/color-interpolation-filters', 'sRGB'/.test(source), 'the bend filter must interpolate in sRGB or the map is re-encoded');
+});
+
+check('fidelity: bend SVG filter stages, accessibility guards, and full-without-extras parity', () => {
+  const source = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/core/fidelity.js'), 'utf8');
+  assert.ok(!/LENS|lensMap|lensSupported|data-pr-lens|--pr-lens/.test(source), 'old lens symbols must be removed');
+  assert.ok(/`blur\(\$\{blur\}px\) url\(#\$\{id\}\)`/.test(source) && /setProperty\('--pr-bend'/.test(source), '--pr-bend must place blur() before url()');
+
+  const sheet = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
+  const bendIdx = sheet.indexOf('[data-pr-bend][data-pr-bend]');
+  const ovBendIdx = sheet.indexOf('.pr-dialog[data-pr-overlay-bend][data-pr-overlay-bend]::backdrop');
+  const opaqueIdx = sheet.indexOf('[data-effects=opaque] [data-pr-bend][data-pr-bend]');
+  const rtIdx = sheet.indexOf('@media (prefers-reduced-transparency:reduce)', bendIdx);
+  const fcIdx = sheet.indexOf('@media (forced-colors:active)', bendIdx);
+  assert.ok(!sheet.includes('[data-pr-bend][data-pr-bend]:is('), '[data-pr-bend] rules must use :where() so live a11y/lite overrides win on specificity');
+  assert.ok(sheet.includes(':where(.pr-overlay,.pr-mirage)[data-pr-bend][data-pr-bend]::before'), 'overlay [data-pr-bend] rule must wrap overlay selector in :where()');
+  assert.ok(bendIdx > 0 && ovBendIdx > bendIdx && opaqueIdx > ovBendIdx && rtIdx > opaqueIdx && fcIdx > rtIdx, 'a11y overrides must follow [data-pr-bend] and overlay bend rules');
+  assert.ok(/setProperty\('--pr-overlay-bend',\s*val\)/.test(source) || /setProperty\('--pr-overlay-bend'/.test(source), 'dialog backdrop bend must set --pr-overlay-bend');
+
+  /* Minimal DOM harness to inspect the generated SVG <filter> and verify
+     accessibility settings + lite + baseline vs full-without-extras parity. */
+  const makeEl = (tag = 'div', attrs = {}, box = { left: 10, top: 10, right: 170, bottom: 54, width: 160, height: 44 }, classes = [], beforeFilter = null) => {
+    const children = [];
+    const attrMap = new Map(Object.entries(attrs));
+    const styleMap = new Map();
+    const el = {
+      tagName: tag.toUpperCase(),
+      nodeType: 1,
+      isConnected: true,
+      attributes: attrMap,
+      style: {
+        cssText: '',
+        setProperty: (k, v) => styleMap.set(k, String(v)),
+        getPropertyValue: (k) => styleMap.get(k) || '',
+        removeProperty: (k) => styleMap.delete(k),
+      },
+      children,
+      parentElement: null,
+      setAttribute: (k, v) => attrMap.set(k, String(v)),
+      getAttribute: (k) => (attrMap.has(k) ? attrMap.get(k) : null),
+      hasAttribute: (k) => attrMap.has(k),
+      removeAttribute: (k) => attrMap.delete(k),
+      appendChild: (c) => { c.parentElement = el; children.push(c); return c; },
+      matches: (sel) => classes.some((c) => sel.includes(c)) || (tag === 'button' && sel.includes('button')),
+      closest: (sel) => {
+        let cur = el;
+        const m = /^\[([^=\]]+)(?:=([^\]]+))?\]$/.exec(sel);
+        while (cur) {
+          if (m) {
+            const v = cur.getAttribute(m[1]);
+            if (v !== null && (!m[2] || v === m[2])) return cur;
+          }
+          cur = cur.parentElement;
+        }
+        return null;
+      },
+      querySelectorAll: (sel) => {
+        const out = [];
+        const walk = (node) => {
+          for (const c of node.children) {
+            if (c.nodeType === 1 && c.matches(sel)) out.push(c);
+            walk(c);
+          }
+        };
+        walk(el);
+        return out;
+      },
+      getBoundingClientRect: () => box,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      _classes: classes,
+      _beforeFilter: beforeFilter,
+    };
+    return el;
+  };
+
+  const createdFilters = [];
+  const docEl = makeEl('html', { 'data-prismata-mode': 'light' });
+  const body = makeEl('body');
+  docEl.appendChild(body);
+  const btn = makeEl('button', {}, { left: 20, top: 20, right: 150, bottom: 64, width: 130, height: 44 }, ['.pr-button', 'button']);
+  const panel = makeEl('div', {}, { left: 20, top: 100, right: 320, bottom: 240, width: 300, height: 140 }, ['.pr-frost'], 'blur(40px)');
+  panel.appendChild(btn);
+  body.appendChild(panel);
+
+  const vm = require('node:vm');
+  const runHarness = (modeAttrs, mediaFlags, enhanceOpts) => {
+    createdFilters.length = 0;
+    btn.removeAttribute('data-pr-bend'); btn.removeAttribute('data-pr-light'); btn.style.removeProperty('--pr-bend');
+    panel.removeAttribute('data-pr-bend'); panel.removeAttribute('data-pr-light'); panel.style.removeProperty('--pr-bend');
+    for (const k of ['data-prismata-fidelity', 'data-effects']) docEl.removeAttribute(k);
+    for (const [k, v] of Object.entries(modeAttrs)) docEl.setAttribute(k, v);
+
+    const ctx = {
+      document: {
+        documentElement: docEl,
+        body,
+        createElement: () => ({
+          width: 0, height: 0,
+          getContext: () => ({ createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }), putImageData: () => {} }),
+          toDataURL: () => 'data:image/png;base64,AA==',
+        }),
+        createElementNS: (_ns, tag) => {
+          const el = makeEl(tag);
+          if (tag === 'filter') createdFilters.push(el);
+          return el;
+        },
+        addEventListener: () => {},
+        removeEventListener: () => {},
+      },
+      window: {
+        CSS: { supports: () => true },
+        innerWidth: 1440,
+        innerHeight: 900,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        matchMedia: (q) => ({
+          matches: (mediaFlags.rt && q.includes('prefers-reduced-transparency'))
+            || (mediaFlags.fc && q.includes('forced-colors')),
+        }),
+      },
+      navigator: { userAgentData: { brands: [{ brand: 'Chromium' }] } },
+      CSS: { supports: () => true },
+      ResizeObserver: class { observe() {} unobserve() {} disconnect() {} },
+      MutationObserver: class { observe() {} disconnect() {} },
+      IntersectionObserver: class { constructor(cb) { this.cb = cb; } observe() {} unobserve() {} disconnect() {} },
+      getComputedStyle: (el, pseudo) => ({
+        content: pseudo === '::before' ? '""' : 'normal',
+        display: 'block',
+        backdropFilter: pseudo === '::before' ? (el._beforeFilter || 'none') : (el.tagName === 'BUTTON' ? 'blur(6px)' : 'none'),
+        borderTopLeftRadius: '22px',
+        getPropertyValue: (p) => (p === '--pr-frost-blur' ? '40px' : p === '--pr-resin-blur' ? '6px' : p === '--pr-frost-saturation' ? '125%' : p === '--pr-resin-saturation' ? '165%' : p === '--pr-glass-brightness' ? '1.06' : ''),
+      }),
+      requestAnimationFrame: () => 1,
+      cancelAnimationFrame: () => {},
+      Element: function () {},
+      Map, Set, Array, Object, Number, String, Math, Uint8ClampedArray, Uint32Array, Uint8Array, Float32Array, Int32Array,
+    };
+    ctx.globalThis = ctx;
+    vm.runInNewContext(source, ctx);
+    const stop = ctx.PrismataCore.fidelity.enhance(docEl, enhanceOpts);
+    return {
+      stop,
+      btnBend: btn.getAttribute('data-pr-bend'),
+      panelBend: panel.getAttribute('data-pr-bend'),
+      btnProp: btn.style.getPropertyValue('--pr-bend'),
+      panelProp: panel.style.getPropertyValue('--pr-bend'),
+      btnLight: btn.getAttribute('data-pr-light'),
+      filters: createdFilters.map((f) => ({
+        id: f.getAttribute('id'),
+        stages: f.children.map((c) => ({ tag: c.tagName, in: c.getAttribute('in'), in2: c.getAttribute('in2'), values: c.getAttribute('values'), scale: c.getAttribute('scale'), result: c.getAttribute('result') })),
+      })),
+    };
+  };
+
+  /* 1. baseline filter stages and order */
+  const base = runHarness({}, {});
+  assert.equal(base.btnBend, '');
+  assert.equal(base.panelBend, '');
+  assert.equal(base.btnLight, null);
+  assert.match(base.btnProp, /^blur\(6px\) url\(#pr-bend-resin-/);
+  assert.match(base.panelProp, /^blur\(40px\) url\(#pr-bend-frost-/);
+  const s = base.filters[0].stages;
+  assert.deepEqual(s.map((x) => x.tag.toLowerCase()), ['feimage', 'fecolormatrix', 'fedisplacementmap', 'fecolormatrix']);
+  assert.equal(s[1].in, 'SourceGraphic');
+  assert.equal(s[1].values, '1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1');
+  assert.equal(s[2].in, 'opaque');
+  assert.equal(s[2].in2, 'map');
+  assert.ok(s[3].values.includes('0.0300')); /* (1.06 - 1) / 2 */
+
+  /* 2. accessibility settings prevent data-pr-bend */
+  const opaque = runHarness({ 'data-effects': 'opaque' }, {});
+  assert.equal(opaque.btnBend, null); assert.equal(opaque.panelBend, null);
+  const rt = runHarness({}, { rt: true });
+  assert.equal(rt.btnBend, null); assert.equal(rt.panelBend, null);
+  const fc = runHarness({}, { fc: true });
+  assert.equal(fc.btnBend, null); assert.equal(fc.panelBend, null);
+
+  /* 3. full without extras equals baseline */
+  const fullPlain = runHarness({ 'data-prismata-fidelity': 'full' }, {}, { dispersion: false, specular: false });
+  assert.deepEqual(fullPlain.filters, base.filters);
+  assert.equal(fullPlain.btnProp, base.btnProp);
+  assert.equal(fullPlain.panelProp, base.panelProp);
+  assert.equal(fullPlain.btnLight, null);
 });
 
 check('the shader manifest declares every uniform the shaders read', () => {
-  const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../core/assets/shaders/manifest.json'), 'utf8'));
-  const dir = path.join(__dirname, '../core/assets/shaders');
+  const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../packages/npm/assets/shaders/manifest.json'), 'utf8'));
+  const dir = path.join(__dirname, '../packages/npm/assets/shaders');
   for (const file of fs.readdirSync(dir).filter((f) => /\.(frag|glsl)$/.test(f))) {
     for (const m of fs.readFileSync(path.join(dir, file), 'utf8').matchAll(/^\s*uniform\s+\w+\s+(u_\w+)/gm)) {
       assert.ok(manifest.uniforms[m[1]], `${file} reads ${m[1]}, which the manifest's uniform contract does not declare`);
@@ -1387,9 +1663,9 @@ check('the shader manifest declares every uniform the shaders read', () => {
 
 /* ---------------------------------------------------- generated palettes */
 
-const paletteGen = require('../core/assets/core/palette.js');
-const resolver = require('../core/assets/prismata.js');
-const flat = require('../core/tokens/prismata.json');
+const paletteGen = require('../packages/npm/assets/core/palette.js');
+const resolver = require('../packages/npm/assets/prismata.js');
+const flat = require('../packages/npm/tokens/prismata.json');
 
 check('palettes: any brand colour yields a palette that clears every floor', () => {
   /* A seeded walk, so a failure reproduces. */
@@ -1407,37 +1683,24 @@ check('palettes: any brand colour yields a palette that clears every floor', () 
   }
 });
 
-check('palettes: the floors agree with the six authored palettes', () => {
+check('palettes: the floors agree with the eight authored palettes', () => {
   for (const [name, p] of Object.entries(flat.palettes)) {
     const failed = paletteGen.checkPalette(p).filter((c) => !c.pass);
     assert.equal(failed.length, 0, `${name}: ${failed.map((c) => `${c.mode} ${c.role} ${c.ratio}`).join(', ')}`);
   }
 });
 
-/* Ruling 3 of 28 November 2026: every authored palette carries a secondary
-   action pair, derived from its companion against its own grounds. The pair
-   must be in sync with the derivation, clear its floors (checked above), reach
-   the resolver, and read as a different colour from the primary: a secondary
-   that collapses onto the primary is a second primary under another name. */
-check('palettes: every authored palette carries a distinct, derived secondary pair', () => {
-  const { execFileSync } = require('node:child_process');
-  execFileSync(process.execPath, [require('node:path').join(__dirname, '../tools/derive-secondary.cjs'), '--check'], { stdio: 'pipe' });
-  const lab = (hex) => {
-    const [L, C, H] = paletteGen.rgbToOklch(hex);
-    return [L, C * Math.cos(H * Math.PI / 180), C * Math.sin(H * Math.PI / 180)];
-  };
-  const distance = (a, b) => Math.hypot(...lab(a).map((v, i) => v - lab(b)[i]));
+/* Every authored palette carries a second action pair. Its colours are the Sketch
+   baseline's (R-33), and `tools/check-record.mjs` holds core to them. The older limits on it,
+   never more saturated than the primary and 0.08 away from it, are not the baseline's
+   (R-59). The cap still holds for a palette generated from a brand colour, above. */
+check('palettes: every authored palette carries a second action pair that reaches the resolver', () => {
   for (const [name, p] of Object.entries(flat.palettes)) {
     for (const mode of ['light', 'dark']) {
       const m = p.modes[mode];
       for (const role of ['secondary', 'onSecondary', 'secondarySoft', 'onSecondarySoft']) {
         assert.match(m[role] || '', /^#[0-9a-f]{6}$/i, `${name} ${mode} lacks ${role}`);
       }
-      /* Ranked below the primary: never more saturated (hex rounding allowed). */
-      assert.ok(paletteGen.rgbToOklch(m.secondary)[1] <= paletteGen.rgbToOklch(m.primary)[1] + 0.003,
-        `${name} ${mode}: secondary ${m.secondary} is more saturated than primary ${m.primary}`);
-      assert.ok(distance(m.secondary, m.primary) >= 0.08,
-        `${name} ${mode}: secondary ${m.secondary} is within ${distance(m.secondary, m.primary).toFixed(3)} of primary ${m.primary}`);
       const t = resolver.resolve({ palette: name }, mode);
       assert.equal(t['--pr-secondary'], m.secondary);
       assert.equal(t['--pr-on-secondary-soft'], m.onSecondarySoft);
@@ -1455,8 +1718,8 @@ check('palettes: every authored palette carries a distinct, derived secondary pa
    changes Plastic, lite takes the live blur off Frost, and the lens a native
    port builds is the one the web runtime builds. */
 check('recipes: atmosphere styles and fidelity tiers are published as variants', () => {
-  const recipes = require('../core/tokens/surface-recipes.json');
-  const fidelity = require('../core/assets/core/fidelity.js');
+  const recipes = require('../packages/npm/tokens/surface-recipes.json');
+  const fidelity = require('../packages/npm/assets/core/fidelity.js');
   const byId = Object.fromEntries(recipes.surfaces.map((s) => [s.id, s]));
   for (const style of ['horizon', 'spotlight', 'mesh', 'still']) {
     const v = byId.plastic.variants.atmosphere[style];
@@ -1471,7 +1734,7 @@ check('recipes: atmosphere styles and fidelity tiers are published as variants',
       if (rt) assert.equal(rt.declarations.background, 'var(--pr-surface)', `${s.id} ${tier} under reduced transparency`);
     }
   }
-  assert.deepEqual(recipes.fidelity.full.lens, JSON.parse(JSON.stringify(fidelity.LENS)));
+  assert.deepEqual(recipes.fidelity.baseline.bend, JSON.parse(JSON.stringify(fidelity.BEND)));
 });
 
 check('palettes: a grey brand gets neutral grounds, and the brand colour is kept as decoration', () => {
@@ -1497,7 +1760,7 @@ check('palettes: the resolver and preferences accept a generated palette in plac
 });
 
 check('atmosphere styles: every style is a Plastic recipe in the stylesheet, and still is flat', () => {
-  const css = fs.readFileSync(path.join(__dirname, '../core/assets/prismata.css'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
   for (const style of preferences.ATMOSPHERE_STYLES.filter((s) => s !== 'aurora')) {
     assert.ok(css.includes(`[data-prismata-atmosphere=${style}]) :is(.pr-plastic,.pr-foundation)`), `no Plastic rule for ${style}`);
   }
@@ -1511,10 +1774,10 @@ check('atmosphere styles: every style is a Plastic recipe in the stylesheet, and
  * banner said so. Nothing compared it with the package, so nothing noticed.
  */
 check('the library states the version of the package it ships in', () => {
-  const released = require('../core/package.json').version;
-  const source = require('../core/tokens/prismata.tokens.json');
-  const flat = require('../core/tokens/prismata.json');
-  const prismata = require('../core/assets/prismata.js');
+  const released = require('../packages/npm/package.json').version;
+  const source = require('../packages/npm/tokens/prismata.tokens.json');
+  const flat = require('../packages/npm/tokens/prismata.json');
+  const prismata = require('../packages/npm/assets/prismata.js');
   assert.equal(source.$meta.version, released, 'the token source states another version; run the token build');
   assert.equal(flat.version, released, 'the generated tokens state another version; run the token build');
   assert.equal(prismata.version, released, 'Prismata.version is not the package version');
@@ -1526,7 +1789,7 @@ check('the library states the version of the package it ships in', () => {
    included. `exportCSS` looked its name up among the authored palettes and
    threw. */
 check('a generated palette can be exported', () => {
-  const prismata = require('../core/assets/prismata.js');
+  const prismata = require('../packages/npm/assets/prismata.js');
   const palette = paletteGen.generatePalette({ seed: '#0B7A53', name: 'Fern' });
   const css = prismata.exportCSS({ palette });
   assert.ok(css.includes('· Fern\n'), 'the export does not name the generated palette');
@@ -1538,12 +1801,148 @@ check('a generated palette can be exported', () => {
    every other library-relative link in the specification, and the sprite from
    beside the manifest's folder, wherever the package was put. */
 check('the icon gallery addresses its files relative to the package', () => {
-  const page = fs.readFileSync(path.join(__dirname, '../core/docs/icons.md'), 'utf8');
+  const page = fs.readFileSync(path.join(__dirname, '../packages/npm/docs/icons.md'), 'utf8');
   const manifest = /data-manifest="([^"]+)"/.exec(page);
   assert.ok(manifest, 'icons.md has no gallery manifest');
-  assert.ok(fs.existsSync(path.join(__dirname, '../core/docs', manifest[1])), `icons.md addresses ${manifest[1]}, which is not in the package`);
-  const script = fs.readFileSync(path.join(__dirname, '../core/assets/icons.js'), 'utf8');
+  assert.ok(fs.existsSync(path.join(__dirname, '../packages/npm/docs', manifest[1])), `icons.md addresses ${manifest[1]}, which is not in the package`);
+  const script = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/icons.js'), 'utf8');
   assert.ok(!/['"`]\.\.\/assets\/icons\.svg/.test(script), 'icons.js addresses the sprite relative to the page');
+});
+
+/* IC-1 (Meridian, 19 December 2026): the sprite draws Prismata's own icons from the baseline's
+   record, baseline/record/icons.json, each path 2px at every size; each is one original in the
+   manifest, no sourced file of the same name competes, and the Lucide files that draw the same
+   thing under another name have left the set (IC-1.4). Lucide is drawn 24/22 about its centre,
+   2px at every size (IC-1.5). */
+check('the sprite draws the record\'s icons, 2px at every size, and Lucide follows', () => {
+  const sprite = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/icons.svg'), 'utf8');
+  const set = require('../baseline/record/icons.json');
+  const manifest = require('../packages/npm/assets/icons/manifest.json');
+  const drawn = (sym) => sym.replace(/ stroke-width="2" vector-effect="non-scaling-stroke"/g, '');
+  for (const i of set.icons) for (const [id, d] of [[i.id, i.d], ...(i.s ? [[i.id + '-16', i.s]] : [])]) {
+    const sym = new RegExp(`<symbol id="${id}"[^>]*>(.*?)</symbol>`).exec(sprite);
+    assert.ok(sym, `the sprite has no ${id}`);
+    assert.equal(drawn(sym[1]), d, `${id} is not the record's drawing`);
+    for (const el of sym[1].match(/<(path|circle|rect)\b[^>]*>/g)) if (!/stroke="none"/.test(el)) assert.ok(/stroke-width="2"/.test(el) && /vector-effect="non-scaling-stroke"/.test(el), `${id}'s stroke scales with the icon`);
+    assert.deepEqual(manifest.icons.filter((e) => e.id === id).map((e) => e.source), ['prismata'], `${id} is not one original in the manifest`);
+    assert.ok(!fs.existsSync(path.join(__dirname, '../packages/npm/assets/icons', `${id}.svg`)), `a sourced ${id} file still competes with the sprite`);
+  }
+  for (const id of ['x', 'circle-check', 'circle-help', 'circle-question-mark', 'alert-triangle', 'external-link', 'arrow-up-down', 'trending-up', 'rotate-ccw', 'ellipsis', 'wifi-off', 'volume-x', 'minimize', 'shopping-cart', 'shopping-bag', 'credit-card', 'pencil', 'sliders', 'bar-chart', 'user-round'])
+    assert.ok(!fs.existsSync(path.join(__dirname, '../packages/npm/assets/icons', `${id}.svg`)), `Lucide's ${id} draws what one of ours draws and is still in the set`);
+  for (const e of manifest.icons.filter((x) => x.source === 'lucide').slice(0, 50)) {
+    const f = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/icons', `${e.id}.svg`), 'utf8');
+    assert.ok(/viewBox="1 1 22 22"/.test(f), `Lucide's ${e.id} is not drawn 24/22 about its centre`);
+    assert.ok(!/<(path|circle|rect|line|polyline|polygon|ellipse)\b(?![^>]*vector-effect="non-scaling-stroke")[^>]*>/.test(f.replace(/<[^>]*stroke="none"[^>]*>/g, '')), `Lucide's ${e.id} has a stroke that scales`);
+  }
+  const css = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
+  assert.ok(/svg:has\(> use\[href\*="icons\.svg#"\]\) \{\s*overflow: visible;/.test(css), 'an icon svg clips a glyph that reaches past its box');
+  assert.ok(/overflow: visible;[\s\S]*?margin: calc\(\(var\(--pr-icon-scale, 1\.5\) - 1\) \/ 2 \* 20px\);/.test(css), 'an icon svg gives its glyph no room (R-66)');
+  // R-67 ("2A"): controls keep 44; a symbol well and a field holding the magnifier or calendar grow to their 1.5x glyph
+  const tokens = JSON.parse(fs.readFileSync(path.join(__dirname, '../packages/npm/tokens/prismata.json'), 'utf8'));
+  const icon = tokens.component.icon;
+  assert.ok(!('control' in icon), 'an icon-only control size survives R-67, which keeps controls at 44');
+  assert.ok(/inline-size:var\(--pr-symbol-well-size,36px\);/.test(css), 'the symbol well is not 36, as the boards draw it around its 1.5x glyph (R-67)');
+  assert.ok(/\.pr-field-shell:has\(use:is\(\[href\$="#search"\], \[href\$="#eye"\], \[href\$="#eye-off"\], \[href\$="#minus"\], \[href\$="#plus"\]\)\) :is\(input,select\) \{\s*min-height: var\(--pr-icon-field, 50px\);/.test(css), 'a field holding the magnifier, the eye or a stepper keeps a 44 well, where the boards draw 50 (R-67)');
+  assert.ok(/\.pr-field-shell:has\(use\[href\$="#calendar"\]\) :is\(input,select\) \{\s*min-height: max\(var\(--pr-icon-field, 50px\), 52px\);/.test(css), 'a field holding the calendar is not the 52 the boards draw (R-67)');
+});
+
+/* The baseline lays a Haze pad 8pt inside a button group's plane (04
+   button-group, Pad) and none in a strip of choices (04 segmented-control,
+   05 tabs), so core's group drops its pad when it holds tabs or radios. */
+check('a strip of choices is Resin alone, and a button group keeps its Haze pad', () => {
+  const css = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
+  assert.ok(/\.pr-group::before \{[^}]*background: var\(--pr-haze-fill\)/.test(css), 'the button group lost its pad');
+  const strip = /\.pr-group:is\(\[role=tablist\], \[role=radiogroup\], :has\(> :is\(\[role=tab\], \[role=radio\]\)\)\)::before \{\s*display: none;/;
+  assert.ok(strip.test(css), 'a tab strip or segmented control still draws the pad');
+});
+
+/* Task 14 (P-34 A): new code names say `overlay`, keeping `mirage*` working as
+   deprecated aliases with identical resolved recipes, tokens, presets, and
+   shader sources. */
+check('Task 14: overlay code names match deprecated mirage aliases', () => {
+  const prismata = require('../packages/npm/assets/prismata.js');
+  const presets = require('../packages/npm/assets/core/presets.js');
+  const recipesDoc = require('../packages/npm/tokens/surface-recipes.json');
+  const manifest = require('../packages/npm/assets/shaders/manifest.json');
+
+  // 1. Surface recipes: `overlay` (.pr-overlay) matches deprecated `mirage` (.pr-mirage)
+  const byId = Object.fromEntries(recipesDoc.surfaces.map((s) => [s.id, s]));
+  assert.ok(byId.overlay, 'surface-recipes.json is missing surface "overlay"');
+  assert.ok(byId.mirage, 'surface-recipes.json must retain deprecated alias "mirage"');
+  assert.equal(byId.overlay.selector, '.pr-overlay');
+  assert.equal(byId.mirage.selector, '.pr-mirage');
+  assert.deepEqual(byId.overlay.layers, byId.mirage.layers, 'overlay and mirage recipe layers differ');
+  assert.deepEqual(byId.overlay.fallbacks, byId.mirage.fallbacks, 'overlay and mirage fallbacks differ');
+
+  // 2. Token `--pr-overlay-dim` equals deprecated `--pr-mirage-fill`
+  for (const palette of ['prism', 'ember', 'harbor', 'graphite']) {
+    for (const mode of ['light', 'dark']) {
+      const resolved = prismata.resolve({ palette }, mode);
+      assert.ok(resolved['--pr-overlay-dim'], `${palette} ${mode}: missing --pr-overlay-dim`);
+      assert.equal(resolved['--pr-overlay-dim'], resolved['--pr-mirage-fill'], `${palette} ${mode}: --pr-overlay-dim !== --pr-mirage-fill`);
+    }
+  }
+
+  // 3. Motion presets: `overlay` / `overlay-out` match `mirage` / `mirage-out`
+  for (const name of ['overlay', 'overlay-out', 'mirage', 'mirage-out']) {
+    assert.ok(presets.PRESETS.includes(name), `presets.PRESETS missing "${name}"`);
+  }
+  assert.equal(presets.DURATION_ROLE.overlay, presets.DURATION_ROLE.mirage);
+  assert.equal(presets.DURATION_ROLE['overlay-out'], presets.DURATION_ROLE['mirage-out']);
+  assert.ok(presets.EXITING.has('overlay-out') && presets.EXITING.has('mirage-out'));
+  for (const from of ['left', 'right', 'top', 'bottom']) {
+    for (const softFlow of [false, true]) {
+      const opts = { travel: 24, depth: 50, from, softFlow };
+      assert.deepEqual(presets.presetKeyframes('overlay', opts), presets.presetKeyframes('mirage', opts), `overlay !== mirage (${from}, soft=${softFlow})`);
+      assert.deepEqual(presets.presetKeyframes('overlay-out', opts), presets.presetKeyframes('mirage-out', opts), `overlay-out !== mirage-out (${from}, soft=${softFlow})`);
+    }
+  }
+
+  // 4. CSS / fidelity / motion runtime include `.pr-overlay` alongside `.pr-mirage`
+  for (const rel of [
+    '../packages/npm/assets/prismata.css',
+    '../packages/npm/assets/prismata-fidelity.css',
+    '../packages/npm/assets/motion.css',
+    '../packages/npm/assets/core/fidelity.js',
+  ]) {
+    const src = fs.readFileSync(path.join(__dirname, rel), 'utf8');
+    assert.ok(src.includes('.pr-overlay'), `${rel} does not include .pr-overlay`);
+    assert.ok(src.includes('.pr-mirage'), `${rel} must retain .pr-mirage`);
+  }
+  const motionSrc = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/motion.js'), 'utf8');
+  assert.ok(/overlay\s*:/.test(motionSrc) && /'overlay-out'\s*:/.test(motionSrc), 'motion.js missing overlay/overlay-out durationNames');
+
+  // 5. Shaders: `overlay-flow` and deprecated `mirage-flow`
+  const overlayShader = manifest.shaders.find((s) => s.id === 'overlay-flow');
+  const mirageShader = manifest.shaders.find((s) => s.id === 'mirage-flow');
+  assert.ok(overlayShader, 'shaders/manifest.json missing overlay-flow');
+  assert.ok(mirageShader && mirageShader.deprecated === true, 'shaders/manifest.json must keep mirage-flow marked deprecated');
+  const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').trim();
+  const overlayFrag = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/shaders', overlayShader.file), 'utf8');
+  const mirageFrag = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/shaders', mirageShader.file), 'utf8');
+  assert.equal(stripComments(overlayFrag), stripComments(mirageFrag), 'overlay-flow.frag and mirage-flow.frag bodies differ');
+
+  // 6. Type definitions document new names and deprecate old ones
+  const presetsDts = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/core/presets.d.ts'), 'utf8');
+  assert.ok(presetsDts.includes("'overlay'") && presetsDts.includes("'overlay-out'"), 'presets.d.ts missing overlay preset types');
+  assert.ok(/@deprecated[\s\S]*mirage/.test(presetsDts), 'presets.d.ts must mark mirage* @deprecated');
+  const prismataDts = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.d.ts'), 'utf8');
+  assert.ok(prismataDts.includes('--pr-overlay-dim'), 'prismata.d.ts missing --pr-overlay-dim');
+  assert.ok(/@deprecated[\s\S]*--pr-mirage-fill/.test(prismataDts), 'prismata.d.ts must mark --pr-mirage-fill @deprecated');
+});
+
+/* Task 4: the portable state artifact is an export, and the family lookup is part of the headless core. */
+check('the state families and their lookup are exported by core/state, and ./states ships the artifact', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'packages/npm/package.json'), 'utf8'));
+  assert.equal(pkg.exports['./states'], './tokens/states.json');
+  assert.equal(state.STATE_FAMILIES.length, 10);
+  assert.equal(typeof state.stateFamilyFor, 'function');
+  const dts = fs.readFileSync(path.join(__dirname, '..', 'packages/npm/assets/core/state.d.ts'), 'utf8');
+  for (const name of ['STATE_FAMILIES', 'STATE_NAME_DEFAULTS', 'COMPONENT_STATE_OVERRIDES', 'stateFamilyFor']) {
+    assert.ok(dts.includes(name), `${name} is typed`);
+  }
 });
 
 /* -------------------------------------------------------------- report */

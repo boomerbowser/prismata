@@ -1,0 +1,268 @@
+{
+ "tool": "tools/measure-atmosphere-contrast.mjs",
+ "record": "tools/seed-record.mjs from @prismata/core 3.2.2 (resolver output, every palette x mode). Never edit by hand.",
+ "palettes": "proposals/palettes-2/PROPOSAL.md (pass 5), option K \"Kindred second colour\" (R-33)",
+ "what": "lowest WCAG contrast of the text and muted inks against the Plastic ground, sampled every 8pt on the 1280 x 800 reference; floor 4.5 for reading text",
+ "rows": [
+  {
+   "palette": "prism",
+   "mode": "light",
+   "text": 12.22,
+   "muted": 6.64,
+   "textAt": [
+    64,
+    96
+   ],
+   "mutedAt": [
+    64,
+    96
+   ],
+   "canvasText": 16.38,
+   "canvasMuted": 8.9
+  },
+  {
+   "palette": "prism",
+   "mode": "dark",
+   "text": 10.56,
+   "muted": 7.09,
+   "textAt": [
+    328,
+    272
+   ],
+   "mutedAt": [
+    328,
+    272
+   ],
+   "canvasText": 17.35,
+   "canvasMuted": 11.65
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "light",
+   "text": 11.57,
+   "muted": 6.39,
+   "textAt": [
+    64,
+    96
+   ],
+   "mutedAt": [
+    64,
+    96
+   ],
+   "canvasText": 16.32,
+   "canvasMuted": 9.01
+  },
+  {
+   "palette": "fuchsia",
+   "mode": "dark",
+   "text": 10.98,
+   "muted": 7.32,
+   "textAt": [
+    328,
+    272
+   ],
+   "mutedAt": [
+    328,
+    272
+   ],
+   "canvasText": 17.3,
+   "canvasMuted": 11.54
+  },
+  {
+   "palette": "ember",
+   "mode": "light",
+   "text": 12.35,
+   "muted": 6.72,
+   "textAt": [
+    64,
+    96
+   ],
+   "mutedAt": [
+    64,
+    96
+   ],
+   "canvasText": 16.28,
+   "canvasMuted": 8.86
+  },
+  {
+   "palette": "ember",
+   "mode": "dark",
+   "text": 10.38,
+   "muted": 6.95,
+   "textAt": [
+    328,
+    272
+   ],
+   "mutedAt": [
+    328,
+    272
+   ],
+   "canvasText": 17.24,
+   "canvasMuted": 11.55
+  },
+  {
+   "palette": "ion",
+   "mode": "light",
+   "text": 12.49,
+   "muted": 6.57,
+   "textAt": [
+    64,
+    96
+   ],
+   "mutedAt": [
+    64,
+    96
+   ],
+   "canvasText": 16.14,
+   "canvasMuted": 8.49
+  },
+  {
+   "palette": "ion",
+   "mode": "dark",
+   "text": 10.26,
+   "muted": 7.08,
+   "textAt": [
+    328,
+    272
+   ],
+   "mutedAt": [
+    328,
+    272
+   ],
+   "canvasText": 17.24,
+   "canvasMuted": 11.89
+  },
+  {
+   "palette": "harbor",
+   "mode": "light",
+   "text": 12.33,
+   "muted": 6.37,
+   "textAt": [
+    64,
+    96
+   ],
+   "mutedAt": [
+    64,
+    96
+   ],
+   "canvasText": 16.06,
+   "canvasMuted": 8.3
+  },
+  {
+   "palette": "harbor",
+   "mode": "dark",
+   "text": 9.96,
+   "muted": 6.87,
+   "textAt": [
+    328,
+    272
+   ],
+   "mutedAt": [
+    328,
+    272
+   ],
+   "canvasText": 17.26,
+   "canvasMuted": 11.9
+  },
+  {
+   "palette": "cobalt",
+   "mode": "light",
+   "text": 12.27,
+   "muted": 6.49,
+   "textAt": [
+    64,
+    96
+   ],
+   "mutedAt": [
+    64,
+    96
+   ],
+   "canvasText": 16.07,
+   "canvasMuted": 8.49
+  },
+  {
+   "palette": "cobalt",
+   "mode": "dark",
+   "text": 9.89,
+   "muted": 6.77,
+   "textAt": [
+    328,
+    272
+   ],
+   "mutedAt": [
+    328,
+    272
+   ],
+   "canvasText": 17.2,
+   "canvasMuted": 11.77
+  },
+  {
+   "palette": "graphite",
+   "mode": "light",
+   "text": 12.32,
+   "muted": 6.54,
+   "textAt": [
+    1232,
+    704
+   ],
+   "mutedAt": [
+    1232,
+    704
+   ],
+   "canvasText": 16.08,
+   "canvasMuted": 8.54
+  },
+  {
+   "palette": "graphite",
+   "mode": "dark",
+   "text": 10.13,
+   "muted": 6.86,
+   "textAt": [
+    328,
+    272
+   ],
+   "mutedAt": [
+    328,
+    272
+   ],
+   "canvasText": 17.27,
+   "canvasMuted": 11.7
+  },
+  {
+   "palette": "fog",
+   "mode": "light",
+   "text": 12.56,
+   "muted": 6.61,
+   "textAt": [
+    64,
+    96
+   ],
+   "mutedAt": [
+    64,
+    96
+   ],
+   "canvasText": 16.14,
+   "canvasMuted": 8.49
+  },
+  {
+   "palette": "fog",
+   "mode": "dark",
+   "text": 10.05,
+   "muted": 6.88,
+   "textAt": [
+    328,
+    272
+   ],
+   "mutedAt": [
+    328,
+    272
+   ],
+   "canvasText": 17.24,
+   "canvasMuted": 11.79
+  }
+ ],
+ "lowest": {
+  "contrast": 6.37,
+  "where": "harbor light muted"
+ }
+}

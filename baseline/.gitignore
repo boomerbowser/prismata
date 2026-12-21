@@ -1,0 +1,9 @@
+# The Sketch baseline, in core's repository since 9 December 2026 (B-14). Its earlier
+# local history (8 to 9 December) is kept as a bundle outside the repository.
+exports/
+.DS_Store
+.impeccable/
+build-log.json
+
+# Measuring output of tools/icons/render.mjs (the drawings themselves are record/icons.json)
+tools/icons/build/

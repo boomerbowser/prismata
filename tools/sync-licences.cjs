@@ -1,7 +1,7 @@
 /* Copy the motion engines' licence files into the library, so it ships them.
  *
  * `@prismata/core` declares gsap and motion as runtime dependencies and
- * `core/licenses/` carries their notices, because a consumer who installs the
+ * `packages/npm/licenses/` carries their notices, because a consumer who installs the
  * library is redistributing them. The licence in the package must therefore be
  * the licence of the version the manifest declares. `validate-motion.cjs`
  * checks this by requiring this workspace's devDependency, the library's
@@ -19,7 +19,7 @@ const copied = [];
 for (const name of ['motion', 'motion-dom', 'motion-utils', 'framer-motion', 'tslib']) {
   const file = ['LICENSE.md', 'LICENSE.txt'].find((f) => fs.existsSync(`node_modules/${name}/${f}`));
   if (!file) continue;
-  fs.copyFileSync(`node_modules/${name}/${file}`, `core/licenses/${name}-LICENSE.txt`);
+  fs.copyFileSync(`node_modules/${name}/${file}`, `packages/npm/licenses/${name}-LICENSE.txt`);
   copied.push(name);
 }
 

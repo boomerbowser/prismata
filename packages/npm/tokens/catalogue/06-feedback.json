@@ -1,0 +1,438 @@
+{
+  "id": "feedback",
+  "name": "Feedback and status",
+  "description": "Telling people what happened and what is happening. Every state here is carried by words first; symbol and colour reinforce.",
+  "components": [
+    {
+      "id": "alert",
+      "name": "Alert",
+      "anatomy": "A Frost panel holding a raised Haze reading fill with a flat symbol well (a check glyph when success, an alert glyph when attention, a close glyph when danger or an info glyph when info or dismissible), a title and a body; and a quiet dismiss button when dismissible. Success marks the symbol well with the success pair. Attention marks the symbol well with the attention pair. Danger marks the symbol well with the danger pair. Info and dismissible mark the symbol well with the info pair.",
+      "states": [
+        "success",
+        "attention",
+        "danger",
+        "info",
+        "dismissible"
+      ],
+      "material": "Haze surface with the semantic ink pair on the symbol well",
+      "surface": [
+        "frost-haze"
+      ],
+      "geometry": "Content radius; 12px minimum from content to the feathered edge",
+      "semantics": "role=alert only for genuinely urgent, interrupting content; otherwise a plain region",
+      "prismata": "Surface, symbol well, semantic pairs, action placement",
+      "product": "The message, severity and any recovery action",
+      "motion": [
+        "attention"
+      ],
+      "parity": [
+        "mantine:Alert",
+        "mui:Alert",
+        "antd:Alert",
+        "hig:Alerts",
+        "fluent:MessageBar"
+      ],
+      "summary": "An inline banner with a semantic symbol, a title, body text and optional actions."
+    },
+    {
+      "id": "toast",
+      "name": "Toast",
+      "anatomy": "A Frost panel holding a raised Haze reading fill with a message; a quiet action button when entering, visible, leaving or stacked; and a quiet dismiss button when persistent. When stacked, two more Frost panels behind it.",
+      "states": [
+        "entering",
+        "visible",
+        "leaving",
+        "persistent",
+        "stacked"
+      ],
+      "material": "Frost panel with Haze reading fill and the panel shadow (R15e); status accent from the semantic pair",
+      "surface": [
+        "frost",
+        "haze"
+      ],
+      "geometry": "Content radius; stacked with a 12px offset",
+      "semantics": "Polite live region; an urgent toast is assertive. Auto-dismiss must never remove the only route to an action.",
+      "prismata": "Surface, stacking, entry and exit motion",
+      "product": "Message, duration policy, queueing and the action",
+      "motion": [
+        "toast-in",
+        "toast-out"
+      ],
+      "parity": [
+        "mantine:Notifications",
+        "mui:Snackbar",
+        "antd:message",
+        "material3:Snackbar",
+        "fluent:Toast"
+      ],
+      "summary": "A transient floating Frost notification with a message and an optional single action."
+    },
+    {
+      "id": "notification",
+      "name": "Notification",
+      "anatomy": "When unread or read, a Frost panel holding a raised Haze reading fill with an unread mark when unread, a title, a body and a timestamp; and a quiet dismiss button. Unread paints the unread mark with the info pair.",
+      "states": [
+        "unread",
+        "read",
+        "dismissed"
+      ],
+      "material": "Frost panel with Haze reading fill (R15e)",
+      "surface": [
+        "frost",
+        "haze"
+      ],
+      "geometry": "Content radius",
+      "semantics": "Announced politely; the dismiss control is named for what it dismisses",
+      "prismata": "Surface, unread treatment, action row",
+      "product": "Delivery, read state and persistence",
+      "motion": [
+        "toast-in",
+        "toast-out"
+      ],
+      "parity": [
+        "antd:notification",
+        "mantine:Notification",
+        "mui:Alert"
+      ],
+      "summary": "A persistent, dismissible message with a title, body, timestamp and actions."
+    },
+    {
+      "id": "progress",
+      "name": "Progress",
+      "anatomy": "A dipped track and a note. When determinate, complete, error or paused, a fill. When indeterminate, a still segment. When complete, a check glyph. When error, a close glyph. Complete paints the fill and the note with the success pair. Error paints the fill and the note with the danger pair.",
+      "states": [
+        "determinate",
+        "indeterminate",
+        "complete",
+        "error",
+        "paused"
+      ],
+      "material": "Primary fill on a primary-soft track",
+      "surface": [
+        "none"
+      ],
+      "geometry": "8px track at pill radius, matching the slider track",
+      "semantics": "role=progressbar with aria-valuenow when determinate; indeterminate omits the value rather than faking one",
+      "prismata": "Track, fill, indeterminate motion and reduced-motion fallback",
+      "product": "Real progress. Never simulate progress for work that is not measurable.",
+      "motion": [
+        "progress-change",
+        "activity-travel"
+      ],
+      "parity": [
+        "mantine:Progress",
+        "mui:LinearProgress",
+        "antd:Progress",
+        "hig:Progress indicators",
+        "material3:Progress indicators",
+        "fluent:ProgressBar"
+      ],
+      "summary": "A determinate or indeterminate track showing work in flight."
+    },
+    {
+      "id": "ring-progress",
+      "name": "Ring progress",
+      "anatomy": "When determinate, complete or error, a track and a value arc. When indeterminate, an activity track and an activity arc. When determinate, a reading. When complete, a check glyph. When error, a close glyph. It uses the loader. Complete paints the value arc with the success pair. Error paints the value arc with the danger pair.",
+      "states": [
+        "determinate",
+        "indeterminate",
+        "complete",
+        "error"
+      ],
+      "material": "Primary arc on a primary-soft ring",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Stroke matches the icon stroke weight family; label is tabular",
+      "semantics": "Shared with Progress; the centre label is not the only representation",
+      "prismata": "Ring, arc, label treatment",
+      "product": "Real progress",
+      "motion": [
+        "progress-change",
+        "success"
+      ],
+      "parity": [
+        "mantine:RingProgress",
+        "mui:CircularProgress",
+        "antd:Progress type=circle"
+      ],
+      "summary": "A circular track with a filled arc and an optional centre label."
+    },
+    {
+      "id": "loader",
+      "name": "Loader",
+      "anatomy": "When visible, a track and an arc.",
+      "states": [
+        "visible",
+        "hidden"
+      ],
+      "material": "Primary on the surrounding material",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Sizes on the 4px rhythm",
+      "semantics": "Accompanied by text saying what is loading; reduced motion replaces spin with a static, still-legible state",
+      "prismata": "Mark, motion and reduced-motion fallback",
+      "product": "When it appears and what it describes",
+      "motion": [
+        "activity-turn"
+      ],
+      "parity": [
+        "mantine:Loader",
+        "mui:CircularProgress",
+        "antd:Spin",
+        "hig:Progress indicators",
+        "material3:Loading indicator",
+        "fluent:Spinner"
+      ],
+      "summary": "A compact indeterminate activity mark."
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "anatomy": "An avatar bone and a line bone. When loading, a title bone. When resolving, the content that has arrived.",
+      "states": [
+        "loading",
+        "resolving"
+      ],
+      "material": "The alternate surface (`--pr-surface-alt`) with a slow luminance sweep: a placeholder, not a reading surface",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Matches the real content's radius and rhythm exactly",
+      "semantics": "aria-hidden with a live region announcing loading; must not be read as content",
+      "prismata": "Fill, sweep, reduced-motion fallback, resolve transition",
+      "product": "Which shapes match which content",
+      "motion": [
+        "skeleton-resolve",
+        "skeleton-sweep"
+      ],
+      "parity": [
+        "mantine:Skeleton",
+        "mui:Skeleton",
+        "antd:Skeleton",
+        "fluent:Skeleton"
+      ],
+      "note": "A skeleton must match the real layout. One that resolves into a different shape is a worse experience than a spinner.",
+      "summary": "Placeholder shapes matching the layout of content that is loading."
+    },
+    {
+      "id": "loading-overlay",
+      "name": "Loading overlay",
+      "anatomy": "The product’s view. When visible, the overlay, an activity track and an activity arc and a line of text. It uses the loader and the scrim.",
+      "states": [
+        "hidden",
+        "visible"
+      ],
+      "material": "The product's overlay at region scope",
+      "surface": [
+        "overlay"
+      ],
+      "geometry": "Inherits the region's radius",
+      "semantics": "Blocked content is inert; focus does not enter it; the reason is announced",
+      "prismata": "Scrim, mark placement, inert treatment",
+      "product": "When the region blocks and for how long",
+      "parity": [
+        "mantine:LoadingOverlay",
+        "mui:Backdrop",
+        "antd:Spin"
+      ],
+      "summary": "A scrim over a region with a centred activity mark, blocking interaction."
+    },
+    {
+      "id": "empty-state",
+      "name": "Empty state",
+      "anatomy": "A Frost panel holding a raised Haze reading fill with a folder glyph when empty, a search glyph when no results, a flat symbol well (a close glyph) when error or unauthorised, a title and a body; and an action button. Error and unauthorised mark the symbol well with the danger pair.",
+      "states": [
+        "empty",
+        "no-results",
+        "error",
+        "unauthorised"
+      ],
+      "material": "Haze panel",
+      "surface": [
+        "frost-haze"
+      ],
+      "geometry": "Content radius; centred within its region",
+      "semantics": "Real text; never an illustration alone. No-results and truly-empty are different states and read differently.",
+      "prismata": "Panel, rhythm and action placement",
+      "product": "The copy and the action",
+      "motion": [
+        "empty-in"
+      ],
+      "parity": [
+        "antd:Empty",
+        "mui:—",
+        "mantine:—"
+      ],
+      "summary": "An explanation of why a region is empty, with the action that would fill it."
+    },
+    {
+      "id": "result",
+      "name": "Result",
+      "anatomy": "A Frost panel holding a raised Haze reading fill with a flat symbol well (a check glyph when success, a close glyph when error or unauthorised, an alert glyph when warning or an info glyph when info or not found), a title and a body; and an action button. Success marks the symbol well with the success pair. Error and unauthorised mark the symbol well with the danger pair. Warning marks the symbol well with the attention pair. Info and not found mark the symbol well with the info pair.",
+      "states": [
+        "success",
+        "error",
+        "warning",
+        "info",
+        "not-found",
+        "unauthorised"
+      ],
+      "material": "Haze panel with the semantic ink pair on the symbol",
+      "surface": [
+        "frost-haze"
+      ],
+      "geometry": "Content radius",
+      "semantics": "The outcome is stated in the heading; symbol and colour reinforce it",
+      "prismata": "Panel, symbol treatment, action row",
+      "product": "The outcome, explanation and recovery routes",
+      "motion": [
+        "success"
+      ],
+      "parity": [
+        "antd:Result",
+        "mui:—",
+        "mantine:—"
+      ],
+      "summary": "A full-region outcome with a status symbol, title, explanation and next actions."
+    },
+    {
+      "id": "popconfirm",
+      "name": "Inline confirm",
+      "anatomy": "A trigger button. When open or pending, an arrow and a Frost panel holding a raised Haze reading fill with a line of text; a cancel button; and a confirm button. It uses the overlay arrow.",
+      "states": [
+        "closed",
+        "open",
+        "pending"
+      ],
+      "material": "Frost panel with Haze reading fill (R15e)",
+      "surface": [
+        "frost",
+        "haze"
+      ],
+      "geometry": "Content radius; anchored to the trigger",
+      "semantics": "Focus moves into the popover, returns to the trigger on dismiss, and Escape cancels",
+      "prismata": "Popover surface and action row",
+      "product": "The consequence, its wording and whether a full dialog is warranted instead",
+      "motion": [
+        "popover-in",
+        "popover-out"
+      ],
+      "parity": [
+        "antd:Popconfirm",
+        "mui:—",
+        "mantine:—"
+      ],
+      "note": "Consequential and irreversible actions belong in a dialog, not an inline confirm.",
+      "summary": "A small popover asking for confirmation next to the control that triggered it."
+    },
+    {
+      "id": "tour",
+      "name": "Tour",
+      "anatomy": "The product’s view. When active or focus visible, the overlay, a target button in the primary colour, a highlight and a Frost panel holding a count, a title and a next button in the primary colour. It uses the scrim.",
+      "states": [
+        "hidden",
+        "active",
+        "focus-visible"
+      ],
+      "material": "Frost step panel over the product's overlay",
+      "surface": [
+        "frost",
+        "overlay"
+      ],
+      "geometry": "Panel keeps panel radius; the highlight follows the target's own radius.",
+      "semantics": "Focus moves to each step; the sequence is escapable and its position is announced.",
+      "prismata": "Panel and scrim material, step motion, focus management",
+      "product": "Steps, targets and copy",
+      "motion": [
+        "popover-in",
+        "popover-out"
+      ],
+      "parity": [
+        "antd:Tour",
+        "primereact:tour"
+      ],
+      "summary": "A sequence of steps that points at parts of the interface."
+    },
+    {
+      "id": "semi-circle-progress",
+      "name": "Semi-circle progress",
+      "anatomy": "A half ring holding a track when determinate, a value arc when determinate and an activity track and an activity arc when indeterminate. When determinate, a reading. It uses the loader.",
+      "states": [
+        "determinate",
+        "indeterminate"
+      ],
+      "material": "A track in `--pr-haze-fill` with a primary arc",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Stroke matches the ring progress contract.",
+      "semantics": "role=\"progressbar\" with a text value beside it.",
+      "prismata": "Arc rendering, track material, motion",
+      "product": "Value and label",
+      "motion": [
+        "progress-change"
+      ],
+      "parity": [
+        "mantine:SemiCircleProgress"
+      ],
+      "summary": "A half-ring showing progress toward a value."
+    },
+    {
+      "id": "meter-group",
+      "name": "Meter group",
+      "anatomy": "A meter holding a track and three segments and a legend.",
+      "states": [
+        "at-rest",
+        "focus-visible"
+      ],
+      "material": "A track in `--pr-haze-fill` with segment fills",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Track keeps the content radius; segments meet without gaps.",
+      "semantics": "Each segment is labelled; meaning never rests on colour alone.",
+      "prismata": "Track and segment materials, legend, label association",
+      "product": "Segments and their values",
+      "motion": [
+        "progress-change"
+      ],
+      "parity": [
+        "primereact:metergroup"
+      ],
+      "summary": "Several proportions shown on one bar."
+    },
+    {
+      "id": "banner",
+      "name": "Banner",
+      "anatomy": "When shown or focus visible, a Frost panel holding a raised Haze reading fill with a flat symbol well (an info glyph) and a message; and a quiet dismiss button. Shown and focus visible mark the symbol well with the info pair.",
+      "states": [
+        "hidden",
+        "shown",
+        "dismissed",
+        "focus-visible"
+      ],
+      "material": "Haze fill with a status accent",
+      "surface": [
+        "frost-haze"
+      ],
+      "geometry": "Full-bleed within its region; the dismiss control is a 44px pill.",
+      "semantics": "role=\"status\" for information, role=\"alert\" for urgency. Dismissal returns focus sensibly.",
+      "prismata": "Material, status colour from the status tokens, entry and exit motion",
+      "product": "Copy, urgency, and whether it persists",
+      "motion": [
+        "toast-in",
+        "toast-out",
+        "attention"
+      ],
+      "parity": [
+        "antd:Alert.Banner",
+        "mantine:Notification",
+        "material3:Banner",
+        "fluent:MessageBar"
+      ],
+      "summary": "A full-width message pinned to the top of a region."
+    }
+  ]
+}

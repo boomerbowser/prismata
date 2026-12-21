@@ -1,5 +1,6 @@
 {
-  "recipes": 60,
+  "recipes": 69,
+  "timingRules": "T-1 to T-5 passed",
   "categories": 9,
   "staticContracts": "passed"
 }

@@ -14,7 +14,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const read = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
-const doc = name => fs.readFileSync(path.join(ROOT, 'core/docs', name), 'utf8');
+const doc = name => fs.readFileSync(path.join(ROOT, 'packages/npm/docs', name), 'utf8');
 
 const failures = [];
 /* Counted rather than declared, so the total always matches the checks that
@@ -26,7 +26,7 @@ const expect = (where, needle, why) => {
 };
 
 /* Material recipe values. These are the numbers Prismata may never let drift. */
-const m = read('core/tokens/prismata.json').material;
+const m = read('packages/npm/tokens/prismata.json').material;
 const pct = v => `${Math.round(v * 100)}%`;
 for (const [needle, why] of [
   [`${m.acrylicBlur}px`, 'Frost diffusion (primitive.material.acrylicBlur)'],
@@ -38,21 +38,20 @@ for (const [needle, why] of [
   [`${m.contentFeather}px`, 'Haze feather'],
   [pct(m.labelVeil), 'Stone fill, light mode'],
   [pct(m.labelVeilDark), 'Stone fill, dark mode'],
-  [`${m.mirageBlur}px`, 'Mirage diffusion'],
 ]) expect('materials.md', needle, why);
 
 /* Engine versions, stated in two chapters. */
 /* Read from the published manifest, because the documentation quotes the
    versions a consumer installs, which can differ from the workspace's. */
-const pkg = read('core/package.json');
+const pkg = read('packages/npm/package.json');
 for (const where of ['adoption.md', 'motion-components.md']) {
   expect(where, `Motion ${pkg.dependencies.motion}`, 'the pinned Motion version');
   expect(where, `GSAP ${pkg.dependencies.gsap}`, 'the pinned GSAP version');
 }
 
 /* Counts that prose states in words. */
-const recipes = read('core/tokens/motion-recipes.json').recipes.length;
-const categories = new Set(read('core/tokens/motion-recipes.json').recipes.map(r => r.category)).size;
+const recipes = read('packages/npm/tokens/motion-recipes.json').recipes.length;
+const categories = new Set(read('packages/npm/tokens/motion-recipes.json').recipes.map(r => r.category)).size;
 expect('motion-components.md', `${recipes} executable component recipes`, 'the recipe count');
 expect('accessibility.md', `${recipes} motion recipes`, 'the recipe count');
 const words = { 9: 'nine', 10: 'ten', 11: 'eleven', 12: 'twelve' };
@@ -69,11 +68,11 @@ expect('accessibility.md', checks.checks.toLocaleString(), 'the number of contra
    once still described the withdrawn 2/6/12/22 spreads (D-11). Every
    blur/spread pair the theme exports must appear in the sentence. */
 {
-  const theme = fs.readFileSync(path.join(ROOT, 'core/assets/prismata-theme.css'), 'utf8');
+  const theme = fs.readFileSync(path.join(ROOT, 'packages/npm/assets/prismata-theme.css'), 'utf8');
   const ring = /--pr-focus-ring:\s*([^;]+);/.exec(theme);
   const layers = ring ? ring[1].split(/,(?![^(]*\))/) : [];
   if (layers.length === 0) {
-    failures.push('core/assets/prismata-theme.css: no --pr-focus-ring to read, so the prose was not checked at all');
+    failures.push('packages/npm/assets/prismata-theme.css: no --pr-focus-ring to read, so the prose was not checked at all');
   }
   for (const layer of layers) {
     const halo = /^\s*0\s+0\s+(\d+)px\s+(\d+)px/.exec(layer);
@@ -90,7 +89,7 @@ expect('accessibility.md', checks.checks.toLocaleString(), 'the number of contra
         `a focus elevation layer the theme exports (offset ${lift[1]}px, blur ${lift[2]}px)`);
       continue;
     }
-    failures.push(`core/assets/prismata-theme.css: unreadable --pr-focus-ring layer "${layer.trim()}" — `
+    failures.push(`packages/npm/assets/prismata-theme.css: unreadable --pr-focus-ring layer "${layer.trim()}" — `
       + 'it is neither a halo nor an elevation layer, so nothing in the prose was held to it');
   }
 }

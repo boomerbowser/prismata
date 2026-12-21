@@ -1,0 +1,643 @@
+{
+  "id": "commerce",
+  "name": "Commerce",
+  "description": "Functional e-commerce components. Prismata named none before, which left every store to reinvent a quantity stepper, a variant selector and a cart summary, and to re-solve availability, currency formatting and checkout validation each time. Payment is deliberately bounded: these components never handle raw card data, and defer to the host provider's own element.",
+  "components": [
+    {
+      "id": "price",
+      "name": "Price",
+      "anatomy": "A price, a was price, a strike and three column prices.",
+      "states": [
+        "at-rest"
+      ],
+      "material": "Inherits",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Tabular figures so a column of prices aligns.",
+      "semantics": "The formatted value is the text content; currency is stated, not implied by a symbol alone.",
+      "prismata": "Figure style and step",
+      "product": "Currency, locale, precision, tax display",
+      "parity": [
+        "antd:Statistic"
+      ],
+      "summary": "A monetary amount with its currency and locale."
+    },
+    {
+      "id": "price-range",
+      "name": "Price range",
+      "anatomy": "A price range.",
+      "states": [
+        "at-rest"
+      ],
+      "material": "Inherits",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Matches price.",
+      "semantics": "Reads as a sentence rather than two numbers with a dash.",
+      "prismata": "Typography",
+      "product": "Range rules",
+      "parity": [
+        "antd:Statistic"
+      ],
+      "summary": "A from-to price, or a from price."
+    },
+    {
+      "id": "discount-badge",
+      "name": "Discount badge",
+      "anatomy": "A shell holding a Haze fill and a badge count. At rest paints the badge count with the success pair.",
+      "states": [
+        "at-rest"
+      ],
+      "material": "Haze fill with a status accent",
+      "surface": [
+        "haze",
+        "control",
+        "status"
+      ],
+      "geometry": "Pill.",
+      "semantics": "States what is reduced from what; a percentage alone is not a claim.",
+      "prismata": "Status tokens, pill geometry",
+      "product": "Discount rules and rounding",
+      "motion": [
+        "attention"
+      ],
+      "parity": [
+        "antd:Tag"
+      ],
+      "partOf": "product-card",
+      "summary": "A reduction, as an amount or a percentage."
+    },
+    {
+      "id": "quantity-stepper",
+      "name": "Quantity stepper",
+      "anatomy": "A Resin shell holding a dipped Haze well, a quantity, a minus glyph and a plus glyph.",
+      "states": [
+        "at-rest",
+        "focus-visible",
+        "at-min",
+        "at-max",
+        "disabled"
+      ],
+      "material": "Resin shell with a Haze well",
+      "surface": [
+        "field",
+        "control",
+        "haze"
+      ],
+      "geometry": "Pill; both controls reach 44px.",
+      "semantics": "A typable numeric field: the value is read as its text, and the bounds are announced when reached. Not role=spinbutton, because a spin button cannot be focused with VoiceOver, so the role would put the control out of some readers' reach.",
+      "prismata": "Materials, press recipe on each control",
+      "product": "Bounds, step, stock rules",
+      "motion": [
+        "slider-step"
+      ],
+      "parity": [
+        "react-aria:NumberField",
+        "primereact:inputnumber"
+      ],
+      "summary": "A bounded integer with decrement and increment."
+    },
+    {
+      "id": "variant-selector",
+      "name": "Variant selector",
+      "anatomy": "A Resin panel holding four options and three swatches. Selected takes the selected tint.",
+      "states": [
+        "at-rest",
+        "selected",
+        "unavailable",
+        "focus-visible"
+      ],
+      "material": "Haze option fills",
+      "surface": [
+        "haze",
+        "resin"
+      ],
+      "geometry": "Options are pills; swatch variants are circles.",
+      "semantics": "Unavailable options stay perceivable and say why; selection is label weight, never a check mark.",
+      "prismata": "Option material, selection weight, unavailable treatment",
+      "product": "Variant axes and stock",
+      "motion": [
+        "selection"
+      ],
+      "parity": [
+        "mantine:SegmentedControl"
+      ],
+      "partOf": "product-card",
+      "summary": "Choice among product variants, with availability."
+    },
+    {
+      "id": "stock-indicator",
+      "name": "Stock indicator",
+      "anatomy": "A price and a stock. When in stock, low or backorder, a symbol well. When in stock, a check glyph. When low or backorder, an alert glyph. In stock marks the symbol well, the check and the stock with the success pair. Low and backorder mark the symbol well, the alert and the stock with the attention pair.",
+      "states": [
+        "in-stock",
+        "low",
+        "out-of-stock",
+        "backorder"
+      ],
+      "material": "Inherits",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Inline with the price or the action.",
+      "semantics": "Words carry the state; status colour reinforces it.",
+      "prismata": "Status tokens",
+      "product": "Thresholds and wording",
+      "parity": [
+        "antd:Tag"
+      ],
+      "summary": "Availability, with urgency where it applies."
+    },
+    {
+      "id": "product-card",
+      "name": "Product card",
+      "anatomy": "When at rest, hover or focus visible, a Resin panel holding a card. When unavailable, a Frost panel holding a card.",
+      "states": [
+        "at-rest",
+        "hover",
+        "focus-visible",
+        "unavailable"
+      ],
+      "material": "Haze content fill on the surrounding material",
+      "surface": [
+        "compact",
+        "resin",
+        "haze",
+        "frost"
+      ],
+      "geometry": "Content radius; spacing from the scale.",
+      "semantics": "The whole card is not a link; the name is, and the action is a button. One tab stop each.",
+      "prismata": "Material, media aspect, action geometry, hover recipe",
+      "product": "Which attributes appear",
+      "motion": [
+        "list-in",
+        "list-out"
+      ],
+      "parity": [
+        "primereact:card",
+        "mantine:Card"
+      ],
+      "summary": "One product: media, name, price, rating and a primary action."
+    },
+    {
+      "id": "product-gallery",
+      "name": "Product gallery",
+      "anatomy": "When at rest or focus visible, a Resin panel holding a main image and four thumbnails. When zoomed, the product’s page, the overlay and a viewer. It uses the lightbox.",
+      "states": [
+        "at-rest",
+        "zoomed",
+        "focus-visible"
+      ],
+      "material": "Haze thumbnails; the product's overlay when enlarged",
+      "surface": [
+        "compact",
+        "overlay",
+        "resin",
+        "haze"
+      ],
+      "geometry": "Thumbnails keep the content radius; the viewer is full-bleed within the scrim.",
+      "semantics": "Arrow keys move between items with position announced; zoom is keyboard reachable.",
+      "prismata": "Scrim and thumbnail materials, the transition into the viewer",
+      "product": "The media set",
+      "motion": [
+        "media-in",
+        "selection"
+      ],
+      "parity": [
+        "primereact:galleria"
+      ],
+      "summary": "Product media with thumbnails and zoom."
+    },
+    {
+      "id": "cart-item",
+      "name": "Cart item",
+      "anatomy": "A Resin panel holding a row.",
+      "states": [
+        "at-rest",
+        "updating",
+        "removed",
+        "focus-visible"
+      ],
+      "material": "Haze content fill on the surrounding material",
+      "surface": [
+        "compact",
+        "resin",
+        "haze"
+      ],
+      "geometry": "Content radius; spacing from the scale.",
+      "semantics": "Removal is announced and undoable; quantity changes announce the new subtotal.",
+      "prismata": "Material, the update and remove motion",
+      "product": "Pricing and stock rules",
+      "motion": [
+        "list-in",
+        "list-out"
+      ],
+      "parity": [
+        "antd:List.Item"
+      ],
+      "summary": "One line of a basket: product, quantity, price, remove."
+    },
+    {
+      "id": "cart-summary",
+      "name": "Cart summary",
+      "anatomy": "A Resin panel holding a Haze fill with a subtotal, a subtotal value, a delivery, a delivery value, a hairline, a total, a total value and a checkout button in the primary colour when at rest or updating, an empty title when empty and an empty body when empty.",
+      "states": [
+        "at-rest",
+        "updating",
+        "empty"
+      ],
+      "material": "Haze content fill on the surrounding material",
+      "surface": [
+        "frost-haze",
+        "resin"
+      ],
+      "geometry": "Content radius; spacing from the scale.",
+      "semantics": "A description list, so each line is a labelled pair; the total is marked as such.",
+      "prismata": "Material, figure alignment, the motion of a changing total",
+      "product": "What the lines are and how they are computed",
+      "parity": [
+        "antd:Descriptions"
+      ],
+      "summary": "Subtotal, discounts, shipping, tax and total."
+    },
+    {
+      "id": "coupon-input",
+      "name": "Coupon input",
+      "anatomy": "A Resin shell holding a dipped Haze well, a caret when focus visible, the value and an apply button and a label. When applied or invalid, an alert glyph and a line of text. Applied marks the well and the helper with the success pair. Invalid marks the well and the helper with the danger pair.",
+      "states": [
+        "at-rest",
+        "focus-visible",
+        "applying",
+        "applied",
+        "invalid"
+      ],
+      "material": "Haze well in a Resin shell",
+      "surface": [
+        "field",
+        "control",
+        "haze"
+      ],
+      "geometry": "Field and action share one pill row.",
+      "semantics": "Success and failure are announced; an applied code is removable.",
+      "prismata": "Materials, field-valid and field-invalid recipes",
+      "product": "Validation and stacking rules",
+      "motion": [
+        "field-focus",
+        "field-invalid",
+        "field-valid"
+      ],
+      "parity": [
+        "antd:Input.Search"
+      ],
+      "summary": "A code field with apply, validation and applied state."
+    },
+    {
+      "id": "checkout-steps",
+      "name": "Checkout steps",
+      "anatomy": "A Resin panel holding two steps, a connector, a step and a connector. Current takes the selected tint. Complete marks step 2 and the completed with the success pair. Error marks step 2 and the alert with the danger pair.",
+      "states": [
+        "at-rest",
+        "current",
+        "complete",
+        "error",
+        "focus-visible"
+      ],
+      "material": "Haze step fills",
+      "surface": [
+        "haze",
+        "resin"
+      ],
+      "geometry": "Steps are pills; connectors are hairlines.",
+      "semantics": "The current step is aria-current; completion is stated in words, and a check mark here means validated rather than selected.",
+      "prismata": "Step materials, connector treatment, the advance motion",
+      "product": "The steps and their validation",
+      "motion": [
+        "selection"
+      ],
+      "parity": [
+        "antd:Steps",
+        "mui:Stepper"
+      ],
+      "partOf": "checkout-block",
+      "summary": "Progress through a purchase."
+    },
+    {
+      "id": "payment-method",
+      "name": "Payment method",
+      "anatomy": "A Resin panel holding two options. When invalid, an alert glyph and a line of text. Selected takes the selected tint. Invalid marks option 1 and the helper with the danger pair.",
+      "states": [
+        "at-rest",
+        "selected",
+        "invalid",
+        "focus-visible"
+      ],
+      "material": "Haze option fills",
+      "surface": [
+        "compact",
+        "resin",
+        "haze",
+        "control"
+      ],
+      "geometry": "Options keep the content radius; the selected one carries label weight.",
+      "semantics": "A radio group. Card fields are never reimplemented: the host supplies its provider element.",
+      "prismata": "Option material, selection, focus ring",
+      "product": "The provider, tokenisation, and PCI scope; this component never handles raw card data",
+      "motion": [
+        "selection"
+      ],
+      "parity": [
+        "antd:Radio.Group"
+      ],
+      "summary": "Choice among stored or new payment methods."
+    },
+    {
+      "id": "address-form",
+      "name": "Address form",
+      "anatomy": "A label and a Resin shell holding a dipped Haze well and the value, a label, a Resin shell holding a dipped Haze postcode well and the value and an alert glyph and a line of text when invalid and a submit button in the primary colour. Invalid marks the postcode well and the helper with the danger pair.",
+      "states": [
+        "at-rest",
+        "validating",
+        "invalid",
+        "submitting"
+      ],
+      "material": "Haze wells in Resin shells",
+      "surface": [
+        "field",
+        "control",
+        "haze"
+      ],
+      "geometry": "Fields follow the input geometry.",
+      "semantics": "Field order, labels and required-ness change by country; postcode validation is per-locale, not one regular expression.",
+      "prismata": "Materials, validation recipes",
+      "product": "Countries supported and their field rules",
+      "motion": [
+        "field-focus",
+        "field-invalid",
+        "field-valid"
+      ],
+      "parity": [
+        "antd:Form"
+      ],
+      "summary": "A locale-aware address, with the right fields per country."
+    },
+    {
+      "id": "order-summary",
+      "name": "Order summary",
+      "anatomy": "A Resin panel holding a Haze fill with an order title, a progress track when pending, a progress arc when pending, a symbol well when shipped, a check glyph when shipped, a status, an item count, an item total, a hairline, a total and a total value. Shipped marks the symbol well, the shipped and the status with the success pair.",
+      "states": [
+        "at-rest",
+        "pending",
+        "shipped",
+        "cancelled"
+      ],
+      "material": "Haze content fill on the surrounding material",
+      "surface": [
+        "frost-haze",
+        "resin"
+      ],
+      "geometry": "Content radius; spacing from the scale.",
+      "semantics": "Status is a word; the status colour reinforces it.",
+      "prismata": "Material, status tokens",
+      "product": "Order model and statuses",
+      "parity": [
+        "antd:Descriptions"
+      ],
+      "summary": "A completed or pending order, with items and totals."
+    },
+    {
+      "id": "shipping-selector",
+      "name": "Shipping selector",
+      "anatomy": "A Resin panel holding two options. Selected takes the selected tint.",
+      "states": [
+        "at-rest",
+        "selected",
+        "unavailable",
+        "focus-visible"
+      ],
+      "material": "Haze option fills",
+      "surface": [
+        "compact",
+        "resin",
+        "haze",
+        "control"
+      ],
+      "geometry": "Options keep the content radius.",
+      "semantics": "A radio group; each option states price and estimate together.",
+      "prismata": "Option material, selection weight",
+      "product": "Rates and estimates",
+      "motion": [
+        "selection"
+      ],
+      "parity": [
+        "antd:Radio.Group"
+      ],
+      "summary": "Delivery options with price and estimate."
+    },
+    {
+      "id": "delivery-estimate",
+      "name": "Delivery estimate",
+      "anatomy": "An estimate. When at rest or unavailable, a calendar glyph. When loading, a progress track and a progress arc.",
+      "states": [
+        "at-rest",
+        "loading",
+        "unavailable"
+      ],
+      "material": "Inherits",
+      "surface": [
+        "none"
+      ],
+      "geometry": "Inline.",
+      "semantics": "An absolute date, not only a relative phrase.",
+      "prismata": "Typography and colour",
+      "product": "Estimation and locale",
+      "parity": [
+        "antd:Typography"
+      ],
+      "summary": "When something will arrive."
+    },
+    {
+      "id": "wishlist-button",
+      "name": "Wishlist button",
+      "anatomy": "A Resin shell, its light, a Haze pad and a glyph.",
+      "states": [
+        "at-rest",
+        "saved",
+        "pressed",
+        "focus-visible"
+      ],
+      "material": "Resin pill or icon button",
+      "surface": [
+        "control"
+      ],
+      "geometry": "Pill; 44px target.",
+      "semantics": "A toggle with a pressed state and a name that says what it will do.",
+      "prismata": "Press recipe, the state-change recipe",
+      "product": "Persistence",
+      "motion": [
+        "press",
+        "selection"
+      ],
+      "parity": [
+        "mantine:ActionIcon"
+      ],
+      "summary": "Adds or removes an item from a saved list."
+    },
+    {
+      "id": "review",
+      "name": "Review",
+      "anatomy": "A Frost panel holding a raised Haze fill with five star filled glyphs, a review title, a review body, an author and an expand when at rest.",
+      "states": [
+        "at-rest",
+        "expanded"
+      ],
+      "material": "Haze content fill on the surrounding material",
+      "surface": [
+        "frost-haze"
+      ],
+      "geometry": "Content radius; spacing from the scale.",
+      "semantics": "The rating is text as well as stars.",
+      "prismata": "Material, rating rendering, expansion motion",
+      "product": "Moderation and sorting",
+      "motion": [
+        "list-in",
+        "list-out"
+      ],
+      "parity": [
+        "primereact:rating"
+      ],
+      "summary": "One review: rating, title, body, author and date."
+    },
+    {
+      "id": "rating-summary",
+      "name": "Rating summary",
+      "anatomy": "A Frost panel holding a raised Haze fill with an average when at rest, a count when at rest, five rows when at rest, an empty title when empty and an empty body when empty.",
+      "states": [
+        "at-rest",
+        "empty"
+      ],
+      "material": "Haze distribution bars",
+      "surface": [
+        "haze",
+        "frost"
+      ],
+      "geometry": "Content radius; spacing from the scale.",
+      "semantics": "The average and the count are both stated; bars are labelled.",
+      "prismata": "Bar material, figure typography",
+      "product": "How the average is computed",
+      "parity": [
+        "primereact:rating"
+      ],
+      "partOf": "review",
+      "summary": "Average rating with a distribution."
+    },
+    {
+      "id": "filter-panel",
+      "name": "Filter panel",
+      "anatomy": "A Frost panel holding a raised Haze size with a group title, a chip s: a Resin shell, its light, a Haze pad and a label, a chip m: a Resin shell, its light, a Haze pad, the selected tint when applied and a label and a chip l: a Resin shell, its light, a Haze pad and a label; and a raised Haze colour with a group title, a chip navy: a Resin shell, its light, a Haze pad and a label and a chip sand: a Resin shell, its light, a Haze pad, the selected tint when applied and a label. When applied, an applied note. Applied and applied take the selected tint.",
+      "states": [
+        "at-rest",
+        "applied",
+        "loading",
+        "focus-visible"
+      ],
+      "material": "Frost panel with Haze groups",
+      "surface": [
+        "frost",
+        "haze",
+        "control"
+      ],
+      "geometry": "Panel radius; controls are pills.",
+      "semantics": "Applied filters are announced and individually removable; counts update politely.",
+      "prismata": "Panel and group materials, the apply and clear motion",
+      "product": "The facets and their counts",
+      "parity": [
+        "antd:Collapse",
+        "primereact:accordion"
+      ],
+      "summary": "Faceted filters with counts and clear-all."
+    },
+    {
+      "id": "sort-select",
+      "name": "Sort select",
+      "anatomy": "A Resin shell holding a dipped Haze well, the value and a chevron glyph. When open, a Frost panel holding three options.",
+      "states": [
+        "at-rest",
+        "focus-visible",
+        "open"
+      ],
+      "material": "Haze well in a Resin shell",
+      "surface": [
+        "field",
+        "control",
+        "haze",
+        "frost"
+      ],
+      "geometry": "Pill.",
+      "semantics": "A select whose current ordering is announced on change.",
+      "prismata": "Materials, open motion",
+      "product": "The orderings offered",
+      "motion": [
+        "field-focus",
+        "field-invalid",
+        "field-valid",
+        "menu-in",
+        "menu-out"
+      ],
+      "parity": [
+        "antd:Select"
+      ],
+      "summary": "Ordering for a product list."
+    },
+    {
+      "id": "compare-table",
+      "name": "Compare table",
+      "anatomy": "A Resin panel holding a Haze fill with a header band, a sticky column, a corner, two headers and three rows.",
+      "states": [
+        "at-rest",
+        "focus-visible"
+      ],
+      "material": "Inherits the table surface",
+      "surface": [
+        "table",
+        "resin",
+        "haze"
+      ],
+      "geometry": "Sticky first column and header; differences are marked, not only coloured.",
+      "semantics": "A real table with row and column headers; differences are stated in text.",
+      "prismata": "Table surface, sticky treatment, difference marking",
+      "product": "Which attributes compare",
+      "parity": [
+        "antd:Table"
+      ],
+      "summary": "Products side by side by attribute."
+    },
+    {
+      "id": "recently-viewed",
+      "name": "Recently viewed",
+      "anatomy": "A Resin panel holding two cards, a Haze next card and a chevron right glyph when at rest or focus visible and a note that nothing is there yet when empty.",
+      "states": [
+        "at-rest",
+        "empty",
+        "focus-visible"
+      ],
+      "material": "Inherits from its cards",
+      "surface": [
+        "resin",
+        "haze"
+      ],
+      "geometry": "Scrolls within its own container; never the page.",
+      "semantics": "A labelled list; the strip is keyboard scrollable.",
+      "prismata": "Scroll surface, edge fade from the surrounding material",
+      "product": "Retention and privacy policy",
+      "motion": [
+        "list-in"
+      ],
+      "parity": [
+        "primereact:carousel"
+      ],
+      "summary": "A horizontal strip of previously seen products."
+    }
+  ]
+}
