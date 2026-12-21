@@ -2827,3 +2827,129 @@ Where core differs from the baseline, core follows it without asking. This resta
 the realignment plan (13 December 2026), which the component model's design had asked to depart
 from (its question 1A).
 
+
+## 2026-12-18 — Icons are drawn 1.5 times larger (R-65)
+
+During the navigation pass of the component model, Meridian changed the baseline itself, verbatim:
+
+> We do however think the icons should be 1.5x-2x larger than what's shown in the baseline for readability purposes. Update the baseline to reflect this, then core. Decide yourself what the enlargement factor should be between 1.5-2x.
+
+**R-65.** Every glyph is drawn at 1.5 times its old size, about the centre of the box it was drawn
+in, so the layout around it stands. Strokes stay 2pt. A control's own mark, such as a checkbox's
+check, is not an icon and keeps its box. The record holds the factor as `icon.scale`.
+
+The factor was Claude's call within Meridian's range. Beside 16pt text the old glyphs were 8 to
+12pt across, under the text's cap height. At 1.5x a 20pt box holds a 12 to 18pt glyph, which reads
+easily and still leaves room inside a 44pt target. At 2x the plus in a 44pt icon button would fill
+60% of it, and the tree's chevron would crowd its 36pt row.
+
+In the same message Meridian asked for Prismata's own icons, which an earlier agent drew and which
+are largely incomplete, to be updated and expanded as every other part of Prismata has been. That
+work starts in Sketch and comes to Meridian before any plan.
+
+**R-66: R-65 and the spacing floors (18 December 2026).** At 1.5x about the centre, glyphs crossed the
+spacing floors (R-46, 10A) in 40 places across 27 components. Put to Meridian as question 1 on
+core's PR #47 (A: grow the layouts; B: measure the floors to a glyph's box; C: draw each glyph as
+large as the floors allow). Meridian answered, verbatim:
+
+> Keep 1.5x and grow the layouts so the floors hold
+
+**R-66.** The factor stays 1.5, and every floor holds. Where a glyph would cross one, the layout makes room:
+an icon-only control whose glyph would cross the edge floor grows to 50pt, a symbol well or small
+badge grows by 4pt, and a glyph's gap and inset are measured from its new extent.
+
+**R-67: controls that hold a glyph (19 December 2026).** After R-66's first pass the check still
+failed in 59 places, most of them one case: at 1.5x a glyph's frame is 16 to 24pt across, and a
+44pt control keeps the 16pt floor above and below a glyph only up to 12pt. Put to Meridian as
+question 2 on core's PR #47 (A: controls keep 44pt and the floor inside a control is measured to
+the glyph's box; B: every control 56pt; C: each control 48 to 56pt; D: about 1.2x inside
+controls). Meridian answered, verbatim:
+
+> 2A
+
+**R-67.** Controls keep 44pt. Inside a control (a Shell no taller than `control.height`, 48pt), a
+glyph's edge and corner floors are measured to its box: what is drawn, divided by `icon.scale`
+about its centre. That is the extent it had before R-65, so a glyph may reach a quarter of its box
+past it. Its gap to a label is still measured from what is drawn. Outside a control nothing changes
+from R-66: symbol wells, fields, bars, gaps and the surfaces around them grow until the floors hold.
+The controls R-66 grew to 50pt return to 44. The record keeps `icon.control` at 44 and adds
+`icon.inControl: "box"`, which `tools/audit-spacing.mjs` reads, and `icon.field` (50pt): the well of a
+field whose glyph would cross the floor at 44, which is the search, date and date-time fields.
+
+## 2026-12-19 — Prismata's own icons: Meridian's answers to IC-1
+
+The icons proposal (IC-1, pass 7, in `baseline/proposals/icons/`) put ten questions to Meridian in
+`questions/2026-12-18-icons-questions.md`, with A recommended for each. Meridian answered, verbatim:
+
+> All recommended
+
+That is A for IC-1.1 to IC-1.10, as each was worded in the batch:
+
+- **IC-1.1 A.** The baseline's eighteen glyphs are redrawn on the new construction (a 24pt grid,
+  2pt strokes), in the same box and about the same centre. The stand-ins on the navigation boards
+  become the icons their labels name.
+- **IC-1.2 A.** An icon fills its box edge to edge and never reaches past it. The circle keyline's
+  outer edge meets the box, and open strokes span 22 of 24.
+- **IC-1.3 A.** The in-house set covers every glyph Prismata's catalogue draws: the 117 in the
+  proposal. Lucide stays for application content.
+- **IC-1.4 A.** Lucide stays in core as the extended set. Where an in-house icon covers the same
+  meaning, the Lucide file leaves the set: the 40 that share a name with ours, and at least 14
+  more that draw the same thing under another name. Lucide icons are never drawn into the boards.
+- **IC-1.5 A.** Lucide takes the 2pt stroke and is drawn 24/22 (1.09x) about its centre, so its
+  closed shapes meet our keylines.
+- **IC-1.6 A.** An icon is crisp ink in its label's colour. The surface under it bends with its
+  state; the icon does not.
+- **IC-1.7 A.** One drawing per icon, plus a drawing of its own for a 16pt box where detail closes
+  up: `attention`, `copy`, `trash`, `document` and `calendar`.
+- **IC-1.8 A.** `prismata` is redrawn on the grid, keeping its shape, for use at icon size. The
+  brand mark proper stays a separate asset.
+- **IC-1.9 A.** Every name that exists today stays. New icons take new names (`attention`,
+  `check-circle`, `close-circle`, `info-circle`, `help`).
+- **IC-1.10 A.** `eye-off` stays the slashed eye, its strokes cut 2pt clear of the slash.
+
+These answers cover the decisions in the batch, not a plan; the plan comes to Meridian next.
+
+Measured against R-65: R-65 asked for icons "1.5x-2x larger than what's shown in the baseline", and
+R-66 kept 1.5x. Under IC-1.1 A and IC-1.2 A, the glyphs that reach past their box today come back
+inside it. Comparing drawn geometry (the stroke stays 2pt) with each glyph before R-65, the eye and
+`eye-off` end at about 1.09x, `copy` 1.16x, `calendar` 1.23x and `search` 1.32x. The others land
+between 1.39x and 1.52x, except `alert` and `info`, which pass 2x. The batch showed these sizes as IC-1.1's table
+and offered R-65's reach as IC-1.2 C. The plan puts this to Meridian as its own question before
+anything is built.
+
+**The plan, and the five icons (IC-2).** The plan (`plan/2026-12-19-icons-plan.md`) asked two
+questions: IC-2.1, whether `eye`, `eye-off`, `copy`, `calendar` and `search` keep R-65's size
+(A) or come inside their box as IC-1.2 A answered (B); and IC-2.2, approval of the plan as
+written. Meridian answered, verbatim:
+
+> 1A 2A
+
+- **IC-2.1 A.** Those five are drawn on the new construction, then enlarged about the centre to
+  today's extent, so they reach past their box as R-65 built them (IC-1.2 C for these five only).
+  The other 112 stay inside their box.
+- **IC-2.2 A.** The plan is approved as written, with its Lucide list and Claude's calls.
+
+**The proposal retires (plan step 6), 20 December 2026.** Meridian merged #48:
+
+> merge #48
+
+Every IC-1 and IC-2 answer is built there. The 117 drawings and their construction are
+`record/icons.json`, written by `tools/icons/render.mjs`. The builder draws them with `drawIcon`,
+`tools/check-icons.mjs` checks them in the ten documents (`tools/plant-icons.mjs` plants five
+faults), and core's sprite and `assets/icons/` are written from the same record. The rest of the
+folder served only the proposal: `hosts.mjs` and `check-placement.mjs` placed the new icons in
+copies of 04, 05 and 09 for its own document, and `artifact/` made its companion page. Meridian's
+words were already in this file, and its questions and plan are in `questions/` and `plan/`. The
+folder went to the Trash as `prismata-proposal-icons-IC1-2026-12-20`. Nothing in the record's
+values, the builder or the ten documents changed for this. Asked whether to delete the companion
+page (recommended), Meridian answered:
+
+> Delete the page but replace it with a proper addition to the docs and the design system website
+
+What the page showed that the docs lacked goes to core's icon chapter (`docs/icons.md`, with its
+gallery, `assets/icons.js`) and to the website's Icons page, drawn live from the sprite and
+`record/icons.json`; no board export goes into core or the site (c30ty). Core's half is #51 and the
+website's is prismata-preview #18. The page was deleted on 20 December 2026, once both were open.
+IC-1's status in `refinements.json` stays "ruled": that
+status is copied into `seed.json`, which the build stamps hash, so editing it would mark all ten
+documents stale with no value changed.

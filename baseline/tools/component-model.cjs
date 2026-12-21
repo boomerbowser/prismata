@@ -10,7 +10,8 @@
 // A drawing is compared by its leaves: the shapes and texts of a cell, depth first, with
 // groups set aside. A glyph is drawn as strokes (layers named "Glyph / <stroke>", group or
 // not); a run of strokes is read as glyphs by the stroke lists in patterns.json, each glyph one
-// leaf, "Glyph / <glyph>". A symbol part names its glyph with drawnAs; one that does not (a
+// leaf, "Glyph / <glyph>"; an icon drawn from record/icons.json (a group "Icon / <id>", IC-1) is one
+// such leaf. A symbol part names its glyph with drawnAs; one that does not (a
 // pattern's icon, which each instance chooses) matches any one glyph.
 // The model's leaves are matched in order. A drawn leaf the model does not expect there may
 // be a state layer (drawn by a state family or a dark refinement: each may appear only in the
@@ -123,6 +124,7 @@
       };
       (function walk(n) {
         for (const l of n.layers || []) {
+          if (/^Icon \//.test(l.name) && !/^Icon set \//.test(l.name)) { flush(); out.push('Glyph / ' + l.name.slice(7)); continue; } // IC-1: an icon is one glyph, its hidden box and parts set aside
           if (/^Glyph \//.test(l.name)) { run.push(l.name.slice(8)); continue; }
           if (l.layers && l.layers.length) walk(l); else if (!l.layers) { flush(); out.push(l.name); }
         }

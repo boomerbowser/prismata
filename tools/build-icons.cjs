@@ -4,27 +4,43 @@
  * committed, so the package and every library get them without a package
  * manager. The source is a devDependency used only to produce them.
  *
- * Prismata's own fifteen symbols are original work and are authoritative. A
- * sourced icon never replaces one of them, even where the names collide.
+ * Prismata's own icons are original work and are authoritative. They are drawn in
+ * the baseline's record (baseline/record/icons.json, IC-1, Meridian 19 December 2026)
+ * and written here into the sprite. A sourced icon never replaces one of them, even
+ * where the names collide, and a sourced icon that draws the same thing under another
+ * name leaves the set (IC-1.4).
  */
 const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
-const SOURCE = path.join(ROOT, 'node_modules/lucide-static/icons');
+/* LUCIDE_SOURCE points at another copy of lucide-static's icons (the locked version, when the installed one differs). */
+const SOURCE = process.env.LUCIDE_SOURCE || path.join(ROOT, 'node_modules/lucide-static/icons');
 const OUT = path.join(ROOT, 'packages/npm/assets/icons');
 const MANIFEST = path.join(OUT, 'manifest.json');
 const SPRITE = path.join(ROOT, 'packages/npm/assets/icons.svg');
 const LICENSE_OUT = path.join(ROOT, 'packages/npm/licenses/lucide-LICENSE.txt');
 
 const TARGET = 1000;
+const SET = JSON.parse(fs.readFileSync(path.join(ROOT, 'baseline/record/icons.json'), 'utf8'));
 
-/* Prismata's original symbols. These are drawn for Prismata and stay in the
-   sprite unchanged; the vendored set must never overwrite them. */
-const ORIGINAL = ['prismata', 'layers', 'document', 'directions', 'workspace',
-  'conversation', 'library', 'check', 'attention', 'alert', 'info', 'sparkle', 'chevron',
-  /* the baseline's close and search glyphs (call 4A, 18 Dec 2026): Lucide's search leaves the files */
-  'close', 'search'];
+/* Prismata's own icons (IC-1): every icon the record draws, and the 16px drawing of
+   each that has one, as `<id>-16`. The sprite holds them; the vendored set never
+   overwrites them. */
+const OWN = SET.icons.map((i) => i.id);
+const SMALL = SET.icons.filter((i) => i.s).map((i) => i.id + '-16');
+const ORIGINAL = [...OWN, ...SMALL];
+
+/* Lucide files that draw what one of ours draws under another name (IC-1.4): they
+   leave the set, so a component never has two answers. */
+const SAME_AS_OURS = {
+  x: 'close', 'circle-check': 'check-circle', 'circle-help': 'help', 'circle-question-mark': 'help',
+  'alert-triangle': 'attention', 'external-link': 'external', 'arrow-up-down': 'sort',
+  'trending-up': 'trend-up', 'rotate-ccw': 'refresh', ellipsis: 'more', 'wifi-off': 'offline',
+  'volume-x': 'volume-off', minimize: 'fullscreen-exit', 'shopping-cart': 'cart',
+  'shopping-bag': 'bag', 'credit-card': 'card', pencil: 'edit', sliders: 'settings',
+  'bar-chart': 'chart-bar', 'user-round': 'user',
+};
 
 /* Excluded wholesale: third-party marks carry their own trademark terms that a
    design system must not relicense, and directional/numeric variants multiply
@@ -57,9 +73,7 @@ function isWanted(name) {
   return !EXCLUDE_PATTERNS.some((p) => p.test(name));
 }
 
-/* Reduce a sourced SVG to the path geometry only. Prismata's stylesheet supplies
-   stroke width, caps, joins and currentColor, so carrying them per file would
-   duplicate the contract in 1000 places and let them drift. */
+/* Reduce a sourced SVG to the path geometry only; strokes are set again below. */
 function normalise(svg) {
   const inner = svg
     .replace(/<!--[\s\S]*?-->/g, '')
@@ -74,6 +88,13 @@ function normalise(svg) {
     return inner.replace(/\s(stroke-width|stroke|fill)="[^"]*"/g, '');
   }
   return inner;
+}
+
+/* Every stroked element draws 2px whatever the icon's size: its own stroke width outranks a
+   stylesheet's, and a non-scaling stroke keeps the width when the icon is drawn larger or smaller. */
+function twoPx(inner) {
+  return inner.replace(/<(path|circle|rect|line|polyline|polygon|ellipse)\b((?:(?!\/?>)[\s\S])*?)(\/?)>/g, (m, tag, attrs, close) =>
+    /stroke="none"/.test(attrs) ? m : `<${tag}${attrs.replace(/\s(stroke-width|vector-effect)="[^"]*"/g, '').replace(/\s+$/, '')} stroke-width="2" vector-effect="non-scaling-stroke"${close}>`);
 }
 
 function titleCase(name) {
@@ -103,7 +124,8 @@ if (missing.length) {
   console.error(`Required icons not in the source set: ${missing.join(', ')}`);
   process.exit(1);
 }
-const selected = [...new Set([...chosen, ...REQUIRED])].filter((n) => !ORIGINAL.includes(n)).sort();
+/* Ours and their duplicates come out after the slice, so the slice itself stays as it was. */
+const selected = [...new Set([...chosen, ...REQUIRED])].filter((n) => !ORIGINAL.includes(n) && !SAME_AS_OURS[n]).sort();
 
 /* Icon identifiers in the manifest are public contract (adoption chapter), so
    an icon leaves the set only in a major version, and never silently. Every
@@ -128,28 +150,40 @@ for (const name of selected) {
   const raw = fs.readFileSync(path.join(SOURCE, `${name}.svg`), 'utf8');
   const inner = normalise(raw);
   if (!inner) { skipped += 1; continue; }
-  const file = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>\n`;
+  /* IC-1.5 A: Lucide takes Prismata's stroke, 2px at every size, and is drawn 24/22 (1.09x)
+     about its centre (the view box 1 1 22 22), so its closed shapes meet our keylines. */
+  const file = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 1 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" overflow="visible">${twoPx(inner)}</svg>\n`;
   fs.writeFileSync(path.join(OUT, `${name}.svg`), file);
   entries.push({ id: name, name: titleCase(name), source: 'lucide', license: 'ISC' });
 }
 
-/* Prismata's originals are recorded in the manifest and read from the sprite. */
-const spriteText = fs.readFileSync(SPRITE, 'utf8');
-for (const name of ORIGINAL) {
-  if (!spriteText.includes(`id="${name}"`)) {
-    console.error(`Original symbol missing from the sprite: ${name}`);
-    process.exit(1);
-  }
-  entries.push({ id: name, name: titleCase(name), source: 'prismata', license: 'original' });
+/* Prismata's own icons are written into the sprite from the record (IC-1): a 24px
+   view box drawn 2px at every size, each path carrying its own stroke so the
+   stylesheet's 1.8 cannot thin it; five pass their box as R-65 drew them (IC-2.1 A). */
+const symbol = (id, inner) => `<symbol id="${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" overflow="visible">${twoPx(inner)}</symbol>`;
+fs.writeFileSync(SPRITE, '<svg xmlns="http://www.w3.org/2000/svg">\n' + SET.icons.flatMap((i) => [symbol(i.id, i.d), ...(i.s ? [symbol(i.id + '-16', i.s)] : [])]).join('\n') + '\n</svg>\n');
+/* Each of Prismata's own icons carries what the record says of it: its group, the components
+   that draw it, how far past its box it reaches (IC-2.1 A) and why it is tight, if it is. The
+   documentation's gallery and tables read them from here. */
+for (const i of SET.icons) {
+  entries.push({
+    id: i.id, name: titleCase(i.id), source: 'prismata', license: 'original', group: i.group, usedBy: i.cites,
+    ...(i.s && { small: i.id + '-16' }), ...(i.reach && { reach: i.reach }), ...(i.tight && { tight: i.tight }),
+  });
+  if (i.s) entries.push({ id: i.id + '-16', name: titleCase(i.id) + ' (16px)', source: 'prismata', license: 'original', group: i.group, drawnFor: 16, smallOf: i.id });
 }
 entries.sort((a, b) => a.id.localeCompare(b.id));
 
 fs.writeFileSync(MANIFEST, JSON.stringify({
   $description:
-    'Prismata icon set. Every icon is a 24px view box with 1.8px strokes, round caps and ' +
-    'joins, and currentColor, so it inherits tested foreground colours. Stroke width, caps ' +
-    'and joins are supplied by the stylesheet and are deliberately absent from the files.',
-  grid: { viewBox: '0 0 24 24', strokeWidth: 1.8, linecap: 'round', linejoin: 'round' },
+    'Prismata icon set. Every icon is drawn on a 24px grid with 2px strokes at every size ' +
+    '(each path carries stroke-width="2" and vector-effect="non-scaling-stroke"), round caps ' +
+    'and joins, and currentColor, so it inherits tested foreground colours. Prismata\'s own ' +
+    'icons are sprite symbols drawn from the baseline\'s record (IC-1); Lucide\'s are files ' +
+    'drawn 24/22 about their centre (view box 1 1 22 22) so they meet the same keylines.',
+  grid: { viewBox: '0 0 24 24', strokeWidth: 2, linecap: 'round', linejoin: 'round', lucideViewBox: '1 1 22 22' },
+  construction: SET.construction,
+  groups: [...new Set(SET.icons.map((i) => i.group))],
   total: entries.length,
   required: REQUIRED,
   sources: {
@@ -160,7 +194,7 @@ fs.writeFileSync(MANIFEST, JSON.stringify({
 }, null, 2) + '\n');
 
 /* Carry the upstream licence into the package. */
-const licenseSource = path.join(ROOT, 'node_modules/lucide-static/LICENSE');
+const licenseSource = path.join(SOURCE, '../LICENSE');
 fs.mkdirSync(path.dirname(LICENSE_OUT), { recursive: true });
 fs.copyFileSync(licenseSource, LICENSE_OUT);
 

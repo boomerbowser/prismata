@@ -18,6 +18,7 @@ import { checkTintOrder } from './check-tint-order.mjs';
 import { checkRingCentre } from './check-ring-centre.mjs';
 import { checkDialogRim } from './check-dialog-rim.mjs';
 import { checkAtmosphere } from './check-atmosphere.mjs';
+import { checkIcons } from './check-icons.mjs';
 import { resolveBaseline } from './baseline-file.mjs';
 import { checkStamps } from './build-stamp.mjs';
 import path from 'node:path';
@@ -1269,6 +1270,7 @@ if (RETIRED) console.log(`retired (step 10): ${RETIRED_MOTION.join(', ')}, the M
 }
 { const n = checkTintOrder(pages, fails); console.log(`checked ${n} selected tints lie under their labels and glyphs (R-31)`); }
 { const n = checkRingCentre(pages, fails); console.log(`checked ${n} loading rings without a label sit in the centre of their shells`); }
+{ const set = JSON.parse(fs.readFileSync(path.join(ROOT, seed.icon.set), 'utf8')), r = checkIcons(pages, set, fails); console.log(`checked ${r.icons} icons (${r.ids} of the set's ${set.icons.length}) are drawn from record/icons.json, 2pt, inside their box (IC-1)`); }
 { const n = checkSpacing(pages, seed, fails); console.log(`checked spacing: ${n.cells} cells, ${n.measures} measures at or above the floors (10A, 11A); ${n.rims} field rims at 12pt (R-50)`); }
 { const n = checkRuledMotion(pages, seed, fails); console.log(`checked ${n.recipes} ruled recipes, ${n.boards} boards and ${n.frames} frames (R-45 with 6A to 9A, MD-43, NM-2, 18A)`); }
 { const n = checkProposals(pages, seed, fails, RETIRED); console.log(`checked ${n.timing} motion timing rows (M-6, option C ruled by R-42), ${n.spacing} spacing tiles and pairs (SP-1, ruled R-41) and ${n.dark} dark proposal cells (DK-3, a proposal)`); }

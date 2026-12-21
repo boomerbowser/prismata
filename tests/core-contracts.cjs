@@ -1808,26 +1808,41 @@ check('the icon gallery addresses its files relative to the package', () => {
   assert.ok(!/['"`]\.\.\/assets\/icons\.svg/.test(script), 'icons.js addresses the sprite relative to the page');
 });
 
-/* Call 4A (18 December 2026): the sprite's check, close and search are the
-   baseline's glyphs (build.js GLYPH), 2px at every size, so their strokes do not
-   scale with the icon; and each is in the manifest as an original. */
-check('the check, close and search symbols are the baseline\'s, 2px at every size', () => {
+/* IC-1 (Meridian, 19 December 2026): the sprite draws Prismata's own icons from the baseline's
+   record, baseline/record/icons.json, each path 2px at every size; each is one original in the
+   manifest, no sourced file of the same name competes, and the Lucide files that draw the same
+   thing under another name have left the set (IC-1.4). Lucide is drawn 24/22 about its centre,
+   2px at every size (IC-1.5). */
+check('the sprite draws the record\'s icons, 2px at every size, and Lucide follows', () => {
   const sprite = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/icons.svg'), 'utf8');
-  const want = {
-    check: 'M5.74 12.94l3.4 3.4M11.07 15.92l6.18-7.36',
-    close: 'M7.76 7.76l8.48 8.48M16.24 7.76l-8.48 8.48',
-    search: 'M15.84 9.84a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM14.96 15.5l3.68 3.68',
-  };
+  const set = require('../baseline/record/icons.json');
   const manifest = require('../packages/npm/assets/icons/manifest.json');
-  for (const [id, d] of Object.entries(want)) {
+  const drawn = (sym) => sym.replace(/ stroke-width="2" vector-effect="non-scaling-stroke"/g, '');
+  for (const i of set.icons) for (const [id, d] of [[i.id, i.d], ...(i.s ? [[i.id + '-16', i.s]] : [])]) {
     const sym = new RegExp(`<symbol id="${id}"[^>]*>(.*?)</symbol>`).exec(sprite);
     assert.ok(sym, `the sprite has no ${id}`);
-    assert.ok(sym[1].includes(`d="${d}"`), `${id} is not the baseline's glyph`);
-    assert.ok(/stroke-width="2"/.test(sym[1]) && /vector-effect="non-scaling-stroke"/.test(sym[1]), `${id}'s stroke scales with the icon`);
-    const entries = manifest.icons.filter((e) => e.id === id);
-    assert.deepEqual(entries.map((e) => e.source), ['prismata'], `${id} is not one original in the manifest`);
+    assert.equal(drawn(sym[1]), d, `${id} is not the record's drawing`);
+    for (const el of sym[1].match(/<(path|circle|rect)\b[^>]*>/g)) if (!/stroke="none"/.test(el)) assert.ok(/stroke-width="2"/.test(el) && /vector-effect="non-scaling-stroke"/.test(el), `${id}'s stroke scales with the icon`);
+    assert.deepEqual(manifest.icons.filter((e) => e.id === id).map((e) => e.source), ['prismata'], `${id} is not one original in the manifest`);
+    assert.ok(!fs.existsSync(path.join(__dirname, '../packages/npm/assets/icons', `${id}.svg`)), `a sourced ${id} file still competes with the sprite`);
   }
-  assert.ok(!fs.existsSync(path.join(__dirname, '../packages/npm/assets/icons/search.svg')), 'a sourced search file still competes with the sprite');
+  for (const id of ['x', 'circle-check', 'circle-help', 'circle-question-mark', 'alert-triangle', 'external-link', 'arrow-up-down', 'trending-up', 'rotate-ccw', 'ellipsis', 'wifi-off', 'volume-x', 'minimize', 'shopping-cart', 'shopping-bag', 'credit-card', 'pencil', 'sliders', 'bar-chart', 'user-round'])
+    assert.ok(!fs.existsSync(path.join(__dirname, '../packages/npm/assets/icons', `${id}.svg`)), `Lucide's ${id} draws what one of ours draws and is still in the set`);
+  for (const e of manifest.icons.filter((x) => x.source === 'lucide').slice(0, 50)) {
+    const f = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/icons', `${e.id}.svg`), 'utf8');
+    assert.ok(/viewBox="1 1 22 22"/.test(f), `Lucide's ${e.id} is not drawn 24/22 about its centre`);
+    assert.ok(!/<(path|circle|rect|line|polyline|polygon|ellipse)\b(?![^>]*vector-effect="non-scaling-stroke")[^>]*>/.test(f.replace(/<[^>]*stroke="none"[^>]*>/g, '')), `Lucide's ${e.id} has a stroke that scales`);
+  }
+  const css = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
+  assert.ok(/svg:has\(> use\[href\*="icons\.svg#"\]\) \{\s*overflow: visible;/.test(css), 'an icon svg clips a glyph that reaches past its box');
+  assert.ok(/overflow: visible;[\s\S]*?margin: calc\(\(var\(--pr-icon-scale, 1\.5\) - 1\) \/ 2 \* 20px\);/.test(css), 'an icon svg gives its glyph no room (R-66)');
+  // R-67 ("2A"): controls keep 44; a symbol well and a field holding the magnifier or calendar grow to their 1.5x glyph
+  const tokens = JSON.parse(fs.readFileSync(path.join(__dirname, '../packages/npm/tokens/prismata.json'), 'utf8'));
+  const icon = tokens.component.icon;
+  assert.ok(!('control' in icon), 'an icon-only control size survives R-67, which keeps controls at 44');
+  assert.ok(/inline-size:var\(--pr-symbol-well-size,36px\);/.test(css), 'the symbol well is not 36, as the boards draw it around its 1.5x glyph (R-67)');
+  assert.ok(/\.pr-field-shell:has\(use:is\(\[href\$="#search"\], \[href\$="#eye"\], \[href\$="#eye-off"\], \[href\$="#minus"\], \[href\$="#plus"\]\)\) :is\(input,select\) \{\s*min-height: var\(--pr-icon-field, 50px\);/.test(css), 'a field holding the magnifier, the eye or a stepper keeps a 44 well, where the boards draw 50 (R-67)');
+  assert.ok(/\.pr-field-shell:has\(use\[href\$="#calendar"\]\) :is\(input,select\) \{\s*min-height: max\(var\(--pr-icon-field, 50px\), 52px\);/.test(css), 'a field holding the calendar is not the 52 the boards draw (R-67)');
 });
 
 /* The baseline lays a Haze pad 8pt inside a button group's plane (04
