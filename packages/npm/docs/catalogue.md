@@ -34,7 +34,7 @@ Every component is made of one or more of these surfaces. Its Surface row names 
 | --- | --- | --- | --- | --- |
 | <a id="surface-plastic"></a>**Plastic foundation** `plastic` | Plastic | <code>.pr-plastic</code> | 6 | The root scene or window. One contextual, opaque foundation per view; never a component. |
 | <a id="surface-frost"></a>**Frost panel** `frost` | Frost | <code>.pr-frost</code> | 49 | Intermediate task frames and every transient surface that opens over content: side panels, drawers, sheets and app bars, and menus, popovers, tooltips and toasts (R15e). Reading content inside it sits on Haze. `.pr-frost.bar` is a transient overlay shaped as a row of controls, a pill with 4px padding: the selection toolbar over highlighted text. `.pane` takes the content radius, for a pane beside content: a navigation rail, a filter panel, a workspace pane. `.flat` drops the grain. `.docked` is a pane docked to the window's edges, with no rim, radius or shadow: an app bar, a sidebar. `.sheet` slides over content from an edge, with the `--pr-edge` rim, the content radius and the float shadow: a drawer. `.reading` holds a Haze reading fill on `::after`, inset by `--pr-frost-reading-inset` (default `--pr-haze-inset`): a toast, a popover. `.flat` composes with `.pane`, `.docked` and `.sheet` (2.7.0). |
-| <a id="surface-haze"></a>**Haze reading surface** `haze` | Haze | <code>.pr-haze</code> | 43 | Anything read: cards, rows, panels, wells, forms, messages, decisions. 80% fill, 1.95px feather on an isolated paint layer, crisp foreground. `.pr-well` is the same recipe recessed into a Frost or Resin frame. `.pr-haze.overlay` is the recessed overlay: a transient overlay opened inside a pane that is already lifted, drawn as a flat Haze fill with the `--pr-edge` rim and the content shadow, so it can be told from the pane it sits in. `.inset` is a reading card with no border box, its fill inset by `--pr-haze-inset` and no shadow under it: an alert, a result, a product card. `.flush` is the same card filled to its own edge: a thumbnail, a slide, a chart node. `.flat` is the fill on the element itself, with no feather and no layer: a list or accordion row. `.flat.sunken` falls back to the alternate surface instead of the surface: a placeholder. `.raised` gives raised elevation; `.dipped` sinks inward with inner layers only. |
+| <a id="surface-haze"></a>**Haze reading surface** `haze` | Haze | <code>.pr-haze</code> | 46 | Anything read: cards, rows, panels, wells, forms, messages, decisions. 80% fill, 1.95px feather on an isolated paint layer, crisp foreground. `.pr-well` is the same recipe recessed into a Frost or Resin frame. `.pr-haze.overlay` is the recessed overlay: a transient overlay opened inside a pane that is already lifted, drawn as a flat Haze fill with the `--pr-edge` rim and the content shadow, so it can be told from the pane it sits in. `.inset` is a reading card with no border box, its fill inset by `--pr-haze-inset` and no shadow under it: an alert, a result, a product card. `.flush` is the same card filled to its own edge: a thumbnail, a slide, a chart node. `.flat` is the fill on the element itself, with no feather and no layer: a list or accordion row. `.flat.sunken` falls back to the alternate surface instead of the surface: a placeholder. `.raised` gives raised elevation; `.dipped` sinks inward with inner layers only. |
 | <a id="surface-resin"></a>**Resin plane** `resin` | Resin | <code>.pr-resin</code> | 13 | One floating Resin plane with no reading fill of its own, pill-shaped unless it is a panel: a player's transport bar, a pinned element, a Resin handle over imagery or between regions. Its glass sits on `::before` beside its content so controls inside it keep their own glass (P-35 A), while a nested Resin plane still loses its backdrop filter. A plane whose controls are labels to be read holds a Haze fill as well, and is a dock. `.pr-resin.transport` is the media transport: the pill with 4px block and 12px inline padding around its 48px controls (58px tall with its rim), with tabular time readouts, wrapping to a second row in a player narrower than 420px. `.pr-media` is the stage it sits on (the content radius, the letterbox, `--pr-media-aspect` and `--pr-media-fit`), and `.pr-media-bar` is the region inset 12px, or the safe area in full screen, that holds the transport. `.flat` drops the sheen layers, for a plane that is a mark rather than a control: a step or timeline marker. `.divider` is the handle between resizable regions: the Resin fill and blur only, with no rim, shadow or sheen, falling back to the outline colour (2.7.0). |
 | <a id="surface-resin-panel"></a>**Resin panel** `resin-panel` | Resin | <code>.pr-resin.panel</code> | 1 | The Resin plane with the content radius instead of the pill, for a floating control plane that is a rectangle: a floating window, a media control bar wider than it is tall. Same fill, rim, blur and float shadow; only the geometry changes. |
 | <a id="surface-control"></a>**Resin control** `control` | Resin + Haze | <code>.pr-button</code> | 16 | An action: a Resin shell with the 8px-inset Haze reading pad and the optical sheen. Pill geometry with `.pr-button`, which coats a `button` or an `a`; `.pr-control` coats any element. `.primary` tints the pad, `.quiet` removes it, `.danger` adds the destructive boundary. Selected state is the primary pad plus label weight 800. |
@@ -606,7 +606,7 @@ Adjacent actions sharing one Resin plane with internal hairlines. One Resin plan
 
 ### Split button
 
-A default action and an adjacent disclosure that opens related actions. One Resin plane, its light and a Haze pad, holding an action with a label and an action with a glyph, with a hairline between. It opens a menu.
+A default action and an adjacent disclosure that opens related actions. One Resin plane, its light and a Haze pad, holding an action with a label and an action with a glyph, with a hairline between. It uses the menu.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, hover, focus, open, disabled</td></tr>
@@ -2373,12 +2373,12 @@ Surfaces that sit above the scene. Prismata supplies the material and the separa
 
 ### Dialog
 
-A Resin frame over the product's overlay, a Haze reading surface holding title and body, and actions on Resin 16px below.
+A Resin frame over the product's overlay, a Haze reading surface holding title and body, and actions on Resin 16px below. The product’s view. When opening, open or closing, the overlay and a Resin panel holding a raised Haze decision surface with a title and a body, a cancel button and a confirm button in the primary colour. It uses the scrim.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>closed, opening, open, closing</td></tr>
 <tr><th scope="row">Material</th><td>Product's overlay; Resin frame (float shadow, dialog rim) with Haze reading surface inside</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-dialog">Dialog</a> → <a href="#surface-overlay">Overlay</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-dialog">Dialog</a> → <a href="#surface-overlay">Overlay</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Panel radius (34px) and 16px padding on the Resin frame; 18px radius on the Haze reading surface with actions 16px below</td></tr>
 <tr><th scope="row">Semantics</th><td>Real modal semantics with a named dialog, focus containment, Escape, and focus return to the trigger</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Scrim, surface, entrance and exit motion, elevation</td></tr>
@@ -2389,7 +2389,7 @@ A Resin frame over the product's overlay, a Haze reading surface holding title a
 
 ### Drawer
 
-An edge-anchored panel over the product's overlay, with a label and a close control.
+An edge-anchored panel over the product's overlay, with a label and a close control. The product’s view. When open or dragging, the overlay and a Frost panel holding a label, a quiet close button and three rows. It uses the scrim.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>closed, open, dragging</td></tr>
@@ -2405,7 +2405,7 @@ An edge-anchored panel over the product's overlay, with a label and a close cont
 
 ### Menu
 
-A Frost popover of actions, with optional groups, separators and checkable items.
+A Frost popover of actions, with optional groups, separators and checkable items. A trigger button. When open, highlighted, disabled item or checked item, a Frost panel holding three items.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>closed, open, highlighted, disabled-item, checked-item</td></tr>
@@ -2421,7 +2421,7 @@ A Frost popover of actions, with optional groups, separators and checkable items
 
 ### Context menu
 
-Menu anatomy opened at a pointer position or from a keyboard context key.
+Menu anatomy opened at a pointer position or from a keyboard context key. The product’s view. When open, a Frost panel holding three items. It uses the menu.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>closed, open</td></tr>
@@ -2437,7 +2437,7 @@ Menu anatomy opened at a pointer position or from a keyboard context key.
 
 ### Popover
 
-An anchored Frost surface holding arbitrary content, with optional arrow.
+An anchored Frost surface holding arbitrary content, with optional arrow. A trigger button. When open or repositioned, an arrow and a Frost panel holding a raised Haze reading fill with a title and a body. It uses the overlay arrow.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>closed, open, repositioned</td></tr>
@@ -2453,12 +2453,12 @@ An anchored Frost surface holding arbitrary content, with optional arrow.
 
 ### Hover card
 
-A popover that opens on hover or focus after a delay, showing preview content.
+A popover that opens on hover or focus after a delay, showing preview content. A link. When opening, open or closing, a Frost panel holding a raised Haze reading fill with an avatar, a title and a body. It uses the anchor and the avatar.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>closed, opening, open, closing</td></tr>
 <tr><th scope="row">Material</th><td>Shared with Popover</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-frost">Frost panel</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Shared with Popover</td></tr>
 <tr><th scope="row">Semantics</th><td>Must also open on keyboard focus; never contains the only route to an action</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Surface, open and close delays</td></tr>
@@ -2469,7 +2469,7 @@ A popover that opens on hover or focus after a delay, showing preview content.
 
 ### Tooltip
 
-Short supplemental text on a small Frost surface, anchored to its trigger.
+Short supplemental text on a small Frost surface, anchored to its trigger. A trigger button. When visible, an arrow and a Frost panel holding a line of text. It uses the overlay arrow.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>hidden, visible</td></tr>
@@ -2485,7 +2485,7 @@ Short supplemental text on a small Frost surface, anchored to its trigger.
 
 ### Scrim
 
-The overlay layer separating a modal from the scene beneath it.
+The overlay layer separating a modal from the scene beneath it. The product’s view. When visible, the overlay.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>hidden, visible</td></tr>
@@ -2501,7 +2501,7 @@ The overlay layer separating a modal from the scene beneath it.
 
 ### Portal
 
-A mechanism for rendering an overlay outside its layout parent.
+A mechanism for rendering an overlay outside its layout parent. Nothing of its own is drawn.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>mounted, unmounted</td></tr>
@@ -2516,12 +2516,12 @@ A mechanism for rendering an overlay outside its layout parent.
 
 ### Floating window
 
-A draggable, resizable panel that stays within the viewport.
+A draggable, resizable panel that stays within the viewport. A Resin panel holding a title, a close glyph, a Haze content fill with a body and a resize handle.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest, dragging, resizing, focus-visible</td></tr>
 <tr><th scope="row">Material</th><td>Resin panel</td></tr>
-<tr><th scope="row">Surface</th><td><a href="#surface-resin-panel">Resin panel</a></td></tr>
+<tr><th scope="row">Surface</th><td><a href="#surface-resin-panel">Resin panel</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Panel radius; the resize handle reaches 44px.</td></tr>
 <tr><th scope="row">Semantics</th><td>role="dialog" when modal-like; focus is trapped only when it is modal.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Material, elevation, drag and resize motion</td></tr>
@@ -2532,7 +2532,7 @@ A draggable, resizable panel that stays within the viewport.
 
 ### Overlay arrow
 
-The pointer that ties a popover or tooltip to its trigger.
+The pointer that ties a popover or tooltip to its trigger. An arrow and the overlay it belongs to, which gives it its material.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest</td></tr>

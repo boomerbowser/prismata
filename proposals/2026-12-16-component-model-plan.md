@@ -180,3 +180,17 @@ Meridian, answering the five calls listed at the top of PR #42 ("Needs your word
   families or modes it may appear in;
 - `focus` and `signal` as held states in core's stylesheet, for the specimens;
 - a `roles` map in each platform register, proposed, added as roles are first used.
+
+## Answer, 17 December 2026 (PR #43's six calls)
+
+> Approve the calls
+
+Meridian, answering the six calls listed at the top of PR #43 ("Needs your word"):
+- stand-ins for product content: `slot` parts with a `standIn` named in `patterns.json`;
+- the baseline's notes and part-way movement copies, set aside by the checks, with the
+  part-way copy a run of the cell's own parts;
+- material layers: Frost's grain follows a Frost leaf; the menu's row highlight is the
+  convex family's layer;
+- the `component` and `repeats` fields on a part;
+- `.pr-overlay-arrow` in core, drawn as the baseline draws it;
+- the roles `overlay`, `display` and `navigation` in every platform register, proposed.

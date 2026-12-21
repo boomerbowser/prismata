@@ -113,7 +113,7 @@
     {
       "id": "split-button",
       "name": "Split button",
-      "anatomy": "One Resin plane, its light and a Haze pad, holding an action with a label and an action with a glyph, with a hairline between. It opens a menu.",
+      "anatomy": "One Resin plane, its light and a Haze pad, holding an action with a label and an action with a glyph, with a hairline between. It uses the menu.",
       "states": [
         "default",
         "hover",
