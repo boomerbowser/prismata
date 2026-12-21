@@ -4113,7 +4113,9 @@
       "category": "media",
       "surface": [
         "compact",
-        "overlay"
+        "overlay",
+        "resin",
+        "haze"
       ],
       "motion": [
         "media-in",
@@ -4133,7 +4135,8 @@
       "name": "Lightbox",
       "category": "media",
       "surface": [
-        "overlay"
+        "overlay",
+        "control"
       ],
       "motion": [
         "media-in",

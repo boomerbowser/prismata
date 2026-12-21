@@ -159,6 +159,17 @@
    ]
   },
   {
+   "category": "media",
+   "file": "media.json",
+   "components": [
+    "video-player",
+    "audio-player",
+    "media-controls",
+    "gallery",
+    "lightbox"
+   ]
+  },
+  {
    "category": "navigation",
    "file": "navigation.json",
    "components": [
@@ -257,7 +268,6 @@
   "blocks",
   "charts",
   "commerce",
-  "media",
   "screens"
  ]
 }
