@@ -56,6 +56,10 @@
     "range": {
       "semantics": "Slider (WinUI); UIA ControlType.Slider with RangeValue",
       "status": "proposed"
+    },
+    "status": {
+      "semantics": "UI Automation LiveSetting Polite (Assertive when urgent) with the LiveRegionChanged event; ControlType.ProgressBar with the RangeValue pattern",
+      "status": "proposed"
     }
   }
 }

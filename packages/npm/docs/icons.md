@@ -4,7 +4,9 @@ Prismata's icon set is one grid: a 24px view box, 1.8px strokes, round caps and 
 
 Icon files carry no stroke width, cap, join or colour of their own. Those come from the stylesheet, so the contract lives in one place and cannot drift across a thousand files. An icon that carries its own stroke is a defect.
 
-Thirteen symbols are original Prismata work and live in the sprite at `assets/icons.svg`: `prismata`, `layers`, `document`, `directions`, `workspace`, `conversation`, `library`, `check`, `attention`, `alert`, `info`, `sparkle` and `chevron`. They are authoritative and are never replaced by a sourced icon of the same name. The remainder are derived from Lucide under the ISC License and vendored into `assets/icons/`; see [asset notices](../reference/ASSET-NOTICES.md).
+Fifteen symbols are original Prismata work and live in the sprite at `assets/icons.svg`: `prismata`, `layers`, `document`, `directions`, `workspace`, `conversation`, `library`, `check`, `close`, `search`, `attention`, `alert`, `info`, `sparkle` and `chevron`. They are authoritative and are never replaced by a sourced icon of the same name. The remainder are derived from Lucide under the ISC License and vendored into `assets/icons/`; see [asset notices](../reference/ASSET-NOTICES.md).
+
+`check`, `close` and `search` are the baseline's own glyphs, drawn as its boards draw them on every control that shows one. Their stroke is 2px at every size, so a 14px check is as heavy as a 24px one: each path carries `stroke-width="2"` and `vector-effect="non-scaling-stroke"`, which outrank the stylesheet's 1.8. Lucide's `search` file left the set in 4.0 for this; use the sprite symbol.
 
 ## Using an icon
 
@@ -38,11 +40,11 @@ Icon identifiers are public contract, so an icon leaves the set only in a major 
 
 | Source | Count | Licence |
 |---|---|---|
-| prismata | 13 | Original work |
-| lucide | 1009 | ISC ([notice](../licenses/lucide-LICENSE.txt)) |
-| **Total** | **1022** | |
+| prismata | 15 | Original work |
+| lucide | 1008 | ISC ([notice](../licenses/lucide-LICENSE.txt)) |
+| **Total** | **1023** | |
 
 One grid: `0 0 24 24` view box, 1.8px strokes, round caps and round joins, and `currentColor` so every icon inherits a tested foreground colour.
 
-This site's own interface uses 13 of them, inlined as a sprite in `packages/npm/assets/icons.svg`; the full set is one file per icon under `packages/npm/assets/icons/`.
+This site's own interface uses 15 of them, inlined as a sprite in `packages/npm/assets/icons.svg`; the full set is one file per icon under `packages/npm/assets/icons/`.
 <!-- /generated:icon-counts -->

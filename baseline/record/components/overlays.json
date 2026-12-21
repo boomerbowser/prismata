@@ -43,7 +43,6 @@
        "name": "Decision surface",
        "kind": "pad",
        "surface": "haze",
-       "form": "raised",
        "drawnAs": "Haze",
        "parts": [
         {
@@ -387,7 +386,7 @@
         }
        ],
        "geometry": {
-        "inset": "batch3.geometry.hazeInset"
+        "inset": "spacingProposal.densities.comfortable.floors.nest"
        }
       }
      ],
@@ -475,7 +474,7 @@
         }
        ],
        "geometry": {
-        "inset": "batch3.geometry.hazeInset"
+        "inset": "spacingProposal.densities.comfortable.floors.nest"
        }
       }
      ],

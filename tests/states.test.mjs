@@ -445,9 +445,10 @@ test('held: a busy button keeps the float, takes the shallow dip and half light,
   assert.ok(rules.some((r) => /:focus-visible/.test(r.selector) && busy.test(r.selector) && r.body.includes('var(--pr-focus-ring)')), 'a busy button keeps its focus ring');
 });
 
-test('the growing slot: the ring and its gap (25px) open before the label; the button stays centred', () => {
+test('the growing slot: the ring and its gap (32px, R-63) open before the label; the button stays centred', () => {
   const rules = cssRules(COMPONENT);
-  assert.equal(LOADING.progress.size + LOADING.progress.gap, 25);
+  assert.equal(LOADING.progress.size + LOADING.progress.gap, 32);
+  assert.equal(core.resolve({}, 'light')['--pr-loading-ring-slot'], '32px');
   assert.ok(ruleWith(rules, /\.pr-button:has\(> \.pr-loading-ring\)$/, 'display:inline-grid', 'grid-template-columns:var(--_slot,0px);', 'grid-template-rows:auto', 'grid-auto-flow:column', 'column-gap:0', 'justify-content:center'), 'one row: the slot column, then a column per child');
   assert.ok(ruleWith(rules, /\.pr-button\[aria-busy=true\]:has\(> \.pr-loading-ring\)$/, '--_slot:var(--pr-loading-ring-slot'), 'busy opens the slot');
   assert.ok(ruleWith(rules, /^\.pr-loading-ring$/, 'width:var(--pr-loading-ring-size', 'height:var(--pr-loading-ring-size', 'grid-column:1', 'opacity:0'), 'ring is in the slot, invisible at rest');
@@ -587,7 +588,7 @@ test('P-40 A: [data-prismata-state] draws each family on any control, and raised
   assert.ok(rules.some((r) => r.selector.trim() === '.pr-field-shell :is(input,select,textarea)' && r.body.includes('border-radius:calc(var(--pr-radius,28px)-7px)')), 'the field well takes the well radius (shape.wellRadius)');
   assert.ok(rules.some((r) => r.selector.trim() === '.pr-field-shell' && r.body.includes('border-radius:calc(var(--pr-radius,28px)-7px+var(--pr-field-rim,12px))')), 'the shell corner is the well corner and the rim');
   assert.ok(rules.some((r) => r.selector.includes('.pr-group >') && r.selector.includes('[data-prismata-state=dipped]') && r.body.includes('box-shadow:var(--pr-shadow-dipped)')), 'a held segment dips in its plane');
-  assert.ok(rules.some((r) => r.selector.trim() === ':is(button,a).pr-button.icon-only' && r.body.includes('aspect-ratio:1')), 'an icon-only control is round');
+  assert.ok(rules.some((r) => r.selector.trim() === ':is(button,a).pr-button.icon-only' && r.body.includes('aspect-ratio:1') && /(^|;)padding:0/.test(r.body)), 'an icon-only control is round, and no padding pushes its glyph off centre');
   assert.ok(rules.some((r) => r.selector.trim() === '.pr-group[data-prismata-state=quiet]'), 'a quiet plane dims once');
   assert.ok(rules.some((r) => r.selector.trim() === 'input[type=checkbox][role=switch]:checked::after' && r.body.includes('background:var(--pr-surface)')), 'a switch that is on keeps its surface thumb (R-31)');
   assert.ok(rules.some((r) => r.selector.includes('input:is([type=checkbox],[type=radio])') && r.selector.includes('[data-prismata-state=focus]')), 'a native choice holds focus');
@@ -635,4 +636,25 @@ test('selected ties with hover and press, a selected segment and a toggle set\'s
   assert.ok(ruleWith(rules, /^\.pr-group > \.pr-indicator\.pill$/, 'border:4pxsolidtransparent', 'box-shadow:inset00099pxvar(--pr-selected-tint),var(--pr-shadow-dipped)'), 'the toggle set\'s pill is the same patch');
   assert.ok(ruleWith(rules, /^\.pr-group:has\(> \.pr-indicator\.pill\[data-placed\]\) > :is\(\[aria-pressed=true\]/, 'color:var(--pr-on-primary-soft)'), 'its label in on-primary-soft');
   assert.ok(ruleWith(rules, /^span\.pr-field-shell :is\(input,select,textarea\):focus-visible$/, 'box-shadow:var(--pr-shadow-dipped)'), 'a focused field keeps its well');
+});
+
+test('feedback: the recipes the component model draws a status with (5A)', () => {
+  const rules = cssRules(COMPONENT), is = (sel, ...needles) => rules.some((r) => r.selector.trim() === sel && needles.every((n) => r.body.includes(n)));
+  for (const s of ['success', 'attention', 'danger', 'info']) assert.ok(is(`:is(.pr-symbol-well,.pr-progress,.pr-progress-ring)[data-prismata-signal=${s}]`, `--_signal-surface:var(--pr-${s}-surface)`, `--_signal-ink:var(--pr-${s}-ink)`), `signal ${s}`);
+  assert.ok(is('.pr-symbol-well', 'background:var(--_signal-surface', 'color:var(--_signal-ink', 'border-radius:50%'), 'the symbol well wears the pair');
+  assert.ok(is('.pr-progress', 'box-shadow:var(--pr-shadow-dipped)'), 'the bar is a dipped groove, as the slider track is');
+  assert.ok(is('.pr-progress[data-prismata-signal]::before', 'background:var(--_signal-ink'), 'a signal paints the fill');
+  assert.ok(is('.pr-progress-ring::before', 'conic-gradient(fromvar(--_from,0deg)', 'var(--pr-progress-ring-stroke'), 'the ring is an arc of the value');
+  assert.equal(core.resolve({}, 'light')['--pr-progress-ring-stroke'], '6px', 'every progress ring is 6 thick (R-63)');
+  assert.equal(values.component.progress.ringStroke.value, seed.batch3.geometry.layout.ringStroke, 'as the board draws it');
+  assert.ok(is('.pr-progress-ring.half', '--_from:270deg', '--_span:.5', 'overflow:hidden', 'var(--pr-haze-fill)'), 'the half ring');
+  assert.ok(is('.pr-progress-ring[role=progressbar]:not([aria-valuenow])::before', 'var(--pr-loading-ring-arc-ink)', 'animation:pr-loading-turn'), 'a ring of unknown length turns');
+  assert.ok(is('.pr-loader', 'var(--pr-loading-ring-arc-ink)', 'var(--pr-loader-size,24px)', 'var(--pr-loader-stroke,3px)'), 'the loader');
+  for (const mode of ['light', 'dark']) for (const k of ['', 'primary-', 'secondary-']) assert.ok(core.resolve({}, mode)[`--pr-loading-ring-${k}arc-ink`].startsWith('conic-gradient(from 90deg, '), 'a loading ring starts at three o\'clock, as the board draws it (R-12)');
+  for (let n = 2; n <= 6; n++) assert.ok(is(`.pr-meter-segment:nth-child(6n+${n})`, `var(--pr-chart-series-${n})`), `segment ${n}`);
+  assert.ok(is('.pr-target-highlight', 'inset:-5px', 'solidvar(--pr-primary)'), 'the tour highlight');
+  const flat = read(COMPONENT).replace(/\s+/g, '');
+  assert.ok(flat.includes('html[data-motion=reduce].pr-loader,html[data-motion=reduce].pr-progress-ring[role=progressbar]:not([aria-valuenow])::before{animation:none}'), 'data-motion stills them');
+  assert.ok(flat.includes('@media(prefers-reduced-motion:reduce){.pr-loader,.pr-progress-ring[role=progressbar]:not([aria-valuenow])::before{animation:none}}'), 'the media query stills them');
+  assert.ok(flat.includes('.pr-progress-ring::before{forced-color-adjust:none;'), 'forced colours keeps the arc');
 });
