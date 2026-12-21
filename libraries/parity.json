@@ -4914,7 +4914,8 @@
       "surface": [
         "plastic",
         "frost",
-        "control"
+        "control",
+        "stone"
       ],
       "status": {
         "web": "implemented",
@@ -4929,7 +4930,8 @@
       "name": "Metrics row",
       "category": "blocks",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -4944,7 +4946,8 @@
       "name": "Analytics panel",
       "category": "blocks",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "resin"
       ],
       "status": {
         "web": "implemented",
@@ -4959,7 +4962,9 @@
       "name": "Data table block",
       "category": "blocks",
       "surface": [
-        "table"
+        "table",
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -4975,7 +4980,8 @@
       "category": "blocks",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -4990,7 +4996,9 @@
       "name": "Settings block",
       "category": "blocks",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "resin",
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -5006,7 +5014,9 @@
       "category": "blocks",
       "surface": [
         "plastic",
-        "frost-haze"
+        "frost-haze",
+        "resin",
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -5021,7 +5031,10 @@
       "name": "Profile block",
       "category": "blocks",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze",
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -5036,7 +5049,8 @@
       "name": "Activity feed",
       "category": "blocks",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "resin"
       ],
       "motion": [
         "list-in",
@@ -5093,7 +5107,9 @@
       "name": "Playlist block",
       "category": "blocks",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "motion": [
         "list-in",
@@ -5113,7 +5129,9 @@
       "name": "Storefront block",
       "category": "blocks",
       "surface": [
-        "none"
+        "resin",
+        "haze",
+        "frost"
       ],
       "status": {
         "web": "implemented",
@@ -5128,7 +5146,8 @@
       "name": "Product detail block",
       "category": "blocks",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -5144,7 +5163,8 @@
       "category": "blocks",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -5160,7 +5180,8 @@
       "category": "blocks",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "overlay"
       ],
       "motion": [
         "drawer-in",
@@ -5179,7 +5200,9 @@
       "name": "Pricing block",
       "category": "blocks",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -5195,7 +5218,8 @@
       "category": "blocks",
       "surface": [
         "frost",
-        "overlay"
+        "overlay",
+        "haze"
       ],
       "motion": [
         "page-in",
@@ -5216,7 +5240,9 @@
       "category": "blocks",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "overlay",
+        "resin"
       ],
       "motion": [
         "menu-in",

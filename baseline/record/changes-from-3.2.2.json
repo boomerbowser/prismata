@@ -41,6 +41,7 @@
     { "path": "component.icon.field", "ruling": "R-67", "why": "A field holding the magnifier or the calendar at 1.5x has a 50pt well so 16pt holds above and below it; 3.2.2 had no such height." },
     { "path": "component.scrollbar.width", "ruling": "R-64", "why": "The baseline draws one scrollbar, the scroll area's: a 6pt bar, track and thumb the same width with round ends. 3.2.2 had a 10px track." },
     { "path": "component.scrollbar.inset", "ruling": "R-64", "why": "The drawn thumb fills its track across (no gap). 3.2.2 inset it 2px." },
-    { "path": "component.scrollArea.inset", "ruling": "R-64", "why": "The scroll area draws its scrollbar 8pt in from the viewport's side and from both ends; 3.2.2 had no drawn scrollbar." }
+    { "path": "component.scrollArea.inset", "ruling": "R-64", "why": "The scroll area draws its scrollbar 8pt in from the viewport's side and from both ends; 3.2.2 had no drawn scrollbar." },
+    { "path": "component.action.paddingBlock", "ruling": "R-64", "why": "Every board draws a one-line button 48pt tall with its label 13.5pt down. 3.2.2's 15px padding made it 52.8px (15 + 20.8 + 15 + 2), so the 48px floor never applied." }
   ]
 }

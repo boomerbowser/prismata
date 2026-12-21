@@ -1,0 +1,243 @@
+{
+ "about": "Conformance reference pictures (Stage 8, P-54 A), exported by baseline/tools/export-reference.mjs from the committed documents and checked by baseline/tools/verify-hashes.mjs.",
+ "pictures": {
+  "bar-still-frame-prism-dark.png": {
+   "board": "Bar still frame / Prism / Dark",
+   "document": "03 Motion",
+   "scale": 2,
+   "bytes": 1570049,
+   "sha256": "df778803515a1e2ea8f169b52716ad9064fb9c72ce00a5cba89d6fb278e4ca69"
+  },
+  "bar-still-frame-prism-light.png": {
+   "board": "Bar still frame / Prism / Light",
+   "document": "03 Motion",
+   "scale": 2,
+   "bytes": 1493201,
+   "sha256": "601288f99002971d69ff27d4f5cffbc3d8f6e3126f28bbf2fac4a41b691f0921"
+  },
+  "button-loading-prism-dark.png": {
+   "board": "Button loading / Prism / Dark",
+   "document": "03 Motion",
+   "scale": 2,
+   "bytes": 1510801,
+   "sha256": "fbb19ecd57ed3a2b63170299b313ffb64f40026211c17fe06bebad2cf32f5a1a"
+  },
+  "button-loading-prism-light.png": {
+   "board": "Button loading / Prism / Light",
+   "document": "03 Motion",
+   "scale": 2,
+   "bytes": 1511959,
+   "sha256": "00fbd076adb2d4bef612e7426a83579027fc610c85a84b2f3b03ac32e1c26f76"
+  },
+  "example-docs-hero-chip-dipped-tag-prism-dark.png": {
+   "board": "Example / Docs hero chip, dipped tag / Prism / Dark",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 274276,
+   "sha256": "cb1e412d2ce6f5a6d919a460c3db82d7eb57f648aacc90979ffa229d1fa2fd0a"
+  },
+  "example-docs-hero-chip-dipped-tag-prism-light.png": {
+   "board": "Example / Docs hero chip, dipped tag / Prism / Light",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 279216,
+   "sha256": "b652d2e2dc881c0e13851a0a2aa9fa83d48d268cbdbda5ca4f6e2d0b8d0d330b"
+  },
+  "example-docs-hero-chip-prism-dark.png": {
+   "board": "Example / Docs hero chip / Prism / Dark",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 260142,
+   "sha256": "8943b016c29c840db39e2c796c905585e116ebb15516d660eff88aff5b58be7a"
+  },
+  "example-docs-hero-chip-prism-light.png": {
+   "board": "Example / Docs hero chip / Prism / Light",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 258793,
+   "sha256": "c065c1a4f470e2b22e1cbbf85b61dea8baf3eea64a73a533d4356f40d11abc33"
+  },
+  "loading-still-frame-prism-dark.png": {
+   "board": "Loading still frame / Prism / Dark",
+   "document": "03 Motion",
+   "scale": 2,
+   "bytes": 2128179,
+   "sha256": "357aba28d154671b4d6bb983d0e08383ffde9df0012681ccc3ca5e059e55dee4"
+  },
+  "loading-still-frame-prism-light.png": {
+   "board": "Loading still frame / Prism / Light",
+   "document": "03 Motion",
+   "scale": 2,
+   "bytes": 2085000,
+   "sha256": "11b1c2d7998d8ec6de27cbd1357de6f07b0cf56bcb19734d06b2589a3d279fa8"
+  },
+  "overlay-aura-accessible-prism-dark.png": {
+   "board": "Overlay / Aura / accessible / Prism / Dark",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 317173,
+   "sha256": "2802d67ec404d2bd926fcdba1396214797b41d42d7607e487ddffc6f43944a4a"
+  },
+  "overlay-aura-accessible-prism-light.png": {
+   "board": "Overlay / Aura / accessible / Prism / Light",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 317171,
+   "sha256": "1ec83dc8e8d02cff8ebfa33a52ecc4c4338e97cfd653fc01250cd4054f66d5d1"
+  },
+  "overlay-aura-prism-dark.png": {
+   "board": "Overlay / Aura / Prism / Dark",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 532219,
+   "sha256": "c1df1cb3c611470deb27c3bdb3ce155b65ad9032e6f9b37e865d3e5d08f80364"
+  },
+  "overlay-aura-prism-light.png": {
+   "board": "Overlay / Aura / Prism / Light",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 523322,
+   "sha256": "4013214159fab11c0e18ea3a86895ecdf8b212e891965af5635b4b4a96a3731b"
+  },
+  "overlay-glimmer-accessible-prism-dark.png": {
+   "board": "Overlay / Glimmer / accessible / Prism / Dark",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 315740,
+   "sha256": "0e7afb7d167db688daaa0bf6e26c472ccef5fbaff686402661bdb066ac628d75"
+  },
+  "overlay-glimmer-accessible-prism-light.png": {
+   "board": "Overlay / Glimmer / accessible / Prism / Light",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 332061,
+   "sha256": "abd467de721cb32e9c3d0d15ac978baa7bae7c10734bfce3625892a4387c4cb7"
+  },
+  "overlay-glimmer-prism-dark.png": {
+   "board": "Overlay / Glimmer / Prism / Dark",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 396308,
+   "sha256": "f5b82481720f84a37172c62b9ce1a0345c0324b37a5c7212789206ffc5225d2b"
+  },
+  "overlay-glimmer-prism-light.png": {
+   "board": "Overlay / Glimmer / Prism / Light",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 347882,
+   "sha256": "d17be09f4e74677c987efac8fc58dc905266a26c5ac8e8f075721c0a19de57fe"
+  },
+  "overlay-oasis-accessible-prism-dark.png": {
+   "board": "Overlay / Oasis / accessible / Prism / Dark",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 316688,
+   "sha256": "05ccfec82763d8338f58a948be9034753bf1d4f8d488014c20edef2ae58dfb41"
+  },
+  "overlay-oasis-accessible-prism-light.png": {
+   "board": "Overlay / Oasis / accessible / Prism / Light",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 315760,
+   "sha256": "84e82feaedef95a17821b0da2736e141c538ab497e47eff498dd7f67a768422c"
+  },
+  "overlay-oasis-prism-dark.png": {
+   "board": "Overlay / Oasis / Prism / Dark",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 484043,
+   "sha256": "401d4409c45828d8ad34e3334cf358387db42dfefba8fd1e687fe4bebda799c7"
+  },
+  "overlay-oasis-prism-light.png": {
+   "board": "Overlay / Oasis / Prism / Light",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 479122,
+   "sha256": "3efe20421e5610007d16d26e228db47e47a88a202780e1bb4c5f897f74d485ca"
+  },
+  "overlay-reverie-accessible-prism-dark.png": {
+   "board": "Overlay / Reverie / accessible / Prism / Dark",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 316074,
+   "sha256": "3e3b337d218928e1bea5fbb514c6c65e041d2153168ec1555ef38988690fb5d1"
+  },
+  "overlay-reverie-accessible-prism-light.png": {
+   "board": "Overlay / Reverie / accessible / Prism / Light",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 319477,
+   "sha256": "28daf07fdf6b607740dec817669a7b26a59ba99debf12c7f90ed36e0c52ce8cc"
+  },
+  "overlay-reverie-prism-dark.png": {
+   "board": "Overlay / Reverie / Prism / Dark",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 697099,
+   "sha256": "861c845dc8d82768dd249d5cd1dd50182b64dfc8847289c7b504ed37195035ad"
+  },
+  "overlay-reverie-prism-light.png": {
+   "board": "Overlay / Reverie / Prism / Light",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 563720,
+   "sha256": "22c29eec1813ca46c1773614f6e04e8556f610e6a1e8da7857dcaf5e563a93eb"
+  },
+  "overlay-sky-accessible-prism-dark.png": {
+   "board": "Overlay / Sky / accessible / Prism / Dark",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 761771,
+   "sha256": "c6abcf97a4e98f037d47973471ca227f3177dd6fb05d3f215b7bbd1f719b47bb"
+  },
+  "overlay-sky-accessible-prism-light.png": {
+   "board": "Overlay / Sky / accessible / Prism / Light",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 753488,
+   "sha256": "7d853dd5421c306de3ba738ac4942cf50bf5f579590434aa3191a073d01e30dd"
+  },
+  "overlay-sky-prism-dark.png": {
+   "board": "Overlay / Sky / Prism / Dark",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 818305,
+   "sha256": "08552d5b29545a35cc458b40266fe715fc1d470785cd5bfd805a7ca3d545eed7"
+  },
+  "overlay-sky-prism-light.png": {
+   "board": "Overlay / Sky / Prism / Light",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 779841,
+   "sha256": "2b61faefa7eba589b097d5eea3a3a3b6acc14a9cfdbcffb33ccc5b437d84d233"
+  },
+  "scene-frost-on-resin-prism-dark.png": {
+   "board": "Scene / Frost on Resin / Prism / Dark",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 706817,
+   "sha256": "d23d8c49dfbd70e791d2e64f30bf484375324af72c714912897464cfcc745dd1"
+  },
+  "scene-frost-on-resin-prism-light.png": {
+   "board": "Scene / Frost on Resin / Prism / Light",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 580621,
+   "sha256": "7d797ed385a6a677df9aa694884bdd2d82b3df0aeffa0301e2248558a7f44d56"
+  },
+  "scene-material-hierarchy-prism-dark.png": {
+   "board": "Scene / Material hierarchy / Prism / Dark",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 484672,
+   "sha256": "053a0751c9a1997ca21a8fad0100b32a5f77dc567916d114816730966f867e3c"
+  },
+  "scene-material-hierarchy-prism-light.png": {
+   "board": "Scene / Material hierarchy / Prism / Light",
+   "document": "01 Foundations",
+   "scale": 2,
+   "bytes": 460702,
+   "sha256": "04cdede8ad2983b664b43c34e33d20ed225e66c9e8df4ab1f6388df41e9b9ac8"
+  }
+ }
+}
