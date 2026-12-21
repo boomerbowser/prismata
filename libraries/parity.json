@@ -4207,7 +4207,9 @@
       "name": "Discount badge",
       "category": "commerce",
       "surface": [
-        "haze"
+        "haze",
+        "control",
+        "status"
       ],
       "motion": [
         "attention"
@@ -4225,7 +4227,9 @@
       "name": "Quantity stepper",
       "category": "commerce",
       "surface": [
-        "field"
+        "field",
+        "control",
+        "haze"
       ],
       "motion": [
         "slider-step"
@@ -4243,7 +4247,8 @@
       "name": "Variant selector",
       "category": "commerce",
       "surface": [
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "selection"
@@ -4276,7 +4281,10 @@
       "name": "Product card",
       "category": "commerce",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze",
+        "frost"
       ],
       "motion": [
         "list-in",
@@ -4296,7 +4304,9 @@
       "category": "commerce",
       "surface": [
         "compact",
-        "overlay"
+        "overlay",
+        "resin",
+        "haze"
       ],
       "motion": [
         "media-in",
@@ -4315,7 +4325,9 @@
       "name": "Cart item",
       "category": "commerce",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "motion": [
         "list-in",
@@ -4334,7 +4346,8 @@
       "name": "Cart summary",
       "category": "commerce",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "resin"
       ],
       "status": {
         "web": "implemented",
@@ -4349,7 +4362,9 @@
       "name": "Coupon input",
       "category": "commerce",
       "surface": [
-        "field"
+        "field",
+        "control",
+        "haze"
       ],
       "motion": [
         "field-focus",
@@ -4369,7 +4384,8 @@
       "name": "Checkout steps",
       "category": "commerce",
       "surface": [
-        "haze"
+        "haze",
+        "resin"
       ],
       "motion": [
         "selection"
@@ -4387,7 +4403,10 @@
       "name": "Payment method",
       "category": "commerce",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze",
+        "control"
       ],
       "motion": [
         "selection"
@@ -4405,7 +4424,9 @@
       "name": "Address form",
       "category": "commerce",
       "surface": [
-        "field"
+        "field",
+        "control",
+        "haze"
       ],
       "motion": [
         "field-focus",
@@ -4425,7 +4446,8 @@
       "name": "Order summary",
       "category": "commerce",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "resin"
       ],
       "status": {
         "web": "implemented",
@@ -4440,7 +4462,10 @@
       "name": "Shipping selector",
       "category": "commerce",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze",
+        "control"
       ],
       "motion": [
         "selection"
@@ -4511,7 +4536,8 @@
       "name": "Rating summary",
       "category": "commerce",
       "surface": [
-        "haze"
+        "haze",
+        "frost"
       ],
       "status": {
         "web": "implemented",
@@ -4527,7 +4553,8 @@
       "category": "commerce",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "control"
       ],
       "status": {
         "web": "implemented",
@@ -4542,7 +4569,10 @@
       "name": "Sort select",
       "category": "commerce",
       "surface": [
-        "field"
+        "field",
+        "control",
+        "haze",
+        "frost"
       ],
       "motion": [
         "field-focus",
@@ -4564,7 +4594,9 @@
       "name": "Compare table",
       "category": "commerce",
       "surface": [
-        "table"
+        "table",
+        "resin",
+        "haze"
       ],
       "status": {
         "web": "implemented",
@@ -4579,7 +4611,8 @@
       "name": "Recently viewed",
       "category": "commerce",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "motion": [
         "list-in"

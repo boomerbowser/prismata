@@ -48,6 +48,36 @@
    ]
   },
   {
+   "category": "commerce",
+   "file": "commerce.json",
+   "components": [
+    "price",
+    "price-range",
+    "discount-badge",
+    "quantity-stepper",
+    "variant-selector",
+    "stock-indicator",
+    "product-card",
+    "product-gallery",
+    "cart-item",
+    "cart-summary",
+    "coupon-input",
+    "checkout-steps",
+    "payment-method",
+    "address-form",
+    "order-summary",
+    "shipping-selector",
+    "delivery-estimate",
+    "wishlist-button",
+    "review",
+    "rating-summary",
+    "filter-panel",
+    "sort-select",
+    "compare-table",
+    "recently-viewed"
+   ]
+  },
+  {
    "category": "data-display",
    "file": "data-display.json",
    "components": [
@@ -296,7 +326,6 @@
  ],
  "pending": [
   "blocks",
-  "commerce",
   "screens"
  ]
 }
