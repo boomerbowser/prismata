@@ -6,6 +6,22 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-20
+
+Prismata 4.0 follows the Sketch baseline (R-58), realigned in eight stages that are each recorded
+in `proposals/`. Every catalogue component, 284 of them, now has a live, platform-readable
+schema; the web is measured against the boards (B-7); and CI checks the baseline from its
+documents without Sketch. It replaces 3.x as `latest`; 3.x is deprecated and
+kept on the `3.x` branch.
+
+### Known difference
+
+- **Glass on the web is the closest approximation, not full parity.** Measured against
+  Sketch's own export, the button board's glass is within 1.85 and 0.93 levels (outer, inside)
+  in light and 2.26 and 1.54 in dark, against the B-7 tolerance of 1.3 and 0.7. Values, depth,
+  motion and overlay values match exactly. Full parity is open issue D-43, for a release after
+  4.0 (Meridian, 20 December 2026).
+
 ### Changed
 
 - **The Rust library's scope and name, by Meridian's ruling of 2 December
