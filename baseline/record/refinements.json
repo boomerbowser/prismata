@@ -5594,6 +5594,39 @@
    "meridian": "33A, 34A, 35A, 36A, 37A",
    "question": "proposals/2026-12-13-materials-and-overlays-questions.md (P-33 to P-37)",
    "set": {}
+  },
+  {
+   "id": "R-63",
+   "date": "2026-12-17",
+   "scope": "record",
+   "status": "ruled (PR #45, F-1 A and F-2 A): progress rings are 6pt thick, the half ring and the gauge included; a loading ring stands 16pt from its label everywhere, so a button's slot is 32pt and its timings are unchanged.",
+   "meridian": "F-1A, F-2A, F-3A",
+   "question": "PR #45 in boomerbowser/prismata, \"Needs your word\" (F-1 to F-3); recorded in proposals/2026-12-16-component-model-plan.md",
+   "set": {
+    "control.states.loading.progress": {
+     "value": {
+      "gap": 16
+     },
+     "core": "9 (R-6, confirmed for the loading button)",
+     "why": "R-46 (10A) doubled the comfortable gaps and the board has drawn 16 since; Meridian confirmed 16 everywhere, which replaces R-6's 9."
+    },
+    "control.states.loading.transitions.parts": {
+     "value": {
+      "width": "the space for the ring and its gap (32pt) opens or closes; the label slides by half of it, the button stays centred"
+     },
+     "core": "25pt (R-7)",
+     "why": "The slot is the 16pt ring and its 16pt gap. The tracks and their lengths are R-7's, unchanged."
+    }
+   }
+  },
+  {
+   "id": "R-64",
+   "date": "2026-12-17",
+   "scope": "record",
+   "status": "ruled: during core's realignment the documents, the builder and the record that draws them are a fixed reference; core work does not edit or rebuild them, and core follows the baseline without asking. They change only when Meridian changes the baseline itself.",
+   "meridian": "How exactly would your code changes alter the boards? They're fully built Sketch documents that are accessed by you to check the code you're writing for core, but are not themselves the code in core. Especially considering that core is being updated and realigned to strictly support the baseline, there should be no need to touch the boards nor the code that generates them (unless and only unless we need to alter the baseline itself). This is a standard we established much earlier (we had a feeling when you kept giving us open questions about whether certain details and aspects in core should be updated to support the new values in the baseline, when that was not just a prequisite of the realignment in the first place) and should be in the project memory and agent requirements already, please comprehensively audit yourself and your memory to ensure this mistake isn't made again.",
+   "question": "none: Meridian's direction, after asking why the documents kept being redrawn (component-model PR #45)",
+   "set": {}
   }
  ]
 }

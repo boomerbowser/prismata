@@ -203,7 +203,7 @@ public enum PrismataToken {
     public static let chartLinkOpacity = "0.45"
     public static let chartIntensitySteps = "5"
     public static let chartGaugeSweep = "270"
-    public static let progressRingStroke = "8px"
+    public static let progressRingStroke = "6px"
     public static let progressBarStillSegmentWidth = "0.4"
     public static let progressBarStillSegmentCentre = "0.5"
 }

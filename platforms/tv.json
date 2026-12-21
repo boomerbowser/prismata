@@ -56,6 +56,10 @@
     "range": {
       "semantics": "Discrete steps moved with the remote (tvOS has no slider: a stepped control; Android TV Slider with D-pad steps)",
       "status": "proposed"
+    },
+    "status": {
+      "semantics": "tvOS: UIAccessibility.post(.announcement) and a UIProgressView value; Android TV and Amazon: liveRegion and progressBarRangeInfo; Roku: roAudioGuide speaks the message",
+      "status": "proposed"
     }
   }
 }

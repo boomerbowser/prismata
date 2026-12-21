@@ -68,6 +68,10 @@
     "range": {
       "semantics": "A native <input type=range>; a custom one is role slider with aria-valuemin, aria-valuemax and aria-valuenow",
       "status": "proposed"
+    },
+    "status": {
+      "semantics": "role status (a polite live region) for a message that arrives, role alert only when it is urgent; role progressbar with aria-valuenow for progress (no value while indeterminate); role meter for a proportion",
+      "status": "proposed"
     }
   }
 }

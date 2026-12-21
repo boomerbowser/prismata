@@ -56,6 +56,10 @@
     "range": {
       "semantics": "Slider (Compose Slider); semantics progressBarRangeInfo and setProgress",
       "status": "proposed"
+    },
+    "status": {
+      "semantics": "liveRegion (LiveRegionMode.Polite, Assertive only when urgent) in Compose semantics; progressBarRangeInfo for progress",
+      "status": "proposed"
     }
   }
 }
