@@ -90,7 +90,7 @@ check('range progress handles a non-zero minimum', () => {
 /* --------------------------------------------------------- preferences */
 
 const DEFAULTS = {
-  atmosphere: 90, translucency: 35, elevation: 125, radius: 28,
+  atmosphere: 100, translucency: 35, elevation: 125, radius: 28,
   motionSpeed: 1, mode: 'light', density: 'comfortable', font: 'manrope',
   reduced: false, reduceMotion: false,
 };
@@ -102,6 +102,32 @@ check('every documented range clamps at both ends', () => {
     assert.equal(low[key], min, `${key} should clamp to ${min}`);
     assert.equal(high[key], max, `${key} should clamp to ${max}`);
   }
+});
+
+/* Stage 5 moved the atmosphere range to 15-100 (R-52 3A) in the record and the
+   resolver; the headless module every library calls must say the same, or a
+   library clamps a 100 the resolver would draw down to 90. Read from the record,
+   so the next change to a range cannot leave this module behind again. */
+check('the headless ranges are the record\'s ranges, and the resolver\'s', () => {
+  const record = require('../baseline/record/values.json').semantic.range;
+  const resolver = require('../packages/npm/assets/prismata.js');
+  for (const [key, [min, max]] of Object.entries(preferences.RANGES)) {
+    const range = String(record[key].$description).match(/valid range ([\d.]+)-([\d.]+)/);
+    assert.ok(range, `the record states ${key}'s range`);
+    assert.deepEqual([min, max], [Number(range[1]), Number(range[2])], `${key} matches the record`);
+    assert.equal(resolver.normalize({ [key]: max + 1000 })[key], max, `the resolver clamps ${key} to ${max} too`);
+  }
+});
+
+/* R-20: the five overlays are a preference like the palette; Glimmer is the default. */
+check('the overlay choice is kept, and only the five overlays are', () => {
+  for (const name of ['glimmer', 'reverie', 'oasis', 'aura', 'sky']) {
+    assert.equal(preferences.normalisePreferences({ overlay: name }, DEFAULTS).overlay, name);
+  }
+  assert.equal(preferences.normalisePreferences({ overlay: 'mirage' }, DEFAULTS).overlay, undefined);
+  assert.deepEqual([...preferences.CHOICES.overlay], ['glimmer', 'reverie', 'oasis', 'aura', 'sky']);
+  const resolver = require('../packages/npm/assets/prismata.js');
+  for (const name of preferences.CHOICES.overlay) assert.equal(resolver.normalize({ overlay: name }).overlay, name, `the resolver keeps ${name}`);
 });
 
 check('an unknown choice is rejected rather than accepted', () => {
