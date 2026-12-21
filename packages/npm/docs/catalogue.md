@@ -558,7 +558,7 @@ Controls that do something. All action geometry is a pill, independent of the co
 
 ### Button
 
-Resin shell, 8px-inset Haze reading fill, directional optical sheen, label and optional leading icon.
+Resin shell, 8px-inset Haze reading fill, directional optical sheen, label and optional leading icon. A Resin shell, its light, a Haze pad and a label.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, hover, pressed, focus, disabled, loading</td></tr>
@@ -574,7 +574,7 @@ Resin shell, 8px-inset Haze reading fill, directional optical sheen, label and o
 
 ### Icon button
 
-Square-ratio Resin shell containing a single 24px icon.
+Square-ratio Resin shell containing a single 24px icon. A Resin shell, its light, a Haze pad and a glyph. Toggled takes the selected tint.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, hover, pressed, focus, disabled, toggled</td></tr>
@@ -590,7 +590,7 @@ Square-ratio Resin shell containing a single 24px icon.
 
 ### Button group
 
-Adjacent actions sharing one Resin plane with internal hairlines.
+Adjacent actions sharing one Resin plane with internal hairlines. One Resin plane, its light and a Haze pad, holding three actions, each with a label, with hairlines between.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, hover, pressed, focus, disabled</td></tr>
@@ -606,7 +606,7 @@ Adjacent actions sharing one Resin plane with internal hairlines.
 
 ### Split button
 
-A default action and an adjacent disclosure that opens related actions.
+A default action and an adjacent disclosure that opens related actions. One Resin plane, its light and a Haze pad, holding an action with a label and an action with a glyph, with a hairline between. It opens a menu.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, hover, focus, open, disabled</td></tr>
@@ -624,7 +624,7 @@ A default action and an adjacent disclosure that opens related actions.
 
 ### Floating action
 
-A persistent circular Resin action floating above content.
+A persistent circular Resin action floating above content. A Resin shell, its light, a Haze pad in the primary colour, a glyph and a label when extended.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, hover, pressed, focus, extended</td></tr>
@@ -640,7 +640,7 @@ A persistent circular Resin action floating above content.
 
 ### Copy button
 
-An action that copies a value and confirms in place.
+An action that copies a value and confirms in place. A Resin shell, its light, a Haze pad, a glyph and a label. Copied paints the pad with the success pair. Error paints the pad with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>idle, copied, hover, pressed, focus, error</td></tr>
@@ -658,7 +658,7 @@ An action that copies a value and confirms in place.
 
 ### Close button
 
-A compact icon action that dismisses its container.
+A compact icon action that dismisses its container. A Resin shell, its light and a glyph.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>default, hover, focus, pressed</td></tr>
@@ -674,7 +674,7 @@ A compact icon action that dismisses its container.
 
 ### Action bar
 
-A Resin group of actions that appears when a selection exists.
+A Resin group of actions that appears when a selection exists. One Resin plane, its light and a Haze pad, holding a label, an action with a label and an action with a glyph, with hairlines between. It is drawn only when shown or focus visible.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>hidden, shown, focus-visible</td></tr>
@@ -690,7 +690,7 @@ A Resin group of actions that appears when a selection exists.
 
 ### Speed dial
 
-A floating action that expands into a small set of related actions.
+A floating action that expands into a small set of related actions. A Resin shell, its light, a Haze pad in the primary colour and a glyph. When open, three actions above it, each a Resin shell, its light, a Haze pad and a label.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>closed, open, pressed, focus-visible</td></tr>

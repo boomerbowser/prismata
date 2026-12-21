@@ -284,7 +284,11 @@ are not on the web (P-38 A).
 Native pseudo-classes and ARIA draw the families on their own: `:hover`, `:active`,
 `:disabled`, `:checked`, `aria-busy`, `aria-pressed`, `aria-selected`, `aria-checked`. A
 component they cannot express sets `data-prismata-state` to `rest`, `convex`, `dipped`,
-`selected`, `held`, `quiet`, `raised` or `lift` on any control (P-40 A).
+`selected`, `held`, `quiet`, `raised` or `lift` on any control (P-40 A). Two more hold a
+state for display, so a specimen can show every state the baseline draws: `focus` draws what
+`:focus-visible` draws, and `signal` on a `.pr-button`, with `data-prismata-signal` set to
+`success`, `attention`, `danger` or `info`, paints its pad and label with that signal pair
+(R-30).
 
 ### Hover, press and held on a button
 
