@@ -178,6 +178,23 @@ jobs:
       # CONTRACT §1 forbids. A release asset is versioned, immutable, fetchable
       # with curl and needs no new account. It is built by the same job that
       # published to npm, so the two cannot drift.
+      # The registry must serve what was just published under the tag it was meant for:
+      # a release (4.0.0 and on) under latest, a pre-release under next. npm can take a
+      # few minutes to show a new version, so this waits up to ten.
+      - name: The registry serves this version under its dist-tag
+        working-directory: packages/npm
+        run: |
+          name="$(node -p "require('./package.json').name")"
+          version="$(node -p "require('./package.json').version")"
+          case "$version" in *-*) tag=next ;; *) tag=latest ;; esac
+          for i in $(seq 1 30); do
+            got="$(npm view "$name" "dist-tags.$tag" --prefer-online 2>/dev/null || true)"
+            if [ "$got" = "$version" ]; then echo "$name@$tag is $version"; exit 0; fi
+            sleep 20
+          done
+          echo "::error::$name@$tag is ${got:-unset}, not $version, ten minutes after publishing"
+          exit 1
+
       - name: Build the specification bundle
         run: |
           set -euo pipefail
@@ -197,6 +214,8 @@ jobs:
           files: ${{ env.BUNDLE }}
           generate_release_notes: true
           prerelease: ${{ contains(github.ref_name, '-') }}
+          # A release (no suffix) is the repository's Latest release; a pre-release never is.
+          make_latest: ${{ !contains(github.ref_name, '-') }}
 
       # Tell the sites that follow Prismata (prismata-preview and Prismata React's
       # documentation) that a version is on the registry, so each adopts it in
