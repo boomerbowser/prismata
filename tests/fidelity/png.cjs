@@ -1,0 +1,7 @@
+const z=require('zlib');const T=[...Array(256)].map((_,n)=>{let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0});
+const crc=b=>{let c=0xffffffff;for(const x of b)c=T[(c^x)&255]^(c>>>8);return(c^0xffffffff)>>>0};
+const ch=(t,d)=>{const l=Buffer.alloc(4);l.writeUInt32BE(d.length);const b=Buffer.concat([Buffer.from(t),d]);const c=Buffer.alloc(4);c.writeUInt32BE(crc(b));return Buffer.concat([l,b,c])};
+exports.write=(w,h,f)=>{const r=Buffer.alloc((w*3+1)*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const p=f(x,y),i=y*(w*3+1)+1+x*3;r[i]=p[0];r[i+1]=p[1];r[i+2]=p[2]}
+ const I=Buffer.alloc(13);I.writeUInt32BE(w,0);I.writeUInt32BE(h,4);I[8]=8;I[9]=2;return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),ch('IHDR',I),ch('IDAT',z.deflateSync(r)),ch('IEND',Buffer.alloc(0))])};
+exports.read=b=>{let o=8,w,h,ct,d=[];while(o<b.length){const l=b.readUInt32BE(o),t=b.toString('latin1',o+4,o+8),c=b.subarray(o+8,o+8+l);if(t==='IHDR'){w=c.readUInt32BE(0);h=c.readUInt32BE(4);if(c[8]!==8)throw Error('depth '+c[8]);ct=c[9]}if(t==='IDAT')d.push(c);o+=l+12}
+ const n=ct===6?4:3,r=z.inflateSync(Buffer.concat(d)),s=w*n,q=Buffer.alloc(s*h);for(let y=0;y<h;y++){const f=r[y*(s+1)];for(let x=0;x<s;x++){const v=r[y*(s+1)+1+x],a=x>=n?q[y*s+x-n]:0,u=y?q[(y-1)*s+x]:0,c=x>=n&&y?q[(y-1)*s+x-n]:0;let p=0;if(f===1)p=a;else if(f===2)p=u;else if(f===3)p=(a+u)>>1;else if(f===4){const e=a+u-c,A=Math.abs(e-a),B=Math.abs(e-u),C=Math.abs(e-c);p=A<=B&&A<=C?a:B<=C?u:c}q[y*s+x]=v+p}}return{w,h,n,d:q}};

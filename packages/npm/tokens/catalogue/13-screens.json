@@ -1,0 +1,389 @@
+{
+  "id": "screens",
+  "name": "Screens",
+  "description": "Whole views and the chrome around them, for interactive applications rather than documents. A screen owns landmarks, focus movement between views, and the states a view can be in before it has content (loading, empty, error, offline, not found, unauthorised), which products otherwise improvise separately and inconsistently.",
+  "components": [
+    {
+      "id": "screen",
+      "name": "Screen",
+      "anatomy": "A screen holding a Plastic panel, a Frost panel, a screen title and a Resin panel holding a Haze content fill with a content title when at rest, a content body when at rest, four bones when loading, a flat symbol well (a close glyph) when error, an error when error and a retry button when error. Error marks the symbol well with the danger pair.",
+      "states": [
+        "at-rest",
+        "loading",
+        "error"
+      ],
+      "material": "Plastic foundation with Frost chrome",
+      "surface": [
+        "plastic",
+        "frost",
+        "resin",
+        "haze"
+      ],
+      "geometry": "Full-bleed; safe areas respected.",
+      "semantics": "One main per view; the heading is the view name.",
+      "prismata": "Region materials, elevation ordering, safe-area handling",
+      "product": "Routing and what the regions hold",
+      "parity": [
+        "antd:Layout",
+        "mui:Container"
+      ],
+      "summary": "A full view with its own header, content region and chrome."
+    },
+    {
+      "id": "page-header",
+      "name": "Page header",
+      "anatomy": "A Frost panel holding a page title, an action button in the primary colour and an action button.",
+      "states": [
+        "at-rest",
+        "condensed"
+      ],
+      "material": "Frost band or inherits",
+      "surface": [
+        "frost"
+      ],
+      "geometry": "Actions are pills.",
+      "semantics": "Contains the h1; breadcrumbs are a navigation landmark.",
+      "prismata": "Material, condense behaviour on scroll",
+      "product": "Actions and copy",
+      "parity": [
+        "antd:PageHeader",
+        "mantine:Group"
+      ],
+      "summary": "Title, description, breadcrumbs and page actions."
+    },
+    {
+      "id": "view-stack",
+      "name": "View stack",
+      "anatomy": "A screen holding a Plastic panel, a Frost panel, a screen title, a back button and a Resin panel holding a Haze view fill with a view title.",
+      "states": [
+        "at-rest",
+        "pushing",
+        "popping"
+      ],
+      "material": "Inherits per view",
+      "surface": [
+        "plastic",
+        "frost",
+        "resin",
+        "haze"
+      ],
+      "geometry": "Views enter and leave along the reading direction.",
+      "semantics": "Focus moves to the new view and returns on pop; the back control is a real button.",
+      "prismata": "Enter and exit recipes, focus management",
+      "product": "The stack and routing",
+      "motion": [
+        "view-push-in",
+        "view-push-out"
+      ],
+      "parity": [
+        "react-aria:RouterProvider"
+      ],
+      "summary": "Pushed views with a back affordance."
+    },
+    {
+      "id": "master-detail",
+      "name": "Master detail",
+      "anatomy": "A screen holding a Plastic panel; a Frost panel holding three rows; and a Resin panel holding a Haze detail fill with a detail title and a detail body when at rest or empty selection.",
+      "states": [
+        "at-rest",
+        "empty-selection",
+        "narrow"
+      ],
+      "material": "Frost list pane; Haze detail surface",
+      "surface": [
+        "frost",
+        "haze",
+        "plastic",
+        "resin"
+      ],
+      "geometry": "Collapses to a stack below the layout breakpoint.",
+      "semantics": "Selection moves focus to the detail only when the layout has collapsed.",
+      "prismata": "Pane materials, the collapse transition",
+      "product": "The data and routing",
+      "motion": [
+        "page-in"
+      ],
+      "parity": [
+        "antd:Layout"
+      ],
+      "summary": "A list beside the detail of its selection."
+    },
+    {
+      "id": "split-view",
+      "name": "Split view",
+      "anatomy": "A screen holding a Plastic panel; a Resin panel holding a Haze pane fill 1 with a pane title 1 when at rest, resizing or focus visible; a divider: a Resin shell when resizing, a grip when resizing and a divider handle; and a Resin panel holding a Haze pane fill 2 with a pane title 2.",
+      "states": [
+        "at-rest",
+        "resizing",
+        "collapsed",
+        "focus-visible"
+      ],
+      "material": "Inherits per pane",
+      "surface": [
+        "plastic",
+        "resin",
+        "haze",
+        "control"
+      ],
+      "geometry": "The divider is a 44px target.",
+      "semantics": "The divider is a separator with a value, resizable by keyboard.",
+      "prismata": "Divider material, focus ring",
+      "product": "Panes and persistence",
+      "motion": [
+        "resize-settle"
+      ],
+      "parity": [
+        "primereact:splitter",
+        "antd:Splitter",
+        "hig:Split views"
+      ],
+      "summary": "Two resizable regions."
+    },
+    {
+      "id": "command-bar",
+      "name": "Command bar",
+      "anatomy": "A Resin panel holding a bold button, an italic button, a link button when at rest or focus visible and an overflow button when overflowing.",
+      "states": [
+        "at-rest",
+        "focus-visible",
+        "overflowing"
+      ],
+      "material": "Resin plane",
+      "surface": [
+        "dock",
+        "resin"
+      ],
+      "geometry": "Pill; overflow to a menu.",
+      "semantics": "role=\"toolbar\" with one tab stop.",
+      "prismata": "Material, overflow behaviour, press recipes",
+      "product": "Which commands apply",
+      "parity": [
+        "mui:Toolbar"
+      ],
+      "summary": "A context-sensitive row of actions for the current view."
+    },
+    {
+      "id": "status-bar",
+      "name": "Status bar",
+      "anatomy": "A Frost panel holding a Stone panel holding an alert glyph when error, a status and a position. Error marks the alert and the status with the danger pair.",
+      "states": [
+        "at-rest",
+        "busy",
+        "error"
+      ],
+      "material": "Stone backing",
+      "surface": [
+        "frost",
+        "stone"
+      ],
+      "geometry": "Full-bleed; text stays crisp.",
+      "semantics": "role=\"status\"; errors escalate to assertive.",
+      "prismata": "Material, status tokens",
+      "product": "What is reported",
+      "parity": [
+        "antd:Layout.Footer"
+      ],
+      "summary": "Persistent status at the edge of a view."
+    },
+    {
+      "id": "workspace",
+      "name": "Workspace",
+      "anatomy": "A screen holding a Plastic panel, a Frost panel when at rest, a Frost panel when at rest, two panel labels when at rest and a Frost panel holding a raised Haze document with a document title.",
+      "states": [
+        "at-rest",
+        "focus-mode"
+      ],
+      "material": "Plastic foundation with Frost panels",
+      "surface": [
+        "plastic",
+        "frost",
+        "haze"
+      ],
+      "geometry": "Panels keep panel radius.",
+      "semantics": "Each pane is a labelled region; focus order follows the visual order.",
+      "prismata": "Panel materials, pane transitions",
+      "product": "The panes and their layout",
+      "parity": [
+        "antd:Layout"
+      ],
+      "summary": "A persistent multi-pane working area."
+    },
+    {
+      "id": "focus-mode",
+      "name": "Focus mode",
+      "anatomy": "A screen holding a Plastic panel; a Frost panel when off; a screen title when off; a Frost panel holding a raised Haze document with a document title; and a focus toggle button. On takes the selected tint.",
+      "states": [
+        "off",
+        "on",
+        "transitioning"
+      ],
+      "material": "Inherits",
+      "surface": [
+        "plastic",
+        "frost",
+        "haze"
+      ],
+      "geometry": "Chrome leaves along its own edge.",
+      "semantics": "Entering and leaving are announced; nothing becomes unreachable, only hidden.",
+      "prismata": "The enter and exit recipes",
+      "product": "What counts as chrome",
+      "motion": [
+        "page-in",
+        "page-out"
+      ],
+      "parity": [
+        "mantine:AppShell"
+      ],
+      "summary": "Hides chrome to leave one task visible."
+    },
+    {
+      "id": "empty-screen",
+      "name": "Empty screen",
+      "anatomy": "A screen holding a Plastic panel and a Frost panel holding a raised Haze reading fill with a folder glyph, a title and a body and an action button.",
+      "states": [
+        "at-rest"
+      ],
+      "material": "Haze content fill on the surrounding material",
+      "surface": [
+        "frost-haze",
+        "plastic"
+      ],
+      "geometry": "Content radius; spacing from the scale.",
+      "semantics": "Says what would be here and offers the action that creates it.",
+      "prismata": "Material, illustration treatment",
+      "product": "The copy and the action",
+      "motion": [
+        "empty-in"
+      ],
+      "parity": [
+        "antd:Empty",
+        "mantine:Center"
+      ],
+      "summary": "A whole view with nothing in it yet."
+    },
+    {
+      "id": "error-screen",
+      "name": "Error screen",
+      "anatomy": "A screen holding a Plastic panel and a Frost panel holding a raised Haze reading fill with a flat symbol well (a close glyph), a title and a body and an action button. At rest marks the symbol well with the danger pair.",
+      "states": [
+        "at-rest"
+      ],
+      "material": "Haze content fill on the surrounding material",
+      "surface": [
+        "frost-haze",
+        "plastic"
+      ],
+      "geometry": "Content radius; spacing from the scale.",
+      "semantics": "role=\"alert\"; states what failed and what to try, never only a code.",
+      "prismata": "Material, status tokens",
+      "product": "The error taxonomy",
+      "motion": [
+        "page-in"
+      ],
+      "parity": [
+        "antd:Result"
+      ],
+      "summary": "A view that failed, with a way forward."
+    },
+    {
+      "id": "loading-screen",
+      "name": "Loading screen",
+      "anatomy": "A screen holding a Plastic panel and a Resin panel holding a Haze content fill with five bones.",
+      "states": [
+        "at-rest"
+      ],
+      "material": "Skeletons on the surrounding material",
+      "surface": [
+        "plastic",
+        "resin",
+        "haze"
+      ],
+      "geometry": "Skeletons match the shape of what is coming.",
+      "semantics": "aria-busy on the region; the wait is announced once, not repeatedly.",
+      "prismata": "Skeleton material and the reduced-motion contract",
+      "product": "What is loading",
+      "motion": [
+        "skeleton-resolve"
+      ],
+      "parity": [
+        "antd:Skeleton",
+        "mantine:Skeleton"
+      ],
+      "summary": "A whole view still arriving."
+    },
+    {
+      "id": "offline-screen",
+      "name": "Offline screen",
+      "anatomy": "A screen holding a Plastic panel and a Frost panel holding a raised Haze reading fill with a flat symbol well (a close glyph), a title and a body and an action button. At rest and reconnecting mark the symbol well with the danger pair.",
+      "states": [
+        "at-rest",
+        "reconnecting"
+      ],
+      "material": "Haze content fill on the surrounding material",
+      "surface": [
+        "frost-haze",
+        "plastic"
+      ],
+      "geometry": "Content radius; spacing from the scale.",
+      "semantics": "Announced politely; retry is a real button.",
+      "prismata": "Material, status tokens",
+      "product": "What is available offline",
+      "motion": [
+        "page-in"
+      ],
+      "parity": [
+        "antd:Result"
+      ],
+      "summary": "Connectivity lost, with what still works."
+    },
+    {
+      "id": "not-found-screen",
+      "name": "Not found screen",
+      "anatomy": "A screen holding a Plastic panel and a Frost panel holding a raised Haze reading fill with a flat symbol well (an info glyph), a title and a body and an action button. At rest marks the symbol well with the info pair.",
+      "states": [
+        "at-rest"
+      ],
+      "material": "Haze content fill on the surrounding material",
+      "surface": [
+        "frost-haze",
+        "plastic"
+      ],
+      "geometry": "Content radius; spacing from the scale.",
+      "semantics": "States what was not found and offers a route onward.",
+      "prismata": "Material",
+      "product": "The copy and the routes",
+      "motion": [
+        "page-in"
+      ],
+      "parity": [
+        "antd:Result"
+      ],
+      "summary": "The requested thing does not exist."
+    },
+    {
+      "id": "permission-screen",
+      "name": "Permission screen",
+      "anatomy": "A screen holding a Plastic panel and a Frost panel holding a raised Haze reading fill with a flat symbol well (a close glyph), a title and a body and an action button. Denied and requesting mark the symbol well with the danger pair.",
+      "states": [
+        "denied",
+        "requesting"
+      ],
+      "material": "Haze content fill on the surrounding material",
+      "surface": [
+        "frost-haze",
+        "plastic"
+      ],
+      "geometry": "Content radius; spacing from the scale.",
+      "semantics": "Says which permission and why; the request is a real button.",
+      "prismata": "Material, status tokens",
+      "product": "The permission model",
+      "motion": [
+        "page-in"
+      ],
+      "parity": [
+        "antd:Result"
+      ],
+      "summary": "Access is denied or must be granted."
+    }
+  ]
+}

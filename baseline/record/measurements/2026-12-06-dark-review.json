@@ -1,0 +1,6090 @@
+{
+ "what": "Dark mode across the baseline: every pairing the dark boards draw, as a number, for all eight palettes; and every text ink in the file, matched to a palette role.",
+ "how": "tools/review-dark.mjs",
+ "date": "2026-12-05",
+ "leftOut": "Blur, grain, sheen, refraction and the atmosphere are not in the ground colours (the atmosphere is covered by tools/measure-atmosphere-contrast.mjs). Bars marked \"ours\" are for sorting, not rulings. Covers the Sketch baseline only: core, the libraries and the docs are not read.",
+ "pairings": 512,
+ "under": [
+  {
+   "palette": "prism",
+   "group": "fills",
+   "what": "Resin shell against Plastic",
+   "value": 1.01,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "prism",
+   "group": "fills",
+   "what": "Frost against Plastic",
+   "value": 1.04,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "prism",
+   "group": "fills",
+   "what": "skeleton bone against Haze in Resin",
+   "value": 1.19,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "fuchsia",
+   "group": "fills",
+   "what": "Resin shell against Plastic",
+   "value": 1.01,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "fuchsia",
+   "group": "fills",
+   "what": "Frost against Plastic",
+   "value": 1.03,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "fuchsia",
+   "group": "fills",
+   "what": "skeleton bone against Haze in Resin",
+   "value": 1.19,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "ember",
+   "group": "fills",
+   "what": "Resin shell against Plastic",
+   "value": 1.01,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "ember",
+   "group": "fills",
+   "what": "Frost against Plastic",
+   "value": 1.03,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "ember",
+   "group": "fills",
+   "what": "skeleton bone against Haze in Resin",
+   "value": 1.19,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "ion",
+   "group": "fills",
+   "what": "Resin shell against Plastic",
+   "value": 1.02,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "ion",
+   "group": "fills",
+   "what": "Frost against Plastic",
+   "value": 1.04,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "ion",
+   "group": "fills",
+   "what": "skeleton bone against Haze in Resin",
+   "value": 1.2,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "harbor",
+   "group": "fills",
+   "what": "Resin shell against Plastic",
+   "value": 1.02,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "harbor",
+   "group": "fills",
+   "what": "Frost against Plastic",
+   "value": 1.04,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "harbor",
+   "group": "fills",
+   "what": "skeleton bone against Haze in Resin",
+   "value": 1.21,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "cobalt",
+   "group": "fills",
+   "what": "Resin shell against Plastic",
+   "value": 1.02,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "cobalt",
+   "group": "fills",
+   "what": "Frost against Plastic",
+   "value": 1.04,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "cobalt",
+   "group": "fills",
+   "what": "skeleton bone against Haze in Resin",
+   "value": 1.2,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "graphite",
+   "group": "fills",
+   "what": "Resin shell against Plastic",
+   "value": 1.02,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "graphite",
+   "group": "fills",
+   "what": "Frost against Plastic",
+   "value": 1.04,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "graphite",
+   "group": "fills",
+   "what": "skeleton bone against Haze in Resin",
+   "value": 1.21,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "graphite",
+   "group": "edge",
+   "what": "colour in the lit edge (chroma)",
+   "value": 0.01,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": false
+  },
+  {
+   "palette": "graphite",
+   "group": "edge",
+   "what": "colour in float’s lower edge line (chroma)",
+   "value": 0.01,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": false
+  },
+  {
+   "palette": "graphite",
+   "group": "states",
+   "what": "hover: colour in the primary light (chroma)",
+   "value": 0.01,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": false
+  },
+  {
+   "palette": "graphite",
+   "group": "states",
+   "what": "hover: colour in the decorative light (chroma)",
+   "value": 0.01,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": false
+  },
+  {
+   "palette": "graphite",
+   "group": "states",
+   "what": "hover: colour in the companion light (chroma)",
+   "value": 0.01,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": false
+  },
+  {
+   "palette": "graphite",
+   "group": "states",
+   "what": "pressed: colour in the companion light (chroma)",
+   "value": 0.01,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": false
+  },
+  {
+   "palette": "graphite",
+   "group": "states",
+   "what": "pressed: colour in the decorative light (chroma)",
+   "value": 0.01,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": false
+  },
+  {
+   "palette": "fog",
+   "group": "fills",
+   "what": "Resin shell against Plastic",
+   "value": 1.02,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "fog",
+   "group": "fills",
+   "what": "Frost against Plastic",
+   "value": 1.04,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "fog",
+   "group": "fills",
+   "what": "skeleton bone against Haze in Resin",
+   "value": 1.2,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "fog",
+   "group": "edge",
+   "what": "colour in the lit edge (chroma)",
+   "value": 7.18,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": false
+  }
+ ],
+ "summary": [
+  {
+   "group": "text",
+   "what": "text on Plastic",
+   "bar": "4.5 WCAG",
+   "lowest": "17.2:1 (cobalt)",
+   "highest": "17.35:1",
+   "under": ""
+  },
+  {
+   "group": "text",
+   "what": "muted on Plastic",
+   "bar": "4.5 WCAG",
+   "lowest": "11.54:1 (fuchsia)",
+   "highest": "11.9:1",
+   "under": ""
+  },
+  {
+   "group": "text",
+   "what": "text on Frost",
+   "bar": "4.5 WCAG",
+   "lowest": "16.59:1 (ion)",
+   "highest": "16.75:1",
+   "under": ""
+  },
+  {
+   "group": "text",
+   "what": "muted on Frost",
+   "bar": "4.5 WCAG",
+   "lowest": "11.15:1 (fuchsia)",
+   "highest": "11.46:1",
+   "under": ""
+  },
+  {
+   "group": "text",
+   "what": "text on Resin on Plastic",
+   "bar": "4.5 WCAG",
+   "lowest": "16.94:1 (cobalt)",
+   "highest": "17.09:1",
+   "under": ""
+  },
+  {
+   "group": "text",
+   "what": "muted on Resin on Plastic",
+   "bar": "4.5 WCAG",
+   "lowest": "11.37:1 (fuchsia)",
+   "highest": "11.71:1",
+   "under": ""
+  },
+  {
+   "group": "text",
+   "what": "text on Resin on Frost",
+   "bar": "4.5 WCAG",
+   "lowest": "16.41:1 (ion)",
+   "highest": "16.59:1",
+   "under": ""
+  },
+  {
+   "group": "text",
+   "what": "muted on Resin on Frost",
+   "bar": "4.5 WCAG",
+   "lowest": "11.05:1 (fuchsia)",
+   "highest": "11.34:1",
+   "under": ""
+  },
+  {
+   "group": "text",
+   "what": "text on Haze in Resin",
+   "bar": "4.5 WCAG",
+   "lowest": "15.96:1 (ion)",
+   "highest": "16.17:1",
+   "under": ""
+  },
+  {
+   "group": "text",
+   "what": "muted on Haze in Resin",
+   "bar": "4.5 WCAG",
+   "lowest": "10.77:1 (fuchsia)",
+   "highest": "11.04:1",
+   "under": ""
+  },
+  {
+   "group": "text",
+   "what": "text on Stone in Resin",
+   "bar": "4.5 WCAG",
+   "lowest": "16.22:1 (ion)",
+   "highest": "16.41:1",
+   "under": ""
+  },
+  {
+   "group": "text",
+   "what": "muted on Stone in Resin",
+   "bar": "4.5 WCAG",
+   "lowest": "10.93:1 (fuchsia)",
+   "highest": "11.21:1",
+   "under": ""
+  },
+  {
+   "group": "text",
+   "what": "text on Raised Haze on Frost",
+   "bar": "4.5 WCAG",
+   "lowest": "15.88:1 (ion)",
+   "highest": "16.09:1",
+   "under": ""
+  },
+  {
+   "group": "text",
+   "what": "muted on Raised Haze on Frost",
+   "bar": "4.5 WCAG",
+   "lowest": "10.72:1 (fuchsia)",
+   "highest": "10.98:1",
+   "under": ""
+  },
+  {
+   "group": "text",
+   "what": "text on Lifted surface",
+   "bar": "4.5 WCAG",
+   "lowest": "15.69:1 (ion)",
+   "highest": "15.92:1",
+   "under": ""
+  },
+  {
+   "group": "text",
+   "what": "muted on Lifted surface",
+   "bar": "4.5 WCAG",
+   "lowest": "10.61:1 (fuchsia)",
+   "highest": "10.86:1",
+   "under": ""
+  },
+  {
+   "group": "disabled",
+   "what": "disabled text on Resin on Plastic",
+   "bar": "3 ours",
+   "lowest": "5.67:1 (ember)",
+   "highest": "5.71:1",
+   "under": ""
+  },
+  {
+   "group": "disabled",
+   "what": "disabled text on Haze in Resin",
+   "bar": "3 ours",
+   "lowest": "5.57:1 (ember)",
+   "highest": "5.61:1",
+   "under": ""
+  },
+  {
+   "group": "controls",
+   "what": "on-primary on primary",
+   "bar": "4.5 WCAG",
+   "lowest": "8.57:1 (fuchsia)",
+   "highest": "15.71:1",
+   "under": ""
+  },
+  {
+   "group": "controls",
+   "what": "primary fill against Resin on Plastic",
+   "bar": "3 WCAG",
+   "lowest": "8.55:1 (fuchsia)",
+   "highest": "15.84:1",
+   "under": ""
+  },
+  {
+   "group": "controls",
+   "what": "on-secondary on secondary",
+   "bar": "4.5 WCAG",
+   "lowest": "5.79:1 (ember)",
+   "highest": "6.49:1",
+   "under": ""
+  },
+  {
+   "group": "controls",
+   "what": "secondary fill against Resin on Plastic",
+   "bar": "3 WCAG",
+   "lowest": "5.79:1 (ember)",
+   "highest": "6.55:1",
+   "under": ""
+  },
+  {
+   "group": "controls",
+   "what": "primary as link text on Plastic",
+   "bar": "4.5 WCAG",
+   "lowest": "8.68:1 (fuchsia)",
+   "highest": "16.08:1",
+   "under": ""
+  },
+  {
+   "group": "controls",
+   "what": "primary as link text on Haze in Resin",
+   "bar": "4.5 WCAG",
+   "lowest": "8.1:1 (fuchsia)",
+   "highest": "14.98:1",
+   "under": ""
+  },
+  {
+   "group": "selected tint",
+   "what": "tinted face against the untinted face",
+   "bar": "1.25 ours",
+   "lowest": "1.33:1 (fuchsia)",
+   "highest": "1.82:1",
+   "under": ""
+  },
+  {
+   "group": "selected tint",
+   "what": "tinted face against Plastic",
+   "bar": "1.25 ours",
+   "lowest": "1.35:1 (fuchsia)",
+   "highest": "1.85:1",
+   "under": ""
+  },
+  {
+   "group": "selected tint",
+   "what": "text on the tinted face",
+   "bar": "4.5 WCAG",
+   "lowest": "9.34:1 (graphite)",
+   "highest": "12.83:1",
+   "under": ""
+  },
+  {
+   "group": "selected tint",
+   "what": "primary mark on the tinted face",
+   "bar": "3 WCAG",
+   "lowest": "6.44:1 (fuchsia)",
+   "highest": "8.7:1",
+   "under": ""
+  },
+  {
+   "group": "signal",
+   "what": "signal ink as text on Plastic",
+   "bar": "4.5 WCAG",
+   "lowest": "9.75:1 (harbor)",
+   "highest": "13.75:1",
+   "under": ""
+  },
+  {
+   "group": "signal",
+   "what": "signal ink as text on Haze in Resin",
+   "bar": "4.5 WCAG",
+   "lowest": "9.05:1 (harbor)",
+   "highest": "12.83:1",
+   "under": ""
+  },
+  {
+   "group": "signal",
+   "what": "signal ink on its surface",
+   "bar": "4.5 WCAG",
+   "lowest": "6.19:1 (prism)",
+   "highest": "7.01:1",
+   "under": ""
+  },
+  {
+   "group": "signal",
+   "what": "signal surface against raised Haze",
+   "bar": "1.25 ours",
+   "lowest": "1.45:1 (harbor)",
+   "highest": "1.9:1",
+   "under": ""
+  },
+  {
+   "group": "focus",
+   "what": "focus ring on Plastic",
+   "bar": "3 WCAG",
+   "lowest": "8.68:1 (fuchsia)",
+   "highest": "16.08:1",
+   "under": ""
+  },
+  {
+   "group": "focus",
+   "what": "focus ring on Frost",
+   "bar": "3 WCAG",
+   "lowest": "8.39:1 (fuchsia)",
+   "highest": "15.52:1",
+   "under": ""
+  },
+  {
+   "group": "focus",
+   "what": "focus ring on Resin on Plastic",
+   "bar": "3 WCAG",
+   "lowest": "8.55:1 (fuchsia)",
+   "highest": "15.84:1",
+   "under": ""
+  },
+  {
+   "group": "lines",
+   "what": "edge line on Plastic",
+   "bar": "1.25 ours",
+   "lowest": "1.74:1 (fuchsia)",
+   "highest": "1.83:1",
+   "under": ""
+  },
+  {
+   "group": "lines",
+   "what": "edge line on Haze in Resin",
+   "bar": "1.25 ours",
+   "lowest": "1.77:1 (fuchsia)",
+   "highest": "1.85:1",
+   "under": ""
+  },
+  {
+   "group": "lines",
+   "what": "rim on a Resin shell",
+   "bar": "1.25 ours",
+   "lowest": "1.63:1 (fuchsia)",
+   "highest": "1.65:1",
+   "under": ""
+  },
+  {
+   "group": "fills",
+   "what": "Haze in Resin against the Resin",
+   "bar": "1.05 ours",
+   "lowest": "1.05:1 (ember)",
+   "highest": "1.06:1",
+   "under": ""
+  },
+  {
+   "group": "fills",
+   "what": "Resin shell against Plastic",
+   "bar": "1.05 ours",
+   "lowest": "1.01:1 (prism)",
+   "highest": "1.02:1",
+   "under": "prism 1.01; fuchsia 1.01; ember 1.01; ion 1.02; harbor 1.02; cobalt 1.02; graphite 1.02; fog 1.02"
+  },
+  {
+   "group": "fills",
+   "what": "Frost against Plastic",
+   "bar": "1.05 ours",
+   "lowest": "1.03:1 (fuchsia)",
+   "highest": "1.04:1",
+   "under": "prism 1.04; fuchsia 1.03; ember 1.03; ion 1.04; harbor 1.04; cobalt 1.04; graphite 1.04; fog 1.04"
+  },
+  {
+   "group": "fills",
+   "what": "skeleton bone against Haze in Resin",
+   "bar": "1.25 ours",
+   "lowest": "1.19:1 (prism)",
+   "highest": "1.21:1",
+   "under": "prism 1.19; fuchsia 1.19; ember 1.19; ion 1.2; harbor 1.21; cobalt 1.2; graphite 1.21; fog 1.2"
+  },
+  {
+   "group": "fills",
+   "what": "lifted surface against Plastic",
+   "bar": "1.05 ours",
+   "lowest": "1.09:1 (prism)",
+   "highest": "1.1:1",
+   "under": ""
+  },
+  {
+   "group": "edge",
+   "what": "lit edge line against the shell",
+   "bar": "1.25 ours",
+   "lowest": "1.55:1 (fuchsia)",
+   "highest": "1.72:1",
+   "under": ""
+  },
+  {
+   "group": "edge",
+   "what": "colour in the lit edge (chroma)",
+   "bar": "8 ours",
+   "lowest": "0.01C* (graphite)",
+   "highest": "70.61C*",
+   "under": "graphite 0.01; fog 7.18"
+  },
+  {
+   "group": "edge",
+   "what": "room for the shade below the ground (lightness)",
+   "bar": "2 ours",
+   "lowest": "3.01L* (prism)",
+   "highest": "3.55L*",
+   "under": ""
+  },
+  {
+   "group": "edge",
+   "what": "colour in float’s lower edge line (chroma)",
+   "bar": "8 ours",
+   "lowest": "0.01C* (graphite)",
+   "highest": "93C*",
+   "under": "graphite 0.01"
+  },
+  {
+   "group": "states",
+   "what": "hover: colour in the primary light (chroma)",
+   "bar": "8 ours",
+   "lowest": "0.01C* (graphite)",
+   "highest": "77.72C*",
+   "under": "graphite 0.01"
+  },
+  {
+   "group": "states",
+   "what": "hover: colour in the decorative light (chroma)",
+   "bar": "8 ours",
+   "lowest": "0.01C* (graphite)",
+   "highest": "94.93C*",
+   "under": "graphite 0.01"
+  },
+  {
+   "group": "states",
+   "what": "hover: colour in the companion light (chroma)",
+   "bar": "8 ours",
+   "lowest": "0.01C* (graphite)",
+   "highest": "93C*",
+   "under": "graphite 0.01"
+  },
+  {
+   "group": "states",
+   "what": "pressed: colour in the companion light (chroma)",
+   "bar": "8 ours",
+   "lowest": "0.01C* (graphite)",
+   "highest": "93C*",
+   "under": "graphite 0.01"
+  },
+  {
+   "group": "states",
+   "what": "pressed: colour in the decorative light (chroma)",
+   "bar": "8 ours",
+   "lowest": "0.01C* (graphite)",
+   "highest": "94.93C*",
+   "under": "graphite 0.01"
+  }
+ ],
+ "file": {
+  "boards": 129,
+  "texts": 7775,
+  "smallestType": 12,
+  "under12pt": 0,
+  "inks": [
+   {
+    "role": "text",
+    "layers": 4076,
+    "palettes": [
+     "prism",
+     "fuchsia",
+     "ember",
+     "ion",
+     "harbor",
+     "cobalt",
+     "graphite",
+     "fog"
+    ]
+   },
+   {
+    "role": "muted",
+    "layers": 3148,
+    "palettes": [
+     "prism",
+     "fuchsia",
+     "ember",
+     "ion",
+     "harbor",
+     "cobalt",
+     "graphite",
+     "fog"
+    ]
+   },
+   {
+    "role": "success-ink",
+    "layers": 9,
+    "palettes": [
+     "prism"
+    ]
+   },
+   {
+    "role": "attention-ink",
+    "layers": 9,
+    "palettes": [
+     "prism"
+    ]
+   },
+   {
+    "role": "danger-ink",
+    "layers": 85,
+    "palettes": [
+     "prism"
+    ]
+   },
+   {
+    "role": "info-ink",
+    "layers": 4,
+    "palettes": [
+     "prism"
+    ]
+   },
+   {
+    "role": "on-primary",
+    "layers": 126,
+    "palettes": [
+     "prism",
+     "fuchsia",
+     "ember",
+     "ion",
+     "harbor",
+     "cobalt",
+     "graphite",
+     "fog"
+    ]
+   },
+   {
+    "role": "on-secondary",
+    "layers": 40,
+    "palettes": [
+     "prism",
+     "fuchsia",
+     "ember",
+     "ion",
+     "harbor",
+     "cobalt",
+     "fog"
+    ]
+   },
+   {
+    "role": "on-primary-soft",
+    "layers": 250,
+    "palettes": [
+     "prism",
+     "fuchsia",
+     "ember",
+     "ion",
+     "harbor",
+     "cobalt",
+     "graphite",
+     "fog"
+    ]
+   },
+   {
+    "role": "primary",
+    "layers": 39,
+    "palettes": [
+     "prism",
+     "fuchsia",
+     "ember",
+     "ion",
+     "harbor",
+     "cobalt",
+     "graphite",
+     "fog"
+    ]
+   }
+  ],
+  "unknown": [
+   {
+    "ink": "243,243,243",
+    "palette": "prism",
+    "layers": 8,
+    "boards": [
+     "Dark proposals study / Question 9 / Dark",
+     "Dark proposals study / Question 11 / Dark"
+    ],
+    "sample": "Title"
+   },
+   {
+    "ink": "202,202,202",
+    "palette": "prism",
+    "layers": 5,
+    "boards": [
+     "Dark proposals study / Question 9 / Dark",
+     "Dark proposals study / Question 11 / Dark"
+    ],
+    "sample": "Head / graphite"
+   },
+   {
+    "ink": "222,222,222",
+    "palette": "prism",
+    "layers": 2,
+    "boards": [
+     "Dark proposals study / Question 9 / Dark"
+    ],
+    "sample": "Label"
+   },
+   {
+    "ink": "238,245,246",
+    "palette": "prism",
+    "layers": 2,
+    "boards": [
+     "Dark proposals study / Question 9 / Dark"
+    ],
+    "sample": "Label"
+   },
+   {
+    "ink": "200,228,231",
+    "palette": "prism",
+    "layers": 2,
+    "boards": [
+     "Dark proposals study / Question 9 / Dark"
+    ],
+    "sample": "Label"
+   },
+   {
+    "ink": "240,245,236",
+    "palette": "prism",
+    "layers": 38,
+    "boards": [
+     "Dark proposals study / Question 10 / Dark",
+     "Dark proposals study / Question 14 / Dark",
+     "Dark proposals study / Questions 10 and 14 together / Dark",
+     "Dark proposals study / Question 11 / Dark"
+    ],
+    "sample": "Title"
+   },
+   {
+    "ink": "192,210,176",
+    "palette": "prism",
+    "layers": 11,
+    "boards": [
+     "Dark proposals study / Question 10 / Dark",
+     "Dark proposals study / Question 14 / Dark",
+     "Dark proposals study / Questions 10 and 14 together / Dark",
+     "Dark proposals study / Question 11 / Dark"
+    ],
+    "sample": "Head / ion"
+   },
+   {
+    "ink": "235,245,252",
+    "palette": "prism",
+    "layers": 24,
+    "boards": [
+     "Dark proposals study / Question 10 / Dark",
+     "Dark proposals study / Question 14 / Dark",
+     "Dark proposals study / Questions 10 and 14 together / Dark"
+    ],
+    "sample": "Label"
+   },
+   {
+    "ink": "251,241,235",
+    "palette": "prism",
+    "layers": 2,
+    "boards": [
+     "Dark proposals study / Question 11 / Dark"
+    ],
+    "sample": "Text"
+   },
+   {
+    "ink": "229,194,173",
+    "palette": "prism",
+    "layers": 2,
+    "boards": [
+     "Dark proposals study / Question 11 / Dark"
+    ],
+    "sample": "Note"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "palette": "prism",
+   "group": "text",
+   "what": "text on Plastic",
+   "value": 17.35,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "text",
+   "what": "muted on Plastic",
+   "value": 11.65,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "text",
+   "what": "text on Frost",
+   "value": 16.75,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "text",
+   "what": "muted on Frost",
+   "value": 11.25,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "text",
+   "what": "text on Resin on Plastic",
+   "value": 17.09,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "text",
+   "what": "muted on Resin on Plastic",
+   "value": 11.48,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "text",
+   "what": "text on Resin on Frost",
+   "value": 16.59,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "text",
+   "what": "muted on Resin on Frost",
+   "value": 11.14,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "text",
+   "what": "text on Haze in Resin",
+   "value": 16.17,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "text",
+   "what": "muted on Haze in Resin",
+   "value": 10.86,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "text",
+   "what": "text on Stone in Resin",
+   "value": 16.41,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "text",
+   "what": "muted on Stone in Resin",
+   "value": 11.03,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "text",
+   "what": "text on Raised Haze on Frost",
+   "value": 16.09,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "text",
+   "what": "muted on Raised Haze on Frost",
+   "value": 10.81,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "text",
+   "what": "text on Lifted surface",
+   "value": 15.92,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "text",
+   "what": "muted on Lifted surface",
+   "value": 10.69,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "disabled",
+   "what": "disabled text on Resin on Plastic",
+   "value": 5.71,
+   "bar": 3,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "disabled",
+   "what": "disabled text on Haze in Resin",
+   "value": 5.61,
+   "bar": 3,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "controls",
+   "what": "on-primary on primary",
+   "value": 8.8,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "controls",
+   "what": "primary fill against Resin on Plastic",
+   "value": 8.83,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "controls",
+   "what": "on-secondary on secondary",
+   "value": 5.83,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "controls",
+   "what": "secondary fill against Resin on Plastic",
+   "value": 5.82,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "controls",
+   "what": "primary as link text on Plastic",
+   "value": 8.96,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "controls",
+   "what": "primary as link text on Haze in Resin",
+   "value": 8.35,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "selected tint",
+   "what": "tinted face against the untinted face",
+   "value": 1.34,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "selected tint",
+   "what": "tinted face against Plastic",
+   "value": 1.36,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "selected tint",
+   "what": "text on the tinted face",
+   "value": 12.72,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "selected tint",
+   "what": "primary mark on the tinted face",
+   "value": 6.57,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "signal",
+   "what": "success ink as text on Plastic",
+   "value": 13.68,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "signal",
+   "what": "success ink as text on Haze in Resin",
+   "value": 12.75,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "signal",
+   "what": "success ink on its surface",
+   "value": 7.01,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "signal",
+   "what": "success surface against raised Haze",
+   "value": 1.81,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "signal",
+   "what": "attention ink as text on Plastic",
+   "value": 13.75,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "signal",
+   "what": "attention ink as text on Haze in Resin",
+   "value": 12.82,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "signal",
+   "what": "attention ink on its surface",
+   "value": 6.72,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "signal",
+   "what": "attention surface against raised Haze",
+   "value": 1.9,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "signal",
+   "what": "danger ink as text on Plastic",
+   "value": 9.88,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "signal",
+   "what": "danger ink as text on Haze in Resin",
+   "value": 9.2,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "signal",
+   "what": "danger ink on its surface",
+   "value": 6.19,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "signal",
+   "what": "danger surface against raised Haze",
+   "value": 1.48,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "signal",
+   "what": "info ink as text on Plastic",
+   "value": 10.65,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "signal",
+   "what": "info ink as text on Haze in Resin",
+   "value": 9.93,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "signal",
+   "what": "info ink on its surface",
+   "value": 6.58,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "signal",
+   "what": "info surface against raised Haze",
+   "value": 1.5,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "focus",
+   "what": "focus ring on Plastic",
+   "value": 8.96,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "focus",
+   "what": "focus ring on Frost",
+   "value": 8.65,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "focus",
+   "what": "focus ring on Resin on Plastic",
+   "value": 8.83,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "lines",
+   "what": "edge line on Plastic",
+   "value": 1.76,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "lines",
+   "what": "edge line on Haze in Resin",
+   "value": 1.79,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "lines",
+   "what": "rim on a Resin shell",
+   "value": 1.64,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "fills",
+   "what": "Haze in Resin against the Resin",
+   "value": 1.06,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "fills",
+   "what": "Resin shell against Plastic",
+   "value": 1.01,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "prism",
+   "group": "fills",
+   "what": "Frost against Plastic",
+   "value": 1.04,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "prism",
+   "group": "fills",
+   "what": "skeleton bone against Haze in Resin",
+   "value": 1.19,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "prism",
+   "group": "fills",
+   "what": "lifted surface against Plastic",
+   "value": 1.09,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "edge",
+   "what": "lit edge line against the shell",
+   "value": 1.63,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "edge",
+   "what": "colour in the lit edge (chroma)",
+   "value": 70.61,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "edge",
+   "what": "room for the shade below the ground (lightness)",
+   "value": 3.01,
+   "bar": 2,
+   "kind": "ours",
+   "unit": "L*",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "edge",
+   "what": "colour in float’s lower edge line (chroma)",
+   "value": 93,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "states",
+   "what": "hover: colour in the primary light (chroma)",
+   "value": 46.3,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "states",
+   "what": "hover: colour in the decorative light (chroma)",
+   "value": 94.93,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "states",
+   "what": "hover: colour in the companion light (chroma)",
+   "value": 93,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "states",
+   "what": "pressed: colour in the companion light (chroma)",
+   "value": 93,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "prism",
+   "group": "states",
+   "what": "pressed: colour in the decorative light (chroma)",
+   "value": 94.93,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "text",
+   "what": "text on Plastic",
+   "value": 17.3,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "text",
+   "what": "muted on Plastic",
+   "value": 11.54,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "text",
+   "what": "text on Frost",
+   "value": 16.71,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "text",
+   "what": "muted on Frost",
+   "value": 11.15,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "text",
+   "what": "text on Resin on Plastic",
+   "value": 17.05,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "text",
+   "what": "muted on Resin on Plastic",
+   "value": 11.37,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "text",
+   "what": "text on Resin on Frost",
+   "value": 16.56,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "text",
+   "what": "muted on Resin on Frost",
+   "value": 11.05,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "text",
+   "what": "text on Haze in Resin",
+   "value": 16.15,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "text",
+   "what": "muted on Haze in Resin",
+   "value": 10.77,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "text",
+   "what": "text on Stone in Resin",
+   "value": 16.39,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "text",
+   "what": "muted on Stone in Resin",
+   "value": 10.93,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "text",
+   "what": "text on Raised Haze on Frost",
+   "value": 16.08,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "text",
+   "what": "muted on Raised Haze on Frost",
+   "value": 10.72,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "text",
+   "what": "text on Lifted surface",
+   "value": 15.91,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "text",
+   "what": "muted on Lifted surface",
+   "value": 10.61,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "disabled",
+   "what": "disabled text on Resin on Plastic",
+   "value": 5.68,
+   "bar": 3,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "disabled",
+   "what": "disabled text on Haze in Resin",
+   "value": 5.58,
+   "bar": 3,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "controls",
+   "what": "on-primary on primary",
+   "value": 8.57,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "controls",
+   "what": "primary fill against Resin on Plastic",
+   "value": 8.55,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "controls",
+   "what": "on-secondary on secondary",
+   "value": 5.82,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "controls",
+   "what": "secondary fill against Resin on Plastic",
+   "value": 5.8,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "controls",
+   "what": "primary as link text on Plastic",
+   "value": 8.68,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "controls",
+   "what": "primary as link text on Haze in Resin",
+   "value": 8.1,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "selected tint",
+   "what": "tinted face against the untinted face",
+   "value": 1.33,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "selected tint",
+   "what": "tinted face against Plastic",
+   "value": 1.35,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "selected tint",
+   "what": "text on the tinted face",
+   "value": 12.83,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "selected tint",
+   "what": "primary mark on the tinted face",
+   "value": 6.44,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "signal",
+   "what": "success ink as text on Plastic",
+   "value": 13.67,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "signal",
+   "what": "success ink as text on Haze in Resin",
+   "value": 12.77,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "signal",
+   "what": "success ink on its surface",
+   "value": 7.01,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "signal",
+   "what": "success surface against raised Haze",
+   "value": 1.81,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "signal",
+   "what": "attention ink as text on Plastic",
+   "value": 13.74,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "signal",
+   "what": "attention ink as text on Haze in Resin",
+   "value": 12.83,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "signal",
+   "what": "attention ink on its surface",
+   "value": 6.72,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "signal",
+   "what": "attention surface against raised Haze",
+   "value": 1.9,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "signal",
+   "what": "danger ink as text on Plastic",
+   "value": 9.87,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "signal",
+   "what": "danger ink as text on Haze in Resin",
+   "value": 9.22,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "signal",
+   "what": "danger ink on its surface",
+   "value": 6.19,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "signal",
+   "what": "danger surface against raised Haze",
+   "value": 1.48,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "signal",
+   "what": "info ink as text on Plastic",
+   "value": 10.65,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "signal",
+   "what": "info ink as text on Haze in Resin",
+   "value": 9.94,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "signal",
+   "what": "info ink on its surface",
+   "value": 6.58,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "signal",
+   "what": "info surface against raised Haze",
+   "value": 1.5,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "focus",
+   "what": "focus ring on Plastic",
+   "value": 8.68,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "focus",
+   "what": "focus ring on Frost",
+   "value": 8.39,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "focus",
+   "what": "focus ring on Resin on Plastic",
+   "value": 8.55,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "lines",
+   "what": "edge line on Plastic",
+   "value": 1.74,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "lines",
+   "what": "edge line on Haze in Resin",
+   "value": 1.77,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "lines",
+   "what": "rim on a Resin shell",
+   "value": 1.63,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "fills",
+   "what": "Haze in Resin against the Resin",
+   "value": 1.06,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "fills",
+   "what": "Resin shell against Plastic",
+   "value": 1.01,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "fuchsia",
+   "group": "fills",
+   "what": "Frost against Plastic",
+   "value": 1.03,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "fuchsia",
+   "group": "fills",
+   "what": "skeleton bone against Haze in Resin",
+   "value": 1.19,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "fuchsia",
+   "group": "fills",
+   "what": "lifted surface against Plastic",
+   "value": 1.09,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "edge",
+   "what": "lit edge line against the shell",
+   "value": 1.55,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "edge",
+   "what": "colour in the lit edge (chroma)",
+   "value": 66.7,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "edge",
+   "what": "room for the shade below the ground (lightness)",
+   "value": 3.11,
+   "bar": 2,
+   "kind": "ours",
+   "unit": "L*",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "edge",
+   "what": "colour in float’s lower edge line (chroma)",
+   "value": 82.97,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "states",
+   "what": "hover: colour in the primary light (chroma)",
+   "value": 47,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "states",
+   "what": "hover: colour in the decorative light (chroma)",
+   "value": 76.88,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "states",
+   "what": "hover: colour in the companion light (chroma)",
+   "value": 82.97,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "states",
+   "what": "pressed: colour in the companion light (chroma)",
+   "value": 82.97,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "fuchsia",
+   "group": "states",
+   "what": "pressed: colour in the decorative light (chroma)",
+   "value": 76.88,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "text",
+   "what": "text on Plastic",
+   "value": 17.24,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "text",
+   "what": "muted on Plastic",
+   "value": 11.55,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "text",
+   "what": "text on Frost",
+   "value": 16.66,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "text",
+   "what": "muted on Frost",
+   "value": 11.16,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "text",
+   "what": "text on Resin on Plastic",
+   "value": 16.99,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "text",
+   "what": "muted on Resin on Plastic",
+   "value": 11.38,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "text",
+   "what": "text on Resin on Frost",
+   "value": 16.51,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "text",
+   "what": "muted on Resin on Frost",
+   "value": 11.06,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "text",
+   "what": "text on Haze in Resin",
+   "value": 16.11,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "text",
+   "what": "muted on Haze in Resin",
+   "value": 10.8,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "text",
+   "what": "text on Stone in Resin",
+   "value": 16.34,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "text",
+   "what": "muted on Stone in Resin",
+   "value": 10.95,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "text",
+   "what": "text on Raised Haze on Frost",
+   "value": 16.04,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "text",
+   "what": "muted on Raised Haze on Frost",
+   "value": 10.75,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "text",
+   "what": "text on Lifted surface",
+   "value": 15.88,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "text",
+   "what": "muted on Lifted surface",
+   "value": 10.64,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "disabled",
+   "what": "disabled text on Resin on Plastic",
+   "value": 5.67,
+   "bar": 3,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "disabled",
+   "what": "disabled text on Haze in Resin",
+   "value": 5.57,
+   "bar": 3,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "controls",
+   "what": "on-primary on primary",
+   "value": 8.74,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "controls",
+   "what": "primary fill against Resin on Plastic",
+   "value": 8.75,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "controls",
+   "what": "on-secondary on secondary",
+   "value": 5.79,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "controls",
+   "what": "secondary fill against Resin on Plastic",
+   "value": 5.79,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "controls",
+   "what": "primary as link text on Plastic",
+   "value": 8.87,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "controls",
+   "what": "primary as link text on Haze in Resin",
+   "value": 8.29,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "selected tint",
+   "what": "tinted face against the untinted face",
+   "value": 1.36,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "selected tint",
+   "what": "tinted face against Plastic",
+   "value": 1.38,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "selected tint",
+   "what": "text on the tinted face",
+   "value": 12.5,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "selected tint",
+   "what": "primary mark on the tinted face",
+   "value": 6.44,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "signal",
+   "what": "success ink as text on Plastic",
+   "value": 13.65,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "signal",
+   "what": "success ink as text on Haze in Resin",
+   "value": 12.76,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "signal",
+   "what": "success ink on its surface",
+   "value": 7.01,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "signal",
+   "what": "success surface against raised Haze",
+   "value": 1.81,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "signal",
+   "what": "attention ink as text on Plastic",
+   "value": 13.72,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "signal",
+   "what": "attention ink as text on Haze in Resin",
+   "value": 12.82,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "signal",
+   "what": "attention ink on its surface",
+   "value": 6.72,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "signal",
+   "what": "attention surface against raised Haze",
+   "value": 1.9,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "signal",
+   "what": "danger ink as text on Plastic",
+   "value": 9.85,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "signal",
+   "what": "danger ink as text on Haze in Resin",
+   "value": 9.21,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "signal",
+   "what": "danger ink on its surface",
+   "value": 6.19,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "signal",
+   "what": "danger surface against raised Haze",
+   "value": 1.48,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "signal",
+   "what": "info ink as text on Plastic",
+   "value": 10.62,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "signal",
+   "what": "info ink as text on Haze in Resin",
+   "value": 9.93,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "signal",
+   "what": "info ink on its surface",
+   "value": 6.58,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "signal",
+   "what": "info surface against raised Haze",
+   "value": 1.5,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "focus",
+   "what": "focus ring on Plastic",
+   "value": 8.87,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "focus",
+   "what": "focus ring on Frost",
+   "value": 8.58,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "focus",
+   "what": "focus ring on Resin on Plastic",
+   "value": 8.75,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "lines",
+   "what": "edge line on Plastic",
+   "value": 1.76,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "lines",
+   "what": "edge line on Haze in Resin",
+   "value": 1.79,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "lines",
+   "what": "rim on a Resin shell",
+   "value": 1.63,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "fills",
+   "what": "Haze in Resin against the Resin",
+   "value": 1.05,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "fills",
+   "what": "Resin shell against Plastic",
+   "value": 1.01,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "ember",
+   "group": "fills",
+   "what": "Frost against Plastic",
+   "value": 1.03,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "ember",
+   "group": "fills",
+   "what": "skeleton bone against Haze in Resin",
+   "value": 1.19,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "ember",
+   "group": "fills",
+   "what": "lifted surface against Plastic",
+   "value": 1.09,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "edge",
+   "what": "lit edge line against the shell",
+   "value": 1.66,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "edge",
+   "what": "colour in the lit edge (chroma)",
+   "value": 48.19,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "edge",
+   "what": "room for the shade below the ground (lightness)",
+   "value": 3.18,
+   "bar": 2,
+   "kind": "ours",
+   "unit": "L*",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "edge",
+   "what": "colour in float’s lower edge line (chroma)",
+   "value": 75.75,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "states",
+   "what": "hover: colour in the primary light (chroma)",
+   "value": 58.05,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "states",
+   "what": "hover: colour in the decorative light (chroma)",
+   "value": 65.56,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "states",
+   "what": "hover: colour in the companion light (chroma)",
+   "value": 75.75,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "states",
+   "what": "pressed: colour in the companion light (chroma)",
+   "value": 75.75,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "ember",
+   "group": "states",
+   "what": "pressed: colour in the decorative light (chroma)",
+   "value": 65.56,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "text",
+   "what": "text on Plastic",
+   "value": 17.24,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "text",
+   "what": "muted on Plastic",
+   "value": 11.89,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "text",
+   "what": "text on Frost",
+   "value": 16.59,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "text",
+   "what": "muted on Frost",
+   "value": 11.44,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "text",
+   "what": "text on Resin on Plastic",
+   "value": 16.96,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "text",
+   "what": "muted on Resin on Plastic",
+   "value": 11.7,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "text",
+   "what": "text on Resin on Frost",
+   "value": 16.41,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "text",
+   "what": "muted on Resin on Frost",
+   "value": 11.32,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "text",
+   "what": "text on Haze in Resin",
+   "value": 15.96,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "text",
+   "what": "muted on Haze in Resin",
+   "value": 11.01,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "text",
+   "what": "text on Stone in Resin",
+   "value": 16.22,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "text",
+   "what": "muted on Stone in Resin",
+   "value": 11.19,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "text",
+   "what": "text on Raised Haze on Frost",
+   "value": 15.88,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "text",
+   "what": "muted on Raised Haze on Frost",
+   "value": 10.95,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "text",
+   "what": "text on Lifted surface",
+   "value": 15.69,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "text",
+   "what": "muted on Lifted surface",
+   "value": 10.82,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "disabled",
+   "what": "disabled text on Resin on Plastic",
+   "value": 5.7,
+   "bar": 3,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "disabled",
+   "what": "disabled text on Haze in Resin",
+   "value": 5.58,
+   "bar": 3,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "controls",
+   "what": "on-primary on primary",
+   "value": 9.51,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "controls",
+   "what": "primary fill against Resin on Plastic",
+   "value": 9.55,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "controls",
+   "what": "on-secondary on secondary",
+   "value": 5.88,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "controls",
+   "what": "secondary fill against Resin on Plastic",
+   "value": 5.87,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "controls",
+   "what": "primary as link text on Plastic",
+   "value": 9.71,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "controls",
+   "what": "primary as link text on Haze in Resin",
+   "value": 8.99,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "selected tint",
+   "what": "tinted face against the untinted face",
+   "value": 1.4,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "selected tint",
+   "what": "tinted face against Plastic",
+   "value": 1.42,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "selected tint",
+   "what": "text on the tinted face",
+   "value": 12.1,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "selected tint",
+   "what": "primary mark on the tinted face",
+   "value": 6.81,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "signal",
+   "what": "success ink as text on Plastic",
+   "value": 13.58,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "signal",
+   "what": "success ink as text on Haze in Resin",
+   "value": 12.57,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "signal",
+   "what": "success ink on its surface",
+   "value": 7.01,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "signal",
+   "what": "success surface against raised Haze",
+   "value": 1.78,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "signal",
+   "what": "attention ink as text on Plastic",
+   "value": 13.65,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "signal",
+   "what": "attention ink as text on Haze in Resin",
+   "value": 12.64,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "signal",
+   "what": "attention ink on its surface",
+   "value": 6.72,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "signal",
+   "what": "attention surface against raised Haze",
+   "value": 1.87,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "signal",
+   "what": "danger ink as text on Plastic",
+   "value": 9.8,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "signal",
+   "what": "danger ink as text on Haze in Resin",
+   "value": 9.07,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "signal",
+   "what": "danger ink on its surface",
+   "value": 6.19,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "signal",
+   "what": "danger surface against raised Haze",
+   "value": 1.46,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "signal",
+   "what": "info ink as text on Plastic",
+   "value": 10.57,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "signal",
+   "what": "info ink as text on Haze in Resin",
+   "value": 9.79,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "signal",
+   "what": "info ink on its surface",
+   "value": 6.58,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "signal",
+   "what": "info surface against raised Haze",
+   "value": 1.48,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "focus",
+   "what": "focus ring on Plastic",
+   "value": 9.71,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "focus",
+   "what": "focus ring on Frost",
+   "value": 9.34,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "focus",
+   "what": "focus ring on Resin on Plastic",
+   "value": 9.55,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "lines",
+   "what": "edge line on Plastic",
+   "value": 1.81,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "lines",
+   "what": "edge line on Haze in Resin",
+   "value": 1.83,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "lines",
+   "what": "rim on a Resin shell",
+   "value": 1.65,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "fills",
+   "what": "Haze in Resin against the Resin",
+   "value": 1.06,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "fills",
+   "what": "Resin shell against Plastic",
+   "value": 1.02,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "ion",
+   "group": "fills",
+   "what": "Frost against Plastic",
+   "value": 1.04,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "ion",
+   "group": "fills",
+   "what": "skeleton bone against Haze in Resin",
+   "value": 1.2,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "ion",
+   "group": "fills",
+   "what": "lifted surface against Plastic",
+   "value": 1.1,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "edge",
+   "what": "lit edge line against the shell",
+   "value": 1.72,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "edge",
+   "what": "colour in the lit edge (chroma)",
+   "value": 52.4,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "edge",
+   "what": "room for the shade below the ground (lightness)",
+   "value": 3.3,
+   "bar": 2,
+   "kind": "ours",
+   "unit": "L*",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "edge",
+   "what": "colour in float’s lower edge line (chroma)",
+   "value": 57.6,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "states",
+   "what": "hover: colour in the primary light (chroma)",
+   "value": 77.72,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "states",
+   "what": "hover: colour in the decorative light (chroma)",
+   "value": 64.84,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "states",
+   "what": "hover: colour in the companion light (chroma)",
+   "value": 57.6,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "states",
+   "what": "pressed: colour in the companion light (chroma)",
+   "value": 57.6,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "ion",
+   "group": "states",
+   "what": "pressed: colour in the decorative light (chroma)",
+   "value": 64.84,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "text",
+   "what": "text on Plastic",
+   "value": 17.26,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "text",
+   "what": "muted on Plastic",
+   "value": 11.9,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "text",
+   "what": "text on Frost",
+   "value": 16.62,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "text",
+   "what": "muted on Frost",
+   "value": 11.46,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "text",
+   "what": "text on Resin on Plastic",
+   "value": 16.99,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "text",
+   "what": "muted on Resin on Plastic",
+   "value": 11.71,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "text",
+   "what": "text on Resin on Frost",
+   "value": 16.46,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "text",
+   "what": "muted on Resin on Frost",
+   "value": 11.34,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "text",
+   "what": "text on Haze in Resin",
+   "value": 16.02,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "text",
+   "what": "muted on Haze in Resin",
+   "value": 11.04,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "text",
+   "what": "text on Stone in Resin",
+   "value": 16.27,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "text",
+   "what": "muted on Stone in Resin",
+   "value": 11.21,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "text",
+   "what": "text on Raised Haze on Frost",
+   "value": 15.94,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "text",
+   "what": "muted on Raised Haze on Frost",
+   "value": 10.98,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "text",
+   "what": "text on Lifted surface",
+   "value": 15.76,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "text",
+   "what": "muted on Lifted surface",
+   "value": 10.86,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "disabled",
+   "what": "disabled text on Resin on Plastic",
+   "value": 5.71,
+   "bar": 3,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "disabled",
+   "what": "disabled text on Haze in Resin",
+   "value": 5.57,
+   "bar": 3,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "controls",
+   "what": "on-primary on primary",
+   "value": 9.62,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "controls",
+   "what": "primary fill against Resin on Plastic",
+   "value": 9.6,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "controls",
+   "what": "on-secondary on secondary",
+   "value": 5.89,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "controls",
+   "what": "secondary fill against Resin on Plastic",
+   "value": 5.9,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "controls",
+   "what": "primary as link text on Plastic",
+   "value": 9.75,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "controls",
+   "what": "primary as link text on Haze in Resin",
+   "value": 9.05,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "selected tint",
+   "what": "tinted face against the untinted face",
+   "value": 1.39,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "selected tint",
+   "what": "tinted face against Plastic",
+   "value": 1.41,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "selected tint",
+   "what": "text on the tinted face",
+   "value": 12.21,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "selected tint",
+   "what": "primary mark on the tinted face",
+   "value": 6.9,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "signal",
+   "what": "success ink as text on Plastic",
+   "value": 13.51,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "signal",
+   "what": "success ink as text on Haze in Resin",
+   "value": 12.54,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "signal",
+   "what": "success ink on its surface",
+   "value": 7.01,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "signal",
+   "what": "success surface against raised Haze",
+   "value": 1.78,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "signal",
+   "what": "attention ink as text on Plastic",
+   "value": 13.58,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "signal",
+   "what": "attention ink as text on Haze in Resin",
+   "value": 12.6,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "signal",
+   "what": "attention ink on its surface",
+   "value": 6.72,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "signal",
+   "what": "attention surface against raised Haze",
+   "value": 1.86,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "signal",
+   "what": "danger ink as text on Plastic",
+   "value": 9.75,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "signal",
+   "what": "danger ink as text on Haze in Resin",
+   "value": 9.05,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "signal",
+   "what": "danger ink on its surface",
+   "value": 6.19,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "signal",
+   "what": "danger surface against raised Haze",
+   "value": 1.45,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "signal",
+   "what": "info ink as text on Plastic",
+   "value": 10.52,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "signal",
+   "what": "info ink as text on Haze in Resin",
+   "value": 9.76,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "signal",
+   "what": "info ink on its surface",
+   "value": 6.58,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "signal",
+   "what": "info surface against raised Haze",
+   "value": 1.48,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "focus",
+   "what": "focus ring on Plastic",
+   "value": 9.75,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "focus",
+   "what": "focus ring on Frost",
+   "value": 9.39,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "focus",
+   "what": "focus ring on Resin on Plastic",
+   "value": 9.6,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "lines",
+   "what": "edge line on Plastic",
+   "value": 1.83,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "lines",
+   "what": "edge line on Haze in Resin",
+   "value": 1.85,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "lines",
+   "what": "rim on a Resin shell",
+   "value": 1.64,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "fills",
+   "what": "Haze in Resin against the Resin",
+   "value": 1.06,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "fills",
+   "what": "Resin shell against Plastic",
+   "value": 1.02,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "harbor",
+   "group": "fills",
+   "what": "Frost against Plastic",
+   "value": 1.04,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "harbor",
+   "group": "fills",
+   "what": "skeleton bone against Haze in Resin",
+   "value": 1.21,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "harbor",
+   "group": "fills",
+   "what": "lifted surface against Plastic",
+   "value": 1.1,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "edge",
+   "what": "lit edge line against the shell",
+   "value": 1.72,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "edge",
+   "what": "colour in the lit edge (chroma)",
+   "value": 33.46,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "edge",
+   "what": "room for the shade below the ground (lightness)",
+   "value": 3.55,
+   "bar": 2,
+   "kind": "ours",
+   "unit": "L*",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "edge",
+   "what": "colour in float’s lower edge line (chroma)",
+   "value": 32.95,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "states",
+   "what": "hover: colour in the primary light (chroma)",
+   "value": 47.58,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "states",
+   "what": "hover: colour in the decorative light (chroma)",
+   "value": 39.17,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "states",
+   "what": "hover: colour in the companion light (chroma)",
+   "value": 32.95,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "states",
+   "what": "pressed: colour in the companion light (chroma)",
+   "value": 32.95,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "harbor",
+   "group": "states",
+   "what": "pressed: colour in the decorative light (chroma)",
+   "value": 39.17,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "text",
+   "what": "text on Plastic",
+   "value": 17.2,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "text",
+   "what": "muted on Plastic",
+   "value": 11.77,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "text",
+   "what": "text on Frost",
+   "value": 16.6,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "text",
+   "what": "muted on Frost",
+   "value": 11.36,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "text",
+   "what": "text on Resin on Plastic",
+   "value": 16.94,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "text",
+   "what": "muted on Resin on Plastic",
+   "value": 11.6,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "text",
+   "what": "text on Resin on Frost",
+   "value": 16.44,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "text",
+   "what": "muted on Resin on Frost",
+   "value": 11.26,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "text",
+   "what": "text on Haze in Resin",
+   "value": 16.03,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "text",
+   "what": "muted on Haze in Resin",
+   "value": 10.97,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "text",
+   "what": "text on Stone in Resin",
+   "value": 16.27,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "text",
+   "what": "muted on Stone in Resin",
+   "value": 11.14,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "text",
+   "what": "text on Raised Haze on Frost",
+   "value": 15.96,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "text",
+   "what": "muted on Raised Haze on Frost",
+   "value": 10.92,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "text",
+   "what": "text on Lifted surface",
+   "value": 15.79,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "text",
+   "what": "muted on Lifted surface",
+   "value": 10.81,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "disabled",
+   "what": "disabled text on Resin on Plastic",
+   "value": 5.69,
+   "bar": 3,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "disabled",
+   "what": "disabled text on Haze in Resin",
+   "value": 5.57,
+   "bar": 3,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "controls",
+   "what": "on-primary on primary",
+   "value": 9.25,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "controls",
+   "what": "primary fill against Resin on Plastic",
+   "value": 9.24,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "controls",
+   "what": "on-secondary on secondary",
+   "value": 5.83,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "controls",
+   "what": "secondary fill against Resin on Plastic",
+   "value": 5.83,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "controls",
+   "what": "primary as link text on Plastic",
+   "value": 9.38,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "controls",
+   "what": "primary as link text on Haze in Resin",
+   "value": 8.75,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "selected tint",
+   "what": "tinted face against the untinted face",
+   "value": 1.39,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "selected tint",
+   "what": "tinted face against Plastic",
+   "value": 1.41,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "selected tint",
+   "what": "text on the tinted face",
+   "value": 12.19,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "selected tint",
+   "what": "primary mark on the tinted face",
+   "value": 6.65,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "signal",
+   "what": "success ink as text on Plastic",
+   "value": 13.53,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "signal",
+   "what": "success ink as text on Haze in Resin",
+   "value": 12.61,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "signal",
+   "what": "success ink on its surface",
+   "value": 7.01,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "signal",
+   "what": "success surface against raised Haze",
+   "value": 1.79,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "signal",
+   "what": "attention ink as text on Plastic",
+   "value": 13.6,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "signal",
+   "what": "attention ink as text on Haze in Resin",
+   "value": 12.68,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "signal",
+   "what": "attention ink on its surface",
+   "value": 6.72,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "signal",
+   "what": "attention surface against raised Haze",
+   "value": 1.88,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "signal",
+   "what": "danger ink as text on Plastic",
+   "value": 9.77,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "signal",
+   "what": "danger ink as text on Haze in Resin",
+   "value": 9.1,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "signal",
+   "what": "danger ink on its surface",
+   "value": 6.19,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "signal",
+   "what": "danger surface against raised Haze",
+   "value": 1.46,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "signal",
+   "what": "info ink as text on Plastic",
+   "value": 10.54,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "signal",
+   "what": "info ink as text on Haze in Resin",
+   "value": 9.82,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "signal",
+   "what": "info ink on its surface",
+   "value": 6.58,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "signal",
+   "what": "info surface against raised Haze",
+   "value": 1.49,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "focus",
+   "what": "focus ring on Plastic",
+   "value": 9.38,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "focus",
+   "what": "focus ring on Frost",
+   "value": 9.05,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "focus",
+   "what": "focus ring on Resin on Plastic",
+   "value": 9.24,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "lines",
+   "what": "edge line on Plastic",
+   "value": 1.8,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "lines",
+   "what": "edge line on Haze in Resin",
+   "value": 1.82,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "lines",
+   "what": "rim on a Resin shell",
+   "value": 1.64,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "fills",
+   "what": "Haze in Resin against the Resin",
+   "value": 1.06,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "fills",
+   "what": "Resin shell against Plastic",
+   "value": 1.02,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "cobalt",
+   "group": "fills",
+   "what": "Frost against Plastic",
+   "value": 1.04,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "cobalt",
+   "group": "fills",
+   "what": "skeleton bone against Haze in Resin",
+   "value": 1.2,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "cobalt",
+   "group": "fills",
+   "what": "lifted surface against Plastic",
+   "value": 1.09,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "edge",
+   "what": "lit edge line against the shell",
+   "value": 1.7,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "edge",
+   "what": "colour in the lit edge (chroma)",
+   "value": 31.19,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "edge",
+   "what": "room for the shade below the ground (lightness)",
+   "value": 3.48,
+   "bar": 2,
+   "kind": "ours",
+   "unit": "L*",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "edge",
+   "what": "colour in float’s lower edge line (chroma)",
+   "value": 31.07,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "states",
+   "what": "hover: colour in the primary light (chroma)",
+   "value": 39.56,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "states",
+   "what": "hover: colour in the decorative light (chroma)",
+   "value": 36.66,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "states",
+   "what": "hover: colour in the companion light (chroma)",
+   "value": 31.07,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "states",
+   "what": "pressed: colour in the companion light (chroma)",
+   "value": 31.07,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "cobalt",
+   "group": "states",
+   "what": "pressed: colour in the decorative light (chroma)",
+   "value": 36.66,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "text",
+   "what": "text on Plastic",
+   "value": 17.27,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "text",
+   "what": "muted on Plastic",
+   "value": 11.7,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "text",
+   "what": "text on Frost",
+   "value": 16.67,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "text",
+   "what": "muted on Frost",
+   "value": 11.29,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "text",
+   "what": "text on Resin on Plastic",
+   "value": 17.02,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "text",
+   "what": "muted on Resin on Plastic",
+   "value": 11.52,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "text",
+   "what": "text on Resin on Frost",
+   "value": 16.52,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "text",
+   "what": "muted on Resin on Frost",
+   "value": 11.18,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "text",
+   "what": "text on Haze in Resin",
+   "value": 16.1,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "text",
+   "what": "muted on Haze in Resin",
+   "value": 10.9,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "text",
+   "what": "text on Stone in Resin",
+   "value": 16.34,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "text",
+   "what": "muted on Stone in Resin",
+   "value": 11.06,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "text",
+   "what": "text on Raised Haze on Frost",
+   "value": 16.02,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "text",
+   "what": "muted on Raised Haze on Frost",
+   "value": 10.84,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "text",
+   "what": "text on Lifted surface",
+   "value": 15.84,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "text",
+   "what": "muted on Lifted surface",
+   "value": 10.73,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "disabled",
+   "what": "disabled text on Resin on Plastic",
+   "value": 5.71,
+   "bar": 3,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "disabled",
+   "what": "disabled text on Haze in Resin",
+   "value": 5.61,
+   "bar": 3,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "controls",
+   "what": "on-primary on primary",
+   "value": 15.71,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "controls",
+   "what": "primary fill against Resin on Plastic",
+   "value": 15.84,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "controls",
+   "what": "on-secondary on secondary",
+   "value": 6.49,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "controls",
+   "what": "secondary fill against Resin on Plastic",
+   "value": 6.55,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "controls",
+   "what": "primary as link text on Plastic",
+   "value": 16.08,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "controls",
+   "what": "primary as link text on Haze in Resin",
+   "value": 14.98,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "selected tint",
+   "what": "tinted face against the untinted face",
+   "value": 1.82,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "selected tint",
+   "what": "tinted face against Plastic",
+   "value": 1.85,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "selected tint",
+   "what": "text on the tinted face",
+   "value": 9.34,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "selected tint",
+   "what": "primary mark on the tinted face",
+   "value": 8.7,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "signal",
+   "what": "success ink as text on Plastic",
+   "value": 13.64,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "signal",
+   "what": "success ink as text on Haze in Resin",
+   "value": 12.71,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "signal",
+   "what": "success ink on its surface",
+   "value": 7.01,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "signal",
+   "what": "success surface against raised Haze",
+   "value": 1.81,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "signal",
+   "what": "attention ink as text on Plastic",
+   "value": 13.71,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "signal",
+   "what": "attention ink as text on Haze in Resin",
+   "value": 12.78,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "signal",
+   "what": "attention ink on its surface",
+   "value": 6.72,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "signal",
+   "what": "attention surface against raised Haze",
+   "value": 1.89,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "signal",
+   "what": "danger ink as text on Plastic",
+   "value": 9.85,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "signal",
+   "what": "danger ink as text on Haze in Resin",
+   "value": 9.17,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "signal",
+   "what": "danger ink on its surface",
+   "value": 6.19,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "signal",
+   "what": "danger surface against raised Haze",
+   "value": 1.47,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "signal",
+   "what": "info ink as text on Plastic",
+   "value": 10.62,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "signal",
+   "what": "info ink as text on Haze in Resin",
+   "value": 9.9,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "signal",
+   "what": "info ink on its surface",
+   "value": 6.58,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "signal",
+   "what": "info surface against raised Haze",
+   "value": 1.5,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "focus",
+   "what": "focus ring on Plastic",
+   "value": 16.08,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "focus",
+   "what": "focus ring on Frost",
+   "value": 15.52,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "focus",
+   "what": "focus ring on Resin on Plastic",
+   "value": 15.84,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "lines",
+   "what": "edge line on Plastic",
+   "value": 1.78,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "lines",
+   "what": "edge line on Haze in Resin",
+   "value": 1.81,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "lines",
+   "what": "rim on a Resin shell",
+   "value": 1.65,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "fills",
+   "what": "Haze in Resin against the Resin",
+   "value": 1.06,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "fills",
+   "what": "Resin shell against Plastic",
+   "value": 1.02,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "graphite",
+   "group": "fills",
+   "what": "Frost against Plastic",
+   "value": 1.04,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "graphite",
+   "group": "fills",
+   "what": "skeleton bone against Haze in Resin",
+   "value": 1.21,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "graphite",
+   "group": "fills",
+   "what": "lifted surface against Plastic",
+   "value": 1.09,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "edge",
+   "what": "lit edge line against the shell",
+   "value": 1.71,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "edge",
+   "what": "colour in the lit edge (chroma)",
+   "value": 0.01,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": false
+  },
+  {
+   "palette": "graphite",
+   "group": "edge",
+   "what": "room for the shade below the ground (lightness)",
+   "value": 3.08,
+   "bar": 2,
+   "kind": "ours",
+   "unit": "L*",
+   "ok": true
+  },
+  {
+   "palette": "graphite",
+   "group": "edge",
+   "what": "colour in float’s lower edge line (chroma)",
+   "value": 0.01,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": false
+  },
+  {
+   "palette": "graphite",
+   "group": "states",
+   "what": "hover: colour in the primary light (chroma)",
+   "value": 0.01,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": false
+  },
+  {
+   "palette": "graphite",
+   "group": "states",
+   "what": "hover: colour in the decorative light (chroma)",
+   "value": 0.01,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": false
+  },
+  {
+   "palette": "graphite",
+   "group": "states",
+   "what": "hover: colour in the companion light (chroma)",
+   "value": 0.01,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": false
+  },
+  {
+   "palette": "graphite",
+   "group": "states",
+   "what": "pressed: colour in the companion light (chroma)",
+   "value": 0.01,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": false
+  },
+  {
+   "palette": "graphite",
+   "group": "states",
+   "what": "pressed: colour in the decorative light (chroma)",
+   "value": 0.01,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": false
+  },
+  {
+   "palette": "fog",
+   "group": "text",
+   "what": "text on Plastic",
+   "value": 17.24,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "text",
+   "what": "muted on Plastic",
+   "value": 11.79,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "text",
+   "what": "text on Frost",
+   "value": 16.63,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "text",
+   "what": "muted on Frost",
+   "value": 11.37,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "text",
+   "what": "text on Resin on Plastic",
+   "value": 16.97,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "text",
+   "what": "muted on Resin on Plastic",
+   "value": 11.61,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "text",
+   "what": "text on Resin on Frost",
+   "value": 16.47,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "text",
+   "what": "muted on Resin on Frost",
+   "value": 11.27,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "text",
+   "what": "text on Haze in Resin",
+   "value": 16.05,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "text",
+   "what": "muted on Haze in Resin",
+   "value": 10.98,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "text",
+   "what": "text on Stone in Resin",
+   "value": 16.29,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "text",
+   "what": "muted on Stone in Resin",
+   "value": 11.14,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "text",
+   "what": "text on Raised Haze on Frost",
+   "value": 15.97,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "text",
+   "what": "muted on Raised Haze on Frost",
+   "value": 10.93,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "text",
+   "what": "text on Lifted surface",
+   "value": 15.8,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "text",
+   "what": "muted on Lifted surface",
+   "value": 10.81,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "disabled",
+   "what": "disabled text on Resin on Plastic",
+   "value": 5.71,
+   "bar": 3,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "disabled",
+   "what": "disabled text on Haze in Resin",
+   "value": 5.6,
+   "bar": 3,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "controls",
+   "what": "on-primary on primary",
+   "value": 9.13,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "controls",
+   "what": "primary fill against Resin on Plastic",
+   "value": 9.13,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "controls",
+   "what": "on-secondary on secondary",
+   "value": 5.96,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "controls",
+   "what": "secondary fill against Resin on Plastic",
+   "value": 5.9,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "controls",
+   "what": "primary as link text on Plastic",
+   "value": 9.27,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "controls",
+   "what": "primary as link text on Haze in Resin",
+   "value": 8.63,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "selected tint",
+   "what": "tinted face against the untinted face",
+   "value": 1.39,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "selected tint",
+   "what": "tinted face against Plastic",
+   "value": 1.41,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "selected tint",
+   "what": "text on the tinted face",
+   "value": 12.24,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "selected tint",
+   "what": "primary mark on the tinted face",
+   "value": 6.58,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "signal",
+   "what": "success ink as text on Plastic",
+   "value": 13.54,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "signal",
+   "what": "success ink as text on Haze in Resin",
+   "value": 12.61,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "signal",
+   "what": "success ink on its surface",
+   "value": 7.01,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "signal",
+   "what": "success surface against raised Haze",
+   "value": 1.79,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "signal",
+   "what": "attention ink as text on Plastic",
+   "value": 13.61,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "signal",
+   "what": "attention ink as text on Haze in Resin",
+   "value": 12.67,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "signal",
+   "what": "attention ink on its surface",
+   "value": 6.72,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "signal",
+   "what": "attention surface against raised Haze",
+   "value": 1.88,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "signal",
+   "what": "danger ink as text on Plastic",
+   "value": 9.77,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "signal",
+   "what": "danger ink as text on Haze in Resin",
+   "value": 9.1,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "signal",
+   "what": "danger ink on its surface",
+   "value": 6.19,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "signal",
+   "what": "danger surface against raised Haze",
+   "value": 1.46,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "signal",
+   "what": "info ink as text on Plastic",
+   "value": 10.54,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "signal",
+   "what": "info ink as text on Haze in Resin",
+   "value": 9.82,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "signal",
+   "what": "info ink on its surface",
+   "value": 6.58,
+   "bar": 4.5,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "signal",
+   "what": "info surface against raised Haze",
+   "value": 1.48,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "focus",
+   "what": "focus ring on Plastic",
+   "value": 9.27,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "focus",
+   "what": "focus ring on Frost",
+   "value": 8.94,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "focus",
+   "what": "focus ring on Resin on Plastic",
+   "value": 9.13,
+   "bar": 3,
+   "kind": "WCAG",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "lines",
+   "what": "edge line on Plastic",
+   "value": 1.79,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "lines",
+   "what": "edge line on Haze in Resin",
+   "value": 1.82,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "lines",
+   "what": "rim on a Resin shell",
+   "value": 1.65,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "fills",
+   "what": "Haze in Resin against the Resin",
+   "value": 1.06,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "fills",
+   "what": "Resin shell against Plastic",
+   "value": 1.02,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "fog",
+   "group": "fills",
+   "what": "Frost against Plastic",
+   "value": 1.04,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "fog",
+   "group": "fills",
+   "what": "skeleton bone against Haze in Resin",
+   "value": 1.2,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": false
+  },
+  {
+   "palette": "fog",
+   "group": "fills",
+   "what": "lifted surface against Plastic",
+   "value": 1.09,
+   "bar": 1.05,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "edge",
+   "what": "lit edge line against the shell",
+   "value": 1.71,
+   "bar": 1.25,
+   "kind": "ours",
+   "unit": ":1",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "edge",
+   "what": "colour in the lit edge (chroma)",
+   "value": 7.18,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": false
+  },
+  {
+   "palette": "fog",
+   "group": "edge",
+   "what": "room for the shade below the ground (lightness)",
+   "value": 3.41,
+   "bar": 2,
+   "kind": "ours",
+   "unit": "L*",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "edge",
+   "what": "colour in float’s lower edge line (chroma)",
+   "value": 10.14,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "states",
+   "what": "hover: colour in the primary light (chroma)",
+   "value": 9.67,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "states",
+   "what": "hover: colour in the decorative light (chroma)",
+   "value": 9.71,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "states",
+   "what": "hover: colour in the companion light (chroma)",
+   "value": 10.14,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "states",
+   "what": "pressed: colour in the companion light (chroma)",
+   "value": 10.14,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  },
+  {
+   "palette": "fog",
+   "group": "states",
+   "what": "pressed: colour in the decorative light (chroma)",
+   "value": 9.71,
+   "bar": 8,
+   "kind": "ours",
+   "unit": "C*",
+   "ok": true
+  }
+ ]
+}

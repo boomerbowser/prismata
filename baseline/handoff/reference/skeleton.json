@@ -1,0 +1,133 @@
+{
+ "source": "record/seed.json (core 3.2.2)",
+ "fill": "surface-alt",
+ "glint": {
+  "width": 0.4,
+  "stops": [
+   [
+    0,
+    "decorative",
+    0
+   ],
+   [
+    0.3,
+    "decorative",
+    0.22
+   ],
+   [
+    0.5,
+    "glow",
+    0.3
+   ],
+   [
+    0.7,
+    "companion",
+    0.22
+   ],
+   [
+    1,
+    "companion",
+    0
+   ]
+  ],
+  "span": "one band crosses the whole skeleton group, not each shape, so the shapes light in turn as one light passes",
+  "travel": "enters beyond the group's leading edge and leaves beyond its trailing edge, so the restart is never seen",
+  "frames": [
+   150,
+   450,
+   750,
+   1050
+  ],
+  "centre": "the band's centre, as a fraction of the group's width, runs linearly from -width/2 to 1 + width/2 over the period"
+ },
+ "motion": {
+  "recipe": "skeleton-sweep",
+  "period": 1200,
+  "easing": "linear",
+  "reducedMotion": "no glint: the static fill (core)",
+  "resolve": "skeleton-resolve (core, unchanged)"
+ },
+ "a11y": "aria-hidden; a live region announces what is loading (core)",
+ "resolved": {
+  "prism": {
+   "light": {
+    "fill": "rgb(240 236 254)",
+    "glint": "linear-gradient(90deg, rgb(136 75 246 / 0) 0%, rgb(136 75 246 / 0.22) 30%, rgb(118 201 246 / 0.3) 50%, rgb(168 57 222 / 0.22) 70%, rgb(168 57 222 / 0) 100%)"
+   },
+   "dark": {
+    "fill": "rgb(41 34 62)",
+    "glint": "linear-gradient(90deg, rgb(141 84 250 / 0) 0%, rgb(141 84 250 / 0.22) 30%, rgb(118 201 246 / 0.3) 50%, rgb(175 65 228 / 0.22) 70%, rgb(175 65 228 / 0) 100%)"
+   }
+  },
+  "fuchsia": {
+   "light": {
+    "fill": "rgb(253 233 240)",
+    "glint": "linear-gradient(90deg, rgb(214 24 131 / 0) 0%, rgb(214 24 131 / 0.22) 30%, rgb(193 178 246 / 0.3) 50%, rgb(201 31 174 / 0.22) 70%, rgb(201 31 174 / 0) 100%)"
+   },
+   "dark": {
+    "fill": "rgb(58 29 41)",
+    "glint": "linear-gradient(90deg, rgb(224 26 138 / 0) 0%, rgb(224 26 138 / 0.22) 30%, rgb(193 178 246 / 0.3) 50%, rgb(208 41 181 / 0.22) 70%, rgb(208 41 181 / 0) 100%)"
+   }
+  },
+  "ember": {
+   "light": {
+    "fill": "rgb(253 235 224)",
+    "glint": "linear-gradient(90deg, rgb(184 95 15 / 0) 0%, rgb(184 95 15 / 0.22) 30%, rgb(247 159 195 / 0.3) 50%, rgb(202 76 16 / 0.22) 70%, rgb(202 76 16 / 0) 100%)"
+   },
+   "dark": {
+    "fill": "rgb(58 32 14)",
+    "glint": "linear-gradient(90deg, rgb(192 99 16 / 0) 0%, rgb(192 99 16 / 0.22) 30%, rgb(247 159 195 / 0.3) 50%, rgb(211 80 17 / 0.22) 70%, rgb(211 80 17 / 0) 100%)"
+   }
+  },
+  "ion": {
+   "light": {
+    "fill": "rgb(234 243 226)",
+    "glint": "linear-gradient(90deg, rgb(92 139 17 / 0) 0%, rgb(92 139 17 / 0.22) 30%, rgb(247 169 118 / 0.3) 50%, rgb(122 130 16 / 0.22) 70%, rgb(122 130 16 / 0) 100%)"
+   },
+   "dark": {
+    "fill": "rgb(31 44 17)",
+    "glint": "linear-gradient(90deg, rgb(96 145 18 / 0) 0%, rgb(96 145 18 / 0.22) 30%, rgb(247 169 118 / 0.3) 50%, rgb(128 136 18 / 0.22) 70%, rgb(128 136 18 / 0) 100%)"
+   }
+  },
+  "harbor": {
+   "light": {
+    "fill": "rgb(224 245 238)",
+    "glint": "linear-gradient(90deg, rgb(18 142 117 / 0) 0%, rgb(18 142 117 / 0.22) 30%, rgb(157 209 99 / 0.3) 50%, rgb(16 140 137 / 0.22) 70%, rgb(16 140 137 / 0) 100%)"
+   },
+   "dark": {
+    "fill": "rgb(3 47 38)",
+    "glint": "linear-gradient(90deg, rgb(19 149 123 / 0) 0%, rgb(19 149 123 / 0.22) 30%, rgb(157 209 99 / 0.3) 50%, rgb(19 147 143 / 0.22) 70%, rgb(19 147 143 / 0) 100%)"
+   }
+  },
+  "cobalt": {
+   "light": {
+    "fill": "rgb(224 242 253)",
+    "glint": "linear-gradient(90deg, rgb(17 132 181 / 0) 0%, rgb(17 132 181 / 0.22) 30%, rgb(73 217 183 / 0.3) 50%, rgb(17 136 160 / 0.22) 70%, rgb(17 136 160 / 0) 100%)"
+   },
+   "dark": {
+    "fill": "rgb(8 43 60)",
+    "glint": "linear-gradient(90deg, rgb(20 139 189 / 0) 0%, rgb(20 139 189 / 0.22) 30%, rgb(73 217 183 / 0.3) 50%, rgb(18 143 167 / 0.22) 70%, rgb(18 143 167 / 0) 100%)"
+   }
+  },
+  "graphite": {
+   "light": {
+    "fill": "rgb(239 239 239)",
+    "glint": "linear-gradient(90deg, rgb(122 122 122 / 0) 0%, rgb(122 122 122 / 0.22) 30%, rgb(190 190 190 / 0.3) 50%, rgb(77 77 77 / 0.22) 70%, rgb(77 77 77 / 0) 100%)"
+   },
+   "dark": {
+    "fill": "rgb(40 40 40)",
+    "glint": "linear-gradient(90deg, rgb(128 128 128 / 0) 0%, rgb(128 128 128 / 0.22) 30%, rgb(190 190 190 / 0.3) 50%, rgb(177 177 177 / 0.22) 70%, rgb(177 177 177 / 0) 100%)"
+   }
+  },
+  "fog": {
+   "light": {
+    "fill": "rgb(230 242 243)",
+    "glint": "linear-gradient(90deg, rgb(102 128 130 / 0) 0%, rgb(102 128 130 / 0.22) 30%, rgb(179 195 178 / 0.3) 50%, rgb(139 116 114 / 0.22) 70%, rgb(139 116 114 / 0) 100%)"
+   },
+   "dark": {
+    "fill": "rgb(24 43 45)",
+    "glint": "linear-gradient(90deg, rgb(108 134 136 / 0) 0%, rgb(108 134 136 / 0.22) 30%, rgb(179 195 178 / 0.3) 50%, rgb(146 122 119 / 0.22) 70%, rgb(146 122 119 / 0) 100%)"
+   }
+  }
+ }
+}

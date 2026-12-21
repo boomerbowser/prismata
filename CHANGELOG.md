@@ -17,9 +17,152 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
   replaces and what is still open. The library contract's spring and shader
   rows name Rust on every system it targets. Nothing in the tokens, recipes or
   catalogue changes.
-- **The library registry names Prismata Rust.** `@prismata/core/libraries` and
-  the generated table in the adoption chapter carry the name. Its package,
-  registry and repository stay empty until the crate is claimed.
+
+## [4.0.0-alpha.1] - 2026-12-15
+
+The first 4.0 pre-release (P-16, P-50 A), cut at the end of the realignment's stage 6 so the
+web libraries' conformance (stage 7) builds against a stated version. It is not published:
+the release goes out through CI when Meridian says so.
+
+The work for 4.0.0, on the `next` branch. Core's values now follow the approved Sketch
+baseline, including glass brightness and measured refraction, the five overlays of the
+Mirage family, raised and dipped Haze and Stone elevations, Resin dialogs with
+`.pr-dialog-reading`, `.pr-frost-haze` static frames, and stacking enforcement; the states
+and their neumorphism, motion, the spacing floors and colour atmosphere, every Haze and Stone
+component framed, and the platform register. The web libraries' conformance comes next.
+
+### Added
+
+- **Ember, Graphite and Fog**, three new palettes (R-33).
+- **Resting shadows as data**: `elevation` in the token file, for each level and mode, plus
+  `raised` and `dipped` Haze and Stone (`--pr-shadow-raised`, `--pr-shadow-dipped`, `.dipped`, R-27, R-38).
+- **Five overlay options in the Mirage family**: `glimmer` (default), `reverie`, `oasis`, `aura`,
+  and `sky`, set via `data-prismata-overlay` / `Prismata.normalize` / `exportCSS`, with
+  `--pr-overlay-<name>-accessible` `0.88` fallbacks (R-14, R-20, R-60), `state.overlayFor` (R-21),
+  and `--pr-dialog-rim` (R-53).
+- **Static frame `.pr-frost-haze`** (with `.count`) for static Frost/raised-Haze labels and badges,
+  and `.pr-dialog-reading` for the 18px-radius Haze reading surface inside the new Resin `.pr-dialog`.
+- **Measured edge refraction (`BEND`)** in `assets/core/fidelity.js` (`bendAt`, `bendMap`,
+  `bendSupported()`) with `--pr-glass-brightness` (`1.06` light, `0.96` dark) on Frost/Resin
+  panels, controls, overlays, and open native `<dialog>` backdrops (`--pr-overlay-bend`).
+- **Neutral state inputs as data** (Stage 3): `control.states` (hover, pressed, loading, with their
+  elevation layers, offsets, light opacity, pad squeeze, convex gradient and face), `control.selectedTint`
+  (primary-soft, 85% light / 100% dark), `control.darkProposals` (R-44 1A to 5A, with the P-41 A neutral
+  rule), `control.skeleton` (40% glint, light and dark, 1200ms), `component.progressBar.stillSegment`
+  (R-13) and `light.resinInnerLight`, in `prismata.tokens.json` and `prismata.json` (R-3, R-6, R-8,
+  R-11 to R-13, R-31, R-39, R-44, R-50).
+
+- **The states, drawn on the material** (Stage 3; R-3, R-6, R-8, R-11 to R-13, R-28, R-31, R-34,
+  R-35, R-39, R-40, R-44 1A to 5A, R-48 19A, R-50, R-51 2a; P-38 A to P-41 A). The resolver writes
+  the four button state lists for every palette, mode and elevation (outer layers scaled, inner
+  ones fixed, aligned slot by slot so a change is animated layer by layer), the convex shell and
+  the face, the selected tint, the dark wash, danger rim and inner light, the skeleton's bone and
+  band, the loading ring's inks, and each loading track's delay. Hover lifts 1px and domes, with
+  the face across the whole shell (`.pr-button-face`, P-39 A); pressed travels 2px and squeezes
+  the pad 1px; `aria-busy` holds with a 25px ring slot opened on three tracks, centred with no
+  gap on `.icon-only` (R-50); a group's segments stay on its plane. Selected controls are dipped
+  with `primary-soft` over the pad (85% light, 100% dark); swatches dip and take a ring (16A).
+  `[data-prismata-state]` draws rest, convex, dipped, selected, held, quiet, raised and lift on
+  any control; raised is the face and a 1px lift at rest. The skeleton is bone with one 40% band
+  across the group. Reduced motion holds the ring at rest (R-12), an indeterminate bar on a
+  centred 40% segment (R-13), and the skeleton on its bone.
+- **`@prismata/core/states`** (`tokens/states.json`): the ten families, the family of each of the
+  1,012 catalogue states, the neutral recipes and the resolved layers for every palette and mode
+  (P-38 A); and `STATE_FAMILIES` and `stateFamilyFor` in `@prismata/core/core/state` (P-40 A).
+- **`pressed`** for `button-group`, `copy-button`, `rating` and `file-input` (R-48 19A).
+- **Every Haze and Stone component framed** (Stage 6; R-9, R-10, P-49 A): standalone components in
+  Resin when interactive and Frost when static; sub-parts name the framed parent they sit in
+  (`partOf`), and `validate-stacking` fails anything else. The waiver list is retired.
+- **The platform register** (Stage 6; B-8, B-9): `platforms/<platform>.json` for web, iOS, macOS,
+  Android, Windows, Linux and TV, with the availability vocabulary and its governance checked by
+  `tools/validate-platforms.cjs`; the catalogue's benchmarks add HIG, Material 3 and Fluent (B-11).
+- **Spacing floors and the field rim** (Stage 5; R-41, R-46, R-50, P-47 A): the floors per density
+  and small controls' values as data and as `--pr-floor-*` tokens, published paddings clamped to
+  them, `tools/check-spacing.cjs` failing the build under a floor (S-13), and a 12pt field rim
+  (4pt compact) for the 22 text fields and selects and the three commerce fields.
+- **Colour atmosphere 15 to 100** (Stage 5; R-52, R-54, P-46 A): every level drawn exactly as the
+  baseline's formula (backdrop alpha, light and shade chroma kept at max(t, 0.5), fixed roles
+  unchanged), checked against `baseline/tools/atmosphere.mjs`; a plain-CSS scope where relative
+  colour is supported.
+- **Motion as the baseline rules it** (Stage 4; R-42, R-45, MD-43, MA-1, NM-2, R-7, 19A): 67 recipes
+  from the record (`tools/sync-motion.cjs` keeps them so), each twice as long and deep, eleven
+  redrawn to keep their volume and seven added (`release`, `hover-out`, `raise-complete`,
+  `dialog-in`, `dialog-out`, `popover-reposition`, `window-resize`); menus, popovers, tooltips
+  and toasts move as Frost; material `tracks` (bend, depth, tint, groove) and a part-way frame on
+  each recipe, played by the runtime through `presets.materialFrames` (P-43 A, P-44 A);
+  `loading-in` and `loading-out` with R-7's three parts; the timing rules T-1 to T-5 as data
+  (`motion.timingRules`) and enforced (P-45 A).
+
+### Changed
+
+- **The Sketch baseline is the authority** in the contract and the specification (B-3, B-10):
+  measured against the baseline, upstreamed into the baseline first; the September screenshots
+  are the record of 3.2.
+
+- **Atmosphere's scale is 15 to 100, default 100** (R-52, P-48 A); 3.x's 15 to 90 read a level as
+  0.9 of it, so 100 is 3.x's default look.
+
+- **The small timing tokens are twice as long** (R-42): press 240ms, state 426.67ms, spatial
+  586.67ms, exit 320ms. Compositions, loops, the modal departure and the travel distances keep
+  theirs. Loading keeps R-7's 340 and 380ms through its own track tokens.
+
+- **Selected buttons and controls are no longer filled with the primary**: they are dipped and
+  tinted, and the label keeps its ink (R-31, R-39, R-40).
+- **Checkboxes, radios and `.pr-choice`** are a Resin box on the float with a dipped well, tinted
+  with an `on-primary-soft` mark when on; **fields** rest on the float with a dipped field (9A);
+  **range** tracks are dipped wells and thumbs Resin shells. No resting control draws white in
+  dark (R-34, R-44 4A).
+- **Reduced motion's still frames** follow R-12 and R-13 (a ring at its rest arc, a centred 40%
+  segment) where 3.x showed the whole track.
+- **The `full` tier's pointer light** is drawn over a state's own images instead of replacing
+  them.
+
+### Removed
+
+- **Amethyst** (R-33). A stored choice of it falls back to the default, Prism.
+- **Core's darkened Mirage blur/saturation/brightness/fallback tokens** (`--pr-mirage-blur`,
+  `--pr-mirage-saturation`, `--pr-mirage-brightness`, `--pr-mirage-fallback-fill`) and unmeasured `lens` (`data-pr-lens`, `lensMap`, `lensSupported`), replaced by the Mirage family overlays and `data-pr-bend` / `BEND`.
+
+### Upgrading from 3.x
+
+- **3.x dialogs**: `.pr-dialog` is now a Resin frame (34px radius, 16px padding, `--pr-dialog-rim`, float shadow). Move headings and scrolling `.pr-dialog-body` into `.pr-dialog-reading` (Haze, 18px radius), leaving actions on Resin 16px below. Legacy dialogs without `.pr-dialog-reading` receive an automatic 16px-inset Haze pad (`::after`) so existing markup remains readable.
+- **`.pr-haze.raised`**: now reads `--pr-shadow-raised` (with R-38 palette lights in dark mode) rather than borrowing `--pr-shadow-float`.
+- **`data-pr-lens`**: replaced by `data-pr-bend` (and `data-pr-overlay-bend` on open modal dialogs).
+- **Panel `::before` backdrop isolation**: moving `backdrop-filter` onto `::before` on `.pr-frost`, `.pr-resin`, `.pr-dock`, and `.pr-table-scroll` means `position: fixed` descendants inside those panels now position against the viewport rather than the panel.
+
+### Changed
+
+- **Every colour of every palette.** The eight palettes are drawn by one rule (R-33). The
+  second button is a kindred colour, so in some palettes it sits close to the first.
+- **The status colours** are bolder: green, yellow, red, and blue for information, the same in
+  every palette (R-30).
+- **Resin's blur is 6px**; it was 20px. Frost's is unchanged, so the two are easy to tell apart
+  (R-1).
+- **Dark mode's resting edges.** Shadows are darker than the ground, and the edge lines carry
+  the palette (R-29, R-34). Light mode's shadows keep their form.
+- **The contrast check also holds the Sketch baseline's own 40 pairs** per palette and mode.
+  Seven older cases, out of 3,120, are named exceptions (R-59): the Resin scrollbar thumb on
+  `surfaceAlt` in light Harbor, Ion and Fog (2.95 to 2.96 of 3), and Graphite's authored text
+  in dark mode over pure white and pure yellow (4.14 to 4.44 of 4.5). The baseline measures
+  both colours on the ground they are drawn on, where they pass.
+- **Token values are edited in `baseline/record/values.json`**, and every token file is
+  generated from it.
+- **The package's folder in this repository is `packages/npm/`.** It was `core/`. Nothing
+  a consumer imports changes. `repository.directory` in the manifest, and the comments and
+  documents in the package that name a file of this repository, give the new path.
+
+## [3.2.2] - 2026-12-03
+
+### Fixed
+
+- **The specification no longer calls itself Prismata 2.0.** `docs/principles.md`
+  opened with "Prismata 2.0 is Meridian Digital's reusable design system", and
+  the library contract in the specification bundle said "Prismata 2.0 ships no
+  ambient motion" and "a platform implementing Prismata 2.0". Both were written
+  for 2.0 and read as a statement of the current version. The opening comment
+  of `prismata.css` said "Prismata 1.0" for the same reason. Each now says
+  Prismata, with no number. No token value, class, material or recipe changes;
+  the generated files differ only in the version they state.
 
 ## [3.2.1] - 2026-12-01
 

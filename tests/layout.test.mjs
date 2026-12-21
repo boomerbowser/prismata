@@ -1,0 +1,65 @@
+/**
+ * The repository's layout: the npm package is `packages/npm/`.
+ *
+ * The package was in `core/` until 4.0, and on `main` it stays there for 3.2.x.
+ * A fix carried from `main` can bring that folder back, and a stale path in a
+ * document or a workflow breaks nothing that the other tests run.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const ROOT = resolve(import.meta.dirname, '..');
+const read = (file) => readFileSync(resolve(ROOT, file), 'utf8');
+const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 })
+  .split('\0').filter((file) => file && existsSync(resolve(ROOT, file)));
+
+/** Dated records and the baseline keep their words; this file names the old paths itself. */
+const HISTORY = /^(baseline|proposals)\/|^CHANGELOG\.md$|^\.vercelignore$|^tests\/layout\.test\.mjs$/;
+const TEXT = /\.(c?js|mjs|ts|json|md|css|html|yml|swift|kt)$/;
+/** `core/state` and `core/palette` are import names, not folders, so only the folder's own contents count. */
+const OLD = /(?<!@prismata\/)(?<![\w-])core\/(tokens|docs|assets|exports|licenses|engines\.js|package\.json|README\.md)/;
+
+test('the npm package is packages/npm and says so', () => {
+  const manifest = JSON.parse(read('packages/npm/package.json'));
+  assert.equal(manifest.name, '@prismata/core');
+  assert.equal(manifest.repository.directory, 'packages/npm');
+});
+
+test('nothing is tracked under the old core/ folder', () => {
+  assert.deepEqual(tracked.filter((file) => file.startsWith('core/')), []);
+});
+
+test('no file outside the history names a path in the old folder', () => {
+  const hits = [];
+  for (const file of tracked.filter((f) => TEXT.test(f) && !HISTORY.test(f))) {
+    read(file).split('\n').forEach((line, i) => { if (OLD.test(line)) hits.push(`${file}:${i + 1}`); });
+  }
+  assert.deepEqual(hits, []);
+});
+
+test('every folder a workflow works in exists', () => {
+  const missing = [];
+  for (const file of tracked.filter((f) => f.startsWith('.github/workflows/'))) {
+    for (const [, dir] of read(file).matchAll(/working-directory:\s*(\S+)/g)) {
+      if (!existsSync(resolve(ROOT, dir))) missing.push(`${file}: ${dir}`);
+    }
+  }
+  assert.deepEqual(missing, []);
+});
+
+test('every link from a chapter to a file in the package resolves', () => {
+  const chapters = tracked.filter((f) => /^packages\/npm\/docs\/.*\.md$/.test(f));
+  assert.ok(chapters.length >= 11, `only ${chapters.length} chapters were read`);
+  const broken = [];
+  for (const file of chapters) {
+    for (const [, to] of read(file).matchAll(/\]\((\.\.\/[^)#]+)(?:#[^)]*)?\)/g)) {
+      // Pages of the documentation website, not files of the package.
+      if (to.endsWith('.html') || to.startsWith('../reference/')) continue;
+      if (!existsSync(resolve(ROOT, file, '..', to))) broken.push(`${file}: ${to}`);
+    }
+  }
+  assert.deepEqual(broken, []);
+});

@@ -1,0 +1,940 @@
+{
+ "$description": "The component model for overlays. Generated from baseline/record/components/overlays.json; do not edit.",
+ "category": "overlays",
+ "components": [
+  {
+   "id": "dialog",
+   "name": "Dialog",
+   "category": "overlays",
+   "role": "overlay",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Scene",
+     "kind": "slot",
+     "standIn": "scene",
+     "content": "The product's view beneath the dialog"
+    },
+    {
+     "name": "Overlay",
+     "kind": "scrim",
+     "surface": "overlay",
+     "drawnAs": "@overlays.defaultName",
+     "when": [
+      "opening",
+      "open",
+      "closing"
+     ]
+    },
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "surface": "dialog",
+     "level": "float",
+     "drawnAs": "Resin",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Decision surface",
+       "kind": "pad",
+       "surface": "haze",
+       "drawnAs": "Haze",
+       "parts": [
+        {
+         "name": "Title",
+         "kind": "label",
+         "type": "label",
+         "drawnAs": "Dialog title"
+        },
+        {
+         "name": "Body",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Dialog body"
+        }
+       ]
+      },
+      {
+       "name": "Cancel",
+       "pattern": "button",
+       "variant": "neutral",
+       "with": {
+        "Label": true
+       },
+       "role": "action"
+      },
+      {
+       "name": "Confirm",
+       "pattern": "button",
+       "variant": "primary",
+       "with": {
+        "Label": true
+       },
+       "role": "action"
+      }
+     ],
+     "when": [
+      "opening",
+      "open",
+      "closing"
+     ]
+    }
+   ],
+   "states": {
+    "closed": {
+     "family": "rest"
+    },
+    "opening": {
+     "family": "content"
+    },
+    "open": {
+     "family": "rest"
+    },
+    "closing": {
+     "family": "content"
+    }
+   },
+   "motion": [
+    "overlay",
+    "overlay-out",
+    "dismiss",
+    "dialog-in",
+    "dialog-out"
+   ],
+   "uses": [
+    "scrim"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "drawer",
+   "name": "Drawer",
+   "category": "overlays",
+   "role": "overlay",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Scene",
+     "kind": "slot",
+     "standIn": "scene",
+     "content": "The product's view beneath the drawer"
+    },
+    {
+     "name": "Overlay",
+     "kind": "scrim",
+     "surface": "overlay",
+     "drawnAs": "@overlays.defaultName",
+     "when": [
+      "open",
+      "dragging"
+     ]
+    },
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "when": [
+      "open",
+      "dragging"
+     ],
+     "parts": [
+      {
+       "name": "Label",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "Drawer label"
+      },
+      {
+       "name": "Close",
+       "pattern": "button",
+       "variant": "quiet",
+       "with": {
+        "Icon": true
+       },
+       "role": "action"
+      },
+      {
+       "name": "Row",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "Drawer row",
+       "repeats": 3
+      },
+      {
+       "name": "Drag handle",
+       "kind": "mark",
+       "when": [
+        "dragging"
+       ]
+      }
+     ],
+     "geometry": {
+      "corner": "shape.frostRadius"
+     }
+    }
+   ],
+   "states": {
+    "closed": {
+     "family": "rest"
+    },
+    "open": {
+     "family": "rest"
+    },
+    "dragging": {
+     "family": "content"
+    }
+   },
+   "motion": [
+    "drawer-in",
+    "drawer-out"
+   ],
+   "uses": [
+    "scrim"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "menu",
+   "name": "Menu",
+   "category": "overlays",
+   "role": "overlay",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Trigger",
+     "pattern": "button",
+     "variant": "neutral",
+     "with": {
+      "Label": true
+     },
+     "role": "action"
+    },
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "when": [
+      "open",
+      "highlighted",
+      "disabled-item",
+      "checked-item"
+     ],
+     "parts": [
+      {
+       "name": "Item 1",
+       "kind": "segment",
+       "role": "action",
+       "parts": [
+        {
+         "name": "Check",
+         "kind": "symbol",
+         "drawnAs": "check",
+         "when": [
+          "checked-item"
+         ]
+        },
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "label",
+         "drawnAs": "Row"
+        }
+       ]
+      },
+      {
+       "name": "Item 2",
+       "kind": "segment",
+       "role": "action",
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "label",
+         "drawnAs": "Row"
+        }
+       ]
+      },
+      {
+       "name": "Item 3",
+       "kind": "segment",
+       "role": "action",
+       "parts": [
+        {
+         "name": "Text",
+         "kind": "label",
+         "type": "label",
+         "drawnAs": "Row"
+        }
+       ]
+      }
+     ],
+     "geometry": {
+      "corner": "shape.radius"
+     }
+    }
+   ],
+   "states": {
+    "closed": {
+     "family": "rest"
+    },
+    "open": {
+     "family": "rest",
+     "parts": {
+      "Trigger": {
+       "family": "dipped"
+      }
+     }
+    },
+    "highlighted": {
+     "family": "convex",
+     "parts": {
+      "Trigger": {
+       "family": "dipped"
+      },
+      "Item 2": {
+       "family": "convex"
+      }
+     }
+    },
+    "disabled-item": {
+     "family": "quiet",
+     "parts": {
+      "Trigger": {
+       "family": "dipped"
+      },
+      "Item 3": {
+       "family": "quiet"
+      }
+     }
+    },
+    "checked-item": {
+     "family": "content",
+     "parts": {
+      "Trigger": {
+       "family": "dipped"
+      },
+      "Check": {
+       "appears": true
+      }
+     }
+    }
+   },
+   "motion": [
+    "menu-in",
+    "menu-out"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "context-menu",
+   "name": "Context menu",
+   "category": "overlays",
+   "role": "overlay",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Scene",
+     "kind": "slot",
+     "standIn": "scene",
+     "content": "The product's view the menu opens on"
+    },
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "when": [
+      "open"
+     ],
+     "parts": [
+      {
+       "name": "Item",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "Row",
+       "role": "action",
+       "repeats": 3
+      }
+     ],
+     "geometry": {
+      "corner": "shape.radius"
+     }
+    }
+   ],
+   "states": {
+    "closed": {
+     "family": "rest"
+    },
+    "open": {
+     "family": "rest"
+    }
+   },
+   "motion": [
+    "menu-in",
+    "menu-out"
+   ],
+   "uses": [
+    "menu"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "popover",
+   "name": "Popover",
+   "category": "overlays",
+   "role": "overlay",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Trigger",
+     "pattern": "button",
+     "variant": "neutral",
+     "with": {
+      "Label": true
+     },
+     "role": "action"
+    },
+    {
+     "name": "Arrow",
+     "kind": "mark",
+     "component": "overlay-arrow",
+     "when": [
+      "open",
+      "repositioned"
+     ],
+     "geometry": {
+      "size": "batch3.geometry.overlayArrow.size",
+      "corner": "batch3.geometry.overlayArrow.radius"
+     }
+    },
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "when": [
+      "open",
+      "repositioned"
+     ],
+     "parts": [
+      {
+       "name": "Reading",
+       "kind": "pad",
+       "surface": "haze",
+       "form": "raised",
+       "drawnAs": "Haze raised",
+       "parts": [
+        {
+         "name": "Title",
+         "kind": "label",
+         "type": "label",
+         "drawnAs": "Popover title"
+        },
+        {
+         "name": "Body",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Popover body"
+        }
+       ],
+       "geometry": {
+        "inset": "spacingProposal.densities.comfortable.floors.nest"
+       }
+      }
+     ],
+     "geometry": {
+      "corner": "shape.frostRadius"
+     }
+    }
+   ],
+   "states": {
+    "closed": {
+     "family": "rest"
+    },
+    "open": {
+     "family": "rest",
+     "parts": {
+      "Trigger": {
+       "family": "dipped"
+      }
+     }
+    },
+    "repositioned": {
+     "family": "content",
+     "parts": {
+      "Trigger": {
+       "family": "dipped"
+      },
+      "Panel": {
+       "at": "start"
+      },
+      "Arrow": {
+       "at": "start"
+      }
+     }
+    }
+   },
+   "motion": [
+    "popover-in",
+    "popover-out",
+    "popover-reposition"
+   ],
+   "uses": [
+    "overlay-arrow"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "hover-card",
+   "name": "Hover card",
+   "category": "overlays",
+   "role": "overlay",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Trigger",
+     "kind": "slot",
+     "standIn": "anchor",
+     "content": "The link the card opens from",
+     "role": "navigation"
+    },
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "when": [
+      "opening",
+      "open",
+      "closing"
+     ],
+     "parts": [
+      {
+       "name": "Reading",
+       "kind": "pad",
+       "surface": "haze",
+       "form": "raised",
+       "drawnAs": "Haze raised",
+       "parts": [
+        {
+         "name": "Avatar",
+         "kind": "mark",
+         "component": "avatar"
+        },
+        {
+         "name": "Title",
+         "kind": "label",
+         "type": "label",
+         "drawnAs": "Card title"
+        },
+        {
+         "name": "Body",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Card body"
+        }
+       ],
+       "geometry": {
+        "inset": "spacingProposal.densities.comfortable.floors.nest"
+       }
+      }
+     ],
+     "geometry": {
+      "corner": "shape.frostRadius"
+     }
+    }
+   ],
+   "states": {
+    "closed": {
+     "family": "rest"
+    },
+    "opening": {
+     "family": "content"
+    },
+    "open": {
+     "family": "rest"
+    },
+    "closing": {
+     "family": "content"
+    }
+   },
+   "motion": [
+    "popover-in",
+    "popover-out",
+    "popover-reposition"
+   ],
+   "uses": [
+    "anchor",
+    "avatar"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "tooltip",
+   "name": "Tooltip",
+   "category": "overlays",
+   "role": "overlay",
+   "layout": {
+    "direction": "column"
+   },
+   "parts": [
+    {
+     "name": "Trigger",
+     "pattern": "button",
+     "variant": "neutral",
+     "with": {
+      "Icon": true
+     },
+     "role": "action"
+    },
+    {
+     "name": "Arrow",
+     "kind": "mark",
+     "component": "overlay-arrow",
+     "when": [
+      "visible"
+     ],
+     "geometry": {
+      "size": "batch3.geometry.overlayArrow.size",
+      "corner": "batch3.geometry.overlayArrow.radius"
+     }
+    },
+    {
+     "name": "Panel",
+     "kind": "frame",
+     "surface": "frost",
+     "level": "panel",
+     "drawnAs": "Frost",
+     "when": [
+      "visible"
+     ],
+     "parts": [
+      {
+       "name": "Text",
+       "kind": "label",
+       "type": "caption",
+       "drawnAs": "Tooltip text"
+      }
+     ],
+     "geometry": {
+      "corner": "batch3.geometry.tooltipRadius"
+     }
+    }
+   ],
+   "states": {
+    "hidden": {
+     "family": "content"
+    },
+    "visible": {
+     "family": "rest"
+    }
+   },
+   "motion": [
+    "tooltip-in",
+    "tooltip-out"
+   ],
+   "uses": [
+    "overlay-arrow"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "scrim",
+   "name": "Scrim",
+   "category": "overlays",
+   "role": "overlay",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Scene",
+     "kind": "slot",
+     "standIn": "scene",
+     "content": "The product's view beneath the scrim"
+    },
+    {
+     "name": "Overlay",
+     "kind": "scrim",
+     "surface": "overlay",
+     "drawnAs": "@overlays.defaultName",
+     "when": [
+      "visible"
+     ]
+    }
+   ],
+   "states": {
+    "hidden": {
+     "family": "content"
+    },
+    "visible": {
+     "family": "rest"
+    }
+   },
+   "motion": [
+    "overlay",
+    "overlay-out"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "portal",
+   "name": "Portal",
+   "category": "overlays",
+   "role": "container",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [],
+   "states": {
+    "mounted": {
+     "family": "rest"
+    },
+    "unmounted": {
+     "family": "content"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "floating-window",
+   "name": "Floating window",
+   "category": "overlays",
+   "role": "overlay",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Frame",
+     "kind": "frame",
+     "surface": "resin-panel",
+     "level": "float",
+     "drawnAs": "Resin",
+     "geometry": {
+      "corner": "shape.frostRadius"
+     },
+     "parts": [
+      {
+       "name": "Title",
+       "kind": "label",
+       "type": "label",
+       "drawnAs": "Window title"
+      },
+      {
+       "name": "Close",
+       "kind": "symbol",
+       "drawnAs": "close",
+       "role": "action"
+      },
+      {
+       "name": "Content",
+       "kind": "pad",
+       "surface": "haze",
+       "drawnAs": "Haze",
+       "parts": [
+        {
+         "name": "Body",
+         "kind": "label",
+         "type": "caption",
+         "drawnAs": "Window body"
+        }
+       ]
+      },
+      {
+       "name": "Resize handle",
+       "kind": "region",
+       "role": "action",
+       "parts": [
+        {
+         "name": "Handle a",
+         "kind": "mark"
+        },
+        {
+         "name": "Handle b",
+         "kind": "mark"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    },
+    "dragging": {
+     "family": "lift",
+     "parts": {
+      "Frame": {
+       "family": "lift"
+      }
+     }
+    },
+    "resizing": {
+     "family": "content"
+    },
+    "focus-visible": {
+     "family": "focus",
+     "parts": {
+      "Frame": {
+       "family": "focus"
+      }
+     }
+    }
+   },
+   "motion": [
+    "drawer-in",
+    "drawer-out",
+    "window-resize"
+   ],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  },
+  {
+   "id": "overlay-arrow",
+   "name": "Overlay arrow",
+   "category": "overlays",
+   "role": "display",
+   "layout": {
+    "direction": "layer"
+   },
+   "parts": [
+    {
+     "name": "Arrow",
+     "kind": "mark",
+     "geometry": {
+      "size": "batch3.geometry.overlayArrow.size",
+      "corner": "batch3.geometry.overlayArrow.radius"
+     }
+    },
+    {
+     "name": "Overlay",
+     "kind": "frame",
+     "surface": "frost",
+     "drawnAs": "Frost",
+     "content": "The overlay the arrow belongs to, which gives it its material",
+     "geometry": {
+      "corner": "batch3.geometry.tooltipRadius"
+     }
+    }
+   ],
+   "states": {
+    "at-rest": {
+     "family": "rest"
+    }
+   },
+   "motion": [],
+   "availability": {
+    "android": "prismata",
+    "ios": "prismata",
+    "linux": "prismata",
+    "macos": "prismata",
+    "tv": "prismata",
+    "web": "prismata",
+    "windows": "prismata"
+   }
+  }
+ ]
+}

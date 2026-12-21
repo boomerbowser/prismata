@@ -1,7 +1,7 @@
 /* Generate the parts of the documentation that are derivable from the sources.
  *
  * A token table transcribed by hand goes stale within a release. Everything
- * here is written from `tokens/`, `core/assets/shaders/` and the motion
+ * here is written from `tokens/`, `packages/npm/assets/shaders/` and the motion
  * recipes, so the documentation cannot disagree with what ships.
  *
  * Whole-file outputs are written directly. Sections inside a hand-written page
@@ -11,7 +11,7 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
-const spring = require(path.join(ROOT, 'core/assets/core/spring.js'));
+const spring = require(path.join(ROOT, 'packages/npm/assets/core/spring.js'));
 
 const read = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const esc = s => String(s).replace(/\|/g, '\\|');
@@ -39,15 +39,15 @@ const TIERS = {
 };
 
 function tokensPage() {
-  const tokens = read('core/tokens/prismata.tokens.json');
+  const tokens = read('packages/npm/tokens/prismata.tokens.json');
   const deprecated = tokens.$deprecated || {};
   const lines = [
     '# Tokens',
     '',
-    'Every value Prismata ships, generated from `core/tokens/prismata.tokens.json`, the W3C',
-    'Design Tokens (DTCG) source of truth. This page is written by',
+    'Every value Prismata ships, from `packages/npm/tokens/prismata.tokens.json`, a W3C Design',
+    'Tokens (DTCG) file. It is generated from `baseline/record/values.json` in Prismata\'s',
+    'repository, the one place a value is edited. This page is written by',
     '`tools/build-reference.cjs`, and the next build overwrites any edit made here by hand.',
-    'Edit the token file and run `npm run build`.',
     '',
     '## How the three tiers work',
     '',
@@ -103,10 +103,10 @@ function tokensPage() {
 /* ---------- motion recipes ---------- */
 
 function recipeSection() {
-  const motion = read('core/tokens/motion-recipes.json');
+  const motion = read('packages/npm/tokens/motion-recipes.json');
   const lines = [
-    `All ${motion.recipes.length} recipes in ${new Set(motion.recipes.map(r => r.category)).size} categories, generated from \`core/tokens/motion-recipes.json\`. Damping ratio and`,
-    'overshoot are derived from each recipe\'s spring by `core/assets/core/spring.js`, so a',
+    `All ${motion.recipes.length} recipes in ${new Set(motion.recipes.map(r => r.category)).size} categories, generated from \`packages/npm/tokens/motion-recipes.json\`. Damping ratio and`,
+    'overshoot are derived from each recipe\'s spring by `packages/npm/assets/core/spring.js`, so a',
     'retuned spring cannot leave a stale number in this table.',
     '',
     'A damping ratio below 1 overshoots and settles back; exactly 1 is the fastest approach',
@@ -149,9 +149,9 @@ function recipeSection() {
 /* ---------- shader contract ---------- */
 
 function shaderSection() {
-  const m = read('core/assets/shaders/manifest.json');
+  const m = read('packages/npm/assets/shaders/manifest.json');
   const lines = [
-    `Generated from \`core/assets/shaders/manifest.json\` (version ${m.version}).`,
+    `Generated from \`packages/npm/assets/shaders/manifest.json\` (version ${m.version}).`,
     '',
     '**The contract is the uniform set, not the GLSL.** A platform that honours these',
     'uniforms has implemented Prismata\'s shader layer correctly, whether it does so in',
@@ -196,7 +196,7 @@ function shaderSection() {
 /* ---------- the component recipe catalog ---------- */
 
 function componentRecipeTable() {
-  const motion = read('core/tokens/motion-recipes.json');
+  const motion = read('packages/npm/tokens/motion-recipes.json');
   const lines = ['| ID | Material / behavior | Engine | Base duration | Intended use |',
                  '|---|---|---|---|---|'];
   for (const r of motion.recipes) {
@@ -209,12 +209,12 @@ function componentRecipeTable() {
 
 /* ---------- values that live in the token file ---------- */
 
-/* These tables are written from the numbers in `core/tokens/prismata.json`
+/* These tables are written from the numbers in `packages/npm/tokens/prismata.json`
    rather than transcribed, because a transcribed material recipe disagrees with
    the build sooner or later, and the material specification may never drift. */
 
 function defaultsTable() {
-  const tokens = read('core/tokens/prismata.tokens.json');
+  const tokens = read('packages/npm/tokens/prismata.tokens.json');
   const ranges = tokens.semantic.range;
   const label = {
     atmosphere: 'Color atmosphere', translucency: 'Frost base tint', elevation: 'Elevation',
@@ -238,7 +238,7 @@ function defaultsTable() {
 }
 
 function materialRecipeTable() {
-  const r = read('core/tokens/prismata.json').material;
+  const r = read('packages/npm/tokens/prismata.json').material;
   const pct = v => `${Math.round(v * 100)}%`;
   const rows = [
     ['Plastic', 'Opaque. No backdrop filter at all.', 'None'],
@@ -246,15 +246,15 @@ function materialRecipeTable() {
     ['Resin', `${r.glassBlur}px blur, ${r.glassSaturation}% saturation`, `fixed ${pct(r.glassOpacity)} fill, both modes`],
     ['Haze', `${pct(r.contentOpacity)} content fill`, `${r.contentFeather}px feather`],
     ['Stone', `${pct(r.labelVeil)} light / ${pct(r.labelVeilDark)} dark`, `${r.stoneFeather || r.contentFeather}px feather`],
-    ['Mirage', `${r.mirageBlur}px blur, ${r.mirageSaturation}% saturation, ${r.mirageBrightness}% brightness`,
-      `${r.mirageColor} at ${pct(r.mirageOpacity)}; ${pct(r.mirageFallbackOpacity)} without backdrop filtering`],
+    ['Overlays (Mirage family)', 'Five options (Glimmer default, Reverie, Oasis, Aura, Sky)',
+      `${r.mirageColor} at ${pct(r.mirageOpacity)} (half dims Glimmer); 88% over canvas without blur`],
   ];
   return ['| Material | Diffusion | Fill |', '|---|---|---|']
     .concat(rows.map(([a, b, c]) => `| **${a}** | ${b} | ${c} |`)).join('\n');
 }
 
 function paletteTable() {
-  const tokens = read('core/tokens/prismata.tokens.json');
+  const tokens = read('packages/npm/tokens/prismata.tokens.json');
   const lines = ['| Identity | Seed | Companion | Glow |', '|---|---|---|---|'];
   for (const [name, p] of Object.entries(tokens.primitive.palette)) {
     if (name.startsWith('$')) continue;
@@ -276,9 +276,9 @@ function paletteTable() {
    reading the second and third numbers as blur and spread would report the
    lift as "blur 8, spread 18". */
 function focusRecipeTable() {
-  const css = fs.readFileSync(path.join(ROOT, 'core/assets/prismata-theme.css'), 'utf8');
+  const css = fs.readFileSync(path.join(ROOT, 'packages/npm/assets/prismata-theme.css'), 'utf8');
   const ring = /--pr-focus-ring:\s*([^;]+);/.exec(css);
-  if (!ring) throw new Error('core/assets/prismata-theme.css: no --pr-focus-ring to read');
+  if (!ring) throw new Error('packages/npm/assets/prismata-theme.css: no --pr-focus-ring to read');
 
   /* The ring names its colours rather than inlining them, so the alpha, which
      is what makes the falloff, has to be looked up. First occurrence of each:
@@ -286,7 +286,7 @@ function focusRecipeTable() {
      the light. */
   const colour = (name) => {
     const m = new RegExp(`--${name}:\\s*([^;]+);`).exec(css);
-    if (!m) throw new Error(`core/assets/prismata-theme.css: no --${name} to resolve`);
+    if (!m) throw new Error(`packages/npm/assets/prismata-theme.css: no --${name} to resolve`);
     return m[1].trim();
   };
   const alphaOf = (value) => {
@@ -331,7 +331,7 @@ function contrastFigures() {
   const checks = read('validation/token-checks.json');
   const text = checks.results.filter(r => r.minimum === 4.5).map(r => r.ratio);
   return [
-    `${checks.checks.toLocaleString()} contrast cases are computed across all six palettes in both`,
+    `${checks.checks.toLocaleString()} contrast cases are computed across all eight palettes in both`,
     'modes, including bounded composites: Resin and Haze control labels are checked with the',
     'optical sheen beneath the protective fill, against content composites and RGB-corner',
     'backdrops with the fixed Resin fill.',
@@ -340,19 +340,27 @@ function contrastFigures() {
     '|---|---|',
     `| Cases computed | ${checks.checks.toLocaleString()} |`,
     `| Failures | ${checks.failures.length} |`,
+    `| Under their floor, as the Sketch baseline draws them | ${checks.asDrawn.length} |`,
     `| Lowest result of any kind | ${checks.minimum.toFixed(2)}:1 |`,
     `| Lowest normal-text result | ${Math.min(...text).toFixed(2)}:1 |`,
     `| Checks run | ${String(checks.date).slice(0, 10)} |`,
     '',
     'Normal text is held to 4.5:1. Essential non-text (focus rings, control boundaries,',
     'indicator lines) is held to the separate 3:1 threshold that applies to those elements.',
+    '',
+    `${checks.asDrawn.length} cases are exceptions, by ruling (R-59). The Sketch baseline measures these colours on the`,
+    'ground they are drawn on, where they pass, and these cases use a harsher one:',
+    '',
+    '| Palette | Case | Ground | Result | Floor |',
+    '|---|---|---|---|---|',
+    ...checks.asDrawn.map((x) => `| ${x.palette}, ${x.mode} | ${x.label} | \`${x.background || x.backdrop}\` | ${x.ratio.toFixed(2)}:1 | ${x.minimum}:1 |`),
   ].join('\n');
 }
 
 function iconFigures() {
-  const sprite = fs.readFileSync(path.join(ROOT, 'core/assets/icons.svg'), 'utf8');
+  const sprite = fs.readFileSync(path.join(ROOT, 'packages/npm/assets/icons.svg'), 'utf8');
   const ui = (sprite.match(/<symbol /g) || []).length;
-  const manifest = read('core/assets/icons/manifest.json');
+  const manifest = read('packages/npm/assets/icons/manifest.json');
   const g = manifest.grid || {};
   const lines = ['| Source | Count | Licence |', '|---|---|---|'];
   for (const [name, s] of Object.entries(manifest.sources || {})) {
@@ -360,7 +368,7 @@ function iconFigures() {
        the library's own docs/, one level down. Package-relative, so the link
        resolves inside @prismata/core wherever it is installed. The website's
        renderer maps it onto the site. */
-    const notice = s.notice ? ` ([notice](../${s.notice.replace(/^core\//, '')}))` : '';
+    const notice = s.notice ? ` ([notice](../${s.notice.replace(/^packages\/npm\//, '')}))` : '';
     lines.push(`| ${name} | ${s.count} | ${esc(s.license || 'None')}${notice} |`);
   }
   lines.push(`| **Total** | **${manifest.total}** | |`);
@@ -369,17 +377,54 @@ function iconFigures() {
     `${g.linecap} caps and ${g.linejoin} joins, and \`currentColor\` so every icon inherits a ` +
     'tested foreground colour.');
   lines.push('');
-  lines.push(`This site's own interface uses ${ui} of them, inlined as a sprite in ` +
-    '`core/assets/icons.svg`; the full set is one file per icon under `core/assets/icons/`.');
+  const own = manifest.icons.filter((i) => i.source === 'prismata');
+  const small = own.filter((i) => i.drawnFor).length;
+  lines.push(`Prismata's own icons are the ${ui} symbols of the sprite \`assets/icons.svg\`: ${own.length - small} icons, ` +
+    `and a 16px drawing for ${small} of them. Lucide's are one file per icon under \`assets/icons/\`, beside the manifest.`);
+  return lines.join('\n');
+}
+
+/* The construction every one of Prismata's own icons is drawn on, from the record (IC-1). */
+function iconConstruction() {
+  const c = read('packages/npm/assets/icons/manifest.json').construction;
+  const k = c.keylines;
+  const box = (b) => `${b.w} by ${b.h} at (${b.x}, ${b.y}), corners ${b.r}`;
+  return [
+    '| Part | Value |',
+    '|---|---|',
+    `| Grid | ${c.grid} by ${c.grid}; a drawing fills it edge to edge (${c.liveArea[0]} to ${c.liveArea[1]}) |`,
+    `| Stroke | ${c.stroke}px at every size, ${c.caps} caps, ${c.joins} joins |`,
+    `| Circle keyline | radius ${k.circle.r} about (${k.circle.cx}, ${k.circle.cy}): its outer edge meets the box |`,
+    `| Square keyline | ${box(k.square)} |`,
+    `| Portrait keyline | ${box(k.portrait)} |`,
+    `| Landscape keyline | ${box(k.landscape)} |`,
+    `| Open strokes | span ${c.openSpan} of ${c.grid} |`,
+    `| Corners | ${c.corner.body} on bodies ${c.corner.partBelow} across or more, ${c.corner.part} on smaller parts |`,
+    `| Dot | a filled circle ${c.dot} across |`,
+    `| Clear space | ${c.clear} between strokes that do not join |`,
+    `| Small drawing | the same grid at a ${c.smallStroke}-unit stroke, for a ${c.smallBox}px box, where a ${c.stroke}px stroke is ${c.smallStroke} units |`,
+  ].join('\n');
+}
+
+/* Prismata's own icons by group, in the record's order (IC-1). */
+function iconGroups() {
+  const m = read('packages/npm/assets/icons/manifest.json');
+  const own = m.icons.filter((i) => i.source === 'prismata' && !i.drawnFor);
+  const lines = ['| Group | Count | Icons |', '|---|---|---|'];
+  for (const g of m.groups) {
+    const ids = own.filter((i) => i.group === g).map((i) => `\`${i.id}\``);
+    lines.push(`| ${esc(g)} | ${ids.length} | ${ids.join(', ')} |`);
+  }
+  lines.push(`| **Total** | **${own.length}** | |`);
   return lines.join('\n');
 }
 
 function librariesTable() {
-  const { libraries } = JSON.parse(fs.readFileSync(path.join(ROOT, 'core/tokens/libraries.json'), 'utf8'));
+  const { libraries } = JSON.parse(fs.readFileSync(path.join(ROOT, 'packages/npm/tokens/libraries.json'), 'utf8'));
   const link = (label, href) => (href ? `[${label}](${href})` : '');
   const lines = ['| Platform | Library | Status | Package | Documentation |', '|---|---|---|---|---|'];
   for (const l of libraries) {
-    const status = l.status === 'built' ? `Built${l.stage ? ` (${l.stage})` : ''}` : 'Planned';
+    const status = l.status === 'built' ? `Built${l.stage ? ` (${l.stage})` : ''}` : l.status === 'in-development' ? 'In development' : 'Planned';
     const pkg = l.package ? link(`\`${l.package}\``, l.registry) : 'Not yet published';
     const docs = l.documentation ? link('Documentation', l.documentation) : (l.repository ? `${link('Repository', l.repository)}; no website yet` : 'Not yet');
     lines.push(`| ${l.framework} | ${l.name ?? 'Not yet named'} | ${status} | ${pkg} | ${docs} |`);
@@ -405,19 +450,21 @@ function replaceSection(file, name, body) {
   return next !== text;
 }
 
-fs.writeFileSync(path.join(ROOT, 'core/docs/tokens.md'), tokensPage() + '\n');
+fs.writeFileSync(path.join(ROOT, 'packages/npm/docs/tokens.md'), tokensPage() + '\n');
 const changed = [
-  replaceSection('core/docs/motion.md', 'recipes', recipeSection()),
-  replaceSection('core/docs/motion.md', 'shaders', shaderSection()),
+  replaceSection('packages/npm/docs/motion.md', 'recipes', recipeSection()),
+  replaceSection('packages/npm/docs/motion.md', 'shaders', shaderSection()),
   /* Generated from the recipe file, because a hand-maintained copy of it falls
      behind. */
-  replaceSection('core/docs/motion-components.md', 'component-recipes', componentRecipeTable()),
-  replaceSection('core/docs/materials.md', 'defaults', defaultsTable()),
-  replaceSection('core/docs/materials.md', 'material-recipes', materialRecipeTable()),
-  replaceSection('core/docs/colors.md', 'palettes', paletteTable()),
-  replaceSection('core/docs/components.md', 'focus-recipe', focusRecipeTable()),
-  replaceSection('core/docs/accessibility.md', 'contrast', contrastFigures()),
-  replaceSection('core/docs/icons.md', 'icon-counts', iconFigures()),
-  replaceSection('core/docs/adoption.md', 'libraries', librariesTable()),
+  replaceSection('packages/npm/docs/motion-components.md', 'component-recipes', componentRecipeTable()),
+  replaceSection('packages/npm/docs/materials.md', 'defaults', defaultsTable()),
+  replaceSection('packages/npm/docs/materials.md', 'material-recipes', materialRecipeTable()),
+  replaceSection('packages/npm/docs/colors.md', 'palettes', paletteTable()),
+  replaceSection('packages/npm/docs/components.md', 'focus-recipe', focusRecipeTable()),
+  replaceSection('packages/npm/docs/accessibility.md', 'contrast', contrastFigures()),
+  replaceSection('packages/npm/docs/icons.md', 'icon-counts', iconFigures()),
+  replaceSection('packages/npm/docs/icons.md', 'icon-construction', iconConstruction()),
+  replaceSection('packages/npm/docs/icons.md', 'icon-groups', iconGroups()),
+  replaceSection('packages/npm/docs/adoption.md', 'libraries', librariesTable()),
 ];
-console.log(`Generated core/docs/tokens.md and ${changed.length} reference sections.`);
+console.log(`Generated packages/npm/docs/tokens.md and ${changed.length} reference sections.`);

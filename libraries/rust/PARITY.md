@@ -82,7 +82,7 @@ and `mass`, as the web does, on every system it targets. That includes Apple's
 systems and Android, which have spring APIs of their own: the library draws its
 own frames there, so it does not map onto them and does not read the
 `platform.swiftUI` or `platform.compose` blocks. Do not fit a new
-parameterisation. Validate the port against `core/assets/core/spring.js` by
+parameterisation. Validate the port against `packages/npm/assets/core/spring.js` by
 sampling both at the same times. Settling time must match
 `tools/validate-motion.cjs` within the same 15%.
 
@@ -191,7 +191,7 @@ are **not yet ruled**.
 On the desktops this guide already described:
 - Windows 11 and Windows 10.
 - GNOME and KDE Plasma, on Wayland and X11.
-- Every component across the six palettes, both modes, both densities, full and
+- Every component across the eight palettes, both modes, both densities, full and
   reduced effects, and both text directions.
 - Screen-reader passes with Narrator, NVDA and Orca.
 - Captures at 100%, 150% and 200% scaling.
