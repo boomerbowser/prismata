@@ -901,7 +901,7 @@ Values that belong to one component family and would be wrong to reuse elsewhere
 | --- | --- | --- | --- |
 | `component.action.radius` | dimension | `999px` | Action controls are pill-shaped, independent of the content radius |
 | `component.action.minTarget` | dimension | `48px` | Minimum interactive target. Above the 44px floor Prismata specifies, which this must never fall below. |
-| `component.action.paddingBlock` | dimension | `15px` | Action control block padding |
+| `component.action.paddingBlock` | dimension | `12px` | Action control block padding: small enough that the 48pt floor sets a one-line button's height, as the boards draw it |
 | `component.action.paddingInline` | dimension | `24px` | Action control inline padding |
 | `component.action.gap` | dimension | `9px` | Gap between an action's icon and its label |
 | `component.action.disabledOpacity` | number | `0.55` | Opacity of a disabled control |

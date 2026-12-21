@@ -147,7 +147,7 @@ export const prismataTokens = {
   "overlay.accessible.opacity": "0.88",
   "action.radius": "999px",
   "action.minTarget": "48px",
-  "action.paddingBlock": "15px",
+  "action.paddingBlock": "12px",
   "action.paddingInline": "24px",
   "action.gap": "9px",
   "action.disabledOpacity": "0.55",

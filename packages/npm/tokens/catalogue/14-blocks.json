@@ -6,7 +6,7 @@
     {
       "id": "dashboard-shell",
       "name": "Dashboard shell",
-      "anatomy": "Header, navigation rail, content grid and status bar.",
+      "anatomy": "The viewport, with no material of its own, a Frost panel holding three destinations when at rest or collapsed, a Frost panel holding an app bar title and a search glyph, a content title, a content body and a bottom bar: a Resin shell holding its light and a Stone panel, a chosen, the selected tint and three tabs when narrow. When at rest or collapsed, a resin action button in the primary colour. It uses the app shell.",
       "states": [
         "at-rest",
         "collapsed",
@@ -16,7 +16,8 @@
       "surface": [
         "plastic",
         "frost",
-        "control"
+        "control",
+        "stone"
       ],
       "geometry": "Panel radius throughout; safe areas respected.",
       "semantics": "Landmarks in place: banner, navigation, main, contentinfo. One main.",
@@ -25,12 +26,13 @@
       "parity": [
         "antd-pro:ProLayout",
         "mui-templates:Dashboard"
-      ]
+      ],
+      "summary": "Header, navigation rail, content grid and status bar."
     },
     {
       "id": "metrics-row",
       "name": "Metrics row",
-      "anatomy": "A row of KPI tiles that reflows by container width.",
+      "anatomy": "A Resin panel holding a Haze tile 1 with a tile label when at rest or empty, a tile value when at rest or empty and two bones when loading; a Haze tile 2 with a tile label when at rest or empty, a tile value when at rest or empty and two bones when loading; and a Haze tile 3 with a tile label when at rest or empty, a tile value when at rest or empty and two bones when loading.",
       "states": [
         "at-rest",
         "loading",
@@ -38,7 +40,8 @@
       ],
       "material": "Inherits from its tiles",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "geometry": "Gap from the scale.",
       "semantics": "A labelled list of figures.",
@@ -46,12 +49,13 @@
       "product": "Which metrics",
       "parity": [
         "antd-pro:StatisticCard"
-      ]
+      ],
+      "summary": "A row of KPI tiles that reflows by container width."
     },
     {
       "id": "analytics-panel",
       "name": "Analytics panel",
-      "anatomy": "A chart with its controls, legend and range picker.",
+      "anatomy": "A Resin panel holding a chart title and a Haze plot with a gridline and an axis label when at rest, a gridline and an axis label when at rest, a gridline and an axis label when at rest, a gridline and an axis label when at rest, a line when at rest, five points when at rest, five months when at rest, three bones when loading, an empty title when empty, an empty body when empty, a flat symbol well (a close glyph) when error, an error title when error and a retry button when error. Error marks the symbol well with the danger pair.",
       "states": [
         "at-rest",
         "loading",
@@ -60,7 +64,8 @@
       ],
       "material": "Haze panel on the surrounding material",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "resin"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "The chart carries a table equivalent; controls are real controls.",
@@ -69,12 +74,13 @@
       "parity": [
         "antd-pro:ChartCard",
         "mui-templates:Analytics"
-      ]
+      ],
+      "summary": "A chart with its controls, legend and range picker."
     },
     {
       "id": "data-table-block",
       "name": "Data table block",
-      "anatomy": "A table with toolbar, filters, bulk actions and pagination.",
+      "anatomy": "A Resin panel holding a Haze table fill with a header band, three headers, a row, a row separator 1 when at rest, loading or selecting, a row, a row separator 2 when at rest, loading or selecting, a row, an empty title when empty, an empty body when empty, a flat symbol well (a close glyph) when error and an error message when error. When selecting, a selection count and a bulk action button. When at rest, loading, empty or error, a filter button, a columns button and a new button in the primary colour. It uses the data table. Error marks the symbol well with the danger pair.",
       "states": [
         "at-rest",
         "loading",
@@ -84,7 +90,9 @@
       ],
       "material": "The table surface; an overlay the product opens from the toolbar brings its own surface",
       "surface": [
-        "table"
+        "table",
+        "resin",
+        "haze"
       ],
       "geometry": "Toolbar controls are pills; the table keeps its own surface.",
       "semantics": "Selection count is announced; bulk actions describe what they will affect.",
@@ -93,12 +101,13 @@
       "parity": [
         "antd-pro:ProTable",
         "mui-x-data-grid:DataGrid"
-      ]
+      ],
+      "summary": "A table with toolbar, filters, bulk actions and pagination."
     },
     {
       "id": "crud-form-block",
       "name": "CRUD form block",
-      "anatomy": "A create or edit form with sections, validation and submit.",
+      "anatomy": "A Frost panel holding a block title and a raised Haze section with a field label and a Resin shell holding a dipped Haze well and the value; a field label and a Resin shell holding a dipped Haze well and the value; an alert glyph and a line of text when error; a cancel button; a save button in the primary colour; a flat symbol well (a check glyph) when saved; and a saved when saved. It uses the text input. Saved marks the symbol well and the saved with the success pair. Error marks the helper with the danger pair.",
       "states": [
         "at-rest",
         "validating",
@@ -109,7 +118,8 @@
       "material": "Haze sections in a Frost panel",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "control"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Errors summarise at the top and link to their fields; submission state is announced.",
@@ -117,12 +127,13 @@
       "product": "The schema and the mutation",
       "parity": [
         "antd-pro:ProForm"
-      ]
+      ],
+      "summary": "A create or edit form with sections, validation and submit."
     },
     {
       "id": "settings-block",
       "name": "Settings block",
-      "anatomy": "Grouped preferences with immediate or deferred save.",
+      "anatomy": "A Resin panel holding a block title; a Haze group 1 with a setting and a Resin shell holding a Haze track, the selected tint when at rest, dirty, saving or saved and a thumb; a Haze group 2 with a setting and a Resin shell holding a Haze track, the selected tint when dirty, saving or saved and a thumb; a flat symbol well (an alert glyph when dirty or a check glyph when saved) when dirty or saved; a status when dirty or saved; and a save button in the primary colour. It uses the switch. Dirty marks the symbol well with the attention pair. Saved marks the symbol well with the success pair.",
       "states": [
         "at-rest",
         "dirty",
@@ -131,7 +142,9 @@
       ],
       "material": "Haze groups",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "resin",
+        "control"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Each group is a labelled region; unsaved changes are announced before navigation.",
@@ -139,12 +152,13 @@
       "product": "Which settings, and when they apply",
       "parity": [
         "antd-pro:ProForm"
-      ]
+      ],
+      "summary": "Grouped preferences with immediate or deferred save."
     },
     {
       "id": "auth-block",
       "name": "Auth block",
-      "anatomy": "Sign in, register, reset and verification.",
+      "anatomy": "A Resin panel holding a Haze card fill, a card title, a field label, a Resin shell holding a dipped Haze well and the value and an alert glyph and a line of text when error, a field label and a Resin shell holding a dipped Haze well, the value and an eye glyph and a submit button in the primary colour. It uses the text input and the password input. Error marks the helper with the danger pair.",
       "states": [
         "at-rest",
         "submitting",
@@ -154,7 +168,9 @@
       "material": "Haze card on the Plastic foundation",
       "surface": [
         "plastic",
-        "frost-haze"
+        "frost-haze",
+        "resin",
+        "control"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Real form semantics with autocomplete tokens; failures never reveal which factor was wrong.",
@@ -163,12 +179,13 @@
       "parity": [
         "mui-templates:SignIn",
         "mantine-ui:Authentication"
-      ]
+      ],
+      "summary": "Sign in, register, reset and verification."
     },
     {
       "id": "profile-block",
       "name": "Profile block",
-      "anatomy": "Identity, avatar, contact details and account actions.",
+      "anatomy": "A Resin panel holding a Haze profile with an avatar; a name; a role; a field label, a focus halo, a focus core and a Resin shell holding a dipped Haze well, a caret and the value when editing or saving; a save button in the primary colour when editing or saving; and an edit button when at rest or editing.",
       "states": [
         "at-rest",
         "editing",
@@ -176,7 +193,10 @@
       ],
       "material": "Haze content fill on the surrounding material",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze",
+        "control"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Destructive actions confirm and say what they remove.",
@@ -184,12 +204,13 @@
       "product": "The profile model",
       "parity": [
         "antd-pro:ProDescriptions"
-      ]
+      ],
+      "summary": "Identity, avatar, contact details and account actions."
     },
     {
       "id": "activity-feed",
       "name": "Activity feed",
-      "anatomy": "Chronological events with actors and actions.",
+      "anatomy": "A Resin panel holding a block title; a flat symbol well (an info glyph) when live; a live when live; a Haze row 1 with the selected tint when live, an avatar, an initials, a row text and a row time when at rest or live; a Haze row 2 with an avatar, an initials, a row text and a row time when at rest or live; a Haze row 3 with an avatar, an initials, a row text and a row time when at rest or live; and a Haze placeholder with four bones when loading, an empty title when empty and an empty body when empty when loading or empty. Live marks the symbol well with the info pair.",
       "states": [
         "at-rest",
         "loading",
@@ -198,7 +219,8 @@
       ],
       "material": "Haze rows",
       "surface": [
-        "frost-haze"
+        "frost-haze",
+        "resin"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Live updates are announced politely and never steal focus.",
@@ -211,12 +233,13 @@
       "parity": [
         "antd:Timeline",
         "mantine:Timeline"
-      ]
+      ],
+      "summary": "Chronological events with actors and actions."
     },
     {
       "id": "notification-centre",
       "name": "Notification centre",
-      "anatomy": "Grouped notifications with read state and actions.",
+      "anatomy": "A Frost panel holding a block title; an action; a raised Haze row 1 with an avatar, an initials, a row text and a row time when at rest, unread or focus visible; a raised Haze row 2 with an avatar, an initials, a row text and a row time when at rest, unread or focus visible; a raised Haze row 3 with an avatar, an initials, a row text and a row time when at rest, unread or focus visible; a raised Haze empty row with an empty title when empty; and two unreads when unread. Unread paints the unread with the info pair.",
       "states": [
         "at-rest",
         "unread",
@@ -240,12 +263,13 @@
       ],
       "parity": [
         "antd:Notification"
-      ]
+      ],
+      "summary": "Grouped notifications with read state and actions."
     },
     {
       "id": "player-shell",
       "name": "Player shell",
-      "anatomy": "A media surface with transport, queue and metadata.",
+      "anatomy": "A panel, a big play button when idle and a Resin panel holding a play button; a track holding a value fill when playing, paused, buffering or full screen and a buffered when buffering; a Haze time with a time readout; a captions button; and a settings button. When idle, playing, paused or buffering, a Resin panel holding a Haze metadata with a title and a meta. It uses the video player.",
       "states": [
         "idle",
         "playing",
@@ -264,12 +288,13 @@
       "product": "Sources, queue, DRM",
       "parity": [
         "primereact:galleria"
-      ]
+      ],
+      "summary": "A media surface with transport, queue and metadata."
     },
     {
       "id": "playlist-block",
       "name": "Playlist block",
-      "anatomy": "An ordered, reorderable queue with now-playing state.",
+      "anatomy": "A Resin panel holding a block title and three rows.",
       "states": [
         "at-rest",
         "playing",
@@ -278,7 +303,9 @@
       ],
       "material": "Haze rows",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Reorder works by keyboard; the now-playing row is aria-current.",
@@ -291,12 +318,13 @@
       ],
       "parity": [
         "react-aria:GridList"
-      ]
+      ],
+      "summary": "An ordered, reorderable queue with now-playing state."
     },
     {
       "id": "storefront-block",
       "name": "Storefront block",
-      "anatomy": "Product grid with filters, sort and pagination.",
+      "anatomy": "When at rest, loading or empty, a count. When filtering, a status. When at rest, loading or filtering, a Resin panel holding a Haze card fill with a product image when at rest or filtering, a product name when at rest or filtering, a price when at rest or filtering and three bones when loading and a Resin panel holding a Haze card fill with a product image when at rest or filtering, a product name when at rest or filtering, a price when at rest or filtering and three bones when loading. When empty, a Frost panel holding a raised Haze reading fill with a search glyph, a title and a body and an action button. It uses the product card and the empty state.",
       "states": [
         "at-rest",
         "loading",
@@ -305,7 +333,9 @@
       ],
       "material": "Inherits from its cards and panels",
       "surface": [
-        "none"
+        "resin",
+        "haze",
+        "frost"
       ],
       "geometry": "Grid gap from the scale; reflows by container width.",
       "semantics": "Result count is announced on filter change; the grid is a labelled list.",
@@ -313,12 +343,13 @@
       "product": "Catalogue and facets",
       "parity": [
         "primeblocks:ecommerce"
-      ]
+      ],
+      "summary": "Product grid with filters, sort and pagination."
     },
     {
       "id": "product-detail-block",
       "name": "Product detail block",
-      "anatomy": "Gallery, variants, price, stock and purchase action.",
+      "anatomy": "A Resin panel holding a main image and four thumbnails, a product name and a price amount, a was price, a strike and three column prices and an add button in the primary colour. It uses the product gallery and the price.",
       "states": [
         "at-rest",
         "unavailable",
@@ -326,7 +357,8 @@
       ],
       "material": "Inherits from its parts",
       "surface": [
-        "none"
+        "resin",
+        "haze"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Variant changes update price and stock together, and say so.",
@@ -334,12 +366,13 @@
       "product": "The product model",
       "parity": [
         "primeblocks:ecommerce"
-      ]
+      ],
+      "summary": "Gallery, variants, price, stock and purchase action."
     },
     {
       "id": "checkout-block",
       "name": "Checkout block",
-      "anatomy": "Steps, address, shipping, payment and the order summary.",
+      "anatomy": "A Frost panel holding a block title and a field label and a Resin shell holding a dipped Haze well and the value, a field label and a Resin shell holding a dipped Haze well and the value, an alert glyph and a line of text when error and a submit button in the primary colour. It uses the address form. Error marks the helper with the danger pair.",
       "states": [
         "at-rest",
         "validating",
@@ -349,7 +382,8 @@
       "material": "Haze sections in a Frost panel",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "control"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Each step is a labelled region; errors summarise and link; raw card data never touches this component.",
@@ -358,12 +392,13 @@
       "parity": [
         "primeblocks:ecommerce",
         "mui-templates:Checkout"
-      ]
+      ],
+      "summary": "Steps, address, shipping, payment and the order summary."
     },
     {
       "id": "cart-drawer",
       "name": "Cart drawer",
-      "anatomy": "The basket as a drawer, with items, totals and checkout.",
+      "anatomy": "When closed, the product’s view. When open, updating or empty, the product’s page, the overlay and a Frost panel holding a drawer title; a raised Haze item row with a thumbnail when open or updating, an item when open or updating, a price when open and a note that nothing is there yet when empty; and a checkout button in the primary colour when open or updating.",
       "states": [
         "closed",
         "open",
@@ -373,7 +408,8 @@
       "material": "Frost drawer with Haze rows",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "overlay"
       ],
       "geometry": "Drawer keeps panel radius on its inner edge.",
       "semantics": "Opening moves focus in and returns it on close; total changes are announced.",
@@ -385,12 +421,13 @@
       ],
       "parity": [
         "antd:Drawer"
-      ]
+      ],
+      "summary": "The basket as a drawer, with items, totals and checkout."
     },
     {
       "id": "pricing-block",
       "name": "Pricing block",
-      "anatomy": "Plan comparison with features and a call to action.",
+      "anatomy": "A Resin panel holding a Haze starter card with a plan, a plan price and a choose button; a Haze team card when at rest or focus visible; a raised Haze team card raised when recommended; a plan 2 name; a plan 2 price; and a choose button in the primary colour. Recommended marks the team card raised with the info pair.",
       "states": [
         "at-rest",
         "recommended",
@@ -398,7 +435,9 @@
       ],
       "material": "Haze content fill on the surrounding material",
       "surface": [
-        "compact"
+        "compact",
+        "resin",
+        "haze"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "The recommended plan is stated in words, not only styled.",
@@ -406,12 +445,13 @@
       "product": "Plans and their features",
       "parity": [
         "mantine-ui:Pricing"
-      ]
+      ],
+      "summary": "Plan comparison with features and a call to action."
     },
     {
       "id": "onboarding-block",
       "name": "Onboarding block",
-      "anatomy": "A guided first-run sequence with progress.",
+      "anatomy": "A Frost panel holding a panel title, a step, a connector 1, a step, a connector 2, a step and a next button in the primary colour. When at rest, active, complete or skipped, the product’s page and the overlay. Complete marks the done with the success pair.",
       "states": [
         "at-rest",
         "active",
@@ -421,7 +461,8 @@
       "material": "Frost panel over the product's overlay",
       "surface": [
         "frost",
-        "overlay"
+        "overlay",
+        "haze"
       ],
       "geometry": "Panel radius; the highlight follows the target radius.",
       "semantics": "Escapable at every step; progress announced; focus moves with the step.",
@@ -434,12 +475,13 @@
       ],
       "parity": [
         "antd:Tour"
-      ]
+      ],
+      "summary": "A guided first-run sequence with progress."
     },
     {
       "id": "search-block",
       "name": "Search block",
-      "anatomy": "Search with suggestions, recent queries and results.",
+      "anatomy": "When at rest, the product’s view. When open, loading, empty or focus visible, the product’s page, the overlay and a Resin panel holding a Haze search well with a search glyph when open, empty or focus visible and a query; a held note when loading; a group when open or focus visible; a raised Haze highlighted when open or focus visible; two results when open or focus visible; a note that nothing is there yet when empty; and a keyboard hints. It uses the command palette.",
       "states": [
         "at-rest",
         "open",
@@ -450,7 +492,9 @@
       "material": "Frost overlay with Haze rows",
       "surface": [
         "frost",
-        "haze"
+        "haze",
+        "overlay",
+        "resin"
       ],
       "geometry": "Overlay keeps panel radius; rows reach 44px.",
       "semantics": "A combobox: results are announced by count, and arrow keys move without losing the typed value.",
@@ -465,12 +509,13 @@
       "parity": [
         "mantine:Spotlight",
         "primereact:autocomplete"
-      ]
+      ],
+      "summary": "Search with suggestions, recent queries and results."
     },
     {
       "id": "editor-block",
       "name": "Editor block",
-      "anatomy": "A rich text surface with its toolbar and selection toolbar, a save state in words, and the save action.",
+      "anatomy": "A Frost panel holding a bold button, an italic button, a link button, a flat symbol well (an alert glyph when dirty or a check glyph when saved) when dirty or saved, a status when dirty, saving or saved and a raised Haze surface with a line of text. Dirty marks the symbol well with the attention pair. Saved marks the symbol well with the success pair.",
       "states": [
         "at-rest",
         "focus-visible",
@@ -490,7 +535,8 @@
       "parity": [
         "primereact:editor",
         "mantine:RichTextEditor"
-      ]
+      ],
+      "summary": "A rich text surface with its toolbar and selection toolbar, a save state in words, and the save action."
     }
   ]
 }
