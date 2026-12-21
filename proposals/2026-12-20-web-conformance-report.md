@@ -47,7 +47,7 @@ The runner's glass section renders the all-palettes button board with core's ful
 
 Before the rim became a layer the figures were light 2.17 outer (rim band 2.82) and dark 3.98 (rim band 10.7). Drawing the rim as a layer kept all 160 depth readings: a first trial had lost them, and splitting it in two showed the geometry was not the cause.
 
-Default buttons come closest (light 1.22 outer, 0.52 inside, neutral). What remains has one shape across every variant and state: core's glass is a little brighter than Sketch's, about 1 to 2 levels at rest and 2 to 3 on hover, most in dark quiet hover (4 to 6). The overlays show the same thing. The three that miss are the two with a backdrop blur, Glimmer and Reverie, whose board layers carry the very blur settings core writes; the three without a blur are within. So the remaining difference is how Sketch's glass applies saturation and brightness against CSS's `backdrop-filter` chain, not a value. By R-60's rule it is listed here with its size: glass outer up to 0.9 levels over tolerance (dark), inside up to 0.8, overlays up to 1.3.
+Default buttons come closest (light 1.22 outer, 0.52 inside, neutral). What remains has one shape across every variant and state: core's glass is a little brighter than Sketch's, about 1 to 2 levels at rest and 2 to 3 on hover, most in dark quiet hover. Of the overlays, the two with a backdrop blur, Glimmer and Reverie, miss in light, and Glimmer in dark; the three without a blur are within. The Plastic under the glass matches the board within 0.5 levels, so the ground is not the cause: the difference is the glass's colour step. Four settings of the full tier's brightness term were tried, and today's is the closest. Meridian ruled on 20 December 2026 that 4.0 ships with the closest approximation the web reaches, and that full parity is an issue for a later release: open issue D-43.
 
 The bend itself barely moves these numbers (light outer 3.05 without it, 2.95 with it, before the widths were held). What lies behind the buttons is mostly smooth Plastic. Measuring the bend on its own needs a scene with detail behind the glass, as on 13 December, and the runner does not draw one yet.
 
@@ -62,10 +62,10 @@ The alignment pass on the split button and button group found four differences, 
 
 ## Not covered yet
 
-- The glass tolerances and three overlays, which miss by the renderer difference above.
+- The glass tolerances and three overlays, which miss by the glass colour step above (D-43).
 - **Other platforms.** Nothing here measures Rust, SwiftUI, Compose or Native. They take these tolerances once Meridian signs B-7 off.
 
 ## Proposed for sign-off
 
-1. The P-51 A tolerances, as met above for values, depth, motion and overlay values, and the glass and blurred-overlay difference above as a listed difference of the web renderer, with its size.
+1. The P-51 A tolerances, as met above for values, depth, motion and overlay values. The glass is the web's closest approximation, with full parity left to D-43 (Meridian, 20 December 2026).
 2. The rendering rules in "What the measurements found", as how every platform draws the record: Sketch's paint order; the rim inside the shell; inner blur at 0.87 where a platform's blur is CSS's; straight gradient mixing. A native platform whose renderer already works like Sketch takes the record as written.
