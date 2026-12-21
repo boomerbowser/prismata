@@ -40,6 +40,11 @@ export function exportReference(out) {
   return Object.fromEntries(Object.keys(entries).sort().map((k) => [k, entries[k]]));
 }
 
+// Each source document's SHA-256, so a check without Sketch can tell when the pictures are stale.
+export function documentHashes() {
+  return Object.fromEntries(Object.keys(SET).map((doc) => [doc, crypto.createHash('sha256').update(fs.readFileSync(path.join(FOLDER, doc + '.sketch'))).digest('hex')]));
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (process.argv.includes('--check')) {
     const want = JSON.parse(fs.readFileSync(MANIFEST, 'utf8')).pictures;
@@ -55,7 +60,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   } else {
     const pictures = exportReference(REFERENCE);
     for (const f of fs.readdirSync(REFERENCE)) if (f.endsWith('.png') && !pictures[f]) throw new Error(`${f} is in record/reference/ but not in the set: move it out first`);
-    fs.writeFileSync(MANIFEST, JSON.stringify({ about: 'Conformance reference pictures (Stage 8, P-54 A), exported by baseline/tools/export-reference.mjs from the committed documents and checked by baseline/tools/verify-hashes.mjs.', pictures }, null, 1) + '\n');
+    fs.writeFileSync(MANIFEST, JSON.stringify({ about: 'Conformance reference pictures (Stage 8, P-54 A), exported by baseline/tools/export-reference.mjs from the committed documents and checked by baseline/tools/verify-hashes.mjs.', documents: documentHashes(), pictures }, null, 1) + '\n');
     console.log(`exported ${Object.keys(pictures).length} pictures, ${(Object.values(pictures).reduce((a, p) => a + p.bytes, 0) / 1048576).toFixed(1)} MB`);
   }
 }

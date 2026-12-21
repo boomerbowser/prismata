@@ -30,7 +30,8 @@ export function readZip(file) {
   // bytes follows it.
   let end = -1;
   for (let i = buf.length - 22; i >= Math.max(0, buf.length - 22 - 0xffff); i--) {
-    if (buf.readUInt32LE(i) === EOCD) { end = i; break; }
+    // The record ends the archive, after its own comment: a signature inside a comment is not it.
+    if (buf.readUInt32LE(i) === EOCD && i + 22 + buf.readUInt16LE(i + 20) === buf.length) { end = i; break; }
   }
   if (end < 0) throw new Error(`${where}: not a ZIP archive (no end of central directory)`);
   const count = buf.readUInt16LE(end + 10), size = buf.readUInt32LE(end + 12), start = buf.readUInt32LE(end + 16);
@@ -44,6 +45,7 @@ export function readZip(file) {
     const nameLen = buf.readUInt16LE(at + 28), extraLen = buf.readUInt16LE(at + 30), commentLen = buf.readUInt16LE(at + 32);
     const local = buf.readUInt32LE(at + 42);
     const name = buf.toString('utf8', at + 46, at + 46 + nameLen);
+    if (entries.has(name)) throw new Error(`${where}: ${name} appears twice in the central directory`);
     entries.set(name, { method, crc, packed, unpacked, local });
     at += 46 + nameLen + extraLen + commentLen;
   }
