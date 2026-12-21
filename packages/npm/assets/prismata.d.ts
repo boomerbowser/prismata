@@ -35,6 +35,11 @@ export interface PrismataDeprecatedTokenMap {
 export interface PrismataStateTokenMap {
   /** A box-shadow list for each of the four states. The lists share one geometry per index (inset, x, y, blur): a layer a state does not draw is a transparent twin of another state's, so a CSS `box-shadow` transition never pops a layer. Outer layers scale with `elevation`; inner layers are fixed. In dark Graphite, Fog and a generated palette whose light primary has OKLCH chroma of 0.03 or less, hover and pressed carry the R-44 1A boost (1.6 times the alpha, at most 1). */
   '--pr-button-default-shadow': string;
+  /** Each state's list for a shell with no border, whose rim is the list's own top layer (a standalone `.pr-button`): the same layers, with inner layers starting at the outer edge instead of under a 1px border. */
+  '--pr-button-default-glass': string;
+  '--pr-button-hover-glass': string;
+  '--pr-button-pressed-glass': string;
+  '--pr-button-loading-glass': string;
   '--pr-button-default-offset': string;
   '--pr-button-default-light-opacity': string;
   '--pr-button-hover-shadow': string;
