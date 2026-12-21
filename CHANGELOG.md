@@ -6,6 +6,18 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+### Changed
+
+- **The Rust library's scope and name, by Meridian's ruling of 2 December
+  2026.** It is Prismata Rust, and it targets phones, tablets, desktops and
+  televisions: Windows, Linux, macOS, iOS, iPadOS, tvOS, Android and Android
+  TV. It was planned as "Prismata for Rust", a desktop library for Windows and
+  Linux on one toolkit. No toolkit is chosen: the library owns its components
+  and is hosted. `libraries/rust/PARITY.md` records the ruling, what it
+  replaces and what is still open. The library contract's spring and shader
+  rows name Rust on every system it targets. Nothing in the tokens, recipes or
+  catalogue changes.
+
 ## [4.0.0-alpha.2] - 2026-12-16
 
 The second 4.0 pre-release, so the web libraries and the documentation site build against the
