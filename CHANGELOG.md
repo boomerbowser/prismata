@@ -6,6 +6,12 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+### Documentation
+
+- The specification no longer sends readers to the reference site's Playground, which
+  Meridian retired on 21 December 2026. Passages that pointed at it now point at the
+  site's palette menu, its component pages or the live compositions on the page itself.
+
 ## [4.0.0] - 2026-12-20
 
 Prismata 4.0 follows the Sketch baseline (R-58), realigned in eight stages that are each recorded

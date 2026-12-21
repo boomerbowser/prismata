@@ -160,7 +160,7 @@ Contrast calculations use sRGB relative luminance. Normal text pairs target at l
 
 Add a complete entry under `primitive.palette` in `baseline/record/values.json`, in Prismata's repository, including both modes. Use brand seeds for identity, then define readable semantic pairs, independent functional states and tested gradients. Run the token validation and inspect full tasks, not just swatches. Do not modify the immutable source copies in `reference/` to disguise a new palette as approved.
 
-The playground's controls offer the curated presets. Arbitrary brand colours go through the generator below, which does the paired-token generation and composite validation an unrestricted picker would need.
+The reference site's palette menu offers the curated presets. Arbitrary brand colours go through the generator below, which does the paired-token generation and composite validation an unrestricted picker would need.
 
 ## Generated palettes (3.1)
 
@@ -218,8 +218,8 @@ identity is expressed in the primary, and status colours are not used to express
 <span class="pr-status" data-status="info"><span aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../assets/icons.svg#info"/></svg></span>Scheduled</span>
 </div>
 
-These render identically under all eight palettes. Switch palettes in the
-[Playground](../playground.html) to see that they do not change.
+These render identically under all eight palettes. Switch palettes from the
+reference site's header to see that they do not change.
 
 Status colours still respond to mode, because a red that is legible on a light canvas
 is not the same red that is legible on a dark one. The pair is derived from the status

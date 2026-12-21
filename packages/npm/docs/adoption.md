@@ -4,8 +4,8 @@
 
 | Path | Purpose |
 |---|---|
-| `index.html` | Interactive system playground and reference entry |
-| `motion.html`, `assets/motion-preview.js` | Dedicated motion playground with shared appearance preferences and adjustable replay |
+| `index.html` | Reference entry |
+| `motion.html`, `assets/motion-preview.js` | Motion studies with shared appearance preferences and adjustable replay |
 | `assets/prismata.css` | Framework-independent CSS material/component primitives |
 | `assets/prismata-theme.css` | Generated default Prism tokens, both modes |
 | `assets/motion.css`, `assets/motion.js` | Motion primitives and shared Motion/GSAP browser adapter |
@@ -16,14 +16,14 @@
 | `docs/*.md` | Editable specifications; adjacent HTML is generated |
 | `docs/tokens.md`, `docs/catalogue.md` | Generated from the token sources; do not edit |
 | `src/overview.md` | The site's index page, editable |
-| `src/pages/*.html` | Editable body fragments for the Playground and motion studies |
+| `src/pages/*.html` | Editable body fragments for the motion studies |
 | `tools/shell.py` | The only copy of the page header, side menu and footer |
 | `reference/` | Immutable source copies and SHA-256 provenance |
 | `tools/` | Rebuild, validation and packaging commands |
 | `validation/` | Executed-check evidence and explicit limits |
 
-**Every HTML file in the site is generated.** `index.html`, `playground.html`,
-`motion.html`, the ten specification pages and the verification report are all written
+**Every HTML file in the site is generated.** `index.html`, `motion.html`, the ten
+specification pages and the verification report are all written
 by `tools/build.py` and `tools/report.py` through `tools/shell.py`. Edit the markdown,
 the fragments under `src/pages/`, or the shell. Never edit the HTML, which the next build
 overwrites. Sections between `<!-- generated:NAME -->` markers inside a markdown file
@@ -53,7 +53,7 @@ Every component in the catalogue names the surface it is made of, from the close
 </section>
 ```
 
-Set `data-prismata-mode="dark"` or `"light"` on the root HTML element to select a mode. An export made with Auto selected also follows the OS preference unless explicitly overridden. Export CSS from the playground to capture the selected palette and material settings in both modes.
+Set `data-prismata-mode="dark"` or `"light"` on the root HTML element to select a mode. An export made with Auto selected also follows the OS preference unless explicitly overridden. `Prismata.exportCSS(config)` captures the selected palette and material settings in both modes.
 
 The product adapter supplies layout, padding and placement (at least 12px of inset for content on feathered fills): the snippet shows material assignment only. Set `data-window-active="false"` on a foundation to select its neutral opaque inactive state; remove the attribute or set it to `"true"` to restore contextual tint. Wire this to supported host activation events where available. The browser study uses a manual switch and does not infer desktop activation or capture wallpaper.
 
@@ -80,7 +80,7 @@ If your page has inline `<style>` blocks that Prismata's components are expected
 
 ## Runtime adoption
 
-Load `assets/tokens.js` before `assets/prismata.js`. The runtime exposes `window.Prismata`; it does not automatically choose preferences, render UI or write storage. The reference site's `site.js` handles those concerns only for this playground.
+Load `assets/tokens.js` before `assets/prismata.js`. The runtime exposes `window.Prismata`; it does not automatically choose preferences, render UI or write storage. The reference site handles those concerns for itself only.
 
 ```js
 const config = Prismata.normalize({ palette: 'fuchsia', mode: 'dark' });
@@ -95,7 +95,7 @@ document.documentElement.style.colorScheme = 'dark';
 
 `Prismata.normalize` validates known keys and clamps numeric settings. `resolve(config, mode)` returns resolved CSS variables for an explicit light/dark mode. `exportCSS(config)` returns complete CSS for both modes. `exportJSON(config)` returns configuration plus resolved modes. `audit(config, mode)` reports the documented solid contrast pairs. JSON is a custom v1 schema; it is not a packaged native-theme adapter.
 
-A product owns preference sync, account boundaries, device exceptions, migration, consent and secure persistence. Do not copy the playground’s global localStorage preference model into a multi-account product without designing those boundaries.
+A product owns preference sync, account boundaries, device exceptions, migration, consent and secure persistence. Do not copy the reference site's global localStorage preference model into a multi-account product without designing those boundaries.
 
 ## Native products
 
@@ -191,7 +191,7 @@ The website is `prismata-preview`, a separate repository that installs this pack
 
 ### User animation speed
 
-`Prismata.normalize({ motionSpeed: 1 })` accepts a factor from 0.25 to 2. Resolved durations divide by that factor and cap each animation at 5000ms; reduced motion produces zero durations. CSS and JSON exports retain this preference. The playground and Motion page share it, including real dialog/backdrop timing. Products should target 0 to 2 seconds by default and expose reduced motion independently of speed.
+`Prismata.normalize({ motionSpeed: 1 })` accepts a factor from 0.25 to 2. Resolved durations divide by that factor and cap each animation at 5000ms; reduced motion produces zero durations. CSS and JSON exports retain this preference. The reference site's pages share it, including real dialog/backdrop timing. Products should target 0 to 2 seconds by default and expose reduced motion independently of speed.
 
 
 ### Motion engine dependencies

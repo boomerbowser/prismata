@@ -85,8 +85,8 @@ The chapters in `docs/` are the specification. Start with `principles.md`,
 library takes Prismata on, and `catalogue.md` lists every component with its
 surface, states, semantics and motion.
 
-The rendered site, the interactive playground and the verification evidence are
-in [prismata-preview](https://github.com/boomerbowser/prismata-preview). The
+The rendered site and the verification evidence are in
+[prismata-preview](https://github.com/boomerbowser/prismata-preview). The
 approved material studies there are the visual standard. A rendering that departs
 from them without an approved reason is a defect, and passing token and contrast
 checks does not establish that a rendering is correct.

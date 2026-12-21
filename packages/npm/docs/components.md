@@ -516,7 +516,7 @@ The editor: a field shell holding the toolbar and the document. The checklist's 
 
 ## See it working
 
-The [Playground](../playground.html#components) renders these controls live, and the side
-menu on this page is the reference implementation of the selection pattern. Change the
-palette in the Playground to confirm that focus follows the primary and that status
-colours do not move.
+The reference site's component pages draw these controls from the component model, and
+the side menu on this page is the reference implementation of the selection pattern.
+Change the palette from the site's header to confirm that focus follows the primary and
+that status colours do not move.
