@@ -69,6 +69,9 @@ function fit(durationMs, zeta) {
   return best;
 }
 
+module.exports = { fit, DAMPING, DEFAULT_DAMPING };
+
+if (require.main === module) {
 const data = JSON.parse(fs.readFileSync(FILE, 'utf8'));
 const rows = [];
 let worst = 0;
@@ -129,3 +132,4 @@ console.log(JSON.stringify({
       return [sig, first ? `${first.overshoot}%` : 'unused'];
     })),
 }, null, 2));
+}

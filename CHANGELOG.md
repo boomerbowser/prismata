@@ -16,6 +16,11 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
   CSS `keyframes`: each keyframe by property and offset, with lengths in pt, angles in degrees
   and clips as shapes. A deformation that keeps its area is one `stretch`, so it keeps its area
   at every instant of an interrupted motion (N-5).
+- **`@prismata/core/presets`** (`tokens/presets.json`): the `overlay`, `overlay-out` and
+  `dismiss` presets the dialog and its scrim name, as data. Each has its duration, easing, a
+  fitted spring with its SwiftUI and Compose forms, and its keyframes in CSS and as numbers for
+  every flow direction, soft or clipped flow and anchored or falling dismissal. It is written by
+  running `presets.js`, so the code and the data cannot disagree (N-6).
 
 ## [5.0.2] - 2026-12-21
 

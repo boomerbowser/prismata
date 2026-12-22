@@ -61,6 +61,14 @@ function clip(css) {
     if (at) { const [x, y] = args(at).map(length); out.at = { x, y }; }
     return out;
   }
+  m = /^ellipse\(([^)]*)\)$/.exec(css.trim());
+  if (m) {
+    const [r, at] = m[1].split(/\s+at\s+/);
+    const [rx, ry = rx] = args(r).map(length);
+    const out = { shape: 'ellipse', rx, ry };
+    if (at) { const [x, y] = args(at).map(length); out.at = { x, y }; }
+    return out;
+  }
   throw new Error(`motion-numbers: no reading for the clip "${css}"`);
 }
 
@@ -102,7 +110,9 @@ function cssOf(frame) {
     }).join(' ');
     else if (prop === 'clip') out.clipPath = v.shape === 'inset'
       ? `inset(${[v.top, v.right, v.bottom, v.left].map(px).join(' ')}${v.round ? ` round ${px(v.round)}` : ''})`
-      : `circle(${px(v.radius)}${v.at ? ` at ${px(v.at.x)} ${px(v.at.y)}` : ''})`;
+      : v.shape === 'ellipse'
+        ? `ellipse(${px(v.rx)} ${px(v.ry)}${v.at ? ` at ${px(v.at.x)} ${px(v.at.y)}` : ''})`
+        : `circle(${px(v.radius)}${v.at ? ` at ${px(v.at.x)} ${px(v.at.y)}` : ''})`;
     else if (prop === 'backgroundPosition') out.backgroundPosition = `${px(v.x)} ${px(v.y)}`;
     else out[prop] = px(v);
   }

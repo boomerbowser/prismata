@@ -144,6 +144,12 @@ if (manifest.exports?.['./geometry'] !== './tokens/geometry.json') {
 }
 if (!present.has('tokens/geometry.json')) failures.push('tokens/geometry.json is not in the tarball');
 
+/* The presets the model names that motion-recipes.json does not hold (N-6). */
+if (manifest.exports?.['./presets'] !== './tokens/presets.json') {
+  failures.push('exports["./presets"] must be ./tokens/presets.json, the overlay and dismissal presets');
+}
+if (!present.has('tokens/presets.json')) failures.push('tokens/presets.json is not in the tarball');
+
 /* A shipped file can still fail to export, and the difference is invisible
    from inside the repository. `"./shaders/": "./assets/shaders/"` shipped
    every shader, satisfied the loop above, and still answered
