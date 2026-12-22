@@ -49,3 +49,22 @@ test('a changed source document, and a picture dropped with its manifest row, ea
   assert.ok(fails.some((f) => f.startsWith('03 Motion: changed since the pictures were exported')), fails.join('\n'));
   assert.ok(fails.includes(`${dropped}: in the reference set, not in the manifest`), fails.join('\n'));
 });
+
+// Every board at 0.5x (Meridian, 21 December 2026): the committed boards match their manifest,
+// and a damaged or unlisted board fails, by name.
+test('every committed board matches its manifest, and a damaged or unlisted board fails', async () => {
+  const { verifyBoards } = await import('../baseline/tools/verify-hashes.mjs');
+  const { BOARDS, BOARDS_MANIFEST } = await import('../baseline/tools/reference-set.mjs');
+  const ok = verifyBoards();
+  assert.deepEqual(ok.fails, []);
+  assert.ok(ok.checked > 200, `only ${ok.checked} boards`);
+  const dir = fs.mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'boards-plant-'));
+  fs.cpSync(BOARDS, dir, { recursive: true });
+  const [damaged] = Object.keys(JSON.parse(fs.readFileSync(BOARDS_MANIFEST, 'utf8')).pictures);
+  const bytes = fs.readFileSync(path.join(dir, damaged)); bytes[bytes.length >> 1] ^= 0xff; fs.writeFileSync(path.join(dir, damaged), bytes);
+  const sub = damaged.split('/')[0];
+  fs.writeFileSync(path.join(dir, sub, 'unlisted.png'), 'x');
+  const { fails } = verifyBoards(dir, BOARDS_MANIFEST);
+  assert.ok(fails.includes(`${damaged}: its SHA-256 differs from the manifest`), fails.join('\n'));
+  assert.ok(fails.includes(`${sub}/unlisted.png: not in the boards manifest`), fails.join('\n'));
+});

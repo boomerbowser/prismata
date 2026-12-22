@@ -1,6 +1,7 @@
 {
   "$description": "Every token of 4.0 that differs from the frozen core 3.2.2, with the ruling behind it. tools/build-tokens.cjs refuses a change that is not here, and an entry that covers none. A path may end in *.",
   "changes": [
+    { "path": "basis", "ruling": "R-58", "why": "The tokens are drawn from the Sketch baseline Meridian approved on 8 December 2026, not the Prismata 3 design they once named." },
     { "path": "material.acrylicBlur", "ruling": "c52z8", "why": "Meridian, 21 Dec 2026 (c52z8): Prismata names no outside platform material, so the vendor-named keys are renamed and the inspiration field is gone." },
     { "path": "material.acrylicSaturation", "ruling": "c52z8", "why": "Meridian, 21 Dec 2026 (c52z8): Prismata names no outside platform material, so the vendor-named keys are renamed and the inspiration field is gone." },
     { "path": "material.frostBlur", "ruling": "c52z8", "why": "Meridian, 21 Dec 2026 (c52z8): Prismata names no outside platform material, so the vendor-named keys are renamed and the inspiration field is gone." },

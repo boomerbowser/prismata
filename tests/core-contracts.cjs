@@ -1267,8 +1267,8 @@ check('the switch and the choice box read their published tokens', () => {
 
 /* The rulings of 29 September 2026 (proposals/2026-09-29-rulings.md), each
    checked at the point a later edit could undo it without notice. How they look
-   is checked in a browser by proposals/2026-09-29-rulings/examples/verify.mjs;
-   these hold the text of the decision. */
+   was checked in a browser by an example page, removed with the Prismata 3
+   pictures on 21 December 2026; these hold the text of the decision. */
 check('the rulings of 29 September 2026 hold in the stylesheet', () => {
   const fs = require('node:fs');
   const path = require('node:path');

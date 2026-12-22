@@ -2,9 +2,8 @@
 
 **Proposal, with the first release of it implemented. 28 September 2026.**
 Companion: `crystal-react/docs/proposals/2026-09-28-adopting-crystal-2.2-recipes.md`,
-the same change from the consumer's side. Visual evidence: `2026-09-28-component-recipes/`
-beside this file, which holds a specimen sheet that loads the real library, and
-captures of it with a README saying what was compared.
+the same change from the consumer's side. 
+The pictures and example pages that went with this proposal were Prismata 3 material and were removed on 21 December 2026 (Meridian, c59jq); they remain in git history at `52818ff`. Prismata's reference pictures are `baseline/record/reference/`, exported from the Sketch baseline.
 
 Meridian's brief, 28 September: Crystal React is most of the way through its
 catalogue, but "there aren't nearly enough component recipes to keep Crystal
@@ -274,7 +273,7 @@ installed stylesheet does not define.
   exported tokens read by the stylesheet. That makes 49 checks. `npm test` is
   green end to end: 1788 contrast checks, 57 recipes, 24 documentation-drift
   checks, the package guard.
-- The specimen sheet and its captures, `2026-09-28-component-recipes/`.
+- The specimen sheet and its captures (removed 21 December 2026).
 
 ### 3.2 In `crystal-react`, against the installed 2.1.0 (phase A of the companion)
 

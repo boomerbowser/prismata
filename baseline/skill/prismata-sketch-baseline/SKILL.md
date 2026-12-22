@@ -6,27 +6,25 @@ description: Use when building, extending, refining, checking or exporting Prism
 # Prismata's Sketch baseline
 
 Meridian ruled (3 December 2026, approach A) that **Prismata's baseline is designed in
-Sketch and every library — the web included — matches it**. The baseline is built by
-script from the record, refined with Meridian's review, and becomes the authority on the
-day Meridian approves it. Until then, the 17 September browser screenshots stay the
-authority (B-3). The proposal is
-`proposals/2026-12-03-baseline-outside-the-web.md` in core's repository.
+Sketch and every library — the web included — matches it**. Meridian approved the
+baseline on 8 December 2026 (R-58), and it has been the authority since. The 17 September
+browser screenshots and every Prismata 3 picture are history: never use one as a
+reference. The proposal is `proposals/2026-12-03-baseline-outside-the-web.md` in core's
+repository.
 
 ## What a value is checked against
 
 | You want to know | Compare with | Never with |
 |---|---|---|
 | Is a colour, blur, saturation, size, leading or tracking right? | `record/seed.json`, using `node tools/check.mjs` | A Chromium screenshot of the CSS |
-| Is a composition right (layout, layering, what sits on what)? | The approved studies (`sites/design-system/website/reference/approved-crystal/`), and the preview's own study CSS for exact measurements | Your memory of the web page |
+| Is a composition right (layout, layering, what sits on what)? | Every board at 0.5× in `record/boards/<document>/` (hashed in `record/boards-hashes.json`), the 2× conformance pictures in `record/reference/` (hashed in `record/reference-hashes.json`), and the ten committed documents in `Prismata Baseline/` | A Prismata 3 screenshot, or your memory of the web page |
 | Does it look right? | Meridian's review, recorded in `baseline/REVIEW.md` | Your own approval |
 
-The approved captures are Chromium screenshots, approved by Meridian on 17 September for
-**composition**: what sits on what, proportions, wrapping. Never take a colour, blur or
-size from them. **The approved captures are at 1.25×** (measured: a CSS 205pt scene is 256px, a 112pt
-sample is 140px). Divide capture pixels by 1.25 before using any capture measurement,
-and export with `--scales=1.25` to compare side by side. A capture-pixel width mixed with
-CSS-point contents makes every card too wide. The captures show September's copy and
-palette; the record follows today's markup and palettes, so those differences are expected.
+Reference pictures come only from the baseline, and both sets are committed. `record/boards/`
+holds every board of the ten documents at 0.5× (`tools/export-boards.mjs`); `record/reference/`
+holds the conformance set (overlays, the material scenes, the docs hero chip and the motion
+still frames) at 2× (`tools/export-reference.mjs`). Both export from a copy of each document,
+never by rebuilding it (R-64), and `tools/verify-hashes.mjs` holds them to their manifests.
 
 **Chromium's render of `prismata.css` is the web *implementation*.** It is one library
 that must match this baseline. Using it as the target re-creates the inverted

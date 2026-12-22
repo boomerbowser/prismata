@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Render tasks.json and rulings.json into tasks.md and examples/tasks.html.
+/* Render tasks.json and rulings.json into tasks.md.
  *
  * tasks.json holds the tasks and the decisions; rulings.json holds every
  * ruling made on them. The statuses rendered are the effective ones
@@ -29,7 +29,7 @@ export function render() {
   const md = [];
   md.push('# Tasks: media, text and recipe parity', '');
   md.push(`Rendered from \`tasks.json\` and \`rulings.json\` by \`render-tasks.mjs\`. Edit the JSON, or record a ruling on the board, not this file.`);
-  md.push('The proposal is [`../2026-10-02-media-text-and-recipe-parity.md`](../2026-10-02-media-text-and-recipe-parity.md); the board is [`examples/tasks.html`](examples/tasks.html); the rulings are recorded in [`../2026-10-02-rulings.md`](../2026-10-02-rulings.md).', '');
+  md.push('The proposal is [`../2026-10-02-media-text-and-recipe-parity.md`](../2026-10-02-media-text-and-recipe-parity.md); the rulings are recorded in [`../2026-10-02-rulings.md`](../2026-10-02-rulings.md).', '');
   md.push(`${tasks.length} tasks: ${Object.entries(STATUS_WORD).map(([key, word]) => `${byStatus[key] ?? 0} ${word.toLowerCase()}`).join(', ')}.`, '');
   md.push('IDs: `C-` is Crystal core (R release, S surfaces and recipes, M motion, I icons, D docs, T text), `R-` is Crystal React (M media, T text, A audit, motion and materials, Q documentation). Crystal React\'s implementation plan carries the `R-` tasks as Slice R.', '');
   md.push('| Status | Meaning |', '|---|---|');
@@ -39,7 +39,7 @@ export function render() {
   md.push('');
 
   md.push('## Decisions', '');
-  md.push('Each is Meridian\'s to make. Record a ruling on the board, served by `examples/serve.cjs`, or with `node apply-rulings.mjs ruling.json`; either writes the ruling to `rulings.json`, `../2026-10-02-rulings.md` and `../open-issues.md`, and re-renders this list.', '');
+  md.push('Each is Meridian\'s to make. Record a ruling with `node apply-rulings.mjs ruling.json`, which writes the ruling to `rulings.json`, `../2026-10-02-rulings.md` and `../open-issues.md`, and re-renders this list.', '');
   md.push('| Decision | Task | State | Ruling |', '|---|---|---|---|');
   for (const decision of decisions) {
     const ruled = decision.state === 'ruled' ? `(${decision.ruling.option}) ${optionText(decision, decision.ruling.option).label}, by ${decision.ruling.ruledBy} on ${decision.ruling.date}` : '–';
@@ -81,7 +81,7 @@ export function render() {
     })),
   };
   const json = JSON.stringify(page).replace(/</g, '\\u003c');
-  writeFileSync(join(HERE, 'examples/tasks.html'), html(tasks.length, json));
+  void html; void json; // The HTML board was removed with the Prismata 3 pictures (21 December 2026).
   return { tasks: tasks.length, decisions: decisions.length };
 }
 
@@ -319,5 +319,5 @@ function html(total, json) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const result = render();
-  console.log(`tasks.md and examples/tasks.html written: ${result.tasks} tasks, ${result.decisions} decisions.`);
+  console.log(`tasks.md written: ${result.tasks} tasks, ${result.decisions} decisions.`);
 }
