@@ -6,6 +6,14 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+### Fixed
+
+- The travelling selection pill (`.pr-indicator.pill`) in a dock, tab strip, segmented control
+  or bottom navigation is drawn dipped under the selected tint, as the baseline draws the
+  selected segment and as core already drew it without a pill. In 4.0.0 the pill kept 3.x's
+  solid primary while its label had moved to `on-primary-soft`, which left the selected
+  label at 1.1 to 2.9:1 across the eight palettes in both modes. It is now at least 7.8:1.
+
 ### Removed
 
 - Every reference to the outside platform materials Prismata's materials were once

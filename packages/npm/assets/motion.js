@@ -119,9 +119,8 @@
      The two labels' ink crosses on the pill's clock: the arriving label goes
      from the strip's ink to the selected ink as the pill comes under it, and
      the departing label the other way. Holding either ink until the pill lands
-     leaves one label in the colour of whatever is about to be behind it: in a
-     dark palette the primary is light, and the strip's light ink on it all but
-     disappears. Weight is not animated; it changes with the semantics. */
+     leaves one label in ink chosen for whatever is no longer behind it: the
+     selected ink is on-primary-soft, read against the tint and not the strip. Weight is not animated; it changes with the semantics. */
   const chosen=new WeakMap(),inks=new WeakMap();
   function travel(pill,target,options={}){
     if(!(pill instanceof Element)||!(target instanceof Element))throw new TypeError('PrismataMotion.travel requires the pill and the selected segment');

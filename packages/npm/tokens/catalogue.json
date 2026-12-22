@@ -213,7 +213,7 @@
         "Haze"
       ],
       "class": ".pr-indicator",
-      "use": "A 20px informational circle painting Haze on an isolated layer, or, as `.pr-indicator.pill`, the primary fill that travels behind the selected segment of a strip (D-37): tabs, a segmented control, the dock, bottom navigation or a toggle button group. The circle is Haze rather than Resin, because it sits on a surface that is often already translucent. Neither is ever the only mark of a selection: the selected segment keeps its label weight, and the circle never marks one at all."
+      "use": "A 20px informational circle painting Haze on an isolated layer, or, as `.pr-indicator.pill`, the dipped, tinted fill that travels behind the selected segment of a strip (D-37): tabs, a segmented control, the dock, bottom navigation or a toggle button group. The circle is Haze rather than Resin, because it sits on a surface that is often already translucent. Neither is ever the only mark of a selection: the selected segment keeps its label weight, and the circle never marks one at all."
     },
     {
       "id": "status",
@@ -2023,7 +2023,7 @@
             "selected",
             "disabled"
           ],
-          "material": "One Resin plane; the primary pill behind the selected segment",
+          "material": "One Resin plane; the selected segment dipped under the selected tint",
           "surface": [
             "resin",
             "control"

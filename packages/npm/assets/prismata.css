@@ -1445,7 +1445,7 @@ span.pr-field-shell::after {
 /* A toggle set's moving pill (D-37) is that same patch: 4px inside the
  * segment (a transparent 4px border, so its inner layers start there), the
  * dip under the tint, and the selected label in on-primary-soft. The dock's
- * pill keeps its own colour. */
+ * pill is the same paint across the whole segment. */
 .pr-group > .pr-indicator.pill {
     border:4px solid transparent;
     background:transparent;
@@ -2951,7 +2951,7 @@ input[type=checkbox][role=switch] {
  * Until the pill is placed (`data-placed`) it is not drawn and each segment
  * paints its own selection, so a strip with no script, or before its first
  * measurement, looks as it always has. Once placed, the selected segment gives
- * its fill and its contact shadow to the pill and keeps its ink and its weight:
+ * its tint and its dip to the pill and keeps its ink and its weight:
  * selection is still label weight, so the pill is never the only sign of it.
  *
  * z-index -1 inside the plane's stacking context puts the pill above the
@@ -2971,8 +2971,10 @@ input[type=checkbox][role=switch] {
     /* The segment's own corners, so the pill is a pill in the dock and keeps
        a group's square interior corners. */
     border-radius: var(--pr-pill-radius, 999px);
-    background: var(--pr-primary);
-    box-shadow: 0 3px 7px var(--pr-shadow-contact);
+    /* The selected segment's own paint, which it hands to the pill: the dip under
+       the selected tint (05 Navigation). The segment keeps its ink, chosen for it. */
+    background: linear-gradient(var(--pr-selected-tint), var(--pr-selected-tint));
+    box-shadow: var(--pr-shadow-dipped);
     list-style: none;
     margin: 0;
     padding: 0;
