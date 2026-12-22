@@ -8,6 +8,10 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow"
+   },
    "parts": [
     {
      "name": "Link",
@@ -33,6 +37,10 @@
    "role": "navigation",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow"
    },
    "parts": [
     {
@@ -68,6 +76,10 @@
    "role": "navigation",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fixed",
+    "below": "reflow"
    },
    "parts": [
     {
@@ -191,6 +203,10 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "collapse"
+   },
    "parts": [
     {
      "name": "Plane",
@@ -311,6 +327,10 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "collapse"
+   },
    "parts": [
     {
      "name": "Crumb 1",
@@ -379,6 +399,10 @@
    "role": "navigation",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "scroll"
    },
    "parts": [
     {
@@ -518,6 +542,10 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "collapse"
+   },
    "parts": [
     {
      "name": "Previous",
@@ -651,6 +679,10 @@
    "role": "navigation",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "collapse"
    },
    "parts": [
     {
@@ -811,6 +843,9 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "fixed"
+   },
    "parts": [
     {
      "name": "Button",
@@ -828,6 +863,12 @@
    "role": "overlay",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "grow",
+    "min": "column",
+    "max": "dialog"
    },
    "uses": [
     "scrim"
@@ -969,6 +1010,11 @@
    "role": "navigation",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "column"
    },
    "parts": [
     {
@@ -1171,6 +1217,10 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow"
+   },
    "parts": [
     {
      "name": "Page",
@@ -1200,6 +1250,10 @@
    "role": "navigation",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "collapse"
    },
    "parts": [
     {
@@ -1356,6 +1410,10 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "collapse"
+   },
    "parts": [
     {
      "name": "Item 1",
@@ -1488,6 +1546,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Frame",
@@ -1582,6 +1645,10 @@
    "role": "navigation",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "collapse"
    },
    "parts": [
     {
@@ -1679,6 +1746,11 @@
    "role": "navigation",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow",
+    "max": "popover"
    },
    "parts": [
     {

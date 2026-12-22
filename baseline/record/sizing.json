@@ -1,0 +1,115 @@
+{
+ "$about": "Prismata's sizing contract (Meridian, 22 December 2026: approved as drawn; baseline/proposals/sizing). How a component takes width (kinds), what it does with less than its minimum (below), and every minimum and maximum, each with the sum that makes it. Each component's own sizing is in record/components. Written by tools/build-sizing.mjs; do not edit.",
+ "screen": {
+  "smallest": 320,
+  "sideways": "never"
+ },
+ "kinds": {
+  "hug": "As wide as its content. Its label wraps onto more lines rather than being cut off; it never truncates.",
+  "fill": "As wide as the space it is given, from its minimum up to its maximum, if it has one.",
+  "fixed": "Drawn at one size, which never changes with the space around it (its target stays at least 44pt).",
+  "ratio": "Fills the width it is given and keeps its proportions, down to its minimum.",
+  "container": "Lays out its children; its width comes from its parent, and its rule is how the children reflow.",
+  "none": "Draws no box of its own."
+ },
+ "below": {
+  "stack": "Parts that sat side by side go one above the other: the label above the field, the actions under the text.",
+  "wrap": "Its items flow onto further rows.",
+  "collapse": "The items that do not fit fold into a More menu, the current one kept in view.",
+  "scroll": "Its content scrolls sideways inside it, with the scroll container's four duties.",
+  "reflow": "Its columns become rows, each column at least its own minimum.",
+  "select": "Its options become a select with the same choices.",
+  "simplify": "Fewer ticks and labels, the legend below; marks never go below their minimum size.",
+  "truncate": "One line with an ellipsis, only where the full text stays reachable (a tooltip and the accessible name).",
+  "grow": "It grows taller instead, never narrower than its minimum."
+ },
+ "min": {
+  "column": {
+   "value": {
+    "comfortable": 272,
+    "compact": 296
+   },
+   "from": "the 320pt screen less its text edge on each side"
+  },
+  "field": {
+   "value": {
+    "comfortable": 200,
+    "compact": 152
+   },
+   "from": "field rim + text edge + 8 characters at 12pt + gap + 18pt glyph + edge, to the next 8"
+  },
+  "slider": {
+   "value": 130,
+   "from": "the thumb, and four thumbs of travel"
+  },
+  "rangeSlider": {
+   "value": 156,
+   "from": "two thumbs, and four thumbs of travel"
+  },
+  "progress": {
+   "value": 96,
+   "from": "twelve times the bar's height"
+  },
+  "segment": {
+   "value": 68,
+   "from": "the segment the baseline draws (Day, Week, Month)"
+  },
+  "card": {
+   "value": {
+    "comfortable": 240,
+    "compact": 216
+   },
+   "from": "four control heights of content and the text edge each side"
+  },
+  "calendar": {
+   "value": {
+    "comfortable": 272,
+    "compact": 296
+   },
+   "from": "seven days across the column: a day may go under the 44pt target, to a seventh of it (Meridian, 22 December 2026, option B)"
+  },
+  "pin": {
+   "value": 268,
+   "from": "six 38pt cells, each with its 44pt target reaching into the 8pt gaps beside it"
+  }
+ },
+ "max": {
+  "reading": {
+   "value": 680,
+   "from": "75 characters of 16pt reading type (principles: 45 to 75 a line)"
+  },
+  "dialog": {
+   "value": 480,
+   "from": "core's component.overlay.maxWidth (prismata.json)"
+  },
+  "popover": {
+   "value": 320,
+   "from": "one column of a 320pt screen"
+  },
+  "tooltip": {
+   "value": 352,
+   "from": "core's component.overlay.tooltipMaxWidth (prismata.json)"
+  },
+  "toast": {
+   "value": 420,
+   "from": "a two-line message and one action"
+  },
+  "bubble": {
+   "value": 0.8,
+   "from": "a fraction of the thread's width, so the two sides read"
+  }
+ },
+ "exceptions": {
+  "calendar-day": "A calendar's day may be narrower than the 44pt target, down to a seventh of the column, so a month fits the smallest screen inside its text edge (Meridian, 22 December 2026)."
+ },
+ "height": "Every component grows taller with its content and with the person's text size, and is never clipped. Height has no maximum except a scroll container's.",
+ "text": "Labels, titles and messages wrap. Only the truncate rule cuts text, and only where the full text stays reachable.",
+ "counts": {
+  "hug": 37,
+  "fill": 171,
+  "fixed": 23,
+  "ratio": 26,
+  "container": 10,
+  "none": 17
+ }
+}

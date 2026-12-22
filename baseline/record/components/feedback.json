@@ -8,6 +8,11 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Panel",
@@ -145,6 +150,12 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "column",
+    "max": "toast"
+   },
    "parts": [
     {
      "name": "Behind",
@@ -231,6 +242,11 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Panel",
@@ -312,6 +328,10 @@
    "role": "status",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "min": "progress"
    },
    "parts": [
     {
@@ -401,6 +421,9 @@
    "role": "status",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fixed"
    },
    "uses": [
     "loader"
@@ -506,6 +529,9 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "fixed"
+   },
    "parts": [
     {
      "name": "Track",
@@ -538,6 +564,9 @@
    "role": "status",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fill"
    },
    "parts": [
     {
@@ -574,6 +603,9 @@
    "role": "status",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fill"
    },
    "uses": [
     "loader",
@@ -635,6 +667,11 @@
    "role": "status",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "column"
    },
    "parts": [
     {
@@ -737,6 +774,11 @@
    "role": "status",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "column"
    },
    "parts": [
     {
@@ -877,6 +919,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow",
+    "max": "popover"
+   },
    "uses": [
     "overlay-arrow"
    ],
@@ -986,6 +1033,11 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow",
+    "max": "popover"
+   },
    "uses": [
     "scrim"
    ],
@@ -1083,6 +1135,9 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "fixed"
+   },
    "uses": [
     "loader"
    ],
@@ -1162,6 +1217,10 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "min": "progress"
+   },
    "parts": [
     {
      "name": "Meter",
@@ -1215,6 +1274,11 @@
    "role": "status",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "column"
    },
    "parts": [
     {

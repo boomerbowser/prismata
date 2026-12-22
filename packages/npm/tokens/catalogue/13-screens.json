@@ -33,7 +33,12 @@
         "antd:Layout",
         "mui:Container"
       ],
-      "summary": "A full view with its own header, content region and chrome."
+      "summary": "A full view with its own header, content region and chrome.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "page-header",
@@ -61,7 +66,12 @@
         "antd:PageHeader",
         "mantine:Group"
       ],
-      "summary": "Title, description, breadcrumbs and page actions."
+      "summary": "Title, description, breadcrumbs and page actions.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "view-stack",
@@ -96,7 +106,11 @@
       "parity": [
         "react-aria:RouterProvider"
       ],
-      "summary": "Pushed views with a back affordance."
+      "summary": "Pushed views with a back affordance.",
+      "sizing": {
+        "kind": "fill",
+        "min": "column"
+      }
     },
     {
       "id": "master-detail",
@@ -130,7 +144,12 @@
       "parity": [
         "antd:Layout"
       ],
-      "summary": "A list beside the detail of its selection."
+      "summary": "A list beside the detail of its selection.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "split-view",
@@ -166,7 +185,12 @@
         "antd:Splitter",
         "hig:Split views"
       ],
-      "summary": "Two resizable regions."
+      "summary": "Two resizable regions.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "command-bar",
@@ -195,7 +219,11 @@
       "parity": [
         "mui:Toolbar"
       ],
-      "summary": "A context-sensitive row of actions for the current view."
+      "summary": "A context-sensitive row of actions for the current view.",
+      "sizing": {
+        "kind": "fill",
+        "below": "collapse"
+      }
     },
     {
       "id": "status-bar",
@@ -224,7 +252,11 @@
       "parity": [
         "antd:Layout.Footer"
       ],
-      "summary": "Persistent status at the edge of a view."
+      "summary": "Persistent status at the edge of a view.",
+      "sizing": {
+        "kind": "fill",
+        "below": "collapse"
+      }
     },
     {
       "id": "workspace",
@@ -252,7 +284,12 @@
       "parity": [
         "antd:Layout"
       ],
-      "summary": "A persistent multi-pane working area."
+      "summary": "A persistent multi-pane working area.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "focus-mode",
@@ -286,7 +323,12 @@
       "parity": [
         "mantine:AppShell"
       ],
-      "summary": "Hides chrome to leave one task visible."
+      "summary": "Hides chrome to leave one task visible.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "empty-screen",
@@ -317,7 +359,12 @@
         "antd:Empty",
         "mantine:Center"
       ],
-      "summary": "A whole view with nothing in it yet."
+      "summary": "A whole view with nothing in it yet.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "error-screen",
@@ -347,7 +394,12 @@
       "parity": [
         "antd:Result"
       ],
-      "summary": "A view that failed, with a way forward."
+      "summary": "A view that failed, with a way forward.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "loading-screen",
@@ -379,7 +431,12 @@
         "antd:Skeleton",
         "mantine:Skeleton"
       ],
-      "summary": "A whole view still arriving."
+      "summary": "A whole view still arriving.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "offline-screen",
@@ -410,7 +467,12 @@
       "parity": [
         "antd:Result"
       ],
-      "summary": "Connectivity lost, with what still works."
+      "summary": "Connectivity lost, with what still works.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "not-found-screen",
@@ -440,7 +502,12 @@
       "parity": [
         "antd:Result"
       ],
-      "summary": "The requested thing does not exist."
+      "summary": "The requested thing does not exist.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "permission-screen",
@@ -471,7 +538,12 @@
       "parity": [
         "antd:Result"
       ],
-      "summary": "Access is denied or must be granted."
+      "summary": "Access is denied or must be granted.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     }
   ]
 }

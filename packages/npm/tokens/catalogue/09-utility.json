@@ -30,7 +30,10 @@
         "mui:visuallyHidden",
         "antd:—"
       ],
-      "summary": "Content available to assistive technology and hidden from sight."
+      "summary": "Content available to assistive technology and hidden from sight.",
+      "sizing": {
+        "kind": "none"
+      }
     },
     {
       "id": "skip-link",
@@ -58,7 +61,11 @@
       "parity": [
         "—"
       ],
-      "summary": "A visually hidden link that appears on focus and jumps to the main region."
+      "summary": "A visually hidden link that appears on focus and jumps to the main region.",
+      "sizing": {
+        "kind": "hug",
+        "below": "grow"
+      }
     },
     {
       "id": "focus-trap",
@@ -87,7 +94,10 @@
         "mui:FocusTrap",
         "antd:—"
       ],
-      "summary": "A region that contains keyboard focus while active."
+      "summary": "A region that contains keyboard focus while active.",
+      "sizing": {
+        "kind": "none"
+      }
     },
     {
       "id": "transition",
@@ -118,7 +128,10 @@
         "mui:Fade/Grow/Slide",
         "antd:—"
       ],
-      "summary": "Entry and exit choreography bound to Prismata's timings and easings."
+      "summary": "Entry and exit choreography bound to Prismata's timings and easings.",
+      "sizing": {
+        "kind": "none"
+      }
     },
     {
       "id": "direction-provider",
@@ -148,7 +161,10 @@
         "mui:—",
         "antd:ConfigProvider"
       ],
-      "summary": "The scope declaring text direction for its subtree."
+      "summary": "The scope declaring text direction for its subtree.",
+      "sizing": {
+        "kind": "none"
+      }
     },
     {
       "id": "theme-provider",
@@ -178,7 +194,10 @@
         "mui:ThemeProvider",
         "antd:ConfigProvider"
       ],
-      "summary": "The scope supplying resolved Prismata tokens to its subtree."
+      "summary": "The scope supplying resolved Prismata tokens to its subtree.",
+      "sizing": {
+        "kind": "none"
+      }
     },
     {
       "id": "reduced-effects",
@@ -208,7 +227,10 @@
         "—"
       ],
       "note": "A compliant fallback never excuses an inaccessible default. Both presentations must pass.",
-      "summary": "The scope that replaces translucency and diffusion with solid equivalents."
+      "summary": "The scope that replaces translucency and diffusion with solid equivalents.",
+      "sizing": {
+        "kind": "none"
+      }
     },
     {
       "id": "resizable",
@@ -246,7 +268,11 @@
         "antd:Splitter"
       ],
       "note": "Layout settles after a measured size change; focus and hover states never animate.",
-      "summary": "A region whose size the person controls, with a visible grab handle."
+      "summary": "A region whose size the person controls, with a visible grab handle.",
+      "sizing": {
+        "kind": "container",
+        "below": "stack"
+      }
     },
     {
       "id": "watermark",
@@ -273,7 +299,10 @@
       "parity": [
         "antd:Watermark"
       ],
-      "summary": "A repeating mark layered over content."
+      "summary": "A repeating mark layered over content.",
+      "sizing": {
+        "kind": "fill"
+      }
     },
     {
       "id": "qr-code",
@@ -301,7 +330,10 @@
       "parity": [
         "antd:QRCode"
       ],
-      "summary": "Renders a value as a scannable code."
+      "summary": "Renders a value as a scannable code.",
+      "sizing": {
+        "kind": "fixed"
+      }
     },
     {
       "id": "click-away",
@@ -327,7 +359,10 @@
       "parity": [
         "mui:ClickAwayListener"
       ],
-      "summary": "Calls back when a pointer or focus leaves a subtree."
+      "summary": "Calls back when a pointer or focus leaves a subtree.",
+      "sizing": {
+        "kind": "none"
+      }
     },
     {
       "id": "animate-on-scroll",
@@ -354,7 +389,10 @@
       "parity": [
         "primereact:animateonscroll"
       ],
-      "summary": "Plays an entry recipe when an element first enters the viewport."
+      "summary": "Plays an entry recipe when an element first enters the viewport.",
+      "sizing": {
+        "kind": "none"
+      }
     },
     {
       "id": "no-ssr",
@@ -381,7 +419,10 @@
       "parity": [
         "mui:NoSsr"
       ],
-      "summary": "Defers rendering a subtree until the client."
+      "summary": "Defers rendering a subtree until the client.",
+      "sizing": {
+        "kind": "none"
+      }
     },
     {
       "id": "global-styles",
@@ -408,7 +449,10 @@
         "mui:CssBaseline",
         "mantine:Global"
       ],
-      "summary": "Applies Prismata's reset and base typography to a document."
+      "summary": "Applies Prismata's reset and base typography to a document.",
+      "sizing": {
+        "kind": "none"
+      }
     },
     {
       "id": "terminal",
@@ -436,7 +480,12 @@
       ],
       "status": "not-applicable",
       "why": "A shell emulator is an application, not a design-system component.",
-      "summary": "A shell emulator."
+      "summary": "A shell emulator.",
+      "sizing": {
+        "kind": "fill",
+        "below": "scroll",
+        "min": "column"
+      }
     },
     {
       "id": "border-beam",
@@ -464,7 +513,10 @@
       ],
       "status": "not-applicable",
       "why": "Prismata specifies edge treatment as the Resin optical rim. A second, unrelated mechanism for a moving border would contradict the material spec, and the ambient tier that would have owned it is deferred.",
-      "summary": "A travelling highlight around a border."
+      "summary": "A travelling highlight around a border.",
+      "sizing": {
+        "kind": "none"
+      }
     },
     {
       "id": "pressable",
@@ -493,7 +545,11 @@
       "parity": [
         "react-aria:Pressable"
       ],
-      "summary": "Makes any element respond to press across pointer, keyboard and touch."
+      "summary": "Makes any element respond to press across pointer, keyboard and touch.",
+      "sizing": {
+        "kind": "hug",
+        "below": "grow"
+      }
     },
     {
       "id": "focusable",
@@ -521,7 +577,11 @@
       "parity": [
         "react-aria:Focusable"
       ],
-      "summary": "Makes any element focusable with Prismata's focus ring."
+      "summary": "Makes any element focusable with Prismata's focus ring.",
+      "sizing": {
+        "kind": "hug",
+        "below": "grow"
+      }
     },
     {
       "id": "drag-handle",
@@ -556,7 +616,10 @@
         "react-aria:useDragAndDrop",
         "mui-x-tree-view:TreeItemDragAndDropOverlay"
       ],
-      "summary": "Click-and-drag reordering and transfer, by pointer and by keyboard."
+      "summary": "Click-and-drag reordering and transfer, by pointer and by keyboard.",
+      "sizing": {
+        "kind": "fixed"
+      }
     },
     {
       "id": "drop-indicator",
@@ -584,7 +647,10 @@
       "parity": [
         "react-aria:DropIndicator"
       ],
-      "summary": "Shows where a dragged item will land."
+      "summary": "Shows where a dragged item will land.",
+      "sizing": {
+        "kind": "fill"
+      }
     },
     {
       "id": "virtualizer",
@@ -613,7 +679,10 @@
         "react-aria:Virtualizer",
         "primereact:virtualscroller"
       ],
-      "summary": "Renders only what is near the viewport, for lists, grids and tables."
+      "summary": "Renders only what is near the viewport, for lists, grids and tables.",
+      "sizing": {
+        "kind": "none"
+      }
     },
     {
       "id": "shared-element-transition",
@@ -640,7 +709,10 @@
       "parity": [
         "react-aria:SharedElementTransition"
       ],
-      "summary": "Carries one element between two views so it reads as the same object."
+      "summary": "Carries one element between two views so it reads as the same object.",
+      "sizing": {
+        "kind": "none"
+      }
     },
     {
       "id": "toolbar",
@@ -672,7 +744,11 @@
         "material3:Bottom app bar",
         "fluent:Toolbar"
       ],
-      "summary": "A grouped set of controls with one tab stop."
+      "summary": "A grouped set of controls with one tab stop.",
+      "sizing": {
+        "kind": "fill",
+        "below": "collapse"
+      }
     },
     {
       "id": "router-provider",
@@ -698,7 +774,10 @@
       "parity": [
         "react-aria:RouterProvider"
       ],
-      "summary": "Hands the library the host application's navigation function."
+      "summary": "Hands the library the host application's navigation function.",
+      "sizing": {
+        "kind": "none"
+      }
     },
     {
       "id": "ssr-provider",
@@ -724,7 +803,10 @@
       "parity": [
         "react-aria:SSRProvider"
       ],
-      "summary": "Keeps generated ids stable across server and client."
+      "summary": "Keeps generated ids stable across server and client.",
+      "sizing": {
+        "kind": "none"
+      }
     }
   ]
 }

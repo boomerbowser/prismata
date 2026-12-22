@@ -45,7 +45,7 @@ function build() {
   const availability = (id) => Object.fromEntries(registers.map((r) => [r.platform, ((r.components || {})[id] || {}).availability || 'prismata']));
 
   fs.mkdirSync(OUT, { recursive: true });
-  const index = { $description: 'Prismata’s component model (approved by Meridian, 16 December 2026): each component’s parts, layout and per-part state changes, in Prismata’s own terms and for every platform. Generated from the baseline record (baseline/record/components/) by tools/build-components.cjs; do not edit. One file per category; patterns.json holds the parts that several components share. A state’s family is drawn as tokens/states.json says; surfaces are the ids in tokens/surfaces.json; geometry names values in the record by path.', patterns: 'patterns.json', categories: [], pending: [] };
+  const index = { $description: 'Prismata’s component model (approved by Meridian, 16 December 2026): each component’s parts, layout and per-part state changes, in Prismata’s own terms and for every platform. Generated from the baseline record (baseline/record/components/) by tools/build-components.cjs; do not edit. One file per category; patterns.json holds the parts that several components share. A state’s family is drawn as tokens/states.json says; surfaces are the ids in tokens/surfaces.json; geometry names values in the record by path; sizing names its kind, its rule below its minimum, and its minimum and maximum in tokens/prismata.json sizing.', patterns: 'patterns.json', categories: [], pending: [] };
   const modelled = new Set(categories.map((c) => c.category));
   for (const cat of categories) {
     const out = {
@@ -54,7 +54,7 @@ function build() {
       components: cat.components.map((c) => {
         const k = catalogue[c.id] || {}, fam = families[c.id] || {};
         const states = Object.fromEntries(Object.keys(fam).map((s) => [s, Object.assign({ family: fam[s] }, ((c.states || {})[s] || {}))]));
-        const o = { id: c.id, name: k.name, category: cat.category, role: c.role, layout: c.layout, parts: c.parts, states, motion: k.motion };
+        const o = { id: c.id, name: k.name, category: cat.category, role: c.role, layout: c.layout, sizing: c.sizing, parts: c.parts, states, motion: k.motion };
         if (c.uses) o.uses = c.uses;
         o.availability = availability(c.id);
         return o;
@@ -81,6 +81,8 @@ function build() {
       // a surface the drawing uses and the catalogue does not name is added (the baseline outranks the older list)
       // (frost-haze is the Static frame: Frost holding raised Haze, so it names both)
       for (const s of surfaces(m)) if (!names(c, s)) { c.surface = (c.surface || []).filter((x) => x !== 'none').concat([s]); changed = true; }
+      // its sizing is the model's (the sizing contract, record/sizing.json)
+      if (m.sizing && JSON.stringify(c.sizing) !== JSON.stringify(m.sizing)) { c.sizing = m.sizing; changed = true; }
       if (c.anatomy === a) continue;
       // the first time: the authored sentence says what the component is for, which the
       // model does not; it is kept as the summary, and the anatomy becomes the model's

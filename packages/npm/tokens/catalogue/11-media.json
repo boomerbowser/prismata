@@ -45,7 +45,11 @@
         "primereact:galleria",
         "mui:CardMedia"
       ],
-      "summary": "A media stage at a set aspect ratio holding the video, a caption cue above the transport, and the transport inset from the stage: play, skip, the scrubber with its two time readouts, mute and volume, then a settings menu (playback speed, subtitles and captions, caption style, audio track, quality), picture in picture and full screen."
+      "summary": "A media stage at a set aspect ratio holding the video, a caption cue above the transport, and the transport inset from the stage: play, skip, the scrubber with its two time readouts, mute and volume, then a settings menu (playback speed, subtitles and captions, caption style, audio track, quality), picture in picture and full screen.",
+      "sizing": {
+        "kind": "ratio",
+        "min": "column"
+      }
     },
     {
       "id": "audio-player",
@@ -84,7 +88,12 @@
       "parity": [
         "mantine:Audio"
       ],
-      "summary": "A Haze card holding the title and any secondary line (artist, episode, chapter), with the transport inset from its edge: play, skip, the scrubber with its two time readouts, mute and volume, and a settings menu for playback speed."
+      "summary": "A Haze card holding the title and any secondary line (artist, episode, chapter), with the transport inset from its edge: play, skip, the scrubber with its two time readouts, mute and volume, and a settings menu for playback speed.",
+      "sizing": {
+        "kind": "fill",
+        "below": "wrap",
+        "min": "column"
+      }
     },
     {
       "id": "media-controls",
@@ -115,7 +124,12 @@
       "parity": [
         "mui:CardActions"
       ],
-      "summary": "The shared transport used by both players: play, skip, the scrubber between two time readouts, mute and volume, then the controls a player adds (settings, picture in picture, full screen)."
+      "summary": "The shared transport used by both players: play, skip, the scrubber between two time readouts, mute and volume, then the controls a player adds (settings, picture in picture, full screen).",
+      "sizing": {
+        "kind": "fill",
+        "below": "wrap",
+        "min": "column"
+      }
     },
     {
       "id": "gallery",
@@ -152,7 +166,11 @@
         "primereact:galleria",
         "mui:ImageList"
       ],
-      "summary": "A set of media with a full-screen viewer."
+      "summary": "A set of media with a full-screen viewer.",
+      "sizing": {
+        "kind": "container",
+        "below": "reflow"
+      }
     },
     {
       "id": "lightbox",
@@ -185,7 +203,13 @@
       "parity": [
         "primereact:image"
       ],
-      "summary": "A single media item enlarged over a scrim."
+      "summary": "A single media item enlarged over a scrim.",
+      "sizing": {
+        "kind": "fill",
+        "below": "grow",
+        "min": "column",
+        "max": "dialog"
+      }
     }
   ]
 }

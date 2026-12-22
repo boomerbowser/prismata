@@ -8,6 +8,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "max": "reading"
+   },
    "parts": [
     {
      "name": "Title",
@@ -21,6 +26,11 @@
    "role": "display",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "max": "reading"
    },
    "parts": [
     {
@@ -63,6 +73,11 @@
    "role": "display",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "max": "reading"
    },
    "parts": [
     {
@@ -113,6 +128,11 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "max": "reading"
+   },
    "parts": [
     {
      "name": "Mark fill",
@@ -143,6 +163,11 @@
    "role": "display",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "max": "reading"
    },
    "parts": [
     {
@@ -196,6 +221,11 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "max": "reading"
+   },
    "parts": [
     {
      "name": "Results",
@@ -237,6 +267,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "max": "reading"
+   },
    "parts": [
     {
      "name": "Figure",
@@ -250,6 +285,11 @@
    "role": "display",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "max": "reading"
    },
    "parts": [
     {
@@ -265,6 +305,11 @@
    "role": "display",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "max": "reading"
    },
    "parts": [
     {
@@ -293,6 +338,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "max": "reading"
+   },
    "parts": [
     {
      "name": "Lead",
@@ -307,6 +357,11 @@
    "role": "display",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "max": "reading"
    },
    "parts": [
     {
@@ -439,6 +494,11 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "scroll",
+    "min": "column"
+   },
    "uses": [
     "copy-button"
    ],
@@ -498,6 +558,10 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "truncate"
+   },
    "parts": [
     {
      "name": "Line",
@@ -528,6 +592,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "max": "reading"
+   },
    "parts": [
     {
      "name": "Quote",
@@ -546,6 +615,11 @@
    "role": "display",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "max": "reading"
    },
    "parts": [
     {
@@ -581,6 +655,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "max": "reading"
+   },
    "parts": [
     {
      "name": "Line",
@@ -595,6 +674,11 @@
    "role": "display",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "max": "reading"
    },
    "parts": [
     {

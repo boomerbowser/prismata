@@ -384,7 +384,11 @@
             "antd:Layout",
             "mui:Box+Drawer"
           ],
-          "summary": "Plastic foundation, optional Frost sidebar and header, a content region, and a floating Resin destination group."
+          "summary": "Plastic foundation, optional Frost sidebar and header, a content region, and a floating Resin destination group.",
+          "sizing": {
+            "kind": "container",
+            "below": "reflow"
+          }
         },
         {
           "id": "container",
@@ -412,7 +416,10 @@
             "mui:Container",
             "antd:Layout.Content"
           ],
-          "summary": "Max-width reading column with responsive gutters."
+          "summary": "Max-width reading column with responsive gutters.",
+          "sizing": {
+            "kind": "container"
+          }
         },
         {
           "id": "grid",
@@ -440,7 +447,11 @@
             "mui:Grid",
             "antd:Row+Col"
           ],
-          "summary": "Column grid with a consistent gutter and responsive column counts."
+          "summary": "Column grid with a consistent gutter and responsive column counts.",
+          "sizing": {
+            "kind": "container",
+            "below": "reflow"
+          }
         },
         {
           "id": "simple-grid",
@@ -468,7 +479,11 @@
             "mui:Grid",
             "antd:Row"
           ],
-          "summary": "Equal-width auto-flowing cells."
+          "summary": "Equal-width auto-flowing cells.",
+          "sizing": {
+            "kind": "container",
+            "below": "reflow"
+          }
         },
         {
           "id": "stack",
@@ -496,7 +511,10 @@
             "mui:Stack",
             "antd:Space"
           ],
-          "summary": "Vertical arrangement with one spacing value between children."
+          "summary": "Vertical arrangement with one spacing value between children.",
+          "sizing": {
+            "kind": "container"
+          }
         },
         {
           "id": "group",
@@ -525,7 +543,11 @@
             "mui:Stack",
             "antd:Space"
           ],
-          "summary": "Horizontal arrangement with wrapping and alignment control."
+          "summary": "Horizontal arrangement with wrapping and alignment control.",
+          "sizing": {
+            "kind": "container",
+            "below": "wrap"
+          }
         },
         {
           "id": "divider",
@@ -557,7 +579,10 @@
             "material3:Divider",
             "fluent:Divider"
           ],
-          "summary": "A hairline rule, optionally with a centred or leading label."
+          "summary": "A hairline rule, optionally with a centred or leading label.",
+          "sizing": {
+            "kind": "fill"
+          }
         },
         {
           "id": "aspect-ratio",
@@ -585,7 +610,11 @@
             "mui:Box",
             "antd:—"
           ],
-          "summary": "A box that reserves a fixed ratio before its content loads."
+          "summary": "A box that reserves a fixed ratio before its content loads.",
+          "sizing": {
+            "kind": "ratio",
+            "min": "column"
+          }
         },
         {
           "id": "scroll-area",
@@ -616,7 +645,11 @@
             "antd:—",
             "hig:Scroll views"
           ],
-          "summary": "A bounded scrolling region with a Prismata scrollbar and edge fades."
+          "summary": "A bounded scrolling region with a Prismata scrollbar and edge fades.",
+          "sizing": {
+            "kind": "fill",
+            "below": "scroll"
+          }
         },
         {
           "id": "center",
@@ -644,7 +677,10 @@
             "mui:Box",
             "antd:Flex"
           ],
-          "summary": "Centres a single child on both axes."
+          "summary": "Centres a single child on both axes.",
+          "sizing": {
+            "kind": "container"
+          }
         },
         {
           "id": "space",
@@ -672,7 +708,10 @@
             "mui:Box",
             "antd:Space"
           ],
-          "summary": "An explicit gap from the spacing scale."
+          "summary": "An explicit gap from the spacing scale.",
+          "sizing": {
+            "kind": "none"
+          }
         },
         {
           "id": "app-bar",
@@ -704,7 +743,11 @@
             "material3:Top app bar",
             "fluent:Toolbar"
           ],
-          "summary": "A Frost band across the top of a view, holding a title, navigation affordances and actions."
+          "summary": "A Frost band across the top of a view, holding a title, navigation affordances and actions.",
+          "sizing": {
+            "kind": "fill",
+            "below": "collapse"
+          }
         },
         {
           "id": "masonry",
@@ -732,7 +775,11 @@
             "antd:Masonry",
             "mui:Masonry"
           ],
-          "summary": "A column layout that packs items of unequal height without stretching them."
+          "summary": "A column layout that packs items of unequal height without stretching them.",
+          "sizing": {
+            "kind": "container",
+            "below": "reflow"
+          }
         },
         {
           "id": "overflow-list",
@@ -761,7 +808,11 @@
           "parity": [
             "mantine:OverflowList"
           ],
-          "summary": "A single row that measures itself and moves what does not fit into a menu."
+          "summary": "A single row that measures itself and moves what does not fit into a menu.",
+          "sizing": {
+            "kind": "fill",
+            "below": "collapse"
+          }
         }
       ]
     },
@@ -800,7 +851,11 @@
             "antd:Typography.Link",
             "fluent:Link"
           ],
-          "summary": "Inline text link with an offset underline."
+          "summary": "Inline text link with an offset underline.",
+          "sizing": {
+            "kind": "hug",
+            "below": "grow"
+          }
         },
         {
           "id": "nav-link",
@@ -835,7 +890,11 @@
             "mui:ListItemButton",
             "antd:Menu.Item"
           ],
-          "summary": "Pill-shaped destination with optional icon, label and current-location dot."
+          "summary": "Pill-shaped destination with optional icon, label and current-location dot.",
+          "sizing": {
+            "kind": "hug",
+            "below": "grow"
+          }
         },
         {
           "id": "nav-rail",
@@ -872,7 +931,11 @@
             "material3:Navigation rail",
             "fluent:Nav"
           ],
-          "summary": "A vertical Frost panel of nav links, collapsible to icons."
+          "summary": "A vertical Frost panel of nav links, collapsible to icons.",
+          "sizing": {
+            "kind": "fixed",
+            "below": "reflow"
+          }
         },
         {
           "id": "dock",
@@ -909,7 +972,11 @@
             "mantine:SegmentedControl"
           ],
           "note": "One plane, not three separate glass objects. This is an approved-baseline requirement.",
-          "summary": "One floating Resin plane holding labelled destinations on a shared Stone label group."
+          "summary": "One floating Resin plane holding labelled destinations on a shared Stone label group.",
+          "sizing": {
+            "kind": "fill",
+            "below": "collapse"
+          }
         },
         {
           "id": "breadcrumbs",
@@ -942,7 +1009,11 @@
             "antd:Breadcrumb",
             "fluent:Breadcrumb"
           ],
-          "summary": "Ordered trail of anchors with a separator, collapsing in the middle when space is short."
+          "summary": "Ordered trail of anchors with a separator, collapsing in the middle when space is short.",
+          "sizing": {
+            "kind": "fill",
+            "below": "collapse"
+          }
         },
         {
           "id": "tabs",
@@ -983,7 +1054,11 @@
             "material3:Tabs",
             "fluent:TabList"
           ],
-          "summary": "A Resin tab strip with a selected tab and an associated panel."
+          "summary": "A Resin tab strip with a selected tab and an associated panel.",
+          "sizing": {
+            "kind": "fill",
+            "below": "scroll"
+          }
         },
         {
           "id": "pagination",
@@ -1019,7 +1094,11 @@
             "mui:Pagination",
             "antd:Pagination"
           ],
-          "summary": "Page controls with previous and next, numbered pills and an ellipsis for elided ranges."
+          "summary": "Page controls with previous and next, numbered pills and an ellipsis for elided ranges.",
+          "sizing": {
+            "kind": "fill",
+            "below": "collapse"
+          }
         },
         {
           "id": "stepper",
@@ -1058,7 +1137,11 @@
             "antd:Steps"
           ],
           "note": "A completed step may use a check mark: that is information display about validation, not a selection cue.",
-          "summary": "Ordered steps with a connector, each showing its own completion state."
+          "summary": "Ordered steps with a connector, each showing its own completion state.",
+          "sizing": {
+            "kind": "fill",
+            "below": "collapse"
+          }
         },
         {
           "id": "burger",
@@ -1091,7 +1174,10 @@
             "mui:IconButton",
             "antd:Button"
           ],
-          "summary": "An icon-only control that discloses navigation on narrow viewports."
+          "summary": "An icon-only control that discloses navigation on narrow viewports.",
+          "sizing": {
+            "kind": "fixed"
+          }
         },
         {
           "id": "command-palette",
@@ -1130,7 +1216,13 @@
             "mui:—",
             "antd:—"
           ],
-          "summary": "An overlay from the product's option holding a Resin frame, a Haze reading surface, a dipped search well, raised Haze highlighted rows, and keyboard hints."
+          "summary": "An overlay from the product's option holding a Resin frame, a Haze reading surface, a dipped search well, raised Haze highlighted rows, and keyboard hints.",
+          "sizing": {
+            "kind": "fill",
+            "below": "grow",
+            "min": "column",
+            "max": "dialog"
+          }
         },
         {
           "id": "tree-view",
@@ -1170,7 +1262,12 @@
             "fluent:Tree"
           ],
           "partOf": "nav-rail",
-          "summary": "Nested disclosure rows with indentation guides and expand controls."
+          "summary": "Nested disclosure rows with indentation guides and expand controls.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "column"
+          }
         },
         {
           "id": "affix",
@@ -1199,7 +1296,11 @@
             "mantine:Affix",
             "mui:—"
           ],
-          "summary": "An element that pins to the viewport past a scroll threshold."
+          "summary": "An element that pins to the viewport past a scroll threshold.",
+          "sizing": {
+            "kind": "hug",
+            "below": "grow"
+          }
         },
         {
           "id": "bottom-navigation",
@@ -1235,7 +1336,11 @@
             "material3:Navigation bar",
             "fluent:TabList"
           ],
-          "summary": "A Resin destination group pinned to the bottom of a narrow view."
+          "summary": "A Resin destination group pinned to the bottom of a narrow view.",
+          "sizing": {
+            "kind": "fill",
+            "below": "collapse"
+          }
         },
         {
           "id": "navigation-menu",
@@ -1272,7 +1377,11 @@
             "material3:Navigation drawer",
             "fluent:Nav"
           ],
-          "summary": "A horizontal menu whose items open rich panels beneath them."
+          "summary": "A horizontal menu whose items open rich panels beneath them.",
+          "sizing": {
+            "kind": "fill",
+            "below": "collapse"
+          }
         },
         {
           "id": "table-of-contents",
@@ -1305,7 +1414,12 @@
             "mantine:TableOfContents"
           ],
           "partOf": "nav-rail",
-          "summary": "A list of the headings in a document, marking the one in view."
+          "summary": "A list of the headings in a document, marking the one in view.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "column"
+          }
         },
         {
           "id": "menubar",
@@ -1340,7 +1454,11 @@
             "antd:Menu"
           ],
           "note": "Each menu the bar opens is the product's child, a menu entry of its own. The bar owns the triggers and their roving focus; menu-in and menu-out are played by the menu the product renders, not by the bar.",
-          "summary": "A horizontal bar of menu triggers, each opening its own menu."
+          "summary": "A horizontal bar of menu triggers, each opening its own menu.",
+          "sizing": {
+            "kind": "fill",
+            "below": "collapse"
+          }
         },
         {
           "id": "submenu",
@@ -1374,7 +1492,12 @@
             "react-aria:SubmenuTrigger",
             "primereact:tieredmenu"
           ],
-          "summary": "A menu opened from an item inside another menu."
+          "summary": "A menu opened from an item inside another menu.",
+          "sizing": {
+            "kind": "hug",
+            "below": "grow",
+            "max": "popover"
+          }
         }
       ]
     },
@@ -1425,7 +1548,11 @@
             "material3:Common buttons",
             "fluent:Button"
           ],
-          "summary": "Resin shell, 8px-inset Haze reading fill, directional optical sheen, label and optional leading icon."
+          "summary": "Resin shell, 8px-inset Haze reading fill, directional optical sheen, label and optional leading icon.",
+          "sizing": {
+            "kind": "hug",
+            "below": "grow"
+          }
         },
         {
           "id": "icon-button",
@@ -1468,7 +1595,10 @@
             "material3:Icon buttons",
             "fluent:Button"
           ],
-          "summary": "Square-ratio Resin shell containing a single 24px icon."
+          "summary": "Square-ratio Resin shell containing a single 24px icon.",
+          "sizing": {
+            "kind": "fixed"
+          }
         },
         {
           "id": "button-group",
@@ -1506,7 +1636,11 @@
             "material3:Button groups",
             "fluent:Toolbar"
           ],
-          "summary": "Adjacent actions sharing one Resin plane with internal hairlines."
+          "summary": "Adjacent actions sharing one Resin plane with internal hairlines.",
+          "sizing": {
+            "kind": "hug",
+            "below": "stack"
+          }
         },
         {
           "id": "split-button",
@@ -1546,7 +1680,11 @@
             "fluent:SplitButton"
           ],
           "note": "The menu the disclosure opens is the product's child, a menu entry of its own. The split button owns the two segments and the disclosure; menu-in and menu-out are played by the menu the product renders, not by the button.",
-          "summary": "A default action and an adjacent disclosure that opens related actions."
+          "summary": "A default action and an adjacent disclosure that opens related actions.",
+          "sizing": {
+            "kind": "hug",
+            "below": "grow"
+          }
         },
         {
           "id": "floating-action",
@@ -1582,7 +1720,10 @@
             "material3:FAB",
             "fluent:CompoundButton"
           ],
-          "summary": "A persistent circular Resin action floating above content."
+          "summary": "A persistent circular Resin action floating above content.",
+          "sizing": {
+            "kind": "fixed"
+          }
         },
         {
           "id": "copy-button",
@@ -1618,7 +1759,11 @@
             "antd:Typography.Paragraph copyable"
           ],
           "note": "The confirmation may show a check mark: it reports a completed action, which is information display.",
-          "summary": "An action that copies a value and confirms in place."
+          "summary": "An action that copies a value and confirms in place.",
+          "sizing": {
+            "kind": "hug",
+            "below": "grow"
+          }
         },
         {
           "id": "close-button",
@@ -1652,7 +1797,10 @@
             "mui:IconButton",
             "antd:—"
           ],
-          "summary": "A compact icon action that dismisses its container."
+          "summary": "A compact icon action that dismisses its container.",
+          "sizing": {
+            "kind": "fixed"
+          }
         },
         {
           "id": "action-bar",
@@ -1683,7 +1831,11 @@
           "parity": [
             "mantine:ActionBar"
           ],
-          "summary": "A Resin group of actions that appears when a selection exists."
+          "summary": "A Resin group of actions that appears when a selection exists.",
+          "sizing": {
+            "kind": "fill",
+            "below": "collapse"
+          }
         },
         {
           "id": "speed-dial",
@@ -1718,7 +1870,10 @@
             "primereact:speeddial",
             "antd:FloatButton.Group"
           ],
-          "summary": "A floating action that expands into a small set of related actions."
+          "summary": "A floating action that expands into a small set of related actions.",
+          "sizing": {
+            "kind": "fixed"
+          }
         }
       ]
     },
@@ -1769,7 +1924,11 @@
             "material3:Text fields",
             "fluent:Input"
           ],
-          "summary": "Visible label, Resin field shell with an inset Haze well, the native control, a circular state badge, and helper or error text."
+          "summary": "Visible label, Resin field shell with an inset Haze well, the native control, a circular state badge, and helper or error text.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         },
         {
           "id": "textarea",
@@ -1810,7 +1969,11 @@
             "material3:Text fields",
             "fluent:Textarea"
           ],
-          "summary": "Text input anatomy with a multi-line well and an optional resize affordance."
+          "summary": "Text input anatomy with a multi-line well and an optional resize affordance.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         },
         {
           "id": "number-input",
@@ -1852,7 +2015,11 @@
             "hig:Steppers",
             "fluent:SpinButton"
           ],
-          "summary": "Text input anatomy with increment and decrement controls."
+          "summary": "Text input anatomy with increment and decrement controls.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         },
         {
           "id": "password-input",
@@ -1891,7 +2058,11 @@
             "mui:TextField",
             "antd:Input.Password"
           ],
-          "summary": "Text input anatomy with a reveal toggle and optional strength meter."
+          "summary": "Text input anatomy with a reveal toggle and optional strength meter.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         },
         {
           "id": "search-input",
@@ -1933,7 +2104,11 @@
             "material3:Search",
             "fluent:SearchBox"
           ],
-          "summary": "Text input anatomy with a leading search icon and a clear control."
+          "summary": "Text input anatomy with a leading search icon and a clear control.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         },
         {
           "id": "select",
@@ -1979,7 +2154,11 @@
             "material3:Menus",
             "fluent:Dropdown"
           ],
-          "summary": "Labelled Resin shell containing a native select, with the platform disclosure preserved."
+          "summary": "Labelled Resin shell containing a native select, with the platform disclosure preserved.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         },
         {
           "id": "combobox",
@@ -2023,7 +2202,11 @@
             "hig:Combo boxes",
             "fluent:Combobox"
           ],
-          "summary": "A text field with a filtered popover list, keyboard highlight and optional creation."
+          "summary": "A text field with a filtered popover list, keyboard highlight and optional creation.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         },
         {
           "id": "multi-select",
@@ -2070,7 +2253,11 @@
             "mui:Autocomplete multiple",
             "antd:Select mode=multiple"
           ],
-          "summary": "Combobox anatomy whose value is a set of removable chips inside the field shell."
+          "summary": "Combobox anatomy whose value is a set of removable chips inside the field shell.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         },
         {
           "id": "checkbox",
@@ -2113,7 +2300,11 @@
             "fluent:Checkbox"
           ],
           "note": "The checked mark is a check glyph. That is the control's own semantics (a validated, entered value), not a selection badge placed over a focused item.",
-          "summary": "A luminous Resin box with a contained contrast-bearing mark, plus its label."
+          "summary": "A luminous Resin box with a contained contrast-bearing mark, plus its label.",
+          "sizing": {
+            "kind": "hug",
+            "below": "grow"
+          }
         },
         {
           "id": "checkbox-group",
@@ -2144,7 +2335,12 @@
             "mui:FormGroup",
             "antd:Checkbox.Group"
           ],
-          "summary": "A labelled fieldset of related checkboxes with shared helper or error text."
+          "summary": "A labelled fieldset of related checkboxes with shared helper or error text.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap",
+            "min": "field"
+          }
         },
         {
           "id": "radio",
@@ -2184,7 +2380,11 @@
             "material3:Radio button",
             "fluent:RadioGroup"
           ],
-          "summary": "A circular Resin control with a contained centre mark, plus its label."
+          "summary": "A circular Resin control with a contained centre mark, plus its label.",
+          "sizing": {
+            "kind": "hug",
+            "below": "grow"
+          }
         },
         {
           "id": "radio-group",
@@ -2217,7 +2417,12 @@
             "material3:Radio button",
             "fluent:RadioGroup"
           ],
-          "summary": "A labelled fieldset of mutually exclusive options."
+          "summary": "A labelled fieldset of mutually exclusive options.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap",
+            "min": "field"
+          }
         },
         {
           "id": "switch",
@@ -2257,7 +2462,11 @@
             "material3:Switch",
             "fluent:Switch"
           ],
-          "summary": "A Resin track with a contrast-bearing thumb that moves between two ends."
+          "summary": "A Resin track with a contrast-bearing thumb that moves between two ends.",
+          "sizing": {
+            "kind": "hug",
+            "below": "grow"
+          }
         },
         {
           "id": "slider",
@@ -2295,7 +2504,12 @@
             "material3:Slider",
             "fluent:Slider"
           ],
-          "summary": "A value-driven track with a marked glass thumb, optional ticks and a visible value."
+          "summary": "A value-driven track with a marked glass thumb, optional ticks and a visible value.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "slider"
+          }
         },
         {
           "id": "range-slider",
@@ -2330,7 +2544,12 @@
             "mui:Slider range",
             "antd:Slider range"
           ],
-          "summary": "Slider anatomy with two thumbs bounding a filled span."
+          "summary": "Slider anatomy with two thumbs bounding a filled span.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "rangeSlider"
+          }
         },
         {
           "id": "segmented-control",
@@ -2369,7 +2588,12 @@
             "material3:Segmented buttons",
             "fluent:TabList"
           ],
-          "summary": "A pill strip of mutually exclusive options sharing one Resin plane."
+          "summary": "A pill strip of mutually exclusive options sharing one Resin plane.",
+          "sizing": {
+            "kind": "hug",
+            "below": "select",
+            "min": "segment"
+          }
         },
         {
           "id": "rating",
@@ -2408,7 +2632,10 @@
             "hig:Rating indicators",
             "fluent:Rating"
           ],
-          "summary": "An ordered set of symbols expressing a score, with optional fractional fill."
+          "summary": "An ordered set of symbols expressing a score, with optional fractional fill.",
+          "sizing": {
+            "kind": "fixed"
+          }
         },
         {
           "id": "pin-input",
@@ -2448,7 +2675,11 @@
             "mui:—",
             "antd:Input.OTP"
           ],
-          "summary": "A row of single-character Resin wells that advance automatically."
+          "summary": "A row of single-character Resin wells that advance automatically.",
+          "sizing": {
+            "kind": "fixed",
+            "min": "pin"
+          }
         },
         {
           "id": "tags-input",
@@ -2490,7 +2721,12 @@
             "mui:Autocomplete freeSolo",
             "antd:Select tags"
           ],
-          "summary": "A field shell whose value is a set of removable chips created as you type."
+          "summary": "A field shell whose value is a set of removable chips created as you type.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap",
+            "min": "field"
+          }
         },
         {
           "id": "chip",
@@ -2529,7 +2765,11 @@
             "material3:Chips",
             "fluent:Tag"
           ],
-          "summary": "A compact pill representing a value, filter or selection, optionally removable."
+          "summary": "A compact pill representing a value, filter or selection, optionally removable.",
+          "sizing": {
+            "kind": "hug",
+            "below": "grow"
+          }
         },
         {
           "id": "color-input",
@@ -2570,7 +2810,11 @@
             "hig:Color wells",
             "fluent:ColorPicker"
           ],
-          "summary": "A field shell with a colour swatch, a text value and an optional picker surface."
+          "summary": "A field shell with a colour swatch, a text value and an optional picker surface.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         },
         {
           "id": "date-input",
@@ -2611,7 +2855,11 @@
             "mui:DatePicker",
             "antd:DatePicker"
           ],
-          "summary": "A field shell with segmented or free-text date entry and a calendar disclosure."
+          "summary": "A field shell with segmented or free-text date entry and a calendar disclosure.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         },
         {
           "id": "date-picker",
@@ -2659,7 +2907,12 @@
             "material3:Date pickers",
             "fluent:DatePicker"
           ],
-          "summary": "A calendar surface with month navigation, a day grid and today and selected treatments."
+          "summary": "A calendar surface with month navigation, a day grid and today and selected treatments.",
+          "sizing": {
+            "kind": "fill",
+            "min": "calendar",
+            "exception": "calendar-day"
+          }
         },
         {
           "id": "date-range-picker",
@@ -2703,7 +2956,13 @@
             "mui:DateRangePicker",
             "antd:RangePicker"
           ],
-          "summary": "Date picker anatomy with a start, an end and a filled span between them."
+          "summary": "Date picker anatomy with a start, an end and a filled span between them.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "calendar",
+            "exception": "calendar-day"
+          }
         },
         {
           "id": "time-input",
@@ -2745,7 +3004,11 @@
             "material3:Time pickers",
             "fluent:TimePicker"
           ],
-          "summary": "A field shell with hour, minute and optional period segments."
+          "summary": "A field shell with hour, minute and optional period segments.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         },
         {
           "id": "file-input",
@@ -2785,7 +3048,11 @@
             "antd:Upload"
           ],
           "note": "Prismata supplies appearance only. A file input that does not upload must not be presented as working.",
-          "summary": "A named file action with selected-file rows and per-file removal."
+          "summary": "A named file action with selected-file rows and per-file removal.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         },
         {
           "id": "dropzone",
@@ -2822,7 +3089,11 @@
             "mui:—",
             "antd:Upload.Dragger"
           ],
-          "summary": "A bounded region accepting dragged files, with idle, hovering and rejecting states."
+          "summary": "A bounded region accepting dragged files, with idle, hovering and rejecting states.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         },
         {
           "id": "form-field",
@@ -2855,7 +3126,12 @@
             "antd:Form.Item",
             "fluent:Field"
           ],
-          "summary": "The wrapper binding a label, control, helper text and error message together."
+          "summary": "The wrapper binding a label, control, helper text and error message together.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "field"
+          }
         },
         {
           "id": "fieldset",
@@ -2888,7 +3164,12 @@
             "mui:FormControl",
             "antd:Form"
           ],
-          "summary": "A named group of related fields with an optional description."
+          "summary": "A named group of related fields with an optional description.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap",
+            "min": "field"
+          }
         },
         {
           "id": "transfer",
@@ -2925,7 +3206,12 @@
             "mui:—",
             "mantine:TransferList"
           ],
-          "summary": "Two lists with controls that move items between them."
+          "summary": "Two lists with controls that move items between them.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "column"
+          }
         },
         {
           "id": "cascader",
@@ -2968,7 +3254,11 @@
             "mui:—",
             "mantine:—"
           ],
-          "summary": "Progressive columns narrowing a hierarchical selection."
+          "summary": "Progressive columns narrowing a hierarchical selection.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         },
         {
           "id": "mentions",
@@ -3005,7 +3295,11 @@
             "mui:—",
             "mantine:—"
           ],
-          "summary": "A text surface that offers a filtered list after a trigger character."
+          "summary": "A text surface that offers a filtered list after a trigger character.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         },
         {
           "id": "rich-text-surface",
@@ -3049,7 +3343,12 @@
             "menu-in",
             "menu-out"
           ],
-          "summary": "A formatting toolbar and an editable surface. The toolbar holds Prismata's format vocabulary in groups: the block type (paragraph, headings two to four, bulleted list, numbered list, checklist, quotation, code block), the marks (bold, italic, underline, strikethrough, inline code, highlight, link, subscript, superscript) and history (undo, redo). A selection toolbar of the commonest marks floats over highlighted text."
+          "summary": "A formatting toolbar and an editable surface. The toolbar holds Prismata's format vocabulary in groups: the block type (paragraph, headings two to four, bulleted list, numbered list, checklist, quotation, code block), the marks (bold, italic, underline, strikethrough, inline code, highlight, link, subscript, superscript) and history (undo, redo). A selection toolbar of the commonest marks floats over highlighted text.",
+          "sizing": {
+            "kind": "fill",
+            "below": "collapse",
+            "min": "column"
+          }
         },
         {
           "id": "helper-text",
@@ -3084,7 +3383,11 @@
             "antd:Form.Item extra"
           ],
           "note": "Guidance is removed only after the field is complete, and never while the field is focused.",
-          "summary": "Guidance beneath a field, replaced by an error message when the field is invalid."
+          "summary": "Guidance beneath a field, replaced by an error message when the field is invalid.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap"
+          }
         },
         {
           "id": "autocomplete",
@@ -3126,7 +3429,11 @@
             "antd:AutoComplete",
             "mui:Autocomplete"
           ],
-          "summary": "A text field that suggests values as it is typed, allowing free text."
+          "summary": "A text field that suggests values as it is typed, allowing free text.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         },
         {
           "id": "native-select",
@@ -3165,7 +3472,11 @@
             "mantine:NativeSelect",
             "mui:NativeSelect"
           ],
-          "summary": "A platform select, for cases where the native picker is the right answer."
+          "summary": "A platform select, for cases where the native picker is the right answer.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         },
         {
           "id": "date-time-picker",
@@ -3208,7 +3519,11 @@
             "mui-x-date-pickers:DateTimePicker",
             "primereact:datepicker"
           ],
-          "summary": "One control that resolves both a date and a time."
+          "summary": "One control that resolves both a date and a time.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         },
         {
           "id": "month-picker",
@@ -3243,7 +3558,11 @@
           "parity": [
             "mui-x-date-pickers:MonthCalendar"
           ],
-          "summary": "A grid of months within a year."
+          "summary": "A grid of months within a year.",
+          "sizing": {
+            "kind": "fill",
+            "min": "column"
+          }
         },
         {
           "id": "year-picker",
@@ -3278,7 +3597,11 @@
           "parity": [
             "mui-x-date-pickers:YearCalendar"
           ],
-          "summary": "A scrolling grid of years."
+          "summary": "A scrolling grid of years.",
+          "sizing": {
+            "kind": "fill",
+            "min": "column"
+          }
         },
         {
           "id": "digital-clock",
@@ -3312,7 +3635,11 @@
           "parity": [
             "mui-x-date-pickers:DigitalClock"
           ],
-          "summary": "A list of selectable times at a fixed interval."
+          "summary": "A list of selectable times at a fixed interval.",
+          "sizing": {
+            "kind": "fill",
+            "min": "column"
+          }
         },
         {
           "id": "angle-slider",
@@ -3345,7 +3672,10 @@
           "parity": [
             "mantine:AngleSlider"
           ],
-          "summary": "A circular control for an angle."
+          "summary": "A circular control for an angle.",
+          "sizing": {
+            "kind": "fixed"
+          }
         },
         {
           "id": "knob",
@@ -3378,7 +3708,10 @@
           "parity": [
             "primereact:knob"
           ],
-          "summary": "A rotary control for a bounded value."
+          "summary": "A rotary control for a bounded value.",
+          "sizing": {
+            "kind": "fixed"
+          }
         },
         {
           "id": "mask-input",
@@ -3414,7 +3747,11 @@
             "mantine:MaskInput",
             "primereact:inputmask"
           ],
-          "summary": "A text field that formats as it is typed."
+          "summary": "A text field that formats as it is typed.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         },
         {
           "id": "json-input",
@@ -3449,7 +3786,11 @@
           "parity": [
             "mantine:JsonInput"
           ],
-          "summary": "A textarea that validates and formats JSON."
+          "summary": "A textarea that validates and formats JSON.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         },
         {
           "id": "color-area",
@@ -3478,7 +3819,11 @@
           "parity": [
             "react-aria:ColorArea"
           ],
-          "summary": "A two-dimensional field for saturation and brightness."
+          "summary": "A two-dimensional field for saturation and brightness.",
+          "sizing": {
+            "kind": "ratio",
+            "min": "column"
+          }
         },
         {
           "id": "color-slider",
@@ -3507,7 +3852,12 @@
           "parity": [
             "react-aria:ColorSlider"
           ],
-          "summary": "One channel of a colour, as a track."
+          "summary": "One channel of a colour, as a track.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "slider"
+          }
         },
         {
           "id": "color-wheel",
@@ -3536,7 +3886,11 @@
           "parity": [
             "react-aria:ColorWheel"
           ],
-          "summary": "Hue as a ring."
+          "summary": "Hue as a ring.",
+          "sizing": {
+            "kind": "ratio",
+            "min": "column"
+          }
         },
         {
           "id": "color-swatch",
@@ -3567,7 +3921,10 @@
           "parity": [
             "react-aria:ColorSwatch"
           ],
-          "summary": "One colour, shown as a surface."
+          "summary": "One colour, shown as a surface.",
+          "sizing": {
+            "kind": "fixed"
+          }
         },
         {
           "id": "color-swatch-picker",
@@ -3598,7 +3955,11 @@
           "parity": [
             "react-aria:ColorSwatchPicker"
           ],
-          "summary": "A set of swatches, one selectable."
+          "summary": "A set of swatches, one selectable.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap"
+          }
         },
         {
           "id": "token-field",
@@ -3639,7 +4000,12 @@
             "hig:Token fields",
             "fluent:TagPicker"
           ],
-          "summary": "A text field whose committed values become removable tokens."
+          "summary": "A text field whose committed values become removable tokens.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap",
+            "min": "field"
+          }
         },
         {
           "id": "upload",
@@ -3677,7 +4043,11 @@
             "primereact:fileupload",
             "antd:Upload"
           ],
-          "summary": "A file input with progress, retry and per-file status."
+          "summary": "A file input with progress, retry and per-file status.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         },
         {
           "id": "upload-zone",
@@ -3714,7 +4084,11 @@
             "primereact:fileupload",
             "antd:Upload.Dragger"
           ],
-          "summary": "A drop target that accepts files by drag, paste or browse."
+          "summary": "A drop target that accepts files by drag, paste or browse.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         }
       ]
     },
@@ -3765,7 +4139,12 @@
             "fluent:Card"
           ],
           "note": "A card-shaped button keeps the content radius rather than the action pill, so its artwork is not clipped.",
-          "summary": "A Haze content surface with optional media, header, body and action row."
+          "summary": "A Haze content surface with optional media, header, body and action row.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "card"
+          }
         },
         {
           "id": "table",
@@ -3806,7 +4185,12 @@
             "hig:Lists and tables",
             "fluent:Table"
           ],
-          "summary": "A Resin-rimmed shell over Haze, a sticky header band, hairline row separators and a scrolling body."
+          "summary": "A Resin-rimmed shell over Haze, a sticky header band, hairline row separators and a scrolling body.",
+          "sizing": {
+            "kind": "fill",
+            "below": "scroll",
+            "min": "column"
+          }
         },
         {
           "id": "data-table",
@@ -3848,7 +4232,12 @@
             "hig:Lists and tables",
             "fluent:DataGrid"
           ],
-          "summary": "Table anatomy with sorting, filtering, selection, column sizing and pagination."
+          "summary": "Table anatomy with sorting, filtering, selection, column sizing and pagination.",
+          "sizing": {
+            "kind": "fill",
+            "below": "scroll",
+            "min": "column"
+          }
         },
         {
           "id": "list",
@@ -3890,7 +4279,12 @@
             "material3:Lists",
             "fluent:List"
           ],
-          "summary": "Ordered or unordered rows with optional leading media and trailing actions."
+          "summary": "Ordered or unordered rows with optional leading media and trailing actions.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "column"
+          }
         },
         {
           "id": "description-list",
@@ -3919,7 +4313,12 @@
             "mui:—",
             "mantine:—"
           ],
-          "summary": "Term and value pairs in a two-column or stacked arrangement."
+          "summary": "Term and value pairs in a two-column or stacked arrangement.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "column"
+          }
         },
         {
           "id": "avatar",
@@ -3952,7 +4351,10 @@
             "antd:Avatar",
             "fluent:Avatar"
           ],
-          "summary": "A circular image, initials or icon, with an optional status indicator."
+          "summary": "A circular image, initials or icon, with an optional status indicator.",
+          "sizing": {
+            "kind": "fixed"
+          }
         },
         {
           "id": "avatar-group",
@@ -3982,7 +4384,11 @@
             "antd:Avatar.Group",
             "fluent:AvatarGroup"
           ],
-          "summary": "Overlapping avatars with an overflow count."
+          "summary": "Overlapping avatars with an overflow count.",
+          "sizing": {
+            "kind": "hug",
+            "below": "collapse"
+          }
         },
         {
           "id": "badge",
@@ -4022,7 +4428,11 @@
             "material3:Badges",
             "fluent:Badge"
           ],
-          "summary": "A small count or label attached to a host element."
+          "summary": "A small count or label attached to a host element.",
+          "sizing": {
+            "kind": "hug",
+            "below": "wrap"
+          }
         },
         {
           "id": "status-badge",
@@ -4059,7 +4469,11 @@
             "antd:Tag"
           ],
           "note": "Success uses a check mark. That is information display, the legitimate use of the glyph.",
-          "summary": "A semantic symbol in a circular well, followed by a visible word."
+          "summary": "A semantic symbol in a circular well, followed by a visible word.",
+          "sizing": {
+            "kind": "hug",
+            "below": "wrap"
+          }
         },
         {
           "id": "indicator",
@@ -4098,7 +4512,10 @@
           ],
           "note": "Selection resolves to label weight, not a badge. A check mark is not in this vocabulary.",
           "partOf": "tabs",
-          "summary": "A small circular Haze mark attached to a control, carrying state."
+          "summary": "A small circular Haze mark attached to a control, carrying state.",
+          "sizing": {
+            "kind": "fixed"
+          }
         },
         {
           "id": "image",
@@ -4135,7 +4552,11 @@
             "fluent:Image"
           ],
           "partOf": "card",
-          "summary": "Media with a reserved ratio, a loading placeholder and a failure fallback."
+          "summary": "Media with a reserved ratio, a loading placeholder and a failure fallback.",
+          "sizing": {
+            "kind": "ratio",
+            "min": "column"
+          }
         },
         {
           "id": "timeline",
@@ -4171,7 +4592,12 @@
             "mui:Timeline",
             "antd:Timeline"
           ],
-          "summary": "Ordered events on a connector with per-event markers."
+          "summary": "Ordered events on a connector with per-event markers.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "column"
+          }
         },
         {
           "id": "accordion",
@@ -4211,7 +4637,12 @@
             "hig:Disclosure controls",
             "fluent:Accordion"
           ],
-          "summary": "Disclosure rows with a header control, a rotating chevron and a content region."
+          "summary": "Disclosure rows with a header control, a rotating chevron and a content region.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "column"
+          }
         },
         {
           "id": "collapse",
@@ -4247,7 +4678,12 @@
             "hig:Disclosure controls",
             "fluent:Accordion"
           ],
-          "summary": "A height transition revealing or hiding a region."
+          "summary": "A height transition revealing or hiding a region.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "column"
+          }
         },
         {
           "id": "spoiler",
@@ -4279,7 +4715,12 @@
             "mui:—",
             "antd:Typography ellipsis"
           ],
-          "summary": "Content truncated to a height with a reveal control and an edge fade."
+          "summary": "Content truncated to a height with a reveal control and an edge fade.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "column"
+          }
         },
         {
           "id": "carousel",
@@ -4319,7 +4760,12 @@
             "material3:Carousel",
             "fluent:Carousel"
           ],
-          "summary": "A scrolling track of slides with previous and next controls and position indicators."
+          "summary": "A scrolling track of slides with previous and next controls and position indicators.",
+          "sizing": {
+            "kind": "fill",
+            "below": "scroll",
+            "min": "column"
+          }
         },
         {
           "id": "statistic",
@@ -4355,7 +4801,12 @@
             "mui:—"
           ],
           "partOf": "stat-card",
-          "summary": "A large value with a label and an optional trend indicator."
+          "summary": "A large value with a label and an optional trend indicator.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "card"
+          }
         },
         {
           "id": "code",
@@ -4385,7 +4836,12 @@
             "mui:—",
             "antd:Typography.Text code"
           ],
-          "summary": "Inline or block monospace content with an optional copy action."
+          "summary": "Inline or block monospace content with an optional copy action.",
+          "sizing": {
+            "kind": "fill",
+            "below": "scroll",
+            "min": "column"
+          }
         },
         {
           "id": "kbd",
@@ -4413,7 +4869,11 @@
             "mui:—",
             "antd:—"
           ],
-          "summary": "A small raised key cap representing a physical key."
+          "summary": "A small raised key cap representing a physical key.",
+          "sizing": {
+            "kind": "hug",
+            "below": "wrap"
+          }
         },
         {
           "id": "theme-icon",
@@ -4441,7 +4901,10 @@
             "mui:Avatar",
             "antd:—"
           ],
-          "summary": "An icon in a filled container, used as a visual anchor rather than an action."
+          "summary": "An icon in a filled container, used as a visual anchor rather than an action.",
+          "sizing": {
+            "kind": "fixed"
+          }
         },
         {
           "id": "authored-bubble",
@@ -4478,7 +4941,12 @@
             "—"
           ],
           "note": "This silhouette is part of Prismata's identity and carries through from the approved baseline.",
-          "summary": "A reading surface with one tightened corner indicating authorship or direction."
+          "summary": "A reading surface with one tightened corner indicating authorship or direction.",
+          "sizing": {
+            "kind": "fill",
+            "below": "grow",
+            "max": "bubble"
+          }
         },
         {
           "id": "caption",
@@ -4513,7 +4981,11 @@
             "antd:Image"
           ],
           "partOf": "image",
-          "summary": "Descriptive text accompanying media, placed below or over the media surface."
+          "summary": "Descriptive text accompanying media, placed below or over the media surface.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap"
+          }
         },
         {
           "id": "calendar",
@@ -4551,7 +5023,12 @@
             "mui-x-date-pickers:DateCalendar",
             "primereact:datepicker"
           ],
-          "summary": "A month grid, usable on its own rather than only inside a picker."
+          "summary": "A month grid, usable on its own rather than only inside a picker.",
+          "sizing": {
+            "kind": "fill",
+            "min": "calendar",
+            "exception": "calendar-day"
+          }
         },
         {
           "id": "data-view",
@@ -4586,7 +5063,12 @@
           "parity": [
             "primereact:dataview"
           ],
-          "summary": "A collection rendered as a list or grid, with sorting and paging."
+          "summary": "A collection rendered as a list or grid, with sorting and paging.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "column"
+          }
         },
         {
           "id": "image-list",
@@ -4619,7 +5101,12 @@
             "mui:ImageList",
             "primereact:gallery"
           ],
-          "summary": "A grid of images with optional captions."
+          "summary": "A grid of images with optional captions.",
+          "sizing": {
+            "kind": "fill",
+            "below": "scroll",
+            "min": "column"
+          }
         },
         {
           "id": "organization-chart",
@@ -4653,7 +5140,12 @@
           "parity": [
             "primereact:organizationchart"
           ],
-          "summary": "A hierarchy drawn as connected nodes."
+          "summary": "A hierarchy drawn as connected nodes.",
+          "sizing": {
+            "kind": "fill",
+            "below": "scroll",
+            "min": "column"
+          }
         },
         {
           "id": "rolling-number",
@@ -4680,7 +5172,11 @@
           "parity": [
             "mantine:RollingNumber"
           ],
-          "summary": "A number that animates digit by digit when it changes."
+          "summary": "A number that animates digit by digit when it changes.",
+          "sizing": {
+            "kind": "hug",
+            "below": "wrap"
+          }
         },
         {
           "id": "image-compare",
@@ -4713,7 +5209,11 @@
           "parity": [
             "primereact:imagecompare"
           ],
-          "summary": "Two images under a draggable divider."
+          "summary": "Two images under a draggable divider.",
+          "sizing": {
+            "kind": "ratio",
+            "min": "column"
+          }
         },
         {
           "id": "marquee",
@@ -4740,7 +5240,11 @@
           "parity": [
             "mantine:Marquee"
           ],
-          "summary": "Content that scrolls continuously along one axis."
+          "summary": "Content that scrolls continuously along one axis.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap"
+          }
         },
         {
           "id": "overlay-badge",
@@ -4771,7 +5275,11 @@
           "parity": [
             "primereact:overlaybadge"
           ],
-          "summary": "A badge positioned over the corner of another element."
+          "summary": "A badge positioned over the corner of another element.",
+          "sizing": {
+            "kind": "hug",
+            "below": "wrap"
+          }
         },
         {
           "id": "navigation-tree",
@@ -4805,7 +5313,12 @@
             "react-aria:NavigationTree"
           ],
           "partOf": "nav-rail",
-          "summary": "A tree whose items are navigation destinations rather than data."
+          "summary": "A tree whose items are navigation destinations rather than data.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "column"
+          }
         },
         {
           "id": "resizable-table",
@@ -4840,7 +5353,12 @@
             "react-aria:ResizableTableContainer",
             "mui-x-data-grid:GridColumnResizer"
           ],
-          "summary": "A table whose columns can be resized by pointer and keyboard."
+          "summary": "A table whose columns can be resized by pointer and keyboard.",
+          "sizing": {
+            "kind": "fill",
+            "below": "scroll",
+            "min": "column"
+          }
         },
         {
           "id": "stat-card",
@@ -4872,7 +5390,12 @@
             "mantine:Card",
             "antd:Statistic"
           ],
-          "summary": "A single figure with its label, trend and period."
+          "summary": "A single figure with its label, trend and period.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "card"
+          }
         },
         {
           "id": "kpi-tile",
@@ -4907,7 +5430,12 @@
             "antd:Statistic",
             "primereact:card"
           ],
-          "summary": "A stat card with a target and progress toward it."
+          "summary": "A stat card with a target and progress toward it.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "card"
+          }
         },
         {
           "id": "trend-indicator",
@@ -4939,7 +5467,11 @@
             "antd:Statistic",
             "mantine:Text"
           ],
-          "summary": "Direction and magnitude of a change."
+          "summary": "Direction and magnitude of a change.",
+          "sizing": {
+            "kind": "hug",
+            "below": "wrap"
+          }
         },
         {
           "id": "delta-badge",
@@ -4972,7 +5504,11 @@
             "antd:Tag"
           ],
           "partOf": "stat-card",
-          "summary": "A compact signed change."
+          "summary": "A compact signed change.",
+          "sizing": {
+            "kind": "hug",
+            "below": "wrap"
+          }
         }
       ]
     },
@@ -5016,7 +5552,12 @@
             "hig:Alerts",
             "fluent:MessageBar"
           ],
-          "summary": "An inline banner with a semantic symbol, a title, body text and optional actions."
+          "summary": "An inline banner with a semantic symbol, a title, body text and optional actions.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "column"
+          }
         },
         {
           "id": "toast",
@@ -5055,7 +5596,13 @@
             "material3:Snackbar",
             "fluent:Toast"
           ],
-          "summary": "A transient floating Frost notification with a message and an optional single action."
+          "summary": "A transient floating Frost notification with a message and an optional single action.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "column",
+            "max": "toast"
+          }
         },
         {
           "id": "notification",
@@ -5090,7 +5637,12 @@
             "mantine:Notification",
             "mui:Alert"
           ],
-          "summary": "A persistent, dismissible message with a title, body, timestamp and actions."
+          "summary": "A persistent, dismissible message with a title, body, timestamp and actions.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "column"
+          }
         },
         {
           "id": "progress",
@@ -5129,7 +5681,11 @@
             "material3:Progress indicators",
             "fluent:ProgressBar"
           ],
-          "summary": "A determinate or indeterminate track showing work in flight."
+          "summary": "A determinate or indeterminate track showing work in flight.",
+          "sizing": {
+            "kind": "fill",
+            "min": "progress"
+          }
         },
         {
           "id": "ring-progress",
@@ -5164,7 +5720,10 @@
             "mui:CircularProgress",
             "antd:Progress type=circle"
           ],
-          "summary": "A circular track with a filled arc and an optional centre label."
+          "summary": "A circular track with a filled arc and an optional centre label.",
+          "sizing": {
+            "kind": "fixed"
+          }
         },
         {
           "id": "loader",
@@ -5199,7 +5758,10 @@
             "material3:Loading indicator",
             "fluent:Spinner"
           ],
-          "summary": "A compact indeterminate activity mark."
+          "summary": "A compact indeterminate activity mark.",
+          "sizing": {
+            "kind": "fixed"
+          }
         },
         {
           "id": "skeleton",
@@ -5234,7 +5796,10 @@
             "fluent:Skeleton"
           ],
           "note": "A skeleton must match the real layout. One that resolves into a different shape is a worse experience than a spinner.",
-          "summary": "Placeholder shapes matching the layout of content that is loading."
+          "summary": "Placeholder shapes matching the layout of content that is loading.",
+          "sizing": {
+            "kind": "fill"
+          }
         },
         {
           "id": "loading-overlay",
@@ -5263,7 +5828,10 @@
             "mui:Backdrop",
             "antd:Spin"
           ],
-          "summary": "A scrim over a region with a centred activity mark, blocking interaction."
+          "summary": "A scrim over a region with a centred activity mark, blocking interaction.",
+          "sizing": {
+            "kind": "fill"
+          }
         },
         {
           "id": "empty-state",
@@ -5297,7 +5865,12 @@
             "mui:—",
             "mantine:—"
           ],
-          "summary": "An explanation of why a region is empty, with the action that would fill it."
+          "summary": "An explanation of why a region is empty, with the action that would fill it.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "column"
+          }
         },
         {
           "id": "result",
@@ -5333,7 +5906,12 @@
             "mui:—",
             "mantine:—"
           ],
-          "summary": "A full-region outcome with a status symbol, title, explanation and next actions."
+          "summary": "A full-region outcome with a status symbol, title, explanation and next actions.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "column"
+          }
         },
         {
           "id": "popconfirm",
@@ -5369,7 +5947,12 @@
             "mantine:—"
           ],
           "note": "Consequential and irreversible actions belong in a dialog, not an inline confirm.",
-          "summary": "A small popover asking for confirmation next to the control that triggered it."
+          "summary": "A small popover asking for confirmation next to the control that triggered it.",
+          "sizing": {
+            "kind": "hug",
+            "below": "grow",
+            "max": "popover"
+          }
         },
         {
           "id": "tour",
@@ -5403,7 +5986,12 @@
             "antd:Tour",
             "primereact:tour"
           ],
-          "summary": "A sequence of steps that points at parts of the interface."
+          "summary": "A sequence of steps that points at parts of the interface.",
+          "sizing": {
+            "kind": "hug",
+            "below": "grow",
+            "max": "popover"
+          }
         },
         {
           "id": "semi-circle-progress",
@@ -5433,7 +6021,10 @@
           "parity": [
             "mantine:SemiCircleProgress"
           ],
-          "summary": "A half-ring showing progress toward a value."
+          "summary": "A half-ring showing progress toward a value.",
+          "sizing": {
+            "kind": "fixed"
+          }
         },
         {
           "id": "meter-group",
@@ -5463,7 +6054,11 @@
           "parity": [
             "primereact:metergroup"
           ],
-          "summary": "Several proportions shown on one bar."
+          "summary": "Several proportions shown on one bar.",
+          "sizing": {
+            "kind": "fill",
+            "min": "progress"
+          }
         },
         {
           "id": "banner",
@@ -5500,7 +6095,12 @@
             "material3:Banner",
             "fluent:MessageBar"
           ],
-          "summary": "A full-width message pinned to the top of a region."
+          "summary": "A full-width message pinned to the top of a region.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "column"
+          }
         }
       ]
     },
@@ -5550,7 +6150,13 @@
             "material3:Dialogs",
             "fluent:Dialog"
           ],
-          "summary": "A Resin frame over the product's overlay, a Haze reading surface holding title and body, and actions on Resin 16px below."
+          "summary": "A Resin frame over the product's overlay, a Haze reading surface holding title and body, and actions on Resin 16px below.",
+          "sizing": {
+            "kind": "fill",
+            "below": "grow",
+            "min": "column",
+            "max": "dialog"
+          }
         },
         {
           "id": "drawer",
@@ -5588,7 +6194,13 @@
             "material3:Side sheets",
             "fluent:Drawer"
           ],
-          "summary": "An edge-anchored panel over the product's overlay, with a label and a close control."
+          "summary": "An edge-anchored panel over the product's overlay, with a label and a close control.",
+          "sizing": {
+            "kind": "fill",
+            "below": "grow",
+            "min": "column",
+            "max": "dialog"
+          }
         },
         {
           "id": "menu",
@@ -5628,7 +6240,12 @@
             "material3:Menus",
             "fluent:Menu"
           ],
-          "summary": "A Frost popover of actions, with optional groups, separators and checkable items."
+          "summary": "A Frost popover of actions, with optional groups, separators and checkable items.",
+          "sizing": {
+            "kind": "hug",
+            "below": "grow",
+            "max": "popover"
+          }
         },
         {
           "id": "context-menu",
@@ -5664,7 +6281,12 @@
             "material3:Menus",
             "fluent:Menu"
           ],
-          "summary": "Menu anatomy opened at a pointer position or from a keyboard context key."
+          "summary": "Menu anatomy opened at a pointer position or from a keyboard context key.",
+          "sizing": {
+            "kind": "hug",
+            "below": "grow",
+            "max": "popover"
+          }
         },
         {
           "id": "popover",
@@ -5702,7 +6324,12 @@
             "hig:Popovers",
             "fluent:Popover"
           ],
-          "summary": "An anchored Frost surface holding arbitrary content, with optional arrow."
+          "summary": "An anchored Frost surface holding arbitrary content, with optional arrow.",
+          "sizing": {
+            "kind": "hug",
+            "below": "grow",
+            "max": "popover"
+          }
         },
         {
           "id": "hover-card",
@@ -5739,7 +6366,12 @@
             "mui:—",
             "antd:Popover"
           ],
-          "summary": "A popover that opens on hover or focus after a delay, showing preview content."
+          "summary": "A popover that opens on hover or focus after a delay, showing preview content.",
+          "sizing": {
+            "kind": "hug",
+            "below": "grow",
+            "max": "popover"
+          }
         },
         {
           "id": "tooltip",
@@ -5775,7 +6407,12 @@
             "material3:Tooltips",
             "fluent:Tooltip"
           ],
-          "summary": "Short supplemental text on a small Frost surface, anchored to its trigger."
+          "summary": "Short supplemental text on a small Frost surface, anchored to its trigger.",
+          "sizing": {
+            "kind": "hug",
+            "below": "grow",
+            "max": "tooltip"
+          }
         },
         {
           "id": "scrim",
@@ -5808,7 +6445,10 @@
             "mantine:Overlay",
             "antd:—"
           ],
-          "summary": "The overlay layer separating a modal from the scene beneath it."
+          "summary": "The overlay layer separating a modal from the scene beneath it.",
+          "sizing": {
+            "kind": "fill"
+          }
         },
         {
           "id": "portal",
@@ -5837,7 +6477,10 @@
             "mui:Portal",
             "antd:—"
           ],
-          "summary": "A mechanism for rendering an overlay outside its layout parent."
+          "summary": "A mechanism for rendering an overlay outside its layout parent.",
+          "sizing": {
+            "kind": "none"
+          }
         },
         {
           "id": "floating-window",
@@ -5872,7 +6515,13 @@
             "mantine:FloatingWindow",
             "hig:Windows"
           ],
-          "summary": "A draggable, resizable panel that stays within the viewport."
+          "summary": "A draggable, resizable panel that stays within the viewport.",
+          "sizing": {
+            "kind": "fill",
+            "below": "grow",
+            "min": "column",
+            "max": "dialog"
+          }
         },
         {
           "id": "overlay-arrow",
@@ -5898,7 +6547,10 @@
           "parity": [
             "react-aria:OverlayArrow"
           ],
-          "summary": "The pointer that ties a popover or tooltip to its trigger."
+          "summary": "The pointer that ties a popover or tooltip to its trigger.",
+          "sizing": {
+            "kind": "fixed"
+          }
         }
       ]
     },
@@ -5933,7 +6585,12 @@
             "mui:Typography",
             "antd:Typography.Title"
           ],
-          "summary": "A heading at one of six levels, with tightened tracking at display sizes."
+          "summary": "A heading at one of six levels, with tightened tracking at display sizes.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap",
+            "max": "reading"
+          }
         },
         {
           "id": "text",
@@ -5966,7 +6623,12 @@
             "mui:Typography",
             "antd:Typography.Text"
           ],
-          "summary": "Body copy with size, weight, colour role, decoration (underline, strikethrough) and truncation options."
+          "summary": "Body copy with size, weight, colour role, decoration (underline, strikethrough) and truncation options.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap",
+            "max": "reading"
+          }
         },
         {
           "id": "blockquote",
@@ -5995,7 +6657,12 @@
             "mui:—",
             "antd:—"
           ],
-          "summary": "Quoted content with a leading rule and optional attribution."
+          "summary": "Quoted content with a leading rule and optional attribution.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap",
+            "max": "reading"
+          }
         },
         {
           "id": "mark",
@@ -6026,7 +6693,12 @@
             "mui:—",
             "antd:—"
           ],
-          "summary": "Inline highlighted text, typically a search match."
+          "summary": "Inline highlighted text, typically a search match.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap",
+            "max": "reading"
+          }
         },
         {
           "id": "prose",
@@ -6054,7 +6726,12 @@
             "mantine:TypographyStylesProvider",
             "antd:Typography"
           ],
-          "summary": "Long-form content with consistent rhythm across headings, lists and checklists, quotations, tables, code and media, and the inline marks: links, emphasis, underline, strikethrough, insertions and deletions, highlights, inline code, keys, subscript and superscript."
+          "summary": "Long-form content with consistent rhythm across headings, lists and checklists, quotations, tables, code and media, and the inline marks: links, emphasis, underline, strikethrough, insertions and deletions, highlights, inline code, keys, subscript and superscript.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap",
+            "max": "reading"
+          }
         },
         {
           "id": "highlight",
@@ -6085,7 +6762,12 @@
             "mantine:Highlight"
           ],
           "partOf": "card",
-          "summary": "Marks matching substrings inside a run of text."
+          "summary": "Marks matching substrings inside a run of text.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap",
+            "max": "reading"
+          }
         },
         {
           "id": "number-formatter",
@@ -6111,7 +6793,12 @@
           "parity": [
             "mantine:NumberFormatter"
           ],
-          "summary": "Renders a number under a locale and unit."
+          "summary": "Renders a number under a locale and unit.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap",
+            "max": "reading"
+          }
         },
         {
           "id": "display",
@@ -6138,7 +6825,12 @@
             "mantine:Title",
             "mui:Typography"
           ],
-          "summary": "The largest type step, for a single statement per view."
+          "summary": "The largest type step, for a single statement per view.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap",
+            "max": "reading"
+          }
         },
         {
           "id": "heading",
@@ -6165,7 +6857,12 @@
             "mantine:Title",
             "antd:Typography.Title"
           ],
-          "summary": "Section headings, levels two to six."
+          "summary": "Section headings, levels two to six.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap",
+            "max": "reading"
+          }
         },
         {
           "id": "lead",
@@ -6191,7 +6888,12 @@
           "parity": [
             "mantine:Text"
           ],
-          "summary": "The standfirst paragraph beneath a title."
+          "summary": "The standfirst paragraph beneath a title.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap",
+            "max": "reading"
+          }
         },
         {
           "id": "prose-list",
@@ -6220,7 +6922,12 @@
             "mantine:List",
             "antd:Typography"
           ],
-          "summary": "Ordered and unordered lists inside running text, with Prismata markers, and checklists whose markers are checkboxes."
+          "summary": "Ordered and unordered lists inside running text, with Prismata markers, and checklists whose markers are checkboxes.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap",
+            "max": "reading"
+          }
         },
         {
           "id": "code-block",
@@ -6251,7 +6958,12 @@
             "mantine:CodeHighlight",
             "primereact:editor"
           ],
-          "summary": "A multi-line code sample with optional highlighting."
+          "summary": "A multi-line code sample with optional highlighting.",
+          "sizing": {
+            "kind": "fill",
+            "below": "scroll",
+            "min": "column"
+          }
         },
         {
           "id": "truncate",
@@ -6279,7 +6991,11 @@
             "mantine:Spoiler",
             "antd:Typography.Paragraph"
           ],
-          "summary": "Clamps text to a line count with an accessible full value."
+          "summary": "Clamps text to a line count with an accessible full value.",
+          "sizing": {
+            "kind": "fill",
+            "below": "truncate"
+          }
         },
         {
           "id": "cite",
@@ -6305,7 +7021,12 @@
           "parity": [
             "mantine:Blockquote"
           ],
-          "summary": "An attribution attached to a quotation."
+          "summary": "An attribution attached to a quotation.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap",
+            "max": "reading"
+          }
         },
         {
           "id": "abbreviation",
@@ -6331,7 +7052,12 @@
           "parity": [
             "antd:Typography.Text"
           ],
-          "summary": "An abbreviation with its expansion available."
+          "summary": "An abbreviation with its expansion available.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap",
+            "max": "reading"
+          }
         },
         {
           "id": "text-balance",
@@ -6357,7 +7083,12 @@
           "parity": [
             "mantine:Title"
           ],
-          "summary": "Headings wrapped so lines are even rather than ragged."
+          "summary": "Headings wrapped so lines are even rather than ragged.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap",
+            "max": "reading"
+          }
         },
         {
           "id": "gradient-text",
@@ -6383,7 +7114,12 @@
           "parity": [
             "mantine:Text"
           ],
-          "summary": "Text filled with a palette gradient."
+          "summary": "Text filled with a palette gradient.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap",
+            "max": "reading"
+          }
         }
       ]
     },
@@ -6419,7 +7155,10 @@
             "mui:visuallyHidden",
             "antd:—"
           ],
-          "summary": "Content available to assistive technology and hidden from sight."
+          "summary": "Content available to assistive technology and hidden from sight.",
+          "sizing": {
+            "kind": "none"
+          }
         },
         {
           "id": "skip-link",
@@ -6447,7 +7186,11 @@
           "parity": [
             "—"
           ],
-          "summary": "A visually hidden link that appears on focus and jumps to the main region."
+          "summary": "A visually hidden link that appears on focus and jumps to the main region.",
+          "sizing": {
+            "kind": "hug",
+            "below": "grow"
+          }
         },
         {
           "id": "focus-trap",
@@ -6476,7 +7219,10 @@
             "mui:FocusTrap",
             "antd:—"
           ],
-          "summary": "A region that contains keyboard focus while active."
+          "summary": "A region that contains keyboard focus while active.",
+          "sizing": {
+            "kind": "none"
+          }
         },
         {
           "id": "transition",
@@ -6507,7 +7253,10 @@
             "mui:Fade/Grow/Slide",
             "antd:—"
           ],
-          "summary": "Entry and exit choreography bound to Prismata's timings and easings."
+          "summary": "Entry and exit choreography bound to Prismata's timings and easings.",
+          "sizing": {
+            "kind": "none"
+          }
         },
         {
           "id": "direction-provider",
@@ -6537,7 +7286,10 @@
             "mui:—",
             "antd:ConfigProvider"
           ],
-          "summary": "The scope declaring text direction for its subtree."
+          "summary": "The scope declaring text direction for its subtree.",
+          "sizing": {
+            "kind": "none"
+          }
         },
         {
           "id": "theme-provider",
@@ -6567,7 +7319,10 @@
             "mui:ThemeProvider",
             "antd:ConfigProvider"
           ],
-          "summary": "The scope supplying resolved Prismata tokens to its subtree."
+          "summary": "The scope supplying resolved Prismata tokens to its subtree.",
+          "sizing": {
+            "kind": "none"
+          }
         },
         {
           "id": "reduced-effects",
@@ -6597,7 +7352,10 @@
             "—"
           ],
           "note": "A compliant fallback never excuses an inaccessible default. Both presentations must pass.",
-          "summary": "The scope that replaces translucency and diffusion with solid equivalents."
+          "summary": "The scope that replaces translucency and diffusion with solid equivalents.",
+          "sizing": {
+            "kind": "none"
+          }
         },
         {
           "id": "resizable",
@@ -6635,7 +7393,11 @@
             "antd:Splitter"
           ],
           "note": "Layout settles after a measured size change; focus and hover states never animate.",
-          "summary": "A region whose size the person controls, with a visible grab handle."
+          "summary": "A region whose size the person controls, with a visible grab handle.",
+          "sizing": {
+            "kind": "container",
+            "below": "stack"
+          }
         },
         {
           "id": "watermark",
@@ -6662,7 +7424,10 @@
           "parity": [
             "antd:Watermark"
           ],
-          "summary": "A repeating mark layered over content."
+          "summary": "A repeating mark layered over content.",
+          "sizing": {
+            "kind": "fill"
+          }
         },
         {
           "id": "qr-code",
@@ -6690,7 +7455,10 @@
           "parity": [
             "antd:QRCode"
           ],
-          "summary": "Renders a value as a scannable code."
+          "summary": "Renders a value as a scannable code.",
+          "sizing": {
+            "kind": "fixed"
+          }
         },
         {
           "id": "click-away",
@@ -6716,7 +7484,10 @@
           "parity": [
             "mui:ClickAwayListener"
           ],
-          "summary": "Calls back when a pointer or focus leaves a subtree."
+          "summary": "Calls back when a pointer or focus leaves a subtree.",
+          "sizing": {
+            "kind": "none"
+          }
         },
         {
           "id": "animate-on-scroll",
@@ -6743,7 +7514,10 @@
           "parity": [
             "primereact:animateonscroll"
           ],
-          "summary": "Plays an entry recipe when an element first enters the viewport."
+          "summary": "Plays an entry recipe when an element first enters the viewport.",
+          "sizing": {
+            "kind": "none"
+          }
         },
         {
           "id": "no-ssr",
@@ -6770,7 +7544,10 @@
           "parity": [
             "mui:NoSsr"
           ],
-          "summary": "Defers rendering a subtree until the client."
+          "summary": "Defers rendering a subtree until the client.",
+          "sizing": {
+            "kind": "none"
+          }
         },
         {
           "id": "global-styles",
@@ -6797,7 +7574,10 @@
             "mui:CssBaseline",
             "mantine:Global"
           ],
-          "summary": "Applies Prismata's reset and base typography to a document."
+          "summary": "Applies Prismata's reset and base typography to a document.",
+          "sizing": {
+            "kind": "none"
+          }
         },
         {
           "id": "terminal",
@@ -6825,7 +7605,12 @@
           ],
           "status": "not-applicable",
           "why": "A shell emulator is an application, not a design-system component.",
-          "summary": "A shell emulator."
+          "summary": "A shell emulator.",
+          "sizing": {
+            "kind": "fill",
+            "below": "scroll",
+            "min": "column"
+          }
         },
         {
           "id": "border-beam",
@@ -6853,7 +7638,10 @@
           ],
           "status": "not-applicable",
           "why": "Prismata specifies edge treatment as the Resin optical rim. A second, unrelated mechanism for a moving border would contradict the material spec, and the ambient tier that would have owned it is deferred.",
-          "summary": "A travelling highlight around a border."
+          "summary": "A travelling highlight around a border.",
+          "sizing": {
+            "kind": "none"
+          }
         },
         {
           "id": "pressable",
@@ -6882,7 +7670,11 @@
           "parity": [
             "react-aria:Pressable"
           ],
-          "summary": "Makes any element respond to press across pointer, keyboard and touch."
+          "summary": "Makes any element respond to press across pointer, keyboard and touch.",
+          "sizing": {
+            "kind": "hug",
+            "below": "grow"
+          }
         },
         {
           "id": "focusable",
@@ -6910,7 +7702,11 @@
           "parity": [
             "react-aria:Focusable"
           ],
-          "summary": "Makes any element focusable with Prismata's focus ring."
+          "summary": "Makes any element focusable with Prismata's focus ring.",
+          "sizing": {
+            "kind": "hug",
+            "below": "grow"
+          }
         },
         {
           "id": "drag-handle",
@@ -6945,7 +7741,10 @@
             "react-aria:useDragAndDrop",
             "mui-x-tree-view:TreeItemDragAndDropOverlay"
           ],
-          "summary": "Click-and-drag reordering and transfer, by pointer and by keyboard."
+          "summary": "Click-and-drag reordering and transfer, by pointer and by keyboard.",
+          "sizing": {
+            "kind": "fixed"
+          }
         },
         {
           "id": "drop-indicator",
@@ -6973,7 +7772,10 @@
           "parity": [
             "react-aria:DropIndicator"
           ],
-          "summary": "Shows where a dragged item will land."
+          "summary": "Shows where a dragged item will land.",
+          "sizing": {
+            "kind": "fill"
+          }
         },
         {
           "id": "virtualizer",
@@ -7002,7 +7804,10 @@
             "react-aria:Virtualizer",
             "primereact:virtualscroller"
           ],
-          "summary": "Renders only what is near the viewport, for lists, grids and tables."
+          "summary": "Renders only what is near the viewport, for lists, grids and tables.",
+          "sizing": {
+            "kind": "none"
+          }
         },
         {
           "id": "shared-element-transition",
@@ -7029,7 +7834,10 @@
           "parity": [
             "react-aria:SharedElementTransition"
           ],
-          "summary": "Carries one element between two views so it reads as the same object."
+          "summary": "Carries one element between two views so it reads as the same object.",
+          "sizing": {
+            "kind": "none"
+          }
         },
         {
           "id": "toolbar",
@@ -7061,7 +7869,11 @@
             "material3:Bottom app bar",
             "fluent:Toolbar"
           ],
-          "summary": "A grouped set of controls with one tab stop."
+          "summary": "A grouped set of controls with one tab stop.",
+          "sizing": {
+            "kind": "fill",
+            "below": "collapse"
+          }
         },
         {
           "id": "router-provider",
@@ -7087,7 +7899,10 @@
           "parity": [
             "react-aria:RouterProvider"
           ],
-          "summary": "Hands the library the host application's navigation function."
+          "summary": "Hands the library the host application's navigation function.",
+          "sizing": {
+            "kind": "none"
+          }
         },
         {
           "id": "ssr-provider",
@@ -7113,7 +7928,10 @@
           "parity": [
             "react-aria:SSRProvider"
           ],
-          "summary": "Keeps generated ids stable across server and client."
+          "summary": "Keeps generated ids stable across server and client.",
+          "sizing": {
+            "kind": "none"
+          }
         }
       ]
     },
@@ -7151,7 +7969,12 @@
             "mui-x-charts:ChartContainer"
           ],
           "partOf": "analytics-panel",
-          "summary": "The shared frame every chart draws into: plot area, axes, grid, legend and tooltip slots."
+          "summary": "The shared frame every chart draws into: plot area, axes, grid, legend and tooltip slots.",
+          "sizing": {
+            "kind": "ratio",
+            "below": "simplify",
+            "min": "card"
+          }
         },
         {
           "id": "bar-chart",
@@ -7186,7 +8009,12 @@
             "primereact:chart",
             "hig:Charts"
           ],
-          "summary": "Categorical values as bars, grouped or stacked."
+          "summary": "Categorical values as bars, grouped or stacked.",
+          "sizing": {
+            "kind": "ratio",
+            "below": "simplify",
+            "min": "card"
+          }
         },
         {
           "id": "line-chart",
@@ -7220,7 +8048,12 @@
             "mui-x-charts:LineChart",
             "hig:Charts"
           ],
-          "summary": "Continuous values as lines, with optional points."
+          "summary": "Continuous values as lines, with optional points.",
+          "sizing": {
+            "kind": "ratio",
+            "below": "simplify",
+            "min": "card"
+          }
         },
         {
           "id": "area-chart",
@@ -7250,7 +8083,12 @@
           "parity": [
             "mantine:AreaChart"
           ],
-          "summary": "A line chart with the region beneath it filled."
+          "summary": "A line chart with the region beneath it filled.",
+          "sizing": {
+            "kind": "ratio",
+            "below": "simplify",
+            "min": "card"
+          }
         },
         {
           "id": "pie-chart",
@@ -7283,7 +8121,12 @@
           "parity": [
             "mui-x-charts:PieChart"
           ],
-          "summary": "Parts of a whole as segments."
+          "summary": "Parts of a whole as segments.",
+          "sizing": {
+            "kind": "ratio",
+            "below": "simplify",
+            "min": "card"
+          }
         },
         {
           "id": "donut-chart",
@@ -7313,7 +8156,12 @@
           "parity": [
             "mantine:DonutChart"
           ],
-          "summary": "A pie with a hole, often carrying a summary value."
+          "summary": "A pie with a hole, often carrying a summary value.",
+          "sizing": {
+            "kind": "ratio",
+            "below": "simplify",
+            "min": "card"
+          }
         },
         {
           "id": "scatter-chart",
@@ -7343,7 +8191,12 @@
           "parity": [
             "mui-x-charts:ScatterChart"
           ],
-          "summary": "Points in two dimensions."
+          "summary": "Points in two dimensions.",
+          "sizing": {
+            "kind": "ratio",
+            "below": "simplify",
+            "min": "card"
+          }
         },
         {
           "id": "radar-chart",
@@ -7374,7 +8227,12 @@
             "mui-x-charts:RadarChart",
             "primereact:chart"
           ],
-          "summary": "Several measures on radial axes."
+          "summary": "Several measures on radial axes.",
+          "sizing": {
+            "kind": "ratio",
+            "below": "simplify",
+            "min": "card"
+          }
         },
         {
           "id": "spark-line",
@@ -7402,7 +8260,12 @@
             "mui-x-charts:SparkLineChart",
             "mantine:Sparkline"
           ],
-          "summary": "A small trend line with no axes, sized to sit inside text or a cell."
+          "summary": "A small trend line with no axes, sized to sit inside text or a cell.",
+          "sizing": {
+            "kind": "fill",
+            "below": "simplify",
+            "min": "progress"
+          }
         },
         {
           "id": "gauge",
@@ -7430,7 +8293,10 @@
             "mui-x-charts:Gauge",
             "hig:Gauges"
           ],
-          "summary": "A single value against a range, drawn as an arc."
+          "summary": "A single value against a range, drawn as an arc.",
+          "sizing": {
+            "kind": "fixed"
+          }
         },
         {
           "id": "heatmap",
@@ -7460,7 +8326,12 @@
           "parity": [
             "mui-x-charts:Heatmap"
           ],
-          "summary": "A matrix of values shown as cell intensity."
+          "summary": "A matrix of values shown as cell intensity.",
+          "sizing": {
+            "kind": "ratio",
+            "below": "simplify",
+            "min": "card"
+          }
         },
         {
           "id": "funnel-chart",
@@ -7490,7 +8361,12 @@
           "parity": [
             "mui-x-charts:FunnelChart"
           ],
-          "summary": "Sequential stages narrowing toward an outcome."
+          "summary": "Sequential stages narrowing toward an outcome.",
+          "sizing": {
+            "kind": "ratio",
+            "below": "simplify",
+            "min": "card"
+          }
         },
         {
           "id": "chart-legend",
@@ -7523,7 +8399,11 @@
             "mui-x-charts:ChartsLegend"
           ],
           "partOf": "chart-surface",
-          "summary": "Names the series in a chart and toggles them."
+          "summary": "Names the series in a chart and toggles them.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap"
+          }
         },
         {
           "id": "chart-tooltip",
@@ -7556,7 +8436,12 @@
           "parity": [
             "mui-x-charts:ChartsTooltip"
           ],
-          "summary": "Values at a position, following the pointer or the focused item."
+          "summary": "Values at a position, following the pointer or the focused item.",
+          "sizing": {
+            "kind": "hug",
+            "below": "grow",
+            "max": "tooltip"
+          }
         },
         {
           "id": "calendar-heatmap",
@@ -7586,7 +8471,12 @@
           "parity": [
             "mui-x-charts:Heatmap"
           ],
-          "summary": "Daily values across weeks and months."
+          "summary": "Daily values across weeks and months.",
+          "sizing": {
+            "kind": "ratio",
+            "below": "simplify",
+            "min": "card"
+          }
         },
         {
           "id": "treemap",
@@ -7616,7 +8506,12 @@
           "parity": [
             "recharts:Treemap"
           ],
-          "summary": "Nested proportions as nested rectangles."
+          "summary": "Nested proportions as nested rectangles.",
+          "sizing": {
+            "kind": "ratio",
+            "below": "simplify",
+            "min": "card"
+          }
         },
         {
           "id": "sankey",
@@ -7646,7 +8541,12 @@
           "parity": [
             "recharts:Sankey"
           ],
-          "summary": "Flow between stages, with width as volume."
+          "summary": "Flow between stages, with width as volume.",
+          "sizing": {
+            "kind": "ratio",
+            "below": "simplify",
+            "min": "card"
+          }
         },
         {
           "id": "candlestick-chart",
@@ -7676,7 +8576,12 @@
           "parity": [
             "mui-x-charts:BarChart"
           ],
-          "summary": "Open, high, low and close per period."
+          "summary": "Open, high, low and close per period.",
+          "sizing": {
+            "kind": "ratio",
+            "below": "simplify",
+            "min": "card"
+          }
         },
         {
           "id": "waterfall-chart",
@@ -7706,7 +8611,12 @@
           "parity": [
             "mui-x-charts:BarChart"
           ],
-          "summary": "Cumulative effect of sequential changes."
+          "summary": "Cumulative effect of sequential changes.",
+          "sizing": {
+            "kind": "ratio",
+            "below": "simplify",
+            "min": "card"
+          }
         },
         {
           "id": "bullet-chart",
@@ -7734,7 +8644,12 @@
           "parity": [
             "mui-x-charts:Gauge"
           ],
-          "summary": "A measure against a target and qualitative ranges."
+          "summary": "A measure against a target and qualitative ranges.",
+          "sizing": {
+            "kind": "fill",
+            "below": "simplify",
+            "min": "progress"
+          }
         },
         {
           "id": "box-plot",
@@ -7764,7 +8679,12 @@
           "parity": [
             "recharts:Scatter"
           ],
-          "summary": "Distribution summary: quartiles, median and outliers."
+          "summary": "Distribution summary: quartiles, median and outliers.",
+          "sizing": {
+            "kind": "ratio",
+            "below": "simplify",
+            "min": "card"
+          }
         },
         {
           "id": "histogram",
@@ -7794,7 +8714,12 @@
           "parity": [
             "mui-x-charts:BarChart"
           ],
-          "summary": "Frequency across bins."
+          "summary": "Frequency across bins.",
+          "sizing": {
+            "kind": "ratio",
+            "below": "simplify",
+            "min": "card"
+          }
         },
         {
           "id": "geo-map",
@@ -7824,7 +8749,12 @@
           "parity": [
             "recharts:Customized"
           ],
-          "summary": "Values by region on a projected map."
+          "summary": "Values by region on a projected map.",
+          "sizing": {
+            "kind": "ratio",
+            "below": "simplify",
+            "min": "card"
+          }
         },
         {
           "id": "network-graph",
@@ -7854,7 +8784,12 @@
           "parity": [
             "primereact:organizationchart"
           ],
-          "summary": "Nodes and the edges between them."
+          "summary": "Nodes and the edges between them.",
+          "sizing": {
+            "kind": "ratio",
+            "below": "simplify",
+            "min": "card"
+          }
         }
       ]
     },
@@ -7905,7 +8840,11 @@
             "primereact:galleria",
             "mui:CardMedia"
           ],
-          "summary": "A media stage at a set aspect ratio holding the video, a caption cue above the transport, and the transport inset from the stage: play, skip, the scrubber with its two time readouts, mute and volume, then a settings menu (playback speed, subtitles and captions, caption style, audio track, quality), picture in picture and full screen."
+          "summary": "A media stage at a set aspect ratio holding the video, a caption cue above the transport, and the transport inset from the stage: play, skip, the scrubber with its two time readouts, mute and volume, then a settings menu (playback speed, subtitles and captions, caption style, audio track, quality), picture in picture and full screen.",
+          "sizing": {
+            "kind": "ratio",
+            "min": "column"
+          }
         },
         {
           "id": "audio-player",
@@ -7944,7 +8883,12 @@
           "parity": [
             "mantine:Audio"
           ],
-          "summary": "A Haze card holding the title and any secondary line (artist, episode, chapter), with the transport inset from its edge: play, skip, the scrubber with its two time readouts, mute and volume, and a settings menu for playback speed."
+          "summary": "A Haze card holding the title and any secondary line (artist, episode, chapter), with the transport inset from its edge: play, skip, the scrubber with its two time readouts, mute and volume, and a settings menu for playback speed.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap",
+            "min": "column"
+          }
         },
         {
           "id": "media-controls",
@@ -7975,7 +8919,12 @@
           "parity": [
             "mui:CardActions"
           ],
-          "summary": "The shared transport used by both players: play, skip, the scrubber between two time readouts, mute and volume, then the controls a player adds (settings, picture in picture, full screen)."
+          "summary": "The shared transport used by both players: play, skip, the scrubber between two time readouts, mute and volume, then the controls a player adds (settings, picture in picture, full screen).",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap",
+            "min": "column"
+          }
         },
         {
           "id": "gallery",
@@ -8012,7 +8961,11 @@
             "primereact:galleria",
             "mui:ImageList"
           ],
-          "summary": "A set of media with a full-screen viewer."
+          "summary": "A set of media with a full-screen viewer.",
+          "sizing": {
+            "kind": "container",
+            "below": "reflow"
+          }
         },
         {
           "id": "lightbox",
@@ -8045,7 +8998,13 @@
           "parity": [
             "primereact:image"
           ],
-          "summary": "A single media item enlarged over a scrim."
+          "summary": "A single media item enlarged over a scrim.",
+          "sizing": {
+            "kind": "fill",
+            "below": "grow",
+            "min": "column",
+            "max": "dialog"
+          }
         }
       ]
     },
@@ -8078,7 +9037,11 @@
           "parity": [
             "antd:Statistic"
           ],
-          "summary": "A monetary amount with its currency and locale."
+          "summary": "A monetary amount with its currency and locale.",
+          "sizing": {
+            "kind": "hug",
+            "below": "wrap"
+          }
         },
         {
           "id": "price-range",
@@ -8104,7 +9067,11 @@
           "parity": [
             "antd:Statistic"
           ],
-          "summary": "A from-to price, or a from price."
+          "summary": "A from-to price, or a from price.",
+          "sizing": {
+            "kind": "hug",
+            "below": "wrap"
+          }
         },
         {
           "id": "discount-badge",
@@ -8136,7 +9103,11 @@
             "antd:Tag"
           ],
           "partOf": "product-card",
-          "summary": "A reduction, as an amount or a percentage."
+          "summary": "A reduction, as an amount or a percentage.",
+          "sizing": {
+            "kind": "hug",
+            "below": "wrap"
+          }
         },
         {
           "id": "quantity-stepper",
@@ -8172,7 +9143,10 @@
             "react-aria:NumberField",
             "primereact:inputnumber"
           ],
-          "summary": "A bounded integer with decrement and increment."
+          "summary": "A bounded integer with decrement and increment.",
+          "sizing": {
+            "kind": "fixed"
+          }
         },
         {
           "id": "variant-selector",
@@ -8206,7 +9180,11 @@
             "mantine:SegmentedControl"
           ],
           "partOf": "product-card",
-          "summary": "Choice among product variants, with availability."
+          "summary": "Choice among product variants, with availability.",
+          "sizing": {
+            "kind": "fill",
+            "below": "wrap"
+          }
         },
         {
           "id": "stock-indicator",
@@ -8235,7 +9213,11 @@
           "parity": [
             "antd:Tag"
           ],
-          "summary": "Availability, with urgency where it applies."
+          "summary": "Availability, with urgency where it applies.",
+          "sizing": {
+            "kind": "hug",
+            "below": "wrap"
+          }
         },
         {
           "id": "product-card",
@@ -8272,7 +9254,12 @@
             "primereact:card",
             "mantine:Card"
           ],
-          "summary": "One product: media, name, price, rating and a primary action."
+          "summary": "One product: media, name, price, rating and a primary action.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "card"
+          }
         },
         {
           "id": "product-gallery",
@@ -8307,7 +9294,11 @@
           "parity": [
             "primereact:galleria"
           ],
-          "summary": "Product media with thumbnails and zoom."
+          "summary": "Product media with thumbnails and zoom.",
+          "sizing": {
+            "kind": "ratio",
+            "min": "column"
+          }
         },
         {
           "id": "cart-item",
@@ -8342,7 +9333,12 @@
           "parity": [
             "antd:List.Item"
           ],
-          "summary": "One line of a basket: product, quantity, price, remove."
+          "summary": "One line of a basket: product, quantity, price, remove.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "column"
+          }
         },
         {
           "id": "cart-summary",
@@ -8371,7 +9367,12 @@
           "parity": [
             "antd:Descriptions"
           ],
-          "summary": "Subtotal, discounts, shipping, tax and total."
+          "summary": "Subtotal, discounts, shipping, tax and total.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "card"
+          }
         },
         {
           "id": "coupon-input",
@@ -8408,7 +9409,12 @@
           "parity": [
             "antd:Input.Search"
           ],
-          "summary": "A code field with apply, validation and applied state."
+          "summary": "A code field with apply, validation and applied state.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "field"
+          }
         },
         {
           "id": "checkout-steps",
@@ -8444,7 +9450,11 @@
             "mui:Stepper"
           ],
           "partOf": "checkout-block",
-          "summary": "Progress through a purchase."
+          "summary": "Progress through a purchase.",
+          "sizing": {
+            "kind": "fill",
+            "below": "collapse"
+          }
         },
         {
           "id": "payment-method",
@@ -8479,7 +9489,12 @@
           "parity": [
             "antd:Radio.Group"
           ],
-          "summary": "Choice among stored or new payment methods."
+          "summary": "Choice among stored or new payment methods.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "card"
+          }
         },
         {
           "id": "address-form",
@@ -8514,7 +9529,12 @@
           "parity": [
             "antd:Form"
           ],
-          "summary": "A locale-aware address, with the right fields per country."
+          "summary": "A locale-aware address, with the right fields per country.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "field"
+          }
         },
         {
           "id": "order-summary",
@@ -8544,7 +9564,12 @@
           "parity": [
             "antd:Descriptions"
           ],
-          "summary": "A completed or pending order, with items and totals."
+          "summary": "A completed or pending order, with items and totals.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "card"
+          }
         },
         {
           "id": "shipping-selector",
@@ -8579,7 +9604,12 @@
           "parity": [
             "antd:Radio.Group"
           ],
-          "summary": "Delivery options with price and estimate."
+          "summary": "Delivery options with price and estimate.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "card"
+          }
         },
         {
           "id": "delivery-estimate",
@@ -8607,7 +9637,11 @@
           "parity": [
             "antd:Typography"
           ],
-          "summary": "When something will arrive."
+          "summary": "When something will arrive.",
+          "sizing": {
+            "kind": "hug",
+            "below": "wrap"
+          }
         },
         {
           "id": "wishlist-button",
@@ -8640,7 +9674,10 @@
           "parity": [
             "mantine:ActionIcon"
           ],
-          "summary": "Adds or removes an item from a saved list."
+          "summary": "Adds or removes an item from a saved list.",
+          "sizing": {
+            "kind": "fixed"
+          }
         },
         {
           "id": "review",
@@ -8671,7 +9708,12 @@
           "parity": [
             "primereact:rating"
           ],
-          "summary": "One review: rating, title, body, author and date."
+          "summary": "One review: rating, title, body, author and date.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "card"
+          }
         },
         {
           "id": "rating-summary",
@@ -8700,7 +9742,12 @@
             "primereact:rating"
           ],
           "partOf": "review",
-          "summary": "Average rating with a distribution."
+          "summary": "Average rating with a distribution.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "card"
+          }
         },
         {
           "id": "filter-panel",
@@ -8732,7 +9779,12 @@
             "antd:Collapse",
             "primereact:accordion"
           ],
-          "summary": "Faceted filters with counts and clear-all."
+          "summary": "Faceted filters with counts and clear-all.",
+          "sizing": {
+            "kind": "fill",
+            "below": "stack",
+            "min": "card"
+          }
         },
         {
           "id": "sort-select",
@@ -8770,7 +9822,11 @@
           "parity": [
             "antd:Select"
           ],
-          "summary": "Ordering for a product list."
+          "summary": "Ordering for a product list.",
+          "sizing": {
+            "kind": "fill",
+            "min": "field"
+          }
         },
         {
           "id": "compare-table",
@@ -8799,7 +9855,12 @@
           "parity": [
             "antd:Table"
           ],
-          "summary": "Products side by side by attribute."
+          "summary": "Products side by side by attribute.",
+          "sizing": {
+            "kind": "fill",
+            "below": "scroll",
+            "min": "column"
+          }
         },
         {
           "id": "recently-viewed",
@@ -8831,7 +9892,12 @@
           "parity": [
             "primereact:carousel"
           ],
-          "summary": "A horizontal strip of previously seen products."
+          "summary": "A horizontal strip of previously seen products.",
+          "sizing": {
+            "kind": "fill",
+            "below": "scroll",
+            "min": "column"
+          }
         }
       ]
     },
@@ -8870,7 +9936,12 @@
             "antd:Layout",
             "mui:Container"
           ],
-          "summary": "A full view with its own header, content region and chrome."
+          "summary": "A full view with its own header, content region and chrome.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "page-header",
@@ -8898,7 +9969,12 @@
             "antd:PageHeader",
             "mantine:Group"
           ],
-          "summary": "Title, description, breadcrumbs and page actions."
+          "summary": "Title, description, breadcrumbs and page actions.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "view-stack",
@@ -8933,7 +10009,11 @@
           "parity": [
             "react-aria:RouterProvider"
           ],
-          "summary": "Pushed views with a back affordance."
+          "summary": "Pushed views with a back affordance.",
+          "sizing": {
+            "kind": "fill",
+            "min": "column"
+          }
         },
         {
           "id": "master-detail",
@@ -8967,7 +10047,12 @@
           "parity": [
             "antd:Layout"
           ],
-          "summary": "A list beside the detail of its selection."
+          "summary": "A list beside the detail of its selection.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "split-view",
@@ -9003,7 +10088,12 @@
             "antd:Splitter",
             "hig:Split views"
           ],
-          "summary": "Two resizable regions."
+          "summary": "Two resizable regions.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "command-bar",
@@ -9032,7 +10122,11 @@
           "parity": [
             "mui:Toolbar"
           ],
-          "summary": "A context-sensitive row of actions for the current view."
+          "summary": "A context-sensitive row of actions for the current view.",
+          "sizing": {
+            "kind": "fill",
+            "below": "collapse"
+          }
         },
         {
           "id": "status-bar",
@@ -9061,7 +10155,11 @@
           "parity": [
             "antd:Layout.Footer"
           ],
-          "summary": "Persistent status at the edge of a view."
+          "summary": "Persistent status at the edge of a view.",
+          "sizing": {
+            "kind": "fill",
+            "below": "collapse"
+          }
         },
         {
           "id": "workspace",
@@ -9089,7 +10187,12 @@
           "parity": [
             "antd:Layout"
           ],
-          "summary": "A persistent multi-pane working area."
+          "summary": "A persistent multi-pane working area.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "focus-mode",
@@ -9123,7 +10226,12 @@
           "parity": [
             "mantine:AppShell"
           ],
-          "summary": "Hides chrome to leave one task visible."
+          "summary": "Hides chrome to leave one task visible.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "empty-screen",
@@ -9154,7 +10262,12 @@
             "antd:Empty",
             "mantine:Center"
           ],
-          "summary": "A whole view with nothing in it yet."
+          "summary": "A whole view with nothing in it yet.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "error-screen",
@@ -9184,7 +10297,12 @@
           "parity": [
             "antd:Result"
           ],
-          "summary": "A view that failed, with a way forward."
+          "summary": "A view that failed, with a way forward.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "loading-screen",
@@ -9216,7 +10334,12 @@
             "antd:Skeleton",
             "mantine:Skeleton"
           ],
-          "summary": "A whole view still arriving."
+          "summary": "A whole view still arriving.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "offline-screen",
@@ -9247,7 +10370,12 @@
           "parity": [
             "antd:Result"
           ],
-          "summary": "Connectivity lost, with what still works."
+          "summary": "Connectivity lost, with what still works.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "not-found-screen",
@@ -9277,7 +10405,12 @@
           "parity": [
             "antd:Result"
           ],
-          "summary": "The requested thing does not exist."
+          "summary": "The requested thing does not exist.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "permission-screen",
@@ -9308,7 +10441,12 @@
           "parity": [
             "antd:Result"
           ],
-          "summary": "Access is denied or must be granted."
+          "summary": "Access is denied or must be granted.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         }
       ]
     },
@@ -9347,7 +10485,12 @@
             "antd-pro:ProLayout",
             "mui-templates:Dashboard"
           ],
-          "summary": "Header, navigation rail, content grid and status bar."
+          "summary": "Header, navigation rail, content grid and status bar.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "metrics-row",
@@ -9376,7 +10519,12 @@
           "parity": [
             "antd-pro:StatisticCard"
           ],
-          "summary": "A row of KPI tiles that reflows by container width."
+          "summary": "A row of KPI tiles that reflows by container width.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "analytics-panel",
@@ -9407,7 +10555,12 @@
             "antd-pro:ChartCard",
             "mui-templates:Analytics"
           ],
-          "summary": "A chart with its controls, legend and range picker."
+          "summary": "A chart with its controls, legend and range picker.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "data-table-block",
@@ -9440,7 +10593,12 @@
             "antd-pro:ProTable",
             "mui-x-data-grid:DataGrid"
           ],
-          "summary": "A table with toolbar, filters, bulk actions and pagination."
+          "summary": "A table with toolbar, filters, bulk actions and pagination.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "crud-form-block",
@@ -9471,7 +10629,12 @@
           "parity": [
             "antd-pro:ProForm"
           ],
-          "summary": "A create or edit form with sections, validation and submit."
+          "summary": "A create or edit form with sections, validation and submit.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "settings-block",
@@ -9502,7 +10665,12 @@
           "parity": [
             "antd-pro:ProForm"
           ],
-          "summary": "Grouped preferences with immediate or deferred save."
+          "summary": "Grouped preferences with immediate or deferred save.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "auth-block",
@@ -9535,7 +10703,12 @@
             "mui-templates:SignIn",
             "mantine-ui:Authentication"
           ],
-          "summary": "Sign in, register, reset and verification."
+          "summary": "Sign in, register, reset and verification.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "profile-block",
@@ -9566,7 +10739,12 @@
           "parity": [
             "antd-pro:ProDescriptions"
           ],
-          "summary": "Identity, avatar, contact details and account actions."
+          "summary": "Identity, avatar, contact details and account actions.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "activity-feed",
@@ -9601,7 +10779,12 @@
             "antd:Timeline",
             "mantine:Timeline"
           ],
-          "summary": "Chronological events with actors and actions."
+          "summary": "Chronological events with actors and actions.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "notification-centre",
@@ -9637,7 +10820,12 @@
           "parity": [
             "antd:Notification"
           ],
-          "summary": "Grouped notifications with read state and actions."
+          "summary": "Grouped notifications with read state and actions.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "player-shell",
@@ -9668,7 +10856,12 @@
           "parity": [
             "primereact:galleria"
           ],
-          "summary": "A media surface with transport, queue and metadata."
+          "summary": "A media surface with transport, queue and metadata.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "playlist-block",
@@ -9704,7 +10897,12 @@
           "parity": [
             "react-aria:GridList"
           ],
-          "summary": "An ordered, reorderable queue with now-playing state."
+          "summary": "An ordered, reorderable queue with now-playing state.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "storefront-block",
@@ -9735,7 +10933,12 @@
           "parity": [
             "primeblocks:ecommerce"
           ],
-          "summary": "Product grid with filters, sort and pagination."
+          "summary": "Product grid with filters, sort and pagination.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "product-detail-block",
@@ -9764,7 +10967,12 @@
           "parity": [
             "primeblocks:ecommerce"
           ],
-          "summary": "Gallery, variants, price, stock and purchase action."
+          "summary": "Gallery, variants, price, stock and purchase action.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "checkout-block",
@@ -9796,7 +11004,12 @@
             "primeblocks:ecommerce",
             "mui-templates:Checkout"
           ],
-          "summary": "Steps, address, shipping, payment and the order summary."
+          "summary": "Steps, address, shipping, payment and the order summary.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "cart-drawer",
@@ -9831,7 +11044,13 @@
           "parity": [
             "antd:Drawer"
           ],
-          "summary": "The basket as a drawer, with items, totals and checkout."
+          "summary": "The basket as a drawer, with items, totals and checkout.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column",
+            "max": "dialog"
+          }
         },
         {
           "id": "pricing-block",
@@ -9861,7 +11080,12 @@
           "parity": [
             "mantine-ui:Pricing"
           ],
-          "summary": "Plan comparison with features and a call to action."
+          "summary": "Plan comparison with features and a call to action.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         },
         {
           "id": "onboarding-block",
@@ -9897,7 +11121,13 @@
           "parity": [
             "antd:Tour"
           ],
-          "summary": "A guided first-run sequence with progress."
+          "summary": "A guided first-run sequence with progress.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column",
+            "max": "dialog"
+          }
         },
         {
           "id": "search-block",
@@ -9937,7 +11167,13 @@
             "mantine:Spotlight",
             "primereact:autocomplete"
           ],
-          "summary": "Search with suggestions, recent queries and results."
+          "summary": "Search with suggestions, recent queries and results.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column",
+            "max": "dialog"
+          }
         },
         {
           "id": "editor-block",
@@ -9968,7 +11204,12 @@
             "primereact:editor",
             "mantine:RichTextEditor"
           ],
-          "summary": "A rich text surface with its toolbar and selection toolbar, a save state in words, and the save action."
+          "summary": "A rich text surface with its toolbar and selection toolbar, a save state in words, and the save action.",
+          "sizing": {
+            "kind": "fill",
+            "below": "reflow",
+            "min": "column"
+          }
         }
       ]
     }

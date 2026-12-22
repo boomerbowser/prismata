@@ -8,6 +8,12 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "grow",
+    "min": "column",
+    "max": "dialog"
+   },
    "uses": [
     "scrim"
    ],
@@ -92,6 +98,12 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "grow",
+    "min": "column",
+    "max": "dialog"
+   },
    "uses": [
     "scrim"
    ],
@@ -164,6 +176,11 @@
    "role": "overlay",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow",
+    "max": "popover"
    },
    "parts": [
     {
@@ -287,6 +304,11 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow",
+    "max": "popover"
+   },
    "uses": [
     "menu"
    ],
@@ -327,6 +349,11 @@
    "role": "overlay",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow",
+    "max": "popover"
    },
    "uses": [
     "overlay-arrow"
@@ -424,6 +451,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow",
+    "max": "popover"
+   },
    "uses": [
     "anchor",
     "avatar"
@@ -490,6 +522,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow",
+    "max": "tooltip"
+   },
    "uses": [
     "overlay-arrow"
    ],
@@ -544,6 +581,9 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "fill"
+   },
    "parts": [
     {
      "name": "Scene",
@@ -568,6 +608,9 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "none"
+   },
    "parts": []
   },
   {
@@ -575,6 +618,12 @@
    "role": "overlay",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "grow",
+    "min": "column",
+    "max": "dialog"
    },
    "parts": [
     {
@@ -653,6 +702,9 @@
    "role": "display",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fixed"
    },
    "parts": [
     {

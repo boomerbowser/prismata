@@ -38,7 +38,12 @@
         "hig:Alerts",
         "fluent:MessageBar"
       ],
-      "summary": "An inline banner with a semantic symbol, a title, body text and optional actions."
+      "summary": "An inline banner with a semantic symbol, a title, body text and optional actions.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "column"
+      }
     },
     {
       "id": "toast",
@@ -77,7 +82,13 @@
         "material3:Snackbar",
         "fluent:Toast"
       ],
-      "summary": "A transient floating Frost notification with a message and an optional single action."
+      "summary": "A transient floating Frost notification with a message and an optional single action.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "column",
+        "max": "toast"
+      }
     },
     {
       "id": "notification",
@@ -112,7 +123,12 @@
         "mantine:Notification",
         "mui:Alert"
       ],
-      "summary": "A persistent, dismissible message with a title, body, timestamp and actions."
+      "summary": "A persistent, dismissible message with a title, body, timestamp and actions.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "column"
+      }
     },
     {
       "id": "progress",
@@ -151,7 +167,11 @@
         "material3:Progress indicators",
         "fluent:ProgressBar"
       ],
-      "summary": "A determinate or indeterminate track showing work in flight."
+      "summary": "A determinate or indeterminate track showing work in flight.",
+      "sizing": {
+        "kind": "fill",
+        "min": "progress"
+      }
     },
     {
       "id": "ring-progress",
@@ -186,7 +206,10 @@
         "mui:CircularProgress",
         "antd:Progress type=circle"
       ],
-      "summary": "A circular track with a filled arc and an optional centre label."
+      "summary": "A circular track with a filled arc and an optional centre label.",
+      "sizing": {
+        "kind": "fixed"
+      }
     },
     {
       "id": "loader",
@@ -221,7 +244,10 @@
         "material3:Loading indicator",
         "fluent:Spinner"
       ],
-      "summary": "A compact indeterminate activity mark."
+      "summary": "A compact indeterminate activity mark.",
+      "sizing": {
+        "kind": "fixed"
+      }
     },
     {
       "id": "skeleton",
@@ -256,7 +282,10 @@
         "fluent:Skeleton"
       ],
       "note": "A skeleton must match the real layout. One that resolves into a different shape is a worse experience than a spinner.",
-      "summary": "Placeholder shapes matching the layout of content that is loading."
+      "summary": "Placeholder shapes matching the layout of content that is loading.",
+      "sizing": {
+        "kind": "fill"
+      }
     },
     {
       "id": "loading-overlay",
@@ -285,7 +314,10 @@
         "mui:Backdrop",
         "antd:Spin"
       ],
-      "summary": "A scrim over a region with a centred activity mark, blocking interaction."
+      "summary": "A scrim over a region with a centred activity mark, blocking interaction.",
+      "sizing": {
+        "kind": "fill"
+      }
     },
     {
       "id": "empty-state",
@@ -319,7 +351,12 @@
         "mui:—",
         "mantine:—"
       ],
-      "summary": "An explanation of why a region is empty, with the action that would fill it."
+      "summary": "An explanation of why a region is empty, with the action that would fill it.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "column"
+      }
     },
     {
       "id": "result",
@@ -355,7 +392,12 @@
         "mui:—",
         "mantine:—"
       ],
-      "summary": "A full-region outcome with a status symbol, title, explanation and next actions."
+      "summary": "A full-region outcome with a status symbol, title, explanation and next actions.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "column"
+      }
     },
     {
       "id": "popconfirm",
@@ -391,7 +433,12 @@
         "mantine:—"
       ],
       "note": "Consequential and irreversible actions belong in a dialog, not an inline confirm.",
-      "summary": "A small popover asking for confirmation next to the control that triggered it."
+      "summary": "A small popover asking for confirmation next to the control that triggered it.",
+      "sizing": {
+        "kind": "hug",
+        "below": "grow",
+        "max": "popover"
+      }
     },
     {
       "id": "tour",
@@ -425,7 +472,12 @@
         "antd:Tour",
         "primereact:tour"
       ],
-      "summary": "A sequence of steps that points at parts of the interface."
+      "summary": "A sequence of steps that points at parts of the interface.",
+      "sizing": {
+        "kind": "hug",
+        "below": "grow",
+        "max": "popover"
+      }
     },
     {
       "id": "semi-circle-progress",
@@ -455,7 +507,10 @@
       "parity": [
         "mantine:SemiCircleProgress"
       ],
-      "summary": "A half-ring showing progress toward a value."
+      "summary": "A half-ring showing progress toward a value.",
+      "sizing": {
+        "kind": "fixed"
+      }
     },
     {
       "id": "meter-group",
@@ -485,7 +540,11 @@
       "parity": [
         "primereact:metergroup"
       ],
-      "summary": "Several proportions shown on one bar."
+      "summary": "Several proportions shown on one bar.",
+      "sizing": {
+        "kind": "fill",
+        "min": "progress"
+      }
     },
     {
       "id": "banner",
@@ -522,7 +581,12 @@
         "material3:Banner",
         "fluent:MessageBar"
       ],
-      "summary": "A full-width message pinned to the top of a region."
+      "summary": "A full-width message pinned to the top of a region.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "column"
+      }
     }
   ]
 }

@@ -8,6 +8,10 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "wrap"
+   },
    "parts": [
     {
      "name": "Price",
@@ -37,6 +41,10 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "wrap"
+   },
    "parts": [
     {
      "name": "Price range",
@@ -50,6 +58,10 @@
    "role": "status",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "hug",
+    "below": "wrap"
    },
    "parts": [
     {
@@ -90,6 +102,9 @@
    "role": "range",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "fixed"
    },
    "parts": [
     {
@@ -165,6 +180,10 @@
    "role": "choice",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap"
    },
    "parts": [
     {
@@ -406,6 +425,10 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "wrap"
+   },
    "parts": [
     {
      "name": "Price",
@@ -491,6 +514,11 @@
    "role": "container",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "card"
    },
    "parts": [
     {
@@ -617,6 +645,10 @@
    "role": "media",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "ratio",
+    "min": "column"
    },
    "uses": [
     "lightbox"
@@ -755,6 +787,11 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Frame",
@@ -833,6 +870,11 @@
    "role": "container",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "card"
    },
    "parts": [
     {
@@ -946,6 +988,11 @@
    "role": "text-entry",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "field"
    },
    "parts": [
     {
@@ -1072,6 +1119,10 @@
    "role": "navigation",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "collapse"
    },
    "parts": [
     {
@@ -1239,6 +1290,11 @@
    "role": "choice",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "card"
    },
    "parts": [
     {
@@ -1435,6 +1491,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "field"
+   },
    "parts": [
     {
      "name": "Field 1",
@@ -1587,6 +1648,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "card"
+   },
    "parts": [
     {
      "name": "Frame",
@@ -1695,6 +1761,11 @@
    "role": "choice",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "card"
    },
    "parts": [
     {
@@ -1876,6 +1947,10 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "wrap"
+   },
    "parts": [
     {
      "name": "Calendar",
@@ -1912,6 +1987,9 @@
    "role": "toggle",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "fixed"
    },
    "parts": [
     {
@@ -1954,6 +2032,11 @@
    "role": "display",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "card"
    },
    "parts": [
     {
@@ -2014,6 +2097,11 @@
    "role": "display",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "card"
    },
    "parts": [
     {
@@ -2226,6 +2314,11 @@
    "role": "choice",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "card"
    },
    "parts": [
     {
@@ -2495,6 +2588,10 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
+   },
    "parts": [
     {
      "name": "Shell",
@@ -2622,6 +2719,11 @@
    "role": "display",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "scroll",
+    "min": "column"
    },
    "parts": [
     {
@@ -2752,6 +2854,11 @@
    "role": "container",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "scroll",
+    "min": "column"
    },
    "parts": [
     {
