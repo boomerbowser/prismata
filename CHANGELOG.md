@@ -19,6 +19,11 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ### Added
 
+- **The Swift package is published.** Each release pushes `packages/swift` to
+  `boomerbowser/prismata-swift` with a tag such as `5.1.0`, so a project adds
+  `.package(url: "https://github.com/boomerbowser/prismata-swift.git", from: "5.1.0")`
+  (Q-3 A; Meridian, 22 December 2026).
+
 - **`@prismata/core/geometry`** (`tokens/geometry.json`): every geometry path the component
   model names, with the baseline record's value at that path, its unit and the parts that use
   it. Before, 40 of the 42 paths resolved only in `baseline/record/seed.json`, which no package

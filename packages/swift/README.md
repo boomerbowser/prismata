@@ -17,6 +17,13 @@ split into layers.
 | `PrismataCurve` | a cubic Bézier timing curve |
 | `[PrismataShadowLayer]` | a shadow's layers in paint order. Elevation layers name the palette role they are inked with |
 
-Each core release attaches this folder as `PrismataCore-<version>.zip`, with `Package.swift` at
-its root, so it can be added to a project as a local package. It is also the content of the
-release-only repository Swift fetches by tag (Q-3 A), once that repository exists.
+## Using it
+
+```swift
+.package(url: "https://github.com/boomerbowser/prismata-swift.git", from: "5.1.0")
+```
+
+`boomerbowser/prismata-swift` is release-only: core's release workflow publishes this folder
+there at each version, with one commit and a tag such as `5.1.0` (Q-3 A). Each release also
+attaches it as `PrismataCore-<version>.zip`, to add to a project as a local package. Never commit
+to that repository; change the token files in core and release.

@@ -225,6 +225,20 @@ jobs:
           # A release (no suffix) is the repository's Latest release; a pre-release never is.
           make_latest: ${{ !contains(github.ref_name, '-') }}
 
+      # The Swift core package, PrismataCore, to its release-only repository (Q-3 A; Meridian,
+      # 22 December 2026): one commit and one tag per version, the tag without a "v" as SwiftPM
+      # resolves it. The deploy key writes to that repository only.
+      - name: Publish the Swift package to boomerbowser/prismata-swift
+        env:
+          SWIFT_DEPLOY_KEY: ${{ secrets.SWIFT_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SWIFT_DEPLOY_KEY" > ~/.ssh/prismata-swift
+          chmod 600 ~/.ssh/prismata-swift
+          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/prismata-swift -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+          tools/publish-swift.sh "${GITHUB_REF_NAME#v}"
+
       # Tell the sites that follow Prismata (prismata-preview and Prismata React's
       # documentation) that a version is on the registry, so each adopts it in
       # minutes rather than at its next hourly check. GITHUB_TOKEN cannot start a
