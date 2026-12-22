@@ -160,42 +160,61 @@ const everywhere = [
 const levels = { cue: -36, light: -40, breath: -42, peak: -17, unit: 'LUFS', duck: -6 }, soft = { above: 3600, attack: 2, sharp: 6 }, longest = { touch: STATE, whole: 450 };
 
 // ---------------------------------------------------------------- haptics (X-8; design 07 §3)
-// Meridian, 22 December 2026: "Haptics for all the platforms that support them, comprehensively drawn". A pattern is the
-// same performed action as the cue's sound. t: a tap [at ms, strength, crispness]; c: a hum [from ms, to ms, strength
-// at the start, at the end, crispness]. on: played by default; the rest are there for a product to turn on.
-const T = (at, i, s) => ({ k: 't', at, i, s }), C = (at, to, i, j, s) => ({ k: 'c', at, to, i, j, s });
-const hap = (id, on, p, m) => ({ id, on, pattern: p, ...m });
+// Meridian, 22 December 2026: "The haptics need more range, depth and variety to them, try to apply the same philosophy to
+// haptics that you applied to the main sound library, but make the haptics much more pronounced and distinct where they
+// need to be, and also much more gentle (yet also distinct) where they need to be." So each is built in the sound
+// library's passes, and lands with its sound's own contacts:
+//   contact  T, a tap [at ms, strength, crispness]          texture  rub, small slips [from, to, times apart, strength at each end, crispness]
+//   weight   B, the mass behind a contact, dying away        travel   C, a hum [from, to, strength at each end, crispness]
+// A hum stops short of the contact it leads to: the moment of nothing is what makes the contact land.
+// on: played by default; the rest are there for a product to turn on.
+const T = (at, i, s) => ({ k: 't', at, i, s }), C = (at, to, i, j, s) => ({ k: 'c', at, to, i, j, s }), B = (at, to, i) => C(at, to, i, 0, 0.05);
+const rub = (ats, i, j, s) => ats.map((at, n) => T(at, +(i + (j - i) * n / Math.max(1, ats.length - 1)).toFixed(2), s));
+const hap = (id, on, p, m) => ({ id, on, feel: m.feel, pattern: p.flat(), ...m });
 const HAPTIC = [
-  hap('tap', false, [T(0, 0.45, 0.35)], { ios: 'Impact, soft', pencil: 'Impact, soft', mac: null, a34: 'VIRTUAL_KEY', a30: 'LOW_TICK', win: 'Press' }),
-  hap('release', false, [T(0, 0.25, 0.5)], { ios: 'Impact, soft', pencil: 'Impact, soft', mac: null, a34: 'VIRTUAL_KEY_RELEASE', a30: 'TICK', win: 'Release' }),
-  hap('select', true, [C(0, 80, 0.06, 0.14, 0.3), T(82, 0.45, 0.4)], { ios: 'Selection changed', pencil: 'Alignment', mac: 'Alignment', a34: 'SEGMENT_TICK', a30: 'TICK', win: 'Click' }),
-  hap('toggle-on', true, [C(6, 104, 0.08, 0.28, 0.3), T(110, 0.4, 0.7), T(121, 0.7, 0.35)], { ios: '*', pencil: 'Impact, light', mac: 'Level change', a34: 'TOGGLE_ON', a30: 'TICK, CLICK', win: 'Click' }),
-  hap('toggle-off', true, [T(0, 0.5, 0.65), C(14, 120, 0.2, 0.02, 0.25)], { ios: '*', pencil: 'Impact, soft', mac: 'Generic', a34: 'TOGGLE_OFF', a30: 'CLICK, QUICK_FALL', win: 'Release' }),
-  hap('detent', true, [T(0, 0.35, 0.6)], { ios: 'Selection changed', pencil: 'Selection changed', mac: 'Level change', a34: 'SEGMENT_FREQUENT_TICK', a30: 'TICK', win: 'Step' }),
-  hap('limit', true, [T(0, 0.7, 0.2), C(8, 88, 0.25, 0.02, 0.1)], { ios: 'Impact, rigid', pencil: 'Impact, rigid', mac: 'Generic', a34: '*', a30: 'THUD', win: 'Collide' }),
-  hap('present', false, [C(0, 320, 0.26, 0.05, 0.2), T(330, 0.4, 0.15)], { ios: '*', pencil: 'Impact, soft', mac: 'Generic', a34: 'GESTURE_START', a30: 'SLOW_RISE, LOW_TICK', win: 'Grow' }),
-  hap('dismiss', false, [C(0, 280, 0.04, 0.2, 0.2)], { ios: '*', pencil: 'Impact, soft', mac: null, a34: 'GESTURE_END', a30: 'QUICK_FALL', win: 'Grow' }),
-  hap('focus', false, [T(0, 0.2, 0.5)], { ios: 'Selection changed', pencil: 'Selection changed', mac: null, a34: 'SEGMENT_FREQUENT_TICK', a30: 'LOW_TICK', win: 'Hover' }),
-  hap('arrive', false, [T(184, 0.25, 0.15)], { ios: 'Impact, soft', pencil: null, mac: null, a34: '*', a30: 'LOW_TICK', win: null }),
-  hap('success', true, [T(0, 0.3, 0.4), T(160, 0.8, 0.3)], { ios: 'Notification, success', pencil: 'Path completed', mac: 'Generic', a34: 'CONFIRM', a30: 'QUICK_RISE, CLICK', win: 'Success' }),
-  hap('attention', true, [T(0, 0.6, 0.2), T(190, 0.45, 0.2)], { ios: 'Notification, warning', pencil: 'Notification, warning', mac: 'Generic', a34: '*', a30: 'THUD, THUD', win: 'Click' }),
-  hap('danger', true, [C(0, 60, 0.05, 0.3, 0.2), T(62, 0.8, 0.25), C(178, 222, 0.05, 0.25, 0.2), T(224, 0.65, 0.2)], { ios: 'Notification, error', pencil: 'Notification, error', mac: 'Generic', a34: 'REJECT', a30: 'THUD, THUD', win: 'Error' }),
-  hap('lift', true, [T(0, 0.25, 0.4), C(18, 70, 0.12, 0.34, 0.15), T(78, 0.5, 0.45)], { ios: '*', pencil: 'Impact, medium', mac: 'Generic', a34: 'DRAG_START', a30: 'QUICK_RISE', win: 'Press' }),
-  hap('drop', true, [T(26, 0.7, 0.25), T(96, 0.25, 0.25), T(138, 0.12, 0.25)], { ios: '*', pencil: 'Impact, medium', mac: 'Alignment', a34: 'GESTURE_END', a30: 'THUD, LOW_TICK', win: 'Align' })];
-for (const h of HAPTIC) { // the two that take raw numbers, worked out from the pattern
-  const web = []; let end = 0; for (const e of h.pattern) { const at = e.at, ms = e.k === 't' ? Math.round(6 + 18 * e.i) : Math.round((e.to - e.at) * Math.max(e.i, e.j) * 0.5), a = web.length ? Math.max(8, at - end) : 0; if (e.k === 'c' && ms < 8) continue; if (web.length) web.push(a); web.push(ms); end = at + ms; } h.web = web;
-  h.pad = h.pattern.filter((e) => e.k === 't').map((e) => ({ at: e.at, ms: Math.round(24 + 30 * e.i), low: +(e.i * (1 - e.s)).toFixed(2), high: +(e.i * e.s).toFixed(2) })).concat(h.pattern.filter((e) => e.k === 'c' && e.to - e.at > 200).map((e) => ({ at: e.at, ms: e.to - e.at, low: 0, high: +Math.max(e.i, e.j).toFixed(2) }))).sort((x, y) => x.at - y.at); }
+  hap('tap', false, [T(0, 0.2, 0.7), T(14, 0.5, 0.15)], { feel: 'A light touch, then it gives', ios: '*', pencil: 'Impact, soft 60', mac: null, a34: 'VIRTUAL_KEY', a30: '*', win: 'Press' }),
+  hap('release', false, [C(0, 30, 0.04, 0.22, 0.3), T(38, 0.14, 0.95)], { feel: 'It pushes back up, with a small flick', ios: '*', pencil: 'Impact, light 30', mac: null, a34: 'VIRTUAL_KEY_RELEASE', a30: '*', win: 'Release' }),
+  hap('select', true, [rub([8, 32, 56], 0.1, 0.2, 0.8), T(82, 0.6, 0.6), B(94, 124, 0.3)], { feel: 'Three faint slips, then it seats', ios: '*', pencil: 'Alignment', mac: 'Alignment', a34: 'SEGMENT_TICK', a30: '*', win: 'Click' }),
+  hap('toggle-on', true, [C(6, 98, 0.06, 0.55, 0.3), T(110, 1, 0.9), B(122, 180, 0.8)], { feel: 'It resists more and more, then snaps home', ios: '*', pencil: 'Impact, heavy', mac: 'Alignment, Level change', a34: 'TOGGLE_ON', a30: '*', win: 'Click' }),
+  hap('toggle-off', true, [T(0, 0.65, 1), rub([34, 62, 98], 0.3, 0.12, 0.45), B(134, 180, 0.28)], { feel: 'A clean snap, then it falls loose', ios: '*', pencil: 'Impact, light', mac: 'Generic', a34: 'TOGGLE_OFF', a30: '*', win: 'Release' }),
+  hap('detent', true, [T(13, 0.36, 1)], { feel: 'One dry tick', ios: 'Selection changed', pencil: 'Selection changed', mac: 'Alignment', a34: 'SEGMENT_FREQUENT_TICK', a30: 'TICK 70', win: 'Step' }),
+  hap('limit', true, [T(0, 1, 0.1), B(22, 138, 0.9)], { feel: 'A dull wall, and you lean on it', ios: '*', pencil: 'Impact, rigid', mac: 'Level change', a34: '*', a30: '*', win: 'Collide' }),
+  hap('present', false, [rub([0, 24, 52, 86, 128, 180, 244], 0.32, 0.08, 0.6), T(328, 0.7, 0.1), B(346, 412, 0.45)], { feel: 'It runs, slows, and comes to rest', ios: '*', pencil: 'Impact, soft 70', mac: 'Generic', a34: 'GESTURE_START', a30: '*', win: 'Grow' }),
+  hap('dismiss', false, [C(0, 56, 0.42, 0.18, 0.1), rub([84, 128, 164, 194, 218, 238], 0.22, 0.05, 0.6)], { feel: 'A push, then it runs away to nothing', ios: '*', pencil: 'Impact, soft 30', mac: null, a34: 'GESTURE_END', a30: '*', win: 'Grow' }),
+  hap('focus', false, [C(0, 44, 0, 0.14, 0.2), C(44, 104, 0.14, 0, 0.2)], { feel: 'A brush, with no edge at all', ios: '*', pencil: 'Impact, soft 15', mac: null, a34: 'SEGMENT_FREQUENT_TICK', a30: '*', win: 'Hover' }),
+  hap('arrive', false, [C(20, 176, 0, 0.12, 0.35), C(184, 214, 0.1, 0.32, 0.05), B(214, 290, 0.32)], { feel: 'A page drifts in and settles softly', ios: '*', pencil: null, mac: null, a34: '*', a30: '*', win: null }),
+  hap('success', true, [C(0, 136, 0.05, 0.24, 0.15), T(148, 0.4, 1), T(162, 0.95, 0.35), C(184, 330, 0.6, 0, 0.12)], { feel: 'The lid comes down, latches, and rings warm', ios: '*', pencil: 'Path completed', mac: 'Alignment, Level change', a34: 'CONFIRM', a30: '*', win: 'Success' }),
+  hap('attention', true, [T(0, 0.8, 0.4), B(18, 58, 0.4), T(190, 0.55, 0.4), B(206, 238, 0.24)], { feel: 'Two round knocks, the second softer', ios: '*', pencil: 'Notification, warning', mac: 'Generic, Generic', a34: '*', a30: '*', win: 'Click' }),
+  hap('danger', true, [C(0, 52, 0.15, 0.75, 0.1), T(62, 1, 0.75), rub([86, 104, 120], 0.55, 0.25, 0.95), C(178, 214, 0.15, 0.55, 0.1), T(224, 0.85, 0.75), rub([248, 266], 0.4, 0.2, 0.95)], { feel: 'You pull, it stops dead, and the lock rattles', ios: '*', pencil: 'Notification, error', mac: 'Level change, Level change', a34: 'REJECT', a30: '*', win: 'Error' }),
+  hap('lift', true, [T(0, 0.22, 0.6), C(18, 68, 0.1, 0.6, 0.05), T(78, 0.3, 0.95), T(96, 0.12, 0.95)], { feel: 'You grip, the weight comes to you, the corner slips free', ios: '*', pencil: 'Impact, medium', mac: 'Alignment', a34: 'DRAG_START', a30: '*', win: 'Press' }),
+  hap('drop', true, [T(26, 1, 0.2), B(46, 84, 0.7), T(96, 0.42, 0.3), T(138, 0.16, 0.4)], { feel: 'Its whole weight lands, then two small bounces', ios: '*', pencil: 'Impact, heavy 80', mac: 'Level change', a34: 'GESTURE_END', a30: '*', win: 'Align' })];
+// What a moving finger feels, one small slip for every so many points travelled, as the sounds have a travel under it.
+// A swiped row pulls harder the nearer it is to letting go. A carried item has none: in the air, nothing rubs.
+const heldHaptic = [
+  { id: 'swipe', on: true, when: 'A swiped row, up to its commit point', every: 14, i: 0.1, j: 0.42, s: 0.7 },
+  { id: 'draw', on: false, when: 'A sheet or a pull to refresh', every: 22, i: 0.14, j: 0.14, s: 0.45 }];
+const at = (e, t) => (e.k === 't' ? 0 : t >= e.at && t < e.to ? e.i + (e.j - e.i) * (t - e.at) / (e.to - e.at) : 0), tapMs = (e) => Math.round(7 + 13 * (1 - e.s));
+for (const h of HAPTIC) { // the ones that take raw numbers, worked out from the pattern
+  const P = h.pattern, end = Math.max(...P.map((e) => (e.k === 't' ? e.at + tapMs(e) : e.to)));
+  // Android with strengths, [ms, 0 to 255]. A crisp tap is short, a dull one long; the curve keeps the faintest above what a hand can feel.
+  const amp = Array.from({ length: end }, (_, t) => { const tap = P.find((e) => e.k === 't' && t >= e.at && t < e.at + tapMs(e)); return tap ? tap.i : Math.max(...P.map((e) => at(e, Math.floor(t / 6) * 6 + 3))); }).map((v) => Math.round(255 * Math.max(0, v) ** 0.8));
+  h.wave = []; for (const v of amp) { const l = h.wave[h.wave.length - 1]; if (l && l[1] === v) l[0]++; else h.wave.push([1, v]); }
+  // The web has no strength, only length, so length carries it: a faint slip is 5ms, a wall over 50. A hum is a run of short pulses.
+  const on = []; for (const e of P) { if (e.k === 't') on.push([e.at, Math.round(4 + 44 * e.i ** 1.6 * (1.3 - 0.6 * e.s))]); else for (let t = e.at; t + 6 <= e.to; t += 24) { const v = at(e, t); if (v >= 0.1) on.push([t, Math.round(2 + 16 * v)]); } }
+  on.sort((x, y) => x[0] - y[0]); h.web = []; let z = 0; for (const [t, ms] of on) { const start = z ? Math.max(z + 6, t) : t; if (h.web.length) h.web.push(start - z); h.web.push(ms); z = start + ms; }
+  // Two motors: the low one for weight, the high one for crispness.
+  h.pad = P.flatMap((e) => { if (e.k === 't') return [{ at: e.at, ms: Math.round(24 + 36 * e.i), low: +(e.i * (1 - e.s)).toFixed(2), high: +(e.i * e.s).toFixed(2) }]; const r = [], n = Math.max(1, Math.round((e.to - e.at) / 50)), d = (e.to - e.at) / n; for (let q = 0; q < n; q++) { const v = at(e, e.at + d * (q + 0.5)); r.push({ at: Math.round(e.at + d * q), ms: Math.round(d), low: +(v * (1 - e.s)).toFixed(2), high: +(v * e.s).toFixed(2) }); } return r; }).sort((x, y) => x.at - y.at); }
 const hapticPlatforms = [
-  { id: 'iphone', name: 'iPhone', from: 'iOS 17', through: 'Feedback generators, then Core Haptics', plays: 'Strength and crispness over time', key: 'ios' },
-  { id: 'ipad', name: 'iPad: Pencil Pro, trackpad', from: 'iPadOS 17.5', through: 'Feedback generators at a point, canvas feedback', plays: 'The system’s patterns only', key: 'pencil' },
+  { id: 'iphone', name: 'iPhone', from: 'iOS 17', through: 'Core Haptics, then feedback generators', plays: 'Strength and crispness over time', key: 'ios' },
+  { id: 'ipad', name: 'iPad: Pencil Pro, trackpad', from: 'iPadOS 17.5', through: 'Feedback generators at a point, canvas feedback', plays: 'The system’s patterns only, some at a set strength', key: 'pencil' },
   { id: 'mac', name: 'Mac trackpad', from: 'macOS 14', through: 'Haptic feedback performer', plays: 'Three patterns, while a finger rests on it', key: 'mac' },
   { id: 'android36', name: 'Android 16', from: 'API 36', through: 'Vibration envelopes', plays: 'Strength and crispness over time', key: 'own' },
-  { id: 'android30', name: 'Android 11 to 15', from: 'API 30', through: 'Composed primitives', plays: 'The maker’s own ticks, clicks and thuds, at a set strength', key: 'a30' },
+  { id: 'android30', name: 'Android 8 to 15', from: 'API 26, ticks from 30', through: 'A waveform with strengths, or composed primitives', plays: 'Strength over time; crispness is how short a tap is', key: 'a30' },
   { id: 'android', name: 'Android constants', from: 'API 26', through: 'The view’s haptic constants', plays: 'The system’s pattern, tuned by the maker', key: 'a34' },
   { id: 'windows', name: 'Windows 11', from: 'SDK 28000', through: 'Input haptics manager', plays: 'Named waveforms, on a pen, touchpad or mouse', key: 'win' },
-  { id: 'web', name: 'Web', from: 'Where vibrate() exists', through: 'navigator.vibrate', plays: 'On and off, no strength', key: 'web' },
+  { id: 'web', name: 'Web', from: 'Where vibrate() exists', through: 'navigator.vibrate', plays: 'On and off, no strength: a stronger tap is a longer one', key: 'web' },
   { id: 'controller', name: 'Game controllers', from: 'Every system, television too', through: 'Two motors: low and high', plays: 'Strength in each motor', key: 'pad' }];
-const haptics = { cues: HAPTIC, platforms: hapticPlatforms, order: 'Android tries its constant first, because it follows the person’s setting, then the envelope, then primitives', repeatGap: 50, commitPoint: { cue: 'detent', android: 'GESTURE_THRESHOLD_ACTIVATE', from: 34 }, strength: { range: [0, 1.5], overall: 1, gentle: 0.6, cues: Object.fromEntries(HAPTIC.map((h) => [h.id, 1])) }, linux: 'Haptic touchpads reach an application only where the desktop passes them through (kernel 6.18 and later); controllers work today', without: ['Televisions themselves', 'Most mice, trackpads and tablets', 'Safari on iPhone'] };
+const haptics = { cues: HAPTIC, held: heldHaptic, platforms: hapticPlatforms, order: 'Prismata’s own pattern first: the envelope, then the waveform or primitives, sent as touch feedback so the person’s setting rules it. The system’s constant is what plays where strength cannot be set', repeatGap: 50, commitPoint: { cue: 'detent', android: 'GESTURE_THRESHOLD_ACTIVATE', from: 34 }, strength: { range: [0, 1.5], overall: 1, gentle: 0.6, cues: Object.fromEntries(HAPTIC.map((h) => [h.id, 1])) }, linux: 'Haptic touchpads reach an application only where the desktop passes them through (kernel 6.18 and later); controllers work today', without: ['Televisions themselves', 'Most mice, trackpads and tablets', 'Safari on iPhone'] };
 
 const out = { $what: 'The native, television, motion, sound and haptic additions to the baseline (R-68 to R-75). Written by baseline/native/tools/data.mjs.', status: { entries: 'confirmed', blocks: 'confirmed', recipes: 'confirmed', profiles: 'confirmed', room: 'confirmed', select: 'confirmed', sound: 'confirmed', haptics: 'for review' }, core: seed.core, recipes, profiles, room, select, sound: { name: 'Main', materials, props, voices, cues, held, travel, levels, soft, longest, gentle, volume, everywhere }, haptics };
 
@@ -220,6 +239,13 @@ for (const c of cues) if (c.heard.peak > 0.15) bad.push('peaks ' + c.id + ' ' + 
 for (const c of cues) console.log(c.id.padEnd(11), c.ms + 'ms', 'centre', c.heard.centre, 'attack', c.heard.attack, 'sharp', c.heard.sharp + '%', 'peak', c.heard.peak, 'at', c.heard.peakAt);
 for (const P of hapticPlatforms) if (!['own', 'web', 'pad'].includes(P.key)) for (const h of HAPTIC) if (!(P.key in h)) bad.push(P.id + ' has no answer for ' + h.id);
 for (const c of gentle.cues) { if (!c.events.length) continue; const q = c.heard, main = cues.find((z) => z.id === c.id).heard; if (c.events.some((e) => e.kind !== 'tone')) bad.push('gentle ' + c.id + ' has something other than a tone'); if (q.attack < gentle.soft.attack) bad.push('gentle ' + c.id + ' starts in ' + q.attack + 'ms'); if (q.sharp > gentle.soft.sharp || q.centre > 700) bad.push('gentle ' + c.id + ' is bright ' + q.centre); if (q.peak > main.peak * 0.5) bad.push('gentle ' + c.id + ' is not much quieter'); if (c.ms > longest.whole) bad.push('gentle ' + c.id + ' is long'); console.log('gentle', c.id.padEnd(11), c.ms + 'ms', 'centre', q.centre, 'attack', q.attack, 'peak', q.peak); }
+// range and variety: the wall and the brush are far apart, and no two cues feel alike
+const N = 52, env = (p) => { const n = N, lo = new Array(n).fill(0), hi = new Array(n).fill(0); for (const e of p) for (let t = e.at; t < (e.k === 't' ? e.at + tapMs(e) : e.to); t++) { const v = e.k === 't' ? e.i : at(e, t), b = Math.min(n - 1, 4 + Math.floor(t / 10)); lo[b] += v * (1 - e.s) / 10; hi[b] += v * e.s / 10; } return lo.concat(hi); }, size = (x) => Math.sqrt(x.reduce((q, v) => q + v * v, 0));
+const apart = (a, b) => { let m = 9; for (let k = -3; k <= 3; k++) { const c = a.map((_, i) => { const h = i < N ? 0 : N, j = i - h + k; return j < 0 || j > N - 1 ? 0 : b[h + j]; }); m = Math.min(m, size(a.map((v, i) => v - c[i])) / Math.max(size(a), size(b))); } return m; };
+const E = Object.fromEntries(HAPTIC.map((h) => [h.id, env(h.pattern)])), top = (id) => Math.max(...HAPTIC.find((h) => h.id === id).pattern.map((e) => Math.max(e.i, e.j || 0))), sizes = HAPTIC.map((h) => [h.id, size(E[h.id])]).sort((a, b) => a[1] - b[1]);
+for (const id of ['toggle-on', 'limit', 'danger', 'success', 'drop']) if (top(id) < 0.9) bad.push(id + ' is not pronounced'); for (const id of ['focus', 'release', 'arrive', 'detent']) if (top(id) > 0.4) bad.push(id + ' is not gentle');
+if (sizes[15][1] / sizes[0][1] < 8) bad.push('haptics have no range ' + (sizes[15][1] / sizes[0][1]).toFixed(1)); let near = [9]; HAPTIC.forEach((a, i) => HAPTIC.slice(i + 1).forEach((b) => { const d = apart(E[a.id], E[b.id]); if (d < near[0]) near = [d, a.id, b.id]; if (d < 0.5) bad.push('haptics feel alike: ' + a.id + ', ' + b.id + ' ' + d.toFixed(2)); }));
+console.log('haptics, gentlest to strongest:', sizes.map(([id, v]) => id + ' ' + v.toFixed(2)).join(', ')); console.log('nearest two:', near[1], near[2], near[0].toFixed(2), ' range', (sizes[15][1] / sizes[0][1]).toFixed(1) + 'x');
 if (bad.length) { console.error('fails:', bad); process.exit(1); }
 fs.writeFileSync(path.join(CORE, 'baseline/record/native.json'), JSON.stringify(out, null, 1) + '\n');
 console.log(`record/native.json: ${recipes.length} recipes, ${cues.length} cues; body text subtends ${room.distances.map((d) => d.name + ' ' + d.bodyDegrees + '°').join(', ')}`);

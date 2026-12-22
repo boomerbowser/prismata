@@ -49,7 +49,9 @@ test('the player opens nothing until it is turned on, holds the ceiling, and res
 
 test('every haptic cue has a pattern no longer than its sound, and an answer for every platform', () => {
   assert.deepEqual(haptics.cues.map((c) => c.id), sounds.cues.map((c) => c.id));
-  for (const h of haptics.cues) { const c = sounds.cues.find((q) => q.id === h.id); assert.ok(h.pattern.length); for (const e of h.pattern) assert.ok((e.to ?? e.at) <= c.ms && e.i <= 1 && e.s <= 1, h.id); for (const P of haptics.platforms) assert.ok(P.key === 'own' || P.key in h, `${h.id} on ${P.id}`); }
+  for (const h of haptics.cues) { const c = sounds.cues.find((q) => q.id === h.id); assert.ok(h.pattern.length); for (const e of h.pattern) assert.ok((e.to ?? e.at) <= c.ms && e.i <= 1 && e.s <= 1, h.id); for (const P of haptics.platforms) assert.ok(P.key === 'own' || P.key in h, `${h.id} on ${P.id}`); assert.ok(h.feel && h.wave.every(([ms, a]) => ms > 0 && a >= 0 && a <= 255), `${h.id} waveform`); assert.ok(h.wave.reduce((n, w) => n + w[0], 0) <= c.ms + 20, `${h.id} waveform length`); }
+  const top = (id) => Math.max(...haptics.cues.find((h) => h.id === id).wave.map((w) => w[1]));
+  assert.ok(Math.min(...['toggle-on', 'limit', 'success', 'danger', 'drop'].map(top)) > 230, 'the pronounced are pronounced'); assert.ok(Math.max(...['focus', 'release', 'arrive', 'detent'].map(top)) < 120, 'the gentle are gentle');
 });
 
 test('nothing else in core loads the sounds', () => {

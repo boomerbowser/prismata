@@ -3078,3 +3078,15 @@ What changed: `lift` was a run of small slips, which is what suction sounds like
 closing on the thing, its weight coming off the table, and the last corner leaving, with a travel so
 faint it only fills the gap. Its haptic is the same action. No other cue changed.
 
+### 22 December 2026, the haptics felt on a phone
+
+Meridian, after trying the first patterns on a Pixel 6 Pro in Chrome:
+
+> The haptics need more range, depth and variety to them, try to apply the same philosophy to haptics that you applied to the main sound library, but make the haptics much more pronounced and distinct where they need to be, and also much more gentle (yet also distinct) where they need to be.
+
+What they felt was Chrome's version, which can only switch a motor on and off, and patterns that were too
+much alike. Every pattern is redrawn in the sound library's passes: contact, weight, travel and texture. The
+strongest is about ten times the gentlest, and `data.mjs` fails if two cues feel alike. A swiped row and a sheet
+gain a faint slip under the moving finger. Prismata's own pattern now plays before the system's named one,
+because the named ones are what made different moments feel the same; it is sent as touch feedback, so the
+person's setting still rules it.

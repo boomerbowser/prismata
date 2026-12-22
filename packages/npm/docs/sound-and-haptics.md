@@ -74,16 +74,20 @@ A port renders at 48 kHz and lets the device resample, because the noise in a sl
 
 ## Haptics
 
-`@prismata/core/haptics` holds a pattern for each cue, the same action felt. `on` says whether it plays by default. Each platform's answer is beside it: the system's own pattern by name where it has one for the moment, and Prismata's, marked `*`, where it does not.
+`@prismata/core/haptics` holds a pattern for each cue, the same action felt. `on` says whether it plays by default. `feel` says it in words. Each is built like its sound, from contact, weight, travel and texture, so a switch going on resists and snaps home, a stop is a dull wall, and focus is a brush with no edge. Each platform's answer is beside it: Prismata's pattern, marked `*`, wherever strength can be set, and the system's own by name where it cannot.
 
 | Platform | Field | Plays through |
 |---|---|---|
-| iPhone | `ios` | Feedback generators, then Core Haptics |
+| iPhone | `ios` | Core Haptics, then feedback generators |
 | iPad with Pencil Pro or a haptic trackpad | `pencil` | Feedback generators at a point, canvas feedback |
 | Mac trackpad | `mac` | The haptic feedback performer |
-| Android | `a34`, then the pattern as an envelope (API 36), then `a30` | View constants, vibration envelopes, composed primitives |
+| Android | The pattern as an envelope (API 36), then `a30`, then `a34` | Vibration envelopes; a waveform with strengths (`wave`, pairs of milliseconds and 0 to 255) or composed primitives; view constants |
 | Windows 11 | `win` | The input haptics manager |
 | Web | `web` | `navigator.vibrate`, where it exists |
 | Game controllers, television included | `pad` | Two motors, low and high |
+
+Send an Android pattern as touch feedback, so the person's setting rules it. Not every Android 16 phone supports envelopes: ask, and fall back to `wave`.
+
+`held` is what a finger feels while it moves something: one small slip for every `every` points, from strength `i` to `j` as it nears the commit point. A carried item has none.
 
 In a pattern, `t` is a tap at a time, with a strength and a crispness; `c` is a hum between two times. A person's own setting always wins, and a repeated step fires no more often than every 50ms.

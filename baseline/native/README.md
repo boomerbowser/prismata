@@ -15,7 +15,7 @@ Every state of every new part is drawn, in light and dark.
 | `Television.sketch` | Room distance, the focus treatment, the television entries, the 4 television blocks and settings at room distance |
 | `Native motion.sketch` | The 11 recipes as frames, and motion by device |
 | `Sound and haptics.sketch` | Both sound libraries, their volumes and the platforms that play them; each cue's haptic pattern, and what each platform is asked for |
-| `preview/haptics.html` (here) | The haptic patterns to feel, through a phone, a controller or a computer's speakers |
+| `preview/haptics.html` (here) | The haptic patterns to feel, through a phone, a controller or a computer's speakers. `node tools/haptics-phone.mjs` plays them at every strength on an Android phone attached by USB |
 | `preview/index.html` (here) | The cues to hear and the recipes to see. The boards are the design; this page plays what they cannot |
 
 The boards use the baseline's own builder, read as it is. The ten approved documents, `build.js` and
@@ -74,7 +74,7 @@ in `../Prismata Native/` and their pictures, at half size, in `../record/native-
   an arrival comes to rest, a refusal stops short. If a voice does not
   convince, a recording of the real thing can take its place (design 07 §4.4). Spike S-10 listens on
   real speakers.
-- **The haptic mappings have not been felt.** Every name and version is
+- **The haptics have been played on one phone, a Pixel 6 Pro**, at every strength. An iPhone, a trackpad, a pen and a controller have not been tried, nor whether an iPhone's System Haptics switch silences Core Haptics. Every name and version is
   checked against Apple's, Google's, Microsoft's, Mozilla's or the kernel's reference. Spike S-09 confirms
   each one from a running build.
 - **Icons.** The set has none for a passkey, a cast target or a remote's select key. The boards use
