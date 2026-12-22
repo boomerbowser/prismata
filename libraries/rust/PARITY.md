@@ -19,7 +19,7 @@ guide:
 | **Scope** | Desktop Windows and Linux. macOS tolerated, not a target | Phones, tablets, desktops and televisions: Windows, Linux, macOS, iOS, iPadOS, tvOS, Android and Android TV |
 | **Overlap** | Apple platforms belong to the SwiftUI library and Android to the Compose library | The Rust library reaches the same devices on purpose. It is the choice for a product written in Rust, or one that wants a single codebase on every system. The SwiftUI, Compose and React Native libraries stay planned, and stay the choice for a product native to one vendor |
 | **Toolkit** | One toolkit, to be chosen from Xilem/Masonry, iced, egui and GPUI | None. The library owns its components, layout, painting and accessibility tree, and is *hosted*: in its own window, in a view inside a native application, or as a texture inside another Rust renderer. Below its components it still wraps maintained crates |
-| **System backdrops** | Never Mica, Acrylic or a compositor's blur | Still never in place of a Prismata material. Three bounded uses are allowed (see "How each contract lands") |
+| **System backdrops** | Never an operating-system window backdrop or a compositor's blur | Still never in place of a Prismata material. Three bounded uses are allowed (see "How each contract lands") |
 | **Name** | Prismata for Rust | **Prismata Rust**, matching Prismata React. The crate is still `prismata` |
 | **Licence** | Not decided | `MIT OR Apache-2.0` |
 
@@ -118,7 +118,7 @@ provides, and not before.
 
 | Contract | Windows | Linux |
 |---|---|---|
-| **Materials** (§2) | Draw all six materials in the library's own renderer. Mica and Acrylic are window backdrops, not in-window surfaces, so they never stand in for one. | Draw all six materials in the library's own renderer. Compositor blur (KWin's, for example) is not portable, so no material relies on it. |
+| **Materials** (§2) | Draw all six materials in the library's own renderer. Operating-system window backdrops are not in-window surfaces, so they never stand in for one. | Draw all six materials in the library's own renderer. Compositor blur (KWin's, for example) is not portable, so no material relies on it. |
 | **System backdrops** | Allowed in three bounded places only, each compared with the approved baseline before it ships: the wallpaper's influence under Plastic, diffusion beneath a surface that has left the window (a menu, for example), and window activation. | The same three, where the desktop offers them. Where it does not, Plastic keeps its own atmosphere and the surface stays inside the window. |
 | **No backdrop blur available** | `noBackdropFilter`: the opaque fill the branch names, never an unblurred translucent fill. | The same. |
 | **Reduced motion** (§4) | The "Animation effects" setting (`SPI_GETCLIENTAREAANIMATION`) | GNOME's `enable-animations`, and KDE's animation speed at its slowest setting |

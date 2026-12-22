@@ -13,7 +13,7 @@
  *             in baseline.
  *   lite      For devices that cannot afford live backdrop filters. Frost and
  *             free-standing Resin are painted from a frozen copy of Plastic's
- *             atmosphere, the way Mica samples the wallpaper once instead of
+ *             atmosphere, the way a window backdrop samples the wallpaper once instead of
  *             blurring live; controls above them drop their own blur, because
  *             what is behind them is already smooth. Never bends. Shaders do
  *             not run.
@@ -599,7 +599,7 @@
   }
 
   const OVERLAY_SURFACES = '.pr-overlay, .pr-mirage';
-  const PANEL_SURFACES = `.pr-frost, .pr-acrylic, .pr-resin, .pr-glass, .pr-dock, .pr-table-scroll, .pr-frost-haze, .pr-dialog, ${OVERLAY_SURFACES}`;
+  const PANEL_SURFACES = `.pr-frost, .pr-resin, .pr-glass, .pr-dock, .pr-table-scroll, .pr-frost-haze, .pr-dialog, ${OVERLAY_SURFACES}`;
   const CONTROL_SURFACES = 'button, a.pr-button, .pr-control, .pr-field-shell, .pr-resin-haze, .pr-status, .pr-group, .pr-choice, input[type=checkbox], input[type=radio]';
   const BEND_SURFACES = `${PANEL_SURFACES}, ${CONTROL_SURFACES}`;
   const LIGHT_CONTROLS = 'button, a.pr-button, .pr-control, .pr-field-shell, .pr-resin-haze, .pr-status, .pr-resin, .pr-glass, .pr-dock, .pr-group, .pr-choice.outline';
@@ -610,9 +610,9 @@
     if (name === 'glimmer') return 'resin';
     if (name !== 'reverie') return null;
     if (element.matches('dialog')) {
-      return element.matches('.pr-frost, .pr-acrylic') ? 'resin' : 'frost';
+      return element.matches('.pr-frost') ? 'resin' : 'frost';
     }
-    return element.querySelector(':scope > .pr-frost, :scope > .pr-acrylic') ? 'resin' : 'frost';
+    return element.querySelector(':scope > .pr-frost') ? 'resin' : 'frost';
   }
 
   function hasLiveBackdrop(element) {
@@ -662,7 +662,7 @@
     const style = getComputedStyle(element);
     const material = element.matches(OVERLAY_SURFACES)
       ? overlayMaterial(element)
-      : (element.matches('.pr-frost, .pr-acrylic, .pr-frost-haze') ? 'frost' : 'resin');
+      : (element.matches('.pr-frost, .pr-frost-haze') ? 'frost' : 'resin');
     if (!material) { unbend(element); return false; }
     const radius = parseFloat(style.borderTopLeftRadius) || 0;
     return applyShapeBend(material, box.width, box.height, radius, style, disperse, (val) => {
@@ -742,7 +742,7 @@
   /* ---------- the frozen atmosphere (lite tier, DOM) ---------- */
 
   /* The surfaces lite paints from Plastic's atmosphere. */
-  const FROZEN = '.pr-frost, .pr-acrylic, .pr-resin, .pr-glass, .pr-dock, .pr-table-scroll, .pr-frost-haze, .pr-dialog, .pr-group';
+  const FROZEN = '.pr-frost, .pr-resin, .pr-glass, .pr-dock, .pr-table-scroll, .pr-frost-haze, .pr-dialog, .pr-group';
   const PLASTIC = '.pr-plastic, .pr-foundation';
 
   /* Size each frozen surface's copy of the atmosphere to its Plastic and offset
