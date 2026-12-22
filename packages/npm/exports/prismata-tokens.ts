@@ -1,4 +1,4 @@
-// Prismata 5.0.0 design tokens.
+// Prismata 5.0.1 design tokens.
 // Generated from baseline/record/values.json. Do not edit by hand.
 
 export const prismataTokens = {

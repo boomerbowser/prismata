@@ -6,6 +6,8 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.0.1] - 2026-12-21
+
 ### Fixed
 
 - The travelling selection pill (`.pr-indicator.pill`) in a dock, tab strip, segmented control
