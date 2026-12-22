@@ -75,3 +75,11 @@ in that file's description saying so would save the next library the search.
 
 N-1 to N-6 unblock both libraries. N-3 and N-5 are the smallest and could be released
 first. Each row can be its own pull request.
+
+## 7. Built
+
+Meridian asked on 21 December 2026 for this request to be fulfilled. Each row is marked here as it lands.
+
+| # | Built as |
+|---|---|
+| N-3 | `tokens/geometry.json` (export `@prismata/core/geometry`): the 42 paths the model names, each with the record's value, its unit and the parts that use it. Written by `tools/build-geometry.cjs` from `seed.json`, which it only reads |

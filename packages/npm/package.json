@@ -25,6 +25,7 @@
     ".": "./exports/prismata-tokens.ts",
     "./tokens": "./tokens/prismata.tokens.json",
     "./states": "./tokens/states.json",
+    "./geometry": "./tokens/geometry.json",
     "./components": "./tokens/components/index.json",
     "./components/*": "./tokens/components/*",
     "./css": "./assets/prismata.css",

@@ -25,6 +25,7 @@ const run = (script) =>
 run('generators/values.mjs');
 run('tools/build-tokens.cjs');
 run('tools/build-components.cjs'); // the component model, and the catalogue's anatomy from it
+run('tools/build-geometry.cjs'); // the geometry the model names, from the record (N-3)
 run('tools/build-catalogue.cjs');
 /* The surface recipes read the vocabulary the catalogue build has just
    validated and the stylesheet, and write them as token references for the

@@ -1,0 +1,721 @@
+{
+ "$description": "The geometry the component model names (tokens/components/), by the same paths, with the baseline record's value at each. Generated from baseline/record/seed.json by tools/build-geometry.cjs; do not edit. A number is a length in pt (1pt = 1 CSS px = 1 iOS pt = 1 Android dp) unless its unit says otherwise. A string names a shape, a material or a role in Prismata's own terms. N-3 of proposals/2026-12-21-native-export-request.md.",
+ "paths": {
+  "batch3.geometry.layout.ring": {
+   "value": 56,
+   "unit": "pt",
+   "usedBy": [
+    "ring-progress / Activity: size",
+    "ring-progress / Track: size",
+    "ring-progress / Value arc: size"
+   ]
+  },
+  "batch3.geometry.layout.ringStroke": {
+   "value": 6,
+   "unit": "pt",
+   "usedBy": [
+    "ring-progress / Activity: stroke",
+    "ring-progress / Track: stroke",
+    "ring-progress / Value arc: stroke",
+    "semi-circle-progress / Activity: stroke",
+    "semi-circle-progress / Half ring: stroke",
+    "semi-circle-progress / Track: stroke",
+    "semi-circle-progress / Value arc: stroke"
+   ]
+  },
+  "batch3.geometry.overlayArrow.radius": {
+   "value": 3,
+   "unit": "pt",
+   "usedBy": [
+    "overlay-arrow / Arrow: corner",
+    "popconfirm / Arrow: corner",
+    "popover / Arrow: corner",
+    "tooltip / Arrow: corner"
+   ]
+  },
+  "batch3.geometry.overlayArrow.size": {
+   "value": 14,
+   "unit": "pt",
+   "usedBy": [
+    "overlay-arrow / Arrow: size",
+    "popconfirm / Arrow: size",
+    "popover / Arrow: size",
+    "tooltip / Arrow: size"
+   ]
+  },
+  "batch3.geometry.toastStack": {
+   "value": 12,
+   "unit": "pt",
+   "usedBy": [
+    "toast / Behind: offset"
+   ]
+  },
+  "batch3.geometry.tooltipRadius": {
+   "value": 18,
+   "unit": "pt",
+   "usedBy": [
+    "overlay-arrow / Overlay: corner",
+    "tooltip / Panel: corner"
+   ]
+  },
+  "control.height": {
+   "value": 48,
+   "unit": "pt",
+   "usedBy": [
+    "bottom-navigation / Plane: height",
+    "dock / Plane: height",
+    "pagination / Shell: height",
+    "patterns / Shell: height",
+    "segmented-control / Plane: height",
+    "tabs / Plane: height"
+   ]
+  },
+  "control.labelInk": {
+   "value": {
+    "neutral": "text",
+    "primary": "on-primary",
+    "secondary": "on-secondary",
+    "quiet": "text",
+    "danger": "text"
+   },
+   "usedBy": [
+    "patterns / Label: ink"
+   ]
+  },
+  "control.labelWeight": {
+   "value": 750,
+   "unit": "font weight",
+   "usedBy": [
+    "patterns / Label: weight"
+   ]
+  },
+  "control.light.blur": {
+   "value": 2,
+   "unit": "pt",
+   "usedBy": [
+    "app-shell / Light: blur",
+    "bottom-navigation / Light: blur",
+    "dock / Light: blur",
+    "pagination / Light: blur",
+    "patterns / Light: blur",
+    "segmented-control / Light: blur",
+    "tabs / Light: blur"
+   ]
+  },
+  "control.light.inset": {
+   "value": 2,
+   "unit": "pt",
+   "usedBy": [
+    "app-shell / Light: inset",
+    "bottom-navigation / Light: inset",
+    "dock / Light: inset",
+    "pagination / Light: inset",
+    "patterns / Light: inset",
+    "segmented-control / Light: inset",
+    "tabs / Light: inset"
+   ]
+  },
+  "control.minTarget": {
+   "value": 44,
+   "unit": "pt",
+   "usedBy": [
+    "address-form / Submit: height",
+    "banner / Dismiss: height",
+    "cart-summary / Checkout: height",
+    "close-button / Button: height",
+    "coupon-input / Apply: height",
+    "filter-panel / Shell: height",
+    "filter-panel / Shell: minTarget",
+    "patterns / Shell: minTarget",
+    "popconfirm / Trigger: height",
+    "split-view / Divider shell: minTarget",
+    "wishlist-button / Wishlist: height"
+   ]
+  },
+  "control.pad.fills": {
+   "value": {
+    "neutral": "haze-fill",
+    "primary": "primary",
+    "secondary": "secondary",
+    "quiet": null,
+    "danger": "haze-fill"
+   },
+   "usedBy": [
+    "patterns / Pad: fill"
+   ]
+  },
+  "control.pad.inset": {
+   "value": 8,
+   "unit": "pt",
+   "usedBy": [
+    "pagination / Pad: inset",
+    "patterns / Pad: inset"
+   ]
+  },
+  "control.padX": {
+   "value": 24,
+   "unit": "pt",
+   "usedBy": [
+    "patterns / Label: padX"
+   ]
+  },
+  "control.shell.corner": {
+   "value": "capsule",
+   "usedBy": [
+    "app-shell / Dock: corner",
+    "bottom-navigation / Plane: corner",
+    "dock / Plane: corner",
+    "filter-panel / Shell: corner",
+    "pagination / Shell: corner",
+    "patterns / Shell: corner",
+    "segmented-control / Plane: corner",
+    "tabs / Plane: corner"
+   ]
+  },
+  "control.shell.rim": {
+   "value": "rim",
+   "usedBy": [
+    "app-shell / Dock: rim",
+    "bottom-navigation / Plane: rim",
+    "dock / Plane: rim",
+    "filter-panel / Shell: rim",
+    "pagination / Shell: rim",
+    "patterns / Shell: rim",
+    "segmented-control / Plane: rim",
+    "tabs / Plane: rim"
+   ]
+  },
+  "control.states.loading.progress.size": {
+   "value": 16,
+   "unit": "pt",
+   "usedBy": [
+    "loading-overlay / Activity: size"
+   ]
+  },
+  "control.states.loading.progress.stroke": {
+   "value": 2,
+   "unit": "pt",
+   "usedBy": [
+    "loading-overlay / Activity: stroke"
+   ]
+  },
+  "icon.field": {
+   "value": 50,
+   "unit": "pt",
+   "usedBy": [
+    "date-input / Well: height",
+    "date-time-picker / Well: height",
+    "number-input / Well: height",
+    "password-input / Well: height",
+    "quantity-stepper / Well: height",
+    "search-input / Well: height"
+   ]
+  },
+  "inputGeometry.checkbox.box": {
+   "value": 26,
+   "unit": "pt",
+   "usedBy": [
+    "checkbox / Shell: size",
+    "checkbox-group / Shell: size",
+    "payment-method / Radio: size",
+    "radio / Shell: size",
+    "radio-group / Shell: size",
+    "shipping-selector / Radio: size"
+   ]
+  },
+  "inputGeometry.checkbox.radius": {
+   "value": 9,
+   "unit": "pt",
+   "usedBy": [
+    "checkbox / Shell: corner",
+    "checkbox-group / Shell: corner"
+   ]
+  },
+  "inputGeometry.chip.h": {
+   "value": 32,
+   "unit": "pt",
+   "usedBy": [
+    "chip / Shell: height"
+   ]
+  },
+  "inputGeometry.dropzone.minH": {
+   "value": 120,
+   "unit": "pt",
+   "usedBy": [
+    "dropzone / Well: minHeight",
+    "upload-zone / Well: minHeight"
+   ]
+  },
+  "inputGeometry.field.minH": {
+   "value": 44,
+   "unit": "pt",
+   "usedBy": [
+    "address-form / Postcode well: height",
+    "address-form / Well: height",
+    "auth-block / Well: height",
+    "autocomplete / Well: height",
+    "cascader / Well: height",
+    "checkout-block / Well: height",
+    "color-input / Well: height",
+    "combobox / Well: height",
+    "coupon-input / Well: height",
+    "crud-form-block / Well: height",
+    "fieldset / Well: height",
+    "form-field / Well: height",
+    "json-input / Well: height",
+    "mask-input / Well: height",
+    "mentions / Well: height",
+    "multi-select / Tag 1: height",
+    "multi-select / Tag 2: height",
+    "multi-select / Tag 3: height",
+    "multi-select / Well: height",
+    "native-select / Well: height",
+    "pin-input / Well: height",
+    "rich-text-surface / Flat well: height",
+    "rich-text-surface / Well: height",
+    "select / Well: height",
+    "sort-select / Well: height",
+    "tags-input / Tag 1: height",
+    "tags-input / Tag 2: height",
+    "tags-input / Tag 3: height",
+    "tags-input / Well: height",
+    "text-input / Flat well: height",
+    "text-input / Well: height",
+    "textarea / Flat well: height",
+    "textarea / Well: height",
+    "time-input / Well: height",
+    "token-field / Tag 1: height",
+    "token-field / Tag 2: height",
+    "token-field / Well: height"
+   ]
+  },
+  "inputGeometry.rating.symbol": {
+   "value": 24,
+   "unit": "pt",
+   "usedBy": [
+    "rating / Symbol: size"
+   ]
+  },
+  "inputGeometry.slider.thumb": {
+   "value": 26,
+   "unit": "pt",
+   "usedBy": [
+    "color-slider / Thumb: size",
+    "range-slider / End: size",
+    "range-slider / Start: size",
+    "slider / Thumb: size"
+   ]
+  },
+  "inputGeometry.slider.track": {
+   "value": 8,
+   "unit": "pt",
+   "usedBy": [
+    "range-slider / Track: height",
+    "slider / Track: height"
+   ]
+  },
+  "inputGeometry.switch.h": {
+   "value": 28,
+   "unit": "pt",
+   "usedBy": [
+    "switch / Track: height"
+   ]
+  },
+  "inputGeometry.switch.w": {
+   "value": 44,
+   "unit": "pt",
+   "usedBy": [
+    "switch / Track: width"
+   ]
+  },
+  "progressBar.height": {
+   "value": 8,
+   "unit": "pt",
+   "usedBy": [
+    "progress / Fill: height",
+    "progress / Track: height"
+   ]
+  },
+  "progressBar.radius": {
+   "value": "pill",
+   "usedBy": [
+    "progress / Track: corner"
+   ]
+  },
+  "progressBar.stillSegment.centre": {
+   "value": 0.5,
+   "unit": "ratio of the track",
+   "usedBy": [
+    "progress / Still segment: centre"
+   ]
+  },
+  "progressBar.stillSegment.width": {
+   "value": 0.4,
+   "unit": "ratio of the track",
+   "usedBy": [
+    "progress / Still segment: width"
+   ]
+  },
+  "shape.frostRadius": {
+   "value": 34,
+   "unit": "pt",
+   "usedBy": [
+    "alert / Panel: corner",
+    "app-bar / Bar: corner",
+    "app-shell / App bar: corner",
+    "app-shell / Sidebar: corner",
+    "audio-player / Menu: corner",
+    "autocomplete / List: corner",
+    "banner / Panel: corner",
+    "blockquote / Frame: corner",
+    "calendar / Frame: corner",
+    "caption / Frame: corner",
+    "card / Panel: corner",
+    "carousel / Frame: corner",
+    "cart-drawer / Drawer: corner",
+    "cascader / List: corner",
+    "chart-tooltip / Tooltip: corner",
+    "checkout-block / Checkout: corner",
+    "click-away / Menu: corner",
+    "color-input / List: corner",
+    "combobox / List: corner",
+    "crud-form-block / Form: corner",
+    "dashboard-shell / App bar: corner",
+    "dashboard-shell / Sidebar: corner",
+    "date-input / List: corner",
+    "date-time-picker / List: corner",
+    "description-list / Panel: corner",
+    "dialog / Frame: corner",
+    "drawer / Panel: corner",
+    "editor-block / Editor: corner",
+    "empty-screen / Panel: corner",
+    "empty-state / Panel: corner",
+    "error-screen / Panel: corner",
+    "filter-panel / Frame: corner",
+    "floating-window / Frame: corner",
+    "focus-mode / Canvas: corner",
+    "focus-mode / Top bar: corner",
+    "hover-card / Panel: corner",
+    "image / Frame: corner",
+    "image-list / Frame: corner",
+    "master-detail / List pane: corner",
+    "mentions / List: corner",
+    "menubar / Menu: corner",
+    "multi-select / List: corner",
+    "nav-rail / Rail: corner",
+    "navigation-menu / Panel: corner",
+    "not-found-screen / Panel: corner",
+    "notification / Panel: corner",
+    "notification-centre / Notifications: corner",
+    "offline-screen / Panel: corner",
+    "onboarding-block / Panel: corner",
+    "overflow-list / Menu: corner",
+    "page-header / Header: corner",
+    "permission-screen / Panel: corner",
+    "popconfirm / Panel: corner",
+    "popover / Panel: corner",
+    "product-card / Panel: corner",
+    "qr-code / Frame: corner",
+    "rating-summary / Frame: corner",
+    "reduced-effects / Panel: corner",
+    "result / Panel: corner",
+    "review / Frame: corner",
+    "screen / Top bar: corner",
+    "select / List: corner",
+    "sort-select / List: corner",
+    "stat-card / Panel: corner",
+    "statistic / Panel: corner",
+    "status-bar / Window chrome: corner",
+    "storefront-block / Panel: corner",
+    "submenu / Menu: corner",
+    "submenu / Submenu: corner",
+    "tabs / Tab panel: corner",
+    "toast / Behind: corner",
+    "toast / Panel: corner",
+    "tour / Panel: corner",
+    "video-player / Menu: corner",
+    "view-stack / Top bar: corner",
+    "visually-hidden / Shown: corner",
+    "watermark / Document: corner",
+    "workspace / Canvas: corner",
+    "workspace / Inspector: corner",
+    "workspace / Sidebar: corner"
+   ]
+  },
+  "shape.pill": {
+   "value": "capsule",
+   "usedBy": [
+    "banner / Reading: corner",
+    "chip / Shell: corner",
+    "discount-badge / Fill: corner",
+    "meter-group / Meter: corner",
+    "payment-method / Radio: corner",
+    "popconfirm / Reading: corner",
+    "radio / Shell: corner",
+    "radio-group / Shell: corner",
+    "shipping-selector / Radio: corner",
+    "toast / Reading: corner"
+   ]
+  },
+  "shape.radius": {
+   "value": 28,
+   "unit": "pt",
+   "usedBy": [
+    "context-menu / Panel: corner",
+    "menu / Panel: corner"
+   ]
+  },
+  "shape.wellRadius": {
+   "value": 21,
+   "unit": "pt",
+   "usedBy": [
+    "address-form / Postcode well: corner",
+    "address-form / Shell: corner",
+    "address-form / Well: corner",
+    "auth-block / Shell: corner",
+    "auth-block / Well: corner",
+    "autocomplete / Shell: corner",
+    "autocomplete / Well: corner",
+    "cascader / Shell: corner",
+    "cascader / Well: corner",
+    "checkout-block / Shell: corner",
+    "checkout-block / Well: corner",
+    "color-input / Shell: corner",
+    "color-input / Well: corner",
+    "combobox / Shell: corner",
+    "combobox / Well: corner",
+    "coupon-input / Shell: corner",
+    "coupon-input / Well: corner",
+    "crud-form-block / Shell: corner",
+    "crud-form-block / Well: corner",
+    "date-input / Shell: corner",
+    "date-input / Well: corner",
+    "date-time-picker / Shell: corner",
+    "date-time-picker / Well: corner",
+    "dropzone / Shell: corner",
+    "dropzone / Well: corner",
+    "fieldset / Shell: corner",
+    "fieldset / Well: corner",
+    "file-input / Row: corner",
+    "form-field / Shell: corner",
+    "form-field / Well: corner",
+    "json-input / Shell: corner",
+    "json-input / Well: corner",
+    "mask-input / Shell: corner",
+    "mask-input / Well: corner",
+    "mentions / Shell: corner",
+    "mentions / Well: corner",
+    "multi-select / Shell: corner",
+    "multi-select / Well: corner",
+    "native-select / Shell: corner",
+    "native-select / Well: corner",
+    "number-input / Shell: corner",
+    "number-input / Well: corner",
+    "password-input / Shell: corner",
+    "password-input / Well: corner",
+    "pin-input / Shell: corner",
+    "pin-input / Well: corner",
+    "quantity-stepper / Shell: corner",
+    "quantity-stepper / Well: corner",
+    "rich-text-surface / Flat well: corner",
+    "rich-text-surface / Shell: corner",
+    "rich-text-surface / Well: corner",
+    "search-input / Shell: corner",
+    "search-input / Well: corner",
+    "select / Shell: corner",
+    "select / Well: corner",
+    "sort-select / Shell: corner",
+    "sort-select / Well: corner",
+    "tags-input / Shell: corner",
+    "tags-input / Well: corner",
+    "text-input / Flat well: corner",
+    "text-input / Shell: corner",
+    "text-input / Well: corner",
+    "textarea / Flat well: corner",
+    "textarea / Shell: corner",
+    "textarea / Well: corner",
+    "time-input / Shell: corner",
+    "time-input / Well: corner",
+    "token-field / Shell: corner",
+    "token-field / Well: corner",
+    "upload / Row: corner",
+    "upload-zone / Shell: corner",
+    "upload-zone / Well: corner"
+   ]
+  },
+  "spacingProposal.densities.comfortable.floors.beside": {
+   "value": 16,
+   "unit": "pt",
+   "usedBy": [
+    "pin-input / Digits: gap"
+   ]
+  },
+  "spacingProposal.densities.comfortable.floors.nest": {
+   "value": 16,
+   "unit": "pt",
+   "usedBy": [
+    "alert / Reading: inset",
+    "angle-slider / Groove: inset",
+    "autocomplete / List: inset",
+    "banner / Reading: inset",
+    "cascader / List: inset",
+    "color-input / List: inset",
+    "combobox / List: inset",
+    "date-input / List: inset",
+    "date-picker / Surface: inset",
+    "date-range-picker / Surface: inset",
+    "date-time-picker / List: inset",
+    "date-time-picker / Shell: rim",
+    "digital-clock / Band: inset",
+    "dropzone / Shell: rim",
+    "empty-screen / Reading: inset",
+    "empty-state / Reading: inset",
+    "error-screen / Reading: inset",
+    "fieldset / Panel: inset",
+    "fieldset / Shell: rim",
+    "file-input / File: inset",
+    "form-field / Shell: rim",
+    "hover-card / Reading: inset",
+    "knob / Groove: inset",
+    "mentions / List: inset",
+    "month-picker / Band: inset",
+    "multi-select / List: inset",
+    "not-found-screen / Reading: inset",
+    "notification / Reading: inset",
+    "offline-screen / Reading: inset",
+    "permission-screen / Reading: inset",
+    "popconfirm / Reading: inset",
+    "popover / Reading: inset",
+    "result / Reading: inset",
+    "select / List: inset",
+    "toast / Reading: inset",
+    "upload / File: inset",
+    "upload-zone / Shell: rim",
+    "year-picker / Band: inset"
+   ]
+  },
+  "spacingProposal.densities.comfortable.floors.textEdge": {
+   "value": 24,
+   "unit": "pt",
+   "usedBy": [
+    "address-form / Postcode well: textEdge",
+    "address-form / Well: textEdge",
+    "autocomplete / Well: textEdge",
+    "cascader / Well: textEdge",
+    "color-input / Well: textEdge",
+    "combobox / Well: textEdge",
+    "coupon-input / Well: textEdge",
+    "date-input / Well: textEdge",
+    "date-time-picker / Well: textEdge",
+    "fieldset / Well: textEdge",
+    "form-field / Well: textEdge",
+    "json-input / Well: textEdge",
+    "mask-input / Well: textEdge",
+    "mentions / Well: textEdge",
+    "multi-select / Well: textEdge",
+    "native-select / Well: textEdge",
+    "number-input / Well: textEdge",
+    "password-input / Well: textEdge",
+    "pin-input / Well: textEdge",
+    "quantity-stepper / Well: textEdge",
+    "rich-text-surface / Flat well: textEdge",
+    "rich-text-surface / Well: textEdge",
+    "search-input / Well: textEdge",
+    "select / Well: textEdge",
+    "sort-select / Well: textEdge",
+    "tags-input / Well: textEdge",
+    "text-input / Flat well: textEdge",
+    "text-input / Well: textEdge",
+    "textarea / Flat well: textEdge",
+    "textarea / Well: textEdge",
+    "time-input / Well: textEdge",
+    "token-field / Well: textEdge"
+   ]
+  },
+  "spacingProposal.fieldRim": {
+   "value": {
+    "id": "R-50",
+    "drop": 4,
+    "groups": [
+     "Text fields",
+     "Selects"
+    ],
+    "ids": [
+     "text-input",
+     "textarea",
+     "number-input",
+     "password-input",
+     "search-input",
+     "mask-input",
+     "json-input",
+     "pin-input",
+     "tags-input",
+     "token-field",
+     "color-input",
+     "date-input",
+     "time-input",
+     "rich-text-surface",
+     "mentions",
+     "select",
+     "native-select",
+     "combobox",
+     "autocomplete",
+     "multi-select",
+     "cascader",
+     "transfer",
+     "address-form",
+     "coupon-input",
+     "sort-select"
+    ],
+    "commerce": {
+     "meridian": "Yes",
+     "question": "Should the commerce address, coupon and sort fields get the 12pt rim too?",
+     "ids": [
+      "address-form",
+      "coupon-input",
+      "sort-select"
+     ],
+     "note": "they draw their own shells; the coupon's Apply button sits in the rim beside the well, 12pt inside too"
+    },
+    "parts": [
+     "Field"
+    ],
+    "partsWhy": "the states sheet's Field cell is drawn as batch 2's text input (ledger call 69) and follows it",
+    "rule": "the shell's inner surfaces (the well, tags, a transfer's rows) sit the nest floor less 4pt inside it (12pt comfortable, 4pt compact); text keeps its distance from the well (textEdge); the well keeps its height, so the field is 8pt shorter",
+    "untouched": "Files and forms, Sliders and dials, Pickers (the date-time picker included, though it is drawn as a field) and Choices keep the full nest floor; so do popovers"
+   },
+   "usedBy": [
+    "address-form / Shell: rim",
+    "auth-block / Shell: rim",
+    "autocomplete / Shell: rim",
+    "cascader / Shell: rim",
+    "checkout-block / Shell: rim",
+    "color-input / Shell: rim",
+    "combobox / Shell: rim",
+    "coupon-input / Shell: rim",
+    "crud-form-block / Shell: rim",
+    "date-input / Shell: rim",
+    "json-input / Shell: rim",
+    "mask-input / Shell: rim",
+    "mentions / Shell: rim",
+    "multi-select / Shell: rim",
+    "native-select / Shell: rim",
+    "number-input / Shell: rim",
+    "password-input / Shell: rim",
+    "pin-input / Shell: rim",
+    "quantity-stepper / Shell: rim",
+    "rich-text-surface / Shell: rim",
+    "search-input / Shell: rim",
+    "select / Shell: rim",
+    "sort-select / Shell: rim",
+    "tags-input / Shell: rim",
+    "text-input / Shell: rim",
+    "textarea / Shell: rim",
+    "time-input / Shell: rim",
+    "token-field / Shell: rim",
+    "transfer / Source: rim",
+    "transfer / Target: rim"
+   ]
+  }
+ }
+}

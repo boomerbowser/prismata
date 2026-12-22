@@ -138,6 +138,12 @@ if (manifest.exports?.['./states'] !== './tokens/states.json') {
 }
 if (!present.has('tokens/states.json')) failures.push('tokens/states.json is not in the tarball');
 
+/* The geometry the component model names (N-3): a native library finds a component's sizes here. */
+if (manifest.exports?.['./geometry'] !== './tokens/geometry.json') {
+  failures.push('exports["./geometry"] must be ./tokens/geometry.json, the geometry the component model names');
+}
+if (!present.has('tokens/geometry.json')) failures.push('tokens/geometry.json is not in the tarball');
+
 /* A shipped file can still fail to export, and the difference is invisible
    from inside the repository. `"./shaders/": "./assets/shaders/"` shipped
    every shader, satisfied the loop above, and still answered
