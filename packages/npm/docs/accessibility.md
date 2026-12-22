@@ -109,7 +109,7 @@ where the pointer can hover, so a tap on a touch screen never leaves a control l
 backdrop filter with a solid surface and a stronger border:
 
 ```css
-[data-effects=opaque] :is(.pr-frost,.pr-acrylic),
+[data-effects=opaque] .pr-frost,
 [data-effects=opaque] :is(.pr-resin,.pr-glass){
   backdrop-filter:none;
   background:var(--pr-surface);

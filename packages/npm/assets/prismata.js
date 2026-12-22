@@ -294,7 +294,7 @@
          sets the lines the page around it sets (D-41). */
       '--pr-leading':String(data.typography.scale.body.leading),
       '--pr-foundation-muted':p.text,
-      '--pr-mica-inactive':data.material.micaInactive[mode],
+      '--pr-plastic-inactive':data.material.plasticInactive[mode],
       '--pr-atmosphere-one':rgba(p0.decorative,coreLevel/100*(dark?.29:.24)),
       '--pr-atmosphere-two':rgba(p0.companion,coreLevel/100*(dark?.23:.19)),
       /* Plastic is opaque, so it cannot refract; it emits. This is the palette's own
@@ -313,7 +313,7 @@
       '--pr-atmosphere-one-base':rgba(p0.decorative,atm.coreFactor*(dark?.29:.24)),
       '--pr-atmosphere-two-base':rgba(p0.companion,atm.coreFactor*(dark?.23:.19)),
       '--pr-atmosphere-glow-base':rgba(p0.glow,atm.coreFactor*(dark?.18:.14)),
-      '--pr-acrylic-fill':s.reduced?p.surface:rgba(p.surface,Math.min(.94,tint+.1)),
+      '--pr-frost-fill':s.reduced?p.surface:rgba(p.surface,Math.min(.94,tint+.1)),
       '--pr-glass-fill':s.reduced?p.surface:rgba(p.surface,data.material.glassOpacity),
       '--pr-content-fill':s.reduced?p.surface:rgba(p.surface,data.material.contentOpacity),
       '--pr-content-own-base':p.contentOwnSurface||p.primarySoft,
@@ -482,8 +482,8 @@
       '--pr-overlay-dim':rgba(data.material.mirageColor,data.material.mirageOpacity),
       '--pr-mirage-fill':rgba(data.material.mirageColor,data.material.mirageOpacity),
       '--pr-label-fill':s.reduced?p.surface:rgba(p.surface,dark?data.material.labelVeilDark:data.material.labelVeil),
-      '--pr-acrylic-blur':s.reduced?'0px':data.material.acrylicBlur+'px','--pr-glass-blur':s.reduced?'0px':data.material.glassBlur+'px',
-      '--pr-acrylic-saturation':data.material.acrylicSaturation+'%','--pr-glass-saturation':data.material.glassSaturation+'%','--pr-grain-opacity':String(data.material.grainOpacity),
+      '--pr-frost-blur':s.reduced?'0px':data.material.frostBlur+'px','--pr-glass-blur':s.reduced?'0px':data.material.glassBlur+'px',
+      '--pr-frost-saturation':data.material.frostSaturation+'%','--pr-glass-saturation':data.material.glassSaturation+'%','--pr-grain-opacity':String(data.material.grainOpacity),
       '--pr-frost-distortion':String(data.material.frostDistortion),'--pr-frost-depth':String(data.material.frostDepth),
       '--pr-resin-distortion':String(data.material.resinDistortion),'--pr-resin-depth':String(data.material.resinDepth),
       '--pr-glass-brightness':s.reduced?'1':String(data.material.glassBrightness[mode]),
@@ -518,7 +518,7 @@
     tokens['--pr-motion-speed']=String(s.motionSpeed);
     tokens['--pr-motion-max-duration']=data.motion.maxDuration+'ms';
     // Named material exports, retaining legacy variables for existing adopters.
-    const aliases={'plastic-inactive':'mica-inactive','plastic-fill':'canvas','frost-fill':'acrylic-fill','frost-blur':'acrylic-blur','frost-saturation':'acrylic-saturation','resin-fill':'glass-fill','resin-blur':'glass-blur','resin-saturation':'glass-saturation','haze-fill':'content-fill','haze-feather':'content-feather','haze-own-fill':'content-own-fill','stone-fill':'label-fill'};
+    const aliases={'plastic-fill':'canvas','resin-fill':'glass-fill','resin-blur':'glass-blur','resin-saturation':'glass-saturation','haze-fill':'content-fill','haze-feather':'content-feather','haze-own-fill':'content-own-fill','stone-fill':'label-fill'};
     for(const [name,legacy] of Object.entries(aliases))tokens['--pr-'+name]=tokens['--pr-'+legacy];
     const ownOverlay=(steps)=>{
       let c=rgb(p.canvas);
@@ -566,7 +566,7 @@
       rules(defaultMode,':root')+'\n'+overlayRule+'\n'+rules('light',':root[data-prismata-mode="light"]')+'\n'+rules('dark',':root[data-prismata-mode="dark"]')+
       (s.mode==='system'?'\n@media (prefers-color-scheme: dark) {\n'+rules('dark',':root:not([data-prismata-mode="light"])')+'\n}':'')+
       (s.reduceMotion?'\n*, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } button:hover, button:active { transform: none !important; }\n':'')+
-      (s.reduced?'\n:is(.pr-frost,.pr-acrylic)::before, :is(.pr-resin,.pr-glass)::before, :is(.pr-resin,.pr-glass)::after { display: none; }\n:is(.pr-frost,.pr-acrylic), :is(.pr-resin,.pr-glass) { backdrop-filter: none; -webkit-backdrop-filter: none; border-color: var(--pr-outline); }':'')+'\n';
+      (s.reduced?'\n.pr-frost::before, :is(.pr-resin,.pr-glass)::before, :is(.pr-resin,.pr-glass)::after { display: none; }\n.pr-frost, :is(.pr-resin,.pr-glass) { backdrop-filter: none; -webkit-backdrop-filter: none; border-color: var(--pr-outline); }':'')+'\n';
   }
   function exportJSON(value={}){const state=normalize(value);return {system:'Prismata',version:data.version,materials:data.materials,motion:data.motion,configuration:state,resolved:{light:resolve(state,'light'),dark:resolve(state,'dark')},scope:'Theme configuration and resolved CSS variables. Requires component behavior and application-level accessibility verification.'};}
   function audit(value={},mode='light'){

@@ -1,6 +1,6 @@
 # Materials, depth and optical detail
 
-**The defining order is Plastic → Frost → Resin, from back to front.** Plastic is the foundation, Frost the intermediate material layer, and Resin the highest functional control layer. Haze reading wells preserve legibility within this hierarchy. Prismata is a custom design system. It is not a vendor-certified combination of Microsoft and Apple systems.
+**The defining order is Plastic → Frost → Resin, from back to front.** Plastic is the foundation, Frost the intermediate material layer, and Resin the highest functional control layer. Haze reading wells preserve legibility within this hierarchy.
 
 ## Visual acceptance requirement
 
@@ -30,20 +30,20 @@ Use these settings as Prismata’s recommended starting point across products:
 
 The canonical tokens and generated theme use these values. Saved user preferences remain customizable. Frost’s existing recipe adds 10 percentage points to its base tint, so the recommended 35% base produces a 45% surface fill. Resin remains fixed at 20% fill opacity; opaque accessibility fallbacks take precedence.
 
-## Material family and inspiration
+## Material family
 
 Prismata has five core material layers—Plastic, Frost, Resin, Haze, and Stone—plus the Mirage family of overlays. Plastic → Frost → Resin is the main spatial stack. Haze and Stone are readable fills within components, and an overlay separates a modal or sheet from the rest of the interface.
 
-| Prismata material | Previous name / inspiration | Prismata adaptation |
+| Prismata material | Role | What defines it |
 |---|---|---|
-| Plastic | Microsoft Mica | Opaque contextual foundation, bounded product tint and neutral inactive state |
-| Frost | Microsoft Acrylic | Diffusion, tint, grain and measured edge bend tuned for intermediate surfaces |
-| Resin | Apple Liquid Glass | Floating optical contours, 20% fill, 6px diffusion and measured edge bend |
-| Haze | Solid content | 80% reading fill with a 1.95px feathered perimeter (`raised` and `dipped` forms) |
+| Plastic | Foundation | Opaque contextual foundation, bounded product tint and neutral inactive state |
+| Frost | Intermediate surfaces | Diffusion, tint, grain and measured edge bend tuned for intermediate surfaces |
+| Resin | Floating functional layer | Floating optical contours, 20% fill, 6px diffusion and measured edge bend |
+| Haze | Readable content | 80% reading fill with a 1.95px feathered perimeter (`raised` and `dipped` forms) |
 | Stone | Protected labels | 55% light / 60% dark backing, feathered like Haze, with crisp labels (`raised` and `dipped` forms) |
-| Overlays (Mirage family) | Smoke / modal scrim | Five configurable backdrops (`glimmer`, `reverie`, `oasis`, `aura`, `sky`), each built from a core material |
+| Overlays (Mirage family) | Modal separation | Five configurable backdrops (`glimmer`, `reverie`, `oasis`, `aura`, `sky`), each built from a core material |
 
-Plastic, Frost and Resin are based on and inspired by their respective platform materials, then adjusted to work together as Prismata. They are not vendor-certified implementations. Microsoft’s [Mica](https://learn.microsoft.com/en-us/windows/apps/design/style/mica) describes an opaque contextual base; [Acrylic](https://learn.microsoft.com/en-us/windows/apps/design/style/acrylic) combines tint, diffusion and texture; Apple’s [material guidance](https://developer.apple.com/design/human-interface-guidelines/materials) informs Resin’s floating functional role. Haze, Stone and the Mirage family of overlays are Prismata’s adaptations of content fills, readability veils and modal separation.
+Plastic, Frost and Resin form the spatial stack, from the opaque base to the clearest top layer. Haze, Stone and the Mirage family of overlays are Prismata’s content fills, readability veils and modal separation.
 
 ## Material assignment
 
@@ -58,7 +58,7 @@ Plastic, Frost and Resin are based on and inspired by their respective platform 
 
 Resin renders at a fixed 20% fill opacity in both modes, independent of the Frost base tint control. Frost retains its existing recipe (45% fill from the recommended 35% base). Text, rims and shadows retain their opacity. Label protection is 55% in light mode and 60% in dark mode, with the dark backing strengthened to preserve contrast over bright backdrops at this lower glass opacity. Opaque accessibility fallbacks remain fully opaque. This deliberately differs from the original recipes preserved in `reference/`.
 
-The persistent Frost task frame is a Prismata hybrid and does not claim strict Microsoft placement conformance. One frame can contain several softened content wells; avoid nesting independently blurred panes. All three live scenes show that same stack.
+The persistent Frost task frame is a Prismata hybrid. One frame can contain several softened content wells; avoid nesting independently blurred panes. All three live scenes show that same stack.
 
 Do not apply opacity to an entire pane containing text. Do not stack backdrop blur on adjacent cards or every message; the content recipe feathers only its own background paint. Do not sample the desktop, capture other windows or duplicate private content into canvases to create a refraction effect. On Chromium engines that support `backdrop-filter: url(#...)`, `fidelity.js` applies the calibrated edge-bend displacement field and Sketch-weight brightness (`--pr-glass-brightness`: `1.06` light, `0.96` dark) directly through the backdrop filter.
 
@@ -132,21 +132,21 @@ Materials stack in strict order from back to front (`surfaces.json` `stacking`, 
 
 **Framing rule:** anything wearing Haze or Stone with nothing valid beneath it gets a frame of its own—`.pr-resin-haze` when interactive, or `.pr-frost-haze` (a Frost frame with raised Haze `--pr-haze-inset` inside, or `.count` for compact badges) when static. `.pr-dialog` uses a Resin frame (34px radius, 16px padding, `--pr-dialog-rim`, float shadow) holding `.pr-dialog-reading` (Haze, 18px radius) with actions on Resin 16px below, and falls back to a 16px-inset Haze pad (`::after`) when 3.x markup omits `.pr-dialog-reading`.
 
-## Plastic: Mica inspiration and adaptation
+## Plastic
 
-Plastic adapts Mica’s opacity, subtle contextual tint, light/dark awareness, and a neutral inactive-window fallback. The active/inactive study demonstrates those properties: the window remains fully opaque, and the context’s shapes do not pass through it. The browser uses a preselected product color impression; it does not access desktop wallpaper. Native implementations should use supported OS facilities for wallpaper influence and activation behavior.
+Plastic is opaque, carries a subtle contextual tint, follows light and dark mode, and has a neutral inactive-window fallback. The active/inactive study demonstrates those properties: the window remains fully opaque, and the context’s shapes do not pass through it. The browser uses a preselected product color impression; it does not access desktop wallpaper. Native implementations should use supported OS facilities for wallpaper influence and activation behavior.
 
-The broader Frost/Resin study places vivid artwork above the Plastic foundation so blur can be inspected. That artwork is content. It does not claim that native Mica paints saturated wallpaper detail. The ordinary app preview keeps a restrained contextual base and puts stronger colors into accents and content. [Fluent material roles](https://fluent2.microsoft.design/material).
+The broader Frost/Resin study places vivid artwork above the Plastic foundation so blur can be inspected. That artwork is content: Plastic itself never paints saturated wallpaper detail. The ordinary app preview keeps a restrained contextual base and puts stronger colors into accents and content.
 
-The reusable `.pr-plastic[data-window-active="false"]` state removes contextual gradients and uses the opaque `--pr-plastic-inactive` token: `#f1f1f3` in light mode and `#202126` in dark. These are Prismata fallback values, not vendor constants. The host supplies activation state; the preview uses an explicit switch. Active tint is bounded by the atmosphere control: the two gradient alpha maxima are 21.6%/17.1% in light mode and 26.1%/20.7% in dark, always composited over an opaque canvas.
+The reusable `.pr-plastic[data-window-active="false"]` state removes contextual gradients and uses the opaque `--pr-plastic-inactive` token: `#f1f1f3` in light mode and `#202126` in dark. These are Prismata’s own fallback values. The host supplies activation state; the preview uses an explicit switch. Active tint is bounded by the atmosphere control: the two gradient alpha maxima are 21.6%/17.1% in light mode and 26.1%/20.7% in dark, always composited over an opaque canvas.
 
-## Frost: Acrylic inspiration and adaptation
+## Frost
 
-Frost adapts Acrylic’s broad backdrop diffusion; the light version has milky tint, while the dark version has charcoal tint, with background color and large shapes still visible. The shared extension increases Frost diffusion to 40px, uses 125% saturation and fine grain at .045 opacity. Resin has a sharper rim and a 6px blur, so what is behind it shows through and the two materials are easy to tell apart. These authored web values are visual targets, not extracted Microsoft constants.
+Frost is a broad backdrop diffusion; the light version has milky tint, while the dark version has charcoal tint, with background color and large shapes still visible. The shared extension increases Frost diffusion to 40px, uses 125% saturation and fine grain at .045 opacity. Resin has a sharper rim and a 6px blur, so what is behind it shows through and the two materials are easy to tell apart. These are authored web values.
 
-## Resin: Liquid Glass inspiration and adaptation
+## Resin
 
-Resin adapts Liquid Glass’s rounded volume, visible backdrop color, a fine illuminated perimeter, smooth surfaces and floating separation. The refinement adds directional optical sheen and an inner rim, and reduces label backing from 92% to 55% in light mode and 60% in dark mode. Frost remains grainier and more broadly diffused; Resin remains the clearer top functional layer.
+Resin has rounded volume, visible backdrop color, a fine illuminated perimeter, smooth surfaces and floating separation. The refinement adds directional optical sheen and an inner rim, and reduces label backing from 92% to 55% in light mode and 60% in dark mode. Frost remains grainier and more broadly diffused; Resin remains the clearer top functional layer.
 
 **Measured edge bend (`BEND`).** Both Resin (distortion 0.3, depth 0.3) and Frost (0.5, 0.5) carry a measured 4-fold perimeter displacement profile calibrated against the Sketch baseline (`bendAt` / `bendMap` in `assets/core/fidelity.js`). In Chromium, `fidelity.enhance()` attaches `[data-pr-bend]` to Resin and Frost panels, controls, `.pr-mirage` overlays using Glimmer or Reverie (respecting R-21), and open modal `<dialog class="pr-dialog">` backdrops (`--pr-overlay-bend` sized to the window on open and resize, removed on close). Non-Chromium engines keep their un-bent blur cleanly via `@supports`, and `bendSupported()` never enables SVG URL filters on engines that would invalidate the backdrop blur.
 

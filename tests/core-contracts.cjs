@@ -864,7 +864,7 @@ check('every surface publishes its recipe as token references, and the file is c
   /* Panel planes paint glass on ::before; group and field paint on the element itself. */
   const planes = {
     resin: { fill: ':is(.pr-resin,.pr-glass)::before', blur: ':is(.pr-resin,.pr-glass)::before', radius: ':is(.pr-resin,.pr-glass)' },
-    frost: { fill: ':is(.pr-frost,.pr-acrylic)::before', blur: ':is(.pr-frost,.pr-acrylic)::before', radius: ':is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass)' },
+    frost: { fill: '.pr-frost::before', blur: '.pr-frost::before', radius: '.pr-frost,:is(.pr-resin,.pr-glass)' },
     dock: { fill: '.pr-dock::before {', blur: '.pr-dock::before {', radius: '.pr-dock {' },
     group: { fill: '.pr-group {', blur: '.pr-group {', radius: '.pr-group {' },
     field: { fill: coat, blur: coat, radius: '.pr-field-shell {' },

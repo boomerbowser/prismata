@@ -6,6 +6,18 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+### Removed
+
+- Every reference to the outside platform materials Prismata's materials were once
+  compared with. The documentation no longer names them, and the `materials` catalogue in
+  `tokens/prismata.json` no longer has an `inspiration` field. The vendor-named Frost and
+  Plastic aliases (one class and four variables) are gone without a deprecation period,
+  as Meridian ruled on 21 December 2026. Use `.pr-frost`, `--pr-frost-fill`,
+  `--pr-frost-blur`, `--pr-frost-saturation` and `--pr-plastic-inactive`.
+- Frost's two primitives are now `primitive.material.frostBlur` and
+  `primitive.material.frostSaturation`, and the flat file's inactive Plastic colour is
+  `material.plasticInactive`.
+
 ### Documentation
 
 - The specification no longer sends readers to the reference site's Playground, which
@@ -267,7 +279,7 @@ component framed, and the platform register. The web libraries' conformance come
   inheritable `--pr-atmosphere-image`; baseline rendering is unchanged.
 - **Fidelity tiers.** `@prismata/core/fidelity` (stylesheet) and
   `@prismata/core/core/fidelity` (resolution, device rules and the runtime):
-  `baseline`, `full` (Liquid Glass rim lensing, tracked specular) and `lite`
+  `baseline`, `full` (rim lensing, tracked specular) and `lite`
   (no live backdrop blur). Accessibility settings always render baseline.
 - **`u_radius`** is declared in the shader manifest's uniform contract; every
   shader already read it.
@@ -1216,7 +1228,7 @@ Crystal 2.0 turns a design system with one web preview into a base that platform
 
 ### Deprecated
 
-- The legacy material vocabulary: `--cr-acrylic-*`, `--cr-glass-*`, `--cr-mica-*` and the `.cr-acrylic` and `.cr-glass` classes. They still ship as aliases of the Frost, Resin and Plastic tokens and will be **removed in 3.0.0**. Migrate to the named material vocabulary.
+- The legacy material vocabulary: the `--cr-glass-*` variables, the older Frost and Plastic variables, and the `.cr-glass` class and its Frost counterpart. They still ship as aliases of the Frost, Resin and Plastic tokens and will be **removed in 3.0.0**. Migrate to the named material vocabulary.
 
 ### Breaking
 

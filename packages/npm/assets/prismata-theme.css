@@ -45,7 +45,7 @@
   --pr-reading: 16px;
   --pr-leading: 1.6;
   --pr-foundation-muted: #1C152F;
-  --pr-mica-inactive: #f1f1f3;
+  --pr-plastic-inactive: #f1f1f3;
   --pr-atmosphere-one: rgba(136, 75, 246, 0.216);
   --pr-atmosphere-two: rgba(168, 57, 222, 0.171);
   --pr-atmosphere-glow: rgba(118, 201, 246, 0.126);
@@ -74,7 +74,7 @@
   --pr-atmosphere-one-base: rgba(136, 75, 246, 0.216);
   --pr-atmosphere-two-base: rgba(168, 57, 222, 0.171);
   --pr-atmosphere-glow-base: rgba(118, 201, 246, 0.126);
-  --pr-acrylic-fill: rgba(254, 254, 255, 0.45);
+  --pr-frost-fill: rgba(254, 254, 255, 0.45);
   --pr-glass-fill: rgba(254, 254, 255, 0.2);
   --pr-content-fill: rgba(254, 254, 255, 0.8);
   --pr-content-own-base: #D6CEF8;
@@ -164,9 +164,9 @@
   --pr-overlay-dim: rgba(17, 21, 37, 0.38);
   --pr-mirage-fill: rgba(17, 21, 37, 0.38);
   --pr-label-fill: rgba(254, 254, 255, 0.55);
-  --pr-acrylic-blur: 40px;
+  --pr-frost-blur: 40px;
   --pr-glass-blur: 6px;
-  --pr-acrylic-saturation: 125%;
+  --pr-frost-saturation: 125%;
   --pr-glass-saturation: 165%;
   --pr-grain-opacity: 0.045;
   --pr-frost-distortion: 0.5;
@@ -213,11 +213,7 @@
   --pr-motion-max-travel: 50px;
   --pr-motion-speed: 1;
   --pr-motion-max-duration: 5000ms;
-  --pr-plastic-inactive: #f1f1f3;
   --pr-plastic-fill: #F8F6FF;
-  --pr-frost-fill: rgba(254, 254, 255, 0.45);
-  --pr-frost-blur: 40px;
-  --pr-frost-saturation: 125%;
   --pr-resin-fill: rgba(254, 254, 255, 0.2);
   --pr-resin-blur: 6px;
   --pr-resin-saturation: 165%;
@@ -344,7 +340,7 @@
   --pr-reading: 16px;
   --pr-leading: 1.6;
   --pr-foundation-muted: #1C152F;
-  --pr-mica-inactive: #f1f1f3;
+  --pr-plastic-inactive: #f1f1f3;
   --pr-atmosphere-one: rgba(136, 75, 246, 0.216);
   --pr-atmosphere-two: rgba(168, 57, 222, 0.171);
   --pr-atmosphere-glow: rgba(118, 201, 246, 0.126);
@@ -373,7 +369,7 @@
   --pr-atmosphere-one-base: rgba(136, 75, 246, 0.216);
   --pr-atmosphere-two-base: rgba(168, 57, 222, 0.171);
   --pr-atmosphere-glow-base: rgba(118, 201, 246, 0.126);
-  --pr-acrylic-fill: rgba(254, 254, 255, 0.45);
+  --pr-frost-fill: rgba(254, 254, 255, 0.45);
   --pr-glass-fill: rgba(254, 254, 255, 0.2);
   --pr-content-fill: rgba(254, 254, 255, 0.8);
   --pr-content-own-base: #D6CEF8;
@@ -463,9 +459,9 @@
   --pr-overlay-dim: rgba(17, 21, 37, 0.38);
   --pr-mirage-fill: rgba(17, 21, 37, 0.38);
   --pr-label-fill: rgba(254, 254, 255, 0.55);
-  --pr-acrylic-blur: 40px;
+  --pr-frost-blur: 40px;
   --pr-glass-blur: 6px;
-  --pr-acrylic-saturation: 125%;
+  --pr-frost-saturation: 125%;
   --pr-glass-saturation: 165%;
   --pr-grain-opacity: 0.045;
   --pr-frost-distortion: 0.5;
@@ -512,11 +508,7 @@
   --pr-motion-max-travel: 50px;
   --pr-motion-speed: 1;
   --pr-motion-max-duration: 5000ms;
-  --pr-plastic-inactive: #f1f1f3;
   --pr-plastic-fill: #F8F6FF;
-  --pr-frost-fill: rgba(254, 254, 255, 0.45);
-  --pr-frost-blur: 40px;
-  --pr-frost-saturation: 125%;
   --pr-resin-fill: rgba(254, 254, 255, 0.2);
   --pr-resin-blur: 6px;
   --pr-resin-saturation: 165%;
@@ -635,7 +627,7 @@
   --pr-reading: 16px;
   --pr-leading: 1.6;
   --pr-foundation-muted: #F4F2FC;
-  --pr-mica-inactive: #202126;
+  --pr-plastic-inactive: #202126;
   --pr-atmosphere-one: rgba(141, 84, 250, 0.261);
   --pr-atmosphere-two: rgba(175, 65, 228, 0.207);
   --pr-atmosphere-glow: rgba(118, 201, 246, 0.162);
@@ -664,7 +656,7 @@
   --pr-atmosphere-one-base: rgba(141, 84, 250, 0.261);
   --pr-atmosphere-two-base: rgba(175, 65, 228, 0.207);
   --pr-atmosphere-glow-base: rgba(118, 201, 246, 0.162);
-  --pr-acrylic-fill: rgba(26, 22, 41, 0.45);
+  --pr-frost-fill: rgba(26, 22, 41, 0.45);
   --pr-glass-fill: rgba(26, 22, 41, 0.2);
   --pr-content-fill: rgba(26, 22, 41, 0.8);
   --pr-content-own-base: #32205A;
@@ -754,9 +746,9 @@
   --pr-overlay-dim: rgba(17, 21, 37, 0.38);
   --pr-mirage-fill: rgba(17, 21, 37, 0.38);
   --pr-label-fill: rgba(26, 22, 41, 0.6);
-  --pr-acrylic-blur: 40px;
+  --pr-frost-blur: 40px;
   --pr-glass-blur: 6px;
-  --pr-acrylic-saturation: 125%;
+  --pr-frost-saturation: 125%;
   --pr-glass-saturation: 165%;
   --pr-grain-opacity: 0.045;
   --pr-frost-distortion: 0.5;
@@ -803,11 +795,7 @@
   --pr-motion-max-travel: 50px;
   --pr-motion-speed: 1;
   --pr-motion-max-duration: 5000ms;
-  --pr-plastic-inactive: #202126;
   --pr-plastic-fill: #100C1D;
-  --pr-frost-fill: rgba(26, 22, 41, 0.45);
-  --pr-frost-blur: 40px;
-  --pr-frost-saturation: 125%;
   --pr-resin-fill: rgba(26, 22, 41, 0.2);
   --pr-resin-blur: 6px;
   --pr-resin-saturation: 165%;

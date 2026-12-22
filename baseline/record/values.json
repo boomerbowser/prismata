@@ -2971,12 +2971,12 @@
       }
     },
     "material": {
-      "acrylicBlur": {
+      "frostBlur": {
         "$type": "dimension",
         "value": 40,
         "unit": "pt"
       },
-      "acrylicSaturation": {
+      "frostSaturation": {
         "$type": "number",
         "value": 125
       },
@@ -3668,12 +3668,12 @@
       "frost": {
         "diffusion": {
           "$type": "dimension",
-          "value": "{primitive.material.acrylicBlur}",
+          "value": "{primitive.material.frostBlur}",
           "$description": "Frost backdrop diffusion"
         },
         "saturation": {
           "$type": "number",
-          "value": "{primitive.material.acrylicSaturation}",
+          "value": "{primitive.material.frostSaturation}",
           "$description": "Frost backdrop saturation, percent"
         },
         "grain": {
@@ -5684,19 +5684,14 @@
     "removedIn": "3.0.0",
     "reason": "Superseded by the named material vocabulary. Two names for one concept is a documentation and tooling problem that multiplies across platform libraries.",
     "tokens": {
-      "--pr-acrylic-fill": "--pr-frost-fill",
-      "--pr-acrylic-blur": "--pr-frost-blur",
-      "--pr-acrylic-saturation": "--pr-frost-saturation",
       "--pr-glass-fill": "--pr-resin-fill",
       "--pr-glass-blur": "--pr-resin-blur",
       "--pr-glass-saturation": "--pr-resin-saturation",
-      "--pr-mica-inactive": "--pr-plastic-inactive",
       "--pr-content-fill": "--pr-haze-fill",
       "--pr-content-feather": "--pr-haze-feather",
       "--pr-label-fill": "--pr-stone-fill"
     },
     "classes": {
-      ".pr-acrylic": ".pr-frost",
       ".pr-glass": ".pr-resin"
     }
   },
