@@ -389,15 +389,23 @@ files['palette.actionRoles'] = range(60, (i) => {
 
 // fidelity.bendAt: the glass bend at a point, which tokens/prismata.json material.bend describes.
 // Straight runs, corners, small shapes where the corner rule covers everything, and both materials.
+// The bend runs exp, log and an inverse normal CDF, whose last digit differs between platforms'
+// maths libraries, so these outputs are rounded to 1e-6 pt (far below a visible difference), and
+// a point on a discontinuity (where moving it 1e-7 changes the bend) is drawn again.
+const round6 = (n) => Math.round(n * 1e6) / 1e6 + 0;
 files['fidelity.bendAt'] = range(200, (i) => {
-  const material = i % 2 ? 'frost' : 'resin';
-  const shortSide = i < 40 ? [20, 24, 32, 44, 56, 72, 96, 300, 400, 12][i % 10] : between(10, 420);
-  const width = shortSide * pick([1, 1, 1.5, 3, 6]);
-  const radius = pick([0, 4, 8, 12, shortSide / 2, between(0, shortSide / 2)]);
-  const x = pick([width / 2, between(0, 3), between(0, 12), between(0, width), radius, width - between(0, 6)]);
-  const y = pick([0.5, 1.5, between(0, 4), between(0, 14), between(0, shortSide), radius]);
-  const shape = { width, height: shortSide, radius, material };
-  return { input: enc([x, y, shape]), output: call(() => fidelity.bendAt(x, y, shape)) };
+  for (;;) {
+    const material = i % 2 ? 'frost' : 'resin';
+    const shortSide = i < 40 ? [20, 24, 32, 44, 56, 72, 96, 300, 400, 12][i % 10] : between(10, 420);
+    const width = shortSide * pick([1, 1, 1.5, 3, 6]);
+    const radius = pick([0, 4, 8, 12, shortSide / 2, between(0, shortSide / 2)]);
+    const x = pick([width / 2, between(0, 3), between(0, 12), between(0, width), radius, width - between(0, 6)]);
+    const y = pick([0.5, 1.5, between(0, 4), between(0, 14), between(0, shortSide), radius]);
+    const shape = { width, height: shortSide, radius, material };
+    const at = fidelity.bendAt(x, y, shape), near = fidelity.bendAt(x + 1e-7, y + 1e-7, shape);
+    if (Math.abs(at.dx - near.dx) > 1e-4 || Math.abs(at.dy - near.dy) > 1e-4) continue;
+    return { input: enc([x, y, shape]), output: enc({ dx: round6(at.dx), dy: round6(at.dy) }), rounded: 1e-6 };
+  }
 });
 
 // ---------- write ----------
