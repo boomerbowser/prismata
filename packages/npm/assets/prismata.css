@@ -2734,12 +2734,12 @@ a:not([class*=pr-])[data-prismata-state=focus] {
     border-radius: calc(var(--pr-radius) + 6px);
 }
 
-/* A switch is a checkbox with a track. Native `<input type=checkbox
-   role=switch>`, styled by element like the checkbox and radio above: the
-   track is the Resin box stretched to the published track size, the thumb is
-   the opaque surface with the contact shadow, and the on state is the
-   primary-soft pair. The thumb travels the difference between the two
-   dimensions, so changing either token moves it correctly. */
+/* A switch is a checkbox with a track, drawn as the baseline draws it ("Inputs choices", build.js
+   switchCell): the Resin shell at the published track size; a dipped Haze well 3px inside it
+   (::before); when on, the selected tint over the well (R-31), never over the shell; and the
+   opaque surface thumb with the rim and the content shadow, 4px inside the shell (::after). The
+   thumb travels the difference between the track's two dimensions, so changing either token
+   moves it correctly. */
 input[type=checkbox][role=switch] {
     width: var(--pr-switch-track-width, 44px);
     height: var(--pr-switch-track-height, 28px);
@@ -2747,29 +2747,35 @@ input[type=checkbox][role=switch] {
     display: inline-block;
     position: relative;
 }
+input[type=checkbox][role=switch]::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 999px;
+    background: var(--pr-haze-fill);
+    box-shadow: var(--pr-shadow-dipped);
+    pointer-events: none;
+}
+input[type=checkbox][role=switch]:checked::before {
+    background: linear-gradient(var(--pr-selected-tint), var(--pr-selected-tint)), var(--pr-haze-fill);
+}
 input[type=checkbox][role=switch]::after {
     content: '';
     position: absolute;
-    inset-block-start: 2px;
-    inset-inline-start: 2px;
-    width: calc(var(--pr-switch-track-height, 28px) - 6px);
-    height: calc(var(--pr-switch-track-height, 28px) - 6px);
-    border: 0;
+    inset-block-start: 4px;
+    inset-inline-start: 4px;
+    box-sizing: border-box;
+    width: calc(var(--pr-switch-track-height, 28px) - 8px);
+    height: calc(var(--pr-switch-track-height, 28px) - 8px);
+    border: 1px solid var(--pr-rim);
     border-radius: 50%;
     background: var(--pr-surface);
-    box-shadow: 0 2px 4px var(--pr-control-edge), 0 4px 8px var(--pr-shadow-contact);
+    box-shadow: var(--pr-shadow-content);
     transition: translate var(--pr-state) var(--pr-ease-settle);
 }
-input[type=checkbox][role=switch]:checked {
-    background: var(--pr-primary-soft);
-}
 input[type=checkbox][role=switch]:checked::after {
-    content: '';
-    width: calc(var(--pr-switch-track-height, 28px) - 6px);
-    height: calc(var(--pr-switch-track-height, 28px) - 6px);
-    /* the thumb stays the opaque surface; on is the track's tint (R-31) */
+    /* the thumb stays the opaque surface; on is the well's tint (R-31) */
     background: var(--pr-surface);
-    box-shadow: 0 2px 4px var(--pr-control-edge), 0 4px 8px var(--pr-shadow-contact);
     translate: calc(var(--pr-switch-track-width, 44px) - var(--pr-switch-track-height, 28px)) 0;
 }
 :root[dir=rtl] input[type=checkbox][role=switch]:checked::after {

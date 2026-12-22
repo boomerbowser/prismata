@@ -7705,17 +7705,26 @@
           "layers": {
             "::after": {
               "background": "var(--pr-surface)",
-              "border": "0",
+              "border": "1px solid var(--pr-rim)",
               "border-radius": "50%",
-              "box-shadow": "0 2px 4px var(--pr-control-edge), 0 4px 8px var(--pr-shadow-contact)",
+              "box-shadow": "var(--pr-shadow-content)",
               "box-sizing": "border-box",
               "content": "''",
-              "height": "calc(var(--pr-switch-track-height, 28px) - 6px)",
-              "inset-block-start": "2px",
-              "inset-inline-start": "2px",
+              "height": "calc(var(--pr-switch-track-height, 28px) - 8px)",
+              "inset-block-start": "4px",
+              "inset-inline-start": "4px",
               "position": "absolute",
               "transition": "translate var(--pr-state) var(--pr-ease-settle)",
-              "width": "calc(var(--pr-switch-track-height, 28px) - 6px)"
+              "width": "calc(var(--pr-switch-track-height, 28px) - 8px)"
+            },
+            "::before": {
+              "background": "var(--pr-haze-fill)",
+              "border-radius": "999px",
+              "box-shadow": "var(--pr-shadow-dipped)",
+              "content": "''",
+              "inset": "3px",
+              "pointer-events": "none",
+              "position": "absolute"
             }
           },
           "fallbacks": {
@@ -8169,7 +8178,6 @@
         "--pr-choice-box-radius",
         "--pr-choice-box-size",
         "--pr-control-color",
-        "--pr-control-edge",
         "--pr-control-light",
         "--pr-ease-settle",
         "--pr-glass-brightness",
@@ -8182,7 +8190,7 @@
         "--pr-resin-fill",
         "--pr-resin-saturation",
         "--pr-rim",
-        "--pr-shadow-contact",
+        "--pr-shadow-content",
         "--pr-shadow-dipped",
         "--pr-shadow-float",
         "--pr-shell-rim-light",
