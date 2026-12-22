@@ -203,15 +203,23 @@ jobs:
           cp packages/npm/tokens/prismata.tokens.json packages/npm/tokens/prismata.json \
              packages/npm/tokens/catalogue.json packages/npm/tokens/motion-recipes.json "$out/tokens/"
           cp packages/npm/exports/prismata-tokens.swift packages/npm/exports/prismata-tokens.kt \
-             packages/npm/exports/prismata-tokens.ts "$out/exports/"
+             packages/npm/exports/prismata-tokens.ts packages/npm/exports/prismata-tokens.rs "$out/exports/"
           cp libraries/parity.json packages/npm/tokens/libraries.json "$out/libraries/"
           cp libraries/CONTRACT.md "$out/"
           zip -rq "$out.zip" "$out"
           echo "BUNDLE=$out.zip" >> "$GITHUB_ENV"
+          # The Swift core package, PrismataCore (Q-2 A), with Package.swift at the archive's root:
+          # added to a project as a local package, and the content of the release-only
+          # repository Swift fetches by tag (Q-3 A) once Meridian creates it (N-1).
+          swift="PrismataCore-${GITHUB_REF_NAME#v}.zip"
+          (cd packages/swift && zip -rq "../../$swift" Package.swift Sources)
+          echo "SWIFT=$swift" >> "$GITHUB_ENV"
 
       - uses: softprops/action-gh-release@v2
         with:
-          files: ${{ env.BUNDLE }}
+          files: |
+            ${{ env.BUNDLE }}
+            ${{ env.SWIFT }}
           generate_release_notes: true
           prerelease: ${{ contains(github.ref_name, '-') }}
           # A release (no suffix) is the repository's Latest release; a pre-release never is.

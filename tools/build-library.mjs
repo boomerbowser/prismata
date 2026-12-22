@@ -59,6 +59,9 @@ writeFileSync(resolve(ROOT, 'packages/npm/assets/prismata-theme.css'), context.w
    they run the finished package. */
 run('tools/build-conformance.mjs');
 run('tools/build-conformance-springs.mjs');
+/* The typed exports: packages/swift (the Swift core package) and exports/prismata-tokens.rs (N-1).
+   After the states, which they read. */
+run('tools/build-typed-exports.cjs');
 run('tools/build-reference.cjs');
 
 console.log('Built the token data, the exported theme and the reference sections.');
