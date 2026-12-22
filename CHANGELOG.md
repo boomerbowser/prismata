@@ -6,6 +6,14 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.1.0] - 2026-12-22
+
+Prismata 5.1 publishes what the native libraries asked for (prismata#77): typed Swift and Rust
+exports, the Swift package through its own repository, conformance vectors, the model's
+geometry, keyframes as numbers, the overlay and dismissal presets, and the glass bend. It also
+draws the button's light as the baseline does, gives the rich text editor its R-50 rim, and
+records each catalogue entry's device classes.
+
 ### Changed
 
 - **A check marks the selected option in an option list**, as the boards draw it for select,
