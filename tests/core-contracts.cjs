@@ -1112,8 +1112,9 @@ check('Frost and Resin panels paint glass on ::before, not on the panel element'
    a built library names its package. */
 check('the library registry covers the parity platforms', () => {
   const { libraries } = require('../packages/npm/tokens/libraries.json');
-  const { platforms } = require('../libraries/parity.json');
-  assert.deepEqual(libraries.map((l) => l.platform), platforms, 'libraries.json platforms differ from parity.json');
+  const { platforms, libraries: keys } = require('../libraries/parity.json');
+  assert.deepEqual(libraries.map((l) => l.key), keys, 'libraries.json keys differ from parity.json');
+  assert.deepEqual([...new Set(libraries.map((l) => l.platform))], platforms, 'libraries.json platforms differ from parity.json');
   for (const l of libraries) {
     assert.ok(['built', 'in-development', 'planned'].includes(l.status), `${l.platform}: status "${l.status}"`);
     if (l.status === 'in-development') assert.ok(l.name && l.repository, `${l.platform}: a library in development names itself and its repository`);

@@ -45,6 +45,13 @@ const BENCHMARKS = ['mantine', 'mui', 'antd', 'hig', 'material3', 'fluent'];
    for phones, tablets, desktops and televisions; libraries/rust/PARITY.md is
    its guide. */
 const PLATFORMS = ['web', 'react-native', 'swiftui', 'compose', 'rust'];
+/* Each library has its own key; the web libraries share the web platform and its register
+   (Meridian, 22 December 2026, d104rc). libraries/status/<key>.json is each one's record. */
+const LIBRARIES = [['react', 'web'], ['vue', 'web'], ['svelte', 'web'], ['angular', 'web'], ['web-components', 'web'], ['react-native', 'react-native'], ['swiftui', 'swiftui'], ['compose', 'compose'], ['rust', 'rust']];
+const KEYS = LIBRARIES.map(([k]) => k);
+const PLATFORM_OF = Object.fromEntries(LIBRARIES);
+/* A component a platform register rules not applicable is not applicable to every library on it. */
+const REGISTER = Object.fromEntries(PLATFORMS.map((p) => { const f = path.join(ROOT, 'platforms', p + '.json'); return [p, fs.existsSync(f) ? (JSON.parse(fs.readFileSync(f, 'utf8')).components || {}) : {}]; }));
 const STATUS_VALUES = ['not-started', 'in-progress', 'implemented', 'not-applicable'];
 
 function load() {
@@ -86,12 +93,13 @@ function loadStatus(known) {
   if (!fs.existsSync(STATUS_DIR)) return { merged, problems };
   for (const file of fs.readdirSync(STATUS_DIR).filter((f) => f.endsWith('.json')).sort()) {
     const record = JSON.parse(fs.readFileSync(path.join(STATUS_DIR, file), 'utf8'));
-    const platform = record.platform;
+    const platform = record.platform, key = record.key || platform;
     if (!PLATFORMS.includes(platform)) { problems.push(`${file}: platform "${platform}" is not one of ${PLATFORMS.join(', ')}`); continue; }
+    if (!KEYS.includes(key) || PLATFORM_OF[key] !== platform) { problems.push(`${file}: library "${key}" is not a library on ${platform}`); continue; }
     for (const [id, status] of Object.entries(record.components || {})) {
       if (!known.has(id)) problems.push(`${file}: "${id}" is not a catalogue component`);
       if (!STATUS_VALUES.includes(status)) problems.push(`${file}: "${id}" has status "${status}", not one of ${STATUS_VALUES.join(', ')}`);
-      (merged[platform] ||= {})[id] = status;
+      (merged[key] ||= {})[id] = status;
     }
   }
   return { merged, problems };
@@ -270,12 +278,13 @@ function manifest(categories, stats, status) {
   return {
     $description:
       'Per-platform implementation status for every component Prismata specifies. Generated from ' +
-      'packages/npm/tokens/catalogue/ with status merged from libraries/status/<platform>.json. A component present ' +
+      'packages/npm/tokens/catalogue/ with status merged from libraries/status/<key>.json, one column per library (the web libraries share the web platform). A component present ' +
       'in one library is expected in the others, with the same states, semantics, surfaces and token bindings, unless ' +
       'the platform register (platforms/<platform>.json) gives it another availability with a ruling (B-8).',
     generated: 'tools/build-catalogue.cjs',
     benchmarks: BENCHMARKS,
     platforms: PLATFORMS,
+    libraries: KEYS,
     totals: { components: stats.count, categories: categories.length },
     statusValues: STATUS_VALUES,
     components: categories.flatMap((category) =>
@@ -288,8 +297,8 @@ function manifest(categories, stats, status) {
         /* A component the catalogue has refused carries that refusal through to
            the manifest on every platform. Otherwise the platform's own record
            decides, and a platform with no record is not-started. */
-        status: Object.fromEntries(PLATFORMS.map((p) => [p,
-          c.status === 'not-applicable' ? 'not-applicable' : (status[p]?.[c.id] || 'not-started')])),
+        status: Object.fromEntries(LIBRARIES.map(([k, p]) => [k,
+          c.status === 'not-applicable' || (REGISTER[p][c.id] || {}).availability === 'not-applicable' ? 'not-applicable' : (status[k]?.[c.id] || 'not-started')])),
         ...(c.why ? { why: c.why } : {}),
       }))),
   };
