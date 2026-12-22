@@ -195,7 +195,7 @@ stylesheet the package does not contain, and the table must not be read from it.
 is never feathered and the offset is never zero: a ring drawn *on* the border is hard to
 tell from a hover state, and on a pill it reads as a thicker stroke rather than as focus.
 
-A check mark is reserved for validation and information display: the status badges in `.pr-status` and a checkbox's own `:checked` indicator. It never marks a selected, pressed or focused control. Selection instead uses a heavier label weight, which changes no metric that would reflow the group. Round specimen swatches, which cannot carry a weight change, use an inset ring gap.  Ordinary prose links retain their link styling. Badges are `aria-hidden`: the real control supplies its accessible name, required/invalid/selected/busy state and error association. The visual symbol never gets appended to the control's text content. Native checkbox/radio indicators and functional labels remain intact. Small controls retain full-sized hit targets. Badges have solid, unblurred alternatives under reduced transparency and forced colors.
+A check mark is reserved for validation and information display: the status badges in `.pr-status` and a checkbox's own `:checked` indicator. It never marks a selected, pressed or focused control, except the selected option in an option list (select, combobox, autocomplete, multi select), which the baseline draws with a check at its end. Selection instead uses a heavier label weight, which changes no metric that would reflow the group. Round specimen swatches, which cannot carry a weight change, use an inset ring gap.  Ordinary prose links retain their link styling. Badges are `aria-hidden`: the real control supplies its accessible name, required/invalid/selected/busy state and error association. The visual symbol never gets appended to the control's text content. Native checkbox/radio indicators and functional labels remain intact. Small controls retain full-sized hit targets. Badges have solid, unblurred alternatives under reduced transparency and forced colors.
 
 ## Geometry
 
@@ -394,7 +394,7 @@ A small control is one under the 44pt target. A developer's settings may add roo
 
 ## Selection
 
-**A check mark means validated or informational. It never means "selected".** This is
+**A check mark means validated or informational. It never means "selected"**, with one exception the baseline draws: the selected option in an option list (select, combobox, autocomplete, multi select) carries a check at its end. This is
 Prismata's most frequently violated rule, because a check is the reflexive choice for
 selection in most systems.
 

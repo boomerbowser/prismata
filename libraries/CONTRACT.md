@@ -61,7 +61,7 @@ Prismata specifies appearance. Products bring their own accessible primitives: f
 ## 4. Preserve the behavioural contracts.
 
 - **Focus** is a crisp 2px core at 3px offset inside a four-layer feathered halo. It is never delayed, never blurred and never replaced by a state badge.
-- **Selection** is label weight. A check mark means validated or informational and never marks a selected, pressed or focused control.
+- **Selection** is label weight. A check mark means validated or informational and never marks a selected, pressed or focused control, with one exception the baseline draws: in an option list (select, combobox, autocomplete, multi select), the selected option carries a check at its end beside its weight.
 - **Geometry**: action controls are pills, independent of the content radius. Card-shaped buttons keep the content radius.
 - **Motion** follows the documented timings, easings and travel limits, with a hard five-second ceiling. Interactions, data and focus respond immediately even mid-transition.
 - **Reduced motion** removes spatial change and keeps state feedback. **Reduced transparency** and **forced colours** remove diffusion while preserving shapes, readable pairs and hierarchy.
