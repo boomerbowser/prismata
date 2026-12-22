@@ -6,6 +6,8 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.0.2] - 2026-12-21
+
 ### Documentation
 
 - The specification no longer points to the 17 September screenshots or the
