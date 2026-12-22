@@ -14,6 +14,8 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
   and the typed exports as `buttonLight`. Against Sketch's export of the all-palettes button
   board, the glass is within 1.65 / 0.84 levels in light (was 1.85 / 0.93) and 1.39 / 0.74 in
   dark (was 2.26 / 1.54). The hover rings read about 0.4 L* stronger (D-44).
+- `states.json` says how to read its shadow layers as the baseline draws them (native export
+  request, section 4).
 
 ### Added
 
