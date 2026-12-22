@@ -1840,6 +1840,15 @@ check('the icon gallery addresses its files relative to the package', () => {
    manifest, the file of the same name is the same drawing (no sourced one competes), and the Lucide files that draw the same
    thing under another name have left the set (IC-1.4). Lucide is drawn 24/22 about its centre,
    2px at every size (IC-1.5). */
+/* A tap on a phone draws the browser's own highlight over a control, a box the baseline never draws:
+   Prismata's press, dip and focus states are the feedback (Meridian, 22 December 2026). */
+check('a tap draws no browser highlight over a control', () => {
+  const css = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
+  const rule = /:where\(([^)]*)\)\{-webkit-tap-highlight-color:transparent\}/.exec(css);
+  assert.ok(rule, 'prismata.css does not clear -webkit-tap-highlight-color');
+  for (const el of ['button', 'a', 'input', 'select', 'summary', 'label', '[role=button]', '[tabindex]']) assert.ok(rule[1].split(',').includes(el), `the tap highlight is not cleared on ${el}`);
+});
+
 check('the sprite draws the record\'s icons, 2px at every size, and Lucide follows', () => {
   const sprite = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/icons.svg'), 'utf8');
   const set = require('../baseline/record/icons.json');

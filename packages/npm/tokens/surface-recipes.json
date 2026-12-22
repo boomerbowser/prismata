@@ -3131,6 +3131,7 @@
           },
           "feather": "var(--pr-haze-feather)",
           "extras": {
+            "-webkit-tap-highlight-color": "transparent",
             "backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
             "color": "var(--pr-text)",
             "cursor": "pointer",
@@ -3258,6 +3259,7 @@
           },
           "feather": "var(--pr-haze-feather)",
           "extras": {
+            "-webkit-tap-highlight-color": "transparent",
             "align-items": "center",
             "backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
             "color": "var(--pr-text)",
@@ -7443,6 +7445,7 @@
           "haze": null,
           "feather": null,
           "extras": {
+            "-webkit-tap-highlight-color": "transparent",
             "appearance": "none",
             "backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
             "color": "inherit",
@@ -7562,6 +7565,7 @@
           "haze": null,
           "feather": null,
           "extras": {
+            "-webkit-tap-highlight-color": "transparent",
             "appearance": "none",
             "backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
             "color": "inherit",
@@ -7684,6 +7688,7 @@
           "haze": null,
           "feather": null,
           "extras": {
+            "-webkit-tap-highlight-color": "transparent",
             "appearance": "none",
             "backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
             "color": "inherit",
@@ -7798,6 +7803,7 @@
           "feather": null,
           "extras": {
             "--pr-range-progress": "50%",
+            "-webkit-tap-highlight-color": "transparent",
             "appearance": "none",
             "color": "inherit",
             "font": "inherit",
