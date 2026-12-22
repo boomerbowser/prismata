@@ -447,6 +447,26 @@ On the web, `prismata.css` carries the contract with each number as a `--pr-sizi
 
 A slider shows how the rules work. It fills its space, and its track keeps at least `min.slider` (130pt: the thumb and four thumbs of travel). Laid out in one line, as a label, the track and its reading, it keeps that line only while the track has 130pt. With less room, the label and reading go above the track, as the baseline draws it.
 
+## Growing and shrinking
+
+A state that brings a sub-element, such as a loading ring, a tick, a message or a row, makes room for it and gives the room back when it leaves (Meridian, 22 December 2026). Each component in `tokens/components` names these in `grows`: the state, its pattern, the axis and side it grows on, its size and gap as record paths, and the recipes that open and close the room. A library plays them as written, never laying the sub-element over the label, never jumping to the new size, and never leaving the room open.
+
+<!-- generated:growth -->
+
+| Pattern | Grows | States | What happens |
+|---|---|---|---|
+| A. A slot opens beside the label | width | 15 | A ring or glyph takes a slot before the label. The control widens by the slot and stays centred; the label slides by half of it. It closes the same way. |
+| B. The slot changes what it holds | width | 5 | The ring leaves and a tick takes the same slot; the label changes, and the control takes the new label's width. Then the tick leaves and the slot closes. |
+| C. An indicator inside a field | none | 4 | The field keeps its width. A ring takes the trailing glyph's place; the value's room shortens by the same amount, and comes back when it leaves. |
+| D. A message opens below | height | 11 | A message opens under the component, which grows taller; what follows moves down with it. It closes from the bottom. |
+| E. A row opens below | height | 7 | A row (a file's progress, a message's status) opens under the component, which grows taller. |
+| F. A row closes | height | 1 | The row becomes a one-line undo, then closes; what follows moves up into its place. |
+| G. A fixed shape changes what it holds | none | 17 | A step's number becomes a tick, a ring completes: the shape keeps its size, and its material bends as the content changes. |
+| H. The material only | none | 26 | Nothing appears that needs room: the surface holds (dipped) while its content loads, and returns. |
+<!-- /generated:growth -->
+
+What the baseline has not drawn yet is listed in `baseline/record/growth.json`, and a library does not invent a growth for it.
+
 ## Selection
 
 **A check mark means validated or informational. It never means "selected"**, with one exception the baseline draws: the selected option in an option list (select, combobox, autocomplete, multi select) carries a check at its end. This is
