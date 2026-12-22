@@ -55,6 +55,10 @@ for (const asset of ['packages/npm/assets/tokens.js', 'packages/npm/assets/prism
 }
 writeFileSync(resolve(ROOT, 'packages/npm/assets/prismata-theme.css'), context.window.Prismata.exportCSS());
 
+/* Conformance vectors: what the modules return for seeded, hostile inputs (N-2). Last, because
+   they run the finished package. */
+run('tools/build-conformance.mjs');
+run('tools/build-conformance-springs.mjs');
 run('tools/build-reference.cjs');
 
 console.log('Built the token data, the exported theme and the reference sections.');

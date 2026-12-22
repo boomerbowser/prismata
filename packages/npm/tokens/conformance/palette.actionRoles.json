@@ -1,0 +1,1271 @@
+{
+ "function": "palette.actionRoles",
+ "core": {
+  "package": "@prismata/core"
+ },
+ "generator": "tools/build-conformance.mjs",
+ "seed": "0x5eed0006",
+ "encoding": "JSON; undefined, NaN, Infinity and -0 tagged as {\"$undefined\":true} and {\"$f64\":\"...\"}; throws as {\"$throws\":name,\"message\":...}",
+ "cases": [
+  {
+   "input": [
+    "#000000",
+    "light",
+    {
+     "canvas": "#F8F6FF",
+     "surface": "#FEFEFF",
+     "surfaceAlt": "#F0ECFE",
+     "text": "#1C152F"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#000000",
+    "onFill": "#FFFFFF",
+    "soft": "#EDE1E4",
+    "onSoft": "#453237"
+   }
+  },
+  {
+   "input": [
+    "#FFFFFF",
+    "dark",
+    {
+     "canvas": "#1B0910",
+     "surface": "#27121B",
+     "surfaceAlt": "#3A1D29",
+     "text": "#FCF0F4"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#FFFFFF",
+    "onFill": "#120F07",
+    "soft": "#363328",
+    "onSoft": "#DCD7C9"
+   }
+  },
+  {
+   "input": [
+    "#7338EF",
+    "light",
+    {
+     "canvas": "#FFF5EF",
+     "surface": "#FFFEFD",
+     "surfaceAlt": "#FDEBE0",
+     "text": "#2C1302"
+    },
+    {
+     "rankBelow": "#81137D"
+    }
+   ],
+   "output": {
+    "fill": "#6E51CC",
+    "onFill": "#FFFFFF",
+    "soft": "#E3E1FF",
+    "onSoft": "#3A2673"
+   }
+  },
+  {
+   "input": [
+    "#2A7F62",
+    "dark",
+    {
+     "canvas": "#0A1203",
+     "surface": "#141D09",
+     "surfaceAlt": "#1F2C11",
+     "text": "#F0F5EC"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#66B798",
+    "onFill": "#00140C",
+    "soft": "#1C3A2E",
+    "onSoft": "#BBE2D1"
+   }
+  },
+  {
+   "input": [
+    "#176D19",
+    "light",
+    {
+     "canvas": "#EEFBF7",
+     "surface": "#FBFFFE",
+     "surfaceAlt": "#E0F5EE",
+     "text": "#002119"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#176D19",
+    "onFill": "#FFFFFF",
+    "soft": "#D2EED0",
+    "onSoft": "#0E440F"
+   }
+  },
+  {
+   "input": [
+    "#A2EBD1",
+    "dark",
+    {
+     "canvas": "#01121C",
+     "surface": "#051C28",
+     "surfaceAlt": "#082B3C",
+     "text": "#EBF5FC"
+    },
+    {
+     "rankBelow": "#8F6C03"
+    }
+   ],
+   "output": {
+    "fill": "#A2EBD1",
+    "onFill": "#00140D",
+    "soft": "#1F3930",
+    "onSoft": "#BEE1D3"
+   }
+  },
+  {
+   "input": [
+    "#393E4D",
+    "light",
+    {
+     "canvas": "#F7F7F7",
+     "surface": "#FEFEFE",
+     "surfaceAlt": "#EFEFEF",
+     "text": "#1B1B1B"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#363E54",
+    "onFill": "#FFFFFF",
+    "soft": "#E1E4EE",
+    "onSoft": "#323747"
+   }
+  },
+  {
+   "input": [
+    "#95CC66",
+    "dark",
+    {
+     "canvas": "#061213",
+     "surface": "#0F1C1D",
+     "surfaceAlt": "#182B2D",
+     "text": "#EEF5F6"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#95CC66",
+    "onFill": "#071300",
+    "soft": "#263A14",
+    "onSoft": "#C6E2B1"
+   }
+  },
+  {
+   "input": [
+    "#EBF081",
+    "light",
+    {
+     "canvas": "#F8F6FF",
+     "surface": "#FEFEFF",
+     "surfaceAlt": "#F0ECFE",
+     "text": "#1C152F"
+    },
+    {
+     "rankBelow": "#4D5CFA"
+    }
+   ],
+   "output": {
+    "fill": "#757700",
+    "onFill": "#FFFFFF",
+    "soft": "#E9EBC8",
+    "onSoft": "#3A3B00"
+   }
+  },
+  {
+   "input": [
+    "#CDC2EC",
+    "dark",
+    {
+     "canvas": "#1B0910",
+     "surface": "#27121B",
+     "surfaceAlt": "#3A1D29",
+     "text": "#FCF0F4"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#CDC2EC",
+    "onFill": "#100D18",
+    "soft": "#34303F",
+    "onSoft": "#D9D4E9"
+   }
+  },
+  {
+   "input": [
+    "#3003F4",
+    "light",
+    {
+     "canvas": "#FFF5EF",
+     "surface": "#FFFEFD",
+     "surfaceAlt": "#FDEBE0",
+     "text": "#2C1302"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#3003F4",
+    "onFill": "#FFFFFF",
+    "soft": "#DBE4FF",
+    "onSoft": "#202B7F"
+   }
+  },
+  {
+   "input": [
+    "#C29DAE",
+    "dark",
+    {
+     "canvas": "#0A1203",
+     "surface": "#141D09",
+     "surfaceAlt": "#1F2C11",
+     "text": "#F0F5EC"
+    },
+    {
+     "rankBelow": "#4D2633"
+    }
+   ],
+   "output": {
+    "fill": "#C29DAE",
+    "onFill": "#160C11",
+    "soft": "#3C2E35",
+    "onSoft": "#E5D1DA"
+   }
+  },
+  {
+   "input": [
+    "#9ED089",
+    "light",
+    {
+     "canvas": "#EEFBF7",
+     "surface": "#FBFFFE",
+     "surfaceAlt": "#E0F5EE",
+     "text": "#002119"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#52803D",
+    "onFill": "#FFFFFF",
+    "soft": "#DCEED5",
+    "onSoft": "#244116"
+   }
+  },
+  {
+   "input": [
+    "#EFC336",
+    "dark",
+    {
+     "canvas": "#01121C",
+     "surface": "#051C28",
+     "surfaceAlt": "#082B3C",
+     "text": "#EBF5FC"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#EFC336",
+    "onFill": "#150E00",
+    "soft": "#403100",
+    "onSoft": "#EBD69D"
+   }
+  },
+  {
+   "input": [
+    "#33A7A9",
+    "light",
+    {
+     "canvas": "#F7F7F7",
+     "surface": "#FEFEFE",
+     "surfaceAlt": "#EFEFEF",
+     "text": "#1B1B1B"
+    },
+    {
+     "rankBelow": "#317D99"
+    }
+   ],
+   "output": {
+    "fill": "#1F8182",
+    "onFill": "#FFFFFF",
+    "soft": "#CFEBEB",
+    "onSoft": "#004142"
+   }
+  },
+  {
+   "input": [
+    "#089D25",
+    "dark",
+    {
+     "canvas": "#061213",
+     "surface": "#0F1C1D",
+     "surfaceAlt": "#182B2D",
+     "text": "#EEF5F6"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#45C24E",
+    "onFill": "#011502",
+    "soft": "#0F3E13",
+    "onSoft": "#B1E9B0"
+   }
+  },
+  {
+   "input": [
+    "#752620",
+    "light",
+    {
+     "canvas": "#F8F6FF",
+     "surface": "#FEFEFF",
+     "surfaceAlt": "#F0ECFE",
+     "text": "#1C152F"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#752620",
+    "onFill": "#FFFFFF",
+    "soft": "#FEDBD6",
+    "onSoft": "#5A2520"
+   }
+  },
+  {
+   "input": [
+    "#C72CB8",
+    "dark",
+    {
+     "canvas": "#1B0910",
+     "surface": "#27121B",
+     "surfaceAlt": "#3A1D29",
+     "text": "#FCF0F4"
+    },
+    {
+     "rankBelow": "#64112A"
+    }
+   ],
+   "output": {
+    "fill": "#D089C4",
+    "onFill": "#1B0718",
+    "soft": "#43293E",
+    "onSoft": "#F0CAE8"
+   }
+  },
+  {
+   "input": [
+    "#84D3C7",
+    "light",
+    {
+     "canvas": "#FFF5EF",
+     "surface": "#FFFEFD",
+     "surfaceAlt": "#FDEBE0",
+     "text": "#2C1302"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#2F8176",
+    "onFill": "#FFFFFF",
+    "soft": "#D4EEEA",
+    "onSoft": "#09413B"
+   }
+  },
+  {
+   "input": [
+    "#A2466C",
+    "dark",
+    {
+     "canvas": "#0A1203",
+     "surface": "#141D09",
+     "surfaceAlt": "#1F2C11",
+     "text": "#F0F5EC"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#E481A6",
+    "onFill": "#1F0510",
+    "soft": "#4A2633",
+    "onSoft": "#FCC7D8"
+   }
+  },
+  {
+   "input": [
+    "#80A9E9",
+    "light",
+    {
+     "canvas": "#EEFBF7",
+     "surface": "#FBFFFE",
+     "surfaceAlt": "#E0F5EE",
+     "text": "#002119"
+    },
+    {
+     "rankBelow": "#2F57A2"
+    }
+   ],
+   "output": {
+    "fill": "#4E75B1",
+    "onFill": "#FFFFFF",
+    "soft": "#D6E6FD",
+    "onSoft": "#20385D"
+   }
+  },
+  {
+   "input": [
+    "#3B9F90",
+    "dark",
+    {
+     "canvas": "#01121C",
+     "surface": "#051C28",
+     "surfaceAlt": "#082B3C",
+     "text": "#EBF5FC"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#57B8A8",
+    "onFill": "#001410",
+    "soft": "#163A34",
+    "onSoft": "#B6E2D9"
+   }
+  },
+  {
+   "input": [
+    "#B991AC",
+    "light",
+    {
+     "canvas": "#F7F7F7",
+     "surface": "#FEFEFE",
+     "surfaceAlt": "#EFEFEF",
+     "text": "#1B1B1B"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#8E6882",
+    "onFill": "#FFFFFF",
+    "soft": "#EFDFE9",
+    "onSoft": "#472F3F"
+   }
+  },
+  {
+   "input": [
+    "#203866",
+    "dark",
+    {
+     "canvas": "#061213",
+     "surface": "#0F1C1D",
+     "surfaceAlt": "#182B2D",
+     "text": "#EEF5F6"
+    },
+    {
+     "rankBelow": "#A68E21"
+    }
+   ],
+   "output": {
+    "fill": "#87A5DB",
+    "onFill": "#070F1E",
+    "soft": "#283347",
+    "onSoft": "#C8D8F5"
+   }
+  },
+  {
+   "input": [
+    "#CD2282",
+    "light",
+    {
+     "canvas": "#F8F6FF",
+     "surface": "#FEFEFF",
+     "surfaceAlt": "#F0ECFE",
+     "text": "#1C152F"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#CD2282",
+    "onFill": "#FFFFFF",
+    "soft": "#FFD8E7",
+    "onSoft": "#68003E"
+   }
+  },
+  {
+   "input": [
+    "#E40DF6",
+    "dark",
+    {
+     "canvas": "#1B0910",
+     "surface": "#27121B",
+     "surfaceAlt": "#3A1D29",
+     "text": "#FCF0F4"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#F054FF",
+    "onFill": "#1A071B",
+    "soft": "#4B1D4F",
+    "onSoft": "#F9C1FD"
+   }
+  },
+  {
+   "input": [
+    "#617DCB",
+    "light",
+    {
+     "canvas": "#FFF5EF",
+     "surface": "#FFFEFD",
+     "surfaceAlt": "#FDEBE0",
+     "text": "#2C1302"
+    },
+    {
+     "rankBelow": "#17613D"
+    }
+   ],
+   "output": {
+    "fill": "#5E73AC",
+    "onFill": "#FFFFFF",
+    "soft": "#DBE4FB",
+    "onSoft": "#29365A"
+   }
+  },
+  {
+   "input": [
+    "#89B7E8",
+    "dark",
+    {
+     "canvas": "#0A1203",
+     "surface": "#141D09",
+     "surfaceAlt": "#1F2C11",
+     "text": "#F0F5EC"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#89B7E8",
+    "onFill": "#04101E",
+    "soft": "#243446",
+    "onSoft": "#C3DAF4"
+   }
+  },
+  {
+   "input": [
+    "#77F608",
+    "light",
+    {
+     "canvas": "#EEFBF7",
+     "surface": "#FBFFFE",
+     "surfaceAlt": "#E0F5EE",
+     "text": "#002119"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#3D8600",
+    "onFill": "#000000",
+    "soft": "#D3F3C5",
+    "onSoft": "#1B4300"
+   }
+  },
+  {
+   "input": [
+    "#B60CFE",
+    "dark",
+    {
+     "canvas": "#01121C",
+     "surface": "#051C28",
+     "surfaceAlt": "#082B3C",
+     "text": "#EBF5FC"
+    },
+    {
+     "rankBelow": "#9702BE"
+    }
+   ],
+   "output": {
+    "fill": "#CB7AFF",
+    "onFill": "#16081F",
+    "soft": "#432058",
+    "onSoft": "#E8C9FF"
+   }
+  },
+  {
+   "input": [
+    "#C15426",
+    "light",
+    {
+     "canvas": "#F7F7F7",
+     "surface": "#FEFEFE",
+     "surfaceAlt": "#EFEFEF",
+     "text": "#1B1B1B"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#C15426",
+    "onFill": "#FFFFFF",
+    "soft": "#FFDCCF",
+    "onSoft": "#621F00"
+   }
+  },
+  {
+   "input": [
+    "#951C60",
+    "dark",
+    {
+     "canvas": "#061213",
+     "surface": "#0F1C1D",
+     "surfaceAlt": "#182B2D",
+     "text": "#EEF5F6"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#F073B0",
+    "onFill": "#1F0512",
+    "soft": "#4F2137",
+    "onSoft": "#FFC4DD"
+   }
+  },
+  {
+   "input": [
+    "#E5A38E",
+    "light",
+    {
+     "canvas": "#F8F6FF",
+     "surface": "#FEFEFF",
+     "surfaceAlt": "#F0ECFE",
+     "text": "#1C152F"
+    },
+    {
+     "rankBelow": "#D5632A"
+    }
+   ],
+   "output": {
+    "fill": "#9C604C",
+    "onFill": "#FFFFFF",
+    "soft": "#FBE2DA",
+    "onSoft": "#522C21"
+   }
+  },
+  {
+   "input": [
+    "#EA49BA",
+    "dark",
+    {
+     "canvas": "#1B0910",
+     "surface": "#27121B",
+     "surfaceAlt": "#3A1D29",
+     "text": "#FCF0F4"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#FD5CCB",
+    "onFill": "#1D0515",
+    "soft": "#531941",
+    "onSoft": "#FFC2E7"
+   }
+  },
+  {
+   "input": [
+    "#21306F",
+    "light",
+    {
+     "canvas": "#FFF5EF",
+     "surface": "#FFFEFD",
+     "surfaceAlt": "#FDEBE0",
+     "text": "#2C1302"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#21306F",
+    "onFill": "#FFFFFF",
+    "soft": "#DAE4FF",
+    "onSoft": "#283560"
+   }
+  },
+  {
+   "input": [
+    "#7E8320",
+    "dark",
+    {
+     "canvas": "#0A1203",
+     "surface": "#141D09",
+     "surfaceAlt": "#1F2C11",
+     "text": "#F0F5EC"
+    },
+    {
+     "rankBelow": "#ED968B"
+    }
+   ],
+   "output": {
+    "fill": "#A6AC59",
+    "onFill": "#101100",
+    "soft": "#333517",
+    "onSoft": "#D7DCB4"
+   }
+  },
+  {
+   "input": [
+    "#AE0714",
+    "light",
+    {
+     "canvas": "#EEFBF7",
+     "surface": "#FBFFFE",
+     "surfaceAlt": "#E0F5EE",
+     "text": "#002119"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#AE0714",
+    "onFill": "#FFFFFF",
+    "soft": "#FFDBD6",
+    "onSoft": "#6D060A"
+   }
+  },
+  {
+   "input": [
+    "#EC9B91",
+    "dark",
+    {
+     "canvas": "#01121C",
+     "surface": "#051C28",
+     "surfaceAlt": "#082B3C",
+     "text": "#EBF5FC"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#EC9B91",
+    "onFill": "#1E0806",
+    "soft": "#472A26",
+    "onSoft": "#F7CCC6"
+   }
+  },
+  {
+   "input": [
+    "#DAF0CF",
+    "light",
+    {
+     "canvas": "#F7F7F7",
+     "surface": "#FEFEFE",
+     "surfaceAlt": "#EFEFEF",
+     "text": "#1B1B1B"
+    },
+    {
+     "rankBelow": "#9A3B40"
+    }
+   ],
+   "output": {
+    "fill": "#65785B",
+    "onFill": "#FFFFFF",
+    "soft": "#E3EBDF",
+    "onSoft": "#303C2A"
+   }
+  },
+  {
+   "input": [
+    "#06A5B2",
+    "dark",
+    {
+     "canvas": "#061213",
+     "surface": "#0F1C1D",
+     "surfaceAlt": "#182B2D",
+     "text": "#EEF5F6"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#32B8C5",
+    "onFill": "#001315",
+    "soft": "#083A3F",
+    "onSoft": "#ADE3E9"
+   }
+  },
+  {
+   "input": [
+    "#A0BDD0",
+    "light",
+    {
+     "canvas": "#F8F6FF",
+     "surface": "#FEFEFF",
+     "surfaceAlt": "#F0ECFE",
+     "text": "#1C152F"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#5B7687",
+    "onFill": "#FFFFFF",
+    "soft": "#DFEAF1",
+    "onSoft": "#293A45"
+   }
+  },
+  {
+   "input": [
+    "#001653",
+    "dark",
+    {
+     "canvas": "#1B0910",
+     "surface": "#27121B",
+     "surfaceAlt": "#3A1D29",
+     "text": "#FCF0F4"
+    },
+    {
+     "rankBelow": "#8AF650"
+    }
+   ],
+   "output": {
+    "fill": "#7EA4EC",
+    "onFill": "#050E23",
+    "soft": "#25334D",
+    "onSoft": "#C4D8FE"
+   }
+  },
+  {
+   "input": [
+    "#C48BA8",
+    "light",
+    {
+     "canvas": "#FFF5EF",
+     "surface": "#FFFEFD",
+     "surfaceAlt": "#FDEBE0",
+     "text": "#2C1302"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#9A6480",
+    "onFill": "#FFFFFF",
+    "soft": "#F4DEE8",
+    "onSoft": "#4D2C3D"
+   }
+  },
+  {
+   "input": [
+    "#9872D5",
+    "dark",
+    {
+     "canvas": "#0A1203",
+     "surface": "#141D09",
+     "surfaceAlt": "#1F2C11",
+     "text": "#F0F5EC"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#B38DF3",
+    "onFill": "#130922",
+    "soft": "#382A50",
+    "onSoft": "#DECEFF"
+   }
+  },
+  {
+   "input": [
+    "#3C7AAB",
+    "light",
+    {
+     "canvas": "#EEFBF7",
+     "surface": "#FBFFFE",
+     "surfaceAlt": "#E0F5EE",
+     "text": "#002119"
+    },
+    {
+     "rankBelow": "#793D27"
+    }
+   ],
+   "output": {
+    "fill": "#4278A4",
+    "onFill": "#FFFFFF",
+    "soft": "#D4E7F9",
+    "onSoft": "#183B56"
+   }
+  },
+  {
+   "input": [
+    "#A33EB6",
+    "dark",
+    {
+     "canvas": "#01121C",
+     "surface": "#051C28",
+     "surfaceAlt": "#082B3C",
+     "text": "#EBF5FC"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#DA74EE",
+    "onFill": "#19071C",
+    "soft": "#47214E",
+    "onSoft": "#F5C3FF"
+   }
+  },
+  {
+   "input": [
+    "#29023C",
+    "light",
+    {
+     "canvas": "#F7F7F7",
+     "surface": "#FEFEFE",
+     "surfaceAlt": "#EFEFEF",
+     "text": "#1B1B1B"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#29023C",
+    "onFill": "#FFFFFF",
+    "soft": "#ECDEF7",
+    "onSoft": "#442C53"
+   }
+  },
+  {
+   "input": [
+    "#87B136",
+    "dark",
+    {
+     "canvas": "#061213",
+     "surface": "#0F1C1D",
+     "surfaceAlt": "#182B2D",
+     "text": "#EEF5F6"
+    },
+    {
+     "rankBelow": "#C61956"
+    }
+   ],
+   "output": {
+    "fill": "#8BB53B",
+    "onFill": "#0A1300",
+    "soft": "#29390C",
+    "onSoft": "#CAE2AA"
+   }
+  },
+  {
+   "input": [
+    "#01EBB3",
+    "light",
+    {
+     "canvas": "#F8F6FF",
+     "surface": "#FEFEFF",
+     "surfaceAlt": "#F0ECFE",
+     "text": "#1C152F"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#008665",
+    "onFill": "#000000",
+    "soft": "#C2F5E0",
+    "onSoft": "#004331"
+   }
+  },
+  {
+   "input": [
+    "#12E6B3",
+    "dark",
+    {
+     "canvas": "#1B0910",
+     "surface": "#27121B",
+     "surfaceAlt": "#3A1D29",
+     "text": "#FCF0F4"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#12E6B3",
+    "onFill": "#00140D",
+    "soft": "#003D2D",
+    "onSoft": "#A1E9CE"
+   }
+  },
+  {
+   "input": [
+    "#39AA9D",
+    "light",
+    {
+     "canvas": "#FFF5EF",
+     "surface": "#FFFEFD",
+     "surfaceAlt": "#FDEBE0",
+     "text": "#2C1302"
+    },
+    {
+     "rankBelow": "#393AB3"
+    }
+   ],
+   "output": {
+    "fill": "#008277",
+    "onFill": "#FFFFFF",
+    "soft": "#CBEDE7",
+    "onSoft": "#00423C"
+   }
+  },
+  {
+   "input": [
+    "#C595C0",
+    "dark",
+    {
+     "canvas": "#0A1203",
+     "surface": "#141D09",
+     "surfaceAlt": "#1F2C11",
+     "text": "#F0F5EC"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#C595C0",
+    "onFill": "#170A16",
+    "soft": "#3E2C3C",
+    "onSoft": "#E8CEE5"
+   }
+  },
+  {
+   "input": [
+    "#E8B531",
+    "light",
+    {
+     "canvas": "#EEFBF7",
+     "surface": "#FBFFFE",
+     "surfaceAlt": "#E0F5EE",
+     "text": "#002119"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#8F6C00",
+    "onFill": "#FFFFFF",
+    "soft": "#F8E6C1",
+    "onSoft": "#483500"
+   }
+  },
+  {
+   "input": [
+    "#ED839E",
+    "dark",
+    {
+     "canvas": "#01121C",
+     "surface": "#051C28",
+     "surfaceAlt": "#082B3C",
+     "text": "#EBF5FC"
+    },
+    {
+     "rankBelow": "#0447F1"
+    }
+   ],
+   "output": {
+    "fill": "#ED839E",
+    "onFill": "#20050D",
+    "soft": "#4C252F",
+    "onSoft": "#FFC6D2"
+   }
+  },
+  {
+   "input": [
+    "#CC73B7",
+    "light",
+    {
+     "canvas": "#F7F7F7",
+     "surface": "#FEFEFE",
+     "surfaceAlt": "#EFEFEF",
+     "text": "#1B1B1B"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#AC5699",
+    "onFill": "#FFFFFF",
+    "soft": "#FBD9F1",
+    "onSoft": "#56204A"
+   }
+  },
+  {
+   "input": [
+    "#968B9E",
+    "dark",
+    {
+     "canvas": "#061213",
+     "surface": "#0F1C1D",
+     "surfaceAlt": "#182B2D",
+     "text": "#EEF5F6"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#AD9EB7",
+    "onFill": "#120D15",
+    "soft": "#36303A",
+    "onSoft": "#DCD4E1"
+   }
+  },
+  {
+   "input": [
+    "#B917DE",
+    "light",
+    {
+     "canvas": "#F8F6FF",
+     "surface": "#FEFEFF",
+     "surfaceAlt": "#F0ECFE",
+     "text": "#1C152F"
+    },
+    {
+     "rankBelow": "#35A506"
+    }
+   ],
+   "output": {
+    "fill": "#AA48C5",
+    "onFill": "#FFFFFF",
+    "soft": "#F6D9FF",
+    "onSoft": "#541465"
+   }
+  },
+  {
+   "input": [
+    "#46EACB",
+    "dark",
+    {
+     "canvas": "#1B0910",
+     "surface": "#27121B",
+     "surfaceAlt": "#3A1D29",
+     "text": "#FCF0F4"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#46EACB",
+    "onFill": "#00140F",
+    "soft": "#003C32",
+    "onSoft": "#A6E7D7"
+   }
+  },
+  {
+   "input": [
+    "#D4C45F",
+    "light",
+    {
+     "canvas": "#FFF5EF",
+     "surface": "#FFFEFD",
+     "surfaceAlt": "#FDEBE0",
+     "text": "#2C1302"
+    },
+    {
+     "$undefined": true
+    }
+   ],
+   "output": {
+    "fill": "#817200",
+    "onFill": "#FFFFFF",
+    "soft": "#EEE9C9",
+    "onSoft": "#403800"
+   }
+  },
+  {
+   "input": [
+    "#1FADB6",
+    "dark",
+    {
+     "canvas": "#0A1203",
+     "surface": "#141D09",
+     "surfaceAlt": "#1F2C11",
+     "text": "#F0F5EC"
+    },
+    {
+     "rankBelow": "#50614C"
+    }
+   ],
+   "output": {
+    "fill": "#88ACAF",
+    "onFill": "#071112",
+    "soft": "#283637",
+    "onSoft": "#C9DCDD"
+   }
+  }
+ ]
+}
