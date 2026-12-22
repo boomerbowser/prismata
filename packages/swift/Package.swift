@@ -7,6 +7,14 @@ import PackageDescription
 let package = Package(
     name: "PrismataCore",
     platforms: [.iOS(.v16), .macOS(.v13), .tvOS(.v16), .watchOS(.v9), .visionOS(.v1)],
-    products: [.library(name: "PrismataCore", targets: ["PrismataCore"])],
-    targets: [.target(name: "PrismataCore", path: "Sources/PrismataCore")]
+    products: [
+        .library(name: "PrismataCore", targets: ["PrismataCore"]),
+        // The icon set as SwiftUI shapes (tools/build-icon-exports.cjs). A product of its own, so an app
+        // that draws its own icons does not compile 1,065 of them.
+        .library(name: "PrismataIcons", targets: ["PrismataIcons"]),
+    ],
+    targets: [
+        .target(name: "PrismataCore", path: "Sources/PrismataCore"),
+        .target(name: "PrismataIcons", path: "Sources/PrismataIcons"),
+    ]
 )

@@ -6,6 +6,22 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+### Added
+
+- **Every icon is exported, on every platform.** The package exports the sprite
+  (`@prismata/core/icons.svg`) and every icon as a file (`@prismata/core/icons/<id>.svg`).
+  Before, `exports` named only the manifest. Prismata's own 122 icons are now files as well as
+  sprite symbols.
+- **The icon set as path data.** `@prismata/core/icons/geometry` holds each icon as stroke and
+  fill paths on the 24-unit grid, using only absolute M, L, C and Z. The same data is generated
+  for Rust (`@prismata/core/rust/icons`) and Kotlin (`@prismata/core/kotlin/icons`), and as the
+  Swift package's new `PrismataIcons` product, which draws an icon in SwiftUI. Lucide's ISC
+  notice travels with each form.
+
+### Fixed
+
+- The components chapter gave icons a 1.8px stroke. It is 2px at every size (IC-1.5).
+
 ## [5.2.0] - 2026-12-22
 
 Prismata 5.2 completes the Swift package, so that Prismata SwiftUI can draw a component from core

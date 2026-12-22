@@ -69,13 +69,27 @@ The remainder of the set is derived from Lucide under the ISC License and vendor
 
 ## Using an icon
 
-Reference a sprite symbol, or inline a vendored file:
+Every icon in the set is one file, `@prismata/core/icons/<id>.svg`. Prismata's own are in the sprite as well, `@prismata/core/icons.svg`. On the web, reference a sprite symbol or use a file:
 
 ```html
 <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
   <use href="assets/icons.svg#workspace"/>
 </svg>
 ```
+
+```js
+import closeUrl from '@prismata/core/icons/close.svg';
+```
+
+A platform that does not read SVG takes the same drawings as path data. `@prismata/core/icons/geometry` (`tokens/icon-geometry.json`) holds each icon as two path strings on the 24-unit grid, `stroke` and `fill`. Each string uses only absolute `M`, `L`, `C` and `Z`, so any reader of SVG path data reads it. Lucide's 1 1 22 22 view box is already scaled into the grid. Draw `stroke` with a 2pt stroke, round caps and round joins, and fill `fill`, both in the foreground colour. The stroke stays 2pt at every size. Some icons reach past their box (`extent` says how far), so don't clip one to it. Where an icon has a 16pt drawing, `small` names it.
+
+| Platform | Form | Draw it with |
+|---|---|---|
+| Swift | The Swift package's `PrismataIcons` product: `PrismataIcon.named(_:)`, `PrismataIconShape` and `PrismataIconView` | `PrismataIconView("close", size: 24)`, which takes the 16pt drawing at 16pt and below |
+| Kotlin | `@prismata/core/kotlin/icons` (`exports/prismata-icons.kt`): `PrismataIcons[id]` | Compose's `PathParser().parsePathString(icon.stroke).toPath()` |
+| Rust | `@prismata/core/rust/icons` (`exports/prismata-icons.rs`): `icon(id)` and `segments(d)` | `segments`, or kurbo's `BezPath::from_svg` |
+
+Lucide's drawings carry their ISC notice into every form: in each generated file's header, and as `LICENSES/lucide-LICENSE.txt` in the Swift package.
 
 Icons beside text are decorative and hidden from assistive technology. An icon-only control needs an accessible name on the control itself and a full-sized interaction target. Do not reduce an icon's opacity to simulate glass, and do not apply material feathering to one: icons stay crisp.
 

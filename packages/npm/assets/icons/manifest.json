@@ -1,5 +1,5 @@
 {
-  "$description": "Prismata icon set. Every icon is drawn on a 24px grid with 2px strokes at every size (each path carries stroke-width=\"2\" and vector-effect=\"non-scaling-stroke\"), round caps and joins, and currentColor, so it inherits tested foreground colours. Prismata's own icons are sprite symbols drawn from the baseline's record (IC-1); Lucide's are files drawn 24/22 about their centre (view box 1 1 22 22) so they meet the same keylines.",
+  "$description": "Prismata icon set. Every icon is drawn on a 24px grid with 2px strokes at every size (each path carries stroke-width=\"2\" and vector-effect=\"non-scaling-stroke\"), round caps and joins, and currentColor, so it inherits tested foreground colours. Prismata's own icons are drawn from the baseline's record (IC-1), as symbols of the sprite icons.svg and as files here; Lucide's are files drawn 24/22 about their centre (view box 1 1 22 22) so they meet the same keylines. Every icon is the file <id>.svg beside this manifest. tokens/icon-geometry.json holds the same drawings as path data for platforms that do not read SVG.",
   "grid": {
     "viewBox": "0 0 24 24",
     "strokeWidth": 2,

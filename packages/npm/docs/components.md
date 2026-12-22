@@ -153,7 +153,7 @@ When adapting controls to different sizes, preserve enough exposed Resin to show
 
 ## Rounded icon set
 
-Use the local `assets/icons.svg` symbol library: `prismata`, `layers`, `document`, `directions`, `workspace`, `conversation`, `library`, `check`, `attention`, `alert`, `info`, `sparkle` and `chevron`. Icons use a 24px view box, 1.8px strokes, round caps and joins, and curved silhouettes. Documents, speech tails, books and geometric marks have rounded path geometry rather than merely rounded stroke joins. Keep icons sharp; do not apply material feathering to them.
+Use the local `assets/icons.svg` symbol library: `prismata`, `layers`, `document`, `directions`, `workspace`, `conversation`, `library`, `check`, `attention`, `alert`, `info`, `sparkle` and `chevron`. Icons use a 24px view box, 2px strokes at every size, round caps and joins, and curved silhouettes. Documents, speech tails, books and geometric marks have rounded path geometry rather than merely rounded stroke joins. Keep icons sharp; do not apply material feathering to them.
 
 ```html
 <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">

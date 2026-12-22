@@ -162,6 +162,13 @@ for (const name of selected) {
    stylesheet's 1.8 cannot thin it; five pass their box as R-65 drew them (IC-2.1 A). */
 const symbol = (id, inner) => `<symbol id="${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" overflow="visible">${twoPx(inner)}</symbol>`;
 fs.writeFileSync(SPRITE, '<svg xmlns="http://www.w3.org/2000/svg">\n' + SET.icons.flatMap((i) => [symbol(i.id, i.d), ...(i.s ? [symbol(i.id + '-16', i.s)] : [])]).join('\n') + '\n</svg>\n');
+/* And each as a file beside Lucide's, so every icon in the set is one file, `@prismata/core/icons/<id>.svg`,
+   for a consumer that cannot reference a sprite: an image, a native asset catalogue, a bundler's import. */
+const own = (inner) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" overflow="visible">${twoPx(inner)}</svg>\n`;
+for (const i of SET.icons) {
+  fs.writeFileSync(path.join(OUT, `${i.id}.svg`), own(i.d));
+  if (i.s) fs.writeFileSync(path.join(OUT, `${i.id}-16.svg`), own(i.s));
+}
 /* Each of Prismata's own icons carries what the record says of it: its group, the components
    that draw it, how far past its box it reaches (IC-2.1 A) and why it is tight, if it is. The
    documentation's gallery and tables read them from here. */
@@ -179,8 +186,10 @@ fs.writeFileSync(MANIFEST, JSON.stringify({
     'Prismata icon set. Every icon is drawn on a 24px grid with 2px strokes at every size ' +
     '(each path carries stroke-width="2" and vector-effect="non-scaling-stroke"), round caps ' +
     'and joins, and currentColor, so it inherits tested foreground colours. Prismata\'s own ' +
-    'icons are sprite symbols drawn from the baseline\'s record (IC-1); Lucide\'s are files ' +
-    'drawn 24/22 about their centre (view box 1 1 22 22) so they meet the same keylines.',
+    'icons are drawn from the baseline\'s record (IC-1), as symbols of the sprite icons.svg and as files ' +
+    'here; Lucide\'s are files drawn 24/22 about their centre (view box 1 1 22 22) so they meet the same ' +
+    'keylines. Every icon is the file <id>.svg beside this manifest. tokens/icon-geometry.json holds the ' +
+    'same drawings as path data for platforms that do not read SVG.',
   grid: { viewBox: '0 0 24 24', strokeWidth: 2, linecap: 'round', linejoin: 'round', lucideViewBox: '1 1 22 22' },
   construction: SET.construction,
   groups: [...new Set(SET.icons.map((i) => i.group))],

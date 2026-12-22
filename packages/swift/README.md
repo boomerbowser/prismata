@@ -12,6 +12,16 @@ preferences into paint. It imports Foundation only and draws nothing.
 | `PrismataComponents.swift` | The component model as Swift: each component's parts and states are enums, so a renamed part stops compiling. The sizes it names are `PrismataGeometry` | the same |
 | `PrismataModel.swift`, `PrismataResolver.swift` | The types, and the port of `resolve()` | Written by hand. `tests/swift-core.test.mjs` holds the resolver to core's conformance vectors |
 
+The package has a second product, `PrismataIcons`. It holds the icon set: all 1,065 icons as
+path data, `PrismataIconShape` to turn one into a `Path`, and `PrismataIconView` to draw one as
+Prismata does, with a 2pt round stroke at every size. It is a product of its own, so an app that
+draws its own icons doesn't compile the set. Lucide's drawings are under the ISC notice in
+`LICENSES/lucide-LICENSE.txt`.
+
+```swift
+PrismataIconView("close", size: 24)
+```
+
 ```swift
 var preferences = PrismataPreferences()
 preferences.palette = .harbor
