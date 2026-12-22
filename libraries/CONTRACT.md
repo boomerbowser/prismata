@@ -359,7 +359,7 @@ sub-element over the label, never jumps to the new size, and never leaves the ro
 sub-element has gone. The button's loading ring is the drawn example: a 16pt ring and its 16pt gap
 open on the leading side, so the button widens and stays centred.
 
-What the baseline has not drawn yet is listed in `baseline/record/growth.json`. A library does not
+What the baseline has not drawn yet is listed in `baseline/record/growth.json`, including growth that comes from content changing rather than a state (a button gaining its icon, an open dialog gaining its message). A library does not
 invent a growth for a state on that list. It reports the gap and waits for the drawing.
 
 ## 13. A recipe is never played without its material.
