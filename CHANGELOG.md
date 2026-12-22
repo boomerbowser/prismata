@@ -6,6 +6,12 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.2.0] - 2026-12-22
+
+Prismata 5.2 completes the Swift package, so that Prismata SwiftUI can draw a component from core
+alone: the materials' paint, the motion, the component model and the resolver. It adds exports and
+changes no value.
+
 ### Added
 
 - **The Swift package carries the rest of Prismata's values** (Meridian, 22 December 2026). Beside
