@@ -33,6 +33,8 @@ run('tools/build-catalogue.cjs');
 run('tools/build-surface-recipes.cjs');
 /* The portable state data: families, per-component state map, neutral recipes and resolved layers. */
 run('tools/build-states.cjs');
+/* The presets the model names that the record does not draw, run from presets.js (N-6). */
+run('tools/build-presets.cjs');
 
 /* The browser reads the tokens as a script rather than fetching JSON, so the
    flat file is wrapped. It is generated rather than committed by hand because
