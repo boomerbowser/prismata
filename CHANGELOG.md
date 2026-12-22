@@ -21,6 +21,9 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
   fitted spring with its SwiftUI and Compose forms, and its keyframes in CSS and as numbers for
   every flow direction, soft or clipped flow and anchored or falling dismissal. It is written by
   running `presets.js`, so the code and the data cannot disagree (N-6).
+- **The glass bend in `prismata.json`** (`material.bend`): Resin's and Frost's edge bend, with
+  the table by short side and how to read it, including the corner rule. Before, it was only in
+  the web's register, `surface-recipes.json` (N-4).
 
 ## [5.0.2] - 2026-12-21
 
