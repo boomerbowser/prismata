@@ -6,8 +6,26 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.4.0] - 2026-12-22
+
+Prismata 5.4 makes how components size themselves, and how they make room for what their states bring,
+part of Prismata rather than each library's guess. It adds the sound and haptic libraries, fixes the web
+switch and the tap highlight, and changes no other value.
+
 ### Added
 
+- **The sizing contract** (Meridian, 22 December 2026). Every one of the 284 components names how it
+  takes width (one of six kinds), what it does with less than its minimum (one of nine rules), and its
+  minimum and maximum, in the model, the catalogue, `prismata.json` `sizing` and every token export.
+  `prismata.css` follows it, with each number as a `--pr-sizing-*` property and the classes
+  `.pr-slider`, `.pr-actions`, `.pr-cards` and `.pr-measure`. CONTRACT section 10.
+- **Components grow and shrink with their sub-elements** (Meridian, 22 December 2026). Every state
+  that brings a ring, a tick, a message or a row names its growth in the model (`grows`): one of eight
+  approved patterns, the axis and side, its size and gap, and the recipes that open and close the
+  room. `baseline/record/growth.json` lists what is still to draw, and `tools/validate-growth.cjs`
+  fails anything new that is neither modelled nor listed. CONTRACT sections 12 and 13.
+- CONTRACT section 14: every change is drawn in the baseline first, then carried into core, then into
+  the libraries.
 - **Two optional sound libraries, for every platform.** `main` says what a hand just did; `gentle` is
   smooth tones, for anyone the main one sets on edge, misophonia included. Sixteen cues each. The
   recipes are `@prismata/core/sounds`, the renderer and player `@prismata/core/core/sound`, the
@@ -21,6 +39,17 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
   29 entries, 16 blocks, 11 motion recipes, device profiles, room distance and television focus. Core
   does not publish their tokens or catalogue entries yet.
 - CONTRACT section 11: a library offers sound and haptics, and never imposes them.
+
+### Fixed
+
+- The web switch is drawn as its board draws it: the dipped Haze well, the selected tint on the well,
+  and the 20px thumb with its rim.
+- A tap on a phone no longer draws the browser's highlight over a control.
+
+### Known issue
+
+- The `select` cue in the main sound library slides, which does not fit one button coming up while
+  the next goes down. It is redrawn in the baseline and replaced in 5.4.1.
 
 ## [5.3.0] - 2026-12-22
 
