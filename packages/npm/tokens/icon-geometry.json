@@ -1,6 +1,6 @@
 {
   "$description": "Every icon in the set as path data, for platforms that do not read SVG. Coordinates are on the 24-unit grid (the view box 0 0 24 24; Lucide's 1 1 22 22 is already scaled 24/22 into it). `stroke` is drawn with a 2pt stroke at every size (the stroke does not scale with the icon), round caps and round joins; `fill` is filled. Both use the foreground colour. Each string uses only absolute M, L, C and Z, numbers separated by single spaces, so it is valid SVG path data and needs no parser beyond that. `extent` is the drawing's reach on the grid: it may pass 0 to 24, so do not clip an icon to its box. `small` names the drawing to use at 16pt where there is one. Lucide's drawings are under the ISC licence in licenses/lucide-LICENSE.txt.",
-  "version": "5.2.0",
+  "version": "5.3.0",
   "grid": {
     "size": 24,
     "strokeWidth": 2,
