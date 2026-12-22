@@ -100,5 +100,63 @@
       "semantics": "An <svg> or canvas with role img and an accessible name, and the same data as a table for assistive technology",
       "status": "ruled"
     }
+  },
+  "native": {
+    "$description": "Which of the baseline's native entries and blocks (baseline/Prismata Native, R-68 to R-75) the web carries, for every web library: Prismata Svelte's S-08 table, approved as listed by Meridian on 22 December 2026 (d124v0). A library builds none of them until core publishes their tokens and catalogue entries.",
+    "ruling": "Meridian, 22 December 2026 (d124v0)",
+    "carries": {
+      "entries": [
+        "sheet",
+        "action-sheet",
+        "swipe-actions",
+        "page-control",
+        "credential-field",
+        "share",
+        "sidebar",
+        "inspector",
+        "shortcut",
+        "safe-area",
+        "wallet-button",
+        "picture-in-picture",
+        "pull-to-refresh",
+        "keyboard-accessory"
+      ],
+      "blocks": [
+        "tab-root-shell",
+        "detent-sheet-block",
+        "grouped-settings",
+        "triage-list",
+        "conversation-block",
+        "mini-player-block",
+        "folding-columns",
+        "stack-screen"
+      ]
+    },
+    "conditions": {
+      "pull-to-refresh": "Only inside a scroll container; the page's own pull is the browser's. Drawn in the baseline before a library builds it.",
+      "keyboard-accessory": "Placed with visualViewport.",
+      "stack-screen": "Without its edge pull, which the browser owns. Drawn in the baseline before a library builds it."
+    },
+    "installedAppsOnly": [
+      "window",
+      "window-chrome",
+      "document-window"
+    ],
+    "notForTheWeb": [
+      "context-preview",
+      "wheel-picker",
+      "route-picker",
+      "tray-item",
+      "file-dialog",
+      "print-dialog",
+      "system-notification",
+      "app-badge",
+      "biometric-gate",
+      "now-playing",
+      "settings-window",
+      "status-utility",
+      "command-window",
+      "the television entries and blocks"
+    ]
   }
 }
