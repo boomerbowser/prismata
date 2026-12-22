@@ -138,6 +138,12 @@ if (manifest.exports?.['./states'] !== './tokens/states.json') {
 }
 if (!present.has('tokens/states.json')) failures.push('tokens/states.json is not in the tarball');
 
+/* Conformance vectors (N-2): a port checks itself against these. */
+if (manifest.exports?.['./conformance/*'] !== './tokens/conformance/*') {
+  failures.push('exports["./conformance/*"] must be ./tokens/conformance/*, the conformance vectors');
+}
+if (!present.has('tokens/conformance/resolver.resolve.json')) failures.push('tokens/conformance/ is not in the tarball');
+
 /* The geometry the component model names (N-3): a native library finds a component's sizes here. */
 if (manifest.exports?.['./geometry'] !== './tokens/geometry.json') {
   failures.push('exports["./geometry"] must be ./tokens/geometry.json, the geometry the component model names');
