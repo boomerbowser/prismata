@@ -8,6 +8,11 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ### Changed
 
+- **A check marks the selected option in an option list**, as the boards draw it for select,
+  combobox, autocomplete and multi select. CONTRACT §4 and `components.md` name that exception.
+  Everywhere else a check still never means "selected".
+- **`ambientPolicy` is removed from `motion-recipes.json`.** CONTRACT §8 governs: ambient
+  motion is deferred (Meridian, 22 December 2026).
 - **The rich text editor's shell follows R-50.** Its well sits the field rim inside the shell
   (12pt comfortable, 4pt compact), as every field's does, where it sat 9px inside at both
   densities (#71).
