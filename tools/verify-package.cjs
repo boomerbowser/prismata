@@ -138,6 +138,12 @@ if (manifest.exports?.['./states'] !== './tokens/states.json') {
 }
 if (!present.has('tokens/states.json')) failures.push('tokens/states.json is not in the tarball');
 
+/* The typed Rust export (N-1). The Swift one is packages/swift, a release asset, not npm. */
+if (manifest.exports?.['./rust'] !== './exports/prismata-tokens.rs') {
+  failures.push('exports["./rust"] must be ./exports/prismata-tokens.rs, the typed Rust export');
+}
+if (!present.has('exports/prismata-tokens.rs')) failures.push('exports/prismata-tokens.rs is not in the tarball');
+
 /* Conformance vectors (N-2): a port checks itself against these. */
 if (manifest.exports?.['./conformance/*'] !== './tokens/conformance/*') {
   failures.push('exports["./conformance/*"] must be ./tokens/conformance/*, the conformance vectors');
