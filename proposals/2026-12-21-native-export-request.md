@@ -83,3 +83,4 @@ Meridian asked on 21 December 2026 for this request to be fulfilled. Each row is
 | # | Built as |
 |---|---|
 | N-3 | `tokens/geometry.json` (export `@prismata/core/geometry`): the 42 paths the model names, each with the record's value, its unit and the parts that use it. Written by `tools/build-geometry.cjs` from `seed.json`, which it only reads |
+| N-5 | `frames` beside `keyframes` on every recipe in `motion-recipes.json`: each keyframe as numbers by property and offset, lengths in pt and angles in degrees. A deformation that keeps its area is one `stretch` (y is 1 / stretch), 45 of them; `resin-confluence`'s 1.16 × 0.86 changes the area and stays two factors. Read once by `tools/motion-numbers.cjs` in `sync-motion.cjs`, and held to the CSS by a test |
