@@ -19,6 +19,7 @@ import { createRequire } from 'node:module';
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeVectors } from './conformance-write.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const corePackageDir = resolve(here, '../packages/npm');
@@ -110,12 +111,12 @@ files['spring.hostile'] = Array.from({ length: 60 }, (_, i) => {
 
 mkdirSync(outDir, { recursive: true });
 for (const [name, cases] of Object.entries(files)) {
-  writeFileSync(join(outDir, `${name}.json`), JSON.stringify({
+  writeVectors(join(outDir, `${name}.json`), {
     function: name,
     core: { package: corePackage.name },
     generator: 'tools/build-conformance-springs.mjs',
     seed: '0x5eed0007',
     encoding: 'As S-06: JSON; undefined, NaN, Infinity and -0 tagged; throws as {"$throws":...}',
     cases,
-  }, null, 1) + '\n');
+  });
 }

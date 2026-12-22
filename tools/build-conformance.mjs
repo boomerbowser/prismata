@@ -19,6 +19,7 @@ import { createRequire } from 'node:module';
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeVectors } from './conformance-write.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const corePackageDir = resolve(here, '../packages/npm');
@@ -419,5 +420,5 @@ for (const [name, cases] of Object.entries(files)) {
     encoding: 'JSON; undefined, NaN, Infinity and -0 tagged as {"$undefined":true} and {"$f64":"..."}; throws as {"$throws":name,"message":...}',
     cases,
   };
-  writeFileSync(join(outDir, `${name}.json`), JSON.stringify(doc, null, 1) + '\n');
+  writeVectors(join(outDir, `${name}.json`), doc);
 }
