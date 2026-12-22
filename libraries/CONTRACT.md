@@ -348,7 +348,7 @@ Every library gives its platform optional access to Prismata's two sound librari
 - **The system wins.** The silent switch, Do Not Disturb, the interface-sounds setting and the touch-feedback setting are obeyed without exception.
 - **Never the only sign.** Each cue accompanies a visible change and a change in the accessibility tree.
 
-## 11. Components grow and shrink with their sub-elements.
+## 12. Components grow and shrink with their sub-elements.
 
 A state that brings a sub-element, such as a loading ring, a success tick, a message or a row,
 makes room for it, and gives the room back when the sub-element leaves (Meridian, 22 December
@@ -362,10 +362,19 @@ open on the leading side, so the button widens and stays centred.
 What the baseline has not drawn yet is listed in `baseline/record/growth.json`. A library does not
 invent a growth for a state on that list. It reports the gap and waits for the drawing.
 
-## 12. A recipe is never played without its material.
+## 13. A recipe is never played without its material.
 
 Prismata's movements bend their material as well as moving it: raised, dipped and held, frame by
 frame (c66uh). A recipe's `tracks` carry that bend, and a library plays them together with the
 keyframes, never the keyframes alone. A recipe that has no tracks yet is listed in
 `baseline/record/growth.json` until the baseline draws it.
+
+## 14. Every change flows from the baseline.
+
+A change to Prismata is drawn in the Sketch baseline first, then carried into core where core needs
+it, then into each component library where the library needs it: never the other way, and never
+skipping a step (Meridian, 22 December 2026, c69db). A library that wants a new look, motion,
+growth or sound proposes it to the baseline and waits for the drawing to be approved and published
+by core. A library never ships a value, a movement or a behaviour that the baseline hasn't drawn,
+even one that looks better, and a preview page is no exception.
 
