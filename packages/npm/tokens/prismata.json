@@ -2423,6 +2423,78 @@
       "blur": 1,
       "lit": 0.72,
       "shade": 0.28
+    },
+    "plastic": {
+      "$description": "The three lights on Plastic, topmost first, over the canvas. Each is an ellipse of the role named (its colour and alpha at the setting come from the resolver), centred at `at` and reaching `reach`, both as fractions of the surface's width and height, and fading to nothing at `stop` of that reach.",
+      "lights": [
+        {
+          "role": "atmosphere-glow",
+          "at": [
+            0.26,
+            0.34
+          ],
+          "reach": [
+            0.58,
+            0.44
+          ],
+          "stop": 0.72
+        },
+        {
+          "role": "atmosphere-one",
+          "at": [
+            0.05,
+            0.12
+          ],
+          "reach": [
+            1.343503,
+            1.244508
+          ],
+          "stop": 0.64
+        },
+        {
+          "role": "atmosphere-two",
+          "at": [
+            0.96,
+            0.88
+          ],
+          "reach": [
+            1.357645,
+            1.244508
+          ],
+          "stop": 0.63
+        }
+      ]
+    },
+    "resinSheen": {
+      "$description": "The sheen on a Resin surface: a linear gradient at `angle` degrees of `colour` (0 to 255) whose `stops` are [position, alpha].",
+      "angle": 145,
+      "colour": [
+        255,
+        255,
+        255
+      ],
+      "stops": [
+        [
+          0,
+          0.23
+        ],
+        [
+          0.32,
+          0
+        ],
+        [
+          0.69,
+          0
+        ],
+        [
+          1,
+          0.1
+        ]
+      ]
+    },
+    "frostGrain": {
+      "$description": "Frost's grain, assets/grain.svg, repeats every `tile` pt at material.grainOpacity.",
+      "tile": 160
     }
   },
   "floors": {

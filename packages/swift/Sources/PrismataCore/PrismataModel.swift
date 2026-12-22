@@ -1,0 +1,163 @@
+// Hand-written: the shapes of the data tools/build-swift-core.cjs generates beside this file.
+
+/// Light or dark.
+public enum PrismataMode: String, CaseIterable, Codable, Sendable { case light, dark }
+
+/// A value that differs between light and dark.
+public struct PrismataByMode<Value: Sendable>: Sendable {
+    public let light, dark: Value
+    public init(light: Value, dark: Value) { self.light = light; self.dark = dark }
+    public subscript(mode: PrismataMode) -> Value { mode == .dark ? dark : light }
+}
+
+public struct PrismataSignalPair: Hashable, Sendable {
+    public let ink, surface: PrismataColor, symbol, label: String
+}
+
+// MARK: Paint
+
+public enum PrismataElevation: String, CaseIterable, Sendable { case content, panel, float, raised, dipped }
+
+/// A palette role, optionally moved `toward` black, white or another role by `amount`.
+/// `strength` scales the role's own alpha where `alpha` does not replace it.
+public struct PrismataInkRecipe: Hashable, Sendable {
+    public let role: String, toward: String?, amount, alpha, strength: Double?
+    init(role: String, toward: String? = nil, amount: Double? = nil, alpha: Double? = nil, strength: Double? = nil) {
+        self.role = role; self.toward = toward; self.amount = amount; self.alpha = alpha; self.strength = strength
+    }
+}
+/// One shadow layer in the record's order and terms. Lengths in pt; `blur` is twice the sigma.
+public struct PrismataLayerRecipe: Hashable, Sendable {
+    public let inset: Bool, x, y, blur: Double, ink: PrismataInkRecipe
+}
+/// How a state changes its base elevation's layers.
+public struct PrismataLayerRule: Sendable {
+    public let keep: [Int]?, yScale, blurScale: Double, alphaScale: PrismataByMode<Double>
+    init(keep: [Int]? = nil, yScale: Double = 1, blurScale: Double = 1, alphaScale: PrismataByMode<Double> = .init(light: 1, dark: 1)) {
+        self.keep = keep; self.yScale = yScale; self.blurScale = blurScale; self.alphaScale = alphaScale
+    }
+}
+public struct PrismataStateRecipe: Sendable {
+    public let base: PrismataElevation, outer, inner: PrismataLayerRule, add: PrismataByMode<[PrismataLayerRecipe]>
+    public let offset, lightOpacity, padSqueeze: Double
+}
+/// A gradient stop of one colour at an alpha.
+public struct PrismataStop: Hashable, Sendable { public let at, alpha: Double }
+public struct PrismataInkStop: Hashable, Sendable { public let at: Double, ink: PrismataInkRecipe }
+public struct PrismataInnerLight: Hashable, Sendable { public let x, y, blur, lit, shade: Double }
+
+/// One of Plastic's lights. The centre and reach are fractions of the surface's width and height.
+public struct PrismataGroundLight: Hashable, Sendable {
+    public enum Role: String, Sendable { case one, two, glow }
+    public let role: Role, x, y, reachX, reachY, stop: Double
+}
+
+/// The refraction at a glass surface's edge, for one short side.
+public struct PrismataBend: Hashable, Sendable {
+    public let shortSide, strength, band, falloff, softness: Double
+    /// The bend for a surface whose short side is `side`: held beyond the table's ends, and every
+    /// value interpolated by short side within it.
+    public static func at(_ side: Double, in table: [PrismataBend]) -> PrismataBend {
+        guard let first = table.first, let last = table.last, side > first.shortSide else { return table[0] }
+        guard let high = table.firstIndex(where: { side <= $0.shortSide }) else { return last }
+        let a = table[high - 1], b = table[high], t = (side - a.shortSide) / (b.shortSide - a.shortSide)
+        func mix(_ x: Double, _ y: Double) -> Double { x + (y - x) * t }
+        return PrismataBend(shortSide: side, strength: mix(a.strength, b.strength), band: mix(a.band, b.band), falloff: mix(a.falloff, b.falloff), softness: mix(a.softness, b.softness))
+    }
+}
+
+// MARK: Motion
+
+/// A length in points, or a fraction of the moving part's own size.
+public enum PrismataMeasure: Hashable, Sendable { case pt(Double), fraction(Double) }
+public enum PrismataAxis: String, Sendable { case x, y, z }
+/// One step of a transform. Steps apply in the order listed, as CSS applies them.
+public enum PrismataTransform: Hashable, Sendable {
+    case translate(PrismataAxis, PrismataMeasure)
+    case scale(Double)
+    /// A deformation. `y` is the reciprocal of `x` wherever the recipe keeps its area.
+    case stretch(x: Double, y: Double)
+    case rotate(PrismataAxis, degrees: Double)
+    case skew(PrismataAxis, degrees: Double)
+    case perspective(PrismataMeasure)
+}
+public enum PrismataClip: Hashable, Sendable {
+    case circle(radius: PrismataMeasure, x: PrismataMeasure, y: PrismataMeasure)
+    case ellipse(radiusX: PrismataMeasure, radiusY: PrismataMeasure, x: PrismataMeasure, y: PrismataMeasure)
+    case inset(top: PrismataMeasure, right: PrismataMeasure, bottom: PrismataMeasure, left: PrismataMeasure, corner: PrismataMeasure)
+}
+public struct PrismataFrame: Hashable, Sendable {
+    public let offset: Double, transform: [PrismataTransform], clip: PrismataClip?, opacity: Double?
+    /// The part's width, a skeleton band's place, the loading slot and a soft flow's reach.
+    public let width, sweep, slot: PrismataMeasure?, flowReach: Double?
+    init(offset: Double, transform: [PrismataTransform] = [], clip: PrismataClip? = nil, opacity: Double? = nil, width: PrismataMeasure? = nil, sweep: PrismataMeasure? = nil, slot: PrismataMeasure? = nil, flowReach: Double? = nil) {
+        self.offset = offset; self.transform = transform; self.clip = clip; self.opacity = opacity; self.width = width; self.sweep = sweep; self.slot = slot; self.flowReach = flowReach
+    }
+}
+/// A recipe's spring. `response` and `dampingFraction` are SwiftUI's own parameters.
+public struct PrismataSpring: Hashable, Sendable { public let response, dampingFraction, stiffness, damping, mass: Double }
+public enum PrismataEase: String, Sendable { case enter, settle, exit }
+public enum PrismataTiming: String, Sendable { case touch, passive, departure, arrival, held }
+public struct PrismataBendTrack: Hashable, Sendable {
+    public let state: PrismataStateFamily, amount: Double
+    init(_ state: PrismataStateFamily, _ amount: Double) { self.state = state; self.amount = amount }
+}
+public struct PrismataStagger: Hashable, Sendable { public let step, maxMarks: Double }
+public struct PrismataMotionPart: Hashable, Sendable { public let part: String, delay, duration: Double, easing: PrismataEase }
+/// One motion recipe. Durations are in ms. `bend`, `tint` and `depth` hold one entry a frame;
+/// `groove` is the state of the track the part moves in.
+public struct PrismataRecipe: Hashable, Sendable {
+    public let id, category: String, duration: Double, frames: [PrismataFrame], spring: PrismataSpring?
+    public let reduced, material, signature: String, timing: PrismataTiming
+    public let bend: [PrismataBendTrack], tint: [Double], depth: [String], groove: String?
+    public let loops, neverOvershoots: Bool, stagger: PrismataStagger?, arrival: String?, parts: [PrismataMotionPart]
+    init(id: String, category: String, duration: Double, frames: [PrismataFrame], spring: PrismataSpring? = nil, reduced: String, material: String, signature: String, timing: PrismataTiming, bend: [PrismataBendTrack] = [], tint: [Double] = [], depth: [String] = [], groove: String? = nil, loops: Bool = false, neverOvershoots: Bool = false, stagger: PrismataStagger? = nil, arrival: String? = nil, parts: [PrismataMotionPart] = []) {
+        self.id = id; self.category = category; self.duration = duration; self.frames = frames; self.spring = spring; self.reduced = reduced; self.material = material; self.signature = signature; self.timing = timing
+        self.bend = bend; self.tint = tint; self.depth = depth; self.groove = groove; self.loops = loops; self.neverOvershoots = neverOvershoots; self.stagger = stagger; self.arrival = arrival; self.parts = parts
+    }
+}
+public enum PrismataEdge: String, Sendable { case left, right, top, bottom }
+public struct PrismataPresetVariant: Hashable, Sendable {
+    public let from: PrismataEdge?, softFlow, anchored: Bool?, frames: [PrismataFrame]
+    init(from: PrismataEdge? = nil, softFlow: Bool? = nil, anchored: Bool? = nil, frames: [PrismataFrame]) { self.from = from; self.softFlow = softFlow; self.anchored = anchored; self.frames = frames }
+}
+public struct PrismataPreset: Hashable, Sendable {
+    public let id: String, duration: Double, easing: PrismataEase, spring: PrismataSpring, variants: [PrismataPresetVariant]
+}
+
+// MARK: Components
+
+/// How the material answers a state.
+public enum PrismataStateFamily: String, CaseIterable, Sendable { case rest, convex, dipped, held, quiet, signal, focus, lift, content, raised }
+/// What a component or part is to assistive technology. Each register maps it to its system.
+public enum PrismataRole: String, CaseIterable, Sendable { case action, chart, choice, container, display, media, navigation, overlay, range, status, textEntry = "text-entry", toggle }
+public enum PrismataDirection: String, Sendable { case layer, row, column, stack }
+public struct PrismataPart: Hashable, Sendable {
+    /// The part's name with those of the parts it lies in, joined by "/".
+    public let path: String, kind, pattern, variant, component, type, surface, level, form: String?
+    public let role: PrismataRole?, repeats: Int?, when: [String], geometry: [String: String]
+    init(path: String, kind: String? = nil, pattern: String? = nil, variant: String? = nil, component: String? = nil, type: String? = nil, surface: String? = nil, level: String? = nil, form: String? = nil, role: PrismataRole? = nil, repeats: Int? = nil, when: [String] = [], geometry: [String: String] = [:]) {
+        self.path = path; self.kind = kind; self.pattern = pattern; self.variant = variant; self.component = component; self.type = type; self.surface = surface; self.level = level; self.form = form; self.role = role; self.repeats = repeats; self.when = when; self.geometry = geometry
+    }
+}
+public struct PrismataPartChange: Hashable, Sendable {
+    public let part: String, family: PrismataStateFamily?, signal: PrismataSignal?, selected, hidden, appears: Bool, at: String?
+    init(part: String, family: PrismataStateFamily? = nil, signal: PrismataSignal? = nil, selected: Bool = false, hidden: Bool = false, appears: Bool = false, at: String? = nil) {
+        self.part = part; self.family = family; self.signal = signal; self.selected = selected; self.hidden = hidden; self.appears = appears; self.at = at
+    }
+}
+public struct PrismataState: Hashable, Sendable {
+    public let name: String, family: PrismataStateFamily, changes: [PrismataPartChange]
+    init(name: String, family: PrismataStateFamily, changes: [PrismataPartChange] = []) { self.name = name; self.family = family; self.changes = changes }
+}
+public protocol PrismataComponent {
+    static var id: String { get }
+    static var name: String { get }
+    static var category: String { get }
+    static var role: PrismataRole { get }
+    static var direction: PrismataDirection { get }
+    static var parts: [PrismataPart] { get }
+    static var states: [PrismataState] { get }
+    static var motion: [PrismataRecipe] { get }
+    static var presets: [PrismataPreset] { get }
+}

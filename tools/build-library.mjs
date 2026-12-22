@@ -62,6 +62,8 @@ run('tools/build-conformance-springs.mjs');
 /* The typed exports: packages/swift (the Swift core package) and exports/prismata-tokens.rs (N-1).
    After the states, which they read. */
 run('tools/build-typed-exports.cjs');
+/* The rest of the Swift package: palettes, paint, motion and the component model. */
+run('tools/build-swift-core.cjs');
 run('tools/build-reference.cjs');
 
 console.log('Built the token data, the exported theme and the reference sections.');
