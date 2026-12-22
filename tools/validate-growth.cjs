@@ -49,9 +49,15 @@ for (const [k, g] of grows) {
 }
 function fail(s) { fails.push(s); }
 
-const untracked = new Set(recipes.filter((r) => !r.tracks).map((r) => r.id));
+/* A recipe without its material: no tracks, or tracks that hold one value from start to end (page-out's
+   rest to rest), which bend nothing. */
+const same = (arr) => new Set(arr.map((k) => JSON.stringify(typeof k === 'object' && k ? { ...k, offset: undefined } : k))).size <= 1;
+/* A track that is not a list (activity-turn's groove: "dipped") holds its material on purpose: the
+   indicator sits in a dipped groove throughout. That is a material, not its absence. */
+const still = (r) => !r.tracks || Object.values(r.tracks).every((t) => Array.isArray(t) && same(t));
+const untracked = new Set(recipes.filter(still).map((r) => r.id));
 const allowed = new Set(ledger.recipesWithoutTracks.map((e) => e.recipe));
-for (const id of untracked) if (!allowed.has(id)) fail(`recipe ${id} has no material tracks and is not listed in record/growth.json; every movement bends its material (c66uh)`);
+for (const id of untracked) if (!allowed.has(id)) fail(`recipe ${id} has no material tracks (or tracks that never change) and is not listed in record/growth.json; every movement bends its material (c66uh)`);
 for (const id of allowed) if (!untracked.has(id)) fail(`recipe ${id} has material tracks now; take it off record/growth.json's list`);
 
 if (fails.length) { console.error(fails.map((s) => '  ' + s).join('\n')); console.error(`growth: ${fails.length} problems`); process.exitCode = 1; }

@@ -1,5 +1,5 @@
 {
- "$about": "Components grow and shrink to fit sub-elements that come and go (Meridian, 22 December 2026, c67pj), and every recipe moves the material as well as the place (c66uh). This ledger lists what the baseline has not drawn yet: each state below may bring a sub-element (a ring, a tick, a message, a row) that the component must make room for, and each recipe below plays without material tracks. Each is drawn in Sketch and approved, then carried into record/components as the component's `grows` and into the recipe's tracks, and leaves this list. tools/validate-growth.cjs fails a state in `vocabulary` or a recipe without tracks that is neither modelled nor listed here, so nothing new can slip through.",
+ "$about": "Components grow and shrink to fit sub-elements that come and go (Meridian, 22 December 2026, c67pj), and every recipe moves the material as well as the place (c66uh). This ledger lists what the baseline has not drawn yet: each state below may bring a sub-element (a ring, a tick, a message, a row) that the component must make room for, and each recipe below plays without material tracks, or with tracks that never change. Each is drawn in Sketch and approved, then carried into record/components as the component's `grows` and into the recipe's tracks, and leaves this list. tools/validate-growth.cjs fails a state in `vocabulary` or a recipe without tracks that is neither modelled nor listed here, so nothing new can slip through.",
  "vocabulary": [
   "loading",
   "uploading",
@@ -444,6 +444,9 @@
  ],
  "recipesWithoutTracks": [
   {
+   "recipe": "selection-travel"
+  },
+  {
    "recipe": "switch-on"
   },
   {
@@ -471,10 +474,19 @@
    "recipe": "hint-in"
   },
   {
+   "recipe": "page-out"
+  },
+  {
+   "recipe": "view-push-out"
+  },
+  {
    "recipe": "frost-unfold"
   },
   {
    "recipe": "plastic-settle"
+  },
+  {
+   "recipe": "check-off"
   },
   {
    "recipe": "loading-in"
