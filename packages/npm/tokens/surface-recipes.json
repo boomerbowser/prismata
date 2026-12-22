@@ -3433,7 +3433,9 @@
         "color": "var(--pr-text)",
         "display": "inline-flex",
         "filter": "none",
+        "inline-size": "100%",
         "isolation": "isolate",
+        "min-inline-size": "min(100%, var(--pr-sizing-min-field, 200px))",
         "min-width": "0",
         "position": "relative",
         "vertical-align": "middle"
@@ -3615,7 +3617,9 @@
             "color": "var(--pr-text)",
             "display": "flex",
             "filter": "none",
+            "inline-size": "100%",
             "isolation": "isolate",
+            "min-inline-size": "min(100%, var(--pr-sizing-min-field, 200px))",
             "min-width": "0",
             "position": "relative",
             "vertical-align": "middle"
@@ -3732,6 +3736,7 @@
         "--pr-rim",
         "--pr-rim-width",
         "--pr-shadow-float",
+        "--pr-sizing-min-field",
         "--pr-space",
         "--pr-surface",
         "--pr-text",
@@ -5593,7 +5598,7 @@
         "scrollbar-gutter": "stable both-edges",
         "scrollbar-width": "thin",
         "touch-action": "pan-x pan-y",
-        "width": "min(560px,calc(100% - 32px))"
+        "width": "min(var(--pr-sizing-max-dialog, 480px), calc(100% - 32px))"
       },
       "layers": {
         "::after": {
@@ -6062,6 +6067,7 @@
         "--pr-scrollbar-track",
         "--pr-scrollbar-width",
         "--pr-shadow-float",
+        "--pr-sizing-max-dialog",
         "--pr-surface",
         "--pr-text"
       ]
@@ -6477,6 +6483,7 @@
       },
       "feather": "var(--pr-haze-feather)",
       "extras": {
+        "container-type": "scroll-state",
         "isolation": "isolate",
         "max-width": "100%",
         "overflow": "auto",
@@ -7816,7 +7823,9 @@
             "appearance": "none",
             "color": "inherit",
             "font": "inherit",
+            "inline-size": "100%",
             "min-height": "32px",
+            "min-inline-size": "min(100%, var(--pr-sizing-min-slider, 130px))",
             "touch-action": "manipulation"
           },
           "layers": {
@@ -8194,6 +8203,7 @@
         "--pr-shadow-dipped",
         "--pr-shadow-float",
         "--pr-shell-rim-light",
+        "--pr-sizing-min-slider",
         "--pr-state",
         "--pr-surface",
         "--pr-switch-track-height",

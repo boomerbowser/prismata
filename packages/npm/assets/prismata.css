@@ -4221,3 +4221,109 @@ dialog.pr-dialog:has(> .pr-dialog-reading):not([open]) {
 }
 }
 }
+
+/* ---------------------------------------------------------------------------
+   The sizing contract (Meridian, 22 December 2026; prismata.json sizing, docs/components.md
+   "Sizing"). How a component takes width, the least room it works in, and what it does with less,
+   so no library decides it. Every number is a --pr-sizing-* property the resolver writes from the
+   record; the literals after them are the same values, for a page without the theme.
+   ------------------------------------------------------------------------- */
+@layer prismata.component {
+/* A slider fills its space and keeps a track of at least min.slider (the thumb and four thumbs of
+   travel). A slider row, `.pr-slider` (a label, the range, an output), stacks its label and reading
+   above the track as the baseline draws it, and lays them out in one line only where the track
+   keeps its minimum beside a 120px label and a 48px reading (the baseline's own row: 120 + 48 +
+   two 16px gaps + 130 = 330px). */
+input[type=range] {
+    inline-size: 100%;
+    min-inline-size: min(100%, var(--pr-sizing-min-slider, 130px));
+}
+.pr-slider {
+    container-type: inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--pr-floor-gap, 16px);
+    row-gap: 8px;
+}
+.pr-slider > :is(label, .pr-slider-label) { flex: 1 1 auto; order: 0; }
+.pr-slider > output { flex: none; order: 1; text-align: end; font-variant-numeric: tabular-nums; }
+.pr-slider > input[type=range] { flex: 1 1 100%; order: 2; margin-inline: 0; }
+@container (min-width: 330px) {
+    .pr-slider > :is(label, .pr-slider-label) { flex: 0 0 120px; }
+    .pr-slider > input[type=range] { flex: 1 1 0; order: 1; }
+    .pr-slider > output { flex: 0 0 48px; order: 2; }
+}
+input[type=range][data-range=dual], .pr-range-slider input[type=range] {
+    min-inline-size: min(100%, var(--pr-sizing-min-range-slider, 156px));
+}
+/* A field fills its space from min.field: eight characters beside its glyph. */
+.pr-field-shell {
+    inline-size: 100%;
+    min-inline-size: min(100%, var(--pr-sizing-min-field, 200px));
+}
+.pr-field-shell > :is(input, select, textarea) { inline-size: 100%; min-inline-size: 0; }
+/* A segment keeps min.segment. Below the width where every segment fits, the control becomes a
+   select with the same choices: that swap is the library's to build (CONTRACT 10), so a segmented
+   group here never squeezes its segments. */
+.pr-group:is([role=radiogroup], :has(> [role=radio])) > :is(button, [role=radio]) {
+    min-inline-size: var(--pr-sizing-min-segment, 68px);
+}
+/* Tabs that do not fit scroll sideways inside their plane; the library keeps the selected tab in
+   view (scrollIntoView with inline: 'nearest' when it is chosen). */
+.pr-group:is([role=tablist], :has(> [role=tab])) {
+    max-inline-size: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+}
+.pr-group:is([role=tablist], :has(> [role=tab])) > :is(button, [role=tab]) {
+    flex: none;
+    scroll-snap-align: start;
+}
+/* A dialog is at most max.dialog wide. */
+.pr-dialog { width: min(var(--pr-sizing-max-dialog, 480px), calc(100% - 32px)); }
+/* Actions (`.pr-actions`, primary first in the markup) sit side by side at the end while both fit,
+   then stack full width with the primary first: below 232px, two actions of short labels and the
+   gap between them. A library with longer labels sets its own point the same way. */
+.pr-actions {
+    container-type: inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+    gap: var(--pr-floor-beside, 16px);
+}
+.pr-actions > * { flex: none; }
+@container (max-width: 231px) {
+    .pr-actions > * { flex: 1 1 100%; }
+}
+/* A table never squeezes its columns: below its own width it scrolls inside its panel, and its
+   first column holds. Cells keep one line, so a value never breaks across two. */
+.pr-table-scroll > table { inline-size: max-content; min-inline-size: 100%; }
+.pr-table-scroll > table :is(th, td) { white-space: nowrap; }
+/* The hold applies only while the table can scroll (a scroll-state query), and the held cells take
+   the panel's own glass, so a table with room looks as it always did. A browser without scroll-state
+   queries scrolls the whole table. */
+.pr-table-scroll { container-type: scroll-state; }
+@container scroll-state(scrollable: inline) {
+    .pr-table-scroll > table :is(th, td):first-child { position: sticky; inset-inline-start: 0; z-index: 1; }
+    .pr-table-scroll > table tbody :is(th, td):first-child {
+        background-color: var(--pr-resin-fill);
+        -webkit-backdrop-filter: blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation));
+        backdrop-filter: blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation));
+    }
+    .pr-table-scroll > table thead :is(th, td):first-child { z-index: 2; }
+}
+/* A card grid sets as many columns as fit at min.card, then one. */
+.pr-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--pr-sizing-min-card, 240px)), 1fr));
+    gap: var(--pr-floor-gap, 16px);
+}
+/* Reading text keeps 75 characters a line at most; an overlay keeps its maximum. */
+.pr-measure { max-inline-size: var(--pr-sizing-max-reading, 680px); }
+.pr-popover { max-inline-size: min(var(--pr-sizing-max-popover, 320px), calc(100vw - 32px)); }
+.pr-toast { max-inline-size: min(var(--pr-sizing-max-toast, 420px), calc(100vw - 32px)); }
+}

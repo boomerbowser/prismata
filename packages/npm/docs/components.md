@@ -443,6 +443,8 @@ Every component knows how it takes width, the least room it works in, and what i
 | `max.bubble` | 80% of the thread | a fraction of the thread's width, so the two sides read |
 <!-- /generated:sizing -->
 
+On the web, `prismata.css` carries the contract with each number as a `--pr-sizing-*` property: a range input fills its space and keeps its track; a field fills from its minimum; segments keep theirs; tabs scroll inside their plane; a dialog stops at its maximum; a table scrolls and holds its first column while it can scroll; and `.pr-cards` reflows a card grid. Four classes carry the arrangements a component makes of its parts: `.pr-slider` (a label, the range and an output, on one line while the track keeps its minimum, stacked below that), `.pr-actions` (side by side at the end, stacked full width with the primary first), `.pr-cards` and `.pr-measure` (the reading width). What CSS cannot decide, such as turning segments into a select or keeping the selected tab in view, is the library's to build, at the point the contract gives.
+
 A slider shows how the rules work. It fills its space, and its track keeps at least `min.slider` (130pt: the thumb and four thumbs of travel). Laid out in one line, as a label, the track and its reading, it keeps that line only while the track has 130pt. With less room, the label and reading go above the track, as the baseline draws it.
 
 ## Selection
