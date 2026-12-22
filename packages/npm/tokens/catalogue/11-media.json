@@ -26,6 +26,12 @@
         "stone",
         "frost"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "The stage keeps the content radius and the aspect ratio the product sets (16:9, 4:3, 1:1, 9:16 or the media's own). The transport is a pill inset 12px from the stage, or the safe area in full screen, with 4px block padding around its controls (58px with its rim); every control reaches the 48px action target. Caption cues sit above the transport, never under it. Below 420px the transport wraps its trailing controls onto a second row.",
       "semantics": "Native video element underneath. Controls are real buttons, captions are supported and their state is announced, and keyboard shortcuts do not trap focus. The caption style (a larger size, 1.25 or 1.5 times, and a solid backing on the opaque surface) is the reader's: it is kept for every player the reader opens and drawn with `.pr-media-caption`'s `.large`, `.larger` and `.solid`. Speed, subtitle, caption-style, audio-track and quality choices are menus of radio items (menuitemradio with aria-checked); the selected item is shown by label weight, never a check mark, and each change is announced in words. A choice the engine cannot make (an audio track list where the browser exposes none, picture in picture where it is unsupported) is not offered.",
       "prismata": "Stage, transport and caption materials, transport geometry and insets, the settings menu, the motion of showing and hiding controls",
@@ -60,6 +66,12 @@
         "resin",
         "frost"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "The card keeps the content radius and the card padding (20px); the transport is a pill with 4px block padding around its controls; the scrubber is a slider with a 44px thumb.",
       "semantics": "A real audio element. The scrubber is a slider announcing time, not a progress bar.",
       "prismata": "Material, scrubber geometry, time formatting",
@@ -90,6 +102,12 @@
         "resin",
         "haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Pill with 4px block and 12px inline padding around its 48px controls (58px tall with its rim), 4px between them. Time readouts are tabular and sit on Haze pills.",
       "semantics": "Each control is a button with a name; play and pause are one toggle with a pressed state.",
       "prismata": "Materials, the press recipe on every control",
@@ -114,6 +132,12 @@
         "overlay",
         "resin",
         "haze"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Thumbnails keep the content radius; the viewer is full-bleed within the scrim.",
       "semantics": "The viewer is a dialog: focus is contained, Escape closes, and arrows move between items with position announced.",
@@ -143,6 +167,12 @@
       "surface": [
         "overlay",
         "control"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "The item keeps its own aspect; the scrim is full-bleed.",
       "semantics": "A dialog. Zoom and pan are keyboard reachable, and closing returns focus to the thumbnail.",

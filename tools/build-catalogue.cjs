@@ -25,6 +25,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
+const CLASSES = ['phone', 'tablet', 'desktop', 'tv'];
 const DIR = path.join(ROOT, 'packages/npm/tokens/catalogue');
 const CHAPTER = path.join(ROOT, 'packages/npm/docs/catalogue.md');
 /* Inside the repository. AGENTS.md: a generator here may not write anything
@@ -119,6 +120,9 @@ function validate(categories, surfaces, presets) {
         if (!c[field] || !String(c[field]).trim()) problems.push(`${where}: missing ${field}`);
       }
       if (!Array.isArray(c.states) || !c.states.length) problems.push(`${where}: no states listed`);
+      /* The device classes an entry suits (Meridian, 22 December 2026). The vocabulary is the classes
+         core's platform registers serve; tv is left out where a remote cannot drive the entry (D-6). */
+      if (!Array.isArray(c.classes) || !c.classes.length || c.classes.some((x) => !CLASSES.includes(x))) problems.push(`${where}: classes must be a non-empty list from ${CLASSES.join(', ')}`);
       if (!Array.isArray(c.parity) || !c.parity.length) problems.push(`${where}: no parity reference`);
       if (!Array.isArray(c.surface) || !c.surface.length) problems.push(`${where}: no surface — every component names what it is made of`);
       for (const s of c.surface || []) {
@@ -239,6 +243,7 @@ function chapter(categories, stats, surfaces) {
         ['Material', esc(c.material)],
         ['Surface', surface],
         ['Geometry', esc(c.geometry)],
+        ['Device classes', esc(c.classes.join(', '))],
         ['Semantics', esc(c.semantics)],
         ['Prismata supplies', esc(c.prismata)],
         ['Product owns', esc(c.product)],

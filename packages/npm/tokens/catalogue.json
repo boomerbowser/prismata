@@ -369,6 +369,12 @@
             "control",
             "stone"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Panel radius = content radius + 6px",
           "semantics": "Landmark roles: banner, navigation, main, contentinfo. One main per view.",
           "prismata": "Material assignment per region, elevation ordering, safe-area handling",
@@ -390,6 +396,12 @@
           "material": "None; inherits the surface beneath",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Gutters follow the 4px rhythm: 18/26/44px by viewport",
           "semantics": "Presentational only; must not introduce a landmark",
@@ -413,6 +425,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Gutters from the 4px rhythm; 12-column reference",
           "semantics": "Presentational; reading order must match visual order",
           "prismata": "Gutter scale and breakpoint behaviour",
@@ -434,6 +452,12 @@
           "material": "None",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Shared gutter with Grid",
           "semantics": "Presentational",
@@ -457,6 +481,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Spacing from the 4px rhythm",
           "semantics": "Presentational",
           "prismata": "Spacing scale",
@@ -479,6 +509,12 @@
           "material": "None",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Spacing from the 4px rhythm",
           "semantics": "Presentational",
@@ -504,6 +540,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "1px, full-bleed within its container",
           "semantics": "role=separator with an accessible name when labelled; decorative dividers are aria-hidden",
           "prismata": "Rule colour and label treatment",
@@ -527,6 +569,12 @@
           "material": "Inherits; commonly wraps Image or a media surface",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Content radius when clipping media",
           "semantics": "Presentational",
@@ -552,6 +600,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Inherits container radius; fade depth 24px",
           "semantics": "Keyboard scrollable; must be focusable when it is the only way to reach content",
           "prismata": "Scrollbar appearance, edge fade, reduced-motion behaviour",
@@ -575,6 +629,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "None",
           "semantics": "Presentational",
           "prismata": "Nothing beyond layout",
@@ -596,6 +656,12 @@
           "material": "None",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "4px rhythm",
           "semantics": "Presentational; never used to convey grouping to assistive technology",
@@ -620,6 +686,12 @@
           "material": "Frost band over the view's foundation",
           "surface": [
             "frost"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Full-bleed; no radius on the outer edges; actions are pills.",
           "semantics": "role=\"banner\" unless nested; the title is the page heading or labels one.",
@@ -646,6 +718,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Gap follows the spacing scale; columns respond to container width.",
           "semantics": "A list when the items are a set; otherwise presentational.",
           "prismata": "Spacing, breakpoint behaviour, reduced-motion reflow",
@@ -669,6 +747,12 @@
           "surface": [
             "frost",
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Overflow trigger is a pill and reaches 44px.",
           "semantics": "The overflow trigger names how many items it holds; hidden items stay reachable.",
@@ -701,6 +785,11 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "Underline offset 4px",
           "semantics": "Native anchor with an href. A link that acts is a button, not a link.",
           "prismata": "Colour, underline offset, focus ring",
@@ -727,6 +816,12 @@
           "material": "None of its own at rest: a navigation entry is furniture on the panel beneath it. Hover raises the button's Resin shell; the current entry dips it under the selected tint, at weight 800, with the location dot at its end",
           "surface": [
             "nav-item"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Pill; minimum 44px target",
           "semantics": "aria-current=\"page\" for the active destination, never aria-selected",
@@ -755,6 +850,12 @@
           "surface": [
             "frost",
             "nav-item"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Panel radius = content radius + 6px",
           "semantics": "nav landmark with an accessible name; collapsed items keep accessible names",
@@ -789,6 +890,12 @@
             "control",
             "stone"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Pill; 52px minimum destination height",
           "semantics": "nav landmark; aria-pressed or aria-current on the destination",
           "prismata": "The single shared plane, label weight for the current entry, elevation",
@@ -816,6 +923,11 @@
           "material": "None; sits on the reading surface",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
           ],
           "geometry": "Separator from the icon set; 44px targets on touch",
           "semantics": "nav landmark with an ordered list; aria-current=\"page\" on the final crumb",
@@ -848,6 +960,12 @@
             "resin",
             "control",
             "frost"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Pill tabs inside a pill strip; 44px minimum",
           "semantics": "role=tablist/tab/tabpanel with arrow-key, Home and End navigation and aria-selected",
@@ -883,6 +1001,12 @@
             "control",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Pill; 44px minimum target",
           "semantics": "nav landmark with an accessible name; aria-current=\"page\" on the active page",
           "prismata": "Pill geometry, current treatment, elision rules",
@@ -914,6 +1038,12 @@
             "haze",
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Circular markers; connector 2px",
           "semantics": "Ordered list; the current step carries aria-current=\"step\"; state is announced in text, not by colour",
           "prismata": "Marker geometry, connector, state treatment",
@@ -943,6 +1073,11 @@
           "material": "Resin shell",
           "surface": [
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
           ],
           "geometry": "Pill or circle; 44px minimum",
           "semantics": "button with aria-expanded and aria-controls, and a real accessible name",
@@ -977,6 +1112,11 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "Panel radius (34px) and 16px padding on the Resin frame; 18px radius on the Haze reading surface; dipped search well and raised Haze highlighted row",
           "semantics": "Modal dialog with a combobox; aria-activedescendant for the highlighted result",
           "prismata": "Overlay material, result row treatment, keyboard hint styling",
@@ -1009,6 +1149,12 @@
             "haze",
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Indent step 20px; guides use the edge token",
           "semantics": "role=treegrid/row/gridcell with aria-expanded, aria-level, aria-posinset, aria-setsize and full arrow-key navigation. Not role=tree: a treeitem is a single navigable unit, so it cannot contain the expand control this anatomy requires, and treegrid is the pattern ARIA provides for a row that holds its own control. See M-3.",
           "prismata": "Row treatment, indentation guides, label weight for the selected row",
@@ -1038,6 +1184,12 @@
           "surface": [
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Inherits the pinned element's geometry",
           "semantics": "Must not cover the focused element or the final content",
           "prismata": "The material change on pin and the elevation it takes",
@@ -1064,6 +1216,11 @@
             "dock",
             "control",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
           ],
           "geometry": "Pill; targets at least 44px; respects the safe area.",
           "semantics": "role=\"navigation\"; the current destination carries aria-current=\"page\".",
@@ -1093,6 +1250,12 @@
           "surface": [
             "none",
             "frost"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Panel radius = content radius + 6px.",
           "semantics": "Menubar semantics; arrow keys move between triggers, Escape closes.",
@@ -1125,6 +1288,12 @@
             "haze",
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Indentation follows heading depth; label weight marks the active entry.",
           "semantics": "role=\"navigation\" with an accessible name; the active entry uses aria-current=\"location\".",
           "prismata": "Active marking by label weight, spacing",
@@ -1151,6 +1320,11 @@
           "surface": [
             "none",
             "frost"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
           ],
           "geometry": "Triggers are pills; menus keep panel radius.",
           "semantics": "Menubar semantics: arrows move between triggers, Home and End jump, typeahead selects.",
@@ -1181,6 +1355,12 @@
           "surface": [
             "frost",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Offset from its parent item; flips at the viewport edge.",
           "semantics": "The parent item carries aria-haspopup and aria-expanded; the submenu is reachable by arrow key and closes with Escape without closing its parent.",
@@ -1218,6 +1398,12 @@
           "material": "Resin shell with Haze fill; the fill is neutral by default, the primary colour on .primary, and absent on .quiet. A danger boundary on .danger",
           "surface": [
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Pill (999px); 48px height; 15px/24px padding; 44px minimum target",
           "semantics": "Native button. A disabled button must not be the only explanation of unavailability.",
@@ -1257,6 +1443,12 @@
           "surface": [
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Pill or circle; 44px minimum target regardless of icon size",
           "semantics": "Requires an accessible name; the icon itself is aria-hidden. Toggles use aria-pressed.",
           "prismata": "Material, geometry, target floor, focus ring",
@@ -1293,6 +1485,12 @@
           "surface": [
             "group"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Pill outer geometry; interior corners square against neighbours",
           "semantics": "group role with an accessible name when the buttons are related",
           "prismata": "The shared plane and interior separation; as a toggle set, the pill behind the pressed button",
@@ -1324,6 +1522,12 @@
           "material": "Shared Resin plane with a hairline between the two targets",
           "surface": [
             "group"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Pill outer geometry; both halves meet the 44px floor independently",
           "semantics": "Two buttons; the disclosure carries aria-expanded and aria-haspopup=\"menu\"",
@@ -1359,6 +1563,11 @@
           "surface": [
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "Circle, or pill when extended with a label",
           "semantics": "Requires an accessible name; must not cover the final content or the focused element",
           "prismata": "Material, elevation, extend behaviour, safe-area offset",
@@ -1391,6 +1600,11 @@
           "surface": [
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "Pill; 44px minimum",
           "semantics": "The confirmation must reach assistive technology through a live region, not colour alone",
           "prismata": "Material, the confirmation transition and its timing",
@@ -1420,6 +1634,12 @@
           "surface": [
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Pill or circle; 44px minimum target",
           "semantics": "Accessible name naming what closes, not just \"Close\"; Escape must do the same thing",
           "prismata": "Material, geometry, placement within overlays",
@@ -1447,6 +1667,12 @@
           "surface": [
             "group"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Pill; floats above content with the floating elevation.",
           "semantics": "role=\"toolbar\"; announces how many items are selected.",
           "prismata": "Material, entry and exit motion, elevation",
@@ -1472,6 +1698,11 @@
           "material": "Resin trigger and Resin action pills",
           "surface": [
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
           ],
           "geometry": "Circular trigger; actions are pills; 44px minimum throughout.",
           "semantics": "The trigger is a button with aria-expanded; actions are labelled, never icon-only without a name.",
@@ -1515,6 +1746,12 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Field well radius = content radius − 7px; shell 20px; 44px minimum height",
           "semantics": "Native input with a programmatically associated label, aria-invalid and aria-describedby for errors",
           "prismata": "Shell material, badge vocabulary (hollow circle idle, filled focused, asterisk required, exclamation invalid), focus ring",
@@ -1553,6 +1790,11 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "Well radius = content radius − 7px; minimum three visible lines",
           "semantics": "Native textarea with an associated label; autosize must not trap the caret",
           "prismata": "Shell material, badge placement at the well's top edge, focus ring",
@@ -1587,6 +1829,12 @@
             "field",
             "haze",
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Stepper targets meet 44px even when visually compact",
           "semantics": "A text input with inputmode=numeric whose bounds are announced when reached; arrow keys must step. Not role=spinbutton, which VoiceOver cannot focus.",
@@ -1623,6 +1871,12 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Toggle meets the 44px floor",
           "semantics": "The reveal toggle is a button with aria-pressed and a real accessible name; never a decorative icon",
           "prismata": "Shell, toggle placement, strength meter treatment",
@@ -1655,6 +1909,12 @@
             "field",
             "haze",
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Pill well is permitted here, as search reads as an action surface",
           "semantics": "role=searchbox or type=search inside a search landmark; the clear control is a named button",
@@ -1693,6 +1953,12 @@
             "frost",
             "haze",
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Well radius = content radius − 7px",
           "semantics": "Native select wherever the option set allows it; the badge never covers the platform arrow",
@@ -1736,6 +2002,12 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Popover content radius; rows inset 8px",
           "semantics": "role=combobox with aria-expanded, aria-controls and aria-activedescendant; the list is never focus-stealing",
           "prismata": "Field and popover material, row treatment, label weight for selection, empty and loading appearance",
@@ -1773,6 +2045,12 @@
             "frost",
             "haze",
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Chips are pills; the shell grows in whole line steps",
           "semantics": "Each chip's remove control is a named button; removal must be reachable by keyboard",
@@ -1812,6 +2090,12 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "26px box, 9px radius; the whole label is a target meeting 44px",
           "semantics": "Native checkbox; indeterminate set through the property, not a class",
           "prismata": "Box material, the contained mark, focus ring",
@@ -1845,6 +2129,12 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Spacing from the 4px rhythm",
           "semantics": "fieldset and legend, or role=group with an accessible name; errors describe the group",
           "prismata": "Grouping rhythm and error association treatment",
@@ -1872,6 +2162,12 @@
             "choice",
             "haze",
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "26px circle; label target meets 44px",
           "semantics": "Native radio in a named group; arrow keys move within the group",
@@ -1904,6 +2200,12 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "4px rhythm",
           "semantics": "fieldset and legend, or role=radiogroup with an accessible name",
           "prismata": "Grouping rhythm and error association",
@@ -1932,6 +2234,12 @@
           "surface": [
             "choice",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "44x28px track, circular thumb; 44px target",
           "semantics": "Native checkbox with role=switch, or a button with aria-checked; state must not rely on position alone",
@@ -1966,6 +2274,12 @@
           "surface": [
             "choice"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "8px track, 26px thumb; the thumb is the target and meets 44px through padding",
           "semantics": "Native range or role=slider with aria-valuenow, valuemin, valuemax and valuetext",
           "prismata": "Track fill, thumb material, tick treatment, RTL mirroring",
@@ -1998,6 +2312,12 @@
           "surface": [
             "choice"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Shared with Slider; thumbs must remain separable when they meet",
           "semantics": "Two sliders with distinct accessible names; each announces its own bound",
           "prismata": "Span fill, thumb collision behaviour",
@@ -2027,6 +2347,12 @@
           "surface": [
             "resin",
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Pill strip and pill segments; 44px minimum",
           "semantics": "Radio group semantics, or aria-pressed on buttons; never aria-selected outside a tablist",
@@ -2062,6 +2388,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "24px symbols on the icon grid; 44px targets when interactive",
           "semantics": "Radio group when interactive; plain text with a visible value when read-only. Never symbol-only.",
           "prismata": "Symbol treatment and fractional fill",
@@ -2095,6 +2427,12 @@
             "field",
             "haze",
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Square-ish wells at the field radius; 44px minimum",
           "semantics": "One labelled group; paste must fill the whole value; backspace must move back",
@@ -2131,6 +2469,11 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "Pill chips; shell grows in whole line steps",
           "semantics": "Each chip has a named remove control; additions and removals are announced",
           "prismata": "Chip geometry, duplicate and limit treatment",
@@ -2164,6 +2507,12 @@
           "material": "Haze fill on a Resin rim; primary fill when selected",
           "surface": [
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Pill; 32px compact height with a 44px target",
           "semantics": "Selectable chips use aria-pressed; the remove control is a separate named button",
@@ -2199,6 +2548,11 @@
             "haze",
             "frost",
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
           ],
           "geometry": "Circular swatch; picker at content radius",
           "semantics": "A text value must always be editable; colour alone is never the only representation",
@@ -2237,6 +2591,12 @@
             "frost",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Field radius; calendar at content radius",
           "semantics": "Typing must always be possible; the calendar is an enhancement, never the only route",
           "prismata": "Shell, disclosure placement, calendar surface",
@@ -2271,6 +2631,12 @@
             "frost",
             "haze",
             "resin"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Circular day cells; 44px targets",
           "semantics": "role=grid with full arrow-key navigation; the selected date is announced in words",
@@ -2313,6 +2679,12 @@
             "haze",
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Span fill joins cells without breaking the 44px target",
           "semantics": "Start and end are separately named and separately announced",
           "prismata": "Span treatment and preview appearance",
@@ -2349,6 +2721,12 @@
             "field",
             "haze",
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Field radius; segment targets meet 44px",
           "semantics": "Segments are individually focusable and individually announced",
@@ -2387,6 +2765,11 @@
             "haze",
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "Pill action; rows at content radius",
           "semantics": "Native file input with a real label; progress and errors reach a live region",
           "prismata": "Action and row treatment, progress appearance",
@@ -2421,6 +2804,11 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "Content radius; minimum 120px height",
           "semantics": "Must have a keyboard-reachable file action; drag and drop is never the only route",
           "prismata": "Surface, edge treatment and state appearance",
@@ -2451,6 +2839,12 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Label to control 7px; control to helper 6px",
           "semantics": "Programmatic association through label, aria-describedby and aria-invalid. Errors are text, never colour alone.",
           "prismata": "Rhythm, label and helper treatment, error appearance",
@@ -2479,6 +2873,12 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius when a surface is used",
           "semantics": "Native fieldset and legend; disabling the set disables its controls",
           "prismata": "Grouping rhythm and optional panel treatment",
@@ -2506,6 +2906,12 @@
             "haze",
             "control",
             "resin"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Content radius panels; pill actions",
           "semantics": "Each list is separately named; moves are announced; keyboard must move items without drag",
@@ -2539,6 +2945,12 @@
             "frost",
             "haze",
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Content radius; columns separated by a hairline",
           "semantics": "Each column is a listbox; the composed value is announced as a path",
@@ -2575,6 +2987,11 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "Popover at content radius, anchored to the caret",
           "semantics": "Combobox semantics attached to the text surface; the inserted value is announced",
           "prismata": "Popover, row and inserted-token treatment",
@@ -2610,6 +3027,11 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "Toolbar controls are 48px pills in separated groups on the field shell's Haze well; the surface keeps the content radius and the card padding (20px). On a fine pointer the toolbar sits above the text; on a coarse pointer it sits below the text and sticks above the on-screen keyboard.",
           "semantics": "Toolbar actions use aria-pressed for active formatting, and the block type is a single control naming the current type. A format changed by a keyboard shortcut while focus is in the text is announced politely. The editor exposes its own semantics: real headings, lists and checkboxes in the document, so a screen reader navigates it as it would the published page.",
           "prismata": "Toolbar and surface appearance, active-format treatment, the format vocabulary and its rendering (shared with prose), the selection toolbar, toolbar placement on touch",
@@ -2641,6 +3063,12 @@
           "material": "None; sits on the surrounding surface",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "6px below the control; never overlaps the field shell",
           "semantics": "Associated through aria-describedby. When an error replaces the hint, the error must also be associated and announced.",
@@ -2677,6 +3105,12 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Field radius is the content radius; the popover keeps panel radius.",
           "semantics": "combobox with aria-autocomplete=\"list\"; the input keeps its own value.",
           "prismata": "Materials, focus ring, list motion, empty and loading surfaces",
@@ -2709,6 +3143,12 @@
             "field",
             "haze",
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Matches the text field; the indicator sits in the trailing inline edge.",
           "semantics": "A real <select>. Its options are the platform's and are never restyled.",
@@ -2745,6 +3185,12 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Segments are individually focusable; the panel keeps panel radius.",
           "semantics": "Segmented input semantics; each segment announces its own role and bounds.",
           "prismata": "Materials, segment focus, panel motion",
@@ -2780,6 +3226,12 @@
             "haze",
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Cells are square-ish and reach 44px.",
           "semantics": "A grid; the selected month uses aria-selected, never a check mark.",
           "prismata": "Cell material, selection by weight, motion",
@@ -2808,6 +3260,12 @@
             "frost",
             "haze",
             "resin"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Matches the month picker.",
           "semantics": "A grid; selection is announced, and the current year is marked as current.",
@@ -2838,6 +3296,12 @@
             "haze",
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Rows reach 44px; the list scrolls to the selected value.",
           "semantics": "A listbox; the selected row is aria-selected and carries label weight.",
           "prismata": "Row material, selection, scroll behaviour",
@@ -2865,6 +3329,11 @@
             "resin",
             "haze",
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
           ],
           "geometry": "Circular; the thumb reaches 44px including its hit area.",
           "semantics": "role=\"slider\" with aria-valuenow in degrees and a text equivalent.",
@@ -2894,6 +3363,11 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "Circular; keyboard steps match the slider contract.",
           "semantics": "role=\"slider\"; the value is readable as text, not only as an arc.",
           "prismata": "Material, arc rendering, focus ring",
@@ -2921,6 +3395,11 @@
             "field",
             "haze",
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
           ],
           "geometry": "Matches the text field exactly.",
           "semantics": "The mask never traps a screen reader; the raw value is what submits.",
@@ -2953,6 +3432,11 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "Monospace; matches the textarea otherwise.",
           "semantics": "Parse errors are described in text and associated with the field.",
           "prismata": "Material, invalid state, error surface",
@@ -2981,6 +3465,11 @@
           "surface": [
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "Thumb reaches 44px including its hit area.",
           "semantics": "Two linked sliders; each axis announces its own value and responds to arrow keys.",
           "prismata": "Thumb material, focus ring, contrast of the thumb against any underlying colour",
@@ -3004,6 +3493,11 @@
           "material": "Resin thumb on a gradient track",
           "surface": [
             "resin"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
           ],
           "geometry": "Matches the slider contract.",
           "semantics": "role=\"slider\" with the channel named and the value in that channel's units.",
@@ -3029,6 +3523,11 @@
           "surface": [
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "Ring thickness is a declared proportion of the radius.",
           "semantics": "role=\"slider\" in degrees, wrapping at 360.",
           "prismata": "Thumb material, ring geometry, focus ring",
@@ -3051,6 +3550,12 @@
           "material": "A chequerboard beneath a transparent colour, so its alpha shows",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Content radius; selection is a ring, never a check mark.",
           "semantics": "Carries the colour name as text, because colour cannot be the only carrier.",
@@ -3076,6 +3581,12 @@
           "material": "Inherits from its swatches",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Grid gap follows the spacing scale.",
           "semantics": "A listbox of swatches; arrow keys move, and the selected one is announced by name.",
@@ -3105,6 +3616,11 @@
             "compact",
             "haze",
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
           ],
           "geometry": "Field keeps the content radius; tokens are pills.",
           "semantics": "Each token is removable by keyboard and announces its removal; the field keeps its own value.",
@@ -3143,6 +3659,11 @@
             "haze",
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "Rows keep the content radius; the trigger is a pill.",
           "semantics": "Progress is announced politely; a failure is announced assertively and is retryable by keyboard.",
           "prismata": "Materials, progress rendering, status colour from the status tokens, retry affordance",
@@ -3174,6 +3695,11 @@
             "compact",
             "haze",
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
           ],
           "geometry": "Content radius; the whole zone is a 44px-plus target.",
           "semantics": "Dragging is never the only route: the zone is also a button, and paste works. Rejections say why.",
@@ -3216,6 +3742,12 @@
             "haze",
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius; at least 12px between content and the feathered edge",
           "semantics": "An article when it is content or a button when the whole card acts, never both.",
           "prismata": "Fill, feather, elevation, interactive treatment",
@@ -3251,6 +3783,12 @@
             "table",
             "resin",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Content radius shell; header corners inset 8px; 14px/18px cells",
           "semantics": "Real table semantics with header associations; sort controls are buttons carrying aria-sort",
@@ -3289,6 +3827,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Shared with Table",
           "semantics": "aria-sort on sorted headers; row selection through real checkboxes with names",
           "prismata": "All Table treatment plus sort, filter and selection appearance",
@@ -3323,6 +3867,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius on rows; separators are hairlines",
           "semantics": "Real list semantics; interactive rows are buttons or links, not clickable divs",
           "prismata": "Row treatment, separators, label weight for the selected row",
@@ -3354,6 +3904,12 @@
           "surface": [
             "frost-haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius; term column aligned to the 4px rhythm",
           "semantics": "Real definition-list semantics so term and value stay associated",
           "prismata": "Pair rhythm and panel treatment",
@@ -3380,6 +3936,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Always circular; sizes on the 4px rhythm",
           "semantics": "Decorative avatars are aria-hidden; identifying avatars carry the person's name",
           "prismata": "Shape, ring, fallback treatment",
@@ -3403,6 +3965,12 @@
           "material": "Shared with Avatar",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "-7px overlap; overflow chip matches avatar size",
           "semantics": "The group has one accessible name; the overflow count is announced, not implied",
@@ -3432,6 +4000,12 @@
             "compact",
             "control",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Pill or circle; never smaller than legible",
           "semantics": "The count reaches assistive technology through the host's accessible name or a live region",
@@ -3464,6 +4038,12 @@
           "material": "Tested semantic ink and surface pair behind the symbol; never a coloured perimeter stroke",
           "surface": [
             "status"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Pill; 24px symbol well; 36px minimum height",
           "semantics": "The word carries the meaning. Symbol and colour are reinforcement, never the only signal.",
@@ -3501,6 +4081,12 @@
             "haze",
             "field"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "20px, or 24px on fields; never a click target",
           "semantics": "aria-hidden. The real control supplies the state; the mark only shows it.",
           "prismata": "The complete mark vocabulary and its precedence",
@@ -3527,6 +4113,12 @@
           "surface": [
             "haze",
             "frost"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Content radius when clipped; never distorts aspect",
           "semantics": "Meaningful images carry alt text; decorative images carry empty alt",
@@ -3560,6 +4152,12 @@
             "resin",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Circular markers; 2px connector",
           "semantics": "Ordered list; the current item carries aria-current",
           "prismata": "Marker and connector treatment, state appearance",
@@ -3592,6 +4190,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius; header meets 44px",
           "semantics": "Header is a button with aria-expanded and aria-controls; content is not hidden from search when collapsed unless intended",
           "prismata": "Row treatment, chevron rotation, expansion appearance",
@@ -3622,6 +4226,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Inherits",
           "semantics": "The trigger carries aria-expanded; hidden content is genuinely hidden from assistive technology",
           "prismata": "Transition timing and reduced-motion behaviour",
@@ -3650,6 +4260,12 @@
           "material": "Edge fade drawn from the surrounding material",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Fade depth 24px",
           "semantics": "The control carries aria-expanded; truncated text remains in the accessibility tree",
@@ -3680,6 +4296,12 @@
             "control",
             "haze",
             "frost"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Content radius slides; pill controls meeting 44px",
           "semantics": "role=group with an accessible name; indicators are buttons; never autoplay without a pause control",
@@ -3714,6 +4336,12 @@
             "haze",
             "frost"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius; tabular figures",
           "semantics": "Trend direction is stated in text, not by colour or arrow alone",
           "prismata": "Value typography, trend treatment",
@@ -3742,6 +4370,12 @@
           "surface": [
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "14px radius inline, content radius for blocks",
           "semantics": "Real code and pre elements; blocks are focusable when scrollable",
           "prismata": "Surface, rhythm and copy-action placement",
@@ -3765,6 +4399,11 @@
             "compact",
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "8px radius; compact but legible",
           "semantics": "Real kbd element; key names are spelled, not drawn as symbols alone",
           "prismata": "Cap treatment",
@@ -3786,6 +4425,12 @@
           "material": "Primary-soft or surface-alt fill",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Content radius or circle; 24px icon",
           "semantics": "Decorative and aria-hidden unless it is the only carrier of meaning",
@@ -3816,6 +4461,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "6/22/22/22px incoming, 22/6/22/22px own, mirrored for right-to-left",
           "semantics": "Author and time are text, not implied by side alone",
           "prismata": "Silhouette, corner asymmetry, own and incoming pairs, mirroring",
@@ -3842,6 +4493,12 @@
           "surface": [
             "stone",
             "frost"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Content radius when overlaid; 12px inset from the media edge",
           "semantics": "Real figure and figcaption. A caption never replaces alt text; the two say different things.",
@@ -3876,6 +4533,12 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Cells reach 44px; the panel keeps panel radius.",
           "semantics": "A grid with row and column headers; today is marked as current, selection as selected.",
           "prismata": "Cell materials, range rendering, selection by weight",
@@ -3906,6 +4569,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Item radius is the content radius; layout switches at a declared breakpoint.",
           "semantics": "A list; the layout switch is a control with a pressed state, not a hidden toggle.",
           "prismata": "Item material, layout motion, empty and loading surfaces",
@@ -3932,6 +4601,12 @@
             "compact",
             "frost",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Uniform gap; caption bars keep the content radius at the bottom corners.",
           "semantics": "A list; each image needs an accessible name or is marked decorative.",
@@ -3962,6 +4637,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Nodes keep the content radius; connectors use the rim colour.",
           "semantics": "A tree; collapse state is announced, and the chart is navigable by keyboard.",
           "prismata": "Node material, connector colour, selection by weight",
@@ -3986,6 +4667,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Tabular figures so the width does not jump.",
           "semantics": "The value is announced once it settles, not on every frame.",
           "prismata": "Digit motion, reduced-motion fallback to an instant change",
@@ -4008,6 +4695,12 @@
           "surface": [
             "resin",
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Handle is a pill and reaches 44px.",
           "semantics": "The divider is a slider with a percentage value and keyboard steps.",
@@ -4034,6 +4727,12 @@
           "surface": [
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Edges fade using the surrounding material, not a hard cut.",
           "semantics": "Pausable on hover and focus; removed entirely under reduced motion.",
           "prismata": "Edge treatment, motion, the reduced-motion contract",
@@ -4055,6 +4754,12 @@
           "surface": [
             "frost-haze",
             "resin"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Offset from the corner; never clipped by its host.",
           "semantics": "Labels its host rather than standing alone; decorative badges are hidden from assistive technology.",
@@ -4082,6 +4787,12 @@
           "surface": [
             "haze",
             "resin"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Indentation per level; rows reach 44px.",
           "semantics": "A tree with aria-current on the active destination; expansion is announced.",
@@ -4111,6 +4822,11 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "The resizer is a 44px target that does not shift the column it borders.",
           "semantics": "The resizer is a slider: arrow keys resize, and the new width is announced.",
           "prismata": "Resizer affordance, focus ring, live layout while dragging",
@@ -4138,6 +4854,12 @@
           "material": "Haze content fill on the surrounding material",
           "surface": [
             "frost-haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "The figure and its trend are one readable sentence, not a number beside an arrow.",
@@ -4168,6 +4890,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Target attainment is stated in words as well as shown.",
           "prismata": "Material, progress rendering, status colour",
@@ -4193,6 +4921,12 @@
           "material": "Inherits",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Sits inline with the figure it qualifies.",
           "semantics": "Direction is carried by a word and a symbol, never by colour alone.",
@@ -4220,6 +4954,12 @@
           "surface": [
             "haze",
             "status"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Pill.",
           "semantics": "The sign is a character, not a colour.",
@@ -4256,6 +4996,12 @@
           "surface": [
             "frost-haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius; 12px minimum from content to the feathered edge",
           "semantics": "role=alert only for genuinely urgent, interrupting content; otherwise a plain region",
           "prismata": "Surface, symbol well, semantic pairs, action placement",
@@ -4288,6 +5034,12 @@
             "frost",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius; stacked with a 12px offset",
           "semantics": "Polite live region; an urgent toast is assertive. Auto-dismiss must never remove the only route to an action.",
           "prismata": "Surface, stacking, entry and exit motion",
@@ -4319,6 +5071,12 @@
             "frost",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius",
           "semantics": "Announced politely; the dismiss control is named for what it dismisses",
           "prismata": "Surface, unread treatment, action row",
@@ -4348,6 +5106,12 @@
           "material": "Primary fill on a primary-soft track",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "8px track at pill radius, matching the slider track",
           "semantics": "role=progressbar with aria-valuenow when determinate; indeterminate omits the value rather than faking one",
@@ -4381,6 +5145,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Stroke matches the icon stroke weight family; label is tabular",
           "semantics": "Shared with Progress; the centre label is not the only representation",
           "prismata": "Ring, arc, label treatment",
@@ -4407,6 +5177,12 @@
           "material": "Primary on the surrounding material",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Sizes on the 4px rhythm",
           "semantics": "Accompanied by text saying what is loading; reduced motion replaces spin with a static, still-legible state",
@@ -4437,6 +5213,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Matches the real content's radius and rhythm exactly",
           "semantics": "aria-hidden with a live region announcing loading; must not be read as content",
           "prismata": "Fill, sweep, reduced-motion fallback, resolve transition",
@@ -4466,6 +5248,12 @@
           "surface": [
             "overlay"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Inherits the region's radius",
           "semantics": "Blocked content is inert; focus does not enter it; the reason is announced",
           "prismata": "Scrim, mark placement, inert treatment",
@@ -4490,6 +5278,12 @@
           "material": "Haze panel",
           "surface": [
             "frost-haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Content radius; centred within its region",
           "semantics": "Real text; never an illustration alone. No-results and truly-empty are different states and read differently.",
@@ -4521,6 +5315,12 @@
           "surface": [
             "frost-haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius",
           "semantics": "The outcome is stated in the heading; symbol and colour reinforce it",
           "prismata": "Panel, symbol treatment, action row",
@@ -4548,6 +5348,12 @@
           "surface": [
             "frost",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Content radius; anchored to the trigger",
           "semantics": "Focus moves into the popover, returns to the trigger on dismiss, and Escape cancels",
@@ -4579,6 +5385,12 @@
             "frost",
             "overlay"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Panel keeps panel radius; the highlight follows the target's own radius.",
           "semantics": "Focus moves to each step; the sequence is escapable and its position is announced.",
           "prismata": "Panel and scrim material, step motion, focus management",
@@ -4605,6 +5417,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Stroke matches the ring progress contract.",
           "semantics": "role=\"progressbar\" with a text value beside it.",
           "prismata": "Arc rendering, track material, motion",
@@ -4628,6 +5446,12 @@
           "material": "A track in `--pr-haze-fill` with segment fills",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Track keeps the content radius; segments meet without gaps.",
           "semantics": "Each segment is labelled; meaning never rests on colour alone.",
@@ -4654,6 +5478,12 @@
           "material": "Haze fill with a status accent",
           "surface": [
             "frost-haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Full-bleed within its region; the dismiss control is a 44px pill.",
           "semantics": "role=\"status\" for information, role=\"alert\" for urgency. Dismissal returns focus sensibly.",
@@ -4695,6 +5525,12 @@
             "overlay",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Panel radius (34px) and 16px padding on the Resin frame; 18px radius on the Haze reading surface with actions 16px below",
           "semantics": "Real modal semantics with a named dialog, focus containment, Escape, and focus return to the trigger",
           "prismata": "Scrim, surface, entrance and exit motion, elevation",
@@ -4730,6 +5566,12 @@
             "frost",
             "overlay"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Panel radius on the inner edges only",
           "semantics": "Dialog semantics when modal; a complementary region when not. Modality must be real, not implied.",
           "prismata": "Panel material, edge geometry, entrance direction",
@@ -4764,6 +5606,12 @@
             "frost",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius; every row reserves leading room for a check mark, so ticking one does not shift its label",
           "semantics": "role=menu with full keyboard navigation, type-ahead and Escape; checkable items use aria-checked",
           "prismata": "Surface, row treatment, row geometry, separators",
@@ -4793,6 +5641,12 @@
           "material": "Shared with Menu",
           "surface": [
             "frost"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Repositions to stay within the viewport",
           "semantics": "Must be reachable by keyboard, not pointer-only; never the sole route to an action",
@@ -4825,6 +5679,12 @@
           "surface": [
             "frost",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Content radius; flips and shifts to stay in view",
           "semantics": "The trigger carries aria-expanded and aria-controls; focus moves in for interactive content",
@@ -4859,6 +5719,12 @@
             "frost",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Shared with Popover",
           "semantics": "Must also open on keyboard focus; never contains the only route to an action",
           "prismata": "Surface, open and close delays",
@@ -4886,6 +5752,12 @@
           "material": "Frost, as every transient overlay is (R15e); the text sits directly on the panel",
           "surface": [
             "frost"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "18px radius (component.overlay.tooltipRadius); compact padding",
           "semantics": "Never the sole accessible name. Opens on focus as well as hover, dismisses on Escape, and stays while hovered.",
@@ -4917,6 +5789,12 @@
           "surface": [
             "overlay"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Full viewport, or region-scoped for a local overlay",
           "semantics": "Content beneath is inert; the scrim is not a focus target; clicking it dismisses only when dismissal is safe",
           "prismata": "The five overlay recipes and their accessible fallbacks",
@@ -4944,6 +5822,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "None",
           "semantics": "Portalled content must preserve the logical focus and reading order of its trigger",
           "prismata": "Stacking contract and layer placement",
@@ -4970,6 +5854,11 @@
             "resin-panel",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "Panel radius; the resize handle reaches 44px.",
           "semantics": "role=\"dialog\" when modal-like; focus is trapped only when it is modal.",
           "prismata": "Material, elevation, drag and resize motion",
@@ -4995,6 +5884,12 @@
           "material": "Inherits its overlay",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Follows the overlay radius; flips with placement.",
           "semantics": "Decorative: hidden from assistive technology.",
@@ -5023,6 +5918,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "1.2 line height; -0.04em tracking; sizes on a modular scale",
           "semantics": "The visual level must not be chosen independently of the document outline; use a level, style separately",
           "prismata": "Scale, tracking and leading",
@@ -5050,6 +5951,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "16px/24px reading rhythm; 78ch maximum measure",
           "semantics": "Truncated text keeps its full value in the accessibility tree and in a title where useful",
           "prismata": "Rhythm, measure, colour roles",
@@ -5073,6 +5980,12 @@
           "surface": [
             "frost-haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius; 3px leading rule",
           "semantics": "Real blockquote with cite where the source is known",
           "prismata": "Rule, panel and attribution treatment",
@@ -5094,6 +6007,12 @@
           "material": "Primary-soft fill with its tested ink pair",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "4px radius; does not disturb the line box",
           "semantics": "Real mark element; highlighting is never the only indication of a match",
@@ -5120,6 +6039,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "78ch measure; 1.8 line height; 4px-rhythm vertical spacing",
           "semantics": "Anchor navigation must preserve focus when sections change. Every mark differs in shape as well as colour (an insertion is underlined, a deletion struck through, a highlight filled), and each is its own element (ins, del, mark, u, s), so none rests on colour alone.",
           "prismata": "The complete reading rhythm and embedded-element treatment",
@@ -5142,6 +6067,12 @@
           "surface": [
             "haze",
             "resin"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Fill hugs the text; no radius change at line breaks.",
           "semantics": "Uses <mark>; the surrounding sentence remains readable as one string.",
@@ -5167,6 +6098,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Tabular figures.",
           "semantics": "The formatted value is the text content; no separate visual and spoken form.",
           "prismata": "Typography, figure style",
@@ -5186,6 +6123,12 @@
           "material": "Inherits",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Tightest tracking of the scale; one line where possible.",
           "semantics": "Exactly one per view, and it is the h1 unless the page says otherwise.",
@@ -5208,6 +6151,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Step per level; leading tightens as size grows.",
           "semantics": "The level is the document structure, never chosen for size. Size comes from the step.",
           "prismata": "The scale and its tracking",
@@ -5228,6 +6177,12 @@
           "material": "Inherits",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "One step above body; measure capped for reading.",
           "semantics": "A paragraph, not a heading.",
@@ -5250,6 +6205,12 @@
           "material": "Inherits",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Marker inset follows the spacing scale; hanging indent preserved.",
           "semantics": "Real ul and ol so the count and nesting are announced. A checklist item's marker is a native checkbox, read-only when the list is, so its state is announced; a finished item recedes to the muted ink and is not struck through.",
@@ -5276,6 +6237,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius; the copy control is a pill.",
           "semantics": "Focusable and scrollable by keyboard; the language is announced; the copy button says what it copied.",
           "prismata": "Fill material, the monospace pairing, copy feedback motion",
@@ -5298,6 +6265,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Clamp by line count, never by pixel height.",
           "semantics": "The full text remains available to assistive technology; expansion is a real control.",
           "prismata": "The fade, if any, and the expand motion",
@@ -5318,6 +6291,12 @@
           "material": "Inherits",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Sits beneath the quote at one step down.",
           "semantics": "Uses cite, and is associated with its blockquote.",
@@ -5340,6 +6319,11 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "No visual weight change; underline on hover only.",
           "semantics": "Uses abbr with a title, and is focusable so the expansion is reachable without a pointer.",
           "prismata": "The underline treatment",
@@ -5360,6 +6344,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Balances wrapping without changing the step.",
           "semantics": "Purely visual: the text content is unchanged.",
           "prismata": "Where balancing applies, and its fallback",
@@ -5379,6 +6369,12 @@
           "material": "Palette gradient clipped to the glyphs",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "No change to step or tracking.",
           "semantics": "Contrast is checked against the surface at both gradient ends, and a solid fallback applies where the clip is unsupported.",
@@ -5408,6 +6404,12 @@
           "surface": [
             "frost"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "None",
           "semantics": "Must not use display:none. Focusable variants become visible when focused, as the skip link does.",
           "prismata": "The clipping recipe and the focusable variant",
@@ -5432,6 +6434,12 @@
             "compact",
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Pill; appears at the top-left inset",
           "semantics": "First focusable element in the document; its target must be focusable",
           "prismata": "Appearance on focus and placement",
@@ -5452,6 +6460,12 @@
           "material": "None",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "None",
           "semantics": "Restores focus to the trigger on release; never traps without a visible, keyboard-reachable exit",
@@ -5478,6 +6492,12 @@
           "surface": [
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Travel from the motion scale: 5-30px ordinary, up to 50px expressive",
           "semantics": "Reduced motion removes spatial change and keeps state feedback; transitions are interruptible and never delay a semantic change",
           "prismata": "Timings, easings, travel limits, the 5s ceiling, reduced-motion behaviour",
@@ -5501,6 +6521,12 @@
           "surface": [
             "resin",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Mirrors directional geometry: bubble corners, range tracks, drawer edges, drop indicators",
           "semantics": "Sets a real dir attribute; logical properties do the rest",
@@ -5526,6 +6552,12 @@
           "surface": [
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Supplies the content radius and spacing scale",
           "semantics": "Sets color-scheme so native controls and scrollbars match; respects the system preference when set to system",
           "prismata": "Token resolution, mode switching, preference persistence, reduced-effect handling",
@@ -5550,6 +6582,12 @@
           "surface": [
             "frost",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Unchanged. Shapes, silhouettes and spacing never change with effects.",
           "semantics": "Honours prefers-reduced-transparency and forced-colors, and an explicit product preference",
@@ -5579,6 +6617,11 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "Handle meets 44px even when the visible grip is narrower",
           "semantics": "role=separator with aria-valuenow and arrow-key resizing. Pointer dragging is never the only route.",
           "prismata": "Handle treatment, bound states and the settle after a size change",
@@ -5606,6 +6649,12 @@
             "frost",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Never intercepts pointer events.",
           "semantics": "aria-hidden; it is decoration and must not be read.",
           "prismata": "Opacity and contrast so it never obscures text",
@@ -5628,6 +6677,12 @@
           "surface": [
             "frost-haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Quiet zone preserved; contrast fixed regardless of palette.",
           "semantics": "Carries a text alternative with the encoded value.",
           "prismata": "Quiet-zone material, contrast floor, status surfaces",
@@ -5648,6 +6703,11 @@
           "material": "None",
           "surface": [
             "frost"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
           ],
           "geometry": "None.",
           "semantics": "Never the only way to dismiss something; Escape always works too.",
@@ -5670,6 +6730,12 @@
           "surface": [
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "None.",
           "semantics": "Content is present and readable before the animation runs, never revealed by it.",
           "prismata": "Which recipes are allowed, the reduced-motion contract",
@@ -5691,6 +6757,12 @@
           "surface": [
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Reserves the final size so nothing shifts on hydration.",
           "semantics": "Falls back to content, not to emptiness, wherever it can.",
           "prismata": "That layout does not shift when it resolves",
@@ -5710,6 +6782,12 @@
           "material": "Plastic foundation on the document",
           "surface": [
             "plastic"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Sets the content radius, spacing and reading rhythm as custom properties.",
           "semantics": "Does not change focus visibility or motion preferences on its own.",
@@ -5732,6 +6810,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "n/a",
           "semantics": "n/a",
           "prismata": "n/a",
@@ -5753,6 +6837,12 @@
           "material": "n/a",
           "surface": [
             "resin"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "n/a",
           "semantics": "n/a",
@@ -5779,6 +6869,12 @@
           "surface": [
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Enforces the 44px minimum target on whatever it wraps.",
           "semantics": "Gives its child button semantics unless told otherwise; never swallows keyboard activation.",
           "prismata": "That the press recipe plays and the focus ring appears",
@@ -5800,6 +6896,12 @@
           "material": "None of its own",
           "surface": [
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Focus ring at the documented offset.",
           "semantics": "Adds a tab stop without inventing a role.",
@@ -5825,6 +6927,11 @@
             "drag-handle",
             "resin",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
           ],
           "geometry": "Handle is a 44px target; the lifted item keeps its own radius.",
           "semantics": "Keyboard drag is required, not optional: Enter lifts, arrows move, Enter drops, Escape cancels. Every state is announced.",
@@ -5854,6 +6961,11 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "Follows the gap between items rather than covering one.",
           "semantics": "Announced as the drag moves, so a keyboard drag is followable without sight.",
           "prismata": "Indicator material and motion",
@@ -5875,6 +6987,12 @@
           "material": "None of its own",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Preserves scroll position and item size across recycling.",
           "semantics": "Keeps aria-setsize and aria-posinset correct, and never drops focus when a focused row recycles.",
@@ -5898,6 +7016,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "The element keeps its own geometry through the transition.",
           "semantics": "Removed entirely under reduced motion; never the only way a view change is signalled.",
           "prismata": "Which recipes apply, and the reduced-motion contract",
@@ -5919,6 +7043,12 @@
           "surface": [
             "dock",
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Controls are pills; the group reaches 44px.",
           "semantics": "role=\"toolbar\": one tab stop, arrows move within, orientation declared.",
@@ -5944,6 +7074,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "None.",
           "semantics": "Every link and navigable item routes through the host router rather than reloading the page.",
           "prismata": "That navigation is consistent across every component that links",
@@ -5963,6 +7099,12 @@
           "material": "None",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "None.",
           "semantics": "Prevents hydration mismatches in ids that label and describe controls.",
@@ -5995,6 +7137,12 @@
             "haze",
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Plot area keeps the content radius; the legend is a list of pills.",
           "semantics": "Each chart has an accessible name and a table equivalent of its data.",
           "prismata": "Materials, grid and axis colour, focus order, empty and loading surfaces",
@@ -6019,6 +7167,12 @@
           "surface": [
             "resin",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Bars keep a small radius on the value end only.",
           "semantics": "Every series is named; values are reachable as text.",
@@ -6049,6 +7203,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Line weight follows the stroke scale; points reach 44px of hit area.",
           "semantics": "Series are distinguishable without colour alone.",
           "prismata": "Stroke scale, point geometry, enter motion (mark-in)",
@@ -6077,6 +7237,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Fill never obscures gridlines beneath it.",
           "semantics": "As the line chart.",
           "prismata": "Fill material and opacity so overlaps stay readable",
@@ -6100,6 +7266,12 @@
           "surface": [
             "resin",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Segments separated by a hairline in the surface colour.",
           "semantics": "Each segment is labelled with its value; the total is stated.",
@@ -6128,6 +7300,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Ring thickness is a declared proportion of the radius.",
           "semantics": "The centre value is text, not an image.",
           "prismata": "Ring geometry, centre material",
@@ -6151,6 +7329,12 @@
           "surface": [
             "resin",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Point size is a scale, not an arbitrary radius.",
           "semantics": "Dense regions remain describable; a table equivalent is required.",
@@ -6176,6 +7360,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Axis labels sit outside the outer ring.",
           "semantics": "Axes are labelled; series are named.",
           "prismata": "Fill opacity so overlapping series stay readable",
@@ -6198,6 +7388,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Fixed aspect; no padding of its own.",
           "semantics": "Needs a text summary beside it; it is never the only carrier of the value.",
           "prismata": "Stroke weight at small size",
@@ -6219,6 +7415,12 @@
           "material": "A track in `--pr-haze-fill` with a primary arc",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Matches the ring progress stroke.",
           "semantics": "role=\"meter\" with a text value.",
@@ -6245,6 +7447,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Cells are square with a hairline gap.",
           "semantics": "Intensity is paired with a value; colour alone never carries meaning.",
           "prismata": "Scale construction, contrast floor at every step",
@@ -6269,6 +7477,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Stages meet without gaps; labels sit outside when they do not fit.",
           "semantics": "Each stage states its absolute and relative value.",
           "prismata": "Stage geometry, label placement",
@@ -6291,6 +7505,12 @@
           "surface": [
             "haze",
             "resin"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Entries are pills and reach 44px.",
           "semantics": "Toggles are buttons with a pressed state; hidden series are announced.",
@@ -6318,6 +7538,12 @@
             "frost",
             "resin",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Panel radius; never covers the point it describes.",
           "semantics": "Mirrors the tooltip contract: reachable by keyboard, dismissible with Escape.",
@@ -6347,6 +7573,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Square cells with a hairline gap; week and month labels outside.",
           "semantics": "Every cell states its date and value; intensity is paired with a number.",
           "prismata": "Scale construction and the contrast floor at every step",
@@ -6370,6 +7602,12 @@
           "surface": [
             "resin",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Hairline separation; labels drop out rather than overflow.",
           "semantics": "Navigable as a tree, with each node stating its share.",
@@ -6395,6 +7633,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Link opacity keeps crossings readable.",
           "semantics": "Each link states its endpoints and volume as text.",
           "prismata": "Link material and opacity so overlaps stay legible",
@@ -6418,6 +7662,12 @@
           "surface": [
             "resin",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Wick and body share one x centre; body has no radius.",
           "semantics": "Each period is reachable and states all four values.",
@@ -6443,6 +7693,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Connectors align with bar edges.",
           "semantics": "Each step states its delta and the running total.",
           "prismata": "Increase, decrease and total colour from the status tokens",
@@ -6464,6 +7720,12 @@
           "material": "Range bands in `--pr-haze-fill`",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Single row; the target is a crisp marker, not a bar.",
           "semantics": "role=\"meter\" with the target stated in text.",
@@ -6489,6 +7751,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Whisker caps align with the box width.",
           "semantics": "Each summary statistic is reachable as text; outliers are counted, not only drawn.",
           "prismata": "Box and whisker geometry",
@@ -6512,6 +7780,12 @@
           "surface": [
             "resin",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Bins meet without gaps; the value end keeps a small radius.",
           "semantics": "Bin bounds and counts are text.",
@@ -6537,6 +7811,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Region borders are hairlines in the rim colour.",
           "semantics": "Regions are reachable by keyboard and state their name and value; a table equivalent is required.",
           "prismata": "Scale construction, border treatment, contrast floor",
@@ -6560,6 +7840,12 @@
           "surface": [
             "resin",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Node size is a scale; edges are hairlines.",
           "semantics": "Nodes are reachable by keyboard; each states its degree and neighbours.",
@@ -6600,6 +7886,12 @@
             "stone",
             "frost"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "The stage keeps the content radius and the aspect ratio the product sets (16:9, 4:3, 1:1, 9:16 or the media's own). The transport is a pill inset 12px from the stage, or the safe area in full screen, with 4px block padding around its controls (58px with its rim); every control reaches the 48px action target. Caption cues sit above the transport, never under it. Below 420px the transport wraps its trailing controls onto a second row.",
           "semantics": "Native video element underneath. Controls are real buttons, captions are supported and their state is announced, and keyboard shortcuts do not trap focus. The caption style (a larger size, 1.25 or 1.5 times, and a solid backing on the opaque surface) is the reader's: it is kept for every player the reader opens and drawn with `.pr-media-caption`'s `.large`, `.larger` and `.solid`. Speed, subtitle, caption-style, audio-track and quality choices are menus of radio items (menuitemradio with aria-checked); the selected item is shown by label weight, never a check mark, and each change is announced in words. A choice the engine cannot make (an audio track list where the browser exposes none, picture in picture where it is unsupported) is not offered.",
           "prismata": "Stage, transport and caption materials, transport geometry and insets, the settings menu, the motion of showing and hiding controls",
@@ -6634,6 +7926,12 @@
             "resin",
             "frost"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "The card keeps the content radius and the card padding (20px); the transport is a pill with 4px block padding around its controls; the scrubber is a slider with a 44px thumb.",
           "semantics": "A real audio element. The scrubber is a slider announcing time, not a progress bar.",
           "prismata": "Material, scrubber geometry, time formatting",
@@ -6664,6 +7962,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Pill with 4px block and 12px inline padding around its 48px controls (58px tall with its rim), 4px between them. Time readouts are tabular and sit on Haze pills.",
           "semantics": "Each control is a button with a name; play and pause are one toggle with a pressed state.",
           "prismata": "Materials, the press recipe on every control",
@@ -6688,6 +7992,12 @@
             "overlay",
             "resin",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Thumbnails keep the content radius; the viewer is full-bleed within the scrim.",
           "semantics": "The viewer is a dialog: focus is contained, Escape closes, and arrows move between items with position announced.",
@@ -6717,6 +8027,12 @@
           "surface": [
             "overlay",
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "The item keeps its own aspect; the scrim is full-bleed.",
           "semantics": "A dialog. Zoom and pan are keyboard reachable, and closing returns focus to the thumbnail.",
@@ -6749,6 +8065,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Tabular figures so a column of prices aligns.",
           "semantics": "The formatted value is the text content; currency is stated, not implied by a symbol alone.",
           "prismata": "Figure style and step",
@@ -6768,6 +8090,12 @@
           "material": "Inherits",
           "surface": [
             "none"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Matches price.",
           "semantics": "Reads as a sentence rather than two numbers with a dash.",
@@ -6790,6 +8118,12 @@
             "haze",
             "control",
             "status"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Pill.",
           "semantics": "States what is reduced from what; a percentage alone is not a claim.",
@@ -6821,6 +8155,12 @@
             "control",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Pill; both controls reach 44px.",
           "semantics": "A typable numeric field: the value is read as its text, and the bounds are announced when reached. Not role=spinbutton, because a spin button cannot be focused with VoiceOver, so the role would put the control out of some readers' reach.",
           "prismata": "Materials, press recipe on each control",
@@ -6849,6 +8189,12 @@
             "haze",
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Options are pills; swatch variants are circles.",
           "semantics": "Unavailable options stay perceivable and say why; selection is label weight, never a check mark.",
           "prismata": "Option material, selection weight, unavailable treatment",
@@ -6876,6 +8222,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Inline with the price or the action.",
           "semantics": "Words carry the state; status colour reinforces it.",
           "prismata": "Status tokens",
@@ -6901,6 +8253,12 @@
             "resin",
             "haze",
             "frost"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "The whole card is not a link; the name is, and the action is a button. One tab stop each.",
@@ -6932,6 +8290,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Thumbnails keep the content radius; the viewer is full-bleed within the scrim.",
           "semantics": "Arrow keys move between items with position announced; zoom is keyboard reachable.",
           "prismata": "Scrim and thumbnail materials, the transition into the viewer",
@@ -6961,6 +8325,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Removal is announced and undoable; quantity changes announce the new subtotal.",
           "prismata": "Material, the update and remove motion",
@@ -6988,6 +8358,12 @@
             "frost-haze",
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "A description list, so each line is a labelled pair; the total is marked as such.",
           "prismata": "Material, figure alignment, the motion of a changing total",
@@ -7013,6 +8389,12 @@
             "field",
             "control",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Field and action share one pill row.",
           "semantics": "Success and failure are announced; an applied code is removable.",
@@ -7043,6 +8425,12 @@
           "surface": [
             "haze",
             "resin"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Steps are pills; connectors are hairlines.",
           "semantics": "The current step is aria-current; completion is stated in words, and a check mark here means validated rather than selected.",
@@ -7075,6 +8463,12 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Options keep the content radius; the selected one carries label weight.",
           "semantics": "A radio group. Card fields are never reimplemented: the host supplies its provider element.",
           "prismata": "Option material, selection, focus ring",
@@ -7102,6 +8496,11 @@
             "field",
             "control",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
           ],
           "geometry": "Fields follow the input geometry.",
           "semantics": "Field order, labels and required-ness change by country; postcode validation is per-locale, not one regular expression.",
@@ -7132,6 +8531,12 @@
             "frost-haze",
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Status is a word; the status colour reinforces it.",
           "prismata": "Material, status tokens",
@@ -7158,6 +8563,12 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Options keep the content radius.",
           "semantics": "A radio group; each option states price and estimate together.",
           "prismata": "Option material, selection weight",
@@ -7183,6 +8594,12 @@
           "surface": [
             "none"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Inline.",
           "semantics": "An absolute date, not only a relative phrase.",
           "prismata": "Typography and colour",
@@ -7205,6 +8622,12 @@
           "material": "Resin pill or icon button",
           "surface": [
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Pill; 44px target.",
           "semantics": "A toggle with a pressed state and a name that says what it will do.",
@@ -7230,6 +8653,12 @@
           "material": "Haze content fill on the surrounding material",
           "surface": [
             "frost-haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "The rating is text as well as stars.",
@@ -7257,6 +8686,12 @@
             "haze",
             "frost"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "The average and the count are both stated; bars are labelled.",
           "prismata": "Bar material, figure typography",
@@ -7283,6 +8718,12 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Panel radius; controls are pills.",
           "semantics": "Applied filters are announced and individually removable; counts update politely.",
           "prismata": "Panel and group materials, the apply and clear motion",
@@ -7308,6 +8749,12 @@
             "control",
             "haze",
             "frost"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Pill.",
           "semantics": "A select whose current ordering is announced on change.",
@@ -7339,6 +8786,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Sticky first column and header; differences are marked, not only coloured.",
           "semantics": "A real table with row and column headers; differences are stated in text.",
           "prismata": "Table surface, sticky treatment, difference marking",
@@ -7361,6 +8814,12 @@
           "surface": [
             "resin",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Scrolls within its own container; never the page.",
           "semantics": "A labelled list; the strip is keyboard scrollable.",
@@ -7397,6 +8856,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Full-bleed; safe areas respected.",
           "semantics": "One main per view; the heading is the view name.",
           "prismata": "Region materials, elevation ordering, safe-area handling",
@@ -7418,6 +8883,12 @@
           "material": "Frost band or inherits",
           "surface": [
             "frost"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Actions are pills.",
           "semantics": "Contains the h1; breadcrumbs are a navigation landmark.",
@@ -7444,6 +8915,12 @@
             "frost",
             "resin",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Views enter and leave along the reading direction.",
           "semantics": "Focus moves to the new view and returns on pop; the back control is a real button.",
@@ -7474,6 +8951,12 @@
             "plastic",
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Collapses to a stack below the layout breakpoint.",
           "semantics": "Selection moves focus to the detail only when the layout has collapsed.",
           "prismata": "Pane materials, the collapse transition",
@@ -7503,6 +8986,11 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "The divider is a 44px target.",
           "semantics": "The divider is a separator with a value, resizable by keyboard.",
           "prismata": "Divider material, focus ring",
@@ -7531,6 +9019,12 @@
             "dock",
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Pill; overflow to a menu.",
           "semantics": "role=\"toolbar\" with one tab stop.",
           "prismata": "Material, overflow behaviour, press recipes",
@@ -7553,6 +9047,12 @@
           "surface": [
             "frost",
             "stone"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Full-bleed; text stays crisp.",
           "semantics": "role=\"status\"; errors escalate to assertive.",
@@ -7577,6 +9077,11 @@
             "frost",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "Panels keep panel radius.",
           "semantics": "Each pane is a labelled region; focus order follows the visual order.",
           "prismata": "Panel materials, pane transitions",
@@ -7600,6 +9105,12 @@
             "plastic",
             "frost",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Chrome leaves along its own edge.",
           "semantics": "Entering and leaving are announced; nothing becomes unreachable, only hidden.",
@@ -7626,6 +9137,12 @@
             "frost-haze",
             "plastic"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Says what would be here and offers the action that creates it.",
           "prismata": "Material, illustration treatment",
@@ -7651,6 +9168,12 @@
             "frost-haze",
             "plastic"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "role=\"alert\"; states what failed and what to try, never only a code.",
           "prismata": "Material, status tokens",
@@ -7675,6 +9198,12 @@
             "plastic",
             "resin",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Skeletons match the shape of what is coming.",
           "semantics": "aria-busy on the region; the wait is announced once, not repeatedly.",
@@ -7702,6 +9231,12 @@
             "frost-haze",
             "plastic"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Announced politely; retry is a real button.",
           "prismata": "Material, status tokens",
@@ -7725,6 +9260,12 @@
           "surface": [
             "frost-haze",
             "plastic"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "States what was not found and offers a route onward.",
@@ -7750,6 +9291,12 @@
           "surface": [
             "frost-haze",
             "plastic"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Says which permission and why; the request is a real button.",
@@ -7786,6 +9333,12 @@
             "control",
             "stone"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Panel radius throughout; safe areas respected.",
           "semantics": "Landmarks in place: banner, navigation, main, contentinfo. One main.",
           "prismata": "Region materials and elevation ordering",
@@ -7810,6 +9363,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Gap from the scale.",
           "semantics": "A labelled list of figures.",
           "prismata": "Reflow behaviour",
@@ -7833,6 +9392,12 @@
           "surface": [
             "frost-haze",
             "resin"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "The chart carries a table equivalent; controls are real controls.",
@@ -7861,6 +9426,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Toolbar controls are pills; the table keeps its own surface.",
           "semantics": "Selection count is announced; bulk actions describe what they will affect.",
           "prismata": "Surfaces, selection treatment, the motion of entering bulk mode",
@@ -7888,6 +9459,11 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
+          ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Errors summarise at the top and link to their fields; submission state is announced.",
           "prismata": "Section materials, field recipes, the submit transition",
@@ -7912,6 +9488,12 @@
             "frost-haze",
             "resin",
             "control"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Each group is a labelled region; unsaved changes are announced before navigation.",
@@ -7939,6 +9521,12 @@
             "resin",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Real form semantics with autocomplete tokens; failures never reveal which factor was wrong.",
           "prismata": "Card material, field recipes",
@@ -7965,6 +9553,12 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Destructive actions confirm and say what they remove.",
           "prismata": "Material, avatar geometry",
@@ -7988,6 +9582,12 @@
           "surface": [
             "frost-haze",
             "resin"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Live updates are announced politely and never steal focus.",
@@ -8017,6 +9617,12 @@
           "surface": [
             "frost",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Panel radius; rows reach 44px.",
           "semantics": "Unread count is announced; marking read is undoable.",
@@ -8049,6 +9655,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Transport is a pill; controls reach 44px.",
           "semantics": "Real media elements; captions and their state announced; transport reachable by keyboard; speed, track and quality choices announced as they change.",
           "prismata": "Transport material, the show and hide motion",
@@ -8073,6 +9685,12 @@
             "compact",
             "resin",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Reorder works by keyboard; the now-playing row is aria-current.",
@@ -8104,6 +9722,12 @@
             "haze",
             "frost"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Grid gap from the scale; reflows by container width.",
           "semantics": "Result count is announced on filter change; the grid is a labelled list.",
           "prismata": "Card and panel materials, the filter transition",
@@ -8126,6 +9750,12 @@
           "surface": [
             "resin",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Variant changes update price and stock together, and say so.",
@@ -8152,6 +9782,12 @@
             "haze",
             "control"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "Each step is a labelled region; errors summarise and link; raw card data never touches this component.",
           "prismata": "Section materials, step transitions",
@@ -8177,6 +9813,12 @@
             "frost",
             "haze",
             "overlay"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Drawer keeps panel radius on its inner edge.",
           "semantics": "Opening moves focus in and returns it on close; total changes are announced.",
@@ -8206,6 +9848,12 @@
             "resin",
             "haze"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Content radius; spacing from the scale.",
           "semantics": "The recommended plan is stated in words, not only styled.",
           "prismata": "Card materials, emphasis treatment",
@@ -8230,6 +9878,12 @@
             "frost",
             "overlay",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
           ],
           "geometry": "Panel radius; the highlight follows the target radius.",
           "semantics": "Escapable at every step; progress announced; focus moves with the step.",
@@ -8263,6 +9917,12 @@
             "overlay",
             "resin"
           ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop",
+            "tv"
+          ],
           "geometry": "Overlay keeps panel radius; rows reach 44px.",
           "semantics": "A combobox: results are announced by count, and arrow keys move without losing the typed value.",
           "prismata": "Overlay material, the open motion, row treatment",
@@ -8294,6 +9954,11 @@
           "surface": [
             "frost",
             "haze"
+          ],
+          "classes": [
+            "phone",
+            "tablet",
+            "desktop"
           ],
           "geometry": "Toolbar controls are pills; the surface keeps the content radius.",
           "semantics": "The toolbar is a real toolbar with one tab stop; formatting state is announced.",

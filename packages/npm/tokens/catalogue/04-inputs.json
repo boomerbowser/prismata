@@ -22,6 +22,12 @@
         "haze",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Field well radius = content radius − 7px; shell 20px; 44px minimum height",
       "semantics": "Native input with a programmatically associated label, aria-invalid and aria-describedby for errors",
       "prismata": "Shell material, badge vocabulary (hollow circle idle, filled focused, asterisk required, exclamation invalid), focus ring",
@@ -60,6 +66,11 @@
         "haze",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
+      ],
       "geometry": "Well radius = content radius − 7px; minimum three visible lines",
       "semantics": "Native textarea with an associated label; autosize must not trap the caret",
       "prismata": "Shell material, badge placement at the well's top edge, focus ring",
@@ -94,6 +105,12 @@
         "field",
         "haze",
         "control"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Stepper targets meet 44px even when visually compact",
       "semantics": "A text input with inputmode=numeric whose bounds are announced when reached; arrow keys must step. Not role=spinbutton, which VoiceOver cannot focus.",
@@ -130,6 +147,12 @@
         "haze",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Toggle meets the 44px floor",
       "semantics": "The reveal toggle is a button with aria-pressed and a real accessible name; never a decorative icon",
       "prismata": "Shell, toggle placement, strength meter treatment",
@@ -162,6 +185,12 @@
         "field",
         "haze",
         "control"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Pill well is permitted here, as search reads as an action surface",
       "semantics": "role=searchbox or type=search inside a search landmark; the clear control is a named button",
@@ -200,6 +229,12 @@
         "frost",
         "haze",
         "control"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Well radius = content radius − 7px",
       "semantics": "Native select wherever the option set allows it; the badge never covers the platform arrow",
@@ -243,6 +278,12 @@
         "haze",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Popover content radius; rows inset 8px",
       "semantics": "role=combobox with aria-expanded, aria-controls and aria-activedescendant; the list is never focus-stealing",
       "prismata": "Field and popover material, row treatment, label weight for selection, empty and loading appearance",
@@ -280,6 +321,12 @@
         "frost",
         "haze",
         "control"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Chips are pills; the shell grows in whole line steps",
       "semantics": "Each chip's remove control is a named button; removal must be reachable by keyboard",
@@ -319,6 +366,12 @@
         "haze",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "26px box, 9px radius; the whole label is a target meeting 44px",
       "semantics": "Native checkbox; indeterminate set through the property, not a class",
       "prismata": "Box material, the contained mark, focus ring",
@@ -352,6 +405,12 @@
         "haze",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Spacing from the 4px rhythm",
       "semantics": "fieldset and legend, or role=group with an accessible name; errors describe the group",
       "prismata": "Grouping rhythm and error association treatment",
@@ -379,6 +438,12 @@
         "choice",
         "haze",
         "control"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "26px circle; label target meets 44px",
       "semantics": "Native radio in a named group; arrow keys move within the group",
@@ -411,6 +476,12 @@
         "haze",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "4px rhythm",
       "semantics": "fieldset and legend, or role=radiogroup with an accessible name",
       "prismata": "Grouping rhythm and error association",
@@ -439,6 +510,12 @@
       "surface": [
         "choice",
         "haze"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "44x28px track, circular thumb; 44px target",
       "semantics": "Native checkbox with role=switch, or a button with aria-checked; state must not rely on position alone",
@@ -473,6 +550,12 @@
       "surface": [
         "choice"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "8px track, 26px thumb; the thumb is the target and meets 44px through padding",
       "semantics": "Native range or role=slider with aria-valuenow, valuemin, valuemax and valuetext",
       "prismata": "Track fill, thumb material, tick treatment, RTL mirroring",
@@ -505,6 +588,12 @@
       "surface": [
         "choice"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Shared with Slider; thumbs must remain separable when they meet",
       "semantics": "Two sliders with distinct accessible names; each announces its own bound",
       "prismata": "Span fill, thumb collision behaviour",
@@ -534,6 +623,12 @@
       "surface": [
         "resin",
         "control"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Pill strip and pill segments; 44px minimum",
       "semantics": "Radio group semantics, or aria-pressed on buttons; never aria-selected outside a tablist",
@@ -569,6 +664,12 @@
       "surface": [
         "none"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "24px symbols on the icon grid; 44px targets when interactive",
       "semantics": "Radio group when interactive; plain text with a visible value when read-only. Never symbol-only.",
       "prismata": "Symbol treatment and fractional fill",
@@ -602,6 +703,12 @@
         "field",
         "haze",
         "control"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Square-ish wells at the field radius; 44px minimum",
       "semantics": "One labelled group; paste must fill the whole value; backspace must move back",
@@ -638,6 +745,11 @@
         "haze",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
+      ],
       "geometry": "Pill chips; shell grows in whole line steps",
       "semantics": "Each chip has a named remove control; additions and removals are announced",
       "prismata": "Chip geometry, duplicate and limit treatment",
@@ -671,6 +783,12 @@
       "material": "Haze fill on a Resin rim; primary fill when selected",
       "surface": [
         "control"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Pill; 32px compact height with a 44px target",
       "semantics": "Selectable chips use aria-pressed; the remove control is a separate named button",
@@ -706,6 +824,11 @@
         "haze",
         "frost",
         "control"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
       ],
       "geometry": "Circular swatch; picker at content radius",
       "semantics": "A text value must always be editable; colour alone is never the only representation",
@@ -744,6 +867,12 @@
         "frost",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Field radius; calendar at content radius",
       "semantics": "Typing must always be possible; the calendar is an enhancement, never the only route",
       "prismata": "Shell, disclosure placement, calendar surface",
@@ -778,6 +907,12 @@
         "frost",
         "haze",
         "resin"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Circular day cells; 44px targets",
       "semantics": "role=grid with full arrow-key navigation; the selected date is announced in words",
@@ -820,6 +955,12 @@
         "haze",
         "resin"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Span fill joins cells without breaking the 44px target",
       "semantics": "Start and end are separately named and separately announced",
       "prismata": "Span treatment and preview appearance",
@@ -856,6 +997,12 @@
         "field",
         "haze",
         "control"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Field radius; segment targets meet 44px",
       "semantics": "Segments are individually focusable and individually announced",
@@ -894,6 +1041,11 @@
         "haze",
         "resin"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
+      ],
       "geometry": "Pill action; rows at content radius",
       "semantics": "Native file input with a real label; progress and errors reach a live region",
       "prismata": "Action and row treatment, progress appearance",
@@ -928,6 +1080,11 @@
         "haze",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
+      ],
       "geometry": "Content radius; minimum 120px height",
       "semantics": "Must have a keyboard-reachable file action; drag and drop is never the only route",
       "prismata": "Surface, edge treatment and state appearance",
@@ -958,6 +1115,12 @@
         "haze",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Label to control 7px; control to helper 6px",
       "semantics": "Programmatic association through label, aria-describedby and aria-invalid. Errors are text, never colour alone.",
       "prismata": "Rhythm, label and helper treatment, error appearance",
@@ -986,6 +1149,12 @@
         "haze",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Content radius when a surface is used",
       "semantics": "Native fieldset and legend; disabling the set disables its controls",
       "prismata": "Grouping rhythm and optional panel treatment",
@@ -1013,6 +1182,12 @@
         "haze",
         "control",
         "resin"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Content radius panels; pill actions",
       "semantics": "Each list is separately named; moves are announced; keyboard must move items without drag",
@@ -1046,6 +1221,12 @@
         "frost",
         "haze",
         "control"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Content radius; columns separated by a hairline",
       "semantics": "Each column is a listbox; the composed value is announced as a path",
@@ -1082,6 +1263,11 @@
         "haze",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
+      ],
       "geometry": "Popover at content radius, anchored to the caret",
       "semantics": "Combobox semantics attached to the text surface; the inserted value is announced",
       "prismata": "Popover, row and inserted-token treatment",
@@ -1117,6 +1303,11 @@
         "haze",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
+      ],
       "geometry": "Toolbar controls are 48px pills in separated groups on the field shell's Haze well; the surface keeps the content radius and the card padding (20px). On a fine pointer the toolbar sits above the text; on a coarse pointer it sits below the text and sticks above the on-screen keyboard.",
       "semantics": "Toolbar actions use aria-pressed for active formatting, and the block type is a single control naming the current type. A format changed by a keyboard shortcut while focus is in the text is announced politely. The editor exposes its own semantics: real headings, lists and checkboxes in the document, so a screen reader navigates it as it would the published page.",
       "prismata": "Toolbar and surface appearance, active-format treatment, the format vocabulary and its rendering (shared with prose), the selection toolbar, toolbar placement on touch",
@@ -1148,6 +1339,12 @@
       "material": "None; sits on the surrounding surface",
       "surface": [
         "none"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "6px below the control; never overlaps the field shell",
       "semantics": "Associated through aria-describedby. When an error replaces the hint, the error must also be associated and announced.",
@@ -1184,6 +1381,12 @@
         "haze",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Field radius is the content radius; the popover keeps panel radius.",
       "semantics": "combobox with aria-autocomplete=\"list\"; the input keeps its own value.",
       "prismata": "Materials, focus ring, list motion, empty and loading surfaces",
@@ -1216,6 +1419,12 @@
         "field",
         "haze",
         "control"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Matches the text field; the indicator sits in the trailing inline edge.",
       "semantics": "A real <select>. Its options are the platform's and are never restyled.",
@@ -1252,6 +1461,12 @@
         "haze",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Segments are individually focusable; the panel keeps panel radius.",
       "semantics": "Segmented input semantics; each segment announces its own role and bounds.",
       "prismata": "Materials, segment focus, panel motion",
@@ -1287,6 +1502,12 @@
         "haze",
         "resin"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Cells are square-ish and reach 44px.",
       "semantics": "A grid; the selected month uses aria-selected, never a check mark.",
       "prismata": "Cell material, selection by weight, motion",
@@ -1315,6 +1536,12 @@
         "frost",
         "haze",
         "resin"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Matches the month picker.",
       "semantics": "A grid; selection is announced, and the current year is marked as current.",
@@ -1345,6 +1572,12 @@
         "haze",
         "resin"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Rows reach 44px; the list scrolls to the selected value.",
       "semantics": "A listbox; the selected row is aria-selected and carries label weight.",
       "prismata": "Row material, selection, scroll behaviour",
@@ -1372,6 +1605,11 @@
         "resin",
         "haze",
         "control"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
       ],
       "geometry": "Circular; the thumb reaches 44px including its hit area.",
       "semantics": "role=\"slider\" with aria-valuenow in degrees and a text equivalent.",
@@ -1401,6 +1639,11 @@
         "haze",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
+      ],
       "geometry": "Circular; keyboard steps match the slider contract.",
       "semantics": "role=\"slider\"; the value is readable as text, not only as an arc.",
       "prismata": "Material, arc rendering, focus ring",
@@ -1428,6 +1671,11 @@
         "field",
         "haze",
         "control"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
       ],
       "geometry": "Matches the text field exactly.",
       "semantics": "The mask never traps a screen reader; the raw value is what submits.",
@@ -1460,6 +1708,11 @@
         "haze",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
+      ],
       "geometry": "Monospace; matches the textarea otherwise.",
       "semantics": "Parse errors are described in text and associated with the field.",
       "prismata": "Material, invalid state, error surface",
@@ -1488,6 +1741,11 @@
       "surface": [
         "resin"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
+      ],
       "geometry": "Thumb reaches 44px including its hit area.",
       "semantics": "Two linked sliders; each axis announces its own value and responds to arrow keys.",
       "prismata": "Thumb material, focus ring, contrast of the thumb against any underlying colour",
@@ -1511,6 +1769,11 @@
       "material": "Resin thumb on a gradient track",
       "surface": [
         "resin"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
       ],
       "geometry": "Matches the slider contract.",
       "semantics": "role=\"slider\" with the channel named and the value in that channel's units.",
@@ -1536,6 +1799,11 @@
       "surface": [
         "resin"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
+      ],
       "geometry": "Ring thickness is a declared proportion of the radius.",
       "semantics": "role=\"slider\" in degrees, wrapping at 360.",
       "prismata": "Thumb material, ring geometry, focus ring",
@@ -1558,6 +1826,12 @@
       "material": "A chequerboard beneath a transparent colour, so its alpha shows",
       "surface": [
         "none"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Content radius; selection is a ring, never a check mark.",
       "semantics": "Carries the colour name as text, because colour cannot be the only carrier.",
@@ -1583,6 +1857,12 @@
       "material": "Inherits from its swatches",
       "surface": [
         "none"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Grid gap follows the spacing scale.",
       "semantics": "A listbox of swatches; arrow keys move, and the selected one is announced by name.",
@@ -1612,6 +1892,11 @@
         "compact",
         "haze",
         "control"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
       ],
       "geometry": "Field keeps the content radius; tokens are pills.",
       "semantics": "Each token is removable by keyboard and announces its removal; the field keeps its own value.",
@@ -1650,6 +1935,11 @@
         "haze",
         "resin"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
+      ],
       "geometry": "Rows keep the content radius; the trigger is a pill.",
       "semantics": "Progress is announced politely; a failure is announced assertively and is retryable by keyboard.",
       "prismata": "Materials, progress rendering, status colour from the status tokens, retry affordance",
@@ -1681,6 +1971,11 @@
         "compact",
         "haze",
         "control"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
       ],
       "geometry": "Content radius; the whole zone is a 44px-plus target.",
       "semantics": "Dragging is never the only route: the zone is also a button, and paste works. Rejections say why.",

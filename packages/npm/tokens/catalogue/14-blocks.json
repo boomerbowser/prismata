@@ -19,6 +19,12 @@
         "control",
         "stone"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Panel radius throughout; safe areas respected.",
       "semantics": "Landmarks in place: banner, navigation, main, contentinfo. One main.",
       "prismata": "Region materials and elevation ordering",
@@ -43,6 +49,12 @@
         "resin",
         "haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Gap from the scale.",
       "semantics": "A labelled list of figures.",
       "prismata": "Reflow behaviour",
@@ -66,6 +78,12 @@
       "surface": [
         "frost-haze",
         "resin"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "The chart carries a table equivalent; controls are real controls.",
@@ -94,6 +112,12 @@
         "resin",
         "haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Toolbar controls are pills; the table keeps its own surface.",
       "semantics": "Selection count is announced; bulk actions describe what they will affect.",
       "prismata": "Surfaces, selection treatment, the motion of entering bulk mode",
@@ -121,6 +145,11 @@
         "haze",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
+      ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Errors summarise at the top and link to their fields; submission state is announced.",
       "prismata": "Section materials, field recipes, the submit transition",
@@ -145,6 +174,12 @@
         "frost-haze",
         "resin",
         "control"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Each group is a labelled region; unsaved changes are announced before navigation.",
@@ -172,6 +207,12 @@
         "resin",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Real form semantics with autocomplete tokens; failures never reveal which factor was wrong.",
       "prismata": "Card material, field recipes",
@@ -198,6 +239,12 @@
         "haze",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Destructive actions confirm and say what they remove.",
       "prismata": "Material, avatar geometry",
@@ -221,6 +268,12 @@
       "surface": [
         "frost-haze",
         "resin"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Live updates are announced politely and never steal focus.",
@@ -250,6 +303,12 @@
       "surface": [
         "frost",
         "haze"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Panel radius; rows reach 44px.",
       "semantics": "Unread count is announced; marking read is undoable.",
@@ -282,6 +341,12 @@
         "resin",
         "haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Transport is a pill; controls reach 44px.",
       "semantics": "Real media elements; captions and their state announced; transport reachable by keyboard; speed, track and quality choices announced as they change.",
       "prismata": "Transport material, the show and hide motion",
@@ -306,6 +371,12 @@
         "compact",
         "resin",
         "haze"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Reorder works by keyboard; the now-playing row is aria-current.",
@@ -337,6 +408,12 @@
         "haze",
         "frost"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Grid gap from the scale; reflows by container width.",
       "semantics": "Result count is announced on filter change; the grid is a labelled list.",
       "prismata": "Card and panel materials, the filter transition",
@@ -359,6 +436,12 @@
       "surface": [
         "resin",
         "haze"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Variant changes update price and stock together, and say so.",
@@ -385,6 +468,12 @@
         "haze",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Each step is a labelled region; errors summarise and link; raw card data never touches this component.",
       "prismata": "Section materials, step transitions",
@@ -410,6 +499,12 @@
         "frost",
         "haze",
         "overlay"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Drawer keeps panel radius on its inner edge.",
       "semantics": "Opening moves focus in and returns it on close; total changes are announced.",
@@ -439,6 +534,12 @@
         "resin",
         "haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "The recommended plan is stated in words, not only styled.",
       "prismata": "Card materials, emphasis treatment",
@@ -463,6 +564,12 @@
         "frost",
         "overlay",
         "haze"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Panel radius; the highlight follows the target radius.",
       "semantics": "Escapable at every step; progress announced; focus moves with the step.",
@@ -496,6 +603,12 @@
         "overlay",
         "resin"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Overlay keeps panel radius; rows reach 44px.",
       "semantics": "A combobox: results are announced by count, and arrow keys move without losing the typed value.",
       "prismata": "Overlay material, the open motion, row treatment",
@@ -527,6 +640,11 @@
       "surface": [
         "frost",
         "haze"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
       ],
       "geometry": "Toolbar controls are pills; the surface keeps the content radius.",
       "semantics": "The toolbar is a real toolbar with one tab stop; formatting state is announced.",
