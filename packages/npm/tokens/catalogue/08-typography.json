@@ -14,6 +14,12 @@
       "surface": [
         "none"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "1.2 line height; -0.04em tracking; sizes on a modular scale",
       "semantics": "The visual level must not be chosen independently of the document outline; use a level, style separately",
       "prismata": "Scale, tracking and leading",
@@ -41,6 +47,12 @@
       "surface": [
         "none"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "16px/24px reading rhythm; 78ch maximum measure",
       "semantics": "Truncated text keeps its full value in the accessibility tree and in a title where useful",
       "prismata": "Rhythm, measure, colour roles",
@@ -64,6 +76,12 @@
       "surface": [
         "frost-haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Content radius; 3px leading rule",
       "semantics": "Real blockquote with cite where the source is known",
       "prismata": "Rule, panel and attribution treatment",
@@ -85,6 +103,12 @@
       "material": "Primary-soft fill with its tested ink pair",
       "surface": [
         "none"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "4px radius; does not disturb the line box",
       "semantics": "Real mark element; highlighting is never the only indication of a match",
@@ -111,6 +135,12 @@
       "surface": [
         "none"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "78ch measure; 1.8 line height; 4px-rhythm vertical spacing",
       "semantics": "Anchor navigation must preserve focus when sections change. Every mark differs in shape as well as colour (an insertion is underlined, a deletion struck through, a highlight filled), and each is its own element (ins, del, mark, u, s), so none rests on colour alone.",
       "prismata": "The complete reading rhythm and embedded-element treatment",
@@ -133,6 +163,12 @@
       "surface": [
         "haze",
         "resin"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Fill hugs the text; no radius change at line breaks.",
       "semantics": "Uses <mark>; the surrounding sentence remains readable as one string.",
@@ -158,6 +194,12 @@
       "surface": [
         "none"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Tabular figures.",
       "semantics": "The formatted value is the text content; no separate visual and spoken form.",
       "prismata": "Typography, figure style",
@@ -177,6 +219,12 @@
       "material": "Inherits",
       "surface": [
         "none"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Tightest tracking of the scale; one line where possible.",
       "semantics": "Exactly one per view, and it is the h1 unless the page says otherwise.",
@@ -199,6 +247,12 @@
       "surface": [
         "none"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Step per level; leading tightens as size grows.",
       "semantics": "The level is the document structure, never chosen for size. Size comes from the step.",
       "prismata": "The scale and its tracking",
@@ -219,6 +273,12 @@
       "material": "Inherits",
       "surface": [
         "none"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "One step above body; measure capped for reading.",
       "semantics": "A paragraph, not a heading.",
@@ -241,6 +301,12 @@
       "material": "Inherits",
       "surface": [
         "none"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Marker inset follows the spacing scale; hanging indent preserved.",
       "semantics": "Real ul and ol so the count and nesting are announced. A checklist item's marker is a native checkbox, read-only when the list is, so its state is announced; a finished item recedes to the muted ink and is not struck through.",
@@ -267,6 +333,12 @@
         "resin",
         "haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Content radius; the copy control is a pill.",
       "semantics": "Focusable and scrollable by keyboard; the language is announced; the copy button says what it copied.",
       "prismata": "Fill material, the monospace pairing, copy feedback motion",
@@ -289,6 +361,12 @@
       "surface": [
         "none"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Clamp by line count, never by pixel height.",
       "semantics": "The full text remains available to assistive technology; expansion is a real control.",
       "prismata": "The fade, if any, and the expand motion",
@@ -309,6 +387,12 @@
       "material": "Inherits",
       "surface": [
         "none"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Sits beneath the quote at one step down.",
       "semantics": "Uses cite, and is associated with its blockquote.",
@@ -331,6 +415,11 @@
       "surface": [
         "none"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
+      ],
       "geometry": "No visual weight change; underline on hover only.",
       "semantics": "Uses abbr with a title, and is focusable so the expansion is reachable without a pointer.",
       "prismata": "The underline treatment",
@@ -351,6 +440,12 @@
       "surface": [
         "none"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Balances wrapping without changing the step.",
       "semantics": "Purely visual: the text content is unchanged.",
       "prismata": "Where balancing applies, and its fallback",
@@ -370,6 +465,12 @@
       "material": "Palette gradient clipped to the glyphs",
       "surface": [
         "none"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "No change to step or tracking.",
       "semantics": "Contrast is checked against the surface at both gradient ends, and a solid fallback applies where the clip is unsupported.",

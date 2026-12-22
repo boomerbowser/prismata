@@ -27,6 +27,11 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ### Added
 
+- **Device classes in the catalogue.** Every entry has `classes`: the device classes it suits,
+  from phone, tablet, desktop and tv. 39 entries leave out tv, because a remote cannot drive them
+  (a pointer, a file, a clipboard, long typing or a free drag; D-6). Libraries read it in place
+  of keeping their own (Meridian, 22 December 2026).
+
 - **The Swift package is published.** Each release pushes `packages/swift` to
   `boomerbowser/prismata-swift` with a tag such as `5.1.0`, so a project adds
   `.package(url: "https://github.com/boomerbowser/prismata-swift.git", from: "5.1.0")`

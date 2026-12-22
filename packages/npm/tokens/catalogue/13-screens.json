@@ -19,6 +19,12 @@
         "resin",
         "haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Full-bleed; safe areas respected.",
       "semantics": "One main per view; the heading is the view name.",
       "prismata": "Region materials, elevation ordering, safe-area handling",
@@ -40,6 +46,12 @@
       "material": "Frost band or inherits",
       "surface": [
         "frost"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Actions are pills.",
       "semantics": "Contains the h1; breadcrumbs are a navigation landmark.",
@@ -66,6 +78,12 @@
         "frost",
         "resin",
         "haze"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Views enter and leave along the reading direction.",
       "semantics": "Focus moves to the new view and returns on pop; the back control is a real button.",
@@ -96,6 +114,12 @@
         "plastic",
         "resin"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Collapses to a stack below the layout breakpoint.",
       "semantics": "Selection moves focus to the detail only when the layout has collapsed.",
       "prismata": "Pane materials, the collapse transition",
@@ -125,6 +149,11 @@
         "haze",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
+      ],
       "geometry": "The divider is a 44px target.",
       "semantics": "The divider is a separator with a value, resizable by keyboard.",
       "prismata": "Divider material, focus ring",
@@ -153,6 +182,12 @@
         "dock",
         "resin"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Pill; overflow to a menu.",
       "semantics": "role=\"toolbar\" with one tab stop.",
       "prismata": "Material, overflow behaviour, press recipes",
@@ -175,6 +210,12 @@
       "surface": [
         "frost",
         "stone"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Full-bleed; text stays crisp.",
       "semantics": "role=\"status\"; errors escalate to assertive.",
@@ -199,6 +240,11 @@
         "frost",
         "haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
+      ],
       "geometry": "Panels keep panel radius.",
       "semantics": "Each pane is a labelled region; focus order follows the visual order.",
       "prismata": "Panel materials, pane transitions",
@@ -222,6 +268,12 @@
         "plastic",
         "frost",
         "haze"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Chrome leaves along its own edge.",
       "semantics": "Entering and leaving are announced; nothing becomes unreachable, only hidden.",
@@ -248,6 +300,12 @@
         "frost-haze",
         "plastic"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Says what would be here and offers the action that creates it.",
       "prismata": "Material, illustration treatment",
@@ -273,6 +331,12 @@
         "frost-haze",
         "plastic"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "role=\"alert\"; states what failed and what to try, never only a code.",
       "prismata": "Material, status tokens",
@@ -297,6 +361,12 @@
         "plastic",
         "resin",
         "haze"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Skeletons match the shape of what is coming.",
       "semantics": "aria-busy on the region; the wait is announced once, not repeatedly.",
@@ -324,6 +394,12 @@
         "frost-haze",
         "plastic"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Announced politely; retry is a real button.",
       "prismata": "Material, status tokens",
@@ -347,6 +423,12 @@
       "surface": [
         "frost-haze",
         "plastic"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "States what was not found and offers a route onward.",
@@ -372,6 +454,12 @@
       "surface": [
         "frost-haze",
         "plastic"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Content radius; spacing from the scale.",
       "semantics": "Says which permission and why; the request is a real button.",

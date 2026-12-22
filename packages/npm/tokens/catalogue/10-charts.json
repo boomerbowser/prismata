@@ -18,6 +18,12 @@
         "haze",
         "resin"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Plot area keeps the content radius; the legend is a list of pills.",
       "semantics": "Each chart has an accessible name and a table equivalent of its data.",
       "prismata": "Materials, grid and axis colour, focus order, empty and loading surfaces",
@@ -42,6 +48,12 @@
       "surface": [
         "resin",
         "haze"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Bars keep a small radius on the value end only.",
       "semantics": "Every series is named; values are reachable as text.",
@@ -72,6 +84,12 @@
         "resin",
         "haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Line weight follows the stroke scale; points reach 44px of hit area.",
       "semantics": "Series are distinguishable without colour alone.",
       "prismata": "Stroke scale, point geometry, enter motion (mark-in)",
@@ -100,6 +118,12 @@
         "resin",
         "haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Fill never obscures gridlines beneath it.",
       "semantics": "As the line chart.",
       "prismata": "Fill material and opacity so overlaps stay readable",
@@ -123,6 +147,12 @@
       "surface": [
         "resin",
         "haze"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Segments separated by a hairline in the surface colour.",
       "semantics": "Each segment is labelled with its value; the total is stated.",
@@ -151,6 +181,12 @@
         "resin",
         "haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Ring thickness is a declared proportion of the radius.",
       "semantics": "The centre value is text, not an image.",
       "prismata": "Ring geometry, centre material",
@@ -174,6 +210,12 @@
       "surface": [
         "resin",
         "haze"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Point size is a scale, not an arbitrary radius.",
       "semantics": "Dense regions remain describable; a table equivalent is required.",
@@ -199,6 +241,12 @@
         "resin",
         "haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Axis labels sit outside the outer ring.",
       "semantics": "Axes are labelled; series are named.",
       "prismata": "Fill opacity so overlapping series stay readable",
@@ -221,6 +269,12 @@
       "surface": [
         "none"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Fixed aspect; no padding of its own.",
       "semantics": "Needs a text summary beside it; it is never the only carrier of the value.",
       "prismata": "Stroke weight at small size",
@@ -242,6 +296,12 @@
       "material": "A track in `--pr-haze-fill` with a primary arc",
       "surface": [
         "none"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Matches the ring progress stroke.",
       "semantics": "role=\"meter\" with a text value.",
@@ -268,6 +328,12 @@
         "resin",
         "haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Cells are square with a hairline gap.",
       "semantics": "Intensity is paired with a value; colour alone never carries meaning.",
       "prismata": "Scale construction, contrast floor at every step",
@@ -292,6 +358,12 @@
         "resin",
         "haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Stages meet without gaps; labels sit outside when they do not fit.",
       "semantics": "Each stage states its absolute and relative value.",
       "prismata": "Stage geometry, label placement",
@@ -314,6 +386,12 @@
       "surface": [
         "haze",
         "resin"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Entries are pills and reach 44px.",
       "semantics": "Toggles are buttons with a pressed state; hidden series are announced.",
@@ -341,6 +419,12 @@
         "frost",
         "resin",
         "haze"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Panel radius; never covers the point it describes.",
       "semantics": "Mirrors the tooltip contract: reachable by keyboard, dismissible with Escape.",
@@ -370,6 +454,12 @@
         "resin",
         "haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Square cells with a hairline gap; week and month labels outside.",
       "semantics": "Every cell states its date and value; intensity is paired with a number.",
       "prismata": "Scale construction and the contrast floor at every step",
@@ -393,6 +483,12 @@
       "surface": [
         "resin",
         "haze"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Hairline separation; labels drop out rather than overflow.",
       "semantics": "Navigable as a tree, with each node stating its share.",
@@ -418,6 +514,12 @@
         "resin",
         "haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Link opacity keeps crossings readable.",
       "semantics": "Each link states its endpoints and volume as text.",
       "prismata": "Link material and opacity so overlaps stay legible",
@@ -441,6 +543,12 @@
       "surface": [
         "resin",
         "haze"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Wick and body share one x centre; body has no radius.",
       "semantics": "Each period is reachable and states all four values.",
@@ -466,6 +574,12 @@
         "resin",
         "haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Connectors align with bar edges.",
       "semantics": "Each step states its delta and the running total.",
       "prismata": "Increase, decrease and total colour from the status tokens",
@@ -487,6 +601,12 @@
       "material": "Range bands in `--pr-haze-fill`",
       "surface": [
         "none"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Single row; the target is a crisp marker, not a bar.",
       "semantics": "role=\"meter\" with the target stated in text.",
@@ -512,6 +632,12 @@
         "resin",
         "haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Whisker caps align with the box width.",
       "semantics": "Each summary statistic is reachable as text; outliers are counted, not only drawn.",
       "prismata": "Box and whisker geometry",
@@ -535,6 +661,12 @@
       "surface": [
         "resin",
         "haze"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Bins meet without gaps; the value end keeps a small radius.",
       "semantics": "Bin bounds and counts are text.",
@@ -560,6 +692,12 @@
         "resin",
         "haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Region borders are hairlines in the rim colour.",
       "semantics": "Regions are reachable by keyboard and state their name and value; a table equivalent is required.",
       "prismata": "Scale construction, border treatment, contrast floor",
@@ -583,6 +721,12 @@
       "surface": [
         "resin",
         "haze"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Node size is a scale; edges are hairlines.",
       "semantics": "Nodes are reachable by keyboard; each states its degree and neighbours.",

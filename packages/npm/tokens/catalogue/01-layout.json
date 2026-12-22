@@ -20,6 +20,12 @@
         "control",
         "stone"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Panel radius = content radius + 6px",
       "semantics": "Landmark roles: banner, navigation, main, contentinfo. One main per view.",
       "prismata": "Material assignment per region, elevation ordering, safe-area handling",
@@ -41,6 +47,12 @@
       "material": "None; inherits the surface beneath",
       "surface": [
         "none"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Gutters follow the 4px rhythm: 18/26/44px by viewport",
       "semantics": "Presentational only; must not introduce a landmark",
@@ -64,6 +76,12 @@
       "surface": [
         "none"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Gutters from the 4px rhythm; 12-column reference",
       "semantics": "Presentational; reading order must match visual order",
       "prismata": "Gutter scale and breakpoint behaviour",
@@ -85,6 +103,12 @@
       "material": "None",
       "surface": [
         "none"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Shared gutter with Grid",
       "semantics": "Presentational",
@@ -108,6 +132,12 @@
       "surface": [
         "none"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Spacing from the 4px rhythm",
       "semantics": "Presentational",
       "prismata": "Spacing scale",
@@ -130,6 +160,12 @@
       "material": "None",
       "surface": [
         "none"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Spacing from the 4px rhythm",
       "semantics": "Presentational",
@@ -155,6 +191,12 @@
       "surface": [
         "none"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "1px, full-bleed within its container",
       "semantics": "role=separator with an accessible name when labelled; decorative dividers are aria-hidden",
       "prismata": "Rule colour and label treatment",
@@ -178,6 +220,12 @@
       "material": "Inherits; commonly wraps Image or a media surface",
       "surface": [
         "none"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Content radius when clipping media",
       "semantics": "Presentational",
@@ -203,6 +251,12 @@
       "surface": [
         "none"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Inherits container radius; fade depth 24px",
       "semantics": "Keyboard scrollable; must be focusable when it is the only way to reach content",
       "prismata": "Scrollbar appearance, edge fade, reduced-motion behaviour",
@@ -226,6 +280,12 @@
       "surface": [
         "none"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "None",
       "semantics": "Presentational",
       "prismata": "Nothing beyond layout",
@@ -247,6 +307,12 @@
       "material": "None",
       "surface": [
         "none"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "4px rhythm",
       "semantics": "Presentational; never used to convey grouping to assistive technology",
@@ -271,6 +337,12 @@
       "material": "Frost band over the view's foundation",
       "surface": [
         "frost"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Full-bleed; no radius on the outer edges; actions are pills.",
       "semantics": "role=\"banner\" unless nested; the title is the page heading or labels one.",
@@ -297,6 +369,12 @@
       "surface": [
         "none"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Gap follows the spacing scale; columns respond to container width.",
       "semantics": "A list when the items are a set; otherwise presentational.",
       "prismata": "Spacing, breakpoint behaviour, reduced-motion reflow",
@@ -320,6 +398,12 @@
       "surface": [
         "frost",
         "control"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Overflow trigger is a pill and reaches 44px.",
       "semantics": "The overflow trigger names how many items it holds; hidden items stay reachable.",

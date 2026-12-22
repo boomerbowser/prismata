@@ -15,6 +15,12 @@
       "surface": [
         "frost"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "None",
       "semantics": "Must not use display:none. Focusable variants become visible when focused, as the skip link does.",
       "prismata": "The clipping recipe and the focusable variant",
@@ -39,6 +45,12 @@
         "compact",
         "resin"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Pill; appears at the top-left inset",
       "semantics": "First focusable element in the document; its target must be focusable",
       "prismata": "Appearance on focus and placement",
@@ -59,6 +71,12 @@
       "material": "None",
       "surface": [
         "none"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "None",
       "semantics": "Restores focus to the trigger on release; never traps without a visible, keyboard-reachable exit",
@@ -85,6 +103,12 @@
       "surface": [
         "resin"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Travel from the motion scale: 5-30px ordinary, up to 50px expressive",
       "semantics": "Reduced motion removes spatial change and keeps state feedback; transitions are interruptible and never delay a semantic change",
       "prismata": "Timings, easings, travel limits, the 5s ceiling, reduced-motion behaviour",
@@ -108,6 +132,12 @@
       "surface": [
         "resin",
         "haze"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Mirrors directional geometry: bubble corners, range tracks, drawer edges, drop indicators",
       "semantics": "Sets a real dir attribute; logical properties do the rest",
@@ -133,6 +163,12 @@
       "surface": [
         "resin"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Supplies the content radius and spacing scale",
       "semantics": "Sets color-scheme so native controls and scrollbars match; respects the system preference when set to system",
       "prismata": "Token resolution, mode switching, preference persistence, reduced-effect handling",
@@ -157,6 +193,12 @@
       "surface": [
         "frost",
         "haze"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Unchanged. Shapes, silhouettes and spacing never change with effects.",
       "semantics": "Honours prefers-reduced-transparency and forced-colors, and an explicit product preference",
@@ -186,6 +228,11 @@
         "haze",
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
+      ],
       "geometry": "Handle meets 44px even when the visible grip is narrower",
       "semantics": "role=separator with aria-valuenow and arrow-key resizing. Pointer dragging is never the only route.",
       "prismata": "Handle treatment, bound states and the settle after a size change",
@@ -213,6 +260,12 @@
         "frost",
         "haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Never intercepts pointer events.",
       "semantics": "aria-hidden; it is decoration and must not be read.",
       "prismata": "Opacity and contrast so it never obscures text",
@@ -235,6 +288,12 @@
       "surface": [
         "frost-haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Quiet zone preserved; contrast fixed regardless of palette.",
       "semantics": "Carries a text alternative with the encoded value.",
       "prismata": "Quiet-zone material, contrast floor, status surfaces",
@@ -255,6 +314,11 @@
       "material": "None",
       "surface": [
         "frost"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
       ],
       "geometry": "None.",
       "semantics": "Never the only way to dismiss something; Escape always works too.",
@@ -277,6 +341,12 @@
       "surface": [
         "resin"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "None.",
       "semantics": "Content is present and readable before the animation runs, never revealed by it.",
       "prismata": "Which recipes are allowed, the reduced-motion contract",
@@ -298,6 +368,12 @@
       "surface": [
         "resin"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Reserves the final size so nothing shifts on hydration.",
       "semantics": "Falls back to content, not to emptiness, wherever it can.",
       "prismata": "That layout does not shift when it resolves",
@@ -317,6 +393,12 @@
       "material": "Plastic foundation on the document",
       "surface": [
         "plastic"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Sets the content radius, spacing and reading rhythm as custom properties.",
       "semantics": "Does not change focus visibility or motion preferences on its own.",
@@ -339,6 +421,12 @@
       "surface": [
         "none"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "n/a",
       "semantics": "n/a",
       "prismata": "n/a",
@@ -360,6 +448,12 @@
       "material": "n/a",
       "surface": [
         "resin"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "n/a",
       "semantics": "n/a",
@@ -386,6 +480,12 @@
       "surface": [
         "control"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "Enforces the 44px minimum target on whatever it wraps.",
       "semantics": "Gives its child button semantics unless told otherwise; never swallows keyboard activation.",
       "prismata": "That the press recipe plays and the focus ring appears",
@@ -407,6 +507,12 @@
       "material": "None of its own",
       "surface": [
         "control"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Focus ring at the documented offset.",
       "semantics": "Adds a tab stop without inventing a role.",
@@ -432,6 +538,11 @@
         "drag-handle",
         "resin",
         "haze"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
       ],
       "geometry": "Handle is a 44px target; the lifted item keeps its own radius.",
       "semantics": "Keyboard drag is required, not optional: Enter lifts, arrows move, Enter drops, Escape cancels. Every state is announced.",
@@ -461,6 +572,11 @@
         "resin",
         "haze"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop"
+      ],
       "geometry": "Follows the gap between items rather than covering one.",
       "semantics": "Announced as the drag moves, so a keyboard drag is followable without sight.",
       "prismata": "Indicator material and motion",
@@ -482,6 +598,12 @@
       "material": "None of its own",
       "surface": [
         "none"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Preserves scroll position and item size across recycling.",
       "semantics": "Keeps aria-setsize and aria-posinset correct, and never drops focus when a focused row recycles.",
@@ -505,6 +627,12 @@
       "surface": [
         "none"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "The element keeps its own geometry through the transition.",
       "semantics": "Removed entirely under reduced motion; never the only way a view change is signalled.",
       "prismata": "Which recipes apply, and the reduced-motion contract",
@@ -526,6 +654,12 @@
       "surface": [
         "dock",
         "control"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "Controls are pills; the group reaches 44px.",
       "semantics": "role=\"toolbar\": one tab stop, arrows move within, orientation declared.",
@@ -551,6 +685,12 @@
       "surface": [
         "none"
       ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
+      ],
       "geometry": "None.",
       "semantics": "Every link and navigable item routes through the host router rather than reloading the page.",
       "prismata": "That navigation is consistent across every component that links",
@@ -570,6 +710,12 @@
       "material": "None",
       "surface": [
         "none"
+      ],
+      "classes": [
+        "phone",
+        "tablet",
+        "desktop",
+        "tv"
       ],
       "geometry": "None.",
       "semantics": "Prevents hydration mismatches in ids that label and describe controls.",
