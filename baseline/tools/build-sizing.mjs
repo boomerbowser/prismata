@@ -1,5 +1,5 @@
 // Writes the sizing contract into the record (Meridian, 22 December 2026: approved as drawn, the
-// calendar's days shrinking inside the text edge; baseline/proposals/sizing). Every number the
+// calendar's days shrinking inside the text edge; the sizing proposal, retired 22 December 2026; baseline/REVIEW.md). Every number the
 // baseline already holds is read from record/seed.json, with the sum that makes it; the rest were
 // approved as drawn. Two outputs:
 //
@@ -195,7 +195,7 @@ if (missing.length || extra.length) {
 }
 const count = (k) => ids.filter((id) => A[id][0] === k).length;
 const out = {
-  $about: 'Prismata\'s sizing contract (Meridian, 22 December 2026: approved as drawn; baseline/proposals/sizing). How a component takes width (kinds), what it does with less than its minimum (below), and every minimum and maximum, each with the sum that makes it. Each component\'s own sizing is in record/components. Written by tools/build-sizing.mjs; do not edit.',
+  $about: 'Prismata\'s sizing contract (Meridian, 22 December 2026: approved as drawn; the sizing proposal, retired 22 December 2026; baseline/REVIEW.md). How a component takes width (kinds), what it does with less than its minimum (below), and every minimum and maximum, each with the sum that makes it. Each component\'s own sizing is in record/components. Written by tools/build-sizing.mjs; do not edit.',
   screen: { smallest: SCREEN, sideways: 'never' },
   kinds: KINDS,
   below: SQUEEZE,
