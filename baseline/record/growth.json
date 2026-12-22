@@ -1,5 +1,5 @@
 {
- "$about": "Components grow and shrink to fit sub-elements that come and go (Meridian, 22 December 2026, c67pj), and every recipe moves the material as well as the place (c66uh). `patterns` are the eight ways a component makes room, drawn in baseline/proposals/growth and approved as drawn on 22 December 2026 (the success tick takes the ring's 16pt slot); each component's `grows` in record/components names its pattern. `toDraw` lists states not drawn yet, and `recipesWithoutTracks` the recipes that move without changing their material: each is drawn, approved and modelled, then leaves the list. tools/validate-growth.cjs fails a state in `vocabulary` or a still recipe that is neither modelled nor listed.",
+ "$about": "Components grow and shrink to fit sub-elements that come and go (Meridian, 22 December 2026, c67pj), and every recipe moves the material as well as the place (c66uh). `patterns` are the eight ways a component makes room, drawn in baseline/proposals/growth and approved as drawn on 22 December 2026 (the success tick takes the ring's 16pt slot); each component's `grows` in record/components names its pattern. `toDraw` lists states not drawn yet, and `changesToDraw` growths that come from content changing rather than a state, and `recipesWithoutTracks` the recipes that move without changing their material: each is drawn, approved and modelled, then leaves the list. tools/validate-growth.cjs fails a state in `vocabulary` or a still recipe that is neither modelled nor listed.",
  "vocabulary": [
   "loading",
   "uploading",
@@ -110,5 +110,17 @@
    "axis": "none",
    "says": "Nothing appears that needs room: the surface holds (dipped) while its content loads, and returns."
   }
- }
+ },
+ "changesToDraw": [
+  {
+   "component": "button",
+   "change": "gains or loses its icon while on screen",
+   "reported": "Prismata SwiftUI, 22 December 2026"
+  },
+  {
+   "component": "dialog",
+   "change": "gains or loses its message while open",
+   "reported": "Prismata SwiftUI, 22 December 2026"
+  }
+ ]
 }
