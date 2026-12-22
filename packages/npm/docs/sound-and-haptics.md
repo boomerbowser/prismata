@@ -19,7 +19,7 @@ Both libraries have the same sixteen cues, so a product binds them once and the 
 | `present`, `dismiss` | You draw a panel up and it comes to rest; you push it away | A long, slow rise; a slow fall |
 | `focus`, `arrive` | Your hand passes on; someone lays a page down beside you | Barely there; two tones open together |
 | `success`, `attention`, `danger` | You close a well-made box; someone knocks gently; a drawer is locked | Three tones settle into one; one tone that waits; a low, slow fall |
-| `lift`, `drop` | You peel it off the table; you set it down and it settles | A quick, small rise; it comes back down |
+| `lift`, `drop` | You take hold of it and its weight leaves the table; you set it down and it settles | A quick, small rise; it comes back down |
 
 While a finger moves something, the main library has a soft travelling sound that follows its speed and stops when it stops. The gentle one has none.
 

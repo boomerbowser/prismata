@@ -709,33 +709,54 @@
       "id": "lift",
       "fires": "A dragged item is picked up",
       "voice": "resin",
-      "does": "You peel it off the table and it comes free",
-      "passes": "grip, peel, free",
-      "ms": 170,
+      "does": "You take hold of it and its weight leaves the table",
+      "passes": "fingers close, weight comes up, last corner leaves",
+      "ms": 180,
       "events": [
         {
           "kind": "strike",
           "prop": "key",
           "at": 0,
-          "gain": 0.2,
-          "tc": 3.2
+          "gain": 0.3,
+          "tc": 2.8
         },
         {
-          "kind": "peel",
+          "kind": "strike",
+          "prop": "table",
+          "at": 30,
+          "gain": 0.95,
+          "tc": 7.5
+        },
+        {
+          "kind": "strike",
+          "prop": "drawer",
+          "at": 34,
+          "gain": 0.3,
+          "tc": 5
+        },
+        {
+          "kind": "strike",
           "prop": "chip",
-          "at": 14,
-          "ms": 78,
-          "gain": 0.26,
-          "every": 13
+          "at": 78,
+          "gain": 0.5,
+          "tc": 1.9
+        },
+        {
+          "kind": "strike",
+          "prop": "chip",
+          "at": 96,
+          "gain": 0.16,
+          "tc": 1.7
         },
         {
           "kind": "slide",
-          "how": "leave",
-          "at": 60,
-          "ms": 100,
-          "gain": 0.8,
-          "from": 320,
-          "to": 1150
+          "how": "across",
+          "at": 24,
+          "ms": 110,
+          "gain": 0.02,
+          "from": 200,
+          "to": 480,
+          "rough": 0.2
         }
       ],
       "level": "cue"

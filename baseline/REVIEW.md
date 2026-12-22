@@ -2969,7 +2969,7 @@ in `Prismata Native/`, with their values in `record/native.json`. The ten docume
 | R-71 | The 11 native motion recipes |
 | R-72 | The four motion tiers and the device profiles |
 | R-73 | The main sound library: soft, performed actions, its travel noise at 75% |
-| R-74 | Every volume configurable, a second gentle library, and optional access on every platform. Built; the gentle library waits to be heard |
+| R-74 | Every volume configurable, a second gentle library, and optional access on every platform. The gentle library is approved |
 | R-75 | Haptics for every platform that supports them, comprehensively drawn. Drawn; waits for review |
 
 ### 22 December 2026, first pass
@@ -3067,3 +3067,14 @@ Three question cards. Meridian's answers:
 Meridian, after the travel noise was turned down:
 
 > The proposed sound library is perfect, make it's overall volume and the volume of all of it's elements configurable, make a second sound library of much softer, gentler sounds that are quieter and more pleasant to the ear for people with misophonia or people who are uneased by the realism of our main sound library, then and only then you can consider the sound requirements to be complete. Also make sure all platforms have optional access to Prismata's sound libraries
+
+### 22 December 2026, the gentle library, and picking up
+
+Meridian, on #95:
+
+> For drag-and-drop on the Main sound library, we would prefer the "picking up" sound to sound less like the releasing of suction and more like the lifting of an object (try to be easy with the wind-like sounds though). Gentle library is approved, make a preview page for haptics and then once approved, merge #95
+
+What changed: `lift` was a run of small slips, which is what suction sounds like. It is now fingers
+closing on the thing, its weight coming off the table, and the last corner leaving, with a travel so
+faint it only fills the gap. Its haptic is the same action. No other cue changed.
+

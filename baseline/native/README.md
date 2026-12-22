@@ -1,8 +1,8 @@
 # Native, television, sound and haptic additions
 
 The baseline's additions for native systems, drawn for Prismata Rust's plan entry U-8 on Meridian's
-words of 21 December 2026. The rulings are R-68 to R-75 in `../REVIEW.md`. The gentle sound library and
-the haptic patterns are drawn and still wait for Meridian (`status` in `../record/native.json`).
+words of 21 December 2026. The rulings are R-68 to R-75 in `../REVIEW.md`. The haptic
+patterns are drawn and still wait for Meridian (`status` in `../record/native.json`).
 
 Every state of every new part is drawn, in light and dark.
 
@@ -15,6 +15,7 @@ Every state of every new part is drawn, in light and dark.
 | `Television.sketch` | Room distance, the focus treatment, the television entries, the 4 television blocks and settings at room distance |
 | `Native motion.sketch` | The 11 recipes as frames, and motion by device |
 | `Sound and haptics.sketch` | Both sound libraries, their volumes and the platforms that play them; each cue's haptic pattern, and what each platform is asked for |
+| `preview/haptics.html` (here) | The haptic patterns to feel, through a phone, a controller or a computer's speakers |
 | `preview/index.html` (here) | The cues to hear and the recipes to see. The boards are the design; this page plays what they cannot |
 
 The boards use the baseline's own builder, read as it is. The ten approved documents, `build.js` and
