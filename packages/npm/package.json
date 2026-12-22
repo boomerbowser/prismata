@@ -53,6 +53,13 @@
       "default": "./assets/core/preferences.js"
     },
     "./core/spring": "./assets/core/spring.js",
+    "./core/sound": {
+      "types": "./assets/core/sound.d.ts",
+      "default": "./assets/core/sound.js"
+    },
+    "./sounds": "./tokens/sounds.json",
+    "./sounds/*": "./assets/sounds/*",
+    "./haptics": "./tokens/haptics.json",
     "./core/modality": {
       "types": "./assets/core/modality.d.ts",
       "default": "./assets/core/modality.js"
@@ -104,6 +111,7 @@
     "assets/core/",
     "assets/icons/",
     "assets/shaders/",
+    "assets/sounds/",
     "assets/fonts/",
     "tokens/",
     "exports/",

@@ -73,7 +73,9 @@ icons, hit areas and focus rings are never blurred.
 | `@prismata/core/shaders/*` | The optical layer's shader sources and their manifest. |
 | `@prismata/core/catalogue` | The component catalogue: 284 components in 14 categories. |
 | `@prismata/core/surfaces` | The 24 surfaces a component can be made of, each with its recipe. |
-| `@prismata/core/docs/*` | The eleven specification chapters, as Markdown. |
+| `@prismata/core/docs/*` | The twelve specification chapters, as Markdown. |
+| `@prismata/core/sounds`, `@prismata/core/sounds/*`, `@prismata/core/core/sound` | Optional. The two sound libraries as recipes, as recordings, and the renderer and player. |
+| `@prismata/core/haptics` | The haptic patterns, and what each platform is asked to play. |
 
 `motion` and `gsap` are dependencies of this package. A consumer bundles them as
 it prefers.
