@@ -15,6 +15,7 @@
     "below": "simplify",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -193,6 +194,7 @@
     "below": "simplify",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -386,6 +388,7 @@
     "below": "simplify",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -590,6 +593,7 @@
     "below": "simplify",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -796,6 +800,7 @@
     "below": "simplify",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -968,6 +973,7 @@
     "below": "simplify",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -1154,6 +1160,7 @@
     "below": "simplify",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -1373,6 +1380,7 @@
     "below": "simplify",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -1581,6 +1589,7 @@
     "below": "simplify",
     "min": "progress"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Figure",
@@ -1633,6 +1642,7 @@
    "sizing": {
     "kind": "fixed"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Dial",
@@ -1693,6 +1703,7 @@
     "below": "simplify",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -1882,6 +1893,7 @@
     "below": "simplify",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -2040,6 +2052,7 @@
     "kind": "fill",
     "below": "wrap"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -2172,6 +2185,7 @@
     "below": "grow",
     "max": "tooltip"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -2271,6 +2285,7 @@
     "below": "simplify",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -2392,6 +2407,7 @@
     "below": "simplify",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -2546,6 +2562,7 @@
     "below": "simplify",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -2710,6 +2727,7 @@
     "below": "simplify",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -2953,6 +2971,7 @@
     "below": "simplify",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -3143,6 +3162,7 @@
     "below": "simplify",
     "min": "progress"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Measure",
@@ -3212,6 +3232,7 @@
     "below": "simplify",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -3447,6 +3468,7 @@
     "below": "simplify",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -3646,6 +3668,7 @@
     "below": "simplify",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -3794,6 +3817,7 @@
     "below": "simplify",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",

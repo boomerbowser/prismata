@@ -15,6 +15,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Shell frame",
@@ -266,6 +267,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Metrics",
@@ -414,6 +416,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Chart",
@@ -640,6 +643,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Selection count",
@@ -945,6 +949,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Form",
@@ -1184,6 +1189,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Settings",
@@ -1406,6 +1412,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Card frame",
@@ -1610,6 +1617,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Profile frame",
@@ -1761,6 +1769,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Feed",
@@ -1983,6 +1992,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Notifications",
@@ -2184,6 +2194,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Player",
@@ -2371,6 +2382,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Playlist",
@@ -2551,6 +2563,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Count",
@@ -2801,6 +2814,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Detail",
@@ -2993,6 +3007,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Checkout",
@@ -3189,6 +3204,7 @@
     "min": "column",
     "max": "dialog"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Scene",
@@ -3345,6 +3361,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Pricing",
@@ -3473,6 +3490,7 @@
     "min": "column",
     "max": "dialog"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Page",
@@ -3731,6 +3749,7 @@
     "min": "column",
     "max": "dialog"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Scene",
@@ -3916,6 +3935,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Editor",

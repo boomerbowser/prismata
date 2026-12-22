@@ -16,6 +16,7 @@
     "min": "column",
     "max": "dialog"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Scene",
@@ -138,6 +139,7 @@
     "min": "column",
     "max": "dialog"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Scene",
@@ -242,6 +244,7 @@
     "below": "grow",
     "max": "popover"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Trigger",
@@ -391,6 +394,7 @@
     "below": "grow",
     "max": "popover"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Scene",
@@ -460,6 +464,7 @@
     "below": "grow",
     "max": "popover"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Trigger",
@@ -582,6 +587,7 @@
     "below": "grow",
     "max": "popover"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Trigger",
@@ -683,6 +689,7 @@
     "below": "grow",
     "max": "tooltip"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Trigger",
@@ -763,6 +770,7 @@
    "sizing": {
     "kind": "fill"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Scene",
@@ -813,6 +821,7 @@
    "sizing": {
     "kind": "none"
    },
+   "grows": [],
    "parts": [],
    "states": {
     "mounted": {
@@ -847,6 +856,7 @@
     "min": "column",
     "max": "dialog"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -952,6 +962,7 @@
    "sizing": {
     "kind": "fixed"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Arrow",

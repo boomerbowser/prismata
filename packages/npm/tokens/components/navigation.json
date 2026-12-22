@@ -14,6 +14,7 @@
     "kind": "hug",
     "below": "grow"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Link",
@@ -73,6 +74,7 @@
     "kind": "hug",
     "below": "grow"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Fill",
@@ -143,6 +145,7 @@
     "kind": "fixed",
     "below": "reflow"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Rail",
@@ -294,6 +297,7 @@
     "kind": "fill",
     "below": "collapse"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Plane",
@@ -438,6 +442,7 @@
     "kind": "fill",
     "below": "collapse"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Crumb 1",
@@ -536,6 +541,7 @@
     "kind": "fill",
     "below": "scroll"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Plane",
@@ -700,6 +706,7 @@
     "kind": "fill",
     "below": "collapse"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Previous",
@@ -859,6 +866,7 @@
     "kind": "fill",
     "below": "collapse"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Step 1",
@@ -1043,6 +1051,7 @@
    "sizing": {
     "kind": "fixed"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Button",
@@ -1095,6 +1104,7 @@
     "min": "column",
     "max": "dialog"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Scene",
@@ -1273,6 +1283,7 @@
     "below": "stack",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Tree",
@@ -1502,6 +1513,7 @@
     "kind": "hug",
     "below": "grow"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Page",
@@ -1556,6 +1568,7 @@
     "kind": "fill",
     "below": "collapse"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Plane",
@@ -1739,6 +1752,7 @@
     "kind": "fill",
     "below": "collapse"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Item 1",
@@ -1898,6 +1912,7 @@
     "below": "stack",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -2016,6 +2031,7 @@
     "kind": "fill",
     "below": "collapse"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Item 1",
@@ -2140,6 +2156,7 @@
     "below": "grow",
     "max": "popover"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Menu",

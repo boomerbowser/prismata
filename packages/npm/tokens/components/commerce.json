@@ -14,6 +14,7 @@
     "kind": "hug",
     "below": "wrap"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Price",
@@ -64,6 +65,7 @@
     "kind": "hug",
     "below": "wrap"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Price range",
@@ -99,6 +101,7 @@
     "kind": "hug",
     "below": "wrap"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Shell",
@@ -157,6 +160,7 @@
    "sizing": {
     "kind": "fixed"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Shell",
@@ -259,6 +263,7 @@
     "kind": "fill",
     "below": "wrap"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -523,6 +528,7 @@
     "kind": "hug",
     "below": "wrap"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Price",
@@ -632,6 +638,7 @@
     "below": "stack",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -785,6 +792,7 @@
     "kind": "ratio",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -949,6 +957,7 @@
     "below": "stack",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -1058,6 +1067,7 @@
     "below": "stack",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -1195,6 +1205,7 @@
     "below": "stack",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Shell",
@@ -1348,6 +1359,7 @@
     "kind": "fill",
     "below": "collapse"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -1541,6 +1553,7 @@
     "below": "stack",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -1761,6 +1774,7 @@
     "below": "reflow",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Field 1",
@@ -1940,6 +1954,7 @@
     "below": "stack",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -2076,6 +2091,7 @@
     "below": "stack",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -2280,6 +2296,7 @@
     "kind": "hug",
     "below": "wrap"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Calendar",
@@ -2343,6 +2360,7 @@
    "sizing": {
     "kind": "fixed"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Wishlist",
@@ -2411,6 +2429,7 @@
     "below": "stack",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -2499,6 +2518,7 @@
     "below": "stack",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -2736,6 +2756,7 @@
     "below": "stack",
     "min": "card"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -3026,6 +3047,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Shell",
@@ -3182,6 +3204,7 @@
     "below": "scroll",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -3333,6 +3356,7 @@
     "below": "scroll",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",

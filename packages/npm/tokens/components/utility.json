@@ -13,6 +13,7 @@
    "sizing": {
     "kind": "none"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Control",
@@ -90,6 +91,7 @@
     "kind": "hug",
     "below": "grow"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Viewport",
@@ -150,6 +152,7 @@
    "sizing": {
     "kind": "none"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Held ground",
@@ -209,6 +212,7 @@
    "sizing": {
     "kind": "none"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Resting place",
@@ -270,6 +274,7 @@
    "sizing": {
     "kind": "none"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -324,6 +329,7 @@
    "sizing": {
     "kind": "none"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Light",
@@ -417,6 +423,7 @@
    "sizing": {
     "kind": "none"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Panel",
@@ -505,6 +512,7 @@
     "kind": "container",
     "below": "stack"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Region",
@@ -610,6 +618,7 @@
    "sizing": {
     "kind": "fill"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Document",
@@ -670,6 +679,7 @@
    "sizing": {
     "kind": "fixed"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -750,6 +760,7 @@
    "sizing": {
     "kind": "none"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Trigger",
@@ -817,6 +828,7 @@
    "sizing": {
     "kind": "none"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Resting place",
@@ -867,6 +879,7 @@
    "sizing": {
     "kind": "none"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Reserved space",
@@ -924,6 +937,7 @@
    "sizing": {
     "kind": "none"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Document",
@@ -975,6 +989,7 @@
     "below": "scroll",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Terminal",
@@ -1016,6 +1031,7 @@
    "sizing": {
     "kind": "none"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Card",
@@ -1064,6 +1080,7 @@
     "kind": "hug",
     "below": "grow"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Wrapped",
@@ -1138,6 +1155,7 @@
     "kind": "hug",
     "below": "grow"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Wrapped",
@@ -1203,6 +1221,7 @@
    "sizing": {
     "kind": "fixed"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -1343,6 +1362,7 @@
    "sizing": {
     "kind": "fill"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -1434,6 +1454,7 @@
    "sizing": {
     "kind": "none"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Viewport",
@@ -1497,6 +1518,7 @@
    "sizing": {
     "kind": "none"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Picture",
@@ -1550,6 +1572,7 @@
     "kind": "fill",
     "below": "collapse"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Plane",
@@ -1675,6 +1698,7 @@
    "sizing": {
     "kind": "none"
    },
+   "grows": [],
    "parts": [],
    "states": {
     "at-rest": {
@@ -1703,6 +1727,7 @@
    "sizing": {
     "kind": "none"
    },
+   "grows": [],
    "parts": [],
    "states": {
     "at-rest": {

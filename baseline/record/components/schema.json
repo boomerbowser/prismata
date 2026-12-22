@@ -46,6 +46,12 @@
     "sizing": {
      "$ref": "#/$defs/sizing"
     },
+    "grows": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/growth"
+     }
+    },
     "uses": {
      "type": "array",
      "items": {
@@ -349,6 +355,63 @@
     "exception": {
      "type": "string",
      "description": "A name in record/sizing.json exceptions."
+    }
+   },
+   "additionalProperties": false
+  },
+  "growth": {
+   "type": "object",
+   "description": "A sub-element a state brings or takes away, and how the component makes room for it (c67pj, Meridian 22 December 2026). Drawn in the baseline first; record/growth.json lists what is still to draw.",
+   "required": [
+    "state",
+    "axis"
+   ],
+   "properties": {
+    "state": {
+     "type": "string"
+    },
+    "subElement": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "What appears; null when the state changes the material only and nothing makes room."
+    },
+    "axis": {
+     "enum": [
+      "width",
+      "height",
+      "none"
+     ]
+    },
+    "side": {
+     "enum": [
+      "leading",
+      "trailing",
+      "above",
+      "below",
+      "replaces"
+     ]
+    },
+    "size": {
+     "type": "string",
+     "description": "A path into record/seed.json."
+    },
+    "gap": {
+     "type": "string",
+     "description": "A path into record/seed.json."
+    },
+    "enter": {
+     "type": "string",
+     "description": "The recipe that opens the room."
+    },
+    "exit": {
+     "type": "string",
+     "description": "The recipe that closes it."
+    },
+    "drawn": {
+     "type": "string",
+     "description": "Where the baseline draws it."
     }
    },
    "additionalProperties": false

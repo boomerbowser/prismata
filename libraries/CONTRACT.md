@@ -348,3 +348,24 @@ Every library gives its platform optional access to Prismata's two sound librari
 - **The system wins.** The silent switch, Do Not Disturb, the interface-sounds setting and the touch-feedback setting are obeyed without exception.
 - **Never the only sign.** Each cue accompanies a visible change and a change in the accessibility tree.
 
+## 11. Components grow and shrink with their sub-elements.
+
+A state that brings a sub-element, such as a loading ring, a success tick, a message or a row,
+makes room for it, and gives the room back when the sub-element leaves (Meridian, 22 December
+2026, c67pj). A component in `tokens/components` lists these in `grows`: the state, the
+sub-element, the axis it grows on, the side it opens, its size and gap as paths into the record,
+and the recipes that open and close the room. A library plays them as written. It never lays a
+sub-element over the label, never jumps to the new size, and never leaves the room open after the
+sub-element has gone. The button's loading ring is the drawn example: a 16pt ring and its 16pt gap
+open on the leading side, so the button widens and stays centred.
+
+What the baseline has not drawn yet is listed in `baseline/record/growth.json`. A library does not
+invent a growth for a state on that list. It reports the gap and waits for the drawing.
+
+## 12. A recipe is never played without its material.
+
+Prismata's movements bend their material as well as moving it: raised, dipped and held, frame by
+frame (c66uh). A recipe's `tracks` carry that bend, and a library plays them together with the
+keyframes, never the keyframes alone. A recipe that has no tracks yet is listed in
+`baseline/record/growth.json` until the baseline draws it.
+

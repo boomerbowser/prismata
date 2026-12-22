@@ -14,6 +14,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -161,6 +162,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -306,6 +308,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -453,6 +456,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -591,6 +595,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -700,6 +705,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -814,6 +820,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -928,6 +935,7 @@
     "kind": "fixed",
     "min": "pin"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -1196,6 +1204,7 @@
     "below": "wrap",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -1416,6 +1425,7 @@
     "below": "wrap",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -1582,6 +1592,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -1776,6 +1787,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -1969,6 +1981,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -2087,6 +2100,7 @@
     "below": "collapse",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -2288,6 +2302,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -2427,6 +2442,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -2622,6 +2638,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -2744,6 +2761,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -2958,6 +2976,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -3147,6 +3166,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -3436,6 +3456,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -3629,6 +3650,7 @@
     "below": "stack",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Source",
@@ -3837,6 +3859,7 @@
     "kind": "hug",
     "below": "grow"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Box",
@@ -3971,6 +3994,7 @@
     "kind": "hug",
     "below": "grow"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Box",
@@ -4090,6 +4114,7 @@
     "below": "wrap",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -4267,6 +4292,7 @@
     "below": "wrap",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -4443,6 +4469,7 @@
     "kind": "hug",
     "below": "grow"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Track",
@@ -4529,6 +4556,7 @@
     "below": "select",
     "min": "segment"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Plane",
@@ -4680,6 +4708,7 @@
     "kind": "hug",
     "below": "grow"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Shell",
@@ -4765,6 +4794,7 @@
    "sizing": {
     "kind": "fixed"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Symbol",
@@ -4833,6 +4863,7 @@
    "sizing": {
     "kind": "fixed"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Swatch",
@@ -4914,6 +4945,7 @@
     "kind": "fill",
     "below": "wrap"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Swatch 1",
@@ -5097,6 +5129,7 @@
     "min": "calendar",
     "exception": "calendar-day"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Surface",
@@ -5341,6 +5374,7 @@
     "min": "calendar",
     "exception": "calendar-day"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Surface",
@@ -5615,6 +5649,7 @@
     "kind": "fill",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Panel",
@@ -5789,6 +5824,7 @@
     "kind": "fill",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Panel",
@@ -5963,6 +5999,7 @@
     "kind": "fill",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Panel",
@@ -6136,6 +6173,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -6331,6 +6369,7 @@
     "below": "stack",
     "min": "slider"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -6418,6 +6457,7 @@
     "below": "stack",
     "min": "rangeSlider"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -6516,6 +6556,7 @@
     "below": "stack",
     "min": "slider"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -6584,6 +6625,7 @@
    "sizing": {
     "kind": "fixed"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Shell",
@@ -6662,6 +6704,7 @@
    "sizing": {
     "kind": "fixed"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Shell",
@@ -6749,6 +6792,7 @@
     "kind": "ratio",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Field",
@@ -6814,6 +6858,7 @@
     "kind": "ratio",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Field",
@@ -6879,6 +6924,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Choose",
@@ -6997,6 +7043,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Choose",
@@ -7125,6 +7172,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Shell",
@@ -7216,6 +7264,7 @@
     "kind": "fill",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Shell",
@@ -7308,6 +7357,7 @@
     "below": "stack",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Label",
@@ -7415,6 +7465,7 @@
     "below": "wrap",
     "min": "field"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Panel",
@@ -7526,6 +7577,7 @@
     "kind": "fill",
     "below": "wrap"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Alert",
