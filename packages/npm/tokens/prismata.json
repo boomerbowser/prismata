@@ -761,6 +761,119 @@
     "glassBrightness": {
       "light": 1.06,
       "dark": 0.96
+    },
+    "bend": {
+      "$description": "The edge bend of each glass material, fitted to Sketch Glass refraction (R-1). For a shape of width w, height h and corner radius r, take its short side min(w, h) and read strength, band, falloff and softness from `table`: below the first row use the first, above the last use the last, and between two rows interpolate every value linearly by short side. A point at inward distance d from the shape's edge (the rounded rectangle's signed distance, negated) moves toward the centre, along (0.5 - x/w, 0.5 - y/h) normalised, by strength * (1 - d / band)^falloff, and does not move where d is band or more. Corner rule: let reach = r + band + ceil(3 * softness) + 2. A point on a straight run keeps the plain d: within band of a long edge, farther than r + 3 * softness along it from both corners, on a shape whose other side is longer than 2 * reach. Everywhere else d is read from the shape's coverage (sampled at pixel centres) blurred by a separable Gaussian of sigma softness, as d = softness * inverse normal CDF(coverage), with coverage clamped to 0.00001 to 0.99999 and d to at least -1.5. A point with plain d over band + 3 * softness + 1 does not move. The web's bendAt() in assets/core/fidelity.js is the reference implementation. Lengths are in pt; falloff is an exponent. N-4 of proposals/2026-12-21-native-export-request.md.",
+      "resin": {
+        "distortion": 0.3,
+        "depth": 0.3,
+        "table": [
+          {
+            "shortSide": 24,
+            "strength": 27,
+            "band": 3.25,
+            "falloff": 2.5,
+            "softness": 2
+          },
+          {
+            "shortSide": 32,
+            "strength": 26,
+            "band": 3.75,
+            "falloff": 2.5,
+            "softness": 2.5
+          },
+          {
+            "shortSide": 44,
+            "strength": 23,
+            "band": 4.75,
+            "falloff": 2.25,
+            "softness": 3.5
+          },
+          {
+            "shortSide": 56,
+            "strength": 22.5,
+            "band": 6.25,
+            "falloff": 2.5,
+            "softness": 4
+          },
+          {
+            "shortSide": 72,
+            "strength": 21,
+            "band": 7.5,
+            "falloff": 2.25,
+            "softness": 5
+          },
+          {
+            "shortSide": 96,
+            "strength": 21,
+            "band": 8.25,
+            "falloff": 2.25,
+            "softness": 6
+          },
+          {
+            "shortSide": 300,
+            "strength": 21,
+            "band": 8.5,
+            "falloff": 2.25,
+            "softness": 7.5
+          }
+        ]
+      },
+      "frost": {
+        "distortion": 0.5,
+        "depth": 0.5,
+        "table": [
+          {
+            "shortSide": 24,
+            "strength": 34.75,
+            "band": 3.75,
+            "falloff": 1.75,
+            "softness": 3
+          },
+          {
+            "shortSide": 32,
+            "strength": 37.5,
+            "band": 6.5,
+            "falloff": 2.875,
+            "softness": 3.5
+          },
+          {
+            "shortSide": 44,
+            "strength": 35,
+            "band": 8.25,
+            "falloff": 2.625,
+            "softness": 4.5
+          },
+          {
+            "shortSide": 56,
+            "strength": 34,
+            "band": 9.5,
+            "falloff": 2.375,
+            "softness": 6
+          },
+          {
+            "shortSide": 72,
+            "strength": 32.75,
+            "band": 11.75,
+            "falloff": 2.25,
+            "softness": 7.5
+          },
+          {
+            "shortSide": 96,
+            "strength": 32.5,
+            "band": 12.75,
+            "falloff": 2.125,
+            "softness": 8.5
+          },
+          {
+            "shortSide": 300,
+            "strength": 32.5,
+            "band": 13.75,
+            "falloff": 2.2,
+            "softness": 9.5
+          }
+        ]
+      }
     }
   },
   "overlay": {

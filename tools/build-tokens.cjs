@@ -460,6 +460,15 @@ function buildFlat(tokens) {
     light: p.material.glassBrightness.light.$value,
     dark: p.material.glassBrightness.dark.$value,
   };
+  /* The glass bend, for a library that cannot read the web's register (N-4). The table is the
+     one the web draws with, BEND in assets/core/fidelity.js, so the two cannot drift. */
+  const { BEND } = require('../packages/npm/assets/core/fidelity.js');
+  const row = (r) => ({ shortSide: r.shortSide, strength: r.strength, band: r.band, falloff: r.falloff, softness: r.softness });
+  flat.material.bend = {
+    $description: 'The edge bend of each glass material, fitted to Sketch Glass refraction (R-1). For a shape of width w, height h and corner radius r, take its short side min(w, h) and read strength, band, falloff and softness from `table`: below the first row use the first, above the last use the last, and between two rows interpolate every value linearly by short side. A point at inward distance d from the shape\'s edge (the rounded rectangle\'s signed distance, negated) moves toward the centre, along (0.5 - x/w, 0.5 - y/h) normalised, by strength * (1 - d / band)^falloff, and does not move where d is band or more. Corner rule: let reach = r + band + ceil(3 * softness) + 2. A point on a straight run keeps the plain d: within band of a long edge, farther than r + 3 * softness along it from both corners, on a shape whose other side is longer than 2 * reach. Everywhere else d is read from the shape\'s coverage (sampled at pixel centres) blurred by a separable Gaussian of sigma softness, as d = softness * inverse normal CDF(coverage), with coverage clamped to 0.00001 to 0.99999 and d to at least -1.5. A point with plain d over band + 3 * softness + 1 does not move. The web\'s bendAt() in assets/core/fidelity.js is the reference implementation. Lengths are in pt; falloff is an exponent. N-4 of proposals/2026-12-21-native-export-request.md.',
+    resin: { distortion: flat.material.resinDistortion, depth: flat.material.resinDepth, table: BEND.resin.map(row) },
+    frost: { distortion: flat.material.frostDistortion, depth: flat.material.frostDepth, table: BEND.frost.map(row) },
+  };
   const projectGroup = (node) => Object.fromEntries(
     Object.entries(node)
       .filter(([key]) => !key.startsWith('$'))
