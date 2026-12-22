@@ -2978,3 +2978,159 @@ and the calendar at 320pt. Meridian's answers on the question cards:
 The contract is `record/sizing.json`, and each component's own sizing is in `record/components/`,
 both written by `tools/build-sizing.mjs`. The record that draws the boards (`seed.json`,
 `refinements.json`), the builder and the ten documents did not change, and nothing was rebuilt.
+
+## Native, television, sound and haptic additions (R-68 to R-75), 22 December 2026
+
+Drawn for Prismata Rust's plan entry U-8, on Meridian's words of 21 December: "The agent designs and
+draws them as part of the realignment step, or has the core session draw them." They are new documents
+in `Prismata Native/`, with their values in `record/native.json`. The ten documents, `build.js`,
+`seed.json` and `refinements.json` did not change (R-64).
+
+| # | Ruled |
+|---|---|
+| R-68 | The 29 native entries and 16 blocks, as drawn |
+| R-69 | `select` opens the system's picker up to 7 plain options, Prismata's own from 8 or for anything richer, with a search past 12 |
+| R-70 | Room distance is one factor of two on a 1080-line television; focus is the ring, a rise of 8 and the hover swell, with no enlargement |
+| R-71 | The 11 native motion recipes |
+| R-72 | The four motion tiers and the device profiles |
+| R-73 | The main sound library: soft, performed actions, its travel noise at 75% |
+| R-74 | Every volume configurable, a second gentle library, and optional access on every platform. The gentle library is approved |
+| R-75 | Haptics for every platform that supports them, comprehensively drawn, with range, depth and variety, landing with the sound and the animation |
+
+### 22 December 2026, first pass
+
+1. **Native** (29 entries, 16 blocks, 11 recipes: do they go into the baseline?):
+
+   > Approve as drawn (Recommended)
+
+2. **Select** (when does it open the operating system's own picker?):
+
+   > Up to 7 plain options (Recommended)
+
+   The option read: "8 to 12, or anything with icons, notes or groups, opens Prismata's own. Past 12 it
+   opens full height with a search."
+
+3. **Television** (every size doubles; the ring, a rise of 8 and the hover swell, no enlargement):
+
+   > Approve as drawn (Recommended)
+
+4. **Sound** (15 cues, one voice per material; how should they go forward?):
+
+   > Entirely redo the sounds to imitate the real sounds emitted by our materials in real life
+
+   What changed in response: the voices, the five-note scale and every note are gone. See the second
+   pass below. The haptic patterns were in the same question and were not mentioned; they stay unruled.
+
+### 22 December 2026, second pass on sound
+
+Read as: each cue is a real thing being done to a real piece of the material. Resin is a cast tile,
+Stone a pebble, Frost a glass pane under rime, Haze mist, Plastic a moulded shell and its lid. The
+sounds are computed from each material's stiffness, density and loss, the piece's size and the
+length of the touch. Frost has two readings, frozen or frosted glass; the rimed pane is both.
+
+Meridian on the second pass, 22 December 2026:
+
+> Your proposed sounds have the right idea, but need to be softer and MUST communicate in an auditory manner the intent of any given action to the user as if it was an action they were performing in real life (research Foley Sounds in movies to get a better understanding of how one sound can trick the brain into hearing another, and how sound can trick the brain into perceiving an experience)
+
+### 22 December 2026, third pass on sound (drawn, waiting for Meridian to hear it)
+
+What the research said, and what each finding changed:
+
+- Listeners identify the action in a sound quickly and accurately, and its material poorly
+  ([Lemaitre and Heller, 2012](https://kilthub.cmu.edu/articles/journal_contribution/Auditory_perception_of_material_is_fragile_while_action_is_strikingly_robust_/6613628)).
+  The second pass was mostly single clicks, which say only that something was hit. Every cue is now an
+  action with an order: touch, travel, contact, settle.
+- A bounce and a break are told apart by their pattern in time, largely whatever the object is made of
+  (Warren and Verbrugge, 1984). So on ends on a catch, off begins with one letting go, and a refusal
+  is a pull that stops short.
+- Foley artists [build a drawer in passes](https://aeliavision.com/foley-guide/) (hand, pull, runners,
+  stop, close) and choose a prop for its attack, weight, texture and decay, whatever it is: cornstarch
+  in a leather pouch [is snow](https://en.wikipedia.org/wiki/Foley_(filmmaking)). The props are now a
+  felted key, a worn dial, a box, a drawer and a table under them all.
+- Sound that lands with an action [welds to it](https://filmsound.org/chion/sync.htm) (Chion's
+  synchresis), and it changes what a hand feels; late sound weakens that
+  ([Guest and others, 2002](https://link.springer.com/article/10.1007/s00221-002-1164-z)). So a press and
+  its release are separate cues played at those moments, and a drag sounds for as long as the finger moves.
+
+Softer, in numbers: every cue takes at least 3ms to swell, under 2% of
+any cue's energy is above 4 kHz, the peak is 7 dB lower, and the loudness target is 6 lower.
+
+Meridian on the third pass, 22 December 2026:
+
+> Make the wind-like sounds for dragging and transition states about 25% quieter without affecting any of the other sounds (exclude the "Pick it up and put it down" and "A sheet" examples from this entirely) and then it's perfect.
+
+What changed: the travel noise in `select`, `toggle-on`, `toggle-off`, `detent`, `limit`, `focus`,
+`arrive`, `success` and `danger`, and the sound a slider or a swiped row makes under a moving finger,
+are at 75% of their level (2.5 dB lower). Their contacts are untouched. `lift`, `drop`, `present`,
+`dismiss`, the carried item's and the sheet's own dragging sounds, and the seat a sheet makes when it is
+let go, are the same to the sample. So are `tap` and `release`, which are a finger's touch, not travel.
+
+Meridian on the motion, the same day:
+
+> Side note, we fully approve of your proposed animations, so you can consider the entire Motion section ruled and approved
+
+This confirms the first pass's answer for the 11 recipes, now seen moving on the page's Motion section.
+
+### 22 December 2026, haptics, devices and core
+
+Three question cards. Meridian's answers:
+
+1. **Haptics** (the system's own pattern first, Prismata's pulse where there is none; approve?):
+
+   > Haptics for all the platforms that support them, comprehensively drawn
+
+2. **Motion by device** (the tiers and device profiles board):
+
+   > Approve as drawn (Recommended)
+
+3. **Core** (put the approved additions into the baseline's record and open a pull request to core?):
+
+   > Yes, open it (Recommended)
+
+### 22 December 2026, the sound libraries
+
+Meridian, after the travel noise was turned down:
+
+> The proposed sound library is perfect, make it's overall volume and the volume of all of it's elements configurable, make a second sound library of much softer, gentler sounds that are quieter and more pleasant to the ear for people with misophonia or people who are uneased by the realism of our main sound library, then and only then you can consider the sound requirements to be complete. Also make sure all platforms have optional access to Prismata's sound libraries
+
+### 22 December 2026, the gentle library, and picking up
+
+Meridian, on #95:
+
+> For drag-and-drop on the Main sound library, we would prefer the "picking up" sound to sound less like the releasing of suction and more like the lifting of an object (try to be easy with the wind-like sounds though). Gentle library is approved, make a preview page for haptics and then once approved, merge #95
+
+What changed: `lift` was a run of small slips, which is what suction sounds like. It is now fingers
+closing on the thing, its weight coming off the table, and the last corner leaving, with a travel so
+faint it only fills the gap. Its haptic is the same action. No other cue changed.
+
+### 22 December 2026, the haptics felt on a phone
+
+Meridian, after trying the first patterns on a Pixel 6 Pro in Chrome:
+
+> The haptics need more range, depth and variety to them, try to apply the same philosophy to haptics that you applied to the main sound library, but make the haptics much more pronounced and distinct where they need to be, and also much more gentle (yet also distinct) where they need to be.
+
+What they felt was Chrome's version, which can only switch a motor on and off, and patterns that were too
+much alike. Every pattern is redrawn in the sound library's passes: contact, weight, travel and texture. The
+strongest is about ten times the gentlest, and `data.mjs` fails if two cues feel alike. A swiped row and a sheet
+gain a faint slip under the moving finger. Prismata's own pattern now plays before the system's named one,
+because the named ones are what made different moments feel the same; it is sent as touch feedback, so the
+person's setting still rules it.
+
+### 22 December 2026, touch, sound and motion as one
+
+Meridian, on the redrawn haptics at full strength:
+
+> We love this version of the haptics, please refine them some more so they feel fully integrated with the sounds and animations (same thing goes if the sounds and animations need any refinements to feel integrated, theres an agent working on core that you can message) and then they're approved
+
+What was apart: an animation arrives later than its sound said it had. The switch's thumb gets there at about
+200ms and its catch played at 110; a sheet comes to rest at about 700 and its rest played at 330. No approved
+sound, pattern or animation is changed. Seven cues gain `lands`: when the animation runs, the contact waits for
+it, and what leads up to it stretches and quietens so there is no more travel than before. Where motion is
+reduced nothing moves, so the cue plays as written. The gentle library has no contacts, so it does not wait.
+
+Meridian, on the preview page's segmented control, which had been given a flat pill sliding behind its buttons:
+
+> Please undo whatever you've done in the "Choose" example as it is greatly disturbing Prismata's neumorphic effects
+
+It is back as it was: the choices raised, the chosen one dipped. That was the preview page only; core's
+`selection-travel` did not change.

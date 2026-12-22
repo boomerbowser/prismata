@@ -6,6 +6,22 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+### Added
+
+- **Two optional sound libraries, for every platform.** `main` says what a hand just did; `gentle` is
+  smooth tones, for anyone the main one sets on edge, misophonia included. Sixteen cues each. The
+  recipes are `@prismata/core/sounds`, the renderer and player `@prismata/core/core/sound`, the
+  recordings `@prismata/core/sounds/<library>/<cue>-<take>.wav`, and the Swift package has a
+  `PrismataSounds` product. The specification bundle carries them too. Nothing loads them unless asked.
+- **Every volume can be set**: overall, by material, by element, under a moving finger and by cue.
+- **Haptic patterns** (`@prismata/core/haptics`), with what nine kinds of device are asked to play.
+- **Sound, touch and motion land together.** Seven cues say when their animation arrives (`lands`), and
+  `landed()` moves the contact there; `arrivals` has the time for every motion recipe.
+- **The baseline's native additions** (R-68 to R-75), as new documents in `baseline/Prismata Native/`:
+  29 entries, 16 blocks, 11 motion recipes, device profiles, room distance and television focus. Core
+  does not publish their tokens or catalogue entries yet.
+- CONTRACT section 11: a library offers sound and haptics, and never imposes them.
+
 ## [5.3.0] - 2026-12-22
 
 Prismata 5.3 exports the icon set on every platform: as files and a sprite for the web, and as

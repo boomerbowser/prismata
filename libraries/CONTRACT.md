@@ -338,3 +338,13 @@ as a segmented control becoming a select, a More menu, or a table holding its fi
 library builds that mechanism; the contract decides when it happens. The smallest screen is 320pt,
 nothing scrolls sideways, and nothing is clipped: a component grows taller instead.
 
+## 11. Offer sound and haptics, and never impose them.
+
+Every library gives its platform optional access to Prismata's two sound libraries, `main` and `gentle`, and to its haptic patterns. The chapter is `packages/npm/docs/sound-and-haptics.md`; the data is `@prismata/core/sounds` and `@prismata/core/haptics`.
+
+- **Optional means absent.** A product that does not ask for sound ships no audio code and no recording, and opens no audio device.
+- **Both libraries, always.** A library that offers sound offers the gentle one too, and lets the person choose it over the product.
+- **Every volume.** Overall, by material, by element, under a moving finger and by cue. A library that plays the recordings cannot offer the element volumes and says so in its guide.
+- **The system wins.** The silent switch, Do Not Disturb, the interface-sounds setting and the touch-feedback setting are obeyed without exception.
+- **Never the only sign.** Each cue accompanies a visible change and a change in the accessibility tree.
+

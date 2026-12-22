@@ -12,9 +12,12 @@ let package = Package(
         // The icon set as SwiftUI shapes (tools/build-icon-exports.cjs). A product of its own, so an app
         // that draws its own icons does not compile 1,065 of them.
         .library(name: "PrismataIcons", targets: ["PrismataIcons"]),
+        // The two sound libraries as recordings (tools/build-sounds.mjs). Optional, so a product of its own.
+        .library(name: "PrismataSounds", targets: ["PrismataSounds"]),
     ],
     targets: [
         .target(name: "PrismataCore", path: "Sources/PrismataCore"),
         .target(name: "PrismataIcons", path: "Sources/PrismataIcons"),
+        .target(name: "PrismataSounds", path: "Sources/PrismataSounds", resources: [.copy("Resources")]),
     ]
 )

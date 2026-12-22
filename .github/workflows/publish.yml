@@ -208,6 +208,10 @@ jobs:
           cp packages/npm/tokens/icon-geometry.json "$out/tokens/"
           mkdir -p "$out/licenses" && cp packages/npm/licenses/lucide-LICENSE.txt "$out/licenses/"
           cp libraries/parity.json packages/npm/tokens/libraries.json "$out/libraries/"
+          # The optional sound libraries and the haptic patterns, for a platform without npm.
+          mkdir -p "$out/sounds" && cp -R packages/npm/assets/sounds/. "$out/sounds/"
+          cp packages/npm/tokens/sounds.json packages/npm/tokens/haptics.json "$out/tokens/"
+          cp packages/npm/assets/core/sound.js "$out/sounds/"
           cp libraries/CONTRACT.md "$out/"
           zip -rq "$out.zip" "$out"
           echo "BUNDLE=$out.zip" >> "$GITHUB_ENV"
