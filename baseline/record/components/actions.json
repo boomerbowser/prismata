@@ -8,6 +8,10 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow"
+   },
    "parts": [
     {
      "name": "Button",
@@ -24,6 +28,9 @@
    "role": "action",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fixed"
    },
    "parts": [
     {
@@ -54,6 +61,9 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "fixed"
+   },
    "parts": [
     {
      "name": "Button",
@@ -76,6 +86,9 @@
    "role": "action",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fixed"
    },
    "parts": [
     {
@@ -110,6 +123,10 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow"
+   },
    "parts": [
     {
      "name": "Button",
@@ -143,6 +160,10 @@
    "role": "container",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "hug",
+    "below": "stack"
    },
    "parts": [
     {
@@ -237,6 +258,10 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow"
+   },
    "uses": [
     "menu"
    ],
@@ -313,6 +338,10 @@
    "role": "container",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "collapse"
    },
    "parts": [
     {
@@ -410,6 +439,9 @@
    "role": "action",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fixed"
    },
    "parts": [
     {

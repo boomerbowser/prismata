@@ -33,7 +33,11 @@
         "antd:Typography.Link",
         "fluent:Link"
       ],
-      "summary": "Inline text link with an offset underline."
+      "summary": "Inline text link with an offset underline.",
+      "sizing": {
+        "kind": "hug",
+        "below": "grow"
+      }
     },
     {
       "id": "nav-link",
@@ -68,7 +72,11 @@
         "mui:ListItemButton",
         "antd:Menu.Item"
       ],
-      "summary": "Pill-shaped destination with optional icon, label and current-location dot."
+      "summary": "Pill-shaped destination with optional icon, label and current-location dot.",
+      "sizing": {
+        "kind": "hug",
+        "below": "grow"
+      }
     },
     {
       "id": "nav-rail",
@@ -105,7 +113,11 @@
         "material3:Navigation rail",
         "fluent:Nav"
       ],
-      "summary": "A vertical Frost panel of nav links, collapsible to icons."
+      "summary": "A vertical Frost panel of nav links, collapsible to icons.",
+      "sizing": {
+        "kind": "fixed",
+        "below": "reflow"
+      }
     },
     {
       "id": "dock",
@@ -142,7 +154,11 @@
         "mantine:SegmentedControl"
       ],
       "note": "One plane, not three separate glass objects. This is an approved-baseline requirement.",
-      "summary": "One floating Resin plane holding labelled destinations on a shared Stone label group."
+      "summary": "One floating Resin plane holding labelled destinations on a shared Stone label group.",
+      "sizing": {
+        "kind": "fill",
+        "below": "collapse"
+      }
     },
     {
       "id": "breadcrumbs",
@@ -175,7 +191,11 @@
         "antd:Breadcrumb",
         "fluent:Breadcrumb"
       ],
-      "summary": "Ordered trail of anchors with a separator, collapsing in the middle when space is short."
+      "summary": "Ordered trail of anchors with a separator, collapsing in the middle when space is short.",
+      "sizing": {
+        "kind": "fill",
+        "below": "collapse"
+      }
     },
     {
       "id": "tabs",
@@ -216,7 +236,11 @@
         "material3:Tabs",
         "fluent:TabList"
       ],
-      "summary": "A Resin tab strip with a selected tab and an associated panel."
+      "summary": "A Resin tab strip with a selected tab and an associated panel.",
+      "sizing": {
+        "kind": "fill",
+        "below": "scroll"
+      }
     },
     {
       "id": "pagination",
@@ -252,7 +276,11 @@
         "mui:Pagination",
         "antd:Pagination"
       ],
-      "summary": "Page controls with previous and next, numbered pills and an ellipsis for elided ranges."
+      "summary": "Page controls with previous and next, numbered pills and an ellipsis for elided ranges.",
+      "sizing": {
+        "kind": "fill",
+        "below": "collapse"
+      }
     },
     {
       "id": "stepper",
@@ -291,7 +319,11 @@
         "antd:Steps"
       ],
       "note": "A completed step may use a check mark: that is information display about validation, not a selection cue.",
-      "summary": "Ordered steps with a connector, each showing its own completion state."
+      "summary": "Ordered steps with a connector, each showing its own completion state.",
+      "sizing": {
+        "kind": "fill",
+        "below": "collapse"
+      }
     },
     {
       "id": "burger",
@@ -324,7 +356,10 @@
         "mui:IconButton",
         "antd:Button"
       ],
-      "summary": "An icon-only control that discloses navigation on narrow viewports."
+      "summary": "An icon-only control that discloses navigation on narrow viewports.",
+      "sizing": {
+        "kind": "fixed"
+      }
     },
     {
       "id": "command-palette",
@@ -363,7 +398,13 @@
         "mui:—",
         "antd:—"
       ],
-      "summary": "An overlay from the product's option holding a Resin frame, a Haze reading surface, a dipped search well, raised Haze highlighted rows, and keyboard hints."
+      "summary": "An overlay from the product's option holding a Resin frame, a Haze reading surface, a dipped search well, raised Haze highlighted rows, and keyboard hints.",
+      "sizing": {
+        "kind": "fill",
+        "below": "grow",
+        "min": "column",
+        "max": "dialog"
+      }
     },
     {
       "id": "tree-view",
@@ -403,7 +444,12 @@
         "fluent:Tree"
       ],
       "partOf": "nav-rail",
-      "summary": "Nested disclosure rows with indentation guides and expand controls."
+      "summary": "Nested disclosure rows with indentation guides and expand controls.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "column"
+      }
     },
     {
       "id": "affix",
@@ -432,7 +478,11 @@
         "mantine:Affix",
         "mui:—"
       ],
-      "summary": "An element that pins to the viewport past a scroll threshold."
+      "summary": "An element that pins to the viewport past a scroll threshold.",
+      "sizing": {
+        "kind": "hug",
+        "below": "grow"
+      }
     },
     {
       "id": "bottom-navigation",
@@ -468,7 +518,11 @@
         "material3:Navigation bar",
         "fluent:TabList"
       ],
-      "summary": "A Resin destination group pinned to the bottom of a narrow view."
+      "summary": "A Resin destination group pinned to the bottom of a narrow view.",
+      "sizing": {
+        "kind": "fill",
+        "below": "collapse"
+      }
     },
     {
       "id": "navigation-menu",
@@ -505,7 +559,11 @@
         "material3:Navigation drawer",
         "fluent:Nav"
       ],
-      "summary": "A horizontal menu whose items open rich panels beneath them."
+      "summary": "A horizontal menu whose items open rich panels beneath them.",
+      "sizing": {
+        "kind": "fill",
+        "below": "collapse"
+      }
     },
     {
       "id": "table-of-contents",
@@ -538,7 +596,12 @@
         "mantine:TableOfContents"
       ],
       "partOf": "nav-rail",
-      "summary": "A list of the headings in a document, marking the one in view."
+      "summary": "A list of the headings in a document, marking the one in view.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "column"
+      }
     },
     {
       "id": "menubar",
@@ -573,7 +636,11 @@
         "antd:Menu"
       ],
       "note": "Each menu the bar opens is the product's child, a menu entry of its own. The bar owns the triggers and their roving focus; menu-in and menu-out are played by the menu the product renders, not by the bar.",
-      "summary": "A horizontal bar of menu triggers, each opening its own menu."
+      "summary": "A horizontal bar of menu triggers, each opening its own menu.",
+      "sizing": {
+        "kind": "fill",
+        "below": "collapse"
+      }
     },
     {
       "id": "submenu",
@@ -607,7 +674,12 @@
         "react-aria:SubmenuTrigger",
         "primereact:tieredmenu"
       ],
-      "summary": "A menu opened from an item inside another menu."
+      "summary": "A menu opened from an item inside another menu.",
+      "sizing": {
+        "kind": "hug",
+        "below": "grow",
+        "max": "popover"
+      }
     }
   ]
 }

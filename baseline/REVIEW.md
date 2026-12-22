@@ -2953,3 +2953,28 @@ website's is prismata-preview #18. The page was deleted on 20 December 2026, onc
 IC-1's status in `refinements.json` stays "ruled": that
 status is copied into `seed.json`, which the build stamps hash, so editing it would mark all ten
 documents stale with no value changed.
+
+## 2026-12-22 — The sizing contract
+
+Meridian, after a preview's volume sliders shrank to their thumbs:
+
+> There were issues with the resizeability of core's slider (in this case volume slider) component in a preview given to us by a separate agent that makes us question the true responsiveness and resizeability of elements & components in core. If this is a component library-only issue let us know but is responsiveness and resizeability intimately involved in Prismata, or do component libraries have to account for much of it on the fly? Because the latter simply will not do.
+
+The preview's grid was its own (a 120pt label, the track, a 48pt reading; it loads nothing from
+core). But core's model gave each component only a layout direction, so every library had to work
+out its own sizing. Asked how to proceed, Meridian chose "Design it Sketch-first (Recommended)".
+The proposal (`proposals/sizing`) draws the contract by the builder read unchanged: each component
+given room, at its minimum and below it, the volume mixer at three widths, the contract's numbers,
+and the calendar at 320pt. Meridian's answers on the question cards:
+
+- The calendar at 320pt: "B: days shrink inside the edge". A calendar's day may be narrower than
+  the 44pt target, down to a seventh of the column. Claude had recommended A, the days running to
+  the screen's edge.
+- The contract: "Approve as drawn (Recommended)". Six kinds, nine rules below a minimum, every
+  component given a kind, and the six new numbers: progress 96, card 240/216, reading 680,
+  popover 320, toast 420, bubble 0.8 of the thread.
+- The build plan: "Go ahead (Recommended)".
+
+The contract is `record/sizing.json`, and each component's own sizing is in `record/components/`,
+both written by `tools/build-sizing.mjs`. The record that draws the boards (`seed.json`,
+`refinements.json`), the builder and the ten documents did not change, and nothing was rebuilt.

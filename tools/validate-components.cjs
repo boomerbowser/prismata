@@ -138,6 +138,22 @@ if (!process.env.PRISMATA_MODEL_DIR && files.length) {
       if (m) for (const s of require('./model-anatomy.cjs').surfaces(m)) if (!require('./build-components.cjs').names(c, s)) fail(`catalogue ${c.id}: its surfaces do not name ${s}, which the model draws (run node tools/build-components.cjs)`); } }
 }
 
+// the sizing contract (Meridian, 22 December 2026): every component has a kind, names only minimums and
+// maximums that exist, and no minimum is wider than the column the smallest screen leaves
+{
+  const SZ = json(path.join(ROOT, 'baseline/record/sizing.json'));
+  const col = SZ.min.column.value, fits = (v, d) => (typeof v === 'object' ? v[d] : v) <= col[d];
+  for (const cat of categories) for (const c of cat.components) {
+    const z = c.sizing, w = `${cat.category} ${c.id}`;
+    if (!z || !SZ.kinds[z.kind]) { fail(`${w}: no sizing kind (record/sizing.json)`); continue; }
+    if (z.below && !SZ.below[z.below]) fail(`${w}: sizing below "${z.below}" is not a rule in record/sizing.json`);
+    if (z.min && !SZ.min[z.min]) fail(`${w}: sizing min "${z.min}" is not in record/sizing.json`);
+    if (z.max && !SZ.max[z.max]) fail(`${w}: sizing max "${z.max}" is not in record/sizing.json`);
+    if (z.exception && !SZ.exceptions[z.exception]) fail(`${w}: sizing exception "${z.exception}" is not in record/sizing.json`);
+    if (z.min && SZ.min[z.min]) for (const d of ['comfortable', 'compact']) if (!fits(SZ.min[z.min].value, d)) fail(`${w}: its minimum ${z.min} is wider than the ${SZ.screen.smallest}pt screen's ${d} column`);
+  }
+}
+
 if (fails.length) { console.error(fails.map((s) => '  ' + s).join('\n')); console.error(`component model: ${fails.length} problems`); process.exitCode = 1; }
 else console.log(`component model: ${seen.size} components in ${categories.length} categories valid; still to model: ${pending.join(', ') || 'none'}`);
 module.exports = { fails };

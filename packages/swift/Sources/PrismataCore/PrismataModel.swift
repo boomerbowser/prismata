@@ -132,6 +132,19 @@ public enum PrismataStateFamily: String, CaseIterable, Sendable { case rest, con
 /// What a component or part is to assistive technology. Each register maps it to its system.
 public enum PrismataRole: String, CaseIterable, Sendable { case action, chart, choice, container, display, media, navigation, overlay, range, status, textEntry = "text-entry", toggle }
 public enum PrismataDirection: String, Sendable { case layer, row, column, stack }
+/// How a component takes width: the sizing contract's kinds (`Prismata.sizing`, Meridian 22 December 2026).
+public enum PrismataSizingKind: String, Sendable { case hug, fill, fixed, ratio, container, none }
+/// What a component does with less than its minimum.
+public enum PrismataBelowMinimum: String, Sendable { case stack, wrap, collapse, scroll, reflow, select, simplify, truncate, grow }
+/// A component's sizing: its kind, its rule below its minimum, and the names of its minimum and maximum in
+/// `Prismata.sizing.min` and `Prismata.sizing.max`. A library follows it and adds no sizing rule of its own.
+public struct PrismataSizing: Hashable, Sendable {
+    public let kind: PrismataSizingKind, below: PrismataBelowMinimum?
+    public let min, max, exception: String?
+    init(kind: PrismataSizingKind, below: PrismataBelowMinimum? = nil, min: String? = nil, max: String? = nil, exception: String? = nil) {
+        self.kind = kind; self.below = below; self.min = min; self.max = max; self.exception = exception
+    }
+}
 public struct PrismataPart: Hashable, Sendable {
     /// The part's name with those of the parts it lies in, joined by "/".
     public let path: String, kind, pattern, variant, component, type, surface, level, form: String?
@@ -156,6 +169,7 @@ public protocol PrismataComponent {
     static var category: String { get }
     static var role: PrismataRole { get }
     static var direction: PrismataDirection { get }
+    static var sizing: PrismataSizing { get }
     static var parts: [PrismataPart] { get }
     static var states: [PrismataState] { get }
     static var motion: [PrismataRecipe] { get }

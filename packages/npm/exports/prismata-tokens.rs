@@ -2247,3 +2247,51 @@ pub mod button_light {
         }
     }
 }
+pub mod sizing {
+    #[allow(unused_imports)]
+    use super::*;
+    pub const SMALLEST_SCREEN: Length = Length { pt: 320.0 };
+    pub mod min {
+        #[allow(unused_imports)]
+        use super::*;
+        pub mod column {
+            #[allow(unused_imports)]
+            use super::*;
+            pub const COMFORTABLE: Length = Length { pt: 272.0 };
+            pub const COMPACT: Length = Length { pt: 296.0 };
+        }
+        pub mod field {
+            #[allow(unused_imports)]
+            use super::*;
+            pub const COMFORTABLE: Length = Length { pt: 200.0 };
+            pub const COMPACT: Length = Length { pt: 152.0 };
+        }
+        pub const SLIDER: Length = Length { pt: 130.0 };
+        pub const RANGE_SLIDER: Length = Length { pt: 156.0 };
+        pub const PROGRESS: Length = Length { pt: 96.0 };
+        pub const SEGMENT: Length = Length { pt: 68.0 };
+        pub mod card {
+            #[allow(unused_imports)]
+            use super::*;
+            pub const COMFORTABLE: Length = Length { pt: 240.0 };
+            pub const COMPACT: Length = Length { pt: 216.0 };
+        }
+        pub mod calendar {
+            #[allow(unused_imports)]
+            use super::*;
+            pub const COMFORTABLE: Length = Length { pt: 272.0 };
+            pub const COMPACT: Length = Length { pt: 296.0 };
+        }
+        pub const PIN: Length = Length { pt: 268.0 };
+    }
+    pub mod max {
+        #[allow(unused_imports)]
+        use super::*;
+        pub const READING: Length = Length { pt: 680.0 };
+        pub const DIALOG: Length = Length { pt: 480.0 };
+        pub const POPOVER: Length = Length { pt: 320.0 };
+        pub const TOOLTIP: Length = Length { pt: 352.0 };
+        pub const TOAST: Length = Length { pt: 420.0 };
+        pub const BUBBLE: f64 = 0.8;
+    }
+}

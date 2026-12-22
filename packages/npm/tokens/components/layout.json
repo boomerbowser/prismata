@@ -10,6 +10,10 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "container",
+    "below": "reflow"
+   },
    "parts": [
     {
      "name": "Viewport",
@@ -259,6 +263,9 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "container"
+   },
    "parts": [
     {
      "name": "Viewport",
@@ -306,6 +313,10 @@
    "role": "container",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "container",
+    "below": "reflow"
    },
    "parts": [
     {
@@ -384,6 +395,10 @@
    "role": "container",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "container",
+    "below": "reflow"
    },
    "parts": [
     {
@@ -476,6 +491,9 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "container"
+   },
    "parts": [
     {
      "name": "Item 1",
@@ -541,6 +559,10 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "container",
+    "below": "wrap"
+   },
    "parts": [
     {
      "name": "Control 1",
@@ -596,6 +618,9 @@
    "role": "display",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill"
    },
    "parts": [
     {
@@ -685,6 +710,10 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "ratio",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Ratio box",
@@ -723,6 +752,10 @@
    "role": "container",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "scroll"
    },
    "parts": [
     {
@@ -786,6 +819,9 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "container"
+   },
    "parts": [
     {
      "name": "Bound",
@@ -824,6 +860,9 @@
    "role": "container",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "none"
    },
    "parts": [
     {
@@ -885,6 +924,10 @@
    "role": "navigation",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "collapse"
    },
    "parts": [
     {
@@ -958,6 +1001,10 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "container",
+    "below": "reflow"
+   },
    "parts": [
     {
      "name": "Tile",
@@ -993,6 +1040,10 @@
    "role": "container",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "collapse"
    },
    "parts": [
     {

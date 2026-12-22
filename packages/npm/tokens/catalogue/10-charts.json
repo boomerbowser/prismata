@@ -32,7 +32,12 @@
         "mui-x-charts:ChartContainer"
       ],
       "partOf": "analytics-panel",
-      "summary": "The shared frame every chart draws into: plot area, axes, grid, legend and tooltip slots."
+      "summary": "The shared frame every chart draws into: plot area, axes, grid, legend and tooltip slots.",
+      "sizing": {
+        "kind": "ratio",
+        "below": "simplify",
+        "min": "card"
+      }
     },
     {
       "id": "bar-chart",
@@ -67,7 +72,12 @@
         "primereact:chart",
         "hig:Charts"
       ],
-      "summary": "Categorical values as bars, grouped or stacked."
+      "summary": "Categorical values as bars, grouped or stacked.",
+      "sizing": {
+        "kind": "ratio",
+        "below": "simplify",
+        "min": "card"
+      }
     },
     {
       "id": "line-chart",
@@ -101,7 +111,12 @@
         "mui-x-charts:LineChart",
         "hig:Charts"
       ],
-      "summary": "Continuous values as lines, with optional points."
+      "summary": "Continuous values as lines, with optional points.",
+      "sizing": {
+        "kind": "ratio",
+        "below": "simplify",
+        "min": "card"
+      }
     },
     {
       "id": "area-chart",
@@ -131,7 +146,12 @@
       "parity": [
         "mantine:AreaChart"
       ],
-      "summary": "A line chart with the region beneath it filled."
+      "summary": "A line chart with the region beneath it filled.",
+      "sizing": {
+        "kind": "ratio",
+        "below": "simplify",
+        "min": "card"
+      }
     },
     {
       "id": "pie-chart",
@@ -164,7 +184,12 @@
       "parity": [
         "mui-x-charts:PieChart"
       ],
-      "summary": "Parts of a whole as segments."
+      "summary": "Parts of a whole as segments.",
+      "sizing": {
+        "kind": "ratio",
+        "below": "simplify",
+        "min": "card"
+      }
     },
     {
       "id": "donut-chart",
@@ -194,7 +219,12 @@
       "parity": [
         "mantine:DonutChart"
       ],
-      "summary": "A pie with a hole, often carrying a summary value."
+      "summary": "A pie with a hole, often carrying a summary value.",
+      "sizing": {
+        "kind": "ratio",
+        "below": "simplify",
+        "min": "card"
+      }
     },
     {
       "id": "scatter-chart",
@@ -224,7 +254,12 @@
       "parity": [
         "mui-x-charts:ScatterChart"
       ],
-      "summary": "Points in two dimensions."
+      "summary": "Points in two dimensions.",
+      "sizing": {
+        "kind": "ratio",
+        "below": "simplify",
+        "min": "card"
+      }
     },
     {
       "id": "radar-chart",
@@ -255,7 +290,12 @@
         "mui-x-charts:RadarChart",
         "primereact:chart"
       ],
-      "summary": "Several measures on radial axes."
+      "summary": "Several measures on radial axes.",
+      "sizing": {
+        "kind": "ratio",
+        "below": "simplify",
+        "min": "card"
+      }
     },
     {
       "id": "spark-line",
@@ -283,7 +323,12 @@
         "mui-x-charts:SparkLineChart",
         "mantine:Sparkline"
       ],
-      "summary": "A small trend line with no axes, sized to sit inside text or a cell."
+      "summary": "A small trend line with no axes, sized to sit inside text or a cell.",
+      "sizing": {
+        "kind": "fill",
+        "below": "simplify",
+        "min": "progress"
+      }
     },
     {
       "id": "gauge",
@@ -311,7 +356,10 @@
         "mui-x-charts:Gauge",
         "hig:Gauges"
       ],
-      "summary": "A single value against a range, drawn as an arc."
+      "summary": "A single value against a range, drawn as an arc.",
+      "sizing": {
+        "kind": "fixed"
+      }
     },
     {
       "id": "heatmap",
@@ -341,7 +389,12 @@
       "parity": [
         "mui-x-charts:Heatmap"
       ],
-      "summary": "A matrix of values shown as cell intensity."
+      "summary": "A matrix of values shown as cell intensity.",
+      "sizing": {
+        "kind": "ratio",
+        "below": "simplify",
+        "min": "card"
+      }
     },
     {
       "id": "funnel-chart",
@@ -371,7 +424,12 @@
       "parity": [
         "mui-x-charts:FunnelChart"
       ],
-      "summary": "Sequential stages narrowing toward an outcome."
+      "summary": "Sequential stages narrowing toward an outcome.",
+      "sizing": {
+        "kind": "ratio",
+        "below": "simplify",
+        "min": "card"
+      }
     },
     {
       "id": "chart-legend",
@@ -404,7 +462,11 @@
         "mui-x-charts:ChartsLegend"
       ],
       "partOf": "chart-surface",
-      "summary": "Names the series in a chart and toggles them."
+      "summary": "Names the series in a chart and toggles them.",
+      "sizing": {
+        "kind": "fill",
+        "below": "wrap"
+      }
     },
     {
       "id": "chart-tooltip",
@@ -437,7 +499,12 @@
       "parity": [
         "mui-x-charts:ChartsTooltip"
       ],
-      "summary": "Values at a position, following the pointer or the focused item."
+      "summary": "Values at a position, following the pointer or the focused item.",
+      "sizing": {
+        "kind": "hug",
+        "below": "grow",
+        "max": "tooltip"
+      }
     },
     {
       "id": "calendar-heatmap",
@@ -467,7 +534,12 @@
       "parity": [
         "mui-x-charts:Heatmap"
       ],
-      "summary": "Daily values across weeks and months."
+      "summary": "Daily values across weeks and months.",
+      "sizing": {
+        "kind": "ratio",
+        "below": "simplify",
+        "min": "card"
+      }
     },
     {
       "id": "treemap",
@@ -497,7 +569,12 @@
       "parity": [
         "recharts:Treemap"
       ],
-      "summary": "Nested proportions as nested rectangles."
+      "summary": "Nested proportions as nested rectangles.",
+      "sizing": {
+        "kind": "ratio",
+        "below": "simplify",
+        "min": "card"
+      }
     },
     {
       "id": "sankey",
@@ -527,7 +604,12 @@
       "parity": [
         "recharts:Sankey"
       ],
-      "summary": "Flow between stages, with width as volume."
+      "summary": "Flow between stages, with width as volume.",
+      "sizing": {
+        "kind": "ratio",
+        "below": "simplify",
+        "min": "card"
+      }
     },
     {
       "id": "candlestick-chart",
@@ -557,7 +639,12 @@
       "parity": [
         "mui-x-charts:BarChart"
       ],
-      "summary": "Open, high, low and close per period."
+      "summary": "Open, high, low and close per period.",
+      "sizing": {
+        "kind": "ratio",
+        "below": "simplify",
+        "min": "card"
+      }
     },
     {
       "id": "waterfall-chart",
@@ -587,7 +674,12 @@
       "parity": [
         "mui-x-charts:BarChart"
       ],
-      "summary": "Cumulative effect of sequential changes."
+      "summary": "Cumulative effect of sequential changes.",
+      "sizing": {
+        "kind": "ratio",
+        "below": "simplify",
+        "min": "card"
+      }
     },
     {
       "id": "bullet-chart",
@@ -615,7 +707,12 @@
       "parity": [
         "mui-x-charts:Gauge"
       ],
-      "summary": "A measure against a target and qualitative ranges."
+      "summary": "A measure against a target and qualitative ranges.",
+      "sizing": {
+        "kind": "fill",
+        "below": "simplify",
+        "min": "progress"
+      }
     },
     {
       "id": "box-plot",
@@ -645,7 +742,12 @@
       "parity": [
         "recharts:Scatter"
       ],
-      "summary": "Distribution summary: quartiles, median and outliers."
+      "summary": "Distribution summary: quartiles, median and outliers.",
+      "sizing": {
+        "kind": "ratio",
+        "below": "simplify",
+        "min": "card"
+      }
     },
     {
       "id": "histogram",
@@ -675,7 +777,12 @@
       "parity": [
         "mui-x-charts:BarChart"
       ],
-      "summary": "Frequency across bins."
+      "summary": "Frequency across bins.",
+      "sizing": {
+        "kind": "ratio",
+        "below": "simplify",
+        "min": "card"
+      }
     },
     {
       "id": "geo-map",
@@ -705,7 +812,12 @@
       "parity": [
         "recharts:Customized"
       ],
-      "summary": "Values by region on a projected map."
+      "summary": "Values by region on a projected map.",
+      "sizing": {
+        "kind": "ratio",
+        "below": "simplify",
+        "min": "card"
+      }
     },
     {
       "id": "network-graph",
@@ -735,7 +847,12 @@
       "parity": [
         "primereact:organizationchart"
       ],
-      "summary": "Nodes and the edges between them."
+      "summary": "Nodes and the edges between them.",
+      "sizing": {
+        "kind": "ratio",
+        "below": "simplify",
+        "min": "card"
+      }
     }
   ]
 }

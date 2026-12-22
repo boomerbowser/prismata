@@ -469,6 +469,20 @@ function buildFlat(tokens) {
     resin: { distortion: flat.material.resinDistortion, depth: flat.material.resinDepth, table: BEND.resin.map(row) },
     frost: { distortion: flat.material.frostDistortion, depth: flat.material.frostDepth, table: BEND.frost.map(row) },
   };
+  /* The sizing contract (Meridian, 22 December 2026): how a component takes width, its minimum and
+     maximum, and what it does with less. Each component's own sizing is in tokens/components; the
+     numbers it names are here, from the record (baseline/record/sizing.json). */
+  const SZ = JSON.parse(fs.readFileSync(path.join(ROOT, 'baseline/record/sizing.json'), 'utf8'));
+  const vals = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v.value]));
+  flat.sizing = {
+    $description: 'The sizing contract: every component in tokens/components names a kind (how it takes width), its rule below its minimum (below), and its minimum and maximum by name. The names resolve here, in pt; a pair is comfortable and compact density. max.bubble is a fraction of the thread\'s width. ' + SZ.height + ' ' + SZ.text + ' The smallest screen is ' + SZ.screen.smallest + 'pt and is never scrolled sideways. A calendar\'s day is the one exception to the 44pt target: ' + SZ.exceptions['calendar-day'],
+    smallestScreen: SZ.screen.smallest,
+    kinds: SZ.kinds,
+    below: SZ.below,
+    min: vals(SZ.min),
+    max: vals(SZ.max),
+    exceptions: SZ.exceptions,
+  };
   const projectGroup = (node) => Object.fromEntries(
     Object.entries(node)
       .filter(([key]) => !key.startsWith('$'))
@@ -638,6 +652,12 @@ function platformExports(tokens) {
   }
   if (rows.length === semanticCount) throw new Error('Component tier produced no tokens');
 
+  /* The sizing contract's numbers (baseline/record/sizing.json), so every platform reads the same minimums. */
+  const SZR = JSON.parse(fs.readFileSync(path.join(ROOT, 'baseline/record/sizing.json'), 'utf8'));
+  for (const side of ['min', 'max']) for (const [name, { value }] of Object.entries(SZR[side])) {
+    if (typeof value === 'object') for (const [d, v] of Object.entries(value)) rows.push([`sizing.${side}.${name}.${d}`, `${v}px`, 'dimension']);
+    else rows.push([`sizing.${side}.${name}`, side === 'max' && name === 'bubble' ? String(value) : `${value}px`, side === 'max' && name === 'bubble' ? 'number' : 'dimension']);
+  }
   const camel = (s) => s.replace(/[.-](\w)/g, (_, c) => c.toUpperCase());
   const banner = (c) => `${c} Prismata ${tokens.$meta.version} design tokens.\n${c} Generated from baseline/record/values.json. Do not edit by hand.\n`;
   const lit = (v) => JSON.stringify(String(v));

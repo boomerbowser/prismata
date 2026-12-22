@@ -10,6 +10,10 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
+   },
    "parts": [
     {
      "name": "Label",
@@ -153,6 +157,10 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
+   },
    "parts": [
     {
      "name": "Label",
@@ -293,6 +301,10 @@
    "role": "text-entry",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
    },
    "parts": [
     {
@@ -437,6 +449,10 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
+   },
    "parts": [
     {
      "name": "Label",
@@ -571,6 +587,10 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
+   },
    "parts": [
     {
      "name": "Label",
@@ -675,6 +695,10 @@
    "role": "text-entry",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
    },
    "parts": [
     {
@@ -786,6 +810,10 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
+   },
    "parts": [
     {
      "name": "Label",
@@ -895,6 +923,10 @@
    "role": "text-entry",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fixed",
+    "min": "pin"
    },
    "parts": [
     {
@@ -1159,6 +1191,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "min": "field"
+   },
    "parts": [
     {
      "name": "Label",
@@ -1374,6 +1411,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "min": "field"
+   },
    "parts": [
     {
      "name": "Label",
@@ -1535,6 +1577,10 @@
    "role": "text-entry",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
    },
    "parts": [
     {
@@ -1726,6 +1772,10 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
+   },
    "parts": [
     {
      "name": "Label",
@@ -1915,6 +1965,10 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
+   },
    "parts": [
     {
      "name": "Label",
@@ -2027,6 +2081,11 @@
    "role": "text-entry",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "collapse",
+    "min": "column"
    },
    "parts": [
     {
@@ -2225,6 +2284,10 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
+   },
    "parts": [
     {
      "name": "Label",
@@ -2359,6 +2422,10 @@
    "role": "choice",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
    },
    "parts": [
     {
@@ -2551,6 +2618,10 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
+   },
    "parts": [
     {
      "name": "Label",
@@ -2668,6 +2739,10 @@
    "role": "choice",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
    },
    "parts": [
     {
@@ -2879,6 +2954,10 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
+   },
    "parts": [
     {
      "name": "Label",
@@ -3063,6 +3142,10 @@
    "role": "choice",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
    },
    "parts": [
     {
@@ -3349,6 +3432,10 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
+   },
    "parts": [
     {
      "name": "Label",
@@ -3536,6 +3623,11 @@
    "role": "choice",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "column"
    },
    "parts": [
     {
@@ -3741,6 +3833,10 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow"
+   },
    "parts": [
     {
      "name": "Box",
@@ -3871,6 +3967,10 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow"
+   },
    "parts": [
     {
      "name": "Box",
@@ -3984,6 +4084,11 @@
    "role": "choice",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "min": "field"
    },
    "parts": [
     {
@@ -4157,6 +4262,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "min": "field"
+   },
    "parts": [
     {
      "name": "Label",
@@ -4329,6 +4439,10 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow"
+   },
    "parts": [
     {
      "name": "Track",
@@ -4409,6 +4523,11 @@
    "role": "choice",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "hug",
+    "below": "select",
+    "min": "segment"
    },
    "parts": [
     {
@@ -4557,6 +4676,10 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow"
+   },
    "parts": [
     {
      "name": "Shell",
@@ -4639,6 +4762,9 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "fixed"
+   },
    "parts": [
     {
      "name": "Symbol",
@@ -4703,6 +4829,9 @@
    "role": "choice",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fixed"
    },
    "parts": [
     {
@@ -4780,6 +4909,10 @@
    "role": "choice",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap"
    },
    "parts": [
     {
@@ -4958,6 +5091,11 @@
    "role": "choice",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "min": "calendar",
+    "exception": "calendar-day"
    },
    "parts": [
     {
@@ -5196,6 +5334,12 @@
    "role": "choice",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "calendar",
+    "exception": "calendar-day"
    },
    "parts": [
     {
@@ -5467,6 +5611,10 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Panel",
@@ -5636,6 +5784,10 @@
    "role": "choice",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "min": "column"
    },
    "parts": [
     {
@@ -5807,6 +5959,10 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Panel",
@@ -5975,6 +6131,10 @@
    "role": "choice",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
    },
    "parts": [
     {
@@ -6166,6 +6326,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "slider"
+   },
    "parts": [
     {
      "name": "Label",
@@ -6247,6 +6412,11 @@
    "role": "range",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "rangeSlider"
    },
    "parts": [
     {
@@ -6341,6 +6511,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "slider"
+   },
    "parts": [
     {
      "name": "Label",
@@ -6405,6 +6580,9 @@
    "role": "range",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fixed"
    },
    "parts": [
     {
@@ -6480,6 +6658,9 @@
    "role": "range",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fixed"
    },
    "parts": [
     {
@@ -6564,6 +6745,10 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "ratio",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Field",
@@ -6625,6 +6810,10 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "ratio",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Field",
@@ -6685,6 +6874,10 @@
    "role": "action",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
    },
    "parts": [
     {
@@ -6799,6 +6992,10 @@
    "role": "action",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
    },
    "parts": [
     {
@@ -6924,6 +7121,10 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
+   },
    "parts": [
     {
      "name": "Shell",
@@ -7011,6 +7212,10 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "fill",
+    "min": "field"
+   },
    "parts": [
     {
      "name": "Shell",
@@ -7097,6 +7302,11 @@
    "role": "container",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "stack",
+    "min": "field"
    },
    "parts": [
     {
@@ -7199,6 +7409,11 @@
    "role": "container",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "min": "field"
    },
    "parts": [
     {
@@ -7306,6 +7521,10 @@
    "role": "display",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap"
    },
    "parts": [
     {

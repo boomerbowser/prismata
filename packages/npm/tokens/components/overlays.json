@@ -10,6 +10,12 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "grow",
+    "min": "column",
+    "max": "dialog"
+   },
    "parts": [
     {
      "name": "Scene",
@@ -126,6 +132,12 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "grow",
+    "min": "column",
+    "max": "dialog"
+   },
    "parts": [
     {
      "name": "Scene",
@@ -224,6 +236,11 @@
    "role": "overlay",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow",
+    "max": "popover"
    },
    "parts": [
     {
@@ -369,6 +386,11 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow",
+    "max": "popover"
+   },
    "parts": [
     {
      "name": "Scene",
@@ -432,6 +454,11 @@
    "role": "overlay",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow",
+    "max": "popover"
    },
    "parts": [
     {
@@ -550,6 +577,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow",
+    "max": "popover"
+   },
    "parts": [
     {
      "name": "Trigger",
@@ -646,6 +678,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow",
+    "max": "tooltip"
+   },
    "parts": [
     {
      "name": "Trigger",
@@ -723,6 +760,9 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "fill"
+   },
    "parts": [
     {
      "name": "Scene",
@@ -770,6 +810,9 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "none"
+   },
    "parts": [],
    "states": {
     "mounted": {
@@ -797,6 +840,12 @@
    "role": "overlay",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "grow",
+    "min": "column",
+    "max": "dialog"
    },
    "parts": [
     {
@@ -899,6 +948,9 @@
    "role": "display",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fixed"
    },
    "parts": [
     {
