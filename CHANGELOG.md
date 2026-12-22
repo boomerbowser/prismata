@@ -6,6 +6,18 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+### Added
+
+- **The Swift package carries the rest of Prismata's values** (Meridian, 22 December 2026). Beside
+  the tokens, `PrismataCore` now holds the palettes by name and mode, the glass bend, the elevation
+  and state recipes, every motion recipe and preset as numbers, the sizes the component model names,
+  and the component model itself, with each component's parts and states as enums.
+- **`PrismataResolver`**, a Swift port of `resolve()`. It returns typed paint in the order the
+  baseline draws it, and the tests hold it to `tokens/conformance/resolver.resolve.json`.
+- **`light.plastic`, `light.resinSheen` and `light.frostGrain`** in `prismata.json`: where Plastic's
+  three lights sit and how far they reach, Resin's sheen and the size of Frost's grain tile. They
+  were only in `prismata.css`.
+
 ## [5.1.0] - 2026-12-22
 
 Prismata 5.1 publishes what the native libraries asked for (prismata#77): typed Swift and Rust

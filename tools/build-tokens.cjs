@@ -541,6 +541,25 @@ function buildFlat(tokens) {
     if (!tokens[group]) throw new Error(`The token source has no "${group}" group (baseline/record/values.json).`);
     flat[group] = recipes(tokens[group]);
   }
+  /* Where Plastic's three lights sit, Resin's sheen and Frost's grain, for a library that cannot read
+     them out of prismata.css. Read from the record; the web's own ellipses are held to the same
+     numbers by tests/swift-core.test.mjs. */
+  {
+    const { light } = JSON.parse(fs.readFileSync(path.join(__dirname, '../baseline/record/seed.json'), 'utf8'));
+    const far = (v) => Number((Math.SQRT2 * Math.max(v, 1 - v)).toFixed(6));
+    flat.light.plastic = {
+      $description: 'The three lights on Plastic, topmost first, over the canvas. Each is an ellipse of the role named (its colour and alpha at the setting come from the resolver), centred at `at` and reaching `reach`, both as fractions of the surface\'s width and height, and fading to nothing at `stop` of that reach.',
+      lights: light.atmosphere.layers.map((l) => ({ role: l.colour, at: l.at, reach: l.size === 'explicit' ? l.ellipse : l.at.map(far), stop: l.stop })),
+    };
+    flat.light.resinSheen = {
+      $description: 'The sheen on a Resin surface: a linear gradient at `angle` degrees of `colour` (0 to 255) whose `stops` are [position, alpha].',
+      angle: light.resinSheen.angle, colour: light.resinSheen.colour, stops: light.resinSheen.stops,
+    };
+    flat.light.frostGrain = {
+      $description: 'Frost\'s grain, assets/grain.svg, repeats every `tile` pt at material.grainOpacity.',
+      tile: light.frostGrain.tile,
+    };
+  }
   /* The button's light, as the baseline draws it (Meridian, 21 December 2026). The record keeps
      the sheen's stops at 0.2, 0.43, 0.55 and 0.72, and Sketch trims a gradient to its first and
      last stops and spreads the stops along what is left, so a stop at p is drawn at
