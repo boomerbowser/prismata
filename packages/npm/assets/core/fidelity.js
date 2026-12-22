@@ -4,7 +4,7 @@
  * GPU the materials may use; it never changes the material hierarchy, the
  * geometry or a contrast pair.
  *
- *   baseline  The approved appearance (17 September 2026). The default. In
+ *   baseline  The Sketch baseline's appearance (R-58). The default. In
  *             Chromium, Resin and Frost also bend what is behind them via a
  *             fitted SVG displacement filter.
  *   full      For desktops with a hardware GPU, integrated included. Adds

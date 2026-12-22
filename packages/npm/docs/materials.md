@@ -4,7 +4,7 @@
 
 ## Visual acceptance requirement
 
-The Sketch baseline (`baseline/`, approved by Meridian on 8 December 2026, R-58) and its record define the intended appearance; the 17 September browser screenshots (`approved-crystal`) are kept as the record of 3.2's look (B-3). Every implementation must preserve their distinct opacity and diffusion, transmitted color, optical contours, elevation, soft reading-fill edges and crisp text. If a component or material departs from those qualities without an approved reason, treat it as a defect. Check actual UI screenshots as well as tokens. Dark mode and alternate palettes must preserve the same relationships; documented accessibility fallbacks remain required.
+The Sketch baseline (`baseline/`, approved by Meridian on 8 December 2026, R-58) and its record define the intended appearance. Every board is in `baseline/record/boards/` at 0.5×, and the conformance pictures are in `baseline/record/reference/`; no earlier screenshot is a reference. Every implementation must preserve their distinct opacity and diffusion, transmitted color, optical contours, elevation, soft reading-fill edges and crisp text. If a component or material departs from those qualities without an approved reason, treat it as a defect. Check actual UI screenshots as well as tokens. Dark mode and alternate palettes must preserve the same relationships; documented accessibility fallbacks remain required.
 
 ## Recommended defaults
 

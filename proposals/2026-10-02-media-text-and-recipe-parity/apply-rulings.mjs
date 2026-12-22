@@ -14,7 +14,7 @@
  *   - proposals/open-issues.md, between `<!-- ruling:D-xx -->` markers at the
  *     end of each entry, and the count at the top. An entry stays open until the
  *     work it decided is built, as every earlier ruling's did.
- *   - tasks.md and examples/tasks.html, whose statuses follow the rulings.
+ *   - tasks.md, whose statuses follow the rulings.
  *
  * Nothing outside proposals/ is written. Crystal React's Slice R is
  * regenerated from the same data by `pnpm run sync:slice-r` in that repository.
@@ -175,7 +175,7 @@ export function apply() {
   render();
   const ruled = decisions.filter((d) => d.state === 'ruled').length;
   return {
-    summary: `${ruled} of ${decisions.length} decisions ruled. Written: rulings.json, proposals/2026-10-02-rulings.md, proposals/open-issues.md, tasks.md, examples/tasks.html. In crystal-react, run pnpm run sync:slice-r to update Slice R.`,
+    summary: `${ruled} of ${decisions.length} decisions ruled. Written: rulings.json, proposals/2026-10-02-rulings.md, proposals/open-issues.md, tasks.md. In crystal-react, run pnpm run sync:slice-r to update Slice R.`,
   };
 }
 

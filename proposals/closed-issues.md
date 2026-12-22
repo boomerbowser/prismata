@@ -1946,7 +1946,7 @@ group is a surface of its own, `group`, which Meridian chose over a dock
 variant. `.cr-group` is one Resin plane whose controls touch, pill outside,
 square inside, a hairline between, with `.vertical`. `button-group` and
 `split-button` name it. Measured in a browser on
-`proposals/2026-09-29-rulings/examples`: a tab, a radio label and a link each
+the rulings' example page (removed 21 December 2026): a tab, a radio label and a link each
 take a dock button's fill and height, and the group's corners, hairline and rim
 hold. The same checks were red against the stylesheet of that morning.
 

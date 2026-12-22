@@ -1,7 +1,7 @@
 {
   "version": "5.0.1",
   "name": "Prismata",
-  "basis": "prismata-03-balanced; Meridian Digital design system",
+  "basis": "Prismata Sketch baseline (R-58); Meridian Digital design system",
   "default": {
     "palette": "prism",
     "mode": "light",

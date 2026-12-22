@@ -1,7 +1,7 @@
 # Tasks: media, text and recipe parity
 
 Rendered from `tasks.json` and `rulings.json` by `render-tasks.mjs`. Edit the JSON, or record a ruling on the board, not this file.
-The proposal is [`../2026-10-02-media-text-and-recipe-parity.md`](../2026-10-02-media-text-and-recipe-parity.md); the board is [`examples/tasks.html`](examples/tasks.html); the rulings are recorded in [`../2026-10-02-rulings.md`](../2026-10-02-rulings.md).
+The proposal is [`../2026-10-02-media-text-and-recipe-parity.md`](../2026-10-02-media-text-and-recipe-parity.md); the rulings are recorded in [`../2026-10-02-rulings.md`](../2026-10-02-rulings.md).
 
 53 tasks: 52 done, 1 ready, 0 blocked, 0 needs a ruling, 0 dropped.
 
@@ -24,7 +24,7 @@ IDs: `C-` is Crystal core (R release, S surfaces and recipes, M motion, I icons,
 
 ## Decisions
 
-Each is Meridian's to make. Record a ruling on the board, served by `examples/serve.cjs`, or with `node apply-rulings.mjs ruling.json`; either writes the ruling to `rulings.json`, `../2026-10-02-rulings.md` and `../open-issues.md`, and re-renders this list.
+Each is Meridian's to make. Record a ruling with `node apply-rulings.mjs ruling.json`, which writes the ruling to `rulings.json`, `../2026-10-02-rulings.md` and `../open-issues.md`, and re-renders this list.
 
 | Decision | Task | State | Ruling |
 |---|---|---|---|

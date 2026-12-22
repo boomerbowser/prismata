@@ -6,6 +6,16 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+### Documentation
+
+- The specification no longer points to the 17 September screenshots or the
+  Prismata 3 design as a reference. `materials.md` and `principles.md` name the Sketch
+  baseline and its pictures, and the token files' `basis` names the baseline (R-58).
+- The repository now holds every board of the baseline's ten documents at 0.5×, in
+  `baseline/record/boards/`. They are exported from copies of the documents and held to
+  their SHA-256 manifest. The Crystal-era captures and example pages in `proposals/`
+  are removed (Meridian, 21 December 2026).
+
 ## [5.0.1] - 2026-12-21
 
 ### Fixed
