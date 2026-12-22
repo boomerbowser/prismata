@@ -244,6 +244,7 @@ function chapter(categories, stats, surfaces) {
         ['Surface', surface],
         ['Geometry', esc(c.geometry)],
         ['Device classes', esc(c.classes.join(', '))],
+        ...(c.sizing ? [['Sizing', esc([c.sizing.kind, c.sizing.below && `below its minimum: ${c.sizing.below}`, c.sizing.min && `min.${c.sizing.min}`, c.sizing.max && `max.${c.sizing.max}`].filter(Boolean).join(' · '))]] : []),
         ['Semantics', esc(c.semantics)],
         ['Prismata supplies', esc(c.prismata)],
         ['Product owns', esc(c.product)],

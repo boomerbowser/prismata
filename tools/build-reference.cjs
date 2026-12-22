@@ -432,6 +432,29 @@ function librariesTable() {
   return lines.join('\n');
 }
 
+/* The sizing contract (Meridian, 22 December 2026): the kinds, the rules below a minimum and every
+   number, from prismata.json and the record, so the chapter cannot fall behind the data. */
+function sizingTables() {
+  const { sizing } = JSON.parse(fs.readFileSync(path.join(ROOT, 'packages/npm/tokens/prismata.json'), 'utf8'));
+  const rec = JSON.parse(fs.readFileSync(path.join(ROOT, 'baseline/record/sizing.json'), 'utf8'));
+  const comps = [];
+  const dir = path.join(ROOT, 'packages/npm/tokens/components');
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json') && !['index.json', 'patterns.json'].includes(x))) {
+    const c = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).components;
+    comps.push(...(Array.isArray(c) ? c : Object.values(c)));
+  }
+  const n = (pred) => comps.filter(pred).length;
+  const pt = (v) => (typeof v === 'object' ? `${v.comfortable}pt / ${v.compact}pt` : `${v}pt`);
+  const out = ['| Kind | Components | How it takes width |', '|---|---|---|'];
+  for (const [k, say] of Object.entries(sizing.kinds)) out.push(`| \`${k}\` | ${n((c) => c.sizing.kind === k)} | ${say} |`);
+  out.push('', '| Below its minimum | Components | What happens |', '|---|---|---|');
+  for (const [k, say] of Object.entries(sizing.below)) out.push(`| \`${k}\` | ${n((c) => c.sizing.below === k)} | ${say} |`);
+  out.push('', '| Value | Width | Made from |', '|---|---|---|');
+  for (const [k, v] of Object.entries(sizing.min)) out.push(`| \`min.${k}\` | ${pt(v)} | ${rec.min[k].from} |`);
+  for (const [k, v] of Object.entries(sizing.max)) out.push(`| \`max.${k}\` | ${k === 'bubble' ? `${Math.round(v * 100)}% of the thread` : pt(v)} | ${rec.max[k].from} |`);
+  return out.join('\n');
+}
+
 /* ---------- writing ---------- */
 
 function replaceSection(file, name, body) {
@@ -461,6 +484,7 @@ const changed = [
   replaceSection('packages/npm/docs/materials.md', 'material-recipes', materialRecipeTable()),
   replaceSection('packages/npm/docs/colors.md', 'palettes', paletteTable()),
   replaceSection('packages/npm/docs/components.md', 'focus-recipe', focusRecipeTable()),
+  replaceSection('packages/npm/docs/components.md', 'sizing', sizingTables()),
   replaceSection('packages/npm/docs/accessibility.md', 'contrast', contrastFigures()),
   replaceSection('packages/npm/docs/icons.md', 'icon-counts', iconFigures()),
   replaceSection('packages/npm/docs/icons.md', 'icon-construction', iconConstruction()),
