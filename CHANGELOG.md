@@ -6,6 +6,11 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.3.0] - 2026-12-22
+
+Prismata 5.3 exports the icon set on every platform: as files and a sprite for the web, and as
+path data for Swift, Kotlin and Rust. It adds exports and changes no value.
+
 ### Added
 
 - **Every icon is exported, on every platform.** The package exports the sprite
