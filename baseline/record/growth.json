@@ -1,5 +1,5 @@
 {
- "$about": "Components grow and shrink to fit sub-elements that come and go (Meridian, 22 December 2026, c67pj), and every recipe moves the material as well as the place (c66uh). This ledger lists what the baseline has not drawn yet: each state below may bring a sub-element (a ring, a tick, a message, a row) that the component must make room for, and each recipe below plays without material tracks, or with tracks that never change. Each is drawn in Sketch and approved, then carried into record/components as the component's `grows` and into the recipe's tracks, and leaves this list. tools/validate-growth.cjs fails a state in `vocabulary` or a recipe without tracks that is neither modelled nor listed here, so nothing new can slip through.",
+ "$about": "Components grow and shrink to fit sub-elements that come and go (Meridian, 22 December 2026, c67pj), and every recipe moves the material as well as the place (c66uh). `patterns` are the eight ways a component makes room, drawn in baseline/proposals/growth and approved as drawn on 22 December 2026 (the success tick takes the ring's 16pt slot); each component's `grows` in record/components names its pattern. `toDraw` lists states not drawn yet, and `recipesWithoutTracks` the recipes that move without changing their material: each is drawn, approved and modelled, then leaves the list. tools/validate-growth.cjs fails a state in `vocabulary` or a still recipe that is neither modelled nor listed.",
  "vocabulary": [
   "loading",
   "uploading",
@@ -15,433 +15,7 @@
   "validating",
   "removed"
  ],
- "toDraw": [
-  {
-   "component": "stepper",
-   "state": "complete",
-   "family": "raised"
-  },
-  {
-   "component": "stepper",
-   "state": "error",
-   "family": "signal"
-  },
-  {
-   "component": "command-palette",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "tree-view",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "copy-button",
-   "state": "copied",
-   "family": "signal"
-  },
-  {
-   "component": "copy-button",
-   "state": "error",
-   "family": "signal"
-  },
-  {
-   "component": "search-input",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "combobox",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "switch",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "pin-input",
-   "state": "complete",
-   "family": "content"
-  },
-  {
-   "component": "date-range-picker",
-   "state": "complete",
-   "family": "content"
-  },
-  {
-   "component": "file-input",
-   "state": "uploading",
-   "family": "held"
-  },
-  {
-   "component": "file-input",
-   "state": "error",
-   "family": "signal"
-  },
-  {
-   "component": "dropzone",
-   "state": "uploading",
-   "family": "held"
-  },
-  {
-   "component": "cascader",
-   "state": "complete",
-   "family": "content"
-  },
-  {
-   "component": "cascader",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "helper-text",
-   "state": "error",
-   "family": "signal"
-  },
-  {
-   "component": "autocomplete",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "upload",
-   "state": "uploading",
-   "family": "held"
-  },
-  {
-   "component": "upload",
-   "state": "failed",
-   "family": "signal"
-  },
-  {
-   "component": "upload-zone",
-   "state": "uploading",
-   "family": "held"
-  },
-  {
-   "component": "table",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "data-table",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "data-table",
-   "state": "error",
-   "family": "signal"
-  },
-  {
-   "component": "avatar",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "avatar",
-   "state": "error",
-   "family": "signal"
-  },
-  {
-   "component": "status-badge",
-   "state": "success",
-   "family": "signal"
-  },
-  {
-   "component": "indicator",
-   "state": "busy",
-   "family": "held"
-  },
-  {
-   "component": "image",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "image",
-   "state": "error",
-   "family": "signal"
-  },
-  {
-   "component": "timeline",
-   "state": "complete",
-   "family": "signal"
-  },
-  {
-   "component": "timeline",
-   "state": "error",
-   "family": "signal"
-  },
-  {
-   "component": "statistic",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "authored-bubble",
-   "state": "pending",
-   "family": "held"
-  },
-  {
-   "component": "authored-bubble",
-   "state": "failed",
-   "family": "signal"
-  },
-  {
-   "component": "data-view",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "stat-card",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "kpi-tile",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "alert",
-   "state": "success",
-   "family": "signal"
-  },
-  {
-   "component": "progress",
-   "state": "complete",
-   "family": "signal"
-  },
-  {
-   "component": "progress",
-   "state": "error",
-   "family": "signal"
-  },
-  {
-   "component": "ring-progress",
-   "state": "complete",
-   "family": "signal"
-  },
-  {
-   "component": "ring-progress",
-   "state": "error",
-   "family": "signal"
-  },
-  {
-   "component": "skeleton",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "empty-state",
-   "state": "error",
-   "family": "signal"
-  },
-  {
-   "component": "result",
-   "state": "success",
-   "family": "signal"
-  },
-  {
-   "component": "result",
-   "state": "error",
-   "family": "signal"
-  },
-  {
-   "component": "popconfirm",
-   "state": "pending",
-   "family": "held"
-  },
-  {
-   "component": "code-block",
-   "state": "copied",
-   "family": "signal"
-  },
-  {
-   "component": "qr-code",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "animate-on-scroll",
-   "state": "pending",
-   "family": "content"
-  },
-  {
-   "component": "virtualizer",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "chart-surface",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "cart-item",
-   "state": "removed",
-   "family": "quiet"
-  },
-  {
-   "component": "checkout-steps",
-   "state": "complete",
-   "family": "signal"
-  },
-  {
-   "component": "checkout-steps",
-   "state": "error",
-   "family": "signal"
-  },
-  {
-   "component": "address-form",
-   "state": "validating",
-   "family": "held"
-  },
-  {
-   "component": "order-summary",
-   "state": "pending",
-   "family": "held"
-  },
-  {
-   "component": "delivery-estimate",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "wishlist-button",
-   "state": "saved",
-   "family": "dipped"
-  },
-  {
-   "component": "filter-panel",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "screen",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "screen",
-   "state": "error",
-   "family": "signal"
-  },
-  {
-   "component": "status-bar",
-   "state": "busy",
-   "family": "held"
-  },
-  {
-   "component": "status-bar",
-   "state": "error",
-   "family": "signal"
-  },
-  {
-   "component": "metrics-row",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "analytics-panel",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "analytics-panel",
-   "state": "error",
-   "family": "signal"
-  },
-  {
-   "component": "data-table-block",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "data-table-block",
-   "state": "error",
-   "family": "signal"
-  },
-  {
-   "component": "crud-form-block",
-   "state": "validating",
-   "family": "held"
-  },
-  {
-   "component": "crud-form-block",
-   "state": "saved",
-   "family": "signal"
-  },
-  {
-   "component": "crud-form-block",
-   "state": "error",
-   "family": "signal"
-  },
-  {
-   "component": "settings-block",
-   "state": "saving",
-   "family": "held"
-  },
-  {
-   "component": "settings-block",
-   "state": "saved",
-   "family": "signal"
-  },
-  {
-   "component": "auth-block",
-   "state": "error",
-   "family": "signal"
-  },
-  {
-   "component": "profile-block",
-   "state": "saving",
-   "family": "held"
-  },
-  {
-   "component": "activity-feed",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "storefront-block",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "checkout-block",
-   "state": "validating",
-   "family": "held"
-  },
-  {
-   "component": "checkout-block",
-   "state": "error",
-   "family": "signal"
-  },
-  {
-   "component": "onboarding-block",
-   "state": "complete",
-   "family": "signal"
-  },
-  {
-   "component": "search-block",
-   "state": "loading",
-   "family": "held"
-  },
-  {
-   "component": "editor-block",
-   "state": "saving",
-   "family": "held"
-  },
-  {
-   "component": "editor-block",
-   "state": "saved",
-   "family": "signal"
-  }
- ],
+ "toDraw": [],
  "recipesWithoutTracks": [
   {
    "recipe": "selection-travel"
@@ -494,5 +68,47 @@
   {
    "recipe": "loading-out"
   }
- ]
+ ],
+ "patterns": {
+  "A": {
+   "name": "A slot opens beside the label",
+   "axis": "width",
+   "says": "A ring or glyph takes a slot before the label. The control widens by the slot and stays centred; the label slides by half of it. It closes the same way."
+  },
+  "B": {
+   "name": "The slot changes what it holds",
+   "axis": "width",
+   "says": "The ring leaves and a tick takes the same slot; the label changes, and the control takes the new label's width. Then the tick leaves and the slot closes."
+  },
+  "C": {
+   "name": "An indicator inside a field",
+   "axis": "none",
+   "says": "The field keeps its width. A ring takes the trailing glyph's place; the value's room shortens by the same amount, and comes back when it leaves."
+  },
+  "D": {
+   "name": "A message opens below",
+   "axis": "height",
+   "says": "A message opens under the component, which grows taller; what follows moves down with it. It closes from the bottom."
+  },
+  "E": {
+   "name": "A row opens below",
+   "axis": "height",
+   "says": "A row (a file's progress, a message's status) opens under the component, which grows taller."
+  },
+  "F": {
+   "name": "A row closes",
+   "axis": "height",
+   "says": "The row becomes a one-line undo, then closes; what follows moves up into its place."
+  },
+  "G": {
+   "name": "A fixed shape changes what it holds",
+   "axis": "none",
+   "says": "A step's number becomes a tick, a ring completes: the shape keeps its size, and its material bends as the content changes."
+  },
+  "H": {
+   "name": "The material only",
+   "axis": "none",
+   "says": "Nothing appears that needs room: the surface holds (dipped) while its content loads, and returns."
+  }
+ }
 }

@@ -241,6 +241,14 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "H",
+     "subElement": null,
+     "axis": "none"
+    }
+   ],
    "parts": [
     {
      "name": "Metrics",
@@ -366,6 +374,23 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "H",
+     "subElement": null,
+     "axis": "none"
+    },
+    {
+     "state": "error",
+     "pattern": "D",
+     "subElement": "message",
+     "axis": "height",
+     "side": "below",
+     "enter": "hint-in",
+     "exit": "hint-out"
+    }
+   ],
    "parts": [
     {
      "name": "Chart",
@@ -570,6 +595,23 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "H",
+     "subElement": null,
+     "axis": "none"
+    },
+    {
+     "state": "error",
+     "pattern": "D",
+     "subElement": "message",
+     "axis": "height",
+     "side": "below",
+     "enter": "hint-in",
+     "exit": "hint-out"
+    }
+   ],
    "uses": [
     "data-table"
    ],
@@ -852,6 +894,39 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [
+    {
+     "state": "validating",
+     "pattern": "A",
+     "subElement": "loading ring",
+     "axis": "width",
+     "side": "leading",
+     "size": "control.states.loading.progress.size",
+     "gap": "control.states.loading.progress.gap",
+     "enter": "loading-in",
+     "exit": "loading-out"
+    },
+    {
+     "state": "saved",
+     "pattern": "B",
+     "subElement": "tick",
+     "axis": "width",
+     "side": "leading",
+     "size": "control.states.loading.progress.size",
+     "gap": "control.states.loading.progress.gap",
+     "enter": "copy-confirm",
+     "exit": "loading-out"
+    },
+    {
+     "state": "error",
+     "pattern": "D",
+     "subElement": "message",
+     "axis": "height",
+     "side": "below",
+     "enter": "hint-in",
+     "exit": "hint-out"
+    }
+   ],
    "uses": [
     "text-input"
    ],
@@ -1072,6 +1147,30 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [
+    {
+     "state": "saving",
+     "pattern": "A",
+     "subElement": "loading ring",
+     "axis": "width",
+     "side": "leading",
+     "size": "control.states.loading.progress.size",
+     "gap": "control.states.loading.progress.gap",
+     "enter": "loading-in",
+     "exit": "loading-out"
+    },
+    {
+     "state": "saved",
+     "pattern": "B",
+     "subElement": "tick",
+     "axis": "width",
+     "side": "leading",
+     "size": "control.states.loading.progress.size",
+     "gap": "control.states.loading.progress.gap",
+     "enter": "copy-confirm",
+     "exit": "loading-out"
+    }
+   ],
    "uses": [
     "switch"
    ],
@@ -1276,6 +1375,17 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [
+    {
+     "state": "error",
+     "pattern": "D",
+     "subElement": "message",
+     "axis": "height",
+     "side": "below",
+     "enter": "hint-in",
+     "exit": "hint-out"
+    }
+   ],
    "uses": [
     "text-input",
     "password-input"
@@ -1462,6 +1572,19 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [
+    {
+     "state": "saving",
+     "pattern": "A",
+     "subElement": "loading ring",
+     "axis": "width",
+     "side": "leading",
+     "size": "control.states.loading.progress.size",
+     "gap": "control.states.loading.progress.gap",
+     "enter": "loading-in",
+     "exit": "loading-out"
+    }
+   ],
    "parts": [
     {
      "name": "Profile frame",
@@ -1594,6 +1717,14 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "H",
+     "subElement": null,
+     "axis": "none"
+    }
+   ],
    "parts": [
     {
      "name": "Feed",
@@ -2285,6 +2416,14 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "H",
+     "subElement": null,
+     "axis": "none"
+    }
+   ],
    "uses": [
     "product-card",
     "empty-state"
@@ -2688,6 +2827,28 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [
+    {
+     "state": "validating",
+     "pattern": "A",
+     "subElement": "loading ring",
+     "axis": "width",
+     "side": "leading",
+     "size": "control.states.loading.progress.size",
+     "gap": "control.states.loading.progress.gap",
+     "enter": "loading-in",
+     "exit": "loading-out"
+    },
+    {
+     "state": "error",
+     "pattern": "D",
+     "subElement": "message",
+     "axis": "height",
+     "side": "below",
+     "enter": "hint-in",
+     "exit": "hint-out"
+    }
+   ],
    "uses": [
     "address-form"
    ],
@@ -3108,6 +3269,16 @@
     "min": "column",
     "max": "dialog"
    },
+   "grows": [
+    {
+     "state": "complete",
+     "pattern": "G",
+     "subElement": "tick",
+     "axis": "none",
+     "side": "replaces",
+     "enter": "mark-in"
+    }
+   ],
    "parts": [
     {
      "name": "Page",
@@ -3342,6 +3513,14 @@
     "min": "column",
     "max": "dialog"
    },
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "H",
+     "subElement": null,
+     "axis": "none"
+    }
+   ],
    "uses": [
     "command-palette"
    ],
@@ -3499,6 +3678,30 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [
+    {
+     "state": "saving",
+     "pattern": "A",
+     "subElement": "loading ring",
+     "axis": "width",
+     "side": "leading",
+     "size": "control.states.loading.progress.size",
+     "gap": "control.states.loading.progress.gap",
+     "enter": "loading-in",
+     "exit": "loading-out"
+    },
+    {
+     "state": "saved",
+     "pattern": "B",
+     "subElement": "tick",
+     "axis": "width",
+     "side": "leading",
+     "size": "control.states.loading.progress.size",
+     "gap": "control.states.loading.progress.gap",
+     "enter": "copy-confirm",
+     "exit": "loading-out"
+    }
+   ],
    "parts": [
     {
      "name": "Editor",

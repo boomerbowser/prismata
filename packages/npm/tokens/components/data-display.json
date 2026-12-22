@@ -195,7 +195,14 @@
     "below": "scroll",
     "min": "column"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "H",
+     "subElement": null,
+     "axis": "none"
+    }
+   ],
    "parts": [
     {
      "name": "Frame",
@@ -435,7 +442,23 @@
     "below": "scroll",
     "min": "column"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "H",
+     "subElement": null,
+     "axis": "none"
+    },
+    {
+     "state": "error",
+     "pattern": "D",
+     "subElement": "message",
+     "axis": "height",
+     "side": "below",
+     "enter": "hint-in",
+     "exit": "hint-out"
+    }
+   ],
    "parts": [
     {
      "name": "Frame",
@@ -1058,7 +1081,22 @@
    "sizing": {
     "kind": "fixed"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "H",
+     "subElement": null,
+     "axis": "none"
+    },
+    {
+     "state": "error",
+     "pattern": "G",
+     "subElement": "alert glyph",
+     "axis": "none",
+     "side": "replaces",
+     "enter": "mark-in"
+    }
+   ],
    "parts": [
     {
      "name": "Face",
@@ -1388,7 +1426,19 @@
     "kind": "hug",
     "below": "wrap"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "success",
+     "pattern": "A",
+     "subElement": "tick",
+     "axis": "width",
+     "side": "leading",
+     "size": "control.states.loading.progress.size",
+     "gap": "control.states.loading.progress.gap",
+     "enter": "mark-in",
+     "exit": "loading-out"
+    }
+   ],
    "parts": [
     {
      "name": "Shell",
@@ -1475,7 +1525,14 @@
    "sizing": {
     "kind": "fixed"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "busy",
+     "pattern": "H",
+     "subElement": null,
+     "axis": "none"
+    }
+   ],
    "parts": [
     {
      "name": "Host",
@@ -1666,7 +1723,22 @@
     "kind": "ratio",
     "min": "column"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "H",
+     "subElement": null,
+     "axis": "none"
+    },
+    {
+     "state": "error",
+     "pattern": "G",
+     "subElement": "alert glyph",
+     "axis": "none",
+     "side": "replaces",
+     "enter": "mark-in"
+    }
+   ],
    "parts": [
     {
      "name": "Frame",
@@ -1780,7 +1852,24 @@
     "below": "stack",
     "min": "column"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "complete",
+     "pattern": "G",
+     "subElement": "tick",
+     "axis": "none",
+     "side": "replaces",
+     "enter": "mark-in"
+    },
+    {
+     "state": "error",
+     "pattern": "G",
+     "subElement": "alert glyph",
+     "axis": "none",
+     "side": "replaces",
+     "enter": "mark-in"
+    }
+   ],
    "parts": [
     {
      "name": "Connector",
@@ -2414,7 +2503,14 @@
     "below": "stack",
     "min": "card"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "H",
+     "subElement": null,
+     "axis": "none"
+    }
+   ],
    "parts": [
     {
      "name": "Panel",
@@ -2800,7 +2896,26 @@
     "below": "grow",
     "max": "bubble"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "pending",
+     "pattern": "E",
+     "subElement": "status row",
+     "axis": "height",
+     "side": "below",
+     "enter": "list-in",
+     "exit": "list-out"
+    },
+    {
+     "state": "failed",
+     "pattern": "E",
+     "subElement": "status row",
+     "axis": "height",
+     "side": "below",
+     "enter": "list-in",
+     "exit": "list-out"
+    }
+   ],
    "parts": [
     {
      "name": "Frame",
@@ -3173,7 +3288,14 @@
     "below": "stack",
     "min": "column"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "H",
+     "subElement": null,
+     "axis": "none"
+    }
+   ],
    "parts": [
     {
      "name": "Frame",
@@ -4353,7 +4475,14 @@
     "below": "stack",
     "min": "card"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "H",
+     "subElement": null,
+     "axis": "none"
+    }
+   ],
    "parts": [
     {
      "name": "Panel",
@@ -4445,7 +4574,14 @@
     "below": "stack",
     "min": "card"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "H",
+     "subElement": null,
+     "axis": "none"
+    }
+   ],
    "parts": [
     {
      "name": "Frame",

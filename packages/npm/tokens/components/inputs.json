@@ -595,7 +595,16 @@
     "kind": "fill",
     "min": "field"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "C",
+     "subElement": "loading ring",
+     "axis": "none",
+     "side": "trailing",
+     "size": "control.states.loading.progress.size"
+    }
+   ],
    "parts": [
     {
      "name": "Label",
@@ -935,7 +944,16 @@
     "kind": "fixed",
     "min": "pin"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "complete",
+     "pattern": "G",
+     "subElement": "tick",
+     "axis": "none",
+     "side": "replaces",
+     "enter": "mark-in"
+    }
+   ],
    "parts": [
     {
      "name": "Label",
@@ -2761,7 +2779,16 @@
     "kind": "fill",
     "min": "field"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "C",
+     "subElement": "loading ring",
+     "axis": "none",
+     "side": "trailing",
+     "size": "control.states.loading.progress.size"
+    }
+   ],
    "parts": [
     {
      "name": "Label",
@@ -2976,7 +3003,16 @@
     "kind": "fill",
     "min": "field"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "C",
+     "subElement": "loading ring",
+     "axis": "none",
+     "side": "trailing",
+     "size": "control.states.loading.progress.size"
+    }
+   ],
    "parts": [
     {
      "name": "Label",
@@ -3456,7 +3492,24 @@
     "kind": "fill",
     "min": "field"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "complete",
+     "pattern": "G",
+     "subElement": "tick",
+     "axis": "none",
+     "side": "replaces",
+     "enter": "mark-in"
+    },
+    {
+     "state": "loading",
+     "pattern": "C",
+     "subElement": "loading ring",
+     "axis": "none",
+     "side": "trailing",
+     "size": "control.states.loading.progress.size"
+    }
+   ],
    "parts": [
     {
      "name": "Label",
@@ -4469,7 +4522,19 @@
     "kind": "hug",
     "below": "grow"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "A",
+     "subElement": "loading ring",
+     "axis": "width",
+     "side": "leading",
+     "size": "control.states.loading.progress.size",
+     "gap": "control.states.loading.progress.gap",
+     "enter": "loading-in",
+     "exit": "loading-out"
+    }
+   ],
    "parts": [
     {
      "name": "Track",
@@ -5374,7 +5439,16 @@
     "min": "calendar",
     "exception": "calendar-day"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "complete",
+     "pattern": "G",
+     "subElement": "tick",
+     "axis": "none",
+     "side": "replaces",
+     "enter": "mark-in"
+    }
+   ],
    "parts": [
     {
      "name": "Surface",
@@ -6924,7 +6998,26 @@
     "kind": "fill",
     "min": "field"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "uploading",
+     "pattern": "E",
+     "subElement": "progress row",
+     "axis": "height",
+     "side": "below",
+     "enter": "list-in",
+     "exit": "list-out"
+    },
+    {
+     "state": "error",
+     "pattern": "D",
+     "subElement": "message",
+     "axis": "height",
+     "side": "below",
+     "enter": "hint-in",
+     "exit": "hint-out"
+    }
+   ],
    "parts": [
     {
      "name": "Choose",
@@ -7043,7 +7136,26 @@
     "kind": "fill",
     "min": "field"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "uploading",
+     "pattern": "E",
+     "subElement": "progress row",
+     "axis": "height",
+     "side": "below",
+     "enter": "list-in",
+     "exit": "list-out"
+    },
+    {
+     "state": "failed",
+     "pattern": "E",
+     "subElement": "progress row",
+     "axis": "height",
+     "side": "below",
+     "enter": "list-in",
+     "exit": "list-out"
+    }
+   ],
    "parts": [
     {
      "name": "Choose",
@@ -7172,7 +7284,17 @@
     "kind": "fill",
     "min": "field"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "uploading",
+     "pattern": "E",
+     "subElement": "progress row",
+     "axis": "height",
+     "side": "below",
+     "enter": "list-in",
+     "exit": "list-out"
+    }
+   ],
    "parts": [
     {
      "name": "Shell",
@@ -7264,7 +7386,17 @@
     "kind": "fill",
     "min": "field"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "uploading",
+     "pattern": "E",
+     "subElement": "progress row",
+     "axis": "height",
+     "side": "below",
+     "enter": "list-in",
+     "exit": "list-out"
+    }
+   ],
    "parts": [
     {
      "name": "Shell",
@@ -7577,7 +7709,17 @@
     "kind": "fill",
     "below": "wrap"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "error",
+     "pattern": "D",
+     "subElement": "message",
+     "axis": "height",
+     "side": "below",
+     "enter": "hint-in",
+     "exit": "hint-out"
+    }
+   ],
    "parts": [
     {
      "name": "Alert",

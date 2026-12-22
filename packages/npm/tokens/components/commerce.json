@@ -957,7 +957,17 @@
     "below": "stack",
     "min": "column"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "removed",
+     "pattern": "F",
+     "subElement": "undo line",
+     "axis": "height",
+     "side": "replaces",
+     "enter": "list-out",
+     "exit": "list-in"
+    }
+   ],
    "parts": [
     {
      "name": "Frame",
@@ -1359,7 +1369,24 @@
     "kind": "fill",
     "below": "collapse"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "complete",
+     "pattern": "G",
+     "subElement": "tick",
+     "axis": "none",
+     "side": "replaces",
+     "enter": "mark-in"
+    },
+    {
+     "state": "error",
+     "pattern": "G",
+     "subElement": "alert glyph",
+     "axis": "none",
+     "side": "replaces",
+     "enter": "mark-in"
+    }
+   ],
    "parts": [
     {
      "name": "Frame",
@@ -1774,7 +1801,19 @@
     "below": "reflow",
     "min": "field"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "validating",
+     "pattern": "A",
+     "subElement": "loading ring",
+     "axis": "width",
+     "side": "leading",
+     "size": "control.states.loading.progress.size",
+     "gap": "control.states.loading.progress.gap",
+     "enter": "loading-in",
+     "exit": "loading-out"
+    }
+   ],
    "parts": [
     {
      "name": "Field 1",
@@ -1954,7 +1993,19 @@
     "below": "stack",
     "min": "card"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "pending",
+     "pattern": "A",
+     "subElement": "loading ring",
+     "axis": "width",
+     "side": "leading",
+     "size": "control.states.loading.progress.size",
+     "gap": "control.states.loading.progress.gap",
+     "enter": "loading-in",
+     "exit": "loading-out"
+    }
+   ],
    "parts": [
     {
      "name": "Frame",
@@ -2296,7 +2347,14 @@
     "kind": "hug",
     "below": "wrap"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "H",
+     "subElement": null,
+     "axis": "none"
+    }
+   ],
    "parts": [
     {
      "name": "Calendar",
@@ -2360,7 +2418,16 @@
    "sizing": {
     "kind": "fixed"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "saved",
+     "pattern": "G",
+     "subElement": "tick",
+     "axis": "none",
+     "side": "replaces",
+     "enter": "mark-in"
+    }
+   ],
    "parts": [
     {
      "name": "Wishlist",
@@ -2756,7 +2823,14 @@
     "below": "stack",
     "min": "card"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "H",
+     "subElement": null,
+     "axis": "none"
+    }
+   ],
    "parts": [
     {
      "name": "Frame",
