@@ -3154,3 +3154,16 @@ Each state is now its component's `grows` in `record/components`, naming its pat
 stay listed for their own proposal. The bends drawn for them on the Prismata Rust preview were
 rejected (x14gb, c70c0) and withdrawn. The record that draws the boards, the builder and the ten
 documents did not change.
+
+**The sizing and growth proposals retire, 22 December 2026.** Both are built: the sizing contract is
+`record/sizing.json` and each component's `sizing`, written by `tools/build-sizing.mjs`, with
+`prismata.css` following it; growth is each component's `grows` and the patterns in
+`record/growth.json`. Their companion pages' content is in core's components chapter (Sizing;
+Growing and shrinking), generated from the record. Meridian, asked whether to retire both and delete
+the pages:
+
+> Retire both and delete the pages (Recommended)
+
+The folders went to the Trash as `prismata-proposal-sizing-approved-2026-12-22` and
+`prismata-proposal-growth-approved-2026-12-22`, and both pages were deleted. The record that draws
+the ten documents, the builder and the documents did not change.
