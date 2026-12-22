@@ -64,6 +64,8 @@ run('tools/build-conformance-springs.mjs');
 run('tools/build-typed-exports.cjs');
 /* The rest of the Swift package: palettes, paint, motion and the component model. */
 run('tools/build-swift-core.cjs');
+/* The icon set as path data, and its Rust, Kotlin and Swift forms (PrismataIcons). */
+run('tools/build-icon-exports.cjs');
 run('tools/build-reference.cjs');
 
 console.log('Built the token data, the exported theme and the reference sections.');

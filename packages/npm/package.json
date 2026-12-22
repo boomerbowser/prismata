@@ -26,6 +26,8 @@
     "./tokens": "./tokens/prismata.tokens.json",
     "./states": "./tokens/states.json",
     "./rust": "./exports/prismata-tokens.rs",
+    "./rust/icons": "./exports/prismata-icons.rs",
+    "./kotlin/icons": "./exports/prismata-icons.kt",
     "./conformance/*": "./tokens/conformance/*",
     "./geometry": "./tokens/geometry.json",
     "./presets": "./tokens/presets.json",
@@ -39,6 +41,9 @@
       "default": "./assets/core/state.js"
     },
     "./icons": "./assets/icons/manifest.json",
+    "./icons.svg": "./assets/icons.svg",
+    "./icons/geometry": "./tokens/icon-geometry.json",
+    "./icons/*": "./assets/icons/*",
     "./core/state": {
       "types": "./assets/core/state.d.ts",
       "default": "./assets/core/state.js"

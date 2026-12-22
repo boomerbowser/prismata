@@ -1837,7 +1837,7 @@ check('the icon gallery addresses its files relative to the package', () => {
 
 /* IC-1 (Meridian, 19 December 2026): the sprite draws Prismata's own icons from the baseline's
    record, baseline/record/icons.json, each path 2px at every size; each is one original in the
-   manifest, no sourced file of the same name competes, and the Lucide files that draw the same
+   manifest, the file of the same name is the same drawing (no sourced one competes), and the Lucide files that draw the same
    thing under another name have left the set (IC-1.4). Lucide is drawn 24/22 about its centre,
    2px at every size (IC-1.5). */
 check('the sprite draws the record\'s icons, 2px at every size, and Lucide follows', () => {
@@ -1851,7 +1851,9 @@ check('the sprite draws the record\'s icons, 2px at every size, and Lucide follo
     assert.equal(drawn(sym[1]), d, `${id} is not the record's drawing`);
     for (const el of sym[1].match(/<(path|circle|rect)\b[^>]*>/g)) if (!/stroke="none"/.test(el)) assert.ok(/stroke-width="2"/.test(el) && /vector-effect="non-scaling-stroke"/.test(el), `${id}'s stroke scales with the icon`);
     assert.deepEqual(manifest.icons.filter((e) => e.id === id).map((e) => e.source), ['prismata'], `${id} is not one original in the manifest`);
-    assert.ok(!fs.existsSync(path.join(__dirname, '../packages/npm/assets/icons', `${id}.svg`)), `a sourced ${id} file still competes with the sprite`);
+    /* The file of the same name is ours, drawn as the symbol is, never a sourced one. */
+    const file = path.join(__dirname, '../packages/npm/assets/icons', `${id}.svg`);
+    assert.ok(fs.existsSync(file) && fs.readFileSync(file, 'utf8').includes(`>${sym[1]}</svg>`), `${id}.svg is not the sprite's drawing: a sourced file competes with it`);
   }
   for (const id of ['x', 'circle-check', 'circle-help', 'circle-question-mark', 'alert-triangle', 'external-link', 'arrow-up-down', 'trending-up', 'rotate-ccw', 'ellipsis', 'wifi-off', 'volume-x', 'minimize', 'shopping-cart', 'shopping-bag', 'credit-card', 'pencil', 'sliders', 'bar-chart', 'user-round'])
     assert.ok(!fs.existsSync(path.join(__dirname, '../packages/npm/assets/icons', `${id}.svg`)), `Lucide's ${id} draws what one of ours draws and is still in the set`);
