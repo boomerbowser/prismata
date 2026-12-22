@@ -14,6 +14,7 @@
     "kind": "container",
     "below": "reflow"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Viewport",
@@ -266,6 +267,7 @@
    "sizing": {
     "kind": "container"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Viewport",
@@ -318,6 +320,7 @@
     "kind": "container",
     "below": "reflow"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Cell 1",
@@ -400,6 +403,7 @@
     "kind": "container",
     "below": "reflow"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Item 1",
@@ -494,6 +498,7 @@
    "sizing": {
     "kind": "container"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Item 1",
@@ -563,6 +568,7 @@
     "kind": "container",
     "below": "wrap"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Control 1",
@@ -622,6 +628,7 @@
    "sizing": {
     "kind": "fill"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Above",
@@ -714,6 +721,7 @@
     "kind": "ratio",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Ratio box",
@@ -757,6 +765,7 @@
     "kind": "fill",
     "below": "scroll"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Viewport",
@@ -822,6 +831,7 @@
    "sizing": {
     "kind": "container"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Bound",
@@ -864,6 +874,7 @@
    "sizing": {
     "kind": "none"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Above",
@@ -929,6 +940,7 @@
     "kind": "fill",
     "below": "collapse"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Line under the bar",
@@ -1005,6 +1017,7 @@
     "kind": "container",
     "below": "reflow"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Tile",
@@ -1045,6 +1058,7 @@
     "kind": "fill",
     "below": "collapse"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Item 1",

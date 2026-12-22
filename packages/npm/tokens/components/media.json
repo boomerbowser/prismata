@@ -14,6 +14,7 @@
     "kind": "ratio",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Page",
@@ -294,6 +295,7 @@
     "below": "wrap",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Card",
@@ -497,6 +499,7 @@
     "below": "wrap",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Bar",
@@ -617,6 +620,7 @@
     "kind": "container",
     "below": "reflow"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -828,6 +832,7 @@
     "min": "column",
     "max": "dialog"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Scene",

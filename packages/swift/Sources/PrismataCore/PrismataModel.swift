@@ -132,6 +132,14 @@ public enum PrismataStateFamily: String, CaseIterable, Sendable { case rest, con
 /// What a component or part is to assistive technology. Each register maps it to its system.
 public enum PrismataRole: String, CaseIterable, Sendable { case action, chart, choice, container, display, media, navigation, overlay, range, status, textEntry = "text-entry", toggle }
 public enum PrismataDirection: String, Sendable { case layer, row, column, stack }
+/// A sub-element a state brings, and how the component makes room for it (c67pj). `size` and `gap` are
+/// paths into the record; `enter` and `exit` are the recipes that open and close the room.
+public struct PrismataGrowth: Hashable, Sendable {
+    public let state: String, subElement: String?, axis: String, side: String?, size: String?, gap: String?, enter: String?, exit: String?
+    init(state: String, subElement: String? = nil, axis: String, side: String? = nil, size: String? = nil, gap: String? = nil, enter: String? = nil, exit: String? = nil) {
+        self.state = state; self.subElement = subElement; self.axis = axis; self.side = side; self.size = size; self.gap = gap; self.enter = enter; self.exit = exit
+    }
+}
 /// How a component takes width: the sizing contract's kinds (`Prismata.sizing`, Meridian 22 December 2026).
 public enum PrismataSizingKind: String, Sendable { case hug, fill, fixed, ratio, container, none }
 /// What a component does with less than its minimum.
@@ -170,6 +178,7 @@ public protocol PrismataComponent {
     static var role: PrismataRole { get }
     static var direction: PrismataDirection { get }
     static var sizing: PrismataSizing { get }
+    static var grows: [PrismataGrowth] { get }
     static var parts: [PrismataPart] { get }
     static var states: [PrismataState] { get }
     static var motion: [PrismataRecipe] { get }

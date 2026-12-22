@@ -15,6 +15,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Screen",
@@ -162,6 +163,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Header",
@@ -231,6 +233,7 @@
     "kind": "fill",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Screen",
@@ -331,6 +334,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Screen",
@@ -517,6 +521,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Screen",
@@ -661,6 +666,7 @@
     "kind": "fill",
     "below": "collapse"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Bar",
@@ -753,6 +759,7 @@
     "kind": "fill",
     "below": "collapse"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Window chrome",
@@ -842,6 +849,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Screen",
@@ -962,6 +970,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Screen",
@@ -1078,6 +1087,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Screen",
@@ -1182,6 +1192,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Screen",
@@ -1298,6 +1309,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Screen",
@@ -1367,6 +1379,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Screen",
@@ -1494,6 +1507,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Screen",
@@ -1610,6 +1624,7 @@
     "below": "reflow",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Screen",

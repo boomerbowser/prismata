@@ -1,0 +1,486 @@
+{
+ "$about": "Components grow and shrink to fit sub-elements that come and go (Meridian, 22 December 2026, c67pj), and every recipe moves the material as well as the place (c66uh). This ledger lists what the baseline has not drawn yet: each state below may bring a sub-element (a ring, a tick, a message, a row) that the component must make room for, and each recipe below plays without material tracks. Each is drawn in Sketch and approved, then carried into record/components as the component's `grows` and into the recipe's tracks, and leaves this list. tools/validate-growth.cjs fails a state in `vocabulary` or a recipe without tracks that is neither modelled nor listed here, so nothing new can slip through.",
+ "vocabulary": [
+  "loading",
+  "uploading",
+  "saving",
+  "copied",
+  "saved",
+  "success",
+  "error",
+  "failed",
+  "complete",
+  "busy",
+  "pending",
+  "validating",
+  "removed"
+ ],
+ "toDraw": [
+  {
+   "component": "stepper",
+   "state": "complete",
+   "family": "raised"
+  },
+  {
+   "component": "stepper",
+   "state": "error",
+   "family": "signal"
+  },
+  {
+   "component": "command-palette",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "tree-view",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "copy-button",
+   "state": "copied",
+   "family": "signal"
+  },
+  {
+   "component": "copy-button",
+   "state": "error",
+   "family": "signal"
+  },
+  {
+   "component": "search-input",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "combobox",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "switch",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "pin-input",
+   "state": "complete",
+   "family": "content"
+  },
+  {
+   "component": "date-range-picker",
+   "state": "complete",
+   "family": "content"
+  },
+  {
+   "component": "file-input",
+   "state": "uploading",
+   "family": "held"
+  },
+  {
+   "component": "file-input",
+   "state": "error",
+   "family": "signal"
+  },
+  {
+   "component": "dropzone",
+   "state": "uploading",
+   "family": "held"
+  },
+  {
+   "component": "cascader",
+   "state": "complete",
+   "family": "content"
+  },
+  {
+   "component": "cascader",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "helper-text",
+   "state": "error",
+   "family": "signal"
+  },
+  {
+   "component": "autocomplete",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "upload",
+   "state": "uploading",
+   "family": "held"
+  },
+  {
+   "component": "upload",
+   "state": "failed",
+   "family": "signal"
+  },
+  {
+   "component": "upload-zone",
+   "state": "uploading",
+   "family": "held"
+  },
+  {
+   "component": "table",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "data-table",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "data-table",
+   "state": "error",
+   "family": "signal"
+  },
+  {
+   "component": "avatar",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "avatar",
+   "state": "error",
+   "family": "signal"
+  },
+  {
+   "component": "status-badge",
+   "state": "success",
+   "family": "signal"
+  },
+  {
+   "component": "indicator",
+   "state": "busy",
+   "family": "held"
+  },
+  {
+   "component": "image",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "image",
+   "state": "error",
+   "family": "signal"
+  },
+  {
+   "component": "timeline",
+   "state": "complete",
+   "family": "signal"
+  },
+  {
+   "component": "timeline",
+   "state": "error",
+   "family": "signal"
+  },
+  {
+   "component": "statistic",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "authored-bubble",
+   "state": "pending",
+   "family": "held"
+  },
+  {
+   "component": "authored-bubble",
+   "state": "failed",
+   "family": "signal"
+  },
+  {
+   "component": "data-view",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "stat-card",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "kpi-tile",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "alert",
+   "state": "success",
+   "family": "signal"
+  },
+  {
+   "component": "progress",
+   "state": "complete",
+   "family": "signal"
+  },
+  {
+   "component": "progress",
+   "state": "error",
+   "family": "signal"
+  },
+  {
+   "component": "ring-progress",
+   "state": "complete",
+   "family": "signal"
+  },
+  {
+   "component": "ring-progress",
+   "state": "error",
+   "family": "signal"
+  },
+  {
+   "component": "skeleton",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "empty-state",
+   "state": "error",
+   "family": "signal"
+  },
+  {
+   "component": "result",
+   "state": "success",
+   "family": "signal"
+  },
+  {
+   "component": "result",
+   "state": "error",
+   "family": "signal"
+  },
+  {
+   "component": "popconfirm",
+   "state": "pending",
+   "family": "held"
+  },
+  {
+   "component": "code-block",
+   "state": "copied",
+   "family": "signal"
+  },
+  {
+   "component": "qr-code",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "animate-on-scroll",
+   "state": "pending",
+   "family": "content"
+  },
+  {
+   "component": "virtualizer",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "chart-surface",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "cart-item",
+   "state": "removed",
+   "family": "quiet"
+  },
+  {
+   "component": "checkout-steps",
+   "state": "complete",
+   "family": "signal"
+  },
+  {
+   "component": "checkout-steps",
+   "state": "error",
+   "family": "signal"
+  },
+  {
+   "component": "address-form",
+   "state": "validating",
+   "family": "held"
+  },
+  {
+   "component": "order-summary",
+   "state": "pending",
+   "family": "held"
+  },
+  {
+   "component": "delivery-estimate",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "wishlist-button",
+   "state": "saved",
+   "family": "dipped"
+  },
+  {
+   "component": "filter-panel",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "screen",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "screen",
+   "state": "error",
+   "family": "signal"
+  },
+  {
+   "component": "status-bar",
+   "state": "busy",
+   "family": "held"
+  },
+  {
+   "component": "status-bar",
+   "state": "error",
+   "family": "signal"
+  },
+  {
+   "component": "metrics-row",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "analytics-panel",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "analytics-panel",
+   "state": "error",
+   "family": "signal"
+  },
+  {
+   "component": "data-table-block",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "data-table-block",
+   "state": "error",
+   "family": "signal"
+  },
+  {
+   "component": "crud-form-block",
+   "state": "validating",
+   "family": "held"
+  },
+  {
+   "component": "crud-form-block",
+   "state": "saved",
+   "family": "signal"
+  },
+  {
+   "component": "crud-form-block",
+   "state": "error",
+   "family": "signal"
+  },
+  {
+   "component": "settings-block",
+   "state": "saving",
+   "family": "held"
+  },
+  {
+   "component": "settings-block",
+   "state": "saved",
+   "family": "signal"
+  },
+  {
+   "component": "auth-block",
+   "state": "error",
+   "family": "signal"
+  },
+  {
+   "component": "profile-block",
+   "state": "saving",
+   "family": "held"
+  },
+  {
+   "component": "activity-feed",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "storefront-block",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "checkout-block",
+   "state": "validating",
+   "family": "held"
+  },
+  {
+   "component": "checkout-block",
+   "state": "error",
+   "family": "signal"
+  },
+  {
+   "component": "onboarding-block",
+   "state": "complete",
+   "family": "signal"
+  },
+  {
+   "component": "search-block",
+   "state": "loading",
+   "family": "held"
+  },
+  {
+   "component": "editor-block",
+   "state": "saving",
+   "family": "held"
+  },
+  {
+   "component": "editor-block",
+   "state": "saved",
+   "family": "signal"
+  }
+ ],
+ "recipesWithoutTracks": [
+  {
+   "recipe": "switch-on"
+  },
+  {
+   "recipe": "switch-off"
+  },
+  {
+   "recipe": "check"
+  },
+  {
+   "recipe": "slider-step"
+  },
+  {
+   "recipe": "icon-turn"
+  },
+  {
+   "recipe": "field-focus"
+  },
+  {
+   "recipe": "field-invalid"
+  },
+  {
+   "recipe": "field-valid"
+  },
+  {
+   "recipe": "hint-in"
+  },
+  {
+   "recipe": "frost-unfold"
+  },
+  {
+   "recipe": "plastic-settle"
+  },
+  {
+   "recipe": "loading-in"
+  },
+  {
+   "recipe": "loading-out"
+  }
+ ]
+}

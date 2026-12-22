@@ -12,6 +12,19 @@
     "kind": "hug",
     "below": "grow"
    },
+   "grows": [
+    {
+     "state": "loading",
+     "subElement": "loading ring",
+     "axis": "width",
+     "side": "leading",
+     "size": "control.states.loading.progress.size",
+     "gap": "control.states.loading.progress.gap",
+     "enter": "loading-in",
+     "exit": "loading-out",
+     "drawn": "02 Motion and states: Button loading, Button loading in and out"
+    }
+   ],
    "parts": [
     {
      "name": "Button",

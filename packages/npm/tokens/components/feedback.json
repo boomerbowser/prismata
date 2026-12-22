@@ -15,6 +15,7 @@
     "below": "stack",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Panel",
@@ -177,6 +178,7 @@
     "min": "column",
     "max": "toast"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Behind",
@@ -300,6 +302,7 @@
     "below": "stack",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Panel",
@@ -408,6 +411,7 @@
     "kind": "fill",
     "min": "progress"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Track",
@@ -526,6 +530,7 @@
    "sizing": {
     "kind": "fixed"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Track",
@@ -656,6 +661,7 @@
    "sizing": {
     "kind": "fixed"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Track",
@@ -714,6 +720,7 @@
    "sizing": {
     "kind": "fill"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Avatar bone",
@@ -776,6 +783,7 @@
    "sizing": {
     "kind": "fill"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Scene",
@@ -862,6 +870,7 @@
     "below": "stack",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Panel",
@@ -991,6 +1000,7 @@
     "below": "stack",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Panel",
@@ -1155,6 +1165,7 @@
     "below": "grow",
     "max": "popover"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Trigger",
@@ -1289,6 +1300,7 @@
     "below": "grow",
     "max": "popover"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Scene",
@@ -1411,6 +1423,7 @@
    "sizing": {
     "kind": "fixed"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Half ring",
@@ -1516,6 +1529,7 @@
     "kind": "fill",
     "min": "progress"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Meter",
@@ -1593,6 +1607,7 @@
     "below": "stack",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Panel",

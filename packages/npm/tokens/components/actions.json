@@ -14,6 +14,19 @@
     "kind": "hug",
     "below": "grow"
    },
+   "grows": [
+    {
+     "state": "loading",
+     "subElement": "loading ring",
+     "axis": "width",
+     "side": "leading",
+     "size": "control.states.loading.progress.size",
+     "gap": "control.states.loading.progress.gap",
+     "enter": "loading-in",
+     "exit": "loading-out",
+     "drawn": "02 Motion and states: Button loading, Button loading in and out"
+    }
+   ],
    "parts": [
     {
      "name": "Button",
@@ -73,6 +86,7 @@
    "sizing": {
     "kind": "fixed"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Button",
@@ -139,6 +153,7 @@
    "sizing": {
     "kind": "fixed"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Button",
@@ -193,6 +208,7 @@
    "sizing": {
     "kind": "fixed"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Button",
@@ -257,6 +273,7 @@
     "kind": "hug",
     "below": "grow"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Button",
@@ -323,6 +340,7 @@
     "kind": "hug",
     "below": "stack"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Plane",
@@ -444,6 +462,7 @@
     "kind": "hug",
     "below": "grow"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Plane",
@@ -549,6 +568,7 @@
     "kind": "fill",
     "below": "collapse"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Plane",
@@ -670,6 +690,7 @@
    "sizing": {
     "kind": "fixed"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Action Photo",

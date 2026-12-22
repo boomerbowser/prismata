@@ -54,7 +54,7 @@ function build() {
       components: cat.components.map((c) => {
         const k = catalogue[c.id] || {}, fam = families[c.id] || {};
         const states = Object.fromEntries(Object.keys(fam).map((s) => [s, Object.assign({ family: fam[s] }, ((c.states || {})[s] || {}))]));
-        const o = { id: c.id, name: k.name, category: cat.category, role: c.role, layout: c.layout, sizing: c.sizing, parts: c.parts, states, motion: k.motion };
+        const o = { id: c.id, name: k.name, category: cat.category, role: c.role, layout: c.layout, sizing: c.sizing, grows: c.grows || [], parts: c.parts, states, motion: k.motion };
         if (c.uses) o.uses = c.uses;
         o.availability = availability(c.id);
         return o;

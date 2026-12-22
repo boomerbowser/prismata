@@ -15,6 +15,7 @@
     "below": "wrap",
     "max": "reading"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Title",
@@ -51,6 +52,7 @@
     "below": "wrap",
     "max": "reading"
    },
+   "grows": [],
    "parts": [
     {
      "name": "First line",
@@ -130,6 +132,7 @@
     "below": "wrap",
     "max": "reading"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -204,6 +207,7 @@
     "below": "wrap",
     "max": "reading"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Mark fill",
@@ -259,6 +263,7 @@
     "below": "wrap",
     "max": "reading"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Heading",
@@ -333,6 +338,7 @@
     "below": "wrap",
     "max": "reading"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Results",
@@ -398,6 +404,7 @@
     "below": "wrap",
     "max": "reading"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Figure",
@@ -434,6 +441,7 @@
     "below": "wrap",
     "max": "reading"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Statement",
@@ -471,6 +479,7 @@
     "below": "wrap",
     "max": "reading"
    },
+   "grows": [],
    "parts": [
     {
      "name": "First-level heading",
@@ -520,6 +529,7 @@
     "below": "wrap",
     "max": "reading"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Lead",
@@ -557,6 +567,7 @@
     "below": "wrap",
     "max": "reading"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Item 1",
@@ -716,6 +727,7 @@
     "below": "scroll",
     "min": "column"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Frame",
@@ -796,6 +808,7 @@
     "kind": "fill",
     "below": "truncate"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Line",
@@ -851,6 +864,7 @@
     "below": "wrap",
     "max": "reading"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Quote",
@@ -892,6 +906,7 @@
     "below": "wrap",
     "max": "reading"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Leading text",
@@ -951,6 +966,7 @@
     "below": "wrap",
     "max": "reading"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Line",
@@ -988,6 +1004,7 @@
     "below": "wrap",
     "max": "reading"
    },
+   "grows": [],
    "parts": [
     {
      "name": "Glyph mask",
