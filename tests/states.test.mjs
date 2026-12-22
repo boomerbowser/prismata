@@ -544,6 +544,20 @@ test('the selected face (R-31, R-39): the dipped shell, and primary-soft at 85% 
   assert.ok(ruleWith(rules, /:is\(\.pr-swatch,\[data-swatch\]\)/, 'box-shadow:var(--pr-shadow-dipped)', 'outline:2pxsolidvar(--pr-primary)'), 'a selected swatch dips and takes the 2px primary ring');
 });
 
+/* A placed pill takes the selected segment's fill and shadow from it, and the segment keeps its
+   ink (D-37). So the pill has to be the paint that ink was chosen for: 4.0.0 gave the label
+   on-primary-soft and left the pill on 3.x's primary, 1.1 to 2.9:1 across the palettes. */
+test('the travelling pill is the selected segment it stands in for: dipped, under the selected tint (05 Navigation, 04 segmentedCell)', () => {
+  const rules = cssRules(COMPONENT);
+  const segment = rules.find((r) => r.selector.startsWith('.pr-dock :is(button:is([aria-pressed=true]') && r.body.includes('color:var(--pr-on-primary-soft)'));
+  assert.ok(segment, 'the dock\'s selected segment');
+  const pill = rules.find((r) => r.selector === '.pr-indicator.pill' && r.body.includes('--pr-pill-x'));
+  assert.ok(pill, 'the pill');
+  const paint = (rule, name) => rule.body.split(';').find((d) => d.startsWith(`${name}:`));
+  for (const name of ['background', 'box-shadow']) assert.equal(paint(pill, name), paint(segment, name), `the pill's ${name}`);
+  assert.ok(!rules.some((r) => /\.pr-indicator\.pill/.test(r.selector) && /var\(--pr-primary\)/.test(r.body)), 'no pill is the opaque primary');
+});
+
 test('the choice box (checkbox, radio, .pr-choice) as Sketch draws it: a Resin shell at rest, a dipped Haze well 3px in, the tint and an on-primary-soft mark when on', () => {
   const rules = cssRules(COMPONENT);
   assert.ok(ruleWith(rules, /^input:is\(\[type=checkbox\],\[type=radio\]\)$/, 'box-shadow:var(--pr-shadow-float)'), 'native box rests on the float');

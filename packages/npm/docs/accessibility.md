@@ -172,7 +172,7 @@ backdrops with the fixed Resin fill.
 | Under their floor, as the Sketch baseline draws them | 7 |
 | Lowest result of any kind | 2.95:1 |
 | Lowest normal-text result | 4.14:1 |
-| Checks run | 2026-12-20 |
+| Checks run | 2026-12-22 |
 
 Normal text is held to 4.5:1. Essential non-text (focus rings, control boundaries,
 indicator lines) is held to the separate 3:1 threshold that applies to those elements.

@@ -530,7 +530,7 @@
         "selected",
         "disabled"
       ],
-      "material": "One Resin plane; the primary pill behind the selected segment",
+      "material": "One Resin plane; the selected segment dipped under the selected tint",
       "surface": [
         "resin",
         "control"
