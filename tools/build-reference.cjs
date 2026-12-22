@@ -455,6 +455,20 @@ function sizingTables() {
   return out.join('\n');
 }
 
+/* Growing and shrinking (Meridian, 22 December 2026): the eight approved patterns and how many states
+   take each, from the record and the model. */
+function growthTable() {
+  const G = JSON.parse(fs.readFileSync(path.join(ROOT, 'baseline/record/growth.json'), 'utf8'));
+  const dir = path.join(ROOT, 'packages/npm/tokens/components'), n = {};
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json') && !['index.json', 'patterns.json'].includes(x))) {
+    const c = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).components;
+    for (const x of (Array.isArray(c) ? c : Object.values(c))) for (const g of x.grows || []) n[g.pattern] = (n[g.pattern] || 0) + 1;
+  }
+  const out = ['| Pattern | Grows | States | What happens |', '|---|---|---|---|'];
+  for (const [k, p] of Object.entries(G.patterns)) out.push(`| ${k}. ${p.name} | ${p.axis} | ${n[k] || 0} | ${p.says} |`);
+  return out.join('\n');
+}
+
 /* ---------- writing ---------- */
 
 function replaceSection(file, name, body) {
@@ -485,6 +499,7 @@ const changed = [
   replaceSection('packages/npm/docs/colors.md', 'palettes', paletteTable()),
   replaceSection('packages/npm/docs/components.md', 'focus-recipe', focusRecipeTable()),
   replaceSection('packages/npm/docs/components.md', 'sizing', sizingTables()),
+  replaceSection('packages/npm/docs/components.md', 'growth', growthTable()),
   replaceSection('packages/npm/docs/accessibility.md', 'contrast', contrastFigures()),
   replaceSection('packages/npm/docs/icons.md', 'icon-counts', iconFigures()),
   replaceSection('packages/npm/docs/icons.md', 'icon-construction', iconConstruction()),
