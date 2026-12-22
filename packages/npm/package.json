@@ -43,6 +43,8 @@
     "./icons": "./assets/icons/manifest.json",
     "./icons.svg": "./assets/icons.svg",
     "./icons/geometry": "./tokens/icon-geometry.json",
+    "./web/map": "./web/map.json",
+    "./web/layout.css": "./web/layout.css",
     "./icons/*": "./assets/icons/*",
     "./core/state": {
       "types": "./assets/core/state.d.ts",
@@ -114,6 +116,7 @@
     "assets/sounds/",
     "assets/fonts/",
     "tokens/",
+    "web/",
     "exports/",
     "engines.js",
     "licenses/",

@@ -378,3 +378,13 @@ growth or sound proposes it to the baseline and waits for the drawing to be appr
 by core. A library never ships a value, a movement or a behaviour that the baseline hasn't drawn,
 even one that looks better, and a preview page is no exception.
 
+## 15. On the web, the markup comes from core.
+
+Every Prismata Web library builds its markup from `@prismata/core/web/map` and loads
+`@prismata/core/web/layout.css` after `prismata.css` (Meridian, 22 December 2026, d106io). The map
+gives the element each role becomes, the class each part wears, and the attributes each state sets.
+Hover, press and focus are the browser's own; `data-prismata-state` holds a state for display. The
+layout stylesheet holds each component's own arrangement under `pr-c-<id>`, a class `prismata.css`
+never uses. A library adds no class or attribute of its own for these jobs. Where it needs one that
+is missing, it asks core for it.
+
