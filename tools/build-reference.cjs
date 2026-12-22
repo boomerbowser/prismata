@@ -425,7 +425,7 @@ function librariesTable() {
   const lines = ['| Platform | Library | Status | Package | Documentation |', '|---|---|---|---|---|'];
   for (const l of libraries) {
     const status = l.status === 'built' ? `Built${l.stage ? ` (${l.stage})` : ''}` : l.status === 'in-development' ? 'In development' : 'Planned';
-    const pkg = l.package ? link(`\`${l.package}\``, l.registry) : 'Not yet published';
+    const pkg = l.package ? (l.registry ? link(`\`${l.package}\``, l.registry) : `\`${l.package}\`, not yet published`) : 'Not yet published';
     const docs = l.documentation ? link('Documentation', l.documentation) : (l.repository ? `${link('Repository', l.repository)}; no website yet` : 'Not yet');
     lines.push(`| ${l.framework} | ${l.name ?? 'Not yet named'} | ${status} | ${pkg} | ${docs} |`);
   }

@@ -1,7 +1,8 @@
 {
-  "$description": "Prismata's component libraries: one per platform in libraries/parity.json, planned, in development or built. The canonical record of which exist, their package and where their documentation is. A library's version is not recorded here, because it is the package's own on its registry: a site that shows it resolves it from the registry when it builds. tests/core-contracts.cjs holds the platforms to parity.json's.",
+  "$description": "Prismata's component libraries: one per platform in libraries/parity.json, planned, in development or built. The canonical record of which exist, their package and where their documentation is. A library's version is not recorded here, because it is the package's own on its registry: a site that shows it resolves it from the registry when it builds. tests/core-contracts.cjs holds the platforms to parity.json's. Each library has its own `key`; the web libraries share the `web` platform and its register (Meridian, 22 December 2026, d104rc).",
   "libraries": [
     {
+      "key": "react",
       "platform": "web",
       "name": "Prismata React",
       "framework": "React",
@@ -13,6 +14,36 @@
       "documentation": "https://prismata-react.vercel.app"
     },
     {
+      "key": "vue",
+      "platform": "web",
+      "name": "Prismata Vue",
+      "framework": "Vue",
+      "status": "planned",
+      "package": "@prismata/vue"
+    },
+    {
+      "key": "svelte",
+      "platform": "web",
+      "name": "Prismata Svelte",
+      "framework": "Svelte",
+      "status": "planned"
+    },
+    {
+      "key": "angular",
+      "platform": "web",
+      "name": "Prismata Angular",
+      "framework": "Angular",
+      "status": "planned"
+    },
+    {
+      "key": "web-components",
+      "platform": "web",
+      "name": "Prismata Web Components",
+      "framework": "Web Components",
+      "status": "planned"
+    },
+    {
+      "key": "react-native",
       "platform": "react-native",
       "name": null,
       "framework": "React Native",
@@ -24,6 +55,7 @@
       "documentation": null
     },
     {
+      "key": "swiftui",
       "platform": "swiftui",
       "name": null,
       "framework": "SwiftUI",
@@ -35,6 +67,7 @@
       "documentation": null
     },
     {
+      "key": "compose",
       "platform": "compose",
       "name": null,
       "framework": "Jetpack Compose",
@@ -46,6 +79,7 @@
       "documentation": null
     },
     {
+      "key": "rust",
       "platform": "rust",
       "name": "Prismata Rust",
       "framework": "Rust",

@@ -1030,7 +1030,7 @@
     "linux": "prismata",
     "macos": "prismata",
     "tv": "prismata",
-    "web": "prismata",
+    "web": "not-applicable",
     "windows": "prismata"
    }
   },
@@ -1078,7 +1078,7 @@
     "linux": "prismata",
     "macos": "prismata",
     "tv": "prismata",
-    "web": "prismata",
+    "web": "not-applicable",
     "windows": "prismata"
    }
   },

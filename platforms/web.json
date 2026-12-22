@@ -1,5 +1,5 @@
 {
-  "$description": "The platform register for the web (@prismata/core, @prismata/react and the other web libraries) (B-9, baseline-outside-the-web s4.4). materials: each material's technique (prismata | native | native-adjusted | degraded). components: only entries whose availability is not the default, prismata (B-8: native-styled | native-substitute | platform-only | not-applicable), each with its ruling, evidence and the OS it was reviewed for. technologies: platform services used in place of Prismata's own, with what each replaces and its fallback. No entry has been ruled yet, so every material is Prismata's own rendering and nothing differs from the catalogue. roles: how this platform presents each role of the component model (3A, Meridian, 16 December 2026), proposed and not yet ruled.",
+  "$description": "The platform register for the web (@prismata/core, @prismata/react and the other web libraries) (B-9, baseline-outside-the-web s4.4). materials: each material's technique (prismata | native | native-adjusted | degraded). components: only entries whose availability is not the default, prismata (B-8: native-styled | native-substitute | platform-only | not-applicable), each with its ruling, evidence and the OS it was reviewed for. technologies: platform services used in place of Prismata's own, with what each replaces and its fallback. Every material is Prismata's own rendering. roles: how this platform presents each role of the component model (3A, Meridian, 16 December 2026), ruled for every web library on 22 December 2026 (d106io). Every web library (react, vue, svelte, angular, web-components) shares this register.",
   "platform": "web",
   "materials": {
     "plastic": {
@@ -30,56 +30,75 @@
       "implementation": "the label fill, 55% light and 60% dark, with a 1.95px feather"
     }
   },
-  "components": {},
+  "components": {
+    "terminal": {
+      "availability": "not-applicable",
+      "ruling": "Meridian, 22 December 2026 (d106io; Prismata Svelte D-8)",
+      "why": "A terminal is the operating system's, not a web page's.",
+      "evidence": [
+        "svelte/docs/design.md, decision D-8, ruled with Prismata Vue and Angular (d106io)"
+      ],
+      "reviewedFor": "every browser"
+    },
+    "border-beam": {
+      "availability": "not-applicable",
+      "ruling": "Meridian, 22 December 2026 (d106io; Prismata Svelte D-8)",
+      "why": "Not drawn for the web.",
+      "evidence": [
+        "svelte/docs/design.md, decision D-8, ruled with Prismata Vue and Angular (d106io)"
+      ],
+      "reviewedFor": "every browser"
+    }
+  },
   "technologies": {},
   "roles": {
     "action": {
       "semantics": "A native <button> (role button); a link that acts is still a button",
-      "status": "proposed"
+      "status": "ruled"
     },
     "container": {
       "semantics": "role group with an accessible name",
-      "status": "proposed"
+      "status": "ruled"
     },
     "overlay": {
       "semantics": "A <dialog> for a modal (showModal) or a popover (the popover attribute), with its trigger naming it; role menu, tooltip or dialog as the overlay is",
-      "status": "proposed"
+      "status": "ruled"
     },
     "display": {
       "semantics": "No role: presentational (aria-hidden where it only decorates)",
-      "status": "proposed"
+      "status": "ruled"
     },
     "media": {
       "semantics": "An <img> with alt text, or a <figure> with its <figcaption>; decorative pictures alt=\"\"",
-      "status": "proposed"
+      "status": "ruled"
     },
     "navigation": {
       "semantics": "A native <a href>",
-      "status": "proposed"
+      "status": "ruled"
     },
     "text-entry": {
       "semantics": "A native <input> or <textarea> with a <label>; aria-invalid and aria-describedby for the helper",
-      "status": "proposed"
+      "status": "ruled"
     },
     "choice": {
       "semantics": "Native <input type=checkbox|radio> or <select>; a custom list is role listbox (combobox for a typed field) with role option rows and aria-selected",
-      "status": "proposed"
+      "status": "ruled"
     },
     "toggle": {
       "semantics": "A native <input type=checkbox role=switch>, or a <button> with aria-pressed",
-      "status": "proposed"
+      "status": "ruled"
     },
     "range": {
       "semantics": "A native <input type=range>; a custom one is role slider with aria-valuemin, aria-valuemax and aria-valuenow",
-      "status": "proposed"
+      "status": "ruled"
     },
     "status": {
       "semantics": "role status (a polite live region) for a message that arrives, role alert only when it is urgent; role progressbar with aria-valuenow for progress (no value while indeterminate); role meter for a proportion",
-      "status": "proposed"
+      "status": "ruled"
     },
     "chart": {
       "semantics": "An <svg> or canvas with role img and an accessible name, and the same data as a table for assistive technology",
-      "status": "proposed"
+      "status": "ruled"
     }
   }
 }
