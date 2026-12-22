@@ -8,6 +8,9 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ### Changed
 
+- **The rich text editor's shell follows R-50.** Its well sits the field rim inside the shell
+  (12pt comfortable, 4pt compact), as every field's does, where it sat 9px inside at both
+  densities (#71).
 - **The button's light is the narrow band the baseline draws** (Meridian, 21 December 2026).
   The sheen's stops sit where Sketch draws the record's, at 30.4%, 42.36%, 48.6% and 57.44%,
   where the web drew 20%, 43%, 55% and 72%. `prismata.json` publishes them as `control.light`,

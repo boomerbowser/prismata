@@ -4030,8 +4030,9 @@ dialog.pr-dialog:has(> .pr-dialog-reading):not([open]) {
 
 /* The editor's frame: a field shell holding a toolbar and an editable surface.
  * The shell is an inline control by default; holding an editor it becomes a
- * column at the content radius, padded by its own Haze inset so the toolbar
- * and the text sit on the well. The selector is (0,2,0), so it outranks the
+ * column at the content radius. Its well sits the field rim inside the shell's
+ * outer edge, as every field's does (R-50: 12pt comfortable, 4pt compact,
+ * measured outside the 1px boundary; rich-text-surface is in floors.fieldRim.ids). The selector is (0,2,0), so it outranks the
  * shell's own (0,1,0) inline layout and 20px radius in this layer; written in
  * `:where()`, as first drafted, it lost to both and centred the toolbar. */
 .pr-field-shell:has(> .pr-editor) {
@@ -4041,7 +4042,7 @@ dialog.pr-dialog:has(> .pr-dialog-reading):not([open]) {
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
-    padding: var(--pr-haze-inset);
+    padding: calc(var(--pr-field-rim, 12px) - 1px);
     border-radius: var(--pr-radius);
 }
 
