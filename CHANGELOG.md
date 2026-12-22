@@ -12,6 +12,10 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
   model names, with the baseline record's value at that path, its unit and the parts that use
   it. Before, 40 of the 42 paths resolved only in `baseline/record/seed.json`, which no package
   ships (N-3 of the native export request).
+- **Keyframes as numbers.** Every recipe in `motion-recipes.json` carries `frames` beside its
+  CSS `keyframes`: each keyframe by property and offset, with lengths in pt, angles in degrees
+  and clips as shapes. A deformation that keeps its area is one `stretch`, so it keeps its area
+  at every instant of an interrupted motion (N-5).
 
 ## [5.0.2] - 2026-12-21
 

@@ -18,6 +18,7 @@
  * face to bend, so it carries no bend track. Loading's three tracks are `parts` (R-7). */
 const fs = require('node:fs');
 const path = require('node:path');
+const { framesOf } = require('./motion-numbers.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const FILE = path.join(ROOT, 'packages/npm/tokens/motion-recipes.json');
@@ -110,11 +111,21 @@ function ruled(current) {
     if (prior.spring) next.spring = prior.spring;
     out.push(next);
   }
-  return { ...current, recipes: out };
+  /* Each keyframe also as numbers, beside the CSS it was read from (N-5). */
+  const withFrames = out.map((r) => {
+    const next = {};
+    for (const [k, v] of Object.entries(r)) {
+      if (k === 'frames') continue;
+      next[k] = v;
+      if (k === 'keyframes') next.frames = framesOf(v);
+    }
+    return next;
+  });
+  return { ...current, recipes: withFrames };
 }
 
 /* What the record decides, compared field by field; springs are tools/fit-springs.cjs's. */
-const OWNED = ['duration', 'keyframes', 'material', 'tracks', 'partWay', 'arrival', 'timing', 'parts', 'category', 'label', 'use'];
+const OWNED = ['duration', 'keyframes', 'frames', 'material', 'tracks', 'partWay', 'arrival', 'timing', 'parts', 'category', 'label', 'use'];
 function differences(current, expected) {
   const found = [];
   const byId = new Map(current.recipes.map((r) => [r.id, r]));
