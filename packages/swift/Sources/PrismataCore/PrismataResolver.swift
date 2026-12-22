@@ -58,7 +58,10 @@ public struct PrismataPaintLayer: Hashable, Sendable {
     public init(inset: Bool, x: Double, y: Double, sigma: Double, spread: Double = 0, colour: PrismataColor) { self.inset = inset; self.x = x; self.y = y; self.sigma = sigma; self.spread = spread; self.colour = colour }
 }
 /// A gradient stop. Between stops, colour and alpha are mixed apart, as Sketch mixes them.
-public struct PrismataColourStop: Hashable, Sendable { public let at: Double, colour: PrismataColor }
+public struct PrismataColourStop: Hashable, Sendable {
+    public let at: Double, colour: PrismataColor
+    public init(at: Double, colour: PrismataColor) { self.at = at; self.colour = colour }
+}
 /// A control's shell in one state. Every state's list has the same slots, so two can be mixed layer by layer.
 public struct PrismataStatePaint: Hashable, Sendable { public let layers: [PrismataPaintLayer], offset, lightOpacity, padSqueeze: Double }
 public struct PrismataFloors: Hashable, Sendable { public let textEdge, textLine, edge, corner, gap, nest, beside, mark: Double }
@@ -106,6 +109,14 @@ public struct PrismataResolved: Sendable {
 }
 public enum PrismataTextStep: String, CaseIterable, Sendable {
     case display, title, heading, subheading, body, caption
+    /// The step's weight on Manrope's axis, as the boards set it (weightOf in the baseline's builder).
+    public var weight: Double {
+        switch self {
+        case .display, .title, .heading: return PrismataPaint.headingWeight
+        case .subheading: return 600
+        case .body, .caption: return PrismataPaint.bodyWeight
+        }
+    }
     var values: (ratio: Double, leading: Double, tracking: Double) {
         let s = Prismata.tokens.semantic.typography.scale.self
         switch self {
@@ -120,7 +131,8 @@ public enum PrismataTextStep: String, CaseIterable, Sendable {
 }
 
 extension PrismataRoles {
-    /// A role by the record's name, such as "primary-soft".
+    /// A role by the name the component model uses, such as "primary-soft".
+    public subscript(role role: String) -> PrismataColor { named(role) }
     func named(_ role: String) -> PrismataColor {
         switch role {
         case "canvas": return canvas
@@ -171,10 +183,6 @@ struct RGB: Hashable {
 }
 
 public enum PrismataResolver {
-    /// Sketch draws a shadow's blur of 1 as a sigma of 0.435; the builder converts outer layers and
-    /// hands inner ones over as written.
-    static let innerSigma = 0.435
-
     public static func resolve(_ preferences: PrismataPreferences = .init(), mode: PrismataMode) -> PrismataResolved {
         let s = preferences.normalised, dark = mode == .dark, e = s.elevation / 100
         let source = s.customPalette.map { dark ? $0.dark : $0.light } ?? s.palette.roles(mode)
@@ -217,7 +225,7 @@ public enum PrismataResolver {
             return base.mixed(to == "black" ? .black : to == "white" ? .white : named(to), i.amount ?? 0)
         }
         func painted(_ l: PrismataLayerRecipe, scale k: Double = 1, colour: PrismataColor) -> PrismataPaintLayer {
-            l.inset ? PrismataPaintLayer(inset: true, x: l.x, y: l.y, sigma: l.blur * innerSigma, colour: colour)
+            l.inset ? PrismataPaintLayer(inset: true, x: l.x, y: l.y, sigma: l.blur * PrismataPaint.innerSigma, colour: colour)
                 : PrismataPaintLayer(inset: false, x: l.x * k, y: l.y * k, sigma: l.blur * k / 2, colour: colour)
         }
         var shadows: [PrismataElevation: [PrismataPaintLayer]] = [:]
