@@ -66,6 +66,8 @@ run('tools/build-typed-exports.cjs');
 run('tools/build-swift-core.cjs');
 /* The icon set as path data, and its Rust, Kotlin and Swift forms (PrismataIcons). */
 run('tools/build-icon-exports.cjs');
+/* The web's reading of the model, for every Prismata Web library (d106io): web/map.json and web/layout.css. */
+run('tools/build-web-map.cjs');
 run('tools/build-reference.cjs');
 
 console.log('Built the token data, the exported theme and the reference sections.');
