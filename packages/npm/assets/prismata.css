@@ -29,8 +29,8 @@
 :is(.pr-plastic,.pr-foundation,.pr-overlay,.pr-mirage),.pr-dialog::backdrop{--pr-atmosphere-image:radial-gradient(ellipse 58% 44% at 26% 34%,var(--pr-atmosphere-glow),transparent 72%),radial-gradient(ellipse 134.35% 124.45% at 5% 12%,var(--pr-atmosphere-one),transparent 64%),radial-gradient(ellipse 135.76% 124.45% at 96% 88%,var(--pr-atmosphere-two),transparent 63%)}
 :is(.pr-plastic,.pr-foundation){background-color:var(--pr-canvas);background-image:var(--pr-atmosphere-image);isolation:isolate}
 :is(.pr-haze,.pr-surface){background:var(--pr-surface);border:1px solid var(--pr-edge);border-radius:var(--pr-radius);box-shadow:var(--pr-shadow-content);color:var(--pr-text)}
-:is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass){position:relative;isolation:isolate;border:1px solid var(--pr-rim);box-shadow:var(--pr-shadow-panel);border-radius:calc(var(--pr-radius) + 6px)}
-:is(.pr-frost,.pr-acrylic)::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;background-color:var(--pr-frost-fill);background-image:url('grain-overlay.svg');-webkit-backdrop-filter:blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness));backdrop-filter:blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))}
+.pr-frost,:is(.pr-resin,.pr-glass){position:relative;isolation:isolate;border:1px solid var(--pr-rim);box-shadow:var(--pr-shadow-panel);border-radius:calc(var(--pr-radius) + 6px)}
+.pr-frost::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;background-color:var(--pr-frost-fill);background-image:url('grain-overlay.svg');-webkit-backdrop-filter:blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness));backdrop-filter:blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))}
 :is(.pr-resin,.pr-glass){border-radius:999px;box-shadow:var(--pr-shadow-float)}
 .pr-well{background:var(--pr-surface);border-radius:calc(var(--pr-radius) - 7px);color:var(--pr-text);border:1px solid var(--pr-edge)}
 .pr-button{min-height:48px;padding:12px 24px;border-radius:999px;border:1px solid transparent;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;line-height:1.3}
@@ -94,14 +94,14 @@ dialog.pr-dialog{position:fixed}
   .pr-dialog::before,.pr-dialog::after{display:none}
   .pr-dialog-reading{background:Canvas!important;color:CanvasText!important;border:1px solid CanvasText;box-shadow:none!important}
   .pr-dialog-reading::before{display:none}
-}:root,[data-prismata-overlay]{--pr-overlay-name:glimmer;--pr-overlay-is-glimmer: ;--pr-overlay-is-reverie:initial;--pr-overlay-is-oasis:initial;--pr-overlay-is-aura:initial;--pr-overlay-is-sky:initial}[data-prismata-overlay=reverie]{--pr-overlay-name:reverie;--pr-overlay-is-glimmer:initial;--pr-overlay-is-reverie: }[data-prismata-overlay=oasis]{--pr-overlay-name:oasis;--pr-overlay-is-glimmer:initial;--pr-overlay-is-oasis: }[data-prismata-overlay=aura]{--pr-overlay-name:aura;--pr-overlay-is-glimmer:initial;--pr-overlay-is-aura: }[data-prismata-overlay=sky]{--pr-overlay-name:sky;--pr-overlay-is-glimmer:initial;--pr-overlay-is-sky: }:is(.pr-overlay,.pr-mirage){position:relative;isolation:isolate;background:transparent}:is(.pr-overlay,.pr-mirage)::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;--_sky-op:var(--pr-overlay-is-sky) .88;opacity:var(--_sky-op,1)}:is(.pr-overlay,.pr-mirage)::before,.pr-dialog::backdrop{--_p-glimmer:var(--pr-overlay-glimmer);--_p-reverie:var(--pr-overlay-grain,url('grain-overlay.svg')) var(--pr-overlay-reverie);--_p-oasis:var(--pr-overlay-oasis);--_p-aura:var(--pr-overlay-aura);--_p-sky:var(--pr-atmosphere-image) var(--pr-canvas);--_b-glimmer:blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness));--_b-reverie:blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness));--_glimmer:var(--pr-overlay-is-glimmer) var(--_p-glimmer);--_reverie:var(--pr-overlay-is-reverie) var(--_p-reverie);--_oasis:var(--pr-overlay-is-oasis) var(--_p-oasis);--_aura:var(--pr-overlay-is-aura) var(--_p-aura);--_sky:var(--pr-overlay-is-sky) var(--_p-sky);--_f-glimmer:var(--pr-overlay-is-glimmer) var(--_b-glimmer);--_f-reverie:var(--pr-overlay-is-reverie) var(--_b-reverie);background:var(--_reverie,var(--_oasis,var(--_aura,var(--_sky,var(--_glimmer)))));-webkit-backdrop-filter:var(--_f-reverie,var(--_f-glimmer,none));backdrop-filter:var(--_f-reverie,var(--_f-glimmer,none))}.pr-dialog::backdrop{--_sky-filter:var(--pr-overlay-is-sky) opacity(.88);filter:var(--_sky-filter,none)}:is(.pr-overlay,.pr-mirage):has(> :is(.pr-frost,.pr-acrylic))::before,dialog:is(.pr-frost,.pr-acrylic)::backdrop{background:var(--_oasis,var(--_aura,var(--_sky,var(--_p-glimmer))));--_f-frost-r21:var(--pr-overlay-is-reverie) var(--_b-glimmer);-webkit-backdrop-filter:var(--_f-frost-r21,var(--_f-glimmer,none));backdrop-filter:var(--_f-frost-r21,var(--_f-glimmer,none))}
-[data-effects=opaque] :is(.pr-frost,.pr-acrylic),[data-effects=opaque] :is(.pr-resin,.pr-glass){background:var(--pr-surface);border-color:var(--pr-outline)}[data-effects=opaque] :is(.pr-frost,.pr-acrylic)::before{display:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-@supports not (backdrop-filter:blur(1px)){:is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass){background:var(--pr-surface);border-color:var(--pr-outline)}:is(.pr-frost,.pr-acrylic)::before,:is(.pr-resin,.pr-glass)::before,:is(.pr-resin,.pr-glass)::after{display:none}}
-@media(prefers-reduced-transparency:reduce){:is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass){background:var(--pr-surface)}:is(.pr-frost,.pr-acrylic)::before{display:none;-webkit-backdrop-filter:none;backdrop-filter:none}}
+}:root,[data-prismata-overlay]{--pr-overlay-name:glimmer;--pr-overlay-is-glimmer: ;--pr-overlay-is-reverie:initial;--pr-overlay-is-oasis:initial;--pr-overlay-is-aura:initial;--pr-overlay-is-sky:initial}[data-prismata-overlay=reverie]{--pr-overlay-name:reverie;--pr-overlay-is-glimmer:initial;--pr-overlay-is-reverie: }[data-prismata-overlay=oasis]{--pr-overlay-name:oasis;--pr-overlay-is-glimmer:initial;--pr-overlay-is-oasis: }[data-prismata-overlay=aura]{--pr-overlay-name:aura;--pr-overlay-is-glimmer:initial;--pr-overlay-is-aura: }[data-prismata-overlay=sky]{--pr-overlay-name:sky;--pr-overlay-is-glimmer:initial;--pr-overlay-is-sky: }:is(.pr-overlay,.pr-mirage){position:relative;isolation:isolate;background:transparent}:is(.pr-overlay,.pr-mirage)::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;--_sky-op:var(--pr-overlay-is-sky) .88;opacity:var(--_sky-op,1)}:is(.pr-overlay,.pr-mirage)::before,.pr-dialog::backdrop{--_p-glimmer:var(--pr-overlay-glimmer);--_p-reverie:var(--pr-overlay-grain,url('grain-overlay.svg')) var(--pr-overlay-reverie);--_p-oasis:var(--pr-overlay-oasis);--_p-aura:var(--pr-overlay-aura);--_p-sky:var(--pr-atmosphere-image) var(--pr-canvas);--_b-glimmer:blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness));--_b-reverie:blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness));--_glimmer:var(--pr-overlay-is-glimmer) var(--_p-glimmer);--_reverie:var(--pr-overlay-is-reverie) var(--_p-reverie);--_oasis:var(--pr-overlay-is-oasis) var(--_p-oasis);--_aura:var(--pr-overlay-is-aura) var(--_p-aura);--_sky:var(--pr-overlay-is-sky) var(--_p-sky);--_f-glimmer:var(--pr-overlay-is-glimmer) var(--_b-glimmer);--_f-reverie:var(--pr-overlay-is-reverie) var(--_b-reverie);background:var(--_reverie,var(--_oasis,var(--_aura,var(--_sky,var(--_glimmer)))));-webkit-backdrop-filter:var(--_f-reverie,var(--_f-glimmer,none));backdrop-filter:var(--_f-reverie,var(--_f-glimmer,none))}.pr-dialog::backdrop{--_sky-filter:var(--pr-overlay-is-sky) opacity(.88);filter:var(--_sky-filter,none)}:is(.pr-overlay,.pr-mirage):has(> .pr-frost)::before,dialog.pr-frost::backdrop{background:var(--_oasis,var(--_aura,var(--_sky,var(--_p-glimmer))));--_f-frost-r21:var(--pr-overlay-is-reverie) var(--_b-glimmer);-webkit-backdrop-filter:var(--_f-frost-r21,var(--_f-glimmer,none));backdrop-filter:var(--_f-frost-r21,var(--_f-glimmer,none))}
+[data-effects=opaque] .pr-frost,[data-effects=opaque] :is(.pr-resin,.pr-glass){background:var(--pr-surface);border-color:var(--pr-outline)}[data-effects=opaque] .pr-frost::before{display:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+@supports not (backdrop-filter:blur(1px)){.pr-frost,:is(.pr-resin,.pr-glass){background:var(--pr-surface);border-color:var(--pr-outline)}.pr-frost::before,:is(.pr-resin,.pr-glass)::before,:is(.pr-resin,.pr-glass)::after{display:none}}
+@media(prefers-reduced-transparency:reduce){.pr-frost,:is(.pr-resin,.pr-glass){background:var(--pr-surface)}.pr-frost::before{display:none;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}button:active:not(:disabled){transform:none}}
-@media(forced-colors:active){:is(.pr-plastic,.pr-foundation),:is(.pr-haze,.pr-surface),.pr-bubble,:is(.pr-frost,.pr-acrylic),:is(.pr-resin,.pr-glass),.pr-well,.pr-dock-inner{background:Canvas!important;color:CanvasText!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid CanvasText}:is(.pr-frost,.pr-acrylic)::before{display:none;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.pr-button,.pr-status{forced-color-adjust:auto;border:1px solid ButtonText}.pr-dock button[aria-pressed=true]{outline:2px solid Highlight}button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline-color:Highlight}}
+@media(forced-colors:active){:is(.pr-plastic,.pr-foundation),:is(.pr-haze,.pr-surface),.pr-bubble,.pr-frost,:is(.pr-resin,.pr-glass),.pr-well,.pr-dock-inner{background:Canvas!important;color:CanvasText!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid CanvasText}.pr-frost::before{display:none;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.pr-button,.pr-status{forced-color-adjust:auto;border:1px solid ButtonText}.pr-dock button[aria-pressed=true]{outline:2px solid Highlight}button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline-color:Highlight}}
 
-/* Smooth optical body and illuminated rim distinguish Glass from grainy Acrylic. */
+/* Smooth optical body and illuminated rim distinguish Resin from grainy Frost. */
 :is(.pr-resin,.pr-glass)::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background-color:var(--pr-resin-fill);background-image:linear-gradient(145deg,rgba(255,255,255,.23),transparent 32%,transparent 69%,rgba(255,255,255,.10));-webkit-backdrop-filter:blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness));backdrop-filter:blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))}
 :is(.pr-resin,.pr-glass)::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 1px 1px 1px color-mix(in srgb,var(--pr-resin-inner-light,#fff) 72%,transparent),inset -1px -1px 1px color-mix(in srgb,var(--pr-resin-inner-light,#fff) 28%,transparent)}
 [data-effects=opaque] :is(.pr-resin,.pr-glass)::before,[data-effects=opaque] :is(.pr-resin,.pr-glass)::after{display:none;-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -3321,21 +3321,21 @@ dialog.pr-dialog:has(> .pr-dialog-reading):not([open]) {
 /* Frost, pane. The content radius, 28px, instead of the panel's 34px: a pane
    that sits beside content rather than over it, such as a navigation rail, a
    filter panel, a tour step or a workspace pane. */
-:is(.pr-frost,.pr-acrylic).pane {
+.pr-frost.pane {
     border-radius: var(--pr-radius);
 }
 
 /* Frost, flat. No grain. A pane that holds a long column of controls or rows
    shows the grain as noise behind them; the fill, rim, blur and shadow are
    unchanged. */
-:is(.pr-frost,.pr-acrylic).flat::before {
+.pr-frost.flat::before {
     background-image: none;
 }
 
 /* Frost, docked. A pane docked to the edges of the window, such as an app bar
    or a sidebar: no rim, no radius and no shadow, because it does not float.
    The side it shares with content is the component's to draw. */
-:is(.pr-frost,.pr-acrylic).docked {
+.pr-frost.docked {
     border: 0;
     border-radius: 0;
     box-shadow: none;
@@ -3344,7 +3344,7 @@ dialog.pr-dialog:has(> .pr-dialog-reading):not([open]) {
 /* Frost, sheet. A pane that slides over content from an edge, such as a
    drawer: the `--pr-edge` rim, the content radius and the float shadow. Which
    corners square off against the edge is the component's geometry. */
-:is(.pr-frost,.pr-acrylic).sheet {
+.pr-frost.sheet {
     border: 1px solid var(--pr-edge);
     border-radius: var(--pr-radius);
     box-shadow: var(--pr-shadow-float);
@@ -3356,10 +3356,10 @@ dialog.pr-dialog:has(> .pr-dialog-reading):not([open]) {
    grain's opacity. The inset is `--pr-frost-reading-inset`, defaulting to
    `--pr-haze-inset`; a component sets the former, never the latter, because
    controls nested inside read `--pr-haze-inset` for their own pads. */
-:is(.pr-frost,.pr-acrylic).reading {
+.pr-frost.reading {
     --pr-frost-reading-inset: var(--pr-haze-inset);
 }
-:is(.pr-frost,.pr-acrylic).reading::after {
+.pr-frost.reading::after {
     content: '';
     position: absolute;
     inset: var(--pr-frost-reading-inset);
@@ -3369,18 +3369,18 @@ dialog.pr-dialog:has(> .pr-dialog-reading):not([open]) {
     background: var(--pr-haze-fill);
     filter: blur(var(--pr-haze-feather));
 }
-[data-effects=opaque] :is(.pr-frost,.pr-acrylic).reading::after {
+[data-effects=opaque] .pr-frost.reading::after {
     background: var(--pr-surface);
     filter: none;
 }
 @media (prefers-reduced-transparency:reduce) {
-:is(.pr-frost,.pr-acrylic).reading::after {
+.pr-frost.reading::after {
     background: var(--pr-surface);
     filter: none;
 }
 }
 @media (forced-colors:active) {
-:is(.pr-frost,.pr-acrylic).reading::after {
+.pr-frost.reading::after {
     display: none;
 }
 }
@@ -3798,7 +3798,7 @@ dialog.pr-dialog:has(> .pr-dialog-reading):not([open]) {
    highlighted text, a floating format bar. Transient overlays are Frost
    (R15e); this is the popover with the pill silhouette and the dock's spacing,
    because what it holds is a row of 48px targets and not a paragraph. */
-:is(.pr-frost,.pr-acrylic).bar {
+.pr-frost.bar {
     display: inline-flex;
     align-items: center;
     gap: 2px;
@@ -4111,7 +4111,7 @@ dialog.pr-dialog:has(> .pr-dialog-reading):not([open]) {
     -webkit-backdrop-filter: var(--pr-bend);
     backdrop-filter: var(--pr-bend);
 }
-[data-pr-bend][data-pr-bend]:where(.pr-frost, .pr-acrylic, .pr-resin, .pr-glass, .pr-dock, .pr-table-scroll, .pr-frost-haze, .pr-dialog)::before {
+[data-pr-bend][data-pr-bend]:where(.pr-frost, .pr-resin, .pr-glass, .pr-dock, .pr-table-scroll, .pr-frost-haze, .pr-dialog)::before {
     -webkit-backdrop-filter: var(--pr-bend);
     backdrop-filter: var(--pr-bend);
 }

@@ -29,8 +29,8 @@ const expect = (where, needle, why) => {
 const m = read('packages/npm/tokens/prismata.json').material;
 const pct = v => `${Math.round(v * 100)}%`;
 for (const [needle, why] of [
-  [`${m.acrylicBlur}px`, 'Frost diffusion (primitive.material.acrylicBlur)'],
-  [`${m.acrylicSaturation}%`, 'Frost saturation'],
+  [`${m.frostBlur}px`, 'Frost diffusion (primitive.material.frostBlur)'],
+  [`${m.frostSaturation}%`, 'Frost saturation'],
   [`${m.glassBlur}px`, 'Resin diffusion'],
   [`${m.glassSaturation}%`, 'Resin saturation'],
   [pct(m.glassOpacity), 'Resin fill, fixed by the material'],

@@ -242,7 +242,7 @@ function materialRecipeTable() {
   const pct = v => `${Math.round(v * 100)}%`;
   const rows = [
     ['Plastic', 'Opaque. No backdrop filter at all.', 'None'],
-    ['Frost', `${r.acrylicBlur}px blur, ${r.acrylicSaturation}% saturation`, `grain ${r.grainOpacity}`],
+    ['Frost', `${r.frostBlur}px blur, ${r.frostSaturation}% saturation`, `grain ${r.grainOpacity}`],
     ['Resin', `${r.glassBlur}px blur, ${r.glassSaturation}% saturation`, `fixed ${pct(r.glassOpacity)} fill, both modes`],
     ['Haze', `${pct(r.contentOpacity)} content fill`, `${r.contentFeather}px feather`],
     ['Stone', `${pct(r.labelVeil)} light / ${pct(r.labelVeilDark)} dark`, `${r.stoneFeather || r.contentFeather}px feather`],

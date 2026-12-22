@@ -45,7 +45,7 @@
 
 @layer prismata.reset {
 
-:where([data-prismata-fidelity=lite]) :is(.pr-frost,.pr-acrylic) {
+:where([data-prismata-fidelity=lite]) .pr-frost {
   -webkit-backdrop-filter: none; backdrop-filter: none;
   background-color: var(--pr-atmosphere-base, var(--pr-canvas));
   background-image: linear-gradient(var(--pr-frost-fill), var(--pr-frost-fill)), var(--pr-atmosphere-image, none);
@@ -58,7 +58,7 @@
    paint; on Plastic, or anywhere unmarked, a Resin plane paints the frozen
    atmosphere itself so content behind it stays hidden. */
 :where([data-prismata-fidelity=lite]) :is(.pr-plastic,.pr-foundation) { --pr-lite-under: initial; }
-:where([data-prismata-fidelity=lite]) :is(.pr-frost,.pr-acrylic,.pr-haze,.pr-surface,.pr-well,.pr-bubble,.pr-content-fill) {
+:where([data-prismata-fidelity=lite]) :is(.pr-frost,.pr-haze,.pr-surface,.pr-well,.pr-bubble,.pr-content-fill) {
   --pr-lite-under: linear-gradient(transparent, transparent);
 }
 
@@ -75,7 +75,7 @@
   background-size: var(--pr-lite-w, 100vw) var(--pr-lite-h, 100vh);
   background-position: calc(-1 * var(--pr-lite-x, 0px)) calc(-1 * var(--pr-lite-y, 0px));
 }
-:where([data-prismata-fidelity=lite]) :is(.pr-frost,.pr-acrylic,.pr-resin,.pr-glass,.pr-dock,.pr-table-scroll,.pr-dialog)::before {
+:where([data-prismata-fidelity=lite]) :is(.pr-frost,.pr-resin,.pr-glass,.pr-dock,.pr-table-scroll,.pr-dialog)::before {
   -webkit-backdrop-filter: none; backdrop-filter: none;
   background-color: transparent;
 }
@@ -101,7 +101,7 @@
    is taken off and prismata.css's surface returned for Frost and the Resin
    planes, the values it gives them under that preference. */
 @media (prefers-reduced-transparency: reduce) {
-  :where([data-prismata-fidelity]) :is(.pr-frost,.pr-acrylic),
+  :where([data-prismata-fidelity]) .pr-frost,
   :where([data-prismata-fidelity]) :is(.pr-resin,.pr-glass):not(.pr-dock-inner),
   :where([data-prismata-fidelity]) .pr-dock,
   :where([data-prismata-fidelity]) .pr-table-scroll,
@@ -179,7 +179,7 @@
 @media (forced-colors: active) {
   :where([data-prismata-fidelity]) [data-pr-light][data-pr-light] { background-image: none !important; }
   :where([data-prismata-fidelity]) :is(button,a.pr-button,.pr-control)[data-pr-light]::before { background-image: none !important; }
-  :where([data-prismata-fidelity]) :is(.pr-frost,.pr-acrylic,.pr-resin,.pr-glass,.pr-dock,.pr-table-scroll,.pr-dialog,.pr-frost-haze) { background-image: none !important; }
+  :where([data-prismata-fidelity]) :is(.pr-frost,.pr-resin,.pr-glass,.pr-dock,.pr-table-scroll,.pr-dialog,.pr-frost-haze) { background-image: none !important; }
 }
 
 }

@@ -737,8 +737,8 @@
     }
   },
   "material": {
-    "acrylicBlur": 40,
-    "acrylicSaturation": 125,
+    "frostBlur": 40,
+    "frostSaturation": 125,
     "frostDistortion": 0.5,
     "frostDepth": 0.5,
     "glassBlur": 6,
@@ -754,7 +754,7 @@
     "stoneFeather": 1.95,
     "mirageColor": "#111525",
     "mirageOpacity": 0.38,
-    "micaInactive": {
+    "plasticInactive": {
       "light": "#f1f1f3",
       "dark": "#202126"
     },
@@ -2496,37 +2496,31 @@
     "plastic": {
       "name": "Plastic",
       "role": "Opaque contextual foundation",
-      "inspiration": "Microsoft Mica",
       "primitive": ".pr-plastic"
     },
     "frost": {
       "name": "Frost",
       "role": "Diffused intermediate surface",
-      "inspiration": "Microsoft Acrylic",
       "primitive": ".pr-frost"
     },
     "resin": {
       "name": "Resin",
       "role": "Floating optical control surface",
-      "inspiration": "Apple Liquid Glass",
       "primitive": ".pr-resin"
     },
     "haze": {
       "name": "Haze",
       "role": "Soft content fill",
-      "inspiration": "Prismata solid content recipe",
       "primitive": ".pr-haze"
     },
     "stone": {
       "name": "Stone",
       "role": "Protected label backing",
-      "inspiration": "Prismata protected-label veil",
       "primitive": ".pr-stone"
     },
     "mirage": {
       "name": "Mirage",
       "role": "Chromatic diffusion and dark modal separation",
-      "inspiration": "Modal smoke/scrim pattern",
       "primitive": ".pr-mirage and dialog::backdrop"
     }
   }

@@ -59,7 +59,7 @@
 
   function overlayFor(overlay, panel) {
     const choice = typeof overlay === 'string' && OVERLAYS.includes(overlay) ? overlay : 'glimmer';
-    if (choice === 'reverie' && (panel === 'frost' || panel === 'acrylic')) return 'glimmer';
+    if (choice === 'reverie' && panel === 'frost') return 'glimmer';
     return choice;
   }
 

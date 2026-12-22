@@ -46,8 +46,8 @@ const MODE_ROLES = {
 };
 
 const MATERIAL_ROLES = {
-  acrylicBlur: ['frost.diffusion', 'dimension', 'Frost backdrop diffusion'],
-  acrylicSaturation: ['frost.saturation', 'number', 'Frost backdrop saturation, percent'],
+  frostBlur: ['frost.diffusion', 'dimension', 'Frost backdrop diffusion'],
+  frostSaturation: ['frost.saturation', 'number', 'Frost backdrop saturation, percent'],
   frostDistortion: ['frost.distortion', 'number', 'Frost glass distortion'],
   frostDepth: ['frost.depth', 'number', 'Frost glass depth'],
   glassBlur: ['resin.diffusion', 'dimension', 'Resin backdrop diffusion'],
@@ -125,7 +125,7 @@ function migrate() {
     const value = type === 'dimension' ? dim(raw) : raw;
     set(out.primitive, `material.${key}`, leaf(type, value));
   }
-  for (const [mode, value] of Object.entries(m.micaInactive)) {
+  for (const [mode, value] of Object.entries(m.plasticInactive)) {
     set(out.primitive, `material.plasticInactive.${mode}`, leaf('color', value));
   }
   for (const [mode, value] of Object.entries(m.glassBrightness)) {
@@ -240,25 +240,21 @@ function migrate() {
       `Viewport width at which the ${name} layout begins`));
   }
 
-  /* The material vocabulary was renamed Mica to Plastic, Acrylic to Frost and
-     Glass to Resin. Both names still ship so existing adopters keep working;
-     the removal version is named here, at the moment of deprecation. */
+  /* The material vocabulary renamed Glass to Resin, Content to Haze and Label
+     to Stone. Both names still ship so existing adopters keep working; the
+     removal version is named here, at the moment of deprecation. */
   out.$deprecated = {
     removedIn: '3.0.0',
     reason: 'Superseded by the named material vocabulary. Two names for one concept is a documentation and tooling problem that multiplies across platform libraries.',
     tokens: {
-      '--pr-acrylic-fill': '--pr-frost-fill',
-      '--pr-acrylic-blur': '--pr-frost-blur',
-      '--pr-acrylic-saturation': '--pr-frost-saturation',
       '--pr-glass-fill': '--pr-resin-fill',
       '--pr-glass-blur': '--pr-resin-blur',
       '--pr-glass-saturation': '--pr-resin-saturation',
-      '--pr-mica-inactive': '--pr-plastic-inactive',
       '--pr-content-fill': '--pr-haze-fill',
       '--pr-content-feather': '--pr-haze-feather',
       '--pr-label-fill': '--pr-stone-fill',
     },
-    classes: { '.pr-acrylic': '.pr-frost', '.pr-glass': '.pr-resin' },
+    classes: { '.pr-glass': '.pr-resin' },
   };
 
   /* component: bindings that libraries implement against */
@@ -456,7 +452,7 @@ function buildFlat(tokens) {
     const raw = p.material[key].$value;
     flat.material[key] = type === 'dimension' ? unpx(raw) : raw;
   }
-  flat.material.micaInactive = {
+  flat.material.plasticInactive = {
     light: p.material.plasticInactive.light.$value,
     dark: p.material.plasticInactive.dark.$value,
   };

@@ -619,8 +619,8 @@ Raw values. A component never references a primitive directly: a primitive is wh
 
 | Token | Type | Value | Meaning |
 | --- | --- | --- | --- |
-| `primitive.material.acrylicBlur` | dimension | `40px` | None |
-| `primitive.material.acrylicSaturation` | number | `125` | None |
+| `primitive.material.frostBlur` | dimension | `40px` | None |
+| `primitive.material.frostSaturation` | number | `125` | None |
 | `primitive.material.glassBlur` | dimension | `6px` | None |
 | `primitive.material.glassSaturation` | number | `165` | None |
 | `primitive.material.frostDistortion` | number | `0.5` | None |
@@ -700,8 +700,8 @@ What a value means: the surface a card sits on, the duration a control settles o
 
 | Token | Type | Value | Meaning |
 | --- | --- | --- | --- |
-| `semantic.material.frost.diffusion` | dimension | `{primitive.material.acrylicBlur}` | Frost backdrop diffusion |
-| `semantic.material.frost.saturation` | number | `{primitive.material.acrylicSaturation}` | Frost backdrop saturation, percent |
+| `semantic.material.frost.diffusion` | dimension | `{primitive.material.frostBlur}` | Frost backdrop diffusion |
+| `semantic.material.frost.saturation` | number | `{primitive.material.frostSaturation}` | Frost backdrop saturation, percent |
 | `semantic.material.frost.grain` | number | `{primitive.material.grainOpacity}` | Frost grain opacity |
 | `semantic.material.frost.distortion` | number | `{primitive.material.frostDistortion}` | Frost glass distortion |
 | `semantic.material.frost.depth` | number | `{primitive.material.frostDepth}` | Frost glass depth |

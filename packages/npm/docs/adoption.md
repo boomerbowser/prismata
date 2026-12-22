@@ -132,9 +132,9 @@ A component library implements Prismata for one platform, in its own repository,
 
 ## Named material API and compatibility
 
-Use `.pr-plastic`, `.pr-frost`, `.pr-resin`, `.pr-haze`, `.pr-stone` and `.pr-mirage` for new integrations. The canonical JSON’s `materials` catalog records all six names, roles, inspirations and primitives. Named CSS variables include `--pr-plastic-inactive`, `--pr-frost-fill`, `--pr-resin-fill`, `--pr-haze-fill`, `--pr-stone-fill`, and `--pr-mirage-fill`, with matching blur/feather variables where applicable.
+Use `.pr-plastic`, `.pr-frost`, `.pr-resin`, `.pr-haze`, `.pr-stone` and `.pr-mirage` for new integrations. The canonical JSON’s `materials` catalog records all six names, roles and primitives. Named CSS variables include `--pr-plastic-inactive`, `--pr-frost-fill`, `--pr-resin-fill`, `--pr-haze-fill`, `--pr-stone-fill`, and `--pr-mirage-fill`, with matching blur/feather variables where applicable.
 
-The prior `.pr-foundation`, `.pr-acrylic`, `.pr-glass` and `.pr-surface` selectors remain compatibility aliases. Existing `--pr-acrylic-*`, `--pr-glass-*`, `--pr-content-*` and `--pr-label-fill` variables remain in exports alongside their named equivalents. These legacy identifiers do not define extra materials. Original reference copies retain their historical names and provenance.
+The prior `.pr-foundation`, `.pr-glass` and `.pr-surface` selectors remain compatibility aliases. Existing `--pr-glass-*`, `--pr-content-*` and `--pr-label-fill` variables remain in exports alongside their named equivalents. These legacy identifiers do not define extra materials. Original reference copies retain their historical names and provenance.
 
 Font licensing notices are retained in `reference/ASSET-NOTICES.md` and the font’s license file; they are not a Sources documentation page.
 
@@ -157,7 +157,7 @@ Prismata follows semantic versioning against a stated public contract. These are
 
 Anything else (internal selectors, generated file ordering, the preview site) may change in a patch release.
 
-**Deprecate before removing.** A deprecated name keeps working for at least one minor version, and the version that will remove it is named at the moment it is deprecated. Removal happens only in a major release. The legacy material vocabulary (`--pr-acrylic-*`, `--pr-glass-*`, `--pr-mica-*` and the `.pr-acrylic` and `.pr-glass` classes) is deprecated in 2.0.0 and will be removed in 3.0.0; they currently ship as aliases of the Frost, Resin and Plastic tokens.
+**Deprecate before removing.** A deprecated name keeps working for at least one minor version, and the version that will remove it is named at the moment it is deprecated. Removal happens only in a major release. The remaining legacy material vocabulary (`--pr-glass-*`, `--pr-content-*`, `--pr-label-fill` and the `.pr-glass` class) is deprecated and ships as aliases of the Resin, Haze and Stone tokens.
 
 Prismata publishes publicly to npm as `@prismata/core`:
 
