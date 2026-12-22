@@ -8,6 +8,10 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "ratio",
+    "min": "column"
+   },
    "uses": [
     "media-controls"
    ],
@@ -243,6 +247,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "min": "column"
+   },
    "uses": [
     "media-controls"
    ],
@@ -408,6 +417,11 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Bar",
@@ -498,6 +512,10 @@
    "role": "media",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "container",
+    "below": "reflow"
    },
    "uses": [
     "lightbox"
@@ -680,6 +698,12 @@
    "role": "overlay",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "grow",
+    "min": "column",
+    "max": "dialog"
    },
    "parts": [
     {

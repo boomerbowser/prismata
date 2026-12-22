@@ -35,7 +35,11 @@
         "antd:Layout",
         "mui:Box+Drawer"
       ],
-      "summary": "Plastic foundation, optional Frost sidebar and header, a content region, and a floating Resin destination group."
+      "summary": "Plastic foundation, optional Frost sidebar and header, a content region, and a floating Resin destination group.",
+      "sizing": {
+        "kind": "container",
+        "below": "reflow"
+      }
     },
     {
       "id": "container",
@@ -63,7 +67,10 @@
         "mui:Container",
         "antd:Layout.Content"
       ],
-      "summary": "Max-width reading column with responsive gutters."
+      "summary": "Max-width reading column with responsive gutters.",
+      "sizing": {
+        "kind": "container"
+      }
     },
     {
       "id": "grid",
@@ -91,7 +98,11 @@
         "mui:Grid",
         "antd:Row+Col"
       ],
-      "summary": "Column grid with a consistent gutter and responsive column counts."
+      "summary": "Column grid with a consistent gutter and responsive column counts.",
+      "sizing": {
+        "kind": "container",
+        "below": "reflow"
+      }
     },
     {
       "id": "simple-grid",
@@ -119,7 +130,11 @@
         "mui:Grid",
         "antd:Row"
       ],
-      "summary": "Equal-width auto-flowing cells."
+      "summary": "Equal-width auto-flowing cells.",
+      "sizing": {
+        "kind": "container",
+        "below": "reflow"
+      }
     },
     {
       "id": "stack",
@@ -147,7 +162,10 @@
         "mui:Stack",
         "antd:Space"
       ],
-      "summary": "Vertical arrangement with one spacing value between children."
+      "summary": "Vertical arrangement with one spacing value between children.",
+      "sizing": {
+        "kind": "container"
+      }
     },
     {
       "id": "group",
@@ -176,7 +194,11 @@
         "mui:Stack",
         "antd:Space"
       ],
-      "summary": "Horizontal arrangement with wrapping and alignment control."
+      "summary": "Horizontal arrangement with wrapping and alignment control.",
+      "sizing": {
+        "kind": "container",
+        "below": "wrap"
+      }
     },
     {
       "id": "divider",
@@ -208,7 +230,10 @@
         "material3:Divider",
         "fluent:Divider"
       ],
-      "summary": "A hairline rule, optionally with a centred or leading label."
+      "summary": "A hairline rule, optionally with a centred or leading label.",
+      "sizing": {
+        "kind": "fill"
+      }
     },
     {
       "id": "aspect-ratio",
@@ -236,7 +261,11 @@
         "mui:Box",
         "antd:—"
       ],
-      "summary": "A box that reserves a fixed ratio before its content loads."
+      "summary": "A box that reserves a fixed ratio before its content loads.",
+      "sizing": {
+        "kind": "ratio",
+        "min": "column"
+      }
     },
     {
       "id": "scroll-area",
@@ -267,7 +296,11 @@
         "antd:—",
         "hig:Scroll views"
       ],
-      "summary": "A bounded scrolling region with a Prismata scrollbar and edge fades."
+      "summary": "A bounded scrolling region with a Prismata scrollbar and edge fades.",
+      "sizing": {
+        "kind": "fill",
+        "below": "scroll"
+      }
     },
     {
       "id": "center",
@@ -295,7 +328,10 @@
         "mui:Box",
         "antd:Flex"
       ],
-      "summary": "Centres a single child on both axes."
+      "summary": "Centres a single child on both axes.",
+      "sizing": {
+        "kind": "container"
+      }
     },
     {
       "id": "space",
@@ -323,7 +359,10 @@
         "mui:Box",
         "antd:Space"
       ],
-      "summary": "An explicit gap from the spacing scale."
+      "summary": "An explicit gap from the spacing scale.",
+      "sizing": {
+        "kind": "none"
+      }
     },
     {
       "id": "app-bar",
@@ -355,7 +394,11 @@
         "material3:Top app bar",
         "fluent:Toolbar"
       ],
-      "summary": "A Frost band across the top of a view, holding a title, navigation affordances and actions."
+      "summary": "A Frost band across the top of a view, holding a title, navigation affordances and actions.",
+      "sizing": {
+        "kind": "fill",
+        "below": "collapse"
+      }
     },
     {
       "id": "masonry",
@@ -383,7 +426,11 @@
         "antd:Masonry",
         "mui:Masonry"
       ],
-      "summary": "A column layout that packs items of unequal height without stretching them."
+      "summary": "A column layout that packs items of unequal height without stretching them.",
+      "sizing": {
+        "kind": "container",
+        "below": "reflow"
+      }
     },
     {
       "id": "overflow-list",
@@ -412,7 +459,11 @@
       "parity": [
         "mantine:OverflowList"
       ],
-      "summary": "A single row that measures itself and moves what does not fit into a menu."
+      "summary": "A single row that measures itself and moves what does not fit into a menu.",
+      "sizing": {
+        "kind": "fill",
+        "below": "collapse"
+      }
     }
   ]
 }

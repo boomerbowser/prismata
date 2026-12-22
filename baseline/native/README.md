@@ -1,8 +1,8 @@
 # Native, television, sound and haptic additions
 
 The baseline's additions for native systems, drawn for Prismata Rust's plan entry U-8 on Meridian's
-words of 21 December 2026. The rulings are R-68 to R-75 in `../REVIEW.md`. The haptic
-patterns are drawn and still wait for Meridian (`status` in `../record/native.json`).
+words of 21 December 2026. The rulings are R-68 to R-75 in `../REVIEW.md`. All of it is
+ruled (`status` in `../record/native.json`).
 
 Every state of every new part is drawn, in light and dark.
 

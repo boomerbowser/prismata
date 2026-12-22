@@ -1716,4 +1716,38 @@ public enum Prismata {
             }
         }
     }
+    public enum sizing {
+        public static let smallestScreen: PrismataLength = PrismataLength(pt: 320.0)
+        public enum min {
+            public enum column {
+                public static let comfortable: PrismataLength = PrismataLength(pt: 272.0)
+                public static let compact: PrismataLength = PrismataLength(pt: 296.0)
+            }
+            public enum field {
+                public static let comfortable: PrismataLength = PrismataLength(pt: 200.0)
+                public static let compact: PrismataLength = PrismataLength(pt: 152.0)
+            }
+            public static let slider: PrismataLength = PrismataLength(pt: 130.0)
+            public static let rangeSlider: PrismataLength = PrismataLength(pt: 156.0)
+            public static let progress: PrismataLength = PrismataLength(pt: 96.0)
+            public static let segment: PrismataLength = PrismataLength(pt: 68.0)
+            public enum card {
+                public static let comfortable: PrismataLength = PrismataLength(pt: 240.0)
+                public static let compact: PrismataLength = PrismataLength(pt: 216.0)
+            }
+            public enum calendar {
+                public static let comfortable: PrismataLength = PrismataLength(pt: 272.0)
+                public static let compact: PrismataLength = PrismataLength(pt: 296.0)
+            }
+            public static let pin: PrismataLength = PrismataLength(pt: 268.0)
+        }
+        public enum max {
+            public static let reading: PrismataLength = PrismataLength(pt: 680.0)
+            public static let dialog: PrismataLength = PrismataLength(pt: 480.0)
+            public static let popover: PrismataLength = PrismataLength(pt: 320.0)
+            public static let tooltip: PrismataLength = PrismataLength(pt: 352.0)
+            public static let toast: PrismataLength = PrismataLength(pt: 420.0)
+            public static let bubble: Double = 0.8
+        }
+    }
 }

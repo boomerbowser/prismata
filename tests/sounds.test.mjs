@@ -10,7 +10,7 @@ import { createRequire } from 'node:module';
 import { tokens, recordings, wav, TAKES } from '../tools/build-sounds.mjs';
 
 const root = path.resolve(import.meta.dirname, '..'), npm = path.join(root, 'packages/npm'), swift = path.join(root, 'packages/swift/Sources/PrismataSounds');
-const { RATE, render, library, gainOf, ceilingOf, createPlayer } = createRequire(import.meta.url)('../packages/npm/assets/core/sound.js');
+const { RATE, render, landed, library, gainOf, ceilingOf, createPlayer } = createRequire(import.meta.url)('../packages/npm/assets/core/sound.js');
 const sounds = JSON.parse(fs.readFileSync(path.join(npm, 'tokens/sounds.json'), 'utf8')), haptics = JSON.parse(fs.readFileSync(path.join(npm, 'tokens/haptics.json'), 'utf8'));
 const peak = (s) => s.reduce((m, v) => Math.max(m, Math.abs(v)), 0), has = (cmd) => { try { execFileSync(cmd, ['--version'], { stdio: 'ignore' }); return true; } catch { return false; } };
 
@@ -54,6 +54,15 @@ test('every haptic cue has a pattern no longer than its sound, and an answer for
   assert.ok(Math.min(...['toggle-on', 'limit', 'success', 'danger', 'drop'].map(top)) > 230, 'the pronounced are pronounced'); assert.ok(Math.max(...['focus', 'release', 'arrive', 'detent'].map(top)) < 120, 'the gentle are gentle');
 });
 
+test('a contact lands when its animation arrives, in the sound and in the hand, with no more travel than before', () => {
+  const motion = JSON.parse(fs.readFileSync(path.join(npm, 'tokens/motion-recipes.json'), 'utf8')).recipes, seven = sounds.cues.filter((c) => c.lands); assert.equal(seven.length, 7);
+  for (const c of seven) { const h = haptics.cues.find((q) => q.id === c.id), q = landed(c, true); assert.deepEqual(h.lands, c.lands); assert.deepEqual(landed(h, true).pattern, h.landed.pattern);
+    if (c.lands.with !== 'sheet-in') assert.ok(motion.some((r) => r.id === c.lands.with), c.lands.with); if (c.id !== 'danger') assert.equal(c.lands.at[0], sounds.arrivals[c.lands.with]);
+    c.lands.at.forEach((at, i) => { assert.ok(at >= c.lands.from[i], c.id); assert.ok(q.events.some((e) => e.kind === 'strike' && Math.abs(e.at - at) <= 12), `${c.id} sounds at ${at}`); assert.ok(h.landed.pattern.some((e) => Math.abs(e.at - at) <= 2), `${c.id} is felt at ${at}`); });
+    const travel = (x) => x.events.reduce((n, e) => n + (e.kind === 'slide' ? e.gain ** 2 * e.ms : 0), 0); assert.ok(travel(q) <= travel(c) * 1.02, c.id); assert.equal(landed(c, 0), c); assert.equal(landed(c), c); }
+  const g = library(sounds, 'gentle').cues.find((c) => c.id === 'toggle-on'); assert.deepEqual(landed({ ...g, lands: seven[0].lands }, true).events, g.events);
+});
+
 test('nothing else in core loads the sounds', () => {
   for (const f of ['assets/prismata.js', 'assets/prismata.css', 'assets/motion.js', 'assets/tokens.js', 'engines.js', 'exports/prismata-tokens.ts', 'exports/prismata-tokens.swift', 'exports/prismata-tokens.kt', 'exports/prismata-tokens.rs']) assert.doesNotMatch(fs.readFileSync(path.join(npm, f), 'utf8'), /core\/sound|sounds\.json|assets\/sounds/, f);
 });
@@ -62,9 +71,9 @@ test('the Swift product finds every recording and gives the same gains', { skip:
   const dir = fs.mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'sounds-swift-')); fs.mkdirSync(path.join(dir, 'Sources/Run'), { recursive: true });
   fs.writeFileSync(path.join(dir, 'Package.swift'), `// swift-tools-version:5.9\nimport PackageDescription\nlet package = Package(name: "Run", platforms: [.macOS(.v13)], targets: [.target(name: "PrismataSounds", path: "Sounds", resources: [.copy("Resources")]), .executableTarget(name: "Run", dependencies: ["PrismataSounds"])])\n`);
   fs.cpSync(swift, path.join(dir, 'Sounds'), { recursive: true });
-  fs.writeFileSync(path.join(dir, 'Sources/Run/main.swift'), `import Foundation\nimport PrismataSounds\nfor l in PrismataSoundLibrary.allCases { for c in PrismataSoundCue.allCases { for t in 1...PrismataSounds.takes(in: l) { print(l.rawValue, c.rawValue, c.voice.rawValue, t, PrismataSounds.url(for: c, in: l, take: t) != nil) } } }\nprint("gain", PrismataSoundVolume(overall: 0.5, voices: [.resin: 0.5], cues: [.tap: 1.5]).gain(for: .tap), PrismataSounds.recipes != nil)\n`);
+  fs.writeFileSync(path.join(dir, 'Sources/Run/main.swift'), `import Foundation\nimport PrismataSounds\nfor l in PrismataSoundLibrary.allCases { for c in PrismataSoundCue.allCases { for t in 1...PrismataSounds.takes(in: l) { print(l.rawValue, c.rawValue, c.voice.rawValue, t, PrismataSounds.url(for: c, in: l, take: t) != nil, PrismataSounds.url(for: c, in: l, take: t, landed: true) != nil, c.lands) } } }\nprint("gain", PrismataSoundVolume(overall: 0.5, voices: [.resin: 0.5], cues: [.tap: 1.5]).gain(for: .tap), PrismataSounds.recipes != nil)\n`);
   const out = execFileSync('swift', ['run', '--package-path', dir, 'Run'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim().split('\n');
   assert.equal(out.pop(), 'gain 0.375 true');
-  for (const line of out) { const [l, id, voice, , found] = line.split(' '), c = library(sounds, l).cues.find((q) => q.id === id); assert.equal(voice, c.voice, line); assert.equal(found, String(c.events.length > 0), line); }
+  for (const line of out) { const [l, id, voice, , found, late, lands] = line.split(' '), c = library(sounds, l).cues.find((q) => q.id === id); assert.equal(voice, c.voice, line); assert.equal(found, String(c.events.length > 0), line); assert.equal(late, found, line); assert.equal(lands, String(!!sounds.cues.find((q) => q.id === id).lands), line); }
   fs.rmSync(dir, { recursive: true, force: true });
 });

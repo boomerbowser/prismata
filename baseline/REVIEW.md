@@ -2954,6 +2954,31 @@ IC-1's status in `refinements.json` stays "ruled": that
 status is copied into `seed.json`, which the build stamps hash, so editing it would mark all ten
 documents stale with no value changed.
 
+## 2026-12-22 — The sizing contract
+
+Meridian, after a preview's volume sliders shrank to their thumbs:
+
+> There were issues with the resizeability of core's slider (in this case volume slider) component in a preview given to us by a separate agent that makes us question the true responsiveness and resizeability of elements & components in core. If this is a component library-only issue let us know but is responsiveness and resizeability intimately involved in Prismata, or do component libraries have to account for much of it on the fly? Because the latter simply will not do.
+
+The preview's grid was its own (a 120pt label, the track, a 48pt reading; it loads nothing from
+core). But core's model gave each component only a layout direction, so every library had to work
+out its own sizing. Asked how to proceed, Meridian chose "Design it Sketch-first (Recommended)".
+The proposal (`proposals/sizing`) draws the contract by the builder read unchanged: each component
+given room, at its minimum and below it, the volume mixer at three widths, the contract's numbers,
+and the calendar at 320pt. Meridian's answers on the question cards:
+
+- The calendar at 320pt: "B: days shrink inside the edge". A calendar's day may be narrower than
+  the 44pt target, down to a seventh of the column. Claude had recommended A, the days running to
+  the screen's edge.
+- The contract: "Approve as drawn (Recommended)". Six kinds, nine rules below a minimum, every
+  component given a kind, and the six new numbers: progress 96, card 240/216, reading 680,
+  popover 320, toast 420, bubble 0.8 of the thread.
+- The build plan: "Go ahead (Recommended)".
+
+The contract is `record/sizing.json`, and each component's own sizing is in `record/components/`,
+both written by `tools/build-sizing.mjs`. The record that draws the boards (`seed.json`,
+`refinements.json`), the builder and the ten documents did not change, and nothing was rebuilt.
+
 ## Native, television, sound and haptic additions (R-68 to R-75), 22 December 2026
 
 Drawn for Prismata Rust's plan entry U-8, on Meridian's words of 21 December: "The agent designs and
@@ -2970,7 +2995,7 @@ in `Prismata Native/`, with their values in `record/native.json`. The ten docume
 | R-72 | The four motion tiers and the device profiles |
 | R-73 | The main sound library: soft, performed actions, its travel noise at 75% |
 | R-74 | Every volume configurable, a second gentle library, and optional access on every platform. The gentle library is approved |
-| R-75 | Haptics for every platform that supports them, comprehensively drawn. Drawn; waits for review |
+| R-75 | Haptics for every platform that supports them, comprehensively drawn, with range, depth and variety, landing with the sound and the animation |
 
 ### 22 December 2026, first pass
 
@@ -3090,3 +3115,22 @@ strongest is about ten times the gentlest, and `data.mjs` fails if two cues feel
 gain a faint slip under the moving finger. Prismata's own pattern now plays before the system's named one,
 because the named ones are what made different moments feel the same; it is sent as touch feedback, so the
 person's setting still rules it.
+
+### 22 December 2026, touch, sound and motion as one
+
+Meridian, on the redrawn haptics at full strength:
+
+> We love this version of the haptics, please refine them some more so they feel fully integrated with the sounds and animations (same thing goes if the sounds and animations need any refinements to feel integrated, theres an agent working on core that you can message) and then they're approved
+
+What was apart: an animation arrives later than its sound said it had. The switch's thumb gets there at about
+200ms and its catch played at 110; a sheet comes to rest at about 700 and its rest played at 330. No approved
+sound, pattern or animation is changed. Seven cues gain `lands`: when the animation runs, the contact waits for
+it, and what leads up to it stretches and quietens so there is no more travel than before. Where motion is
+reduced nothing moves, so the cue plays as written. The gentle library has no contacts, so it does not wait.
+
+Meridian, on the preview page's segmented control, which had been given a flat pill sliding behind its buttons:
+
+> Please undo whatever you've done in the "Choose" example as it is greatly disturbing Prismata's neumorphic effects
+
+It is back as it was: the choices raised, the chosen one dipped. That was the preview page only; core's
+`selection-travel` did not change.

@@ -140,6 +140,13 @@ function dtcgTree() {
   return out;
 }
 
+/* The sizing contract's numbers (tokens/prismata.json sizing): minimums and maximums in pt, a pair by
+   density; the bubble's maximum is a fraction of its thread. */
+function sizingTree() {
+  const { sizing } = JSON.parse(fs.readFileSync(path.join(NPM, 'tokens/prismata.json'), 'utf8'));
+  const side = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k === 'bubble' ? { t: 'number', v } : typeof v === 'number' ? length(v) : { comfortable: length(v.comfortable), compact: length(v.compact) }]));
+  return { smallestScreen: length(sizing.smallestScreen), min: side(sizing.min), max: side(sizing.max) };
+}
 function floorsTree() {
   const { floors } = JSON.parse(fs.readFileSync(path.join(NPM, 'tokens/prismata.json'), 'utf8'));
   const lengths = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'number' ? length(v) : lengths(v)]));
@@ -191,7 +198,7 @@ function lightTree() {
 }
 
 function tree() {
-  return { tokens: dtcgTree(), floors: floorsTree(), states: statesTree(), buttonLight: lightTree() };
+  return { tokens: dtcgTree(), floors: floorsTree(), states: statesTree(), buttonLight: lightTree(), sizing: sizingTree() };
 }
 
 /* Every leaf, by path, for the tests. */

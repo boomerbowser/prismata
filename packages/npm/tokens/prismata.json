@@ -876,6 +876,63 @@
       }
     }
   },
+  "sizing": {
+    "$description": "The sizing contract: every component in tokens/components names a kind (how it takes width), its rule below its minimum (below), and its minimum and maximum by name. The names resolve here, in pt; a pair is comfortable and compact density. max.bubble is a fraction of the thread's width. Every component grows taller with its content and with the person's text size, and is never clipped. Height has no maximum except a scroll container's. Labels, titles and messages wrap. Only the truncate rule cuts text, and only where the full text stays reachable. The smallest screen is 320pt and is never scrolled sideways. A calendar's day is the one exception to the 44pt target: A calendar's day may be narrower than the 44pt target, down to a seventh of the column, so a month fits the smallest screen inside its text edge (Meridian, 22 December 2026).",
+    "smallestScreen": 320,
+    "kinds": {
+      "hug": "As wide as its content. Its label wraps onto more lines rather than being cut off; it never truncates.",
+      "fill": "As wide as the space it is given, from its minimum up to its maximum, if it has one.",
+      "fixed": "Drawn at one size, which never changes with the space around it (its target stays at least 44pt).",
+      "ratio": "Fills the width it is given and keeps its proportions, down to its minimum.",
+      "container": "Lays out its children; its width comes from its parent, and its rule is how the children reflow.",
+      "none": "Draws no box of its own."
+    },
+    "below": {
+      "stack": "Parts that sat side by side go one above the other: the label above the field, the actions under the text.",
+      "wrap": "Its items flow onto further rows.",
+      "collapse": "The items that do not fit fold into a More menu, the current one kept in view.",
+      "scroll": "Its content scrolls sideways inside it, with the scroll container's four duties.",
+      "reflow": "Its columns become rows, each column at least its own minimum.",
+      "select": "Its options become a select with the same choices.",
+      "simplify": "Fewer ticks and labels, the legend below; marks never go below their minimum size.",
+      "truncate": "One line with an ellipsis, only where the full text stays reachable (a tooltip and the accessible name).",
+      "grow": "It grows taller instead, never narrower than its minimum."
+    },
+    "min": {
+      "column": {
+        "comfortable": 272,
+        "compact": 296
+      },
+      "field": {
+        "comfortable": 200,
+        "compact": 152
+      },
+      "slider": 130,
+      "rangeSlider": 156,
+      "progress": 96,
+      "segment": 68,
+      "card": {
+        "comfortable": 240,
+        "compact": 216
+      },
+      "calendar": {
+        "comfortable": 272,
+        "compact": 296
+      },
+      "pin": 268
+    },
+    "max": {
+      "reading": 680,
+      "dialog": 480,
+      "popover": 320,
+      "tooltip": 352,
+      "toast": 420,
+      "bubble": 0.8
+    },
+    "exceptions": {
+      "calendar-day": "A calendar's day may be narrower than the 44pt target, down to a seventh of the column, so a month fits the smallest screen inside its text edge (Meridian, 22 December 2026)."
+    }
+  },
   "overlay": {
     "glimmer": {
       "base": "resin",

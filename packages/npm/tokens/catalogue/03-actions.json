@@ -45,7 +45,11 @@
         "material3:Common buttons",
         "fluent:Button"
       ],
-      "summary": "Resin shell, 8px-inset Haze reading fill, directional optical sheen, label and optional leading icon."
+      "summary": "Resin shell, 8px-inset Haze reading fill, directional optical sheen, label and optional leading icon.",
+      "sizing": {
+        "kind": "hug",
+        "below": "grow"
+      }
     },
     {
       "id": "icon-button",
@@ -88,7 +92,10 @@
         "material3:Icon buttons",
         "fluent:Button"
       ],
-      "summary": "Square-ratio Resin shell containing a single 24px icon."
+      "summary": "Square-ratio Resin shell containing a single 24px icon.",
+      "sizing": {
+        "kind": "fixed"
+      }
     },
     {
       "id": "button-group",
@@ -126,7 +133,11 @@
         "material3:Button groups",
         "fluent:Toolbar"
       ],
-      "summary": "Adjacent actions sharing one Resin plane with internal hairlines."
+      "summary": "Adjacent actions sharing one Resin plane with internal hairlines.",
+      "sizing": {
+        "kind": "hug",
+        "below": "stack"
+      }
     },
     {
       "id": "split-button",
@@ -166,7 +177,11 @@
         "fluent:SplitButton"
       ],
       "note": "The menu the disclosure opens is the product's child, a menu entry of its own. The split button owns the two segments and the disclosure; menu-in and menu-out are played by the menu the product renders, not by the button.",
-      "summary": "A default action and an adjacent disclosure that opens related actions."
+      "summary": "A default action and an adjacent disclosure that opens related actions.",
+      "sizing": {
+        "kind": "hug",
+        "below": "grow"
+      }
     },
     {
       "id": "floating-action",
@@ -202,7 +217,10 @@
         "material3:FAB",
         "fluent:CompoundButton"
       ],
-      "summary": "A persistent circular Resin action floating above content."
+      "summary": "A persistent circular Resin action floating above content.",
+      "sizing": {
+        "kind": "fixed"
+      }
     },
     {
       "id": "copy-button",
@@ -238,7 +256,11 @@
         "antd:Typography.Paragraph copyable"
       ],
       "note": "The confirmation may show a check mark: it reports a completed action, which is information display.",
-      "summary": "An action that copies a value and confirms in place."
+      "summary": "An action that copies a value and confirms in place.",
+      "sizing": {
+        "kind": "hug",
+        "below": "grow"
+      }
     },
     {
       "id": "close-button",
@@ -272,7 +294,10 @@
         "mui:IconButton",
         "antd:—"
       ],
-      "summary": "A compact icon action that dismisses its container."
+      "summary": "A compact icon action that dismisses its container.",
+      "sizing": {
+        "kind": "fixed"
+      }
     },
     {
       "id": "action-bar",
@@ -303,7 +328,11 @@
       "parity": [
         "mantine:ActionBar"
       ],
-      "summary": "A Resin group of actions that appears when a selection exists."
+      "summary": "A Resin group of actions that appears when a selection exists.",
+      "sizing": {
+        "kind": "fill",
+        "below": "collapse"
+      }
     },
     {
       "id": "speed-dial",
@@ -338,7 +367,10 @@
         "primereact:speeddial",
         "antd:FloatButton.Group"
       ],
-      "summary": "A floating action that expands into a small set of related actions."
+      "summary": "A floating action that expands into a small set of related actions.",
+      "sizing": {
+        "kind": "fixed"
+      }
     }
   ]
 }

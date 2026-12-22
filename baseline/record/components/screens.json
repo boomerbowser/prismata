@@ -8,6 +8,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Screen",
@@ -131,6 +136,11 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Header",
@@ -175,6 +185,10 @@
    "role": "navigation",
    "layout": {
     "direction": "stack"
+   },
+   "sizing": {
+    "kind": "fill",
+    "min": "column"
    },
    "parts": [
     {
@@ -244,6 +258,11 @@
    "role": "container",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
    },
    "parts": [
     {
@@ -405,6 +424,11 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Screen",
@@ -521,6 +545,10 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "collapse"
+   },
    "parts": [
     {
      "name": "Bar",
@@ -590,6 +618,10 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "collapse"
+   },
    "parts": [
     {
      "name": "Window chrome",
@@ -656,6 +688,11 @@
    "role": "container",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
    },
    "parts": [
     {
@@ -752,6 +789,11 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Screen",
@@ -841,6 +883,11 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Screen",
@@ -920,6 +967,11 @@
    "role": "status",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
    },
    "parts": [
     {
@@ -1017,6 +1069,11 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Screen",
@@ -1061,6 +1118,11 @@
    "role": "status",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
    },
    "parts": [
     {
@@ -1168,6 +1230,11 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Screen",
@@ -1263,6 +1330,11 @@
    "role": "status",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
    },
    "parts": [
     {

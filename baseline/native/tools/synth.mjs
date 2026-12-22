@@ -1,7 +1,7 @@
 // The renderer is core's own (packages/npm/assets/core/sound.js), so the boards, the page, the recordings and
 // every platform hear one thing. This adds what the check and the boards read off a cue.
 import { createRequire } from 'node:module';
-export const { render } = createRequire(import.meta.url)('../../../packages/npm/assets/core/sound.js');
+export const { render, landed } = createRequire(import.meta.url)('../../../packages/npm/assets/core/sound.js');
 // what the check and the board read off a rendered cue
 export function measure(b, rate) { const N = 60, env = []; let pk = 0; for (const v of b) pk = Math.max(pk, Math.abs(v)); for (let k = 0; k < N; k++) { let m = 0; for (let i = Math.floor(k * b.length / N); i < Math.floor((k + 1) * b.length / N); i++) m = Math.max(m, Math.abs(b[i])); env.push(+(m / pk).toFixed(3)); }
   const spec = (from, to) => { let num = 0, den = 0; const bins = []; for (let f = 80; f < 12000; f *= 1.06) { let re = 0, im = 0; const w = 2 * Math.PI * f / rate; for (let i = from; i < to; i++) { re += b[i] * Math.cos(w * i); im += b[i] * Math.sin(w * i); } const p = (re * re + im * im) * f; num += p * Math.log(f); den += p; bins.push([Math.round(f), p]); } return { bins, centre: Math.round(Math.exp(num / den)) }; };

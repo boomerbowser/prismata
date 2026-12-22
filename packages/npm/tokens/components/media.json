@@ -10,6 +10,10 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "ratio",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Page",
@@ -285,6 +289,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Card",
@@ -483,6 +492,11 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "wrap",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Bar",
@@ -598,6 +612,10 @@
    "role": "media",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "container",
+    "below": "reflow"
    },
    "parts": [
     {
@@ -803,6 +821,12 @@
    "role": "overlay",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "grow",
+    "min": "column",
+    "max": "dialog"
    },
    "parts": [
     {

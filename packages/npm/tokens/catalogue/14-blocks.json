@@ -33,7 +33,12 @@
         "antd-pro:ProLayout",
         "mui-templates:Dashboard"
       ],
-      "summary": "Header, navigation rail, content grid and status bar."
+      "summary": "Header, navigation rail, content grid and status bar.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "metrics-row",
@@ -62,7 +67,12 @@
       "parity": [
         "antd-pro:StatisticCard"
       ],
-      "summary": "A row of KPI tiles that reflows by container width."
+      "summary": "A row of KPI tiles that reflows by container width.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "analytics-panel",
@@ -93,7 +103,12 @@
         "antd-pro:ChartCard",
         "mui-templates:Analytics"
       ],
-      "summary": "A chart with its controls, legend and range picker."
+      "summary": "A chart with its controls, legend and range picker.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "data-table-block",
@@ -126,7 +141,12 @@
         "antd-pro:ProTable",
         "mui-x-data-grid:DataGrid"
       ],
-      "summary": "A table with toolbar, filters, bulk actions and pagination."
+      "summary": "A table with toolbar, filters, bulk actions and pagination.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "crud-form-block",
@@ -157,7 +177,12 @@
       "parity": [
         "antd-pro:ProForm"
       ],
-      "summary": "A create or edit form with sections, validation and submit."
+      "summary": "A create or edit form with sections, validation and submit.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "settings-block",
@@ -188,7 +213,12 @@
       "parity": [
         "antd-pro:ProForm"
       ],
-      "summary": "Grouped preferences with immediate or deferred save."
+      "summary": "Grouped preferences with immediate or deferred save.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "auth-block",
@@ -221,7 +251,12 @@
         "mui-templates:SignIn",
         "mantine-ui:Authentication"
       ],
-      "summary": "Sign in, register, reset and verification."
+      "summary": "Sign in, register, reset and verification.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "profile-block",
@@ -252,7 +287,12 @@
       "parity": [
         "antd-pro:ProDescriptions"
       ],
-      "summary": "Identity, avatar, contact details and account actions."
+      "summary": "Identity, avatar, contact details and account actions.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "activity-feed",
@@ -287,7 +327,12 @@
         "antd:Timeline",
         "mantine:Timeline"
       ],
-      "summary": "Chronological events with actors and actions."
+      "summary": "Chronological events with actors and actions.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "notification-centre",
@@ -323,7 +368,12 @@
       "parity": [
         "antd:Notification"
       ],
-      "summary": "Grouped notifications with read state and actions."
+      "summary": "Grouped notifications with read state and actions.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "player-shell",
@@ -354,7 +404,12 @@
       "parity": [
         "primereact:galleria"
       ],
-      "summary": "A media surface with transport, queue and metadata."
+      "summary": "A media surface with transport, queue and metadata.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "playlist-block",
@@ -390,7 +445,12 @@
       "parity": [
         "react-aria:GridList"
       ],
-      "summary": "An ordered, reorderable queue with now-playing state."
+      "summary": "An ordered, reorderable queue with now-playing state.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "storefront-block",
@@ -421,7 +481,12 @@
       "parity": [
         "primeblocks:ecommerce"
       ],
-      "summary": "Product grid with filters, sort and pagination."
+      "summary": "Product grid with filters, sort and pagination.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "product-detail-block",
@@ -450,7 +515,12 @@
       "parity": [
         "primeblocks:ecommerce"
       ],
-      "summary": "Gallery, variants, price, stock and purchase action."
+      "summary": "Gallery, variants, price, stock and purchase action.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "checkout-block",
@@ -482,7 +552,12 @@
         "primeblocks:ecommerce",
         "mui-templates:Checkout"
       ],
-      "summary": "Steps, address, shipping, payment and the order summary."
+      "summary": "Steps, address, shipping, payment and the order summary.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "cart-drawer",
@@ -517,7 +592,13 @@
       "parity": [
         "antd:Drawer"
       ],
-      "summary": "The basket as a drawer, with items, totals and checkout."
+      "summary": "The basket as a drawer, with items, totals and checkout.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column",
+        "max": "dialog"
+      }
     },
     {
       "id": "pricing-block",
@@ -547,7 +628,12 @@
       "parity": [
         "mantine-ui:Pricing"
       ],
-      "summary": "Plan comparison with features and a call to action."
+      "summary": "Plan comparison with features and a call to action.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     },
     {
       "id": "onboarding-block",
@@ -583,7 +669,13 @@
       "parity": [
         "antd:Tour"
       ],
-      "summary": "A guided first-run sequence with progress."
+      "summary": "A guided first-run sequence with progress.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column",
+        "max": "dialog"
+      }
     },
     {
       "id": "search-block",
@@ -623,7 +715,13 @@
         "mantine:Spotlight",
         "primereact:autocomplete"
       ],
-      "summary": "Search with suggestions, recent queries and results."
+      "summary": "Search with suggestions, recent queries and results.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column",
+        "max": "dialog"
+      }
     },
     {
       "id": "editor-block",
@@ -654,7 +752,12 @@
         "primereact:editor",
         "mantine:RichTextEditor"
       ],
-      "summary": "A rich text surface with its toolbar and selection toolbar, a save state in words, and the save action."
+      "summary": "A rich text surface with its toolbar and selection toolbar, a save state in words, and the save action.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "column"
+      }
     }
   ]
 }

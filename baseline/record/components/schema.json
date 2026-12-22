@@ -30,7 +30,8 @@
     "id",
     "role",
     "layout",
-    "parts"
+    "parts",
+    "sizing"
    ],
    "properties": {
     "id": {
@@ -41,6 +42,9 @@
     },
     "layout": {
      "$ref": "#/$defs/layout"
+    },
+    "sizing": {
+     "$ref": "#/$defs/sizing"
     },
     "uses": {
      "type": "array",
@@ -300,6 +304,51 @@
     },
     "gap": {
      "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "sizing": {
+   "type": "object",
+   "description": "How the component takes width and what it does with less than its minimum: the sizing contract (record/sizing.json; Meridian, 22 December 2026).",
+   "required": [
+    "kind"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "hug",
+      "fill",
+      "fixed",
+      "ratio",
+      "container",
+      "none"
+     ]
+    },
+    "below": {
+     "enum": [
+      "stack",
+      "wrap",
+      "collapse",
+      "scroll",
+      "reflow",
+      "select",
+      "simplify",
+      "truncate",
+      "grow"
+     ]
+    },
+    "min": {
+     "type": "string",
+     "description": "A name in record/sizing.json min."
+    },
+    "max": {
+     "type": "string",
+     "description": "A name in record/sizing.json max."
+    },
+    "exception": {
+     "type": "string",
+     "description": "A name in record/sizing.json exceptions."
     }
    },
    "additionalProperties": false

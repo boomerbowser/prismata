@@ -45,7 +45,12 @@
         "fluent:Card"
       ],
       "note": "A card-shaped button keeps the content radius rather than the action pill, so its artwork is not clipped.",
-      "summary": "A Haze content surface with optional media, header, body and action row."
+      "summary": "A Haze content surface with optional media, header, body and action row.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "card"
+      }
     },
     {
       "id": "table",
@@ -86,7 +91,12 @@
         "hig:Lists and tables",
         "fluent:Table"
       ],
-      "summary": "A Resin-rimmed shell over Haze, a sticky header band, hairline row separators and a scrolling body."
+      "summary": "A Resin-rimmed shell over Haze, a sticky header band, hairline row separators and a scrolling body.",
+      "sizing": {
+        "kind": "fill",
+        "below": "scroll",
+        "min": "column"
+      }
     },
     {
       "id": "data-table",
@@ -128,7 +138,12 @@
         "hig:Lists and tables",
         "fluent:DataGrid"
       ],
-      "summary": "Table anatomy with sorting, filtering, selection, column sizing and pagination."
+      "summary": "Table anatomy with sorting, filtering, selection, column sizing and pagination.",
+      "sizing": {
+        "kind": "fill",
+        "below": "scroll",
+        "min": "column"
+      }
     },
     {
       "id": "list",
@@ -170,7 +185,12 @@
         "material3:Lists",
         "fluent:List"
       ],
-      "summary": "Ordered or unordered rows with optional leading media and trailing actions."
+      "summary": "Ordered or unordered rows with optional leading media and trailing actions.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "column"
+      }
     },
     {
       "id": "description-list",
@@ -199,7 +219,12 @@
         "mui:—",
         "mantine:—"
       ],
-      "summary": "Term and value pairs in a two-column or stacked arrangement."
+      "summary": "Term and value pairs in a two-column or stacked arrangement.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "column"
+      }
     },
     {
       "id": "avatar",
@@ -232,7 +257,10 @@
         "antd:Avatar",
         "fluent:Avatar"
       ],
-      "summary": "A circular image, initials or icon, with an optional status indicator."
+      "summary": "A circular image, initials or icon, with an optional status indicator.",
+      "sizing": {
+        "kind": "fixed"
+      }
     },
     {
       "id": "avatar-group",
@@ -262,7 +290,11 @@
         "antd:Avatar.Group",
         "fluent:AvatarGroup"
       ],
-      "summary": "Overlapping avatars with an overflow count."
+      "summary": "Overlapping avatars with an overflow count.",
+      "sizing": {
+        "kind": "hug",
+        "below": "collapse"
+      }
     },
     {
       "id": "badge",
@@ -302,7 +334,11 @@
         "material3:Badges",
         "fluent:Badge"
       ],
-      "summary": "A small count or label attached to a host element."
+      "summary": "A small count or label attached to a host element.",
+      "sizing": {
+        "kind": "hug",
+        "below": "wrap"
+      }
     },
     {
       "id": "status-badge",
@@ -339,7 +375,11 @@
         "antd:Tag"
       ],
       "note": "Success uses a check mark. That is information display, the legitimate use of the glyph.",
-      "summary": "A semantic symbol in a circular well, followed by a visible word."
+      "summary": "A semantic symbol in a circular well, followed by a visible word.",
+      "sizing": {
+        "kind": "hug",
+        "below": "wrap"
+      }
     },
     {
       "id": "indicator",
@@ -378,7 +418,10 @@
       ],
       "note": "Selection resolves to label weight, not a badge. A check mark is not in this vocabulary.",
       "partOf": "tabs",
-      "summary": "A small circular Haze mark attached to a control, carrying state."
+      "summary": "A small circular Haze mark attached to a control, carrying state.",
+      "sizing": {
+        "kind": "fixed"
+      }
     },
     {
       "id": "image",
@@ -415,7 +458,11 @@
         "fluent:Image"
       ],
       "partOf": "card",
-      "summary": "Media with a reserved ratio, a loading placeholder and a failure fallback."
+      "summary": "Media with a reserved ratio, a loading placeholder and a failure fallback.",
+      "sizing": {
+        "kind": "ratio",
+        "min": "column"
+      }
     },
     {
       "id": "timeline",
@@ -451,7 +498,12 @@
         "mui:Timeline",
         "antd:Timeline"
       ],
-      "summary": "Ordered events on a connector with per-event markers."
+      "summary": "Ordered events on a connector with per-event markers.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "column"
+      }
     },
     {
       "id": "accordion",
@@ -491,7 +543,12 @@
         "hig:Disclosure controls",
         "fluent:Accordion"
       ],
-      "summary": "Disclosure rows with a header control, a rotating chevron and a content region."
+      "summary": "Disclosure rows with a header control, a rotating chevron and a content region.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "column"
+      }
     },
     {
       "id": "collapse",
@@ -527,7 +584,12 @@
         "hig:Disclosure controls",
         "fluent:Accordion"
       ],
-      "summary": "A height transition revealing or hiding a region."
+      "summary": "A height transition revealing or hiding a region.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "column"
+      }
     },
     {
       "id": "spoiler",
@@ -559,7 +621,12 @@
         "mui:—",
         "antd:Typography ellipsis"
       ],
-      "summary": "Content truncated to a height with a reveal control and an edge fade."
+      "summary": "Content truncated to a height with a reveal control and an edge fade.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "column"
+      }
     },
     {
       "id": "carousel",
@@ -599,7 +666,12 @@
         "material3:Carousel",
         "fluent:Carousel"
       ],
-      "summary": "A scrolling track of slides with previous and next controls and position indicators."
+      "summary": "A scrolling track of slides with previous and next controls and position indicators.",
+      "sizing": {
+        "kind": "fill",
+        "below": "scroll",
+        "min": "column"
+      }
     },
     {
       "id": "statistic",
@@ -635,7 +707,12 @@
         "mui:—"
       ],
       "partOf": "stat-card",
-      "summary": "A large value with a label and an optional trend indicator."
+      "summary": "A large value with a label and an optional trend indicator.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "card"
+      }
     },
     {
       "id": "code",
@@ -665,7 +742,12 @@
         "mui:—",
         "antd:Typography.Text code"
       ],
-      "summary": "Inline or block monospace content with an optional copy action."
+      "summary": "Inline or block monospace content with an optional copy action.",
+      "sizing": {
+        "kind": "fill",
+        "below": "scroll",
+        "min": "column"
+      }
     },
     {
       "id": "kbd",
@@ -693,7 +775,11 @@
         "mui:—",
         "antd:—"
       ],
-      "summary": "A small raised key cap representing a physical key."
+      "summary": "A small raised key cap representing a physical key.",
+      "sizing": {
+        "kind": "hug",
+        "below": "wrap"
+      }
     },
     {
       "id": "theme-icon",
@@ -721,7 +807,10 @@
         "mui:Avatar",
         "antd:—"
       ],
-      "summary": "An icon in a filled container, used as a visual anchor rather than an action."
+      "summary": "An icon in a filled container, used as a visual anchor rather than an action.",
+      "sizing": {
+        "kind": "fixed"
+      }
     },
     {
       "id": "authored-bubble",
@@ -758,7 +847,12 @@
         "—"
       ],
       "note": "This silhouette is part of Prismata's identity and carries through from the approved baseline.",
-      "summary": "A reading surface with one tightened corner indicating authorship or direction."
+      "summary": "A reading surface with one tightened corner indicating authorship or direction.",
+      "sizing": {
+        "kind": "fill",
+        "below": "grow",
+        "max": "bubble"
+      }
     },
     {
       "id": "caption",
@@ -793,7 +887,11 @@
         "antd:Image"
       ],
       "partOf": "image",
-      "summary": "Descriptive text accompanying media, placed below or over the media surface."
+      "summary": "Descriptive text accompanying media, placed below or over the media surface.",
+      "sizing": {
+        "kind": "fill",
+        "below": "wrap"
+      }
     },
     {
       "id": "calendar",
@@ -831,7 +929,12 @@
         "mui-x-date-pickers:DateCalendar",
         "primereact:datepicker"
       ],
-      "summary": "A month grid, usable on its own rather than only inside a picker."
+      "summary": "A month grid, usable on its own rather than only inside a picker.",
+      "sizing": {
+        "kind": "fill",
+        "min": "calendar",
+        "exception": "calendar-day"
+      }
     },
     {
       "id": "data-view",
@@ -866,7 +969,12 @@
       "parity": [
         "primereact:dataview"
       ],
-      "summary": "A collection rendered as a list or grid, with sorting and paging."
+      "summary": "A collection rendered as a list or grid, with sorting and paging.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "column"
+      }
     },
     {
       "id": "image-list",
@@ -899,7 +1007,12 @@
         "mui:ImageList",
         "primereact:gallery"
       ],
-      "summary": "A grid of images with optional captions."
+      "summary": "A grid of images with optional captions.",
+      "sizing": {
+        "kind": "fill",
+        "below": "scroll",
+        "min": "column"
+      }
     },
     {
       "id": "organization-chart",
@@ -933,7 +1046,12 @@
       "parity": [
         "primereact:organizationchart"
       ],
-      "summary": "A hierarchy drawn as connected nodes."
+      "summary": "A hierarchy drawn as connected nodes.",
+      "sizing": {
+        "kind": "fill",
+        "below": "scroll",
+        "min": "column"
+      }
     },
     {
       "id": "rolling-number",
@@ -960,7 +1078,11 @@
       "parity": [
         "mantine:RollingNumber"
       ],
-      "summary": "A number that animates digit by digit when it changes."
+      "summary": "A number that animates digit by digit when it changes.",
+      "sizing": {
+        "kind": "hug",
+        "below": "wrap"
+      }
     },
     {
       "id": "image-compare",
@@ -993,7 +1115,11 @@
       "parity": [
         "primereact:imagecompare"
       ],
-      "summary": "Two images under a draggable divider."
+      "summary": "Two images under a draggable divider.",
+      "sizing": {
+        "kind": "ratio",
+        "min": "column"
+      }
     },
     {
       "id": "marquee",
@@ -1020,7 +1146,11 @@
       "parity": [
         "mantine:Marquee"
       ],
-      "summary": "Content that scrolls continuously along one axis."
+      "summary": "Content that scrolls continuously along one axis.",
+      "sizing": {
+        "kind": "fill",
+        "below": "wrap"
+      }
     },
     {
       "id": "overlay-badge",
@@ -1051,7 +1181,11 @@
       "parity": [
         "primereact:overlaybadge"
       ],
-      "summary": "A badge positioned over the corner of another element."
+      "summary": "A badge positioned over the corner of another element.",
+      "sizing": {
+        "kind": "hug",
+        "below": "wrap"
+      }
     },
     {
       "id": "navigation-tree",
@@ -1085,7 +1219,12 @@
         "react-aria:NavigationTree"
       ],
       "partOf": "nav-rail",
-      "summary": "A tree whose items are navigation destinations rather than data."
+      "summary": "A tree whose items are navigation destinations rather than data.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "column"
+      }
     },
     {
       "id": "resizable-table",
@@ -1120,7 +1259,12 @@
         "react-aria:ResizableTableContainer",
         "mui-x-data-grid:GridColumnResizer"
       ],
-      "summary": "A table whose columns can be resized by pointer and keyboard."
+      "summary": "A table whose columns can be resized by pointer and keyboard.",
+      "sizing": {
+        "kind": "fill",
+        "below": "scroll",
+        "min": "column"
+      }
     },
     {
       "id": "stat-card",
@@ -1152,7 +1296,12 @@
         "mantine:Card",
         "antd:Statistic"
       ],
-      "summary": "A single figure with its label, trend and period."
+      "summary": "A single figure with its label, trend and period.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "card"
+      }
     },
     {
       "id": "kpi-tile",
@@ -1187,7 +1336,12 @@
         "antd:Statistic",
         "primereact:card"
       ],
-      "summary": "A stat card with a target and progress toward it."
+      "summary": "A stat card with a target and progress toward it.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "card"
+      }
     },
     {
       "id": "trend-indicator",
@@ -1219,7 +1373,11 @@
         "antd:Statistic",
         "mantine:Text"
       ],
-      "summary": "Direction and magnitude of a change."
+      "summary": "Direction and magnitude of a change.",
+      "sizing": {
+        "kind": "hug",
+        "below": "wrap"
+      }
     },
     {
       "id": "delta-badge",
@@ -1252,7 +1410,11 @@
         "antd:Tag"
       ],
       "partOf": "stat-card",
-      "summary": "A compact signed change."
+      "summary": "A compact signed change.",
+      "sizing": {
+        "kind": "hug",
+        "below": "wrap"
+      }
     }
   ]
 }

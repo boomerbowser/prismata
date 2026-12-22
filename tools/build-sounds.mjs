@@ -3,7 +3,8 @@
  *   the recipes    packages/npm/tokens/sounds.json and haptics.json
  *   a renderer     packages/npm/assets/core/sound.js (written by hand; it reads the recipes)
  *   recordings     packages/npm/assets/sounds/<library>/<cue>-<take>.wav, 48 kHz mono, for a platform that
- *                  would rather play a file; and the same in the Swift package's PrismataSounds
+ *                  would rather play a file; <cue>-<take>-landed.wav is the same cue with its contact where
+ *                  its animation arrives; and the same in the Swift package's PrismataSounds
  * Nothing else in Prismata loads any of them.
  *   node tools/build-sounds.mjs */
 import fs from 'node:fs';
@@ -29,7 +30,7 @@ export function wav(samples) {
   return b;
 }
 export function* recordings(sounds) {
-  for (const [name, takes] of Object.entries(TAKES)) for (const c of library(sounds, name).cues) { if (!c.events.length) continue; for (let t = 0; t < takes; t++) yield { file: `${name}/${c.id}-${t + 1}.wav`, samples: render(library(sounds, name), c.id, RATE, t) }; }
+  for (const [name, takes] of Object.entries(TAKES)) for (const c of library(sounds, name).cues) { if (!c.events.length) continue; for (let t = 0; t < takes; t++) yield { file: `${name}/${c.id}-${t + 1}.wav`, samples: render(library(sounds, name), c.id, RATE, t) }; if (c.lands) for (let t = 0; t < takes; t++) yield { file: `${name}/${c.id}-${t + 1}-landed.wav`, samples: render(library(sounds, name), c.id, RATE, t, '', { land: true }) }; }
 }
 if (import.meta.filename === path.resolve(process.argv[1] || '')) {
   const { sounds, haptics } = tokens(), text = JSON.stringify(sounds, null, 2) + '\n';

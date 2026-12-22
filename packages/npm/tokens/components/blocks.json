@@ -10,6 +10,11 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Shell frame",
@@ -256,6 +261,11 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Metrics",
@@ -398,6 +408,11 @@
    "role": "chart",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
    },
    "parts": [
     {
@@ -619,6 +634,11 @@
    "role": "display",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
    },
    "parts": [
     {
@@ -920,6 +940,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Form",
@@ -1154,6 +1179,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Settings",
@@ -1371,6 +1401,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Card frame",
@@ -1570,6 +1605,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Profile frame",
@@ -1715,6 +1755,11 @@
    "role": "display",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
    },
    "parts": [
     {
@@ -1933,6 +1978,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Notifications",
@@ -2129,6 +2179,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Player",
@@ -2311,6 +2366,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Playlist",
@@ -2485,6 +2545,11 @@
    "role": "container",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
    },
    "parts": [
     {
@@ -2731,6 +2796,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Detail",
@@ -2917,6 +2987,11 @@
    "role": "container",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
    },
    "parts": [
     {
@@ -3108,6 +3183,12 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column",
+    "max": "dialog"
+   },
    "parts": [
     {
      "name": "Scene",
@@ -3259,6 +3340,11 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Pricing",
@@ -3380,6 +3466,12 @@
    "role": "overlay",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column",
+    "max": "dialog"
    },
    "parts": [
     {
@@ -3633,6 +3725,12 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column",
+    "max": "dialog"
+   },
    "parts": [
     {
      "name": "Scene",
@@ -3812,6 +3910,11 @@
    "role": "text-entry",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "reflow",
+    "min": "column"
    },
    "parts": [
     {

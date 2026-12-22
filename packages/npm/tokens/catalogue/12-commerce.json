@@ -27,7 +27,11 @@
       "parity": [
         "antd:Statistic"
       ],
-      "summary": "A monetary amount with its currency and locale."
+      "summary": "A monetary amount with its currency and locale.",
+      "sizing": {
+        "kind": "hug",
+        "below": "wrap"
+      }
     },
     {
       "id": "price-range",
@@ -53,7 +57,11 @@
       "parity": [
         "antd:Statistic"
       ],
-      "summary": "A from-to price, or a from price."
+      "summary": "A from-to price, or a from price.",
+      "sizing": {
+        "kind": "hug",
+        "below": "wrap"
+      }
     },
     {
       "id": "discount-badge",
@@ -85,7 +93,11 @@
         "antd:Tag"
       ],
       "partOf": "product-card",
-      "summary": "A reduction, as an amount or a percentage."
+      "summary": "A reduction, as an amount or a percentage.",
+      "sizing": {
+        "kind": "hug",
+        "below": "wrap"
+      }
     },
     {
       "id": "quantity-stepper",
@@ -121,7 +133,10 @@
         "react-aria:NumberField",
         "primereact:inputnumber"
       ],
-      "summary": "A bounded integer with decrement and increment."
+      "summary": "A bounded integer with decrement and increment.",
+      "sizing": {
+        "kind": "fixed"
+      }
     },
     {
       "id": "variant-selector",
@@ -155,7 +170,11 @@
         "mantine:SegmentedControl"
       ],
       "partOf": "product-card",
-      "summary": "Choice among product variants, with availability."
+      "summary": "Choice among product variants, with availability.",
+      "sizing": {
+        "kind": "fill",
+        "below": "wrap"
+      }
     },
     {
       "id": "stock-indicator",
@@ -184,7 +203,11 @@
       "parity": [
         "antd:Tag"
       ],
-      "summary": "Availability, with urgency where it applies."
+      "summary": "Availability, with urgency where it applies.",
+      "sizing": {
+        "kind": "hug",
+        "below": "wrap"
+      }
     },
     {
       "id": "product-card",
@@ -221,7 +244,12 @@
         "primereact:card",
         "mantine:Card"
       ],
-      "summary": "One product: media, name, price, rating and a primary action."
+      "summary": "One product: media, name, price, rating and a primary action.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "card"
+      }
     },
     {
       "id": "product-gallery",
@@ -256,7 +284,11 @@
       "parity": [
         "primereact:galleria"
       ],
-      "summary": "Product media with thumbnails and zoom."
+      "summary": "Product media with thumbnails and zoom.",
+      "sizing": {
+        "kind": "ratio",
+        "min": "column"
+      }
     },
     {
       "id": "cart-item",
@@ -291,7 +323,12 @@
       "parity": [
         "antd:List.Item"
       ],
-      "summary": "One line of a basket: product, quantity, price, remove."
+      "summary": "One line of a basket: product, quantity, price, remove.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "column"
+      }
     },
     {
       "id": "cart-summary",
@@ -320,7 +357,12 @@
       "parity": [
         "antd:Descriptions"
       ],
-      "summary": "Subtotal, discounts, shipping, tax and total."
+      "summary": "Subtotal, discounts, shipping, tax and total.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "card"
+      }
     },
     {
       "id": "coupon-input",
@@ -357,7 +399,12 @@
       "parity": [
         "antd:Input.Search"
       ],
-      "summary": "A code field with apply, validation and applied state."
+      "summary": "A code field with apply, validation and applied state.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "field"
+      }
     },
     {
       "id": "checkout-steps",
@@ -393,7 +440,11 @@
         "mui:Stepper"
       ],
       "partOf": "checkout-block",
-      "summary": "Progress through a purchase."
+      "summary": "Progress through a purchase.",
+      "sizing": {
+        "kind": "fill",
+        "below": "collapse"
+      }
     },
     {
       "id": "payment-method",
@@ -428,7 +479,12 @@
       "parity": [
         "antd:Radio.Group"
       ],
-      "summary": "Choice among stored or new payment methods."
+      "summary": "Choice among stored or new payment methods.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "card"
+      }
     },
     {
       "id": "address-form",
@@ -463,7 +519,12 @@
       "parity": [
         "antd:Form"
       ],
-      "summary": "A locale-aware address, with the right fields per country."
+      "summary": "A locale-aware address, with the right fields per country.",
+      "sizing": {
+        "kind": "fill",
+        "below": "reflow",
+        "min": "field"
+      }
     },
     {
       "id": "order-summary",
@@ -493,7 +554,12 @@
       "parity": [
         "antd:Descriptions"
       ],
-      "summary": "A completed or pending order, with items and totals."
+      "summary": "A completed or pending order, with items and totals.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "card"
+      }
     },
     {
       "id": "shipping-selector",
@@ -528,7 +594,12 @@
       "parity": [
         "antd:Radio.Group"
       ],
-      "summary": "Delivery options with price and estimate."
+      "summary": "Delivery options with price and estimate.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "card"
+      }
     },
     {
       "id": "delivery-estimate",
@@ -556,7 +627,11 @@
       "parity": [
         "antd:Typography"
       ],
-      "summary": "When something will arrive."
+      "summary": "When something will arrive.",
+      "sizing": {
+        "kind": "hug",
+        "below": "wrap"
+      }
     },
     {
       "id": "wishlist-button",
@@ -589,7 +664,10 @@
       "parity": [
         "mantine:ActionIcon"
       ],
-      "summary": "Adds or removes an item from a saved list."
+      "summary": "Adds or removes an item from a saved list.",
+      "sizing": {
+        "kind": "fixed"
+      }
     },
     {
       "id": "review",
@@ -620,7 +698,12 @@
       "parity": [
         "primereact:rating"
       ],
-      "summary": "One review: rating, title, body, author and date."
+      "summary": "One review: rating, title, body, author and date.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "card"
+      }
     },
     {
       "id": "rating-summary",
@@ -649,7 +732,12 @@
         "primereact:rating"
       ],
       "partOf": "review",
-      "summary": "Average rating with a distribution."
+      "summary": "Average rating with a distribution.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "card"
+      }
     },
     {
       "id": "filter-panel",
@@ -681,7 +769,12 @@
         "antd:Collapse",
         "primereact:accordion"
       ],
-      "summary": "Faceted filters with counts and clear-all."
+      "summary": "Faceted filters with counts and clear-all.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "card"
+      }
     },
     {
       "id": "sort-select",
@@ -719,7 +812,11 @@
       "parity": [
         "antd:Select"
       ],
-      "summary": "Ordering for a product list."
+      "summary": "Ordering for a product list.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     },
     {
       "id": "compare-table",
@@ -748,7 +845,12 @@
       "parity": [
         "antd:Table"
       ],
-      "summary": "Products side by side by attribute."
+      "summary": "Products side by side by attribute.",
+      "sizing": {
+        "kind": "fill",
+        "below": "scroll",
+        "min": "column"
+      }
     },
     {
       "id": "recently-viewed",
@@ -780,7 +882,12 @@
       "parity": [
         "primereact:carousel"
       ],
-      "summary": "A horizontal strip of previously seen products."
+      "summary": "A horizontal strip of previously seen products.",
+      "sizing": {
+        "kind": "fill",
+        "below": "scroll",
+        "min": "column"
+      }
     }
   ]
 }

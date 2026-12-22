@@ -24,15 +24,18 @@ export interface SoundPlayerOptions {
   now?: () => number;
 }
 export interface SoundPlayer {
-  /** Plays a cue. False when nothing sounded: off, silent in this library, or resting after repeats. */
-  play(cue: SoundCue, where?: 'sheet'): boolean;
+  /** Plays a cue. False when nothing sounded: off, silent in this library, or resting after repeats.
+      land: true when the cue's own animation runs beside it, or the ms another one takes to arrive (see `arrivals`). */
+  play(cue: SoundCue, how?: 'sheet' | { where?: 'sheet'; land?: boolean | number }): boolean;
   /** The sound under a moving finger. speed is in points a millisecond. */
   hold(kind: HeldSound): { move(speed: number): void; end(): void };
   set(next: { enabled?: boolean; library?: SoundLibrary; volume?: SoundVolume; quieter?: boolean }): void;
   close(): void;
 }
 export const RATE: 48000;
-export function render(sounds: object, cue: SoundCue, rate: number, take?: number, where?: string, mix?: { elements?: Partial<Record<SoundElement, number>> }): Float32Array;
+export function render(sounds: object, cue: SoundCue, rate: number, take?: number, where?: string, mix?: { elements?: Partial<Record<SoundElement, number>>; land?: boolean | number }): Float32Array;
+/** A cue, or a haptic from @prismata/core/haptics, with its contacts moved to when its animation arrives. */
+export function landed<T extends object>(cue: T, land?: boolean | number): T;
 export function library(sounds: object, name: SoundLibrary): object;
 export function gainOf(sounds: object, name: SoundLibrary, cue: SoundCue, volume?: SoundVolume): number;
 export function ceilingOf(sounds: object, name: SoundLibrary): number;

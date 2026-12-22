@@ -23,6 +23,23 @@ Both libraries have the same sixteen cues, so a product binds them once and the 
 
 While a finger moves something, the main library has a soft travelling sound that follows its speed and stops when it stops. The gentle one has none.
 
+## Landing with the animation
+
+An animation arrives later than it starts, and a contact belongs to the arrival. A switch's catch waits for the thumb, a selection's seat for the pill, a sheet's rest for the sheet. Seven cues say so in `lands`: the animation they go `with`, the moments in the cue that wait (`from`), and when that animation gets there (`at`). What leads up to the contact stretches to meet it, and quietens as it does.
+
+`arrivals` has the time for every motion recipe, for a cue played beside another animation. Where motion is reduced, nothing waits and the cue plays as written.
+
+| Cue | Waits for | Contact, as written | Contact, landed |
+|---|---|---|---|
+| `select` | `selection-travel` | 82ms | 365ms |
+| `toggle-on`, `toggle-off` | `switch-on`, `switch-off` | 110, 134ms | 202ms |
+| `present` | `sheet-in` | 328ms | 707ms |
+| `arrive` | `toast-in` | 184ms | 286ms |
+| `success` | `check` | 148ms | 225ms |
+| `danger` | `field-invalid` | 62 and 224ms | 112 and 352ms |
+
+Play the sound, the haptic and the animation from the same event. The same function, `landed()`, moves a sound's contacts and a haptic's.
+
 ## Volumes
 
 Every volume runs from 0 to 1.5 and is 1 as delivered. They multiply. However they are set, no cue passes one and a half times its library's peak.
@@ -45,7 +62,7 @@ Core publishes the libraries three ways, and nothing else in the package loads a
 |---|---|---|
 | Recipes | `@prismata/core/sounds` | A platform that renders its own, with every volume |
 | Renderer and player | `@prismata/core/core/sound` | The web, and the reference for a port |
-| Recordings | `@prismata/core/sounds/<library>/<cue>-<take>.wav` | A platform that would rather play a file. 48 kHz mono; three takes in main, one in gentle; no element volumes |
+| Recordings | `@prismata/core/sounds/<library>/<cue>-<take>.wav` | A platform that would rather play a file. 48 kHz mono; three takes in main, one in gentle, and `<cue>-<take>-landed.wav` for the seven that wait; no element volumes |
 
 The Swift package has them as a product of its own, `PrismataSounds`. The specification bundle on each release carries all three under `sounds/` and `tokens/`, for Kotlin, Rust and any platform without npm.
 
@@ -54,7 +71,7 @@ const sounds = require('@prismata/core/sounds');
 const { createPlayer } = require('@prismata/core/core/sound');
 
 const player = createPlayer({ sounds, context: () => new AudioContext(), enabled: true });
-player.play('toggle-on');
+player.play('toggle-on', { land: true }); // beside its own animation
 player.set({ library: 'gentle', volume: { overall: 0.6 } });
 
 const drag = player.hold('swipe');
@@ -88,6 +105,6 @@ A port renders at 48 kHz and lets the device resample, because the noise in a sl
 
 Send an Android pattern as touch feedback, so the person's setting rules it. Not every Android 16 phone supports envelopes: ask, and fall back to `wave`.
 
-`held` is what a finger feels while it moves something: one small slip for every `every` points, from strength `i` to `j` as it nears the commit point. A carried item has none.
+`landed` holds the pattern and its numbers with the contacts moved to the cue's own animation. `held` is what a finger feels while it moves something: one small slip for every `every` points, from strength `i` to `j` as it nears the commit point. A carried item has none.
 
 In a pattern, `t` is a tap at a time, with a strength and a crispness; `c` is a hum between two times. A person's own setting always wins, and a repeated step fires no more often than every 50ms.

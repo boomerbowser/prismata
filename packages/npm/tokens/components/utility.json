@@ -10,6 +10,9 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "none"
+   },
    "parts": [
     {
      "name": "Control",
@@ -83,6 +86,10 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow"
+   },
    "parts": [
     {
      "name": "Viewport",
@@ -140,6 +147,9 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "none"
+   },
    "parts": [
     {
      "name": "Held ground",
@@ -195,6 +205,9 @@
    "role": "display",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "none"
    },
    "parts": [
     {
@@ -254,6 +267,9 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "none"
+   },
    "parts": [
     {
      "name": "Frame",
@@ -304,6 +320,9 @@
    "role": "container",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "none"
    },
    "parts": [
     {
@@ -395,6 +414,9 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "none"
+   },
    "parts": [
     {
      "name": "Panel",
@@ -478,6 +500,10 @@
    "role": "range",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "container",
+    "below": "stack"
    },
    "parts": [
     {
@@ -581,6 +607,9 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "fill"
+   },
    "parts": [
     {
      "name": "Document",
@@ -637,6 +666,9 @@
    "role": "media",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "fixed"
    },
    "parts": [
     {
@@ -715,6 +747,9 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "none"
+   },
    "parts": [
     {
      "name": "Trigger",
@@ -779,6 +814,9 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "none"
+   },
    "parts": [
     {
      "name": "Resting place",
@@ -825,6 +863,9 @@
    "role": "container",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "none"
    },
    "parts": [
     {
@@ -880,6 +921,9 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "none"
+   },
    "parts": [
     {
      "name": "Document",
@@ -926,6 +970,11 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill",
+    "below": "scroll",
+    "min": "column"
+   },
    "parts": [
     {
      "name": "Terminal",
@@ -963,6 +1012,9 @@
    "role": "display",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "none"
    },
    "parts": [
     {
@@ -1007,6 +1059,10 @@
    "role": "action",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow"
    },
    "parts": [
     {
@@ -1078,6 +1134,10 @@
    "layout": {
     "direction": "row"
    },
+   "sizing": {
+    "kind": "hug",
+    "below": "grow"
+   },
    "parts": [
     {
      "name": "Wrapped",
@@ -1139,6 +1199,9 @@
    "role": "action",
    "layout": {
     "direction": "column"
+   },
+   "sizing": {
+    "kind": "fixed"
    },
    "parts": [
     {
@@ -1277,6 +1340,9 @@
    "layout": {
     "direction": "column"
    },
+   "sizing": {
+    "kind": "fill"
+   },
    "parts": [
     {
      "name": "Frame",
@@ -1365,6 +1431,9 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "none"
+   },
    "parts": [
     {
      "name": "Viewport",
@@ -1425,6 +1494,9 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "none"
+   },
    "parts": [
     {
      "name": "Picture",
@@ -1473,6 +1545,10 @@
    "role": "container",
    "layout": {
     "direction": "row"
+   },
+   "sizing": {
+    "kind": "fill",
+    "below": "collapse"
    },
    "parts": [
     {
@@ -1596,6 +1672,9 @@
    "layout": {
     "direction": "layer"
    },
+   "sizing": {
+    "kind": "none"
+   },
    "parts": [],
    "states": {
     "at-rest": {
@@ -1620,6 +1699,9 @@
    "role": "container",
    "layout": {
     "direction": "layer"
+   },
+   "sizing": {
+    "kind": "none"
    },
    "parts": [],
    "states": {

@@ -14,6 +14,14 @@ public enum PrismataSoundVoice: String, CaseIterable, Codable, Sendable { case r
 public enum PrismataSoundCue: String, CaseIterable, Codable, Sendable {
     case tap, release, select, toggleOn = "toggle-on", toggleOff = "toggle-off", detent, limit, present, dismiss, focus, arrive, success, attention, danger, lift, drop
 
+    /// Whether the cue has a contact that waits for its animation to arrive: a switch's catch, a sheet's rest.
+    public var lands: Bool {
+        switch self {
+        case .select, .toggleOn, .toggleOff, .present, .arrive, .success, .danger: true
+        default: false
+        }
+    }
+
     public var voice: PrismataSoundVoice {
         switch self {
         case .tap, .release, .select, .toggleOn, .toggleOff, .lift, .drop: .resin
@@ -45,9 +53,10 @@ public struct PrismataSoundVolume: Codable, Hashable, Sendable {
 public enum PrismataSounds {
     /// How many recordings a cue has. Play them in turn, never one twice running.
     public static func takes(in library: PrismataSoundLibrary) -> Int { library == .main ? 3 : 1 }
-    /// A cue's recording, or nil where the library keeps that moment silent.
-    public static func url(for cue: PrismataSoundCue, in library: PrismataSoundLibrary = .main, take: Int = 1) -> URL? {
-        Bundle.module.url(forResource: "\(cue.rawValue)-\(take)", withExtension: "wav", subdirectory: "Resources/\(library.rawValue)")
+    /// A cue's recording, or nil where the library keeps that moment silent. `landed` is true when the cue's own
+    /// animation runs beside it, so that the contact comes when the animation arrives; false where motion is reduced.
+    public static func url(for cue: PrismataSoundCue, in library: PrismataSoundLibrary = .main, take: Int = 1, landed: Bool = false) -> URL? {
+        Bundle.module.url(forResource: "\(cue.rawValue)-\(take)\(landed && cue.lands && library == .main ? "-landed" : "")", withExtension: "wav", subdirectory: "Resources/\(library.rawValue)")
     }
     /// The recipes (`sounds.json`), for a renderer that offers every volume.
     public static var recipes: URL? { Bundle.module.url(forResource: "sounds", withExtension: "json", subdirectory: "Resources") }

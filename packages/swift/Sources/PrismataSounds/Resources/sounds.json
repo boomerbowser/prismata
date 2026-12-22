@@ -233,7 +233,16 @@
           "tc": 4.6
         }
       ],
-      "level": "cue"
+      "level": "cue",
+      "lands": {
+        "with": "selection-travel",
+        "from": [
+          82
+        ],
+        "at": [
+          365
+        ]
+      }
     },
     {
       "id": "toggle-on",
@@ -281,7 +290,16 @@
           "tc": 4.5
         }
       ],
-      "level": "cue"
+      "level": "cue",
+      "lands": {
+        "with": "switch-on",
+        "from": [
+          110
+        ],
+        "at": [
+          202
+        ]
+      }
     },
     {
       "id": "toggle-off",
@@ -322,7 +340,16 @@
           "tc": 6
         }
       ],
-      "level": "cue"
+      "level": "cue",
+      "lands": {
+        "with": "switch-off",
+        "from": [
+          134
+        ],
+        "at": [
+          202
+        ]
+      }
     },
     {
       "id": "detent",
@@ -441,7 +468,16 @@
           "tc": 6.4
         }
       ],
-      "level": "cue"
+      "level": "cue",
+      "lands": {
+        "with": "sheet-in",
+        "from": [
+          328
+        ],
+        "at": [
+          707
+        ]
+      }
     },
     {
       "id": "dismiss",
@@ -537,7 +573,16 @@
           "tc": 8
         }
       ],
-      "level": "breath"
+      "level": "breath",
+      "lands": {
+        "with": "toast-in",
+        "from": [
+          184
+        ],
+        "at": [
+          286
+        ]
+      }
     },
     {
       "id": "success",
@@ -589,7 +634,16 @@
           "rough": 0.15
         }
       ],
-      "level": "cue"
+      "level": "cue",
+      "lands": {
+        "with": "check",
+        "from": [
+          148
+        ],
+        "at": [
+          225
+        ]
+      }
     },
     {
       "id": "attention",
@@ -703,7 +757,18 @@
           "hold": 150
         }
       ],
-      "level": "cue"
+      "level": "cue",
+      "lands": {
+        "with": "field-invalid",
+        "from": [
+          62,
+          224
+        ],
+        "at": [
+          112,
+          352
+        ]
+      }
     },
     {
       "id": "lift",
@@ -1309,6 +1374,84 @@
       "lift": 1,
       "drop": 1
     }
+  },
+  "arrivals": {
+    "press": 142,
+    "hover": 517,
+    "selection": 192,
+    "selection-travel": 365,
+    "switch-on": 202,
+    "switch-off": 202,
+    "check": 225,
+    "slider-step": 422,
+    "icon-turn": 197,
+    "copy-confirm": 237,
+    "field-focus": 436,
+    "field-invalid": 220,
+    "field-valid": 254,
+    "hint-in": 219,
+    "hint-out": 230,
+    "tab-in": 446,
+    "page-in": 344,
+    "page-out": 248,
+    "view-push-in": 228,
+    "view-push-out": 228,
+    "breadcrumb": 219,
+    "drawer-in": 707,
+    "drawer-out": 459,
+    "menu-in": 273,
+    "menu-out": 189,
+    "tooltip-in": 192,
+    "tooltip-out": 192,
+    "popover-in": 273,
+    "popover-out": 189,
+    "accordion-in": 693,
+    "accordion-out": 693,
+    "list-in": 693,
+    "list-out": 465,
+    "reorder": 162,
+    "highlight": 530,
+    "message-in": 693,
+    "toast-in": 286,
+    "toast-out": 202,
+    "success": 638,
+    "attention": 530,
+    "progress-change": 530,
+    "skeleton-resolve": 693,
+    "empty-in": 219,
+    "media-in": 631,
+    "caption-in": 219,
+    "carousel-next": 646,
+    "carousel-previous": 646,
+    "drag-pickup": 230,
+    "drag-settle": 282,
+    "resize-settle": 410,
+    "resin-confluence": 353,
+    "frost-unfold": 669,
+    "plastic-settle": 277,
+    "haze-tide": 968,
+    "stone-contour": 693,
+    "check-off": 198,
+    "mark-in": 400,
+    "release": 115,
+    "hover-out": 404,
+    "raise-complete": 341,
+    "dialog-in": 317,
+    "dialog-out": 220,
+    "popover-reposition": 228,
+    "window-resize": 410,
+    "loading-in": 65,
+    "loading-out": 83,
+    "sheet-in": 707,
+    "sheet-out": 459,
+    "sheet-detent": 338,
+    "swipe-reveal": 230,
+    "swipe-commit": 193,
+    "refresh-pull": 230,
+    "focus-move": 365,
+    "preview-lift": 230,
+    "detail-expand": 344,
+    "detail-collapse": 248
   },
   "platforms": [
     {

@@ -45,7 +45,11 @@
         "material3:Text fields",
         "fluent:Input"
       ],
-      "summary": "Visible label, Resin field shell with an inset Haze well, the native control, a circular state badge, and helper or error text."
+      "summary": "Visible label, Resin field shell with an inset Haze well, the native control, a circular state badge, and helper or error text.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     },
     {
       "id": "textarea",
@@ -86,7 +90,11 @@
         "material3:Text fields",
         "fluent:Textarea"
       ],
-      "summary": "Text input anatomy with a multi-line well and an optional resize affordance."
+      "summary": "Text input anatomy with a multi-line well and an optional resize affordance.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     },
     {
       "id": "number-input",
@@ -128,7 +136,11 @@
         "hig:Steppers",
         "fluent:SpinButton"
       ],
-      "summary": "Text input anatomy with increment and decrement controls."
+      "summary": "Text input anatomy with increment and decrement controls.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     },
     {
       "id": "password-input",
@@ -167,7 +179,11 @@
         "mui:TextField",
         "antd:Input.Password"
       ],
-      "summary": "Text input anatomy with a reveal toggle and optional strength meter."
+      "summary": "Text input anatomy with a reveal toggle and optional strength meter.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     },
     {
       "id": "search-input",
@@ -209,7 +225,11 @@
         "material3:Search",
         "fluent:SearchBox"
       ],
-      "summary": "Text input anatomy with a leading search icon and a clear control."
+      "summary": "Text input anatomy with a leading search icon and a clear control.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     },
     {
       "id": "select",
@@ -255,7 +275,11 @@
         "material3:Menus",
         "fluent:Dropdown"
       ],
-      "summary": "Labelled Resin shell containing a native select, with the platform disclosure preserved."
+      "summary": "Labelled Resin shell containing a native select, with the platform disclosure preserved.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     },
     {
       "id": "combobox",
@@ -299,7 +323,11 @@
         "hig:Combo boxes",
         "fluent:Combobox"
       ],
-      "summary": "A text field with a filtered popover list, keyboard highlight and optional creation."
+      "summary": "A text field with a filtered popover list, keyboard highlight and optional creation.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     },
     {
       "id": "multi-select",
@@ -346,7 +374,11 @@
         "mui:Autocomplete multiple",
         "antd:Select mode=multiple"
       ],
-      "summary": "Combobox anatomy whose value is a set of removable chips inside the field shell."
+      "summary": "Combobox anatomy whose value is a set of removable chips inside the field shell.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     },
     {
       "id": "checkbox",
@@ -389,7 +421,11 @@
         "fluent:Checkbox"
       ],
       "note": "The checked mark is a check glyph. That is the control's own semantics (a validated, entered value), not a selection badge placed over a focused item.",
-      "summary": "A luminous Resin box with a contained contrast-bearing mark, plus its label."
+      "summary": "A luminous Resin box with a contained contrast-bearing mark, plus its label.",
+      "sizing": {
+        "kind": "hug",
+        "below": "grow"
+      }
     },
     {
       "id": "checkbox-group",
@@ -420,7 +456,12 @@
         "mui:FormGroup",
         "antd:Checkbox.Group"
       ],
-      "summary": "A labelled fieldset of related checkboxes with shared helper or error text."
+      "summary": "A labelled fieldset of related checkboxes with shared helper or error text.",
+      "sizing": {
+        "kind": "fill",
+        "below": "wrap",
+        "min": "field"
+      }
     },
     {
       "id": "radio",
@@ -460,7 +501,11 @@
         "material3:Radio button",
         "fluent:RadioGroup"
       ],
-      "summary": "A circular Resin control with a contained centre mark, plus its label."
+      "summary": "A circular Resin control with a contained centre mark, plus its label.",
+      "sizing": {
+        "kind": "hug",
+        "below": "grow"
+      }
     },
     {
       "id": "radio-group",
@@ -493,7 +538,12 @@
         "material3:Radio button",
         "fluent:RadioGroup"
       ],
-      "summary": "A labelled fieldset of mutually exclusive options."
+      "summary": "A labelled fieldset of mutually exclusive options.",
+      "sizing": {
+        "kind": "fill",
+        "below": "wrap",
+        "min": "field"
+      }
     },
     {
       "id": "switch",
@@ -533,7 +583,11 @@
         "material3:Switch",
         "fluent:Switch"
       ],
-      "summary": "A Resin track with a contrast-bearing thumb that moves between two ends."
+      "summary": "A Resin track with a contrast-bearing thumb that moves between two ends.",
+      "sizing": {
+        "kind": "hug",
+        "below": "grow"
+      }
     },
     {
       "id": "slider",
@@ -571,7 +625,12 @@
         "material3:Slider",
         "fluent:Slider"
       ],
-      "summary": "A value-driven track with a marked glass thumb, optional ticks and a visible value."
+      "summary": "A value-driven track with a marked glass thumb, optional ticks and a visible value.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "slider"
+      }
     },
     {
       "id": "range-slider",
@@ -606,7 +665,12 @@
         "mui:Slider range",
         "antd:Slider range"
       ],
-      "summary": "Slider anatomy with two thumbs bounding a filled span."
+      "summary": "Slider anatomy with two thumbs bounding a filled span.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "rangeSlider"
+      }
     },
     {
       "id": "segmented-control",
@@ -645,7 +709,12 @@
         "material3:Segmented buttons",
         "fluent:TabList"
       ],
-      "summary": "A pill strip of mutually exclusive options sharing one Resin plane."
+      "summary": "A pill strip of mutually exclusive options sharing one Resin plane.",
+      "sizing": {
+        "kind": "hug",
+        "below": "select",
+        "min": "segment"
+      }
     },
     {
       "id": "rating",
@@ -684,7 +753,10 @@
         "hig:Rating indicators",
         "fluent:Rating"
       ],
-      "summary": "An ordered set of symbols expressing a score, with optional fractional fill."
+      "summary": "An ordered set of symbols expressing a score, with optional fractional fill.",
+      "sizing": {
+        "kind": "fixed"
+      }
     },
     {
       "id": "pin-input",
@@ -724,7 +796,11 @@
         "mui:—",
         "antd:Input.OTP"
       ],
-      "summary": "A row of single-character Resin wells that advance automatically."
+      "summary": "A row of single-character Resin wells that advance automatically.",
+      "sizing": {
+        "kind": "fixed",
+        "min": "pin"
+      }
     },
     {
       "id": "tags-input",
@@ -766,7 +842,12 @@
         "mui:Autocomplete freeSolo",
         "antd:Select tags"
       ],
-      "summary": "A field shell whose value is a set of removable chips created as you type."
+      "summary": "A field shell whose value is a set of removable chips created as you type.",
+      "sizing": {
+        "kind": "fill",
+        "below": "wrap",
+        "min": "field"
+      }
     },
     {
       "id": "chip",
@@ -805,7 +886,11 @@
         "material3:Chips",
         "fluent:Tag"
       ],
-      "summary": "A compact pill representing a value, filter or selection, optionally removable."
+      "summary": "A compact pill representing a value, filter or selection, optionally removable.",
+      "sizing": {
+        "kind": "hug",
+        "below": "grow"
+      }
     },
     {
       "id": "color-input",
@@ -846,7 +931,11 @@
         "hig:Color wells",
         "fluent:ColorPicker"
       ],
-      "summary": "A field shell with a colour swatch, a text value and an optional picker surface."
+      "summary": "A field shell with a colour swatch, a text value and an optional picker surface.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     },
     {
       "id": "date-input",
@@ -887,7 +976,11 @@
         "mui:DatePicker",
         "antd:DatePicker"
       ],
-      "summary": "A field shell with segmented or free-text date entry and a calendar disclosure."
+      "summary": "A field shell with segmented or free-text date entry and a calendar disclosure.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     },
     {
       "id": "date-picker",
@@ -935,7 +1028,12 @@
         "material3:Date pickers",
         "fluent:DatePicker"
       ],
-      "summary": "A calendar surface with month navigation, a day grid and today and selected treatments."
+      "summary": "A calendar surface with month navigation, a day grid and today and selected treatments.",
+      "sizing": {
+        "kind": "fill",
+        "min": "calendar",
+        "exception": "calendar-day"
+      }
     },
     {
       "id": "date-range-picker",
@@ -979,7 +1077,13 @@
         "mui:DateRangePicker",
         "antd:RangePicker"
       ],
-      "summary": "Date picker anatomy with a start, an end and a filled span between them."
+      "summary": "Date picker anatomy with a start, an end and a filled span between them.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "calendar",
+        "exception": "calendar-day"
+      }
     },
     {
       "id": "time-input",
@@ -1021,7 +1125,11 @@
         "material3:Time pickers",
         "fluent:TimePicker"
       ],
-      "summary": "A field shell with hour, minute and optional period segments."
+      "summary": "A field shell with hour, minute and optional period segments.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     },
     {
       "id": "file-input",
@@ -1061,7 +1169,11 @@
         "antd:Upload"
       ],
       "note": "Prismata supplies appearance only. A file input that does not upload must not be presented as working.",
-      "summary": "A named file action with selected-file rows and per-file removal."
+      "summary": "A named file action with selected-file rows and per-file removal.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     },
     {
       "id": "dropzone",
@@ -1098,7 +1210,11 @@
         "mui:—",
         "antd:Upload.Dragger"
       ],
-      "summary": "A bounded region accepting dragged files, with idle, hovering and rejecting states."
+      "summary": "A bounded region accepting dragged files, with idle, hovering and rejecting states.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     },
     {
       "id": "form-field",
@@ -1131,7 +1247,12 @@
         "antd:Form.Item",
         "fluent:Field"
       ],
-      "summary": "The wrapper binding a label, control, helper text and error message together."
+      "summary": "The wrapper binding a label, control, helper text and error message together.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "field"
+      }
     },
     {
       "id": "fieldset",
@@ -1164,7 +1285,12 @@
         "mui:FormControl",
         "antd:Form"
       ],
-      "summary": "A named group of related fields with an optional description."
+      "summary": "A named group of related fields with an optional description.",
+      "sizing": {
+        "kind": "fill",
+        "below": "wrap",
+        "min": "field"
+      }
     },
     {
       "id": "transfer",
@@ -1201,7 +1327,12 @@
         "mui:—",
         "mantine:TransferList"
       ],
-      "summary": "Two lists with controls that move items between them."
+      "summary": "Two lists with controls that move items between them.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "column"
+      }
     },
     {
       "id": "cascader",
@@ -1244,7 +1375,11 @@
         "mui:—",
         "mantine:—"
       ],
-      "summary": "Progressive columns narrowing a hierarchical selection."
+      "summary": "Progressive columns narrowing a hierarchical selection.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     },
     {
       "id": "mentions",
@@ -1281,7 +1416,11 @@
         "mui:—",
         "mantine:—"
       ],
-      "summary": "A text surface that offers a filtered list after a trigger character."
+      "summary": "A text surface that offers a filtered list after a trigger character.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     },
     {
       "id": "rich-text-surface",
@@ -1325,7 +1464,12 @@
         "menu-in",
         "menu-out"
       ],
-      "summary": "A formatting toolbar and an editable surface. The toolbar holds Prismata's format vocabulary in groups: the block type (paragraph, headings two to four, bulleted list, numbered list, checklist, quotation, code block), the marks (bold, italic, underline, strikethrough, inline code, highlight, link, subscript, superscript) and history (undo, redo). A selection toolbar of the commonest marks floats over highlighted text."
+      "summary": "A formatting toolbar and an editable surface. The toolbar holds Prismata's format vocabulary in groups: the block type (paragraph, headings two to four, bulleted list, numbered list, checklist, quotation, code block), the marks (bold, italic, underline, strikethrough, inline code, highlight, link, subscript, superscript) and history (undo, redo). A selection toolbar of the commonest marks floats over highlighted text.",
+      "sizing": {
+        "kind": "fill",
+        "below": "collapse",
+        "min": "column"
+      }
     },
     {
       "id": "helper-text",
@@ -1360,7 +1504,11 @@
         "antd:Form.Item extra"
       ],
       "note": "Guidance is removed only after the field is complete, and never while the field is focused.",
-      "summary": "Guidance beneath a field, replaced by an error message when the field is invalid."
+      "summary": "Guidance beneath a field, replaced by an error message when the field is invalid.",
+      "sizing": {
+        "kind": "fill",
+        "below": "wrap"
+      }
     },
     {
       "id": "autocomplete",
@@ -1402,7 +1550,11 @@
         "antd:AutoComplete",
         "mui:Autocomplete"
       ],
-      "summary": "A text field that suggests values as it is typed, allowing free text."
+      "summary": "A text field that suggests values as it is typed, allowing free text.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     },
     {
       "id": "native-select",
@@ -1441,7 +1593,11 @@
         "mantine:NativeSelect",
         "mui:NativeSelect"
       ],
-      "summary": "A platform select, for cases where the native picker is the right answer."
+      "summary": "A platform select, for cases where the native picker is the right answer.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     },
     {
       "id": "date-time-picker",
@@ -1484,7 +1640,11 @@
         "mui-x-date-pickers:DateTimePicker",
         "primereact:datepicker"
       ],
-      "summary": "One control that resolves both a date and a time."
+      "summary": "One control that resolves both a date and a time.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     },
     {
       "id": "month-picker",
@@ -1519,7 +1679,11 @@
       "parity": [
         "mui-x-date-pickers:MonthCalendar"
       ],
-      "summary": "A grid of months within a year."
+      "summary": "A grid of months within a year.",
+      "sizing": {
+        "kind": "fill",
+        "min": "column"
+      }
     },
     {
       "id": "year-picker",
@@ -1554,7 +1718,11 @@
       "parity": [
         "mui-x-date-pickers:YearCalendar"
       ],
-      "summary": "A scrolling grid of years."
+      "summary": "A scrolling grid of years.",
+      "sizing": {
+        "kind": "fill",
+        "min": "column"
+      }
     },
     {
       "id": "digital-clock",
@@ -1588,7 +1756,11 @@
       "parity": [
         "mui-x-date-pickers:DigitalClock"
       ],
-      "summary": "A list of selectable times at a fixed interval."
+      "summary": "A list of selectable times at a fixed interval.",
+      "sizing": {
+        "kind": "fill",
+        "min": "column"
+      }
     },
     {
       "id": "angle-slider",
@@ -1621,7 +1793,10 @@
       "parity": [
         "mantine:AngleSlider"
       ],
-      "summary": "A circular control for an angle."
+      "summary": "A circular control for an angle.",
+      "sizing": {
+        "kind": "fixed"
+      }
     },
     {
       "id": "knob",
@@ -1654,7 +1829,10 @@
       "parity": [
         "primereact:knob"
       ],
-      "summary": "A rotary control for a bounded value."
+      "summary": "A rotary control for a bounded value.",
+      "sizing": {
+        "kind": "fixed"
+      }
     },
     {
       "id": "mask-input",
@@ -1690,7 +1868,11 @@
         "mantine:MaskInput",
         "primereact:inputmask"
       ],
-      "summary": "A text field that formats as it is typed."
+      "summary": "A text field that formats as it is typed.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     },
     {
       "id": "json-input",
@@ -1725,7 +1907,11 @@
       "parity": [
         "mantine:JsonInput"
       ],
-      "summary": "A textarea that validates and formats JSON."
+      "summary": "A textarea that validates and formats JSON.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     },
     {
       "id": "color-area",
@@ -1754,7 +1940,11 @@
       "parity": [
         "react-aria:ColorArea"
       ],
-      "summary": "A two-dimensional field for saturation and brightness."
+      "summary": "A two-dimensional field for saturation and brightness.",
+      "sizing": {
+        "kind": "ratio",
+        "min": "column"
+      }
     },
     {
       "id": "color-slider",
@@ -1783,7 +1973,12 @@
       "parity": [
         "react-aria:ColorSlider"
       ],
-      "summary": "One channel of a colour, as a track."
+      "summary": "One channel of a colour, as a track.",
+      "sizing": {
+        "kind": "fill",
+        "below": "stack",
+        "min": "slider"
+      }
     },
     {
       "id": "color-wheel",
@@ -1812,7 +2007,11 @@
       "parity": [
         "react-aria:ColorWheel"
       ],
-      "summary": "Hue as a ring."
+      "summary": "Hue as a ring.",
+      "sizing": {
+        "kind": "ratio",
+        "min": "column"
+      }
     },
     {
       "id": "color-swatch",
@@ -1843,7 +2042,10 @@
       "parity": [
         "react-aria:ColorSwatch"
       ],
-      "summary": "One colour, shown as a surface."
+      "summary": "One colour, shown as a surface.",
+      "sizing": {
+        "kind": "fixed"
+      }
     },
     {
       "id": "color-swatch-picker",
@@ -1874,7 +2076,11 @@
       "parity": [
         "react-aria:ColorSwatchPicker"
       ],
-      "summary": "A set of swatches, one selectable."
+      "summary": "A set of swatches, one selectable.",
+      "sizing": {
+        "kind": "fill",
+        "below": "wrap"
+      }
     },
     {
       "id": "token-field",
@@ -1915,7 +2121,12 @@
         "hig:Token fields",
         "fluent:TagPicker"
       ],
-      "summary": "A text field whose committed values become removable tokens."
+      "summary": "A text field whose committed values become removable tokens.",
+      "sizing": {
+        "kind": "fill",
+        "below": "wrap",
+        "min": "field"
+      }
     },
     {
       "id": "upload",
@@ -1953,7 +2164,11 @@
         "primereact:fileupload",
         "antd:Upload"
       ],
-      "summary": "A file input with progress, retry and per-file status."
+      "summary": "A file input with progress, retry and per-file status.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     },
     {
       "id": "upload-zone",
@@ -1990,7 +2205,11 @@
         "primereact:fileupload",
         "antd:Upload.Dragger"
       ],
-      "summary": "A drop target that accepts files by drag, paste or browse."
+      "summary": "A drop target that accepts files by drag, paste or browse.",
+      "sizing": {
+        "kind": "fill",
+        "min": "field"
+      }
     }
   ]
 }
