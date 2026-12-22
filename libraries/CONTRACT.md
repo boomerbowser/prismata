@@ -326,3 +326,15 @@ browser uses overlay scrollbars, where a gutter is a no-op and no thumb is paint
 emulated phone verifies behaviour and not appearance. Headless Chromium paints no
 scrollbar at all, so a reference frame cannot photograph one. The contrast gate guards
 the appearance across every palette and mode, where a screenshot covers two of them.
+
+## 10. Sizing is part of the system.
+
+How a component takes width is Prismata's to decide, not a library's (Meridian, 22 December
+2026). Each component in `tokens/components` names its `sizing`: one of six kinds, the rule for
+what it does with less than its minimum, and its minimum and maximum by name, which resolve in
+`prismata.json` `sizing` and in every token export. A library implements those rules with its
+platform's own layout and adds none of its own. Where a rule needs a library's own mechanics, such
+as a segmented control becoming a select, a More menu, or a table holding its first column, the
+library builds that mechanism; the contract decides when it happens. The smallest screen is 320pt,
+nothing scrolls sideways, and nothing is clipped: a component grows taller instead.
+

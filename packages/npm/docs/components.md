@@ -392,6 +392,59 @@ Elements never crowd an edge, a corner or each other (R-41, R-46). Each density 
 
 A small control is one under the 44pt target. A developer's settings may add room, never take it away: `prismata.css` clamps its published paddings to the `--pr-floor-*` tokens (P-47 A), and `tools/check-spacing.cjs` fails the build when a published surface is under its floor (S-13). A text field or select sits its well exactly 12pt inside its shell (4pt compact), so a single-line field is 68pt, and its value starts 24pt inside the well (R-50); pickers, files, sliders, choices and popovers keep the nest floor.
 
+## Sizing
+
+Every component knows how it takes width, the least room it works in, and what it does with less (Meridian, 22 December 2026). A library reads all of this from core and adds no sizing rule of its own. Each component in `tokens/components` names its `sizing`: a kind, a rule for when it runs out of room (`below`), and its minimum and maximum by name. The names resolve in `prismata.json` under `sizing`, and in every token export as `sizing.min.*` and `sizing.max.*`.
+
+- The smallest screen is 320pt, and no page ever scrolls sideways. Every minimum fits the column that screen leaves inside its text edge.
+- Every component grows taller with its content and with the person's text size, and is never clipped. Height has no maximum except a scroll container's.
+- Labels, titles and messages wrap. Only the `truncate` rule cuts text, and only where the full text stays reachable, in a tooltip and the accessible name.
+- A calendar's day is the one exception to the 44pt target: it may be narrower, down to a seventh of the column, so a month fits the smallest screen inside its text edge.
+
+<!-- generated:sizing -->
+
+| Kind | Components | How it takes width |
+|---|---|---|
+| `hug` | 37 | As wide as its content. Its label wraps onto more lines rather than being cut off; it never truncates. |
+| `fill` | 171 | As wide as the space it is given, from its minimum up to its maximum, if it has one. |
+| `fixed` | 23 | Drawn at one size, which never changes with the space around it (its target stays at least 44pt). |
+| `ratio` | 26 | Fills the width it is given and keeps its proportions, down to its minimum. |
+| `container` | 10 | Lays out its children; its width comes from its parent, and its rule is how the children reflow. |
+| `none` | 17 | Draws no box of its own. |
+
+| Below its minimum | Components | What happens |
+|---|---|---|
+| `stack` | 38 | Parts that sat side by side go one above the other: the label above the field, the actions under the text. |
+| `wrap` | 41 | Its items flow onto further rows. |
+| `collapse` | 16 | The items that do not fit fold into a More menu, the current one kept in view. |
+| `scroll` | 13 | Its content scrolls sideways inside it, with the scroll container's four duties. |
+| `reflow` | 39 | Its columns become rows, each column at least its own minimum. |
+| `select` | 1 | Its options become a select with the same choices. |
+| `simplify` | 21 | Fewer ticks and labels, the legend below; marks never go below their minimum size. |
+| `truncate` | 1 | One line with an ellipsis, only where the full text stays reachable (a tooltip and the accessible name). |
+| `grow` | 28 | It grows taller instead, never narrower than its minimum. |
+
+| Value | Width | Made from |
+|---|---|---|
+| `min.column` | 272pt / 296pt | the 320pt screen less its text edge on each side |
+| `min.field` | 200pt / 152pt | field rim + text edge + 8 characters at 12pt + gap + 18pt glyph + edge, to the next 8 |
+| `min.slider` | 130pt | the thumb, and four thumbs of travel |
+| `min.rangeSlider` | 156pt | two thumbs, and four thumbs of travel |
+| `min.progress` | 96pt | twelve times the bar's height |
+| `min.segment` | 68pt | the segment the baseline draws (Day, Week, Month) |
+| `min.card` | 240pt / 216pt | four control heights of content and the text edge each side |
+| `min.calendar` | 272pt / 296pt | seven days across the column: a day may go under the 44pt target, to a seventh of it (Meridian, 22 December 2026, option B) |
+| `min.pin` | 268pt | six 38pt cells, each with its 44pt target reaching into the 8pt gaps beside it |
+| `max.reading` | 680pt | 75 characters of 16pt reading type (principles: 45 to 75 a line) |
+| `max.dialog` | 480pt | core's component.overlay.maxWidth (prismata.json) |
+| `max.popover` | 320pt | one column of a 320pt screen |
+| `max.tooltip` | 352pt | core's component.overlay.tooltipMaxWidth (prismata.json) |
+| `max.toast` | 420pt | a two-line message and one action |
+| `max.bubble` | 80% of the thread | a fraction of the thread's width, so the two sides read |
+<!-- /generated:sizing -->
+
+A slider shows how the rules work. It fills its space, and its track keeps at least `min.slider` (130pt: the thumb and four thumbs of travel). Laid out in one line, as a label, the track and its reading, it keeps that line only while the track has 130pt. With less room, the label and reading go above the track, as the baseline draws it.
+
 ## Selection
 
 **A check mark means validated or informational. It never means "selected"**, with one exception the baseline draws: the selected option in an option list (select, combobox, autocomplete, multi select) carries a check at its end. This is
