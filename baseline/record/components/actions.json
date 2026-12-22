@@ -22,7 +22,8 @@
      "gap": "control.states.loading.progress.gap",
      "enter": "loading-in",
      "exit": "loading-out",
-     "drawn": "02 Motion and states: Button loading, Button loading in and out"
+     "drawn": "02 Motion and states: Button loading, Button loading in and out",
+     "pattern": "A"
     }
    ],
    "parts": [
@@ -140,6 +141,30 @@
     "kind": "hug",
     "below": "grow"
    },
+   "grows": [
+    {
+     "state": "copied",
+     "pattern": "B",
+     "subElement": "tick and label",
+     "axis": "width",
+     "side": "leading",
+     "size": "control.states.loading.progress.size",
+     "gap": "control.states.loading.progress.gap",
+     "enter": "copy-confirm",
+     "exit": "loading-out"
+    },
+    {
+     "state": "error",
+     "pattern": "A",
+     "subElement": "alert glyph",
+     "axis": "width",
+     "side": "leading",
+     "size": "control.states.loading.progress.size",
+     "gap": "control.states.loading.progress.gap",
+     "enter": "mark-in",
+     "exit": "loading-out"
+    }
+   ],
    "parts": [
     {
      "name": "Button",

@@ -866,7 +866,24 @@
     "kind": "fill",
     "below": "collapse"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "complete",
+     "pattern": "G",
+     "subElement": "tick",
+     "axis": "none",
+     "side": "replaces",
+     "enter": "mark-in"
+    },
+    {
+     "state": "error",
+     "pattern": "G",
+     "subElement": "alert glyph",
+     "axis": "none",
+     "side": "replaces",
+     "enter": "mark-in"
+    }
+   ],
    "parts": [
     {
      "name": "Step 1",
@@ -1104,7 +1121,14 @@
     "min": "column",
     "max": "dialog"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "H",
+     "subElement": null,
+     "axis": "none"
+    }
+   ],
    "parts": [
     {
      "name": "Scene",
@@ -1283,7 +1307,19 @@
     "below": "stack",
     "min": "column"
    },
-   "grows": [],
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "A",
+     "subElement": "loading ring",
+     "axis": "width",
+     "side": "leading",
+     "size": "control.states.loading.progress.size",
+     "gap": "control.states.loading.progress.gap",
+     "enter": "loading-in",
+     "exit": "loading-out"
+    }
+   ],
    "parts": [
     {
      "name": "Tree",

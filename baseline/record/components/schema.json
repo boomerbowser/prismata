@@ -370,6 +370,19 @@
     "state": {
      "type": "string"
     },
+    "pattern": {
+     "enum": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+     ],
+     "description": "One of record/growth.json patterns."
+    },
     "subElement": {
      "type": [
       "string",

@@ -477,6 +477,14 @@
    "sizing": {
     "kind": "fixed"
    },
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "H",
+     "subElement": null,
+     "axis": "none"
+    }
+   ],
    "parts": [
     {
      "name": "Frame",
@@ -581,6 +589,14 @@
    "sizing": {
     "kind": "none"
    },
+   "grows": [
+    {
+     "state": "pending",
+     "pattern": "H",
+     "subElement": null,
+     "axis": "none"
+    }
+   ],
    "parts": [
     {
      "name": "Resting place",
@@ -1030,6 +1046,14 @@
    "sizing": {
     "kind": "none"
    },
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "H",
+     "subElement": null,
+     "axis": "none"
+    }
+   ],
    "parts": [
     {
      "name": "Viewport",

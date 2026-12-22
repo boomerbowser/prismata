@@ -3134,3 +3134,23 @@ Meridian, on the preview page's segmented control, which had been given a flat p
 
 It is back as it was: the choices raised, the chosen one dipped. That was the preview page only; core's
 `selection-travel` did not change.
+
+## 2026-12-22 — Growing and shrinking
+
+Meridian, by way of the Prismata Rust session, on the button's loading growth that core's model
+did not carry:
+
+> The loading and success buttons (as well as elements and components like it that need to be resized to fit elements and sub-elements that aren't always visibly present within the element and/or component) are supposed to grow and shrink to accommodate their appearing and disappearing sub-elements. This is drawn in the baseline, should be included in core, and appears to be missing entirely from the component library. We are deeply, deeply concerned. Please remedy this immediately (contact your sister sessions with this top-priority task), make sure something like it doesn't happen again, and ensure that every effect like this is drawn in the baseline and included in core, so that there isn't another downstream disaster like this again.
+
+Core modelled the drawn growth and added a guard (prismata#98). The proposal
+(`proposals/growth`) drew the other 85 states as eight patterns, each entering and leaving.
+Meridian's answers on the question cards:
+
+- The patterns and the assignment: "Approve as drawn (Recommended)".
+- The success tick: "16pt in the ring's slot (Recommended)".
+
+Each state is now its component's `grows` in `record/components`, naming its pattern, and
+`record/growth.json` holds the patterns. The 17 recipes that move without changing their material
+stay listed for their own proposal. The bends drawn for them on the Prismata Rust preview were
+rejected (x14gb, c70c0) and withdrawn. The record that draws the boards, the builder and the ten
+documents did not change.

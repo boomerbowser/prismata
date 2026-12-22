@@ -13,6 +13,14 @@
     "below": "simplify",
     "min": "card"
    },
+   "grows": [
+    {
+     "state": "loading",
+     "pattern": "H",
+     "subElement": null,
+     "axis": "none"
+    }
+   ],
    "parts": [
     {
      "name": "Frame",

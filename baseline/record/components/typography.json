@@ -499,6 +499,19 @@
     "below": "scroll",
     "min": "column"
    },
+   "grows": [
+    {
+     "state": "copied",
+     "pattern": "B",
+     "subElement": "tick and label",
+     "axis": "width",
+     "side": "leading",
+     "size": "control.states.loading.progress.size",
+     "gap": "control.states.loading.progress.gap",
+     "enter": "copy-confirm",
+     "exit": "loading-out"
+    }
+   ],
    "uses": [
     "copy-button"
    ],

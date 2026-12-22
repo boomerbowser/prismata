@@ -135,9 +135,9 @@ public enum PrismataDirection: String, Sendable { case layer, row, column, stack
 /// A sub-element a state brings, and how the component makes room for it (c67pj). `size` and `gap` are
 /// paths into the record; `enter` and `exit` are the recipes that open and close the room.
 public struct PrismataGrowth: Hashable, Sendable {
-    public let state: String, subElement: String?, axis: String, side: String?, size: String?, gap: String?, enter: String?, exit: String?
-    init(state: String, subElement: String? = nil, axis: String, side: String? = nil, size: String? = nil, gap: String? = nil, enter: String? = nil, exit: String? = nil) {
-        self.state = state; self.subElement = subElement; self.axis = axis; self.side = side; self.size = size; self.gap = gap; self.enter = enter; self.exit = exit
+    public let state: String, pattern: String?, subElement: String?, axis: String, side: String?, size: String?, gap: String?, enter: String?, exit: String?
+    init(state: String, pattern: String? = nil, subElement: String? = nil, axis: String, side: String? = nil, size: String? = nil, gap: String? = nil, enter: String? = nil, exit: String? = nil) {
+        self.state = state; self.pattern = pattern; self.subElement = subElement; self.axis = axis; self.side = side; self.size = size; self.gap = gap; self.enter = enter; self.exit = exit
     }
 }
 /// How a component takes width: the sizing contract's kinds (`Prismata.sizing`, Meridian 22 December 2026).
