@@ -6,6 +6,13 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.0.0] - 2026-12-21
+
+Prismata 5.0 removes every reference to the outside platform materials Plastic, Frost and
+Resin were once compared with (Meridian, 21 December 2026). It is a major release because
+the vendor-named aliases and primitives are removed without a deprecation period. Nothing
+else in the public contract changes; the values and the rendering are the same as 4.0.0.
+
 ### Removed
 
 - Every reference to the outside platform materials Prismata's materials were once

@@ -1,6 +1,6 @@
 {
   "$description": "Prismata component catalogue, combined. Generated from packages/npm/tokens/catalogue/.",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "surfaces": [
     {
       "id": "plastic",
