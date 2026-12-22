@@ -80,6 +80,10 @@
     },
     "./motion-recipes": "./tokens/motion-recipes.json",
     "./engines": "./engines.js",
+    "./motion": {
+      "types": "./motion.d.ts",
+      "default": "./motion.js"
+    },
     "./shaders/*": "./assets/shaders/*",
     "./docs/*": "./docs/*",
     "./flat": "./tokens/prismata.json",
@@ -119,6 +123,8 @@
     "web/",
     "exports/",
     "engines.js",
+    "motion.js",
+    "motion.d.ts",
     "licenses/",
     "README.md",
     "docs/"
