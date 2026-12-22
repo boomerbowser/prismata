@@ -14,8 +14,9 @@ closing it would take.
 
 **What is wrong.** The B-7 conformance runner (`tools/conformance.mjs` in prismata-preview)
 renders the all-palettes button board with core's full fidelity tier and compares it with
-Sketch's own export. The glass is within 1.85 levels outer and 0.93 inside in light, and 2.26 and
-1.54 in dark. P-51 A's tolerance is 1.3 and 0.7. As pixels, Glimmer (light 2.51, dark 3.26) and
+Sketch's own export. Since the button's light narrowed (21 December 2026) the glass is within
+1.65 levels outer and 0.84 inside in light, and 1.39 and 0.74 in dark (it was 1.85, 0.93, 2.26
+and 1.54). P-51 A's tolerance is 1.3 and 0.7. As pixels, Glimmer (light 2.51, dark 3.26) and
 Reverie light (2.53) miss the 2.0 overlay tolerance; the unblurred overlays are within it.
 
 **What is known.** The Plastic under the glass matches the board within 0.5 levels, the
@@ -35,6 +36,27 @@ brightness has to hold in both modes before it goes into `prismata.css` and `fid
 runner then shows whether the glass is within 1.3 and 0.7. Meridian, 20 December 2026: "find the closest possible
 approximation of the baseline on the web and designate full parity as an issue for post-4.0
 versions of Prismata".
+
+### D-44. The hover ring reads about 0.4 L* stronger since the button's light narrowed
+
+**What is wrong.** With the sheen drawn as the baseline draws it (Meridian, 21 December 2026),
+the B-7 runner's depth section keeps every sign but has 152 of 160 readings in tolerance, down
+from 160. All 80 hover-ring readings moved about 0.4 L* further from the board. The eight that
+leave tolerance are hover rings in Ion, Harbor, Graphite and Fog, at most 0.5 L* outside it. The
+same change brought the glass pixels closer in both modes (D-43).
+
+**Closing it.** Read Sketch's hover sheen position the way the stops were read: a test gradient
+exported from a scratch copy, compared with `control.states.hover.sheenPosition` over the 220%
+background. Then the runner shows whether the rings come back within tolerance.
+
+### D-45. `tests/fidelity/states.mjs` reports 152 failures on main
+
+**What is wrong.** The browser check of every state fails 152 times in 27 renders on main, before
+and after the sheen change. Each failure is a check that two classes share a shadow or a tint
+(`u-rest` and `b-rest`, `chip-on` and the pressed pad, and so on), which the rim-as-a-layer work of
+Stage 7 changed. The check is not part of `npm test`, so CI does not run it.
+
+**Closing it.** Bring each expectation in line with the Stage 7 drawing, and run the check in CI.
 
 ## Closed most recently
 

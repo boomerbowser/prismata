@@ -3017,7 +3017,7 @@
           },
           "layers": {
             "::after": {
-              "background": "linear-gradient(115deg,transparent 20%,#ffffff30 43%,#ffffff0a 55%,transparent 72%),radial-gradient(ellipse at 12% 0%,var(--pr-control-light),transparent 75%),linear-gradient(135deg,var(--pr-control-color),transparent 60%,var(--pr-control-light))",
+              "background": "linear-gradient(115deg,transparent 30.4%,#ffffff30 42.36%,#ffffff0a 48.6%,transparent 57.44%),radial-gradient(ellipse at 12% 0%,var(--pr-control-light),transparent 75%),linear-gradient(135deg,var(--pr-control-color),transparent 60%,var(--pr-control-light))",
               "background-position": "100% 0",
               "background-size": "220% 100%,100% 100%,100% 100%",
               "border-radius": "inherit",
@@ -3144,7 +3144,7 @@
           },
           "layers": {
             "::after": {
-              "background": "linear-gradient(115deg,transparent 20%,#ffffff30 43%,#ffffff0a 55%,transparent 72%),radial-gradient(ellipse at 12% 0%,var(--pr-control-light),transparent 75%),linear-gradient(135deg,var(--pr-control-color),transparent 60%,var(--pr-control-light))",
+              "background": "linear-gradient(115deg,transparent 30.4%,#ffffff30 42.36%,#ffffff0a 48.6%,transparent 57.44%),radial-gradient(ellipse at 12% 0%,var(--pr-control-light),transparent 75%),linear-gradient(135deg,var(--pr-control-color),transparent 60%,var(--pr-control-light))",
               "background-position": "100% 0",
               "background-size": "220% 100%,100% 100%,100% 100%",
               "border-radius": "inherit",
@@ -3278,7 +3278,7 @@
           },
           "layers": {
             "::after": {
-              "background": "linear-gradient(115deg,transparent 20%,#ffffff30 43%,#ffffff0a 55%,transparent 72%),radial-gradient(ellipse at 12% 0%,var(--pr-control-light),transparent 75%),linear-gradient(135deg,var(--pr-control-color),transparent 60%,var(--pr-control-light))",
+              "background": "linear-gradient(115deg,transparent 30.4%,#ffffff30 42.36%,#ffffff0a 48.6%,transparent 57.44%),radial-gradient(ellipse at 12% 0%,var(--pr-control-light),transparent 75%),linear-gradient(135deg,var(--pr-control-color),transparent 60%,var(--pr-control-light))",
               "background-position": "100% 0",
               "background-size": "220% 100%,100% 100%,100% 100%",
               "border-radius": "inherit",
@@ -3438,7 +3438,7 @@
       },
       "layers": {
         "::after": {
-          "background": "linear-gradient(115deg,transparent 20%,#ffffff30 43%,#ffffff0a 55%,transparent 72%),radial-gradient(ellipse at 12% 0%,var(--pr-control-light),transparent 75%),linear-gradient(135deg,var(--pr-control-color),transparent 60%,var(--pr-control-light))",
+          "background": "linear-gradient(115deg,transparent 30.4%,#ffffff30 42.36%,#ffffff0a 48.6%,transparent 57.44%),radial-gradient(ellipse at 12% 0%,var(--pr-control-light),transparent 75%),linear-gradient(135deg,var(--pr-control-color),transparent 60%,var(--pr-control-light))",
           "background-position": "100% 0",
           "background-size": "220% 100%,100% 100%,100% 100%",
           "border-radius": "inherit",
@@ -3620,7 +3620,7 @@
           },
           "layers": {
             "::after": {
-              "background": "linear-gradient(115deg,transparent 20%,#ffffff30 43%,#ffffff0a 55%,transparent 72%),radial-gradient(ellipse at 12% 0%,var(--pr-control-light),transparent 75%),linear-gradient(135deg,var(--pr-control-color),transparent 60%,var(--pr-control-light))",
+              "background": "linear-gradient(115deg,transparent 30.4%,#ffffff30 42.36%,#ffffff0a 48.6%,transparent 57.44%),radial-gradient(ellipse at 12% 0%,var(--pr-control-light),transparent 75%),linear-gradient(135deg,var(--pr-control-color),transparent 60%,var(--pr-control-light))",
               "background-position": "100% 0",
               "background-size": "220% 100%,100% 100%,100% 100%",
               "border-radius": "inherit",
@@ -3771,7 +3771,7 @@
       },
       "layers": {
         "::after": {
-          "background": "linear-gradient(115deg,transparent 20%,#ffffff30 43%,#ffffff0a 55%,transparent 72%),radial-gradient(ellipse at 12% 0%,var(--pr-control-light),transparent 75%),linear-gradient(135deg,var(--pr-control-color),transparent 60%,var(--pr-control-light))",
+          "background": "linear-gradient(115deg,transparent 30.4%,#ffffff30 42.36%,#ffffff0a 48.6%,transparent 57.44%),radial-gradient(ellipse at 12% 0%,var(--pr-control-light),transparent 75%),linear-gradient(135deg,var(--pr-control-color),transparent 60%,var(--pr-control-light))",
           "background-position": "100% 0",
           "background-size": "220% 100%,100% 100%,100% 100%",
           "border-radius": "inherit",
@@ -3952,7 +3952,7 @@
           },
           "layers": {
             "::after": {
-              "background": "linear-gradient(115deg,transparent 20%,#ffffff30 43%,#ffffff0a 55%,transparent 72%),radial-gradient(ellipse at 12% 0%,var(--pr-control-light),transparent 75%),linear-gradient(135deg,var(--pr-control-color),transparent 60%,var(--pr-control-light))",
+              "background": "linear-gradient(115deg,transparent 30.4%,#ffffff30 42.36%,#ffffff0a 48.6%,transparent 57.44%),radial-gradient(ellipse at 12% 0%,var(--pr-control-light),transparent 75%),linear-gradient(135deg,var(--pr-control-color),transparent 60%,var(--pr-control-light))",
               "background-position": "100% 0",
               "background-size": "220% 100%,100% 100%,100% 100%",
               "border-radius": "inherit",
@@ -6226,7 +6226,7 @@
       },
       "layers": {
         "::after": {
-          "background": "linear-gradient(115deg,transparent 20%,#ffffff30 43%,#ffffff0a 55%,transparent 72%),radial-gradient(ellipse at 12% 0%,var(--pr-control-light),transparent 75%),linear-gradient(135deg,var(--pr-control-color),transparent 60%,var(--pr-control-light))",
+          "background": "linear-gradient(115deg,transparent 30.4%,#ffffff30 42.36%,#ffffff0a 48.6%,transparent 57.44%),radial-gradient(ellipse at 12% 0%,var(--pr-control-light),transparent 75%),linear-gradient(135deg,var(--pr-control-color),transparent 60%,var(--pr-control-light))",
           "background-position": "100% 0",
           "background-size": "220% 100%,100% 100%,100% 100%",
           "border-radius": "inherit",

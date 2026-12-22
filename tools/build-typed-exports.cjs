@@ -10,7 +10,8 @@
  *
  * What is typed: every token of tokens/prismata.tokens.json (palette roles per palette and mode,
  * materials, motion, elevation, typography, spacing, feedback, breakpoints, ranges), with aliases
- * resolved; the spacing floors of tokens/prismata.json; and the resolved states of
+ * resolved; the spacing floors and the button's light (its sheen as drawn) of tokens/prismata.json;
+ * and the resolved states of
  * tokens/states.json, per palette, mode and state, with each shadow split into layers. A colour is
  * sRGB, encoded, each channel 0 to 1; a length is in pt (1pt = 1 CSS px); a duration is in ms; a
  * letter-spacing is in em, a multiple of the type size; a
@@ -172,8 +173,25 @@ function statesTree() {
   return out;
 }
 
+/* The light on an action control, as the baseline draws it: the sheen's stops at the positions
+   Sketch draws (Meridian, 21 December 2026). Each stop is a position along the gradient (a
+   ratio of its length) and a white alpha. */
+function lightTree() {
+  const { control } = JSON.parse(fs.readFileSync(path.join(NPM, 'tokens/prismata.json'), 'utf8'));
+  const L = control.light;
+  const [r, g, b] = L.sheen.colour;
+  return {
+    inset: length(L.inset), blur: length(L.blur),
+    sheen: {
+      angle: { t: 'number', v: L.sheen.angle }, size: { t: 'number', v: L.sheen.size }, restPosition: { t: 'number', v: L.sheen.restPosition },
+      colour: { t: 'color', r: r / 255, g: g / 255, b: b / 255, a: 1 },
+      stops: Object.fromEntries(L.sheen.stops.map(([position, alpha], i) => [`stop${i + 1}`, { position: { t: 'number', v: position }, alpha: { t: 'number', v: alpha } }])),
+    },
+  };
+}
+
 function tree() {
-  return { tokens: dtcgTree(), floors: floorsTree(), states: statesTree() };
+  return { tokens: dtcgTree(), floors: floorsTree(), states: statesTree(), buttonLight: lightTree() };
 }
 
 /* Every leaf, by path, for the tests. */

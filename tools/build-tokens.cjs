@@ -541,6 +541,24 @@ function buildFlat(tokens) {
     if (!tokens[group]) throw new Error(`The token source has no "${group}" group (baseline/record/values.json).`);
     flat[group] = recipes(tokens[group]);
   }
+  /* The button's light, as the baseline draws it (Meridian, 21 December 2026). The record keeps
+     the sheen's stops at 0.2, 0.43, 0.55 and 0.72, and Sketch trims a gradient to its first and
+     last stops and spreads the stops along what is left, so a stop at p is drawn at
+     first + p * (last - first): 0.304, 0.4236, 0.486 and 0.5744, a band about half as wide. The
+     narrow band is Prismata's, so the drawn positions are published. seed.json keeps its own
+     (the builder hands them to Sketch, which narrows them again) and is only read here. */
+  {
+    const seed = JSON.parse(fs.readFileSync(path.join(__dirname, '../baseline/record/seed.json'), 'utf8'));
+    const L = seed.control.light, stops = L.sheen.stops;
+    const [first, last] = [stops[0][0], stops[stops.length - 1][0]];
+    const drawn = stops.map(([p, alpha]) => [Number((first + p * (last - first)).toFixed(6)), alpha]);
+    flat.control.light = {
+      $description: 'The light on an action control (the button\'s face), as the baseline draws it. `sheen` is a linear gradient at `angle` degrees of white (`colour`, 0 to 255) whose `stops` are [position, alpha] along a background `size` times the control\'s width, at rest at `restPosition`; the positions are where Sketch draws the record\'s stops (Meridian, 21 December 2026). `glow` is a radial light in the role named, centred at `at` and fading by `stop`; `tint` a 135 degree gradient between the roles named. `inset` and `blur` are in pt.',
+      inset: L.inset, blur: L.blur,
+      sheen: { angle: L.sheen.angle, size: L.sheen.size, restPosition: L.sheen.restPosition, stops: drawn, colour: L.sheen.colour },
+      glow: L.glow, tint: L.tint,
+    };
+  }
   /* The spacing floors (R-41, R-46, R-50) and the colour atmosphere's rule (R-52, R-54), carried
      whole with each dimension or number as its bare value, for every platform's own check. */
   const leaves = (node) => JSON.parse(JSON.stringify(node, (key, value) => {

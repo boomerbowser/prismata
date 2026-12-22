@@ -1688,4 +1688,32 @@ public enum Prismata {
             }
         }
     }
+    public enum buttonLight {
+        public static let inset: PrismataLength = PrismataLength(pt: 2.0)
+        public static let blur: PrismataLength = PrismataLength(pt: 2.0)
+        public enum sheen {
+            public static let angle: Double = 115.0
+            public static let size: Double = 2.2
+            public static let restPosition: Double = 1.0
+            public static let colour: PrismataColor = PrismataColor(red: 1.0, green: 1.0, blue: 1.0, alpha: 1.0)
+            public enum stops {
+                public enum stop1 {
+                    public static let position: Double = 0.304
+                    public static let alpha: Double = 0.0
+                }
+                public enum stop2 {
+                    public static let position: Double = 0.4236
+                    public static let alpha: Double = 0.188
+                }
+                public enum stop3 {
+                    public static let position: Double = 0.486
+                    public static let alpha: Double = 0.039
+                }
+                public enum stop4 {
+                    public static let position: Double = 0.5744
+                    public static let alpha: Double = 0.0
+                }
+            }
+        }
+    }
 }

@@ -2205,3 +2205,45 @@ pub mod states {
         }
     }
 }
+pub mod button_light {
+    #[allow(unused_imports)]
+    use super::*;
+    pub const INSET: Length = Length { pt: 2.0 };
+    pub const BLUR: Length = Length { pt: 2.0 };
+    pub mod sheen {
+        #[allow(unused_imports)]
+        use super::*;
+        pub const ANGLE: f64 = 115.0;
+        pub const SIZE: f64 = 2.2;
+        pub const REST_POSITION: f64 = 1.0;
+        pub const COLOUR: Color = Color { r: 1.0, g: 1.0, b: 1.0, a: 1.0 };
+        pub mod stops {
+            #[allow(unused_imports)]
+            use super::*;
+            pub mod stop1 {
+                #[allow(unused_imports)]
+                use super::*;
+                pub const POSITION: f64 = 0.304;
+                pub const ALPHA: f64 = 0.0;
+            }
+            pub mod stop2 {
+                #[allow(unused_imports)]
+                use super::*;
+                pub const POSITION: f64 = 0.4236;
+                pub const ALPHA: f64 = 0.188;
+            }
+            pub mod stop3 {
+                #[allow(unused_imports)]
+                use super::*;
+                pub const POSITION: f64 = 0.486;
+                pub const ALPHA: f64 = 0.039;
+            }
+            pub mod stop4 {
+                #[allow(unused_imports)]
+                use super::*;
+                pub const POSITION: f64 = 0.5744;
+                pub const ALPHA: f64 = 0.0;
+            }
+        }
+    }
+}

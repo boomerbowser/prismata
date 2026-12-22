@@ -2356,6 +2356,64 @@
           "ruling": "R-44 5A"
         }
       }
+    },
+    "light": {
+      "$description": "The light on an action control (the button's face), as the baseline draws it. `sheen` is a linear gradient at `angle` degrees of white (`colour`, 0 to 255) whose `stops` are [position, alpha] along a background `size` times the control's width, at rest at `restPosition`; the positions are where Sketch draws the record's stops (Meridian, 21 December 2026). `glow` is a radial light in the role named, centred at `at` and fading by `stop`; `tint` a 135 degree gradient between the roles named. `inset` and `blur` are in pt.",
+      "inset": 2,
+      "blur": 2,
+      "sheen": {
+        "angle": 115,
+        "size": 2.2,
+        "restPosition": 1,
+        "stops": [
+          [
+            0.304,
+            0
+          ],
+          [
+            0.4236,
+            0.188
+          ],
+          [
+            0.486,
+            0.039
+          ],
+          [
+            0.5744,
+            0
+          ]
+        ],
+        "colour": [
+          255,
+          255,
+          255
+        ]
+      },
+      "glow": {
+        "colour": "control-light",
+        "at": [
+          0.12,
+          0
+        ],
+        "stop": 0.75
+      },
+      "tint": {
+        "angle": 135,
+        "stops": [
+          [
+            0,
+            "control-color"
+          ],
+          [
+            0.6,
+            null
+          ],
+          [
+            1,
+            "control-light"
+          ]
+        ]
+      }
     }
   },
   "light": {

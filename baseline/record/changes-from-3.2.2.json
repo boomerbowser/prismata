@@ -1,6 +1,7 @@
 {
   "$description": "Every token of 4.0 that differs from the frozen core 3.2.2, with the ruling behind it. tools/build-tokens.cjs refuses a change that is not here, and an entry that covers none. A path may end in *.",
   "changes": [
+    { "path": "control.light.*", "ruling": "Meridian, 21 December 2026 (native export request, section 3)", "why": "The button's light as the baseline draws it: the sheen's stops where Sketch places the record's, a band about half as wide, which Meridian ruled is Prismata's." },
     { "path": "material.bend.*", "ruling": "R-1, N-4", "why": "The glass bend fitted to Sketch Glass refraction, published beside the material values so a native library reads it from the record's terms rather than the web's register (native export request, 21 December 2026)." },
     { "path": "basis", "ruling": "R-58", "why": "The tokens are drawn from the Sketch baseline Meridian approved on 8 December 2026, not the Prismata 3 design they once named." },
     { "path": "material.acrylicBlur", "ruling": "c52z8", "why": "Meridian, 21 Dec 2026 (c52z8): Prismata names no outside platform material, so the vendor-named keys are renamed and the inspiration field is gone." },

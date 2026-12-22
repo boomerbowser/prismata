@@ -6,6 +6,15 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+### Changed
+
+- **The button's light is the narrow band the baseline draws** (Meridian, 21 December 2026).
+  The sheen's stops sit where Sketch draws the record's, at 30.4%, 42.36%, 48.6% and 57.44%,
+  where the web drew 20%, 43%, 55% and 72%. `prismata.json` publishes them as `control.light`,
+  and the typed exports as `buttonLight`. Against Sketch's export of the all-palettes button
+  board, the glass is within 1.65 / 0.84 levels in light (was 1.85 / 0.93) and 1.39 / 0.74 in
+  dark (was 2.26 / 1.54). The hover rings read about 0.4 L* stronger (D-44).
+
 ### Added
 
 - **`@prismata/core/geometry`** (`tokens/geometry.json`): every geometry path the component
