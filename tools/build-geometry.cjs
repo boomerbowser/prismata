@@ -39,6 +39,18 @@ function modelPaths() {
           if (!used.has(p)) used.set(p, new Set());
           used.get(p).add(`${here.component || here.file}${here.part ? ' / ' + here.part : ''}: ${role}`);
         }
+      } else if (key === 'grows' && Array.isArray(value)) {
+        /* a growth's size and gap are record paths too (CONTRACT 12; Prismata Vue X-9) */
+        for (const g of value) for (const role of ['size', 'gap']) if (typeof g[role] === 'string') {
+          if (!used.has(g[role])) used.set(g[role], new Set());
+          used.get(g[role]).add(`${here.component || here.file}: ${g.state} ${role}`);
+        }
+      } else if (key === 'variants' && value && typeof value === 'object') {
+        /* a pattern's variant names a record path, such as the danger button's rim (Prismata Vue X-9) */
+        for (const [variant, v] of Object.entries(value)) for (const [role, p] of Object.entries(v || {})) if (typeof p === 'string' && /^[a-z][a-zA-Z0-9]*(\.[a-zA-Z0-9]+)+$/.test(p)) {
+          if (!used.has(p)) used.set(p, new Set());
+          used.get(p).add(`${here.file} / ${variant}: ${role}`);
+        }
       } else visit(value, here);
     }
   };
