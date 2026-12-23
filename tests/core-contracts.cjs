@@ -1843,6 +1843,25 @@ check('the icon gallery addresses its files relative to the package', () => {
    2px at every size (IC-1.5). */
 /* A tap on a phone draws the browser's own highlight over a control, a box the baseline never draws:
    Prismata's press, dip and focus states are the feedback (Meridian, 22 December 2026). */
+/* The web map (CONTRACT 15): a native control is a part, never the root, so it never holds children;
+   .pr-button is only on an element that draws it; an overlay's scrim is ::backdrop; a numbered
+   specimen is one repeating part. Prismata Svelte found each of these broken (22 December 2026). */
+check('the web map places native controls, buttons, overlays and repeats as the web can draw them', () => {
+  const m = require('../packages/npm/web/map.json');
+  for (const [id, c] of Object.entries(m.components)) {
+    assert.ok(!['input', 'textarea', 'select'].includes(c.element), `${id}: a native control is its root`);
+    for (const [k, p] of Object.entries(c.parts)) {
+      if (p.class && /\bpr-button\b/.test(p.class)) assert.ok(['button', 'a', 'input'].includes(p.element), `${id} ${k}: .pr-button on a <${p.element}>`);
+      if (['input', 'textarea', 'select'].includes(p.element)) for (const [k2, q] of Object.entries(c.parts)) if (k2.startsWith(k + '/')) assert.ok(q.drawnBy, `${id} ${k2}: a child of the native ${p.element}`);
+      assert.ok(!/ \d+(\/|$)/.test(k), `${id} ${k}: a numbered specimen, not one repeating part`);
+    }
+  }
+  const d = m.components.dialog.parts;
+  assert.equal(d.Overlay.pseudo, '::backdrop');
+  assert.equal(d.Frame.element, 'dialog');
+  assert.equal(m.components.tabs.parts.Tab.attrs.role, 'tab');
+});
+
 check('a tap draws no browser highlight over a control', () => {
   const css = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
   const rule = /:where\(([^)]*)\)\{-webkit-tap-highlight-color:transparent\}/.exec(css);
