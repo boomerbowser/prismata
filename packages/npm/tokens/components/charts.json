@@ -1877,6 +1877,10 @@
     }
    },
    "motion": [],
+   "keyboard": {
+    "pattern": "grid",
+    "says": "A grid of cells, one tab stop. The arrow keys move between cells."
+   },
    "availability": {
     "android": "prismata",
     "ios": "prismata",
@@ -2391,6 +2395,10 @@
     }
    },
    "motion": [],
+   "keyboard": {
+    "pattern": "grid",
+    "says": "A grid of cells, one tab stop. The arrow keys move between cells."
+   },
    "availability": {
     "android": "prismata",
     "ios": "prismata",

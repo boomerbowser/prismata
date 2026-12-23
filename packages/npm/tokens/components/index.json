@@ -1,5 +1,7 @@
 {
- "$description": "Prismata’s component model (approved by Meridian, 16 December 2026): each component’s parts, layout and per-part state changes, in Prismata’s own terms and for every platform. Generated from the baseline record (baseline/record/components/) by tools/build-components.cjs; do not edit. One file per category; patterns.json holds the parts that several components share. A state’s family is drawn as tokens/states.json says; surfaces are the ids in tokens/surfaces.json; geometry names values in the record by path; sizing names its kind, its rule below its minimum, and its minimum and maximum in tokens/prismata.json sizing.",
+ "$description": "Prismata’s component model (approved by Meridian, 16 December 2026): each component’s parts, layout and per-part state changes, in Prismata’s own terms and for every platform. Generated from the baseline record (baseline/record/components/) by tools/build-components.cjs; do not edit. One file per category; patterns.json holds the parts that several components share. A state’s family is drawn as tokens/states.json says; surfaces are the ids in tokens/surfaces.json; geometry names values in the record by path; sizing names its kind, its rule below its minimum, and its minimum and maximum in tokens/prismata.json sizing; keyboard, where a component has one, is how it answers the keyboard in every web library.",
+ "disabledItems": "A disabled item inside a composite stays focusable and is announced as disabled.",
+ "floating": "An open menu, popover or tooltip follows its trigger while any of the trigger is visible, and closes once the trigger has fully left the view.",
  "patterns": "patterns.json",
  "categories": [
   {

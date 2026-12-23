@@ -1420,6 +1420,10 @@
     "list-in",
     "list-out"
    ],
+   "keyboard": {
+    "pattern": "listbox",
+    "says": "The chips are one horizontal listbox. Backspace removes the last chip."
+   },
    "availability": {
     "android": "prismata",
     "ios": "prismata",
@@ -1588,6 +1592,10 @@
     "list-in",
     "list-out"
    ],
+   "keyboard": {
+    "pattern": "listbox",
+    "says": "The chips are one horizontal listbox. Backspace removes the last chip."
+   },
    "availability": {
     "android": "prismata",
     "ios": "prismata",
@@ -2438,6 +2446,10 @@
     "menu-in",
     "menu-out"
    ],
+   "keyboard": {
+    "pattern": "combobox",
+    "says": "The popup anchors to the caret, not to the field."
+   },
    "availability": {
     "android": "prismata",
     "ios": "prismata",
@@ -3680,6 +3692,10 @@
     "menu-in",
     "menu-out"
    ],
+   "keyboard": {
+    "pattern": "combobox",
+    "says": "A combobox with one listbox per column. Left and Right move between columns."
+   },
    "availability": {
     "android": "prismata",
     "ios": "prismata",
@@ -4751,6 +4767,10 @@
    "motion": [
     "selection-travel"
    ],
+   "keyboard": {
+    "pattern": "radiogroup",
+    "says": "A radio group."
+   },
    "availability": {
     "android": "prismata",
     "ios": "prismata",

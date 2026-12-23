@@ -371,6 +371,10 @@
     "menu-in",
     "menu-out"
    ],
+   "keyboard": {
+    "pattern": "menu",
+    "says": "A checkbox item toggles and the menu stays open."
+   },
    "availability": {
     "android": "prismata",
     "ios": "prismata",
@@ -441,6 +445,10 @@
    "uses": [
     "menu"
    ],
+   "keyboard": {
+    "pattern": "menu",
+    "says": "Opens on right-click, Shift+F10 and the Menu key."
+   },
    "availability": {
     "android": "prismata",
     "ios": "prismata",
