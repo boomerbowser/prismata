@@ -1856,6 +1856,16 @@ check('the web map places native controls, buttons, overlays and repeats as the 
       assert.ok(!/ \d+(\/|$)/.test(k), `${id} ${k}: a numbered specimen, not one repeating part`);
     }
   }
+  /* No interactive element inside another (Prismata Svelte, F-02): HTML cannot render it. */
+  const I = new Set(['button', 'a', 'input', 'select', 'textarea', 'summary', 'details']);
+  for (const [id, c] of Object.entries(m.components)) for (const [k, p] of Object.entries(c.parts)) {
+    if (!I.has(p.element)) continue;
+    const trail = k.split('/'), above = [c.element];
+    for (let i = 1; i < trail.length; i++) { const q = c.parts[trail.slice(0, i).join('/')]; if (q && q.element) above.push(q.element); }
+    assert.ok(!above.some((e) => I.has(e)), `${id} ${k}: a <${p.element}> inside a <${above.join('> <')}>`);
+  }
+  assert.equal(m.components.button.element, 'button');
+  assert.equal(m.components.button.parts.Button.drawnBy, 'root');
   const d = m.components.dialog.parts;
   assert.equal(d.Overlay.pseudo, '::backdrop');
   assert.equal(d.Frame.element, 'dialog');

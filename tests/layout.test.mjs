@@ -63,3 +63,27 @@ test('every link from a chapter to a file in the package resolves', () => {
   }
   assert.deepEqual(broken, []);
 });
+
+test('a duration a product\'s build writes in seconds is read in ms (Prismata Angular, S-04)', () => {
+  const src = read('packages/npm/assets/motion.js');
+  const m = src.match(/read=(\(key,fallback\)=>\{[^\n]*?\};)/);
+  assert.ok(m, 'motion.js reads its tokens through read()');
+  const make = (value) => new Function('tokens', `const read=${m[1].slice(0, -1)};return read('x',7);`)({ getPropertyValue: () => value });
+  assert.equal(make('1000ms'), 1000);
+  assert.equal(make('1s'), 1000);
+  assert.equal(make(' .65s'), 650);
+  assert.equal(make('24px'), 24, 'a length is not a duration');
+  assert.equal(make('50'), 50);
+  assert.equal(make(''), 7, 'missing: the fallback');
+});
+
+test('a size container keeps a width in a shrink-to-fit parent, and a native dialog or popover wearing glass is not Canvas (S-05, S-01)', () => {
+  const css = read('packages/npm/assets/prismata.css');
+  for (const [sel, w] of [['.pr-slider', '330px'], ['.pr-actions', '232px']]) {
+    const body = css.split(`\n${sel} {`)[1].split('}')[0];
+    assert.match(body, /container-type:\s*inline-size/, `${sel} is a container`);
+    assert.match(body, new RegExp(`contain-intrinsic-inline-size:\\s*${w}`), `${sel} measures ${w} where its parent shrinks to fit`);
+    assert.match(body, /min-inline-size:\s*0/, `${sel} still fits a narrower parent`);
+  }
+  assert.ok(css.includes(':is(dialog,[popover]):is(.pr-frost,.pr-resin,.pr-glass){background:transparent;color:var(--pr-text)}'));
+});

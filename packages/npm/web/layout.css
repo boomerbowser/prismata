@@ -89,6 +89,7 @@
 .pr-c-badge { position: relative; inline-size: fit-content; max-inline-size: 100%; }
 .pr-c-status-badge { display: flex; flex-direction: row; gap: var(--pr-floor-gap); inline-size: fit-content; max-inline-size: 100%; flex-wrap: wrap; }
 .pr-c-indicator { display: flex; flex-direction: row; gap: var(--pr-floor-gap); }
+.pr-c-indicator .pr-field-shell { min-inline-size: 0; }
 .pr-c-image { position: relative; inline-size: 100%; min-inline-size: min(100%, var(--pr-sizing-min-column)); }
 .pr-c-timeline { display: flex; flex-direction: column; gap: var(--pr-floor-gap); inline-size: 100%; min-inline-size: min(100%, var(--pr-sizing-min-column)); }
 .pr-c-accordion { display: flex; flex-direction: column; gap: var(--pr-floor-gap); inline-size: 100%; min-inline-size: min(100%, var(--pr-sizing-min-column)); }
@@ -137,7 +138,8 @@
 .pr-c-search-input { display: flex; flex-direction: column; gap: var(--pr-floor-gap); inline-size: 100%; min-inline-size: min(100%, var(--pr-sizing-min-field)); }
 .pr-c-mask-input { display: flex; flex-direction: column; gap: var(--pr-floor-gap); inline-size: 100%; min-inline-size: min(100%, var(--pr-sizing-min-field)); }
 .pr-c-json-input { display: flex; flex-direction: column; gap: var(--pr-floor-gap); inline-size: 100%; min-inline-size: min(100%, var(--pr-sizing-min-field)); }
-.pr-c-pin-input { display: flex; flex-direction: column; gap: var(--pr-floor-gap); min-inline-size: min(100%, var(--pr-sizing-min-pin)); }
+.pr-c-pin-input { display: flex; flex-direction: column; gap: var(--pr-floor-gap); min-inline-size: min(100%, var(--pr-sizing-min-pin)); inline-size: var(--pr-sizing-min-pin); }
+.pr-c-pin-input .pr-field-shell { min-inline-size: 0; }
 .pr-c-tags-input { display: flex; flex-direction: column; gap: var(--pr-floor-gap); inline-size: 100%; min-inline-size: min(100%, var(--pr-sizing-min-field)); }
 .pr-c-token-field { display: flex; flex-direction: column; gap: var(--pr-floor-gap); inline-size: 100%; min-inline-size: min(100%, var(--pr-sizing-min-field)); }
 .pr-c-color-input { display: flex; flex-direction: column; gap: var(--pr-floor-gap); inline-size: 100%; min-inline-size: min(100%, var(--pr-sizing-min-field)); }

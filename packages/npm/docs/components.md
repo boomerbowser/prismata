@@ -457,7 +457,7 @@ A state that brings a sub-element, such as a loading ring, a tick, a message or 
 |---|---|---|---|
 | A. A slot opens beside the label | width | 15 | A ring or glyph takes a slot before the label. The control widens by the slot and stays centred; the label slides by half of it. It closes the same way. |
 | B. The slot changes what it holds | width | 5 | The ring leaves and a tick takes the same slot; the label changes, and the control takes the new label's width. Then the tick leaves and the slot closes. |
-| C. An indicator inside a field | none | 4 | The field keeps its width. A ring takes the trailing glyph's place; the value's room shortens by the same amount, and comes back when it leaves. |
+| C. An indicator inside a field | none | 4 | The field keeps its width. A ring stands at the front, where the leading glyph is: it takes the glyph's place (search), or stands before the text (combobox, autocomplete, cascader), whose room shortens by the same amount and comes back when it leaves (04 Inputs, loading · held). |
 | D. A message opens below | height | 11 | A message opens under the component, which grows taller; what follows moves down with it. It closes from the bottom. |
 | E. A row opens below | height | 7 | A row (a file's progress, a message's status) opens under the component, which grows taller. |
 | F. A row closes | height | 1 | The row becomes a one-line undo, then closes; what follows moves up into its place. |
