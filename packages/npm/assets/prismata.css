@@ -2628,9 +2628,10 @@ span.pr-status>span {
    selected one dips into the Stone backing under the selected tint, its label in
    on-primary-soft; hover raises the convex face. These replace the primary pill. */
 .pr-dock :is(button:is([aria-pressed=true],[aria-selected=true]), [role=tab][aria-selected=true], a[aria-current]:not([aria-current=false]), label:has(input[type=radio]:checked)) {
-    background: linear-gradient(var(--pr-selected-tint), var(--pr-selected-tint));
+    /* the tint over the dip, as 05 Navigation draws it: the tint is the first inset layer */
+    background: transparent;
     color: var(--pr-on-primary-soft);
-    box-shadow: var(--pr-shadow-dipped);
+    box-shadow: inset 0 0 0 999px var(--pr-selected-tint), var(--pr-shadow-dipped);
     font-weight: 800;
 }
 .pr-dock :is(button:not([aria-pressed=true],[aria-selected=true]), [role=tab]:not([aria-selected=true]), a:not([aria-current]:not([aria-current=false])), label:has(input[type=radio]:not(:checked))):is(:hover,[data-prismata-state=convex]) {
@@ -2979,9 +2980,12 @@ input[type=checkbox][role=switch] {
        a group's square interior corners. */
     border-radius: var(--pr-pill-radius, 999px);
     /* The selected segment's own paint, which it hands to the pill: the dip under
-       the selected tint (05 Navigation). The segment keeps its ink, chosen for it. */
-    background: linear-gradient(var(--pr-selected-tint), var(--pr-selected-tint));
-    box-shadow: var(--pr-shadow-dipped);
+       the selected tint (05 Navigation). The segment keeps its ink, chosen for it.
+       The tint is the first inset layer, so it lies over the dip as the board draws
+       it; as a background it lay under the dip's inner shadow, a darker upper edge
+       (Prismata React, 22 December 2026). */
+    background: transparent;
+    box-shadow: inset 0 0 0 999px var(--pr-selected-tint), var(--pr-shadow-dipped);
     list-style: none;
     margin: 0;
     padding: 0;
