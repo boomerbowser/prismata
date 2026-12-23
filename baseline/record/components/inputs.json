@@ -470,7 +470,7 @@
      "pattern": "C",
      "subElement": "loading ring",
      "axis": "none",
-     "side": "trailing",
+     "side": "leading",
      "size": "control.states.loading.progress.size"
     }
    ],
@@ -2251,7 +2251,7 @@
      "pattern": "C",
      "subElement": "loading ring",
      "axis": "none",
-     "side": "trailing",
+     "side": "leading",
      "size": "control.states.loading.progress.size"
     }
    ],
@@ -2438,7 +2438,7 @@
      "pattern": "C",
      "subElement": "loading ring",
      "axis": "none",
-     "side": "trailing",
+     "side": "leading",
      "size": "control.states.loading.progress.size"
     }
    ],
@@ -2863,7 +2863,7 @@
      "pattern": "C",
      "subElement": "loading ring",
      "axis": "none",
-     "side": "trailing",
+     "side": "leading",
      "size": "control.states.loading.progress.size"
     }
    ],

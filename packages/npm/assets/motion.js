@@ -166,7 +166,9 @@
     if(!durationNames[name])throw new RangeError('Unknown Prismata motion: '+name);
     stop(element);element.dataset.prMotionName=name;
     if(reduced()||typeof element.animate!=='function'){element.dataset.prMotionState='instant';return Promise.resolve({status:'instant'});}
-    const tokens=getComputedStyle(document.documentElement),read=(key,fallback)=>{const value=parseFloat(tokens.getPropertyValue('--pr-'+key));return Number.isFinite(value)?value:fallback;};
+    const tokens=getComputedStyle(document.documentElement),read=(key,fallback)=>{const raw=tokens.getPropertyValue('--pr-'+key).trim(),value=parseFloat(raw);return Number.isFinite(value)?(/[0-9.]s$/i.test(raw)?value*1000:value):fallback;};
+    /* A product's CSS build may write 1000ms as 1s or 650ms as .65s (Prismata Angular, S-04): a duration in
+       seconds is read in ms, so the movement keeps its length. */
     const limit=Math.min(50,Math.max(0,read('motion-max-travel',50)));
     /* The travel role, the keyframes and the easing role all come from the shared
        preset module, so the web runtime and every platform library compute the

@@ -20,6 +20,21 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 - The library list names Prismata React Native and its package, `@prismata/react-native` (not yet published).
 - CONTRACT section 1 lists the typed exports, Swift, Rust and TypeScript, beside the string exports. It no longer says there is no Rust export.
 
+### Fixed
+
+- A duration that a product's CSS build writes in seconds (`1s`, `.65s`) is read in milliseconds by the
+  motion player. Before, it read as 1ms, so every movement played in about a millisecond.
+- A native `dialog` or `[popover]` wearing Frost or Resin is no longer painted opaque by the browser, so its
+  glass samples what is behind it.
+- `.pr-slider` and `.pr-actions` keep a width in a parent that shrinks to fit (330px and 232px, the widths
+  at which they lay out inline), and still narrow with a smaller parent. As size containers they measured 0.
+- The loading ring of a search, combobox, autocomplete or cascader field stands at the front, as the
+  inputs board draws it (`grows` side `leading`, growth pattern C).
+- The web map nests no interactive element inside another: a component that is one button is that
+  `<button>` (its part `drawnBy: "root"`), and a component with buttons inside is a container.
+- A fixed-size component (the PIN input) takes its own width in `web/layout.css`, and its field shells
+  drop the field's 200px minimum.
+
 ## [5.5.0] - 2026-12-22
 
 Prismata 5.5 gives every web library core's reading of the model (the markup map, a layout stylesheet,
