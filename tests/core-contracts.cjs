@@ -1899,8 +1899,8 @@ check('the sprite draws the record\'s icons, 2px at every size, and Lucide follo
   const icon = tokens.component.icon;
   assert.ok(!('control' in icon), 'an icon-only control size survives R-67, which keeps controls at 44');
   assert.ok(/inline-size:var\(--pr-symbol-well-size,36px\);/.test(css), 'the symbol well is not 36, as the boards draw it around its 1.5x glyph (R-67)');
-  assert.ok(/\.pr-field-shell:has\(use:is\(\[href\$="#search"\], \[href\$="#eye"\], \[href\$="#eye-off"\], \[href\$="#minus"\], \[href\$="#plus"\]\)\) :is\(input,select\) \{\s*min-height: var\(--pr-icon-field, 50px\);/.test(css), 'a field holding the magnifier, the eye or a stepper keeps a 44 well, where the boards draw 50 (R-67)');
-  assert.ok(/\.pr-field-shell:has\(use\[href\$="#calendar"\]\) :is\(input,select\) \{\s*min-height: max\(var\(--pr-icon-field, 50px\), 52px\);/.test(css), 'a field holding the calendar is not the 52 the boards draw (R-67)');
+  assert.ok(/\.pr-field-shell:has\(use:is\(\[href\$="#search"\], \[href\$="#eye"\], \[href\$="#eye-off"\], \[href\$="#minus"\], \[href\$="#plus"\]\)[^{]*\) :is\(input,select\) \{\s*min-height: var\(--pr-icon-field, 50px\);/.test(css), 'a field holding the magnifier, the eye or a stepper keeps a 44 well, where the boards draw 50 (R-67)');
+  assert.ok(/\.pr-field-shell:has\(use\[href\$="#calendar"\][^{]*\) :is\(input,select\) \{\s*min-height: max\(var\(--pr-icon-field, 50px\), 52px\);/.test(css), 'a field holding the calendar is not the 52 the boards draw (R-67)');
 });
 
 /* The baseline lays a Haze pad 8pt inside a button group's plane (04
