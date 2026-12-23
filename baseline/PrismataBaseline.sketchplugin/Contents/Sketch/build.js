@@ -2078,7 +2078,7 @@ function inputRowH(c) {
   if (id === 'dropzone' || id === 'upload-zone' || /picker$|clock$/.test(id) || id === 'color-area' || id === 'color-wheel' || id === 'knob' || id === 'angle-slider' || id === 'file-input' || id === 'upload' || id === 'json-input') return 170;
   return 140;
 }
-const INPUT_CW = 372; // the widest input part (a four-digit pin, 352pt) and 20pt between columns (R-46)
+const INPUT_CW = 412; // the widest input part (the digital clock, 392pt since d138v6) and 20pt between columns (R-46)
 function inputCell(parent, id, st, p, m, x, y) {
   const fam = famOf(id, st), g = new Group({ name: 'Input / ' + id + ' / ' + st, parent });
   inputDraw(id)(g, id, st, fam, p, m, x, y);
