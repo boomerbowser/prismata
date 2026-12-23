@@ -6,6 +6,11 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.8.0] - 2026-12-23
+
+Prismata 5.8 says which element each state's attributes go on, draws the resizable table's grip, and gives
+small controls their full press area. It adds one token value, `target.min`, and changes none.
+
 ### Added
 
 - **The web map says which element each state's attributes go on**: `states.<name>.on` gives the root, a part's
