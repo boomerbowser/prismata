@@ -58,6 +58,12 @@
     "tooltip / Panel: corner"
    ]
   },
+  "control.boundary.danger": {
+   "value": "danger-ink",
+   "usedBy": [
+    "patterns / danger: rim"
+   ]
+  },
   "control.height": {
    "value": 48,
    "unit": "pt",
@@ -185,11 +191,61 @@
     "tabs / Plane: rim"
    ]
   },
+  "control.states.loading.progress.gap": {
+   "value": 16,
+   "unit": "pt",
+   "usedBy": [
+    "address-form: validating gap",
+    "button: loading gap",
+    "checkout-block: validating gap",
+    "code-block: copied gap",
+    "copy-button: copied gap",
+    "copy-button: error gap",
+    "crud-form-block: saved gap",
+    "crud-form-block: validating gap",
+    "editor-block: saved gap",
+    "editor-block: saving gap",
+    "order-summary: pending gap",
+    "popconfirm: pending gap",
+    "profile-block: saving gap",
+    "settings-block: saved gap",
+    "settings-block: saving gap",
+    "status-badge: success gap",
+    "status-bar: busy gap",
+    "status-bar: error gap",
+    "switch: loading gap",
+    "tree-view: loading gap"
+   ]
+  },
   "control.states.loading.progress.size": {
    "value": 16,
    "unit": "pt",
    "usedBy": [
-    "loading-overlay / Activity: size"
+    "address-form: validating size",
+    "autocomplete: loading size",
+    "button: loading size",
+    "cascader: loading size",
+    "checkout-block: validating size",
+    "code-block: copied size",
+    "combobox: loading size",
+    "copy-button: copied size",
+    "copy-button: error size",
+    "crud-form-block: saved size",
+    "crud-form-block: validating size",
+    "editor-block: saved size",
+    "editor-block: saving size",
+    "loading-overlay / Activity: size",
+    "order-summary: pending size",
+    "popconfirm: pending size",
+    "profile-block: saving size",
+    "search-input: loading size",
+    "settings-block: saved size",
+    "settings-block: saving size",
+    "status-badge: success size",
+    "status-bar: busy size",
+    "status-bar: error size",
+    "switch: loading size",
+    "tree-view: loading size"
    ]
   },
   "control.states.loading.progress.stroke": {

@@ -54,7 +54,10 @@
       "types": "./assets/core/preferences.d.ts",
       "default": "./assets/core/preferences.js"
     },
-    "./core/spring": "./assets/core/spring.js",
+    "./core/spring": {
+      "types": "./assets/core/spring.d.ts",
+      "default": "./assets/core/spring.js"
+    },
     "./core/sound": {
       "types": "./assets/core/sound.d.ts",
       "default": "./assets/core/sound.js"

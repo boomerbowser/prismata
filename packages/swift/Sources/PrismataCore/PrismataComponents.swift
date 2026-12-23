@@ -14,6 +14,8 @@ public enum PrismataGeometry {
     public static let toastStack: Double = 12
     /// `batch3.geometry.tooltipRadius`, pt.
     public static let tooltipRadius: Double = 18
+    /// `control.boundary.danger`.
+    public static let controlBoundaryDanger: String = "danger-ink"
     /// `control.height`, pt.
     public static let controlHeight: Double = 48
     /// `control.labelInk`.
@@ -36,6 +38,8 @@ public enum PrismataGeometry {
     public static let controlShellCorner: String = "capsule"
     /// `control.shell.rim`.
     public static let controlShellRim: String = "rim"
+    /// `control.states.loading.progress.gap`, pt.
+    public static let controlStatesLoadingProgressGap: Double = 16
     /// `control.states.loading.progress.size`, pt.
     public static let controlStatesLoadingProgressSize: Double = 16
     /// `control.states.loading.progress.stroke`, pt.
