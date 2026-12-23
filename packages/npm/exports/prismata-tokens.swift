@@ -1,4 +1,4 @@
-// Prismata 5.4.0 design tokens.
+// Prismata 5.5.0 design tokens.
 // Generated from baseline/record/values.json. Do not edit by hand.
 
 public enum PrismataToken {
