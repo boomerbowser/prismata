@@ -6,6 +6,12 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+### Added
+
+- **Keyboard behaviour for 14 composite components**, ruled by Meridian for every web library: `keyboard` on
+  the component in `tokens/components`, and CONTRACT section 16. The index also says what a disabled item
+  does, and what a floating part does when its trigger scrolls away.
+
 ## [5.6.0] - 2026-12-23
 
 Prismata 5.6 publishes its values as TypeScript numbers and the television distance, gives the Swift

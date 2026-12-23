@@ -3181,3 +3181,36 @@ A third take was drawn from the library's own sounds: `release`, the last key co
 later `tap`, this key going down and seating. Asked whether it reads as one button coming up while the
 next goes down: "Yes, use two keys". It is `baseline/native/tools/data.mjs`'s select cue and haptic,
 drawn on the Sound and haptics board, and core's recordings are the takes Meridian heard, byte for byte.
+
+## 2026-12-23 — Keyboard, floating parts, text growth and the compact frame
+
+Four questions the library sessions raised, put to Meridian as one batch.
+
+**The compact frame.** The Data display board draws Kbd, Badge and Delta badge with a Resin shell; the
+ruling of 16 December gives static compact elements a Frost frame (d18ay). Asked which holds:
+
+> Frost, redraw it (Recommended)
+
+Still to draw: the three in a Frost frame, then the documents rebuilt.
+
+**Keyboard behaviour** of the composite components that the WAI-ARIA patterns leave open, listed one by one
+for every web library:
+
+> Adopt all as listed (Recommended)
+
+They are `record/behaviour.json`, and each component's `keyboard` in core's model.
+
+**Text growth.** Whether text stops growing at a cap for each role, when a person sets the largest
+accessibility size:
+
+> Cap large roles at 2x (Recommended)
+
+As asked: body, label and caption grow as far as the person sets; display, title and heading stop at twice
+their size. Subheading was not named. Still to draw, as a proposal.
+
+**A floating part whose trigger scrolls away:**
+
+> Follows, then closes (Recommended)
+
+It stays attached while any of the trigger is visible, and closes once the trigger has fully left the
+view (`record/behaviour.json`, `floating`).

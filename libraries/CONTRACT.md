@@ -388,3 +388,9 @@ layout stylesheet holds each component's own arrangement under `pr-c-<id>`, a cl
 never uses. A library adds no class or attribute of its own for these jobs. Where it needs one that
 is missing, it asks core for it.
 
+## 16. Composite components answer the keyboard one way.
+
+Where the WAI-ARIA patterns leave a composite component's keyboard behaviour open, Meridian has ruled it for every web library (23 December 2026). The rule is on the component in `tokens/components` as `keyboard`: `pattern` names the pattern to build and `says` gives the rule. A library doesn't choose another. Two rules in `tokens/components/index.json` hold for all of them:
+
+- `disabledItems`: a disabled item inside a composite stays focusable and is announced as disabled.
+- `floating`: an open menu, popover or tooltip follows its trigger while any of the trigger is visible, and closes once the trigger has fully left the view.

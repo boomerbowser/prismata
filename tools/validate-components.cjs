@@ -28,6 +28,20 @@ const fail = (s) => fails.push(s);
 const files = fs.existsSync(MODEL_DIR) ? fs.readdirSync(MODEL_DIR).filter((f) => f.endsWith('.json') && !['patterns.json', 'schema.json'].includes(f)).sort() : [];
 const patterns = files.length ? json(path.join(MODEL_DIR, 'patterns.json')) : { patterns: {}, stateLayers: [] };
 const categories = files.map((f) => json(path.join(MODEL_DIR, f)));
+/* The keyboard rulings (Meridian, 23 December 2026): each names a modelled component, and the published
+   model carries every one of them, with the two rules that hold for all. */
+const behaviour = json(path.join(ROOT, 'baseline/record/behaviour.json'));
+{
+  const OUT = path.join(ROOT, 'packages/npm/tokens/components'), index = json(path.join(OUT, 'index.json')), published = {};
+  for (const { file } of index.categories) for (const c of json(path.join(OUT, file)).components) published[c.id] = c;
+  for (const [id, k] of Object.entries(behaviour.components)) {
+    if (!published[id]) fail(`behaviour.json: ${id} is not a component`);
+    else if (JSON.stringify(published[id].keyboard) !== JSON.stringify(k)) fail(`${id}: the published model does not carry its keyboard ruling`);
+    if (!k.pattern || !k.says) fail(`behaviour.json: ${id} needs a pattern and says`);
+  }
+  for (const c of Object.values(published)) if (c.keyboard && !behaviour.components[c.id]) fail(`${c.id}: a keyboard rule Meridian has not given`);
+  for (const k of ['disabledItems', 'floating']) if (!behaviour[k] || index[k] !== behaviour[k]) fail(`index.json does not carry behaviour.json ${k}`);
+}
 const surfaces = new Set(seed.surfaces.list.map((s) => s.id));
 const familiesOf = Object.fromEntries(seed.stateMap.map((m) => [m.id, m.states]));
 const byCat = {};

@@ -35,6 +35,7 @@ const names = (c, s) => (c.surface || []).includes(s) || (['frost', 'haze'].incl
 function build() {
   const seed = json(path.join(RECORD, 'seed.json'));
   const { patterns, categories } = readModel();
+  const behaviour = json(path.join(RECORD, 'behaviour.json'));
   const catalogue = {};
   for (const f of fs.readdirSync(CATALOGUE).filter((x) => x.endsWith('.json')).sort()) {
     const cat = json(path.join(CATALOGUE, f));
@@ -45,7 +46,7 @@ function build() {
   const availability = (id) => Object.fromEntries(registers.map((r) => [r.platform, ((r.components || {})[id] || {}).availability || 'prismata']));
 
   fs.mkdirSync(OUT, { recursive: true });
-  const index = { $description: 'Prismata’s component model (approved by Meridian, 16 December 2026): each component’s parts, layout and per-part state changes, in Prismata’s own terms and for every platform. Generated from the baseline record (baseline/record/components/) by tools/build-components.cjs; do not edit. One file per category; patterns.json holds the parts that several components share. A state’s family is drawn as tokens/states.json says; surfaces are the ids in tokens/surfaces.json; geometry names values in the record by path; sizing names its kind, its rule below its minimum, and its minimum and maximum in tokens/prismata.json sizing.', patterns: 'patterns.json', categories: [], pending: [] };
+  const index = { $description: 'Prismata’s component model (approved by Meridian, 16 December 2026): each component’s parts, layout and per-part state changes, in Prismata’s own terms and for every platform. Generated from the baseline record (baseline/record/components/) by tools/build-components.cjs; do not edit. One file per category; patterns.json holds the parts that several components share. A state’s family is drawn as tokens/states.json says; surfaces are the ids in tokens/surfaces.json; geometry names values in the record by path; sizing names its kind, its rule below its minimum, and its minimum and maximum in tokens/prismata.json sizing; keyboard, where a component has one, is how it answers the keyboard in every web library.', disabledItems: behaviour.disabledItems, floating: behaviour.floating, patterns: 'patterns.json', categories: [], pending: [] };
   const modelled = new Set(categories.map((c) => c.category));
   for (const cat of categories) {
     const out = {
@@ -56,6 +57,7 @@ function build() {
         const states = Object.fromEntries(Object.keys(fam).map((s) => [s, Object.assign({ family: fam[s] }, ((c.states || {})[s] || {}))]));
         const o = { id: c.id, name: k.name, category: cat.category, role: c.role, layout: c.layout, sizing: c.sizing, grows: c.grows || [], parts: c.parts, states, motion: k.motion };
         if (c.uses) o.uses = c.uses;
+        if (behaviour.components[c.id]) o.keyboard = behaviour.components[c.id];
         o.availability = availability(c.id);
         return o;
       }),

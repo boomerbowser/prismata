@@ -2480,6 +2480,10 @@
     "carousel-next",
     "carousel-previous"
    ],
+   "keyboard": {
+    "pattern": "buttons",
+    "says": "The indicators are buttons, not tabs."
+   },
    "availability": {
     "android": "prismata",
     "ios": "prismata",
@@ -3625,6 +3629,10 @@
    "motion": [
     "media-in"
    ],
+   "keyboard": {
+    "pattern": "grid",
+    "says": "A grid of cells, one tab stop. The arrow keys move between cells."
+   },
    "availability": {
     "android": "prismata",
     "ios": "prismata",
@@ -3787,6 +3795,10 @@
    "motion": [
     "accordion-in"
    ],
+   "keyboard": {
+    "pattern": "tree",
+    "says": "A tree. The arrow keys move through it."
+   },
    "availability": {
     "android": "prismata",
     "ios": "prismata",
@@ -4452,6 +4464,10 @@
     "highlight",
     "resize-settle"
    ],
+   "keyboard": {
+    "pattern": "separator",
+    "says": "Each column has a focusable separator. Left and Right resize the column."
+   },
    "availability": {
     "android": "prismata",
     "ios": "prismata",

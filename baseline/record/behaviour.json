@@ -1,0 +1,64 @@
+{
+ "$about": "How composite components answer the keyboard, and what a floating part does when its trigger scrolls away, where neither the component model nor the WAI-ARIA patterns settle it. Meridian, 23 December 2026 (REVIEW.md, \"Keyboard, floating parts, text growth and the compact frame\"). Read by tools/build-components.cjs, which puts each entry's rule on the component as `keyboard`.",
+ "for": "Every Prismata Web library.",
+ "components": {
+  "cascader": {
+   "pattern": "combobox",
+   "says": "A combobox with one listbox per column. Left and Right move between columns."
+  },
+  "mentions": {
+   "pattern": "combobox",
+   "says": "The popup anchors to the caret, not to the field."
+  },
+  "tags-input": {
+   "pattern": "listbox",
+   "says": "The chips are one horizontal listbox. Backspace removes the last chip."
+  },
+  "token-field": {
+   "pattern": "listbox",
+   "says": "The chips are one horizontal listbox. Backspace removes the last chip."
+  },
+  "segmented-control": {
+   "pattern": "radiogroup",
+   "says": "A radio group."
+  },
+  "context-menu": {
+   "pattern": "menu",
+   "says": "Opens on right-click, Shift+F10 and the Menu key."
+  },
+  "carousel": {
+   "pattern": "buttons",
+   "says": "The indicators are buttons, not tabs."
+  },
+  "resizable-table": {
+   "pattern": "separator",
+   "says": "Each column has a focusable separator. Left and Right resize the column."
+  },
+  "organization-chart": {
+   "pattern": "tree",
+   "says": "A tree. The arrow keys move through it."
+  },
+  "heatmap": {
+   "pattern": "grid",
+   "says": "A grid of cells, one tab stop. The arrow keys move between cells."
+  },
+  "calendar-heatmap": {
+   "pattern": "grid",
+   "says": "A grid of cells, one tab stop. The arrow keys move between cells."
+  },
+  "gallery": {
+   "pattern": "grid",
+   "says": "A grid of cells, one tab stop. The arrow keys move between cells."
+  },
+  "image-list": {
+   "pattern": "grid",
+   "says": "A grid of cells, one tab stop. The arrow keys move between cells."
+  },
+  "menu": {
+   "pattern": "menu",
+   "says": "A checkbox item toggles and the menu stays open."
+  }
+ },
+ "disabledItems": "A disabled item inside a composite stays focusable and is announced as disabled.",
+ "floating": "An open menu, popover or tooltip follows its trigger while any of the trigger is visible, and closes once the trigger has fully left the view."
+}
