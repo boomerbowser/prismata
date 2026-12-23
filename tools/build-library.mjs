@@ -68,6 +68,8 @@ run('tools/build-swift-core.cjs');
 run('tools/build-icon-exports.cjs');
 /* The web's reading of the model, for every Prismata Web library (d106io): web/map.json and web/layout.css. */
 run('tools/build-web-map.cjs');
+/* The haptic patterns, typed for Swift (PrismataHaptics). */
+run('tools/build-haptics-swift.cjs');
 run('tools/build-reference.cjs');
 
 console.log('Built the token data, the exported theme and the reference sections.');

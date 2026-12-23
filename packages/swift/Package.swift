@@ -14,10 +14,13 @@ let package = Package(
         .library(name: "PrismataIcons", targets: ["PrismataIcons"]),
         // The two sound libraries as recordings (tools/build-sounds.mjs). Optional, so a product of its own.
         .library(name: "PrismataSounds", targets: ["PrismataSounds"]),
+        // The haptic patterns, typed (tools/build-haptics-swift.cjs).
+        .library(name: "PrismataHaptics", targets: ["PrismataHaptics"]),
     ],
     targets: [
         .target(name: "PrismataCore", path: "Sources/PrismataCore"),
         .target(name: "PrismataIcons", path: "Sources/PrismataIcons"),
         .target(name: "PrismataSounds", path: "Sources/PrismataSounds", resources: [.copy("Resources")]),
+        .target(name: "PrismataHaptics", path: "Sources/PrismataHaptics"),
     ]
 )
