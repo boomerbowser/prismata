@@ -6,6 +6,16 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+### Added
+
+- **The web map says which element each state's attributes go on**: `states.<name>.on` gives the root, a part's
+  path, or the trigger that opens the component. Before, a library had to work that out.
+
+### Fixed
+
+- The web map no longer sets attributes that HTML or ARIA doesn't allow on that element, such as `disabled` on a
+  container, `aria-invalid` on an image, or `aria-checked` on a progress bar.
+
 ## [5.7.0] - 2026-12-23
 
 Prismata 5.7 lets iPhone, iPad and Apple TV apps ship Prismata's sounds, draws tables as the baseline does,
