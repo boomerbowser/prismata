@@ -110,3 +110,15 @@ test('the room (R-70) is the record\'s, in prismata.json and in the typed export
   assert.ok(block.includes(`public static let room: PrismataLength = PrismataLength(pt: ${R.type[0].room.toFixed(1)})`), 'Swift has the room\'s type');
   assert.match(fs.readFileSync(path.join(root, 'packages/npm/exports/prismata-tokens.rs'), 'utf8'), /pub mod room \{[\s\S]*pub mod r#type \{/, 'Rust has the room, its type escaped');
 });
+
+test('@prismata/core/typed is the same typed tree, in TypeScript, as numbers (X-1)', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const { build } = require('../tools/build-typed-exports.cjs');
+  const ts = fs.readFileSync(path.join(root, 'packages/npm/exports/prismata-typed.ts'), 'utf8');
+  assert.equal(ts, build().ts, 'prismata-typed.ts is what the generator writes');
+  const pkg = JSON.parse(fs.readFileSync(path.join(root, 'packages/npm/package.json'), 'utf8'));
+  assert.equal(pkg.exports['./typed'], './exports/prismata-typed.ts');
+  const room = JSON.parse(fs.readFileSync(path.join(root, 'packages/npm/tokens/prismata.json'), 'utf8')).room;
+  assert.match(ts, new RegExp(`export const room = \\{\\n  factor: ${room.factor}(\\.0)? as number,`), 'the room, as numbers');
+  for (const k of ['tokens', 'floors', 'states', 'buttonLight', 'sizing', 'room']) assert.match(ts, new RegExp(`^export const ${k} = \\{`, 'm'), k);
+});

@@ -45,11 +45,11 @@
     {
       "key": "react-native",
       "platform": "react-native",
-      "name": null,
+      "name": "Prismata React Native",
       "framework": "React Native",
       "status": "planned",
       "stage": null,
-      "package": null,
+      "package": "@prismata/react-native",
       "registry": null,
       "repository": null,
       "documentation": null

@@ -7,6 +7,9 @@
  *                                         Sources/PrismataCore/, released by tag to the release-only
  *                                         repository Meridian creates (Q-3 A)
  *   packages/npm/exports/prismata-tokens.rs  one Rust module, for Prismata Rust's adapter
+ *   packages/npm/exports/prismata-typed.ts   the same in TypeScript, as numbers (@prismata/core/typed),
+ *                                         for Prismata React Native (X-1) and any library that draws
+ *                                         without CSS
  *
  * What is typed: every token of tokens/prismata.tokens.json (palette roles per palette and mode,
  * materials, motion, elevation, typography, spacing, feedback, breakpoints, ranges), with aliases
@@ -28,6 +31,7 @@ const ROOT = path.resolve(__dirname, '..');
 const NPM = path.join(ROOT, 'packages/npm');
 const SWIFT = path.join(ROOT, 'packages/swift');
 const RUST_OUT = path.join(NPM, 'exports/prismata-tokens.rs');
+const TS_OUT = path.join(NPM, 'exports/prismata-typed.ts');
 
 /* ---------- reading values ---------- */
 
@@ -409,20 +413,75 @@ pub struct ShadowLayer { pub inset: bool, pub x: f64, pub y: f64, pub blur: f64,
   return s;
 }
 
+function tsValue(v) {
+  switch (v.t) {
+    case 'color': return `{ r: ${f64(v.r)}, g: ${f64(v.g)}, b: ${f64(v.b)}, a: ${f64(v.a)} }`;
+    case 'length': return `{ pt: ${f64(v.pt)} }`;
+    case 'em': return `{ em: ${f64(v.em)} }`;
+    case 'duration': return `{ ms: ${f64(v.ms)} }`;
+    case 'number': return f64(v.v);
+    case 'bezier': return `{ x1: ${f64(v.x1)}, y1: ${f64(v.y1)}, x2: ${f64(v.x2)}, y2: ${f64(v.y2)} }`;
+    case 'bool': return String(v.v);
+    case 'string': return str(v.v);
+    case 'shadow': return '[' + v.layers.map((l) => `{ inset: ${l.inset}, x: ${f64(l.x)}, y: ${f64(l.y)}, blur: ${f64(l.blur)}, spread: ${f64(l.spread)}, ink: ${l.ink.role ? `{ role: ${str(l.ink.role)}, alpha: ${l.ink.alpha == null ? 'null' : f64(l.ink.alpha)} }` : `{ color: ${tsValue(l.ink.color)} }`} }`).join(', ') + ']';
+    default: throw new Error(v.t);
+  }
+}
+const tsType = (v) => ({ color: 'PrismataColor', length: 'PrismataLength', em: 'PrismataEm', duration: 'PrismataDuration', number: 'number', bezier: 'PrismataCurve', bool: 'boolean', string: 'string', shadow: 'readonly PrismataShadowLayer[]' }[v.t]);
+const tsKey = (k) => (/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(k) ? k : str(k));
+
+function tsNode(node, depth) {
+  const pad = '  '.repeat(depth);
+  let s = '{\n';
+  for (const [k, v] of Object.entries(node)) s += `${pad}  ${tsKey(k)}: ${v.t ? `${tsValue(v)} as ${tsType(v)}` : tsNode(v, depth + 1)},\n`;
+  return s + `${pad}}`;
+}
+
+function tsFile(t, version) {
+  let s = `${BANNER('//', version)}
+// Every Prismata value, typed, as numbers: the values of the Swift package and the Rust module, in the
+// same shapes. \`tokens\` follows the DTCG source's tiers; \`floors\` are the spacing floors by density;
+// \`states\` are the resolved control states by palette and mode; \`sizing\` and \`room\` are the sizing
+// contract and the television distance.
+
+export const version = ${str(version)};
+
+/** An sRGB colour, encoded (not linear), each channel 0 to 1. */
+export interface PrismataColor { readonly r: number; readonly g: number; readonly b: number; readonly a: number }
+/** A length in points: 1pt is 1 CSS px, 1 iOS point and 1 Android dp. */
+export interface PrismataLength { readonly pt: number }
+/** A length relative to the type size, as letter-spacing is: multiply by the size in pt. */
+export interface PrismataEm { readonly em: number }
+/** A duration in milliseconds. */
+export interface PrismataDuration { readonly ms: number }
+/** A cubic Bézier timing curve. */
+export interface PrismataCurve { readonly x1: number; readonly y1: number; readonly x2: number; readonly y2: number }
+/** What a shadow layer is inked with: a palette role (resolved against the palette and mode in use, at
+ *  \`alpha\` when it is not null) or a colour. */
+export type PrismataInk = { readonly role: string; readonly alpha: number | null } | { readonly color: PrismataColor };
+/** One layer of a shadow, in paint order. Lengths in pt; blur is the CSS blur radius. */
+export interface PrismataShadowLayer { readonly inset: boolean; readonly x: number; readonly y: number; readonly blur: number; readonly spread: number; readonly ink: PrismataInk }
+
+`;
+  for (const [k, v] of Object.entries(t)) s += `export const ${k} = ${tsNode(v, 0)} as const;\n\n`;
+  return s;
+}
+
 function build() {
   const version = JSON.parse(fs.readFileSync(path.join(NPM, 'package.json'), 'utf8')).version;
   const t = tree();
-  return { swift: swiftFiles(t, version), rust: rustFile(t, version), tree: t };
+  return { swift: swiftFiles(t, version), rust: rustFile(t, version), ts: tsFile(t, version), tree: t };
 }
 
 if (require.main === module) {
-  const { swift, rust, tree: t } = build();
+  const { swift, rust, ts, tree: t } = build();
   for (const [rel, text] of Object.entries(swift)) {
     fs.mkdirSync(path.dirname(path.join(SWIFT, rel)), { recursive: true });
     fs.writeFileSync(path.join(SWIFT, rel), text);
   }
   fs.writeFileSync(RUST_OUT, rust);
-  console.log(`Wrote packages/swift/ and exports/prismata-tokens.rs: ${leaves(t).length} typed values.`);
+  fs.writeFileSync(TS_OUT, ts);
+  console.log(`Wrote packages/swift/, exports/prismata-tokens.rs and exports/prismata-typed.ts: ${leaves(t).length} typed values.`);
 }
 
 module.exports = { build, tree, leaves, swiftName, rustMod, rustConst, colour };

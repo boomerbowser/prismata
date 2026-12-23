@@ -6,7 +6,7 @@ Prismata is the base. A library implements Prismata for a platform; it does not 
 
 ## 1. Consume generated tokens. Never redeclare a value.
 
-The canonical source is `packages/npm/tokens/prismata.tokens.json`, a W3C DTCG file, generated from `baseline/record/values.json`. Generated exports for TypeScript, Swift and Kotlin are emitted from it into `packages/npm/exports/`. A library imports those. There is no Rust export yet: the Rust library for Windows and Linux needs `exports/prismata-tokens.rs` generated the same way before it can meet this requirement ([`rust/PARITY.md`](rust/PARITY.md)). A hard-coded `#7C4FD8`, `40px` or `1.95px` anywhere in a library is a defect, because it is a value that can no longer be changed centrally.
+The canonical source is `packages/npm/tokens/prismata.tokens.json`, a W3C DTCG file, generated from `baseline/record/values.json`. Generated exports for TypeScript, Swift and Kotlin are emitted from it into `packages/npm/exports/`, each value as a CSS string. The same values typed, with their units, are the Swift package `PrismataCore`, the Rust module `exports/prismata-tokens.rs` (`@prismata/core/rust`) and the TypeScript module `exports/prismata-typed.ts` (`@prismata/core/typed`), all written by `tools/build-typed-exports.cjs`. A library imports one of those. A hard-coded `#7C4FD8`, `40px` or `1.95px` anywhere in a library is a defect, because it is a value that can no longer be changed centrally.
 
 Derived values (elevation-scaled shadows, rgba composites, scaled motion durations) are computed, not stored. Reuse the resolver's arithmetic rather than reimplementing it, because two implementations of the same formula will diverge.
 
