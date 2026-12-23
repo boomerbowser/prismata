@@ -308,6 +308,7 @@
       ...Object.fromEntries(Object.entries(data.floors[s.density]).filter(([,v])=>typeof v==='number').map(([k,v])=>['--pr-floor-'+camelToKebab(k),v+'px'])),
       ...Object.fromEntries(Object.entries(data.floors[s.density].small).map(([k,v])=>['--pr-floor-small-'+camelToKebab(k),v+'px'])),
       '--pr-field-rim':data.floors.fieldRim[s.density]+'px',
+      '--pr-target-min':data.target.min+'px',
       /* The sizing contract (prismata.json sizing): each minimum and maximum for the density, so the
          stylesheet keeps them; the bubble's maximum is a share of its thread. */
       ...Object.fromEntries(['min','max'].flatMap((side)=>Object.entries((data.sizing||{})[side]||{}).map(([k,v])=>['--pr-sizing-'+side+'-'+camelToKebab(k),k==='bubble'?(v*100)+'%':(typeof v==='object'?v[s.density]:v)+'px']))),

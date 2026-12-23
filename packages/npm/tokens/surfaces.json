@@ -197,8 +197,8 @@
       "also": [".pr-table"],
       "use": "A Resin shell with an inset Haze fill holding the table, with the primary-soft header and the Resin scrollbar. Rows are read on the Haze; sort and selection are announced, and selection is label weight.",
       "partial": {
-        ".pr-table-scroll": "The Resin frame. The Haze fill is the table's own (`.pr-table-scroll > .pr-table::before`), one nest floor inside the frame, so it goes with the columns when the table scrolls.",
-        ".pr-table": "A part: the table inside `.pr-table-scroll`, which carries the Resin frame; its Haze fill is on `.pr-table-scroll > .pr-table::before`."
+        ".pr-table-scroll": "The Resin frame. The Haze fill is the table's own (`.pr-table::before`, inside `.pr-table-scroll`), one nest floor inside the frame, so it goes with the columns when the table scrolls.",
+        ".pr-table": "A part: the table inside `.pr-table-scroll`, which carries the Resin frame; its Haze fill is on `.pr-table::before`, inside `.pr-table-scroll`."
       }
     },
     {

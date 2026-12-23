@@ -933,6 +933,9 @@
       "calendar-day": "A calendar's day may be narrower than the 44pt target, down to a seventh of the column, so a month fits the smallest screen inside its text edge (Meridian, 22 December 2026)."
     }
   },
+  "target": {
+    "min": 44
+  },
   "room": {
     "$description": "Prismata at television distance. Each size is in pt at the desk and in the room: the room draws a 960 by 540 grid shown at 1920 by 1080, at 2 times the desk, so that text subtends about the same angle from 3m as from a desk. safe is the inset from each edge of the grid; rise is how far a focused item comes up (in a panel and in a bar, less). Written from baseline/record/native.json.",
     "factor": 2,

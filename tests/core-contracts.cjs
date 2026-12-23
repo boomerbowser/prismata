@@ -1885,9 +1885,16 @@ check('the web map gives every state attribute an element that may carry it', ()
       if (['disabled', 'required', 'readonly', 'checked'].includes(a)) assert.ok(native.has(el), `${id} ${s}: ${a} on a <${el}>`);
     }
   }
+  /* Prismata Angular, X-28 */
+  for (const [id, c] of Object.entries(m.components)) {
+    if (c.element === 'button') for (const [k, p] of Object.entries(c.parts)) assert.ok(!['div', 'label'].includes(p.element), `${id} ${k}: a <${p.element}> inside a <button>`);
+    for (const [s, v] of Object.entries(c.states)) if (v['data-prismata-state'] === 'signal' && !['neutral', 'flat'].includes(s)) assert.ok(v['data-prismata-signal'], `${id} ${s}: a signal state that names no signal`);
+  }
+  assert.equal(m.components['app-bar'].element, 'header');
+  assert.equal(m.components['skip-link'].parts['Skip link'].element, 'a');
   const at = (id, s) => m.components[id].states[s].on;
   assert.deepEqual(at('checkbox', 'checked'), { 'data-prismata-state': 'Box/Shell', checked: 'Box/Shell' });
-  assert.deepEqual(at('text-input', 'invalid'), { 'data-prismata-state': 'Shell', 'aria-invalid': 'Shell/Well' });
+  assert.deepEqual(at('text-input', 'invalid'), { 'data-prismata-state': 'Shell', 'data-prismata-signal': 'Shell', 'aria-invalid': 'Shell/Well' });
   assert.deepEqual(at('menu', 'highlighted'), { 'data-prismata-state': 'Panel/Item', 'aria-selected': 'Panel/Item' });
   assert.deepEqual(at('table', 'selected-row'), { 'data-prismata-state': 'Frame/Fill/Row', 'aria-selected': 'Frame/Fill/Row' });
 });
