@@ -390,6 +390,8 @@ is missing, it asks core for it.
 
 Each state in the map lists its attributes and, in `on`, the element each one goes on: `root`, a part's path (or several), or `trigger`, the control the library gives to open the component. `data-pr-state` always goes on the root. A library sets them there and nowhere else.
 
+Every part with an `element` is an element of its own inside the part above it, or inside the root. Only `drawnBy: "root"` makes a part and the root one element.
+
 ## 16. Composite components answer the keyboard one way.
 
 Where the WAI-ARIA patterns leave a composite component's keyboard behaviour open, Meridian has ruled it for every web library (23 December 2026). The rule is on the component in `tokens/components` as `keyboard`: `pattern` names the pattern to build and `says` gives the rule. A library doesn't choose another. Two rules in `tokens/components/index.json` hold for all of them:

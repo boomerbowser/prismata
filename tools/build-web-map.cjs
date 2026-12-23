@@ -62,6 +62,9 @@ const ATTRIBUTE = (role, s) => {
   return {};
 };
 
+/* The signal a state shows (prismata.css paints the pair it names): the part's own, else the record's by name. */
+const SIGNAL_INK = json(path.join(ROOT, 'baseline/record/seed.json')).stateFamilies.signalInk;
+const SIGNAL = (s, v) => { const g = Object.values(v.parts || {}).map((p) => p.signal).find(Boolean) || SIGNAL_INK[s]; return g === 'none' ? null : g; };
 /* A native input draws its own track, thumb, fill, well and box: those parts get no element. */
 const NATIVE_ROLES = ['range', 'toggle', 'choice', 'text-entry'];
 const NATIVE_KINDS = ['track', 'thumb', 'mark', 'well'];
@@ -88,6 +91,8 @@ function nativeOf(c) {
   if (c.id === 'range-slider') return { at: 'Start', element: 'input', attrs: { type: 'range' }, cls: '', siblings: ['Fill'], also: 'End' };
   return { at, element: 'input', attrs: { type: 'range' }, cls: '', siblings: ['Fill', 'Thumb'] };
 }
+/* A button holds only phrasing content, so a part of a component that is one button is a <span>. */
+const ROOT_BUTTON = (c) => !JSON.stringify(c.parts).includes('"pattern":"button"');
 /* An overlay's scene is behind it, outside its markup; its scrim is the dialog's ::backdrop. */
 function OVERLAY_SKIP(c, p) {
   if (c.role !== 'overlay') return null;
@@ -99,6 +104,7 @@ const TABS = /^tabs$/;
 function elementOf(c, p, trail) {
   if (p.pattern === 'button') return { element: 'button', attrs: { type: 'button' } };
   if (c.role === 'overlay' && p.kind === 'frame') return { element: 'dialog' };
+  if (c.id === 'skip-link' && p.name === 'Skip link') return { element: 'a', attrs: { href: '' } };
   if (TABS.test(c.id) && p.name === 'Plane') return { element: 'div', attrs: { role: 'tablist' }, cls: 'pr-group' };
   if (TABS.test(c.id) && /^Tab \d+$/.test(p.name)) return { element: 'button', attrs: { type: 'button', role: 'tab' } };
   if (TABS.test(c.id) && p.name === 'Tab panel') return { element: 'div', attrs: { role: 'tabpanel' } };
@@ -106,10 +112,10 @@ function elementOf(c, p, trail) {
   if (LISTBOX.test(c.id) && /^Option( \d+)?$/.test(p.name)) return { element: 'div', attrs: { role: 'option' } };
   if (c.role === 'text-entry' && p.name === 'Shell') return { element: 'span', cls: 'pr-field-shell' };
   if (LISTBOX.test(c.id) && p.name === 'Shell') return { element: 'span', cls: 'pr-field-shell' };
-  if (p.kind === 'label' && p.name === 'Label' && !(trail || []).length) return { element: 'label' };
+  if (p.kind === 'label' && p.name === 'Label' && !(trail || []).length && !['navigation', 'display'].includes(c.role)) return { element: 'label' };
   if (c.role === 'navigation' && p.kind === 'segment') return { element: 'a', attrs: { href: '' } };
   if (p.kind === 'segment' && (c.role === 'choice' || c.role === 'toggle')) return { element: 'label' };
-  if (['label', 'symbol', 'mark', 'face', 'sheen', 'well'].includes(p.kind)) return { element: 'span' };
+  if (['label', 'symbol', 'mark', 'face', 'sheen', 'well'].includes(p.kind) || c.role === 'action' && ROOT_BUTTON(c)) return { element: 'span' };
   return { element: 'div' };
 }
 /* The root: a native control is never the root; a navigation of several entries is a <nav>, a tab
@@ -118,6 +124,8 @@ const INTERACTIVE = new Set(['button', 'a', 'input', 'select', 'textarea', 'summ
 function rootOf(c, R) {
   if (c.role === 'overlay') return { element: c.parts.some((p) => p.kind === 'frame') ? 'div' : R.element, attrs: {}, note: 'The <dialog> is the Frame part, opened with showModal() or as a popover; aria-expanded and aria-controls go on the trigger that opens it.' };
   if (NATIVE_AT[c.role]) return { element: (c.role === 'toggle' || (c.role === 'choice' && !LISTBOX.test(c.id) && !/group|picker|selector/.test(c.id))) ? 'div' : 'div', attrs: c.role === 'choice' && /group|picker|selector/.test(c.id) ? { role: 'group' } : {} };
+  if (c.id === 'app-bar') return { element: 'header', attrs: {} };
+  if (c.id === 'affix' || c.id === 'skip-link') return { element: 'div', attrs: {} };
   if (c.role === 'navigation') {
     if (TABS.test(c.id)) return { element: 'div', attrs: {} };
     const entries = c.parts.filter((p) => p.kind === 'segment' || /\d+$/.test(p.name)).length;
@@ -163,7 +171,7 @@ function targetsOf(c, state, attrs, root, parts) {
     if (a === 'data-pr-state' || a === 'live' || a === 'trigger') continue;
     if (lands && a.startsWith('aria-')) { on[a] = lands; continue; }
     if (a === 'aria-expanded' && control === 'root' && !INTERACTIVE.has(root.element)) { on[a] = keys.find((k) => OPENS.test(k) && parts[k].element) || 'trigger'; continue; }
-    if (a === 'data-prismata-state') on[a] = look;
+    if (a === 'data-prismata-state' || a === 'data-prismata-signal') on[a] = look;
     else if (a === 'open') on[a] = keys.find((k) => parts[k].element === 'dialog') || 'root';
     else if (WHOLE.includes(a)) on[a] = shell && a === 'aria-busy' ? shell : 'root';
     else on[a] = control;
@@ -220,7 +228,7 @@ function build() {
         if (p.parts) walk(p.parts, path, drawsInside);
       });
       walk(c.parts, [], null);
-      const states = Object.fromEntries(Object.entries(c.states).map(([s, v]) => [s, { ...(PSEUDO[s] ? { live: PSEUDO[s] } : {}), 'data-pr-state': s, ...(v.family && v.family !== 'rest' && v.family !== 'content' ? { 'data-prismata-state': v.family } : {}), ...ATTRIBUTE(c.role, s) }]));
+      const states = Object.fromEntries(Object.entries(c.states).map(([s, v]) => [s, { ...(PSEUDO[s] ? { live: PSEUDO[s] } : {}), 'data-pr-state': s, ...(v.family && v.family !== 'rest' && v.family !== 'content' ? { 'data-prismata-state': v.family } : {}), ...(v.family === 'signal' && SIGNAL(s, v) ? { 'data-prismata-signal': SIGNAL(s, v) } : {}), ...ATTRIBUTE(c.role, s) }]));
       let root = rootOf(c, R), rootClass = 'pr-c-' + c.id;
       /* HTML allows no interactive element inside another (Prismata Svelte, F-02). Where the root and a part
          are both interactive: a part that is the whole control (a button's Button, a burger's Button)

@@ -2292,7 +2292,7 @@ span.pr-status>span {
     box-shadow:none;
     border:0
 }
-.pr-table-scroll > .pr-table::before {
+:is(.pr-table-scroll,.pr-table-scroll > *) > .pr-table::before {
     content:'';
     position:absolute;
     inset:0;
@@ -2393,6 +2393,39 @@ span.pr-status>span {
     color:var(--pr-on-primary-soft);
     font-weight:800
 }
+/* A resizable column (06 Data display, resizable-table): a grip in its header cell, 2 by 20 at the column's end,
+   with a press area of its own; while it is held it is primary, and a line runs down the rows at
+   `--pr-table-resize`, the grip's distance from the table's start, which the library sets on the table. The grip
+   is a focusable element with role separator (CONTRACT 16), never a button, whose own shell it would wear. */
+.pr-table thead th:has(> .pr-table-resizer) {
+    z-index:2
+}
+.pr-table .pr-table-resizer {
+    position:absolute;
+    inset-block:6px;
+    inset-inline-end:-8px;
+    width:16px;
+    z-index:2;
+    padding:0;
+    border:0;
+    border-radius:8px;
+    background:linear-gradient(var(--pr-outline),var(--pr-outline)) center/2px 20px no-repeat;
+    box-shadow:none;
+    cursor:col-resize;
+    touch-action:none
+}
+.pr-table[data-resizing] .pr-table-resizer[data-resizing] {
+    background-image:linear-gradient(var(--pr-primary),var(--pr-primary))
+}
+.pr-table[data-resizing]::after {
+    content:'';
+    position:absolute;
+    inset-block:48px 8px;
+    inset-inline-start:calc(var(--pr-table-resize,0px) - 1px);
+    width:2px;
+    pointer-events:none;
+    background:var(--pr-primary)
+}
 .pr-table-properties th[scope=row] {
     width:11.5rem;
     font-weight:800;
@@ -2412,7 +2445,7 @@ span.pr-status>span {
     background:var(--pr-surface)
 }
 [data-effects=opaque] .pr-table-scroll::before,
-[data-effects=opaque] .pr-table-scroll > .pr-table::before {
+[data-effects=opaque] :is(.pr-table-scroll,.pr-table-scroll > *) > .pr-table::before {
     display:none;
     -webkit-backdrop-filter:none;
     backdrop-filter:none
@@ -2491,7 +2524,7 @@ span.pr-status>span {
     box-shadow:none
 }
 .pr-table-scroll::before,
-.pr-table-scroll > .pr-table::before {
+:is(.pr-table-scroll,.pr-table-scroll > *) > .pr-table::before {
     display:none;
     -webkit-backdrop-filter:none;
     backdrop-filter:none
@@ -2527,7 +2560,7 @@ span.pr-status>span {
     background:var(--pr-surface)
 }
 .pr-table-scroll::before,
-.pr-table-scroll > .pr-table::before {
+:is(.pr-table-scroll,.pr-table-scroll > *) > .pr-table::before {
     display:none;
     -webkit-backdrop-filter:none;
     backdrop-filter:none
@@ -2535,6 +2568,23 @@ span.pr-status>span {
 }
 }
 
+@layer prismata.component {
+@media (forced-colors:active) {
+/* WebKit paints a box-shadow in forced colours; Chromium drops it (Prismata Angular, X-27). */
+:is(.pr-resin-haze,.pr-status,.pr-nav-item) { box-shadow:none!important }
+}
+/* A checkbox or radio label takes a press anywhere in 44px of height, however tall its line is. The area is
+   laid over the label, so the drawn rows keep their distance (04 Inputs; the accessibility chapter). */
+:where(label:has(> input:is([type=checkbox],[type=radio])):not(.pr-dock *,.pr-group *)) { position:relative }
+:where(label:has(> input:is([type=checkbox],[type=radio])):not(.pr-dock *,.pr-group *))::after {
+    content:'';
+    position:absolute;
+    inset-inline:0;
+    inset-block-start:50%;
+    height:max(100%,var(--pr-target-min,44px));
+    transform:translateY(-50%)
+}
+}
 
 /* ---------------------------------------------------------------------------
    Component recipes for the catalogue, 28 September 2026.
@@ -4399,20 +4449,22 @@ input[type=range][data-range=dual], .pr-range-slider input[type=range] {
 }
 /* A table never squeezes its columns: below its own width it scrolls inside its panel, and its
    first column holds. Cells keep one line, so a value never breaks across two. */
-.pr-table-scroll > table { inline-size: max-content; min-inline-size: 100%; }
-.pr-table-scroll > table :is(th, td) { white-space: nowrap; }
+/* The scroller is the frame itself, or an element inside it where a library measures its columns from the
+   scroller's own width (Prismata React). */
+:is(.pr-table-scroll,.pr-table-scroll > *) > table { inline-size: max-content; min-inline-size: 100%; }
+:is(.pr-table-scroll,.pr-table-scroll > *) > table :is(th, td) { white-space: nowrap; }
 /* The hold applies only while the table can scroll (a scroll-state query), and the held cells take
    the panel's own glass, so a table with room looks as it always did. A browser without scroll-state
    queries scrolls the whole table. */
-.pr-table-scroll { container-type: scroll-state; }
+.pr-table-scroll, .pr-table-scroll > :has(> table) { container-type: scroll-state; }
 @container scroll-state(scrollable: inline) {
-    .pr-table-scroll > table :is(th, td):first-child { position: sticky; inset-inline-start: 0; z-index: 1; }
-    .pr-table-scroll > table tbody :is(th, td):first-child {
+    :is(.pr-table-scroll,.pr-table-scroll > *) > table :is(th, td):first-child { position: sticky; inset-inline-start: 0; z-index: 1; }
+    :is(.pr-table-scroll,.pr-table-scroll > *) > table tbody :is(th, td):first-child {
         background-color: var(--pr-resin-fill);
         -webkit-backdrop-filter: blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation));
         backdrop-filter: blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation));
     }
-    .pr-table-scroll > table thead :is(th, td):first-child { z-index: 2; }
+    :is(.pr-table-scroll,.pr-table-scroll > *) > table thead :is(th, td):first-child { z-index: 2; }
 }
 /* A card grid sets as many columns as fit at min.card, then one. */
 .pr-cards {

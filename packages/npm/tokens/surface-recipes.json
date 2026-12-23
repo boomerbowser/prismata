@@ -3829,7 +3829,8 @@
         "forcedColors": {
           "declarations": {
             "-webkit-backdrop-filter": "none",
-            "backdrop-filter": "none"
+            "backdrop-filter": "none",
+            "box-shadow": "none"
           },
           "layers": {
             "::after": {
@@ -4010,7 +4011,8 @@
             "forcedColors": {
               "declarations": {
                 "-webkit-backdrop-filter": "none",
-                "backdrop-filter": "none"
+                "backdrop-filter": "none",
+                "box-shadow": "none"
               },
               "layers": {
                 "::after": {
@@ -6286,6 +6288,7 @@
           "declarations": {
             "-webkit-backdrop-filter": "none",
             "backdrop-filter": "none",
+            "box-shadow": "none",
             "forced-color-adjust": "auto"
           },
           "layers": {
@@ -6690,10 +6693,10 @@
             "haze",
             "radius"
           ],
-          "why": "A part: the table inside `.pr-table-scroll`, which carries the Resin frame; its Haze fill is on `.pr-table-scroll > .pr-table::before`."
+          "why": "A part: the table inside `.pr-table-scroll`, which carries the Resin frame; its Haze fill is on `.pr-table::before`, inside `.pr-table-scroll`."
         }
       },
-      "why": "The Resin frame. The Haze fill is the table's own (`.pr-table-scroll > .pr-table::before`), one nest floor inside the frame, so it goes with the columns when the table scrolls.",
+      "why": "The Resin frame. The Haze fill is the table's own (`.pr-table::before`, inside `.pr-table-scroll`), one nest floor inside the frame, so it goes with the columns when the table scrolls.",
       "tokens": [
         "--pr-atmosphere-base",
         "--pr-atmosphere-image",
@@ -7257,7 +7260,8 @@
         "reducedTransparency": null,
         "forcedColors": {
           "declarations": {
-            "border-color": "transparent"
+            "border-color": "transparent",
+            "box-shadow": "none"
           }
         },
         "noBackdropFilter": null
