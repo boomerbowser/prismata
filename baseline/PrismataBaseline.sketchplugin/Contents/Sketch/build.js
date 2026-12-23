@@ -1898,7 +1898,7 @@ function cellsCell(g, id, st, fam, p, m, x, y) {
   const labels = id === 'month-picker' ? Array.of('Oct', 'Nov', 'Dec', 'Jan') : id === 'year-picker' ? Array.of('2025', '2026', '2027', '2028') : id === 'digital-clock' ? Array.of('09:00', '09:30', '10:00', '10:30') : Array.of('11', '12', '13', '14');
   const head = id === 'month-picker' ? '2026' : id === 'year-picker' ? '2025–2028' : id === 'digital-clock' ? 'Time' : 'December 2026';
   // R-46: the cells 16pt inside their Resin and 16pt apart (the panel widens), the head 24pt in, the band 16pt inside the Frost.
-  const F0 = SPF(), N = F0.nest, cw = id === 'digital-clock' || id === 'year-picker' ? 46 : 40, ch = 40, gap = F0.beside, top = N + 18 + N, W = 4 * cw + 3 * gap + 2 * N, H = top + ch + N;
+  const F0 = SPF(), N = F0.nest, cw = id === 'digital-clock' || id === 'year-picker' ? Math.max(...labels.map((t) => textW(g, t, m, 'caption', 650))) + 2 * SPS().textEdge : 40, ch = 40, gap = F0.beside, top = N + 18 + N, W = 4 * cw + 3 * gap + 2 * N, H = top + ch + N;
   if (frost) { materialPlate(g, 'Frost', p, m, x, y, W + 2 * N, H + 2 * N).name = 'Panel / Frost'; }
   const bx = frost ? x + N : x, by = frost ? y + N : y;
   const band = materialPlate(g, 'Resin', p, m, bx, by, W, H); band.name = frost ? 'Band / Resin' : 'Surface / Resin';
@@ -2276,6 +2276,14 @@ const B3 = () => SEED.batch3;
 const G3 = () => { const F = SPF(); return Object.assign({}, SEED.batch3.geometry, { hazeInset: F.nest, dialogPad: F.nest, resultsInset: F.nest }); };
 function lbl(g, s, m, x, y, w, o) { return text(g, s, TYm(m) + 'label', new Rectangle(x, y, w, 21), o || {}); }
 function cpt(g, s, m, x, y, w, o, h) { return text(g, s, TYm(m) + 'caption', new Rectangle(x, y, w, h || 18), o || {}); }
+// A text's drawn width, measured in Sketch (d138v6): a guess from its letters let it cross its floor. Measured on the
+// page, never in the group being drawn: taking the only layer out of a group removes the group.
+const TEXTW = {};
+function textW(g, s, m, style, weight) {
+  const k = [s, style, weight].join('|'); if (TEXTW[k]) return TEXTW[k];
+  const t = text(g.getParentPage(), s, TYm(m) + style, new Rectangle(0, 0, 400, 24), { name: 'measure', weight }); t.fixedWidth = false; t.adjustToFit();
+  const w = t.frame.width; t.remove(); return (TEXTW[k] = Math.ceil(w));
+}
 function bdy(g, s, m, x, y, w, h, o) { return text(g, s, TYm(m) + 'body', new Rectangle(x, y, w, h || 24), o || {}); }
 function notShown(g, p, m, x, y, note) { return cpt(g, '— ' + (note || 'not shown'), m, x, y + 14, 290, { name: 'Not shown', color: col(p, m, 'muted').sketch }, 36); }
 function settledNote(g, p, m, x, y) { return cpt(g, 'A movement: drawn settled', m, x, y, 290, { name: 'Transition note', color: col(p, m, 'muted').sketch }); }
@@ -4142,9 +4150,9 @@ function couponCell(g, id, st, fam, p, m, x, y) {
 }
 function checkoutSteps(g, p, m, id, st, fam, x0, y0, raised) {
   const F = SPF(), N = F.nest, sig = sigFor(fam, st), steps = Array.of('Basket', 'Delivery', 'Payment'), gap = 16, x = x0 + N, y = y0 + N, SH = IHOLD(g, GLYPH.check, 16, IHOLD(g, GLYPH.alert, 16, 44, F.edge), F.edge); let sx = x; // R-67: a step grows to hold its 1.5x glyph
-  const widthOf = (t, i) => { const subj = i === 1, glyph = i === 0 || (subj && (st === 'complete' || !!sig)); return (glyph ? F.edge + IBOX(16) + F.gap : F.textEdge) + Math.round(t.length * 7.6) + 10 + F.textEdge; };
+  const widthOf = (t, i) => { const subj = i === 1, glyph = i === 0 || (subj && (st === 'complete' || !!sig)); return (glyph ? F.edge + IBOX(16) + F.gap : F.textEdge) + textW(g, t, m, 'caption', 800) + F.textEdge; };
   let W = 2 * N + 2 * gap; steps.forEach((t, i) => { W += widthOf(t, i); }); resinPanel(g, p, m, x0, y0, W, SH + 2 * N, 'Steps frame / Resin', (SH + 2 * N) / 2); /* R-10 */
-  steps.forEach((t, i) => { const subj = i === 1, done = i === 0 || (subj && st === 'complete'), glyph = done || (subj && !!sig), tw = Math.round(t.length * 7.6) + 10, w = (glyph ? F.edge + IBOX(16) + F.gap : F.textEdge) + tw + F.textEdge, part = new Group({ name: 'Step / ' + (i + 1), parent: g });
+  steps.forEach((t, i) => { const subj = i === 1, done = i === 0 || (subj && st === 'complete'), glyph = done || (subj && !!sig), tw = textW(g, t, m, 'caption', 800), w = (glyph ? F.edge + IBOX(16) + F.gap : F.textEdge) + tw + F.textEdge, part = new Group({ name: 'Step / ' + (i + 1), parent: g });
     if (i) rect(g, 'Connector', sx - gap + 4, y + SH / 2 - 0.75, gap - 8, 1.5, fillS(p, m, done || subj ? 'primary' : 'edge'));
     const mat = subj && fam === 'dipped' ? 'Haze dipped' : 'Haze'; hazePlate(part, p, m, mat, sx, y, w, SH, 'Step / Haze', SH / 2);
     if (raised && done) faceLayer(part, p, m, SEED.control.states.hover.face, sx, y, w, SH, SH / 2);
@@ -4250,7 +4258,7 @@ function sortCell(g, id, st, fam, p, m, x, y) {
   if (open) popover(g, p, m, x, y + H + 12, W, Array.of('Popular', 'Price: low first', 'Newest'), 1, 0);
 }
 function compareCell(g, id, st, fam, p, m, x, y) {
-  const F = SPF(), N = F.nest, cols = Array.of(120, 104, 104), W = 2 * N + 328, rows = Array.of(Array.of('Fabric', 'Linen', 'Linen', false), Array.of('Fit', 'Relaxed', 'Slim', true), Array.of('Price', '€38.40', '€44.00', true)), rh = 44, hh = (rows.length + 1) * rh + 16;
+  const F = SPF(), N = F.nest, cols = Array.of(120, 104, 128), W = 2 * N + 352, rows = Array.of(Array.of('Fabric', 'Linen', 'Linen', false), Array.of('Fit', 'Relaxed', 'Slim', true), Array.of('Price', '€38.40', '€44.00', true)), rh = 44, hh = (rows.length + 1) * rh + 16;
   resinPanel(g, p, m, x, y, W, hh + 2 * N, 'Table / Resin', FR()); hazePlate(g, p, m, 'Haze', x + N, y + N, W - 2 * N, hh, 'Table / Haze', IR());
   rect(g, 'Header band', x + N + 8, y + N + 8, W - 2 * N - 16, rh, fillS(p, m, 'primary-soft'), 18);
   rect(g, 'Sticky column', x + N + 8, y + N + 8 + rh, cols[0], rows.length * rh, fillS(p, m, 'haze-fill', 0.6), Array.of(0, 0, 0, 14));
@@ -4259,7 +4267,7 @@ function compareCell(g, id, st, fam, p, m, x, y) {
   rows.forEach((r, i) => { const ry = y + N + 8 + (i + 1) * rh; if (i) hline(g, p, m, x + N + 8, ry, W - 2 * N - 16);
     cpt(g, r[0], m, cx[0], ry + 13, cols[0] - 24, { name: 'Row label', color: TX(p, m).sketch, weight: 700 });
     Array.of(r[1], r[2]).forEach((v, j) => { cpt(g, v, m, cx[j + 1], ry + 13, cols[j + 1] - 32, { name: 'Cell', color: TX(p, m).sketch, weight: r[3] ? 800 : 400 }); });
-    if (r[3]) { dot(g, p, m, 'Difference mark', cx[2] + cols[2] - 30, ry + 18, 8, 'primary'); } });
+    if (r[3]) { dot(g, p, m, 'Difference mark', x + W - N - 8 - F.edge - 8, ry + 18, 8, 'primary'); } });
   if (fam === 'focus') focusRing(g, p, m, cx[1] - 8, y + N + 8 + 2 * rh + 4, cols[1] - 4, rh - 8, 12);
   cpt(g, 'Differences: bold, and a mark', m, x, y + hh + 2 * N + 12, 300, { name: 'Note', color: MU(p, m).sketch });
 }
@@ -4546,7 +4554,7 @@ function splitViewCell(g, id, st, fam, p, m, x, y) {
 }
 function commandBarCell(g, id, st, fam, p, m, x, y) {
   const F = SPF(), N = F.nest, items = st === 'overflowing' ? Array.of('Bold', 'Italic') : Array.of('Bold', 'Italic', 'Link'); let cx = x + N;
-  const ws = items.map((t) => Math.round(t.length * 9.6 + 2 * SEED.control.padX + 2)), W = 2 * N + ws.reduce((a, b) => a + b, 0) + (items.length - 1) * F.beside + (st === 'overflowing' ? F.beside + 64 : 0);
+  const ws = items.map((t) => textW(g, t, m, 'label', SEED.control.labelWeight) + 2 * SEED.control.padX + 2), W = 2 * N + ws.reduce((a, b) => a + b, 0) + (items.length - 1) * F.beside + (st === 'overflowing' ? F.beside + 64 : 0);
   resinPanel(g, p, m, x, y, W, 44 + 2 * N, 'Command bar / Resin', (44 + 2 * N) / 2);
   items.forEach((t, i) => { ctl(g, p, m, 'neutral', i === 0 && fam === 'focus' ? 'focus' : 'default', cx, y + N, t, { h: 44, name: 'Command' }); cx += ws[i] + F.beside; });
   if (st === 'overflowing') ctl(g, p, m, 'neutral', 'default', cx, y + N, '+1', { h: 44, w: 64, name: 'Overflow' });
