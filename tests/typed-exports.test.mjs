@@ -94,3 +94,19 @@ test('Swift reads back every value', { skip: !has('swiftc') && 'swiftc is not in
   assert.equal(out.length, all.length);
   all.forEach((leaf, i) => same(out[i], expected(leaf[1]), leaf[0]));
 });
+
+test('the room (R-70) is the record\'s, in prismata.json and in the typed exports', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const R = JSON.parse(fs.readFileSync(path.join(root, 'baseline/record/native.json'), 'utf8')).room;
+  const { room } = JSON.parse(fs.readFileSync(path.join(root, 'packages/npm/tokens/prismata.json'), 'utf8'));
+  assert.equal(room.factor, R.factor);
+  assert.deepEqual([room.grid.width, room.grid.height], R.grid);
+  assert.deepEqual(room.safe, R.safe);
+  for (const k of ['minTarget', 'rise', 'riseInPanel', 'riseInBar', 'shelfGap']) assert.equal(room[k], R[k], k);
+  for (const t of R.type) assert.deepEqual(room.type[t.name], { desk: t.desk, room: t.room }, t.name);
+  const swift = fs.readFileSync(path.join(root, 'packages/swift/Sources/PrismataCore/Prismata.swift'), 'utf8');
+  const block = swift.slice(swift.indexOf('public enum room {'));
+  assert.ok(block.length > 0 && block.includes(`public static let factor: Double = ${R.factor.toFixed(1)}`), 'Swift has the room');
+  assert.ok(block.includes(`public static let room: PrismataLength = PrismataLength(pt: ${R.type[0].room.toFixed(1)})`), 'Swift has the room\'s type');
+  assert.match(fs.readFileSync(path.join(root, 'packages/npm/exports/prismata-tokens.rs'), 'utf8'), /pub mod room \{[\s\S]*pub mod r#type \{/, 'Rust has the room, its type escaped');
+});

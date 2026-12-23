@@ -933,6 +933,86 @@
       "calendar-day": "A calendar's day may be narrower than the 44pt target, down to a seventh of the column, so a month fits the smallest screen inside its text edge (Meridian, 22 December 2026)."
     }
   },
+  "room": {
+    "$description": "Prismata at television distance. Each size is in pt at the desk and in the room: the room draws a 960 by 540 grid shown at 1920 by 1080, at 2 times the desk, so that text subtends about the same angle from 3m as from a desk. safe is the inset from each edge of the grid; rise is how far a focused item comes up (in a panel and in a bar, less). Written from baseline/record/native.json.",
+    "factor": 2,
+    "grid": {
+      "width": 960,
+      "height": 540
+    },
+    "shown": {
+      "width": 1920,
+      "height": 1080
+    },
+    "safe": {
+      "x": 48,
+      "y": 30
+    },
+    "minTarget": 44,
+    "rise": 8,
+    "riseInPanel": 4,
+    "riseInBar": 0,
+    "shelfGap": 24,
+    "distances": [
+      {
+        "id": "hand",
+        "name": "Hand",
+        "at": 0.35,
+        "mmPerPt": 0.156,
+        "factor": 1,
+        "what": "a phone at 35cm",
+        "bodyDegrees": 0.41
+      },
+      {
+        "id": "desk",
+        "name": "Desk",
+        "at": 0.6,
+        "mmPerPt": 0.233,
+        "factor": 1,
+        "what": "a 109-pixel-an-inch monitor at 60cm",
+        "bodyDegrees": 0.36
+      },
+      {
+        "id": "room",
+        "name": "Room",
+        "at": 3,
+        "mmPerPt": 0.634,
+        "factor": 2,
+        "what": "a 55-inch television at 3m",
+        "bodyDegrees": 0.39
+      }
+    ],
+    "type": {
+      "display": {
+        "desk": 32,
+        "room": 64
+      },
+      "title": {
+        "desk": 24,
+        "room": 48
+      },
+      "heading": {
+        "desk": 20,
+        "room": 40
+      },
+      "subheading": {
+        "desk": 17,
+        "room": 34
+      },
+      "body": {
+        "desk": 16,
+        "room": 32
+      },
+      "caption": {
+        "desk": 13,
+        "room": 26
+      },
+      "label": {
+        "desk": 16,
+        "room": 32
+      }
+    }
+  },
   "overlay": {
     "glimmer": {
       "base": "resin",

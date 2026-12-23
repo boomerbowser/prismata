@@ -147,6 +147,18 @@ function sizingTree() {
   const side = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k === 'bubble' ? { t: 'number', v } : typeof v === 'number' ? length(v) : { comfortable: length(v.comfortable), compact: length(v.compact) }]));
   return { smallestScreen: length(sizing.smallestScreen), min: side(sizing.min), max: side(sizing.max) };
 }
+/* The room: Prismata at television distance (tokens/prismata.json room). Lengths in pt on the room's grid;
+   type is each role's size at the desk and in the room. */
+function roomTree() {
+  const { room } = JSON.parse(fs.readFileSync(path.join(NPM, 'tokens/prismata.json'), 'utf8'));
+  return {
+    factor: { t: 'number', v: room.factor },
+    grid: { width: length(room.grid.width), height: length(room.grid.height) },
+    safe: { x: length(room.safe.x), y: length(room.safe.y) },
+    minTarget: length(room.minTarget), rise: length(room.rise), riseInPanel: length(room.riseInPanel), riseInBar: length(room.riseInBar), shelfGap: length(room.shelfGap),
+    type: Object.fromEntries(Object.entries(room.type).map(([k, v]) => [k, { desk: length(v.desk), room: length(v.room) }])),
+  };
+}
 function floorsTree() {
   const { floors } = JSON.parse(fs.readFileSync(path.join(NPM, 'tokens/prismata.json'), 'utf8'));
   const lengths = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'number' ? length(v) : lengths(v)]));
@@ -198,7 +210,7 @@ function lightTree() {
 }
 
 function tree() {
-  return { tokens: dtcgTree(), floors: floorsTree(), states: statesTree(), buttonLight: lightTree(), sizing: sizingTree() };
+  return { tokens: dtcgTree(), floors: floorsTree(), states: statesTree(), buttonLight: lightTree(), sizing: sizingTree(), room: roomTree() };
 }
 
 /* Every leaf, by path, for the tests. */

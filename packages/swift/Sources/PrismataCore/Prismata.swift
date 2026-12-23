@@ -1750,4 +1750,50 @@ public enum Prismata {
             public static let bubble: Double = 0.8
         }
     }
+    public enum room {
+        public static let factor: Double = 2.0
+        public enum grid {
+            public static let width: PrismataLength = PrismataLength(pt: 960.0)
+            public static let height: PrismataLength = PrismataLength(pt: 540.0)
+        }
+        public enum safe {
+            public static let x: PrismataLength = PrismataLength(pt: 48.0)
+            public static let y: PrismataLength = PrismataLength(pt: 30.0)
+        }
+        public static let minTarget: PrismataLength = PrismataLength(pt: 44.0)
+        public static let rise: PrismataLength = PrismataLength(pt: 8.0)
+        public static let riseInPanel: PrismataLength = PrismataLength(pt: 4.0)
+        public static let riseInBar: PrismataLength = PrismataLength(pt: 0.0)
+        public static let shelfGap: PrismataLength = PrismataLength(pt: 24.0)
+        public enum type {
+            public enum display {
+                public static let desk: PrismataLength = PrismataLength(pt: 32.0)
+                public static let room: PrismataLength = PrismataLength(pt: 64.0)
+            }
+            public enum title {
+                public static let desk: PrismataLength = PrismataLength(pt: 24.0)
+                public static let room: PrismataLength = PrismataLength(pt: 48.0)
+            }
+            public enum heading {
+                public static let desk: PrismataLength = PrismataLength(pt: 20.0)
+                public static let room: PrismataLength = PrismataLength(pt: 40.0)
+            }
+            public enum subheading {
+                public static let desk: PrismataLength = PrismataLength(pt: 17.0)
+                public static let room: PrismataLength = PrismataLength(pt: 34.0)
+            }
+            public enum body {
+                public static let desk: PrismataLength = PrismataLength(pt: 16.0)
+                public static let room: PrismataLength = PrismataLength(pt: 32.0)
+            }
+            public enum caption {
+                public static let desk: PrismataLength = PrismataLength(pt: 13.0)
+                public static let room: PrismataLength = PrismataLength(pt: 26.0)
+            }
+            public enum label {
+                public static let desk: PrismataLength = PrismataLength(pt: 16.0)
+                public static let room: PrismataLength = PrismataLength(pt: 32.0)
+            }
+        }
+    }
 }

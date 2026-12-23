@@ -2295,3 +2295,71 @@ pub mod sizing {
         pub const BUBBLE: f64 = 0.8;
     }
 }
+pub mod room {
+    #[allow(unused_imports)]
+    use super::*;
+    pub const FACTOR: f64 = 2.0;
+    pub mod grid {
+        #[allow(unused_imports)]
+        use super::*;
+        pub const WIDTH: Length = Length { pt: 960.0 };
+        pub const HEIGHT: Length = Length { pt: 540.0 };
+    }
+    pub mod safe {
+        #[allow(unused_imports)]
+        use super::*;
+        pub const X: Length = Length { pt: 48.0 };
+        pub const Y: Length = Length { pt: 30.0 };
+    }
+    pub const MIN_TARGET: Length = Length { pt: 44.0 };
+    pub const RISE: Length = Length { pt: 8.0 };
+    pub const RISE_IN_PANEL: Length = Length { pt: 4.0 };
+    pub const RISE_IN_BAR: Length = Length { pt: 0.0 };
+    pub const SHELF_GAP: Length = Length { pt: 24.0 };
+    pub mod r#type {
+        #[allow(unused_imports)]
+        use super::*;
+        pub mod display {
+            #[allow(unused_imports)]
+            use super::*;
+            pub const DESK: Length = Length { pt: 32.0 };
+            pub const ROOM: Length = Length { pt: 64.0 };
+        }
+        pub mod title {
+            #[allow(unused_imports)]
+            use super::*;
+            pub const DESK: Length = Length { pt: 24.0 };
+            pub const ROOM: Length = Length { pt: 48.0 };
+        }
+        pub mod heading {
+            #[allow(unused_imports)]
+            use super::*;
+            pub const DESK: Length = Length { pt: 20.0 };
+            pub const ROOM: Length = Length { pt: 40.0 };
+        }
+        pub mod subheading {
+            #[allow(unused_imports)]
+            use super::*;
+            pub const DESK: Length = Length { pt: 17.0 };
+            pub const ROOM: Length = Length { pt: 34.0 };
+        }
+        pub mod body {
+            #[allow(unused_imports)]
+            use super::*;
+            pub const DESK: Length = Length { pt: 16.0 };
+            pub const ROOM: Length = Length { pt: 32.0 };
+        }
+        pub mod caption {
+            #[allow(unused_imports)]
+            use super::*;
+            pub const DESK: Length = Length { pt: 13.0 };
+            pub const ROOM: Length = Length { pt: 26.0 };
+        }
+        pub mod label {
+            #[allow(unused_imports)]
+            use super::*;
+            pub const DESK: Length = Length { pt: 16.0 };
+            pub const ROOM: Length = Length { pt: 32.0 };
+        }
+    }
+}
