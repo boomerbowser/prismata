@@ -6,6 +6,12 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.5.0] - 2026-12-22
+
+Prismata 5.5 gives every web library core's reading of the model (the markup map, a layout stylesheet,
+the motion player), fixes the select cue, and fixes what the libraries found while matching the
+boards. It changes no token.
+
 ### Added
 
 - **The web's reading of the model, for every web library** (Meridian, 22 December 2026).
@@ -19,12 +25,23 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
   and border-beam are not applicable on the web, and it records which native entries and blocks the
   web carries.
 - The components chapter documents growing and shrinking.
+- `geometry.json` holds the paths a growth and a pattern's variant name (the growth gap, the danger
+  rim), and `@prismata/core/core/spring` has types.
+- **`PrismataHaptics`**, a Swift product of its own: every cue's haptic pattern in Swift's types, with its
+  default, its landed pattern and the system pattern to fall back on.
 
 ### Fixed
 
 - The main library's `select` is two keys: the last one comes up, then 90ms later this one goes down
   and seats, each the library's own release and tap (Meridian, 22 December 2026). Its haptic follows
-  the same shape. This was 5.4.0's known issue.
+  the same shape. This was 5.4.0's known issue, fixed here rather than in a 5.4.1 because this release
+  also adds exports.
+- A movement rests on the element's own shading: an arrival's material frames end, and an exit's begin,
+  on the surface's own shadow rather than the level's token (`presets.materialFrames(recipe, shadows,
+  own)`), so a toast no longer gains its top highlight in one step at the end.
+- The dock's selection lays its tint over the dip, as the board draws it.
+- A field shell takes its editor layout for an editor inside a scroll area, and its glyph-sized well
+  for an inline icon (`<svg data-icon>`) as well as a sprite symbol.
 
 ## [5.4.0] - 2026-12-22
 
