@@ -53,7 +53,8 @@
     if(document.documentElement.dataset.prismataFidelity==='lite')return;
     const css=getComputedStyle(document.documentElement),v=name=>css.getPropertyValue(name).trim();
     const shadows={rest:v('--pr-button-default-shadow')||v('--pr-shadow-float'),convex:v('--pr-button-hover-shadow'),dipped:v('--pr-button-pressed-shadow'),content:v('--pr-shadow-content'),panel:v('--pr-shadow-panel'),float:v('--pr-shadow-float')};
-    const frames=P.materialFrames(recipe,shadows);
+    /* the element's own shading, read before anything moves, is where the movement rests */
+    const frames=P.materialFrames(recipe,shadows,getComputedStyle(element).boxShadow);
     if(!frames)return;
     try{
       if(recipe.tracks.bend||recipe.tracks.depth)animations.push(PrismataEngines.frames(element,frames.map(f=>({offset:f.offset,boxShadow:f.boxShadow})),opts));

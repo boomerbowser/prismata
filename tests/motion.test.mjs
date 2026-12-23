@@ -221,3 +221,22 @@ test('motion.js plays the material tracks beside the keyframes, and not under re
   const dts = readFileSync(resolve(ROOT, 'packages/npm/assets/core/presets.d.ts'), 'utf8');
   for (const name of ['materialFrames', 'alignShadows', 'mixShadows', 'partWayFrame']) assert.ok(dts.includes(name), `presets.d.ts declares ${name}`);
 });
+
+/* Prismata React, 22 December 2026: an arrival's material ended on the level's token and then jumped
+   to the surface's own shading (a toast's top highlight). With the element's own shadow, the resting
+   end is the element's own and the frames between keep the record's levels. */
+test('an arrival rests on the element\'s own shading, not on the level\'s token', async () => {
+  const { createRequire } = await import('node:module');
+  const req = createRequire(import.meta.url);
+  const P = req('../packages/npm/assets/core/presets.js');
+  const recipes = req('../packages/npm/tokens/motion-recipes.json').recipes;
+  const shadows = { rest: '0 2px 4px rgba(0,0,0,.2)', convex: '0 3px 6px rgba(0,0,0,.25)', dipped: 'inset 0 2px 4px rgba(0,0,0,.2)', content: '0 2px 4px rgba(0,0,0,.1)', panel: '0 6px 12px rgba(0,0,0,.15)', float: '0 10px 20px rgba(0,0,0,.2)' };
+  const own = '0 1px 0 rgba(255,255,255,.6) inset, 0 6px 12px rgba(0,0,0,.15)';
+  const arrival = recipes.find((r) => r.tracks && Array.isArray(r.tracks.depth) && r.tracks.depth[0] === 'flat' && r.tracks.depth[r.tracks.depth.length - 1] !== 'flat');
+  assert.ok(arrival, 'a recipe that arrives from flat');
+  const without = P.materialFrames(arrival, shadows), withOwn = P.materialFrames(arrival, shadows, own);
+  const last = withOwn[withOwn.length - 1].boxShadow;
+  assert.match(last, /255, 255, 255, 0\.6/, `${arrival.id} does not end on the element's own top highlight: ${last}`);
+  assert.doesNotMatch(without[without.length - 1].boxShadow, /255, 255, 255, 0\.6/);
+  assert.equal(P.materialFrames(arrival, shadows, undefined).length, without.length);
+});

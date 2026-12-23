@@ -221,15 +221,29 @@
      panel and float (the elevation levels). Depth sets the level; bend adds its state's
      change from rest by its amount, the way Sketch mixes a state's shading with rest by
      opacity (NM-2). A loader's groove is drawn by the loader itself, so it has none. */
-  function materialFrames(recipe, shadows) {
+  function materialFrames(recipe, shadows, own) {
     const T = recipe && recipe.tracks;
     if (!T || (!T.bend && !T.depth && !T.tint)) return null;
     const names = ['rest', 'convex', 'dipped', ...LEVELS];
-    const aligned = alignShadows(names.map((n) => (n === 'flat' ? 'none' : shadows[n])));
+    const lists = names.map((n) => (n === 'flat' ? 'none' : shadows[n]));
+    const aligned = alignShadows(own == null ? lists : [...lists, own || 'none']);
     const list = Object.fromEntries(names.map((n, i) => [n, aligned[i]]));
+    const mine = own == null ? null : aligned[names.length];
+    /* Where the movement rests, the element is its own surface: an arrival ends, an exit starts and
+       a movement that leaves and returns does both on the element's own shading, not on the level's
+       token, which does not match every surface (a toast's top highlight; Prismata React, 22 December
+       2026). The frames between keep the record's levels. */
+    const resting = new Set();
+    if (mine) {
+      const n = recipe.keyframes.length;
+      const first = T.depth ? T.depth[0] : 'rest', last = T.depth ? T.depth[n - 1] : 'rest';
+      if (first === 'flat' && last !== 'flat') resting.add(n - 1);
+      else if (first !== 'flat' && last === 'flat') resting.add(0);
+      else { resting.add(0); resting.add(n - 1); }
+    }
     return recipe.keyframes.map((frame, i) => {
       const level = T.depth && T.depth[i];
-      let layers = level && list[level] ? list[level] : list.rest;
+      let layers = resting.has(i) ? mine : level && list[level] ? list[level] : mine || list.rest;
       const bend = T.bend && T.bend[i];
       if (bend && bend.state !== 'rest' && list[bend.state]) {
         layers = layers.map((l, k) => ({ ...l, rgba: l.rgba.map((v, c) => v + (list[bend.state][k].rgba[c] - list.rest[k].rgba[c]) * bend.amount) }));
