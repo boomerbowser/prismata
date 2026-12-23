@@ -1872,6 +1872,26 @@ check('the web map places native controls, buttons, overlays and repeats as the 
   assert.equal(m.components.tabs.parts.Tab.attrs.role, 'tab');
 });
 
+/* Prismata Svelte, F-07: a library never works out for itself which element a state's attribute goes on. */
+check('the web map gives every state attribute an element that may carry it', () => {
+  const m = require('../packages/npm/web/map.json'), native = new Set(['button', 'a', 'input', 'select', 'textarea', 'summary', 'details']);
+  for (const [id, c] of Object.entries(m.components)) for (const [s, v] of Object.entries(c.states)) {
+    const attrs = Object.keys(v).filter((a) => !['data-pr-state', 'live', 'trigger', 'on'].includes(a));
+    assert.deepEqual(Object.keys(v.on || {}).sort(), attrs.sort(), `${id} ${s}: an attribute with no target, or a target with no attribute`);
+    for (const [a, t] of Object.entries(v.on || {})) for (const k of [].concat(t)) {
+      if (k === 'trigger') { assert.equal(a, 'aria-expanded', `${id} ${s}: ${a} on a trigger`); continue; }
+      const el = k === 'root' ? c.element : c.parts[k] && c.parts[k].element;
+      assert.ok(el, `${id} ${s}: ${a} goes on ${k}, which has no element`);
+      if (['disabled', 'required', 'readonly', 'checked'].includes(a)) assert.ok(native.has(el), `${id} ${s}: ${a} on a <${el}>`);
+    }
+  }
+  const at = (id, s) => m.components[id].states[s].on;
+  assert.deepEqual(at('checkbox', 'checked'), { 'data-prismata-state': 'Box/Shell', checked: 'Box/Shell' });
+  assert.deepEqual(at('text-input', 'invalid'), { 'data-prismata-state': 'Shell', 'aria-invalid': 'Shell/Well' });
+  assert.deepEqual(at('menu', 'highlighted'), { 'data-prismata-state': 'Panel/Item', 'aria-selected': 'Panel/Item' });
+  assert.deepEqual(at('table', 'selected-row'), { 'data-prismata-state': 'Frame/Fill/Row', 'aria-selected': 'Frame/Fill/Row' });
+});
+
 check('a tap draws no browser highlight over a control', () => {
   const css = fs.readFileSync(path.join(__dirname, '../packages/npm/assets/prismata.css'), 'utf8');
   const rule = /:where\(([^)]*)\)\{-webkit-tap-highlight-color:transparent\}/.exec(css);
