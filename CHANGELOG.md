@@ -14,6 +14,8 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 - **The room** (R-70): Prismata at television distance as numbers in `prismata.json` `room` and in the
   typed exports. That is the grid and factor, the safe inset, the target, the focus rise, the shelf gap,
   and each type role's desk and room size.
+- **`PrismataPart.layout`** in the Swift model: a part's own drawn numbers (icon size, width, height, ring size
+  and stroke), with `iconSize` as a property. An icon button's 22 and a close button's 20 no longer need typing.
 
 ### Changed
 
