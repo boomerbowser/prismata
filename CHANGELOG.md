@@ -6,11 +6,31 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.7.0] - 2026-12-23
+
+Prismata 5.7 lets iPhone, iPad and Apple TV apps ship Prismata's sounds, draws tables as the baseline does,
+and says how composite components answer the keyboard. It changes no token.
+
 ### Added
 
 - **Keyboard behaviour for 14 composite components**, ruled by Meridian for every web library: `keyboard` on
   the component in `tokens/components`, and CONTRACT section 16. The index also says what a disabled item
   does, and what a floating part does when its trigger scrolls away.
+
+### Changed
+
+- **Tables are drawn as the baseline draws them.** The Haze fill sits one nest floor (16) inside the Resin
+  frame, the header is one rounded band inside the fill, rows are 44 high with inset hairlines, and a raised
+  or selected row is a pill. A table wearing `.pr-table-scroll` and `.pr-table` takes this with no change to
+  its markup. A row's state is drawn by its last cell, so that cell can't be positioned itself.
+
+### Fixed
+
+- `PrismataSounds` builds into iPhone, iPad and Apple TV apps. Its folder of recordings was named
+  `Resources`, which codesign refuses in those apps; it is now `Sounds`. A Mac build never showed it.
+- A `<figure>` root and a range input no longer keep the browser's side margins, which pushed nine media
+  components and three sliders past the edge of the screen.
+- The web map no longer lists the avatar board's two example sizes as markup (`specimen: true`).
 
 ## [5.6.0] - 2026-12-23
 

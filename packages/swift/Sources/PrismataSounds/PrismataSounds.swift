@@ -56,8 +56,8 @@ public enum PrismataSounds {
     /// A cue's recording, or nil where the library keeps that moment silent. `landed` is true when the cue's own
     /// animation runs beside it, so that the contact comes when the animation arrives; false where motion is reduced.
     public static func url(for cue: PrismataSoundCue, in library: PrismataSoundLibrary = .main, take: Int = 1, landed: Bool = false) -> URL? {
-        Bundle.module.url(forResource: "\(cue.rawValue)-\(take)\(landed && cue.lands && library == .main ? "-landed" : "")", withExtension: "wav", subdirectory: "Resources/\(library.rawValue)")
+        Bundle.module.url(forResource: "\(cue.rawValue)-\(take)\(landed && cue.lands && library == .main ? "-landed" : "")", withExtension: "wav", subdirectory: "Sounds/\(library.rawValue)")
     }
     /// The recipes (`sounds.json`), for a renderer that offers every volume.
-    public static var recipes: URL? { Bundle.module.url(forResource: "sounds", withExtension: "json", subdirectory: "Resources") }
+    public static var recipes: URL? { Bundle.module.url(forResource: "sounds", withExtension: "json", subdirectory: "Sounds") }
 }

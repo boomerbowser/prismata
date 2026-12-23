@@ -30,6 +30,9 @@ const MEASURE = {
   status: { inline: 'textEdge', small: true },
   dialog: { all: 'nest' },
   dock: { all: 'nest' },
+  /* the fill sits 16 inside the frame's outer edge (06 Data display, tableCell), its 1px rim included, as R-50
+     measures a field's */
+  table: { all: 'nest', edge: 1 },
   'drag-handle': { all: 'edge', small: true },
   field: { rim: true },
   bare: { exempt: 'no surface: a bare control has no coat for its text to sit on' },
@@ -82,7 +85,7 @@ function checkSpacing(recipes, floors) {
       const which = per ? Object.keys(per).filter((k) => per[k]) : m.inline ? ['left', 'right'] : ['top', 'right', 'bottom', 'left'];
       for (const side of which) {
         const floor = per ? per[side] : m.inline || m.all, want = table[floor];
-        if (p[side] < want - 0.01) found.push(`${s.id} (${density}): ${side} padding ${p[side]}px, under the ${m.small ? 'small ' : ''}${floor} floor ${want}px`);
+        if (p[side] + (m.edge || 0) < want - 0.01) found.push(`${s.id} (${density}): ${side} padding ${p[side]}px, under the ${m.small ? 'small ' : ''}${floor} floor ${want}px`);
       }
     }
   }

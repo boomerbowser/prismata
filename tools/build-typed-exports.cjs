@@ -339,7 +339,7 @@ let package = Package(
     targets: [
         .target(name: "PrismataCore", path: "Sources/PrismataCore"),
         .target(name: "PrismataIcons", path: "Sources/PrismataIcons"),
-        .target(name: "PrismataSounds", path: "Sources/PrismataSounds", resources: [.copy("Resources")]),
+        .target(name: "PrismataSounds", path: "Sources/PrismataSounds", resources: [.copy("Sounds")]),
         .target(name: "PrismataHaptics", path: "Sources/PrismataHaptics"),
     ]
 )

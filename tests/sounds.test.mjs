@@ -18,9 +18,9 @@ test('the published recipes and patterns are the record\'s', () => assert.deepEq
 
 test('every recording is its recipe rendered, on npm and in the Swift package, and nothing else is there', () => {
   const want = new Set();
-  for (const { file, samples } of recordings(sounds)) { want.add(file); const a = fs.readFileSync(path.join(npm, 'assets/sounds', file)), b = wav(samples); assert.equal(a.length, b.length, file); for (let i = 44; i < a.length; i += 2) assert.ok(Math.abs(a.readInt16LE(i) - b.readInt16LE(i)) <= 1, `${file} at ${i}`); assert.ok(a.equals(fs.readFileSync(path.join(swift, 'Resources', file))), `Swift ${file}`); }
+  for (const { file, samples } of recordings(sounds)) { want.add(file); const a = fs.readFileSync(path.join(npm, 'assets/sounds', file)), b = wav(samples); assert.equal(a.length, b.length, file); for (let i = 44; i < a.length; i += 2) assert.ok(Math.abs(a.readInt16LE(i) - b.readInt16LE(i)) <= 1, `${file} at ${i}`); assert.ok(a.equals(fs.readFileSync(path.join(swift, 'Sounds', file))), `Swift ${file}`); }
   for (const k of Object.keys(TAKES)) for (const f of fs.readdirSync(path.join(npm, 'assets/sounds', k))) assert.ok(want.has(`${k}/${f}`), `${k}/${f} has no recipe`);
-  assert.equal(fs.readFileSync(path.join(swift, 'Resources/sounds.json'), 'utf8'), fs.readFileSync(path.join(npm, 'tokens/sounds.json'), 'utf8'));
+  assert.equal(fs.readFileSync(path.join(swift, 'Sounds/sounds.json'), 'utf8'), fs.readFileSync(path.join(npm, 'tokens/sounds.json'), 'utf8'));
 });
 
 test('each element has a volume of its own: at zero together they are silence, and one changes nothing in the others', () => {
@@ -69,7 +69,7 @@ test('nothing else in core loads the sounds', () => {
 
 test('the Swift product finds every recording and gives the same gains', { skip: !has('swift') || process.platform !== 'darwin' }, () => {
   const dir = fs.mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'sounds-swift-')); fs.mkdirSync(path.join(dir, 'Sources/Run'), { recursive: true });
-  fs.writeFileSync(path.join(dir, 'Package.swift'), `// swift-tools-version:5.9\nimport PackageDescription\nlet package = Package(name: "Run", platforms: [.macOS(.v13)], targets: [.target(name: "PrismataSounds", path: "Sounds", resources: [.copy("Resources")]), .executableTarget(name: "Run", dependencies: ["PrismataSounds"])])\n`);
+  fs.writeFileSync(path.join(dir, 'Package.swift'), `// swift-tools-version:5.9\nimport PackageDescription\nlet package = Package(name: "Run", platforms: [.macOS(.v13)], targets: [.target(name: "PrismataSounds", path: "Sounds", resources: [.copy("Sounds")]), .executableTarget(name: "Run", dependencies: ["PrismataSounds"])])\n`);
   fs.cpSync(swift, path.join(dir, 'Sounds'), { recursive: true });
   fs.writeFileSync(path.join(dir, 'Sources/Run/main.swift'), `import Foundation\nimport PrismataSounds\nfor l in PrismataSoundLibrary.allCases { for c in PrismataSoundCue.allCases { for t in 1...PrismataSounds.takes(in: l) { print(l.rawValue, c.rawValue, c.voice.rawValue, t, PrismataSounds.url(for: c, in: l, take: t) != nil, PrismataSounds.url(for: c, in: l, take: t, landed: true) != nil, c.lands) } } }\nprint("gain", PrismataSoundVolume(overall: 0.5, voices: [.resin: 0.5], cues: [.tap: 1.5]).gain(for: .tap), PrismataSounds.recipes != nil)\n`);
   const out = execFileSync('swift', ['run', '--package-path', dir, 'Run'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim().split('\n');
@@ -93,4 +93,18 @@ test('PrismataHaptics is the haptic record, typed for Swift: every cue, its defa
     assert.ok(row.includes(`on: ${!!c.on},`), `${c.id} plays by default only where the record says`);
     assert.equal((row.split('landed:')[0].match(/\.(transient|continuous)\(/g) || []).length, c.pattern.length, `${c.id} carries every event`);
   }
+});
+
+/* A folder named Resources at the top of an iOS or tvOS bundle is refused by codesign, and a Mac build does
+   not show it (Prismata SwiftUI, 23 December 2026). */
+test('no Swift product copies a folder named Resources, and the sounds build for iOS where Xcode is installed', { timeout: 600000 }, (t) => {
+  const pkg = path.join(root, 'packages/swift');
+  assert.doesNotMatch(fs.readFileSync(path.join(pkg, 'Package.swift'), 'utf8'), /copy\("Resources"\)/);
+  if (process.platform !== 'darwin') return t.diagnostic('not a Mac: the iOS build is skipped');
+  try { execFileSync('xcrun', ['--sdk', 'iphonesimulator', '--show-sdk-path'], { stdio: 'ignore' }); } catch { return t.diagnostic('no iOS SDK: the iOS build is skipped'); }
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'pr-ios-'));
+  execFileSync('xcodebuild', ['-scheme', 'PrismataSounds', '-destination', 'generic/platform=iOS Simulator', '-derivedDataPath', out, 'build'], { cwd: pkg, stdio: 'pipe' });
+  const bundle = path.join(out, 'Build/Products/Debug-iphonesimulator/PrismataCore_PrismataSounds.bundle');
+  execFileSync('codesign', ['--force', '--sign', '-', bundle], { stdio: 'pipe' });
+  fs.rmSync(out, { recursive: true, force: true });
 });

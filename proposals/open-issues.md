@@ -58,6 +58,15 @@ Stage 7 changed. The check is not part of `npm test`, so CI does not run it.
 
 **Closing it.** Bring each expectation in line with the Stage 7 drawing, and run the check in CI.
 
+### D-46. A table's glass scrolls away at the edge
+
+**What is wrong.** When a wide table scrolls sideways, `.pr-table-scroll::before` (the Resin backdrop) scrolls
+with the content, so the far end of the frame shows no glass. It was there before 5.7.0, which makes it
+easier to see because the frame is wider (23 December 2026).
+
+**Closing it.** Give the backdrop a layer that stays with the frame. The scroller can't carry it, because a
+backdrop filter on the scroller would cut off what the glass inside it samples.
+
 ## Closed most recently
 
 | Closed | Entries | How |

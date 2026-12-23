@@ -36,7 +36,7 @@ if (import.meta.filename === path.resolve(process.argv[1] || '')) {
   const { sounds, haptics } = tokens(), text = JSON.stringify(sounds, null, 2) + '\n';
   fs.writeFileSync(path.join(NPM, 'tokens/sounds.json'), text);
   fs.writeFileSync(path.join(NPM, 'tokens/haptics.json'), JSON.stringify(haptics, null, 2) + '\n');
-  const swift = path.join(ROOT, 'packages/swift/Sources/PrismataSounds/Resources'); let n = 0, size = 0;
+  const swift = path.join(ROOT, 'packages/swift/Sources/PrismataSounds/Sounds'); let n = 0, size = 0;
   for (const dir of [path.join(NPM, 'assets/sounds'), swift]) { fs.rmSync(dir, { recursive: true, force: true }); for (const k of Object.keys(TAKES)) fs.mkdirSync(path.join(dir, k), { recursive: true }); }
   for (const { file, samples } of recordings(sounds)) { const b = wav(samples); fs.writeFileSync(path.join(NPM, 'assets/sounds', file), b); fs.writeFileSync(path.join(swift, file), b); n += 1; size += b.length; }
   fs.writeFileSync(path.join(swift, 'sounds.json'), text);
