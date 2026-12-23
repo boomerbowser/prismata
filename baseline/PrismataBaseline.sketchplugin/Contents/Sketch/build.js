@@ -3160,8 +3160,8 @@ function avatarGroupCell(g, id, st, fam, p, m, x, y) {
 // Badge: a Resin pill with a Haze fill 2 in, on a host.
 // Meridian, 23 December 2026: a static compact element is framed in Frost (the key cap, and the Badge, Delta,
 // Status and Discount badges).
-function badgePill(g, p, m, bx, by, s, sig) {
-  const w = Math.max(32, Math.round(s.length * 7.6 + 16)), h = 32;
+function badgePill(g, p, m, bx, by, s, sig, edge) {
+  const w = edge ? textW(g, s, m, 'caption', 800) + 2 * edge : Math.max(32, Math.round(s.length * 7.6 + 16)), h = 32;
   frostPanel(g, p, m, bx, by, w, h, 'Badge / Frost', h / 2);
   hazePlate(g, p, m, 'Haze', bx + 2, by + 2, w - 4, h - 4, 'Badge / Haze', (h - 4) / 2);
   cpt(g, s, m, bx, by + 7, w, { name: 'Badge count', align: 'center', color: (sig ? col(p, m, sig + '-ink') : TX(p, m)).sketch, weight: 800 });
@@ -3181,7 +3181,7 @@ function statusBadgeCell(g, id, st, fam, p, m, x, y) {
   frostPanel(g, p, m, x, y, w, h, 'Status / Frost', h / 2);
   const none = sig === 'none', ink = none ? MU(p, m) : col(p, m, sig + '-ink');
   new ShapePath({ name: 'Symbol well', shapeType: ShapePath.ShapeType.Oval, parent: g, frame: new Rectangle(x + 8, y + 8, k, k), style: { fills: Array.of(solid(colourRef(p, m, none ? 'surface-alt' : sig + '-surface'))), borders: [] } });
-  const gl = none ? GLYPH.minus : sigGlyph(sig), gs = gl === GLYPH.alert ? 8 : 12; gl(g, x + 8 + k / 2 - gs / 2, y + 8 + k / 2 - gs / 2, gs, ink);
+  const gl = none ? GLYPH.minus : sigGlyph(sig), gs = 12; gl(g, x + 8 + k / 2 - gs / 2, y + 8 + k / 2 - gs / 2, gs, ink);
   lbl(g, word, m, x + 16 + k, y + (h - 21) / 2, tw + 8, { name: 'Status word', color: TX(p, m).sketch, weight: 700 });
 }
 // Indicator: a 20pt Haze circle on its host (24 on a field), never a target. Hosts are Resin.
@@ -3203,7 +3203,7 @@ function indicatorCell(g, id, st, fam, p, m, x, y) {
   const c = (d - 12) / 2;
   if (st === 'selection') GLYPH.check(g, ix + c, iy + c, 12, col(p, m, 'primary'));
   if (st === 'busy') { const PR = SEED.control.states.loading.progress, k = 12 / PR.size; progressRing(g, p, m, PR, ix + c, iy + c, null, PR.frames[0], k, true); }
-  if (sig) GLYPH.alert(g, ix + (d - 8) / 2, iy + (d - 8) / 2, 8, col(p, m, sig + '-ink'));
+  if (sig) GLYPH.alert(g, ix + (d - 12) / 2, iy + (d - 12) / 2, 12, col(p, m, sig + '-ink'));
 }
 function imageCell(g, id, st, fam, p, m, x, y) {
   const N = SPF().nest, W = 320, ih = 180;
@@ -3222,7 +3222,7 @@ function timelineItems(g, p, m, id, st, fam, x, y, raised) {
     const s = i === 0 ? 'complete' : i === 2 ? 'upcoming' : st, f = i === 1 ? fam : s === 'complete' ? 'signal' : 'content', my = y + i * pitch, sig = f === 'signal' ? SEED.stateFamilies.signalInk[s] : null;
     if (f === 'dipped') { const P = inShell(g, p, m, 'dipped', x, my, d, d, d / 2); if (tint3(id, s, f)) selectedTint(g, p, m, x, my + P.dy, d, d, d / 2); new ShapePath({ name: 'Mark', shapeType: ShapePath.ShapeType.Oval, parent: g, frame: new Rectangle(x + d / 2 - 4, my + d / 2 - 4 + P.dy, 8, 8), style: { fills: Array.of(solid(colourRef(p, m, 'primary'))), borders: [] } }); }
     else { const R = materialPlate(g, 'Resin', p, m, x, my, d, d); R.name = 'Marker / Resin'; rounded(R.layers[0], d / 2); if (raised && s === 'complete') faceLayer(g, p, m, SEED.control.states.hover.face, x, my, d, d, d / 2); }
-    if (sig) { const gl = s === 'complete' ? GLYPH.check : GLYPH.alert, gs = s === 'complete' ? 12 : 8; gl(g, x + d / 2 - gs / 2, my + d / 2 - gs / 2, gs, col(p, m, sig + '-ink')); }
+    if (sig) { const gl = s === 'complete' ? GLYPH.check : GLYPH.alert, gs = 12; gl(g, x + d / 2 - gs / 2, my + d / 2 - gs / 2, gs, col(p, m, sig + '-ink')); }
     if (s === 'upcoming') new ShapePath({ name: 'Mark', shapeType: ShapePath.ShapeType.Oval, parent: g, frame: new Rectangle(x + d / 2 - 4, my + d / 2 - 4, 8, 8), style: { fills: [], borders: Array.of({ color: colourRef(p, m, 'outline'), thickness: 1.5, position: 'Inside', fillType: 'Color' }) } });
     lbl(g, it[0], m, x + d + F.gap, my + 1, 150, { name: 'Event', color: (s === 'upcoming' ? MU(p, m) : TX(p, m)).sketch, weight: f === 'dipped' ? 800 : 600 });
     cpt(g, s === 'error' ? 'Blocked: assets missing' : it[1], m, x + d + F.gap, my + 24, 160, { name: 'When', color: (sig === 'danger' ? col(p, m, 'danger-ink') : MU(p, m)).sketch });
@@ -4057,7 +4057,7 @@ function priceCell(g, id, st, fam, p, m, x, y) {
   Array.of('€38.40', '€124.00', '€9.90').forEach((t, i) => cpt(g, t, m, x, y + 44 + i * 22, 72, { name: 'Column price', align: 'right', color: TX(p, m).sketch, weight: 600 }));
   cpt(g, 'Tabular figures align a column', m, x + 88, y + 66, 220, { name: 'Note', color: MU(p, m).sketch });
 }
-function discountCell(g, id, st, fam, p, m, x, y) { badgePill(g, p, m, x, y, '−20%', 'success'); cpt(g, 'Haze pill, the success accent on its figure', m, x, y + 44, 300, { name: 'Note', color: MU(p, m).sketch }); }
+function discountCell(g, id, st, fam, p, m, x, y) { badgePill(g, p, m, x, y, '−20%', 'success', SPS().textEdge); cpt(g, 'Haze pill, the success accent on its figure', m, x, y + 44, 300, { name: 'Note', color: MU(p, m).sketch }); }
 function qtyStepper(g, p, m, fam, st, x, y) {
   const W = 168, H = 76, N = SPF().nest, wh = 44, P = inShell(g, p, m, fam === 'focus' ? 'focus' : 'rest', x, y, W, H, H / 2), dy = P.dy, ink = TX(p, m), K = SEED.control;
   inWell(g, p, m, x + N + wh + 4, y + N + dy, W - 2 * N - 2 * wh - 8, wh, wh / 2);
@@ -4195,7 +4195,7 @@ function addressCell(g, id, st, fam, p, m, x, y) {
   const by = y + 2 * (22 + H) + 16 + (sig ? 42 : 16);
   ctl(g, p, m, 'primary', st === 'submitting' ? 'loading' : 'default', x, by, st === 'submitting' ? 'Saving' : 'Save address', { h: 44, name: 'Submit' });
 }
-function sigDot(g, p, m, sig, x, y) { const W = IWELL(28), d = (W - 28) / 2; ovalS(g, 'Symbol well', x, y - d, W, W, fillS(p, m, sig + '-surface')); const gl = sigGlyph(sig), gs = gl === GLYPH.alert ? 10 : 12; gl(g, x + W / 2 - gs / 2, y + 14 - gs / 2, gs, col(p, m, sig + '-ink')); }
+function sigDot(g, p, m, sig, x, y) { const W = IWELL(28), d = (W - 28) / 2; ovalS(g, 'Symbol well', x, y - d, W, W, fillS(p, m, sig + '-surface')); const gl = sigGlyph(sig), gs = 12; gl(g, x + W / 2 - gs / 2, y + 14 - gs / 2, gs, col(p, m, sig + '-ink')); }
 function orderCell(g, id, st, fam, p, m, x, y) {
   const F = SPF(), N = F.nest, W = 336, DD = (IWELL(28) - 28) / 2, hh = 2 * F.textLine + 28 + 2 * DD + 8 + 2 * 32, sig = sigFor(fam, st);
   resinPanel(g, p, m, x, y, W, hh + 2 * N, 'Order frame / Resin', FR());
