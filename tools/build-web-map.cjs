@@ -47,8 +47,8 @@ const ATTRIBUTE = (role, s) => {
   if (s === 'required') return { required: '' };
   if (BUSY.includes(s)) return { 'aria-busy': 'true' };
   if (['invalid', 'error', 'failed', 'rejected', 'denied'].includes(s)) return { 'aria-invalid': 'true' };
-  if (['expanded', 'open', 'menu-open', 'settings-open'].includes(s)) return { 'aria-expanded': 'true' };
-  if (['collapsed', 'closed'].includes(s)) return { 'aria-expanded': 'false' };
+  if (['expanded', 'open', 'menu-open', 'settings-open'].includes(s)) return role === 'overlay' ? { trigger: { 'aria-expanded': 'true' }, open: '' } : { 'aria-expanded': 'true' };
+  if (['collapsed', 'closed'].includes(s)) return role === 'overlay' ? { trigger: { 'aria-expanded': 'false' } } : { 'aria-expanded': 'false' };
   if (s === 'current') return { 'aria-current': role === 'navigation' ? 'page' : 'true' };
   if (['checked', 'on', 'checked-item'].includes(s)) return role === 'toggle' || role === 'choice' ? { checked: '' } : { 'aria-checked': 'true' };
   if (['unchecked', 'off'].includes(s)) return role === 'toggle' || role === 'choice' ? {} : { 'aria-checked': 'false' };
@@ -67,6 +67,63 @@ const NATIVE_ROLES = ['range', 'toggle', 'choice', 'text-entry'];
 const NATIVE_KINDS = ['track', 'thumb', 'mark', 'well'];
 /* Hover, press and focus are the browser's own in use; data-prismata-state holds them for display. */
 const PSEUDO = { hover: ':hover', pressed: ':active', active: ':active', focus: ':focus-visible', 'focus-visible': ':focus-visible', focused: ':focus-visible' };
+/* The native element a component's control is, and the part it stands at. */
+const NATIVE_AT = { 'text-entry': ['Well'], choice: ['Shell', 'Box'], toggle: ['Track'], range: ['Track'] };
+const FIELD_TYPE = { textarea: ['textarea', {}], 'json-input': ['textarea', {}], 'native-select': ['select', {}], 'number-input': ['input', { type: 'text', inputmode: 'numeric' }], 'password-input': ['input', { type: 'password' }], 'search-input': ['input', { type: 'search' }], 'text-input': ['input', { type: 'email' }], 'rich-text-surface': ['div', { role: 'textbox', 'aria-multiline': 'true', contenteditable: '' }] };
+const LISTBOX = /select|combobox|autocomplete|cascader|sort-select|multi-select/;
+/* A link or button whose drawing has a control Shell wears .pr-button, which draws that shell, its
+   light, pad and tint itself. */
+function BUTTON_INSIDE(trail, partsOut) {
+  for (let n = trail.length; n > 0; n--) { const k = trail.slice(0, n).join('/'), o = partsOut[k]; if (o && o.class && /\bpr-button\b/.test(o.class) && /^(a|button)$/.test(o.element || '')) return k; }
+  return null;
+}
+function nativeOf(c) {
+  const ats = NATIVE_AT[c.role]; if (!ats) return null;
+  const has = (n) => { let f = false; const w = (ps) => ps.forEach((p) => { if (p.name === n) f = true; if (p.parts) w(p.parts); }); w(c.parts); return f; };
+  const at = ats.find(has); if (!at) return null;
+  if (c.role === 'text-entry') { const [element, attrs] = FIELD_TYPE[c.id] || ['input', { type: 'text' }]; return { at, element, attrs, cls: '', siblings: ['Flat well', 'Caret', 'Value', 'Selection'] }; }
+  if (c.role === 'choice' && LISTBOX.test(c.id)) return { at: 'Well', element: 'input', attrs: { type: 'text', role: 'combobox', 'aria-haspopup': 'listbox' }, cls: '', siblings: ['Caret', 'Value'] };
+  if (c.role === 'choice') return { at, element: 'input', attrs: { type: /radio|shipping|payment/.test(c.id) ? 'radio' : 'checkbox' }, cls: '', siblings: [] };
+  if (c.role === 'toggle') return { at, element: 'input', attrs: { type: 'checkbox', role: 'switch' }, cls: '', siblings: [] };
+  if (c.id === 'range-slider') return { at: 'Start', element: 'input', attrs: { type: 'range' }, cls: '', siblings: ['Fill'], also: 'End' };
+  return { at, element: 'input', attrs: { type: 'range' }, cls: '', siblings: ['Fill', 'Thumb'] };
+}
+/* An overlay's scene is behind it, outside its markup; its scrim is the dialog's ::backdrop. */
+function OVERLAY_SKIP(c, p) {
+  if (c.role !== 'overlay') return null;
+  if (p.kind === 'slot') return { outside: 'what the overlay opens over; not the overlay\'s markup' };
+  if (p.kind === 'scrim') return { pseudo: '::backdrop', class: 'pr-overlay' };
+  return null;
+}
+const TABS = /^tabs$/;
+function elementOf(c, p, trail) {
+  if (p.pattern === 'button') return { element: 'button', attrs: { type: 'button' } };
+  if (c.role === 'overlay' && p.kind === 'frame') return { element: 'dialog' };
+  if (TABS.test(c.id) && p.name === 'Plane') return { element: 'div', attrs: { role: 'tablist' }, cls: 'pr-group' };
+  if (TABS.test(c.id) && /^Tab \d+$/.test(p.name)) return { element: 'button', attrs: { type: 'button', role: 'tab' } };
+  if (TABS.test(c.id) && p.name === 'Tab panel') return { element: 'div', attrs: { role: 'tabpanel' } };
+  if (LISTBOX.test(c.id) && p.name === 'List') return { element: 'div', attrs: { role: 'listbox', popover: '' } };
+  if (LISTBOX.test(c.id) && /^Option( \d+)?$/.test(p.name)) return { element: 'div', attrs: { role: 'option' } };
+  if (c.role === 'text-entry' && p.name === 'Shell') return { element: 'span', cls: 'pr-field-shell' };
+  if (LISTBOX.test(c.id) && p.name === 'Shell') return { element: 'span', cls: 'pr-field-shell' };
+  if (p.kind === 'label' && p.name === 'Label' && !(trail || []).length) return { element: 'label' };
+  if (c.role === 'navigation' && p.kind === 'segment') return { element: 'a', attrs: { href: '' } };
+  if (p.kind === 'segment' && (c.role === 'choice' || c.role === 'toggle')) return { element: 'label' };
+  if (['label', 'symbol', 'mark', 'face', 'sheen', 'well'].includes(p.kind)) return { element: 'span' };
+  return { element: 'div' };
+}
+/* The root: a native control is never the root; a navigation of several entries is a <nav>, a tab
+   strip a <div>; an overlay's root is its <dialog>, the Frame. */
+function rootOf(c, R) {
+  if (c.role === 'overlay') return { element: c.parts.some((p) => p.kind === 'frame') ? 'div' : R.element, attrs: {}, note: 'The <dialog> is the Frame part, opened with showModal() or as a popover; aria-expanded and aria-controls go on the trigger that opens it.' };
+  if (NATIVE_AT[c.role]) return { element: (c.role === 'toggle' || (c.role === 'choice' && !LISTBOX.test(c.id) && !/group|picker|selector/.test(c.id))) ? 'div' : 'div', attrs: c.role === 'choice' && /group|picker|selector/.test(c.id) ? { role: 'group' } : {} };
+  if (c.role === 'navigation') {
+    if (TABS.test(c.id)) return { element: 'div', attrs: {} };
+    const entries = c.parts.filter((p) => p.kind === 'segment' || /\d+$/.test(p.name)).length;
+    return entries > 1 || /rail|tree|menu|steps|stepper|pagination|breadcrumbs|dock|navigation|contents/.test(c.id) ? { element: 'nav', attrs: {} } : { element: 'a', attrs: { href: '' } };
+  }
+  return { element: R.element, attrs: R.attrs };
+}
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 function build() {
@@ -81,30 +138,52 @@ function build() {
     for (const c of json(path.join(NPM, 'tokens/components', file)).components) {
       const R = ROLES[c.role];
       if (!R) throw new Error(`${c.id}: role ${c.role} has no web element`);
+      /* Where each part goes in the web's markup. A native control is one part of the component,
+         never its root: the root is a container, and the native element stands at the part it draws
+         (a field's Well, a box's Shell, a switch's Track, a slider's Track), with the parts inside it
+         drawn by it. A drawn specimen's numbered instances (Option 1, Option 2) are one repeating part. */
+      const NATIVE = nativeOf(c);
       const partsOut = {};
-      const walk = (parts, trail) => parts.forEach((p) => {
-        const key = [...trail, p.name].join('/');
-        const native = NATIVE_ROLES.includes(c.role) && NATIVE_KINDS.includes(p.kind);
-        const cls = ['pr-c-' + c.id + '__' + slug([...trail, p.name].join(' '))];
-        if (p.pattern && patterns[p.pattern]) cls.push(p.pattern === 'button' ? 'pr-button' : 'pr-' + p.pattern);
-        if (p.pattern === 'button' && p.variant && p.variant !== 'neutral') cls.push(p.variant);
-        if (p.surface && surfaceClass[p.surface]) cls.push(surfaceClass[p.surface]);
-        partsOut[key] = native ? { kind: p.kind, drawnBy: 'the element' } : { kind: p.kind || (p.pattern ? 'pattern' : undefined), class: [...new Set(cls)].join(' '), ...(p.when ? { when: p.when } : {}) };
-        if (p.parts) walk(p.parts, [...trail, p.name]);
+      let drawnBy = null;
+      const walk = (parts, trail, inside) => [...parts].sort((a, b) => (NATIVE && a.name === NATIVE.at ? -1 : NATIVE && b.name === NATIVE.at ? 1 : 0)).forEach((p) => {
+        const name = p.name.replace(/ \d+$/, ''), repeats = name !== p.name, path = [...trail, name], key = path.join('/');
+        if (partsOut[key]) { partsOut[key].repeats = true; if (p.parts) walk(p.parts, path, inside); return; }
+        const own = 'pr-c-' + c.id + '__' + slug(path.join(' '));
+        let out;
+        const shellOwner = BUTTON_INSIDE(trail, partsOut);
+        if (inside) out = { kind: p.kind, drawnBy: inside };
+        else if (NATIVE && NATIVE.siblings.includes(p.name) && partsOut[[...trail, NATIVE.at].join('/')]) out = { kind: p.kind, drawnBy: [...trail, NATIVE.at].join('/') };
+        else if (shellOwner && ['shell', 'sheen', 'pad', 'face'].includes(p.kind)) out = { kind: p.kind, drawnBy: shellOwner };
+        else if (NATIVE && (NATIVE.at === p.name || NATIVE.also === p.name)) out = { kind: p.kind, element: NATIVE.element, attrs: NATIVE.attrs, class: [own, NATIVE.cls].filter(Boolean).join(' ') };
+        else if (OVERLAY_SKIP(c, p)) out = { kind: p.kind, ...OVERLAY_SKIP(c, p) };
+        else {
+          const el = elementOf(c, p, trail);
+          const cls = [own];
+          if (p.pattern === 'button' || el.element === 'button' || el.element === 'a') { if (p.pattern === 'button' || p.surface === 'control' || (p.parts || []).some((q) => q.kind === 'shell' && q.surface === 'control')) cls.push('pr-button'); if (p.pattern === 'button' && p.variant && p.variant !== 'neutral') cls.push(p.variant); }
+          else if (p.surface && surfaceClass[p.surface] && p.surface !== 'control') cls.push(surfaceClass[p.surface]);
+          else if (p.surface === 'control' && el.cls) cls.push(el.cls);
+          out = { kind: p.kind || (p.pattern ? 'pattern' : undefined), element: el.element, ...(el.attrs ? { attrs: el.attrs } : {}), class: [...new Set(cls)].join(' ') };
+        }
+        if (repeats) out.repeats = true;
+        if (p.when) out.when = p.when;
+        partsOut[key] = out;
+        const drawsInside = NATIVE && NATIVE.at === p.name ? key : inside;
+        if (p.parts) walk(p.parts, path, drawsInside);
       });
-      walk(c.parts, []);
+      walk(c.parts, [], null);
       const states = Object.fromEntries(Object.entries(c.states).map(([s, v]) => [s, { ...(PSEUDO[s] ? { live: PSEUDO[s] } : {}), 'data-pr-state': s, ...(v.family && v.family !== 'rest' && v.family !== 'content' ? { 'data-prismata-state': v.family } : {}), ...ATTRIBUTE(c.role, s) }]));
-      components[c.id] = { role: c.role, element: R.element, attrs: R.attrs, class: 'pr-c-' + c.id, parts: partsOut, states };
+      const root = rootOf(c, R);
+      components[c.id] = { role: c.role, element: root.element, attrs: root.attrs, class: 'pr-c-' + c.id, ...(root.note ? { note: root.note } : {}), parts: partsOut, states };
 
       /* layout.css: the component's own arrangement, from the model and the sizing contract */
       const z = c.sizing || {}, d = c.layout.direction, rule = [];
-      if (d === 'row' || d === 'column') rule.push('display: flex', `flex-direction: ${d}`, 'gap: var(--pr-floor-gap, 16px)');
+      if (d === 'row' || d === 'column') rule.push('display: flex', `flex-direction: ${d}`, 'gap: var(--pr-floor-gap)');
       if (d === 'stack') rule.push('display: grid');
       if (d === 'layer') rule.push('position: relative');
       if (z.kind === 'fill' || z.kind === 'ratio') rule.push('inline-size: 100%');
       if (z.kind === 'hug') rule.push('inline-size: fit-content', 'max-inline-size: 100%');
       if (z.min) rule.push(`min-inline-size: min(100%, var(--pr-sizing-min-${slug(z.min.replace(/([A-Z])/g, '-$1'))}))`);
-      if (z.max) rule.push(z.max === 'bubble' ? 'max-inline-size: var(--pr-sizing-max-bubble, 80%)' : `max-inline-size: var(--pr-sizing-max-${slug(z.max)})`);
+      if (z.max) rule.push(z.max === 'bubble' ? 'max-inline-size: var(--pr-sizing-max-bubble)' : `max-inline-size: var(--pr-sizing-max-${slug(z.max)})`);
       if (z.below === 'wrap' && (d === 'row')) rule.push('flex-wrap: wrap');
       if (z.below === 'scroll') rule.push('overflow-x: auto', 'overscroll-behavior-x: contain');
       if (rule.length) css.push(`.pr-c-${c.id} { ${rule.join('; ')}; }`);
