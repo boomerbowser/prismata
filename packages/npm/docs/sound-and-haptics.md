@@ -13,7 +13,7 @@ Both libraries have the same sixteen cues, so a product binds them once and the 
 | Cue | Main | Gentle |
 |---|---|---|
 | `tap`, `release` | You press a key and it gives; it comes back up | A soft swell, once; nothing |
-| `select` | You slide a piece into its place | A small lift |
+| `select` | The last one comes up, then this one goes down and seats | A small lift |
 | `toggle-on`, `toggle-off` | You push it across and it catches; the catch lets go | It rises; it falls |
 | `detent`, `limit` | You turn a dial over one notch; it meets its stop | Nothing; a low, round swell |
 | `present`, `dismiss` | You draw a panel up and it comes to rest; you push it away | A long, slow rise; a slow fall |
@@ -25,13 +25,13 @@ While a finger moves something, the main library has a soft travelling sound tha
 
 ## Landing with the animation
 
-An animation arrives later than it starts, and a contact belongs to the arrival. A switch's catch waits for the thumb, a selection's seat for the pill, a sheet's rest for the sheet. Seven cues say so in `lands`: the animation they go `with`, the moments in the cue that wait (`from`), and when that animation gets there (`at`). What leads up to the contact stretches to meet it, and quietens as it does.
+An animation arrives later than it starts, and a contact belongs to the arrival. A switch's catch waits for the thumb, a choice's seat for the pill, a sheet's rest for the sheet. Seven cues say so in `lands`: the animation they go `with`, the moments in the cue that wait (`from`), and when that animation gets there (`at`). What leads up to the contact stretches to meet it, and quietens as it does.
 
 `arrivals` has the time for every motion recipe, for a cue played beside another animation. Where motion is reduced, nothing waits and the cue plays as written.
 
 | Cue | Waits for | Contact, as written | Contact, landed |
 |---|---|---|---|
-| `select` | `selection-travel` | 82ms | 365ms |
+| `select` | `selection-travel` | 98ms | 365ms |
 | `toggle-on`, `toggle-off` | `switch-on`, `switch-off` | 110, 134ms | 202ms |
 | `present` | `sheet-in` | 328ms | 707ms |
 | `arrive` | `toast-in` | 184ms | 286ms |
