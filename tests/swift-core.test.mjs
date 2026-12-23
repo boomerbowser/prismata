@@ -135,3 +135,14 @@ test('the Swift resolver matches every vector', { skip: !hasSwift && 'swiftc is 
   });
   assert.ok(compared > cases.length * 60, `${compared} values compared`);
 });
+
+test('every part\'s drawn layout numbers are in the Swift model', () => {
+  const base = path.resolve(import.meta.dirname, '..');
+  const dir = path.join(base, 'packages/npm/tokens/components');
+  const swift = fs.readFileSync(path.join(base, 'packages/swift/Sources/PrismataCore/PrismataComponents.swift'), 'utf8');
+  const want = [];
+  const walk = (parts) => { for (const p of parts || []) { if (p.layout && Object.keys(p.layout).length) want.push(`layout: [${Object.entries(p.layout).map(([k, v]) => `"${k}": ${v}`).join(', ')}]`); walk(p.parts); } };
+  for (const { file } of JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8')).categories) for (const c of JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')).components) walk(c.parts);
+  assert.ok(want.includes('layout: ["iconSize": 22]'), 'the icon button\'s 22 is in the model');
+  assert.deepEqual(swift.match(/layout: \[[^\]]+\]/g), want, 'in the model\'s order');
+});

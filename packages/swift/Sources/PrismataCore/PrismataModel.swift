@@ -157,8 +157,12 @@ public struct PrismataPart: Hashable, Sendable {
     /// The part's name with those of the parts it lies in, joined by "/".
     public let path: String, kind, pattern, variant, component, type, surface, level, form: String?
     public let role: PrismataRole?, repeats: Int?, when: [String], geometry: [String: String]
-    init(path: String, kind: String? = nil, pattern: String? = nil, variant: String? = nil, component: String? = nil, type: String? = nil, surface: String? = nil, level: String? = nil, form: String? = nil, role: PrismataRole? = nil, repeats: Int? = nil, when: [String] = [], geometry: [String: String] = [:]) {
-        self.path = path; self.kind = kind; self.pattern = pattern; self.variant = variant; self.component = component; self.type = type; self.surface = surface; self.level = level; self.form = form; self.role = role; self.repeats = repeats; self.when = when; self.geometry = geometry
+    /// The part's own drawn numbers in pt, by name: iconSize, width, height, size, stroke. They are not tokens.
+    public let layout: [String: Double]
+    /// The size of the icon this part draws, in pt, where the drawing gives it one.
+    public var iconSize: Double? { layout["iconSize"] }
+    init(path: String, kind: String? = nil, pattern: String? = nil, variant: String? = nil, component: String? = nil, type: String? = nil, surface: String? = nil, level: String? = nil, form: String? = nil, role: PrismataRole? = nil, repeats: Int? = nil, when: [String] = [], geometry: [String: String] = [:], layout: [String: Double] = [:]) {
+        self.path = path; self.kind = kind; self.pattern = pattern; self.variant = variant; self.component = component; self.type = type; self.surface = surface; self.level = level; self.form = form; self.role = role; self.repeats = repeats; self.when = when; self.geometry = geometry; self.layout = layout
     }
 }
 public struct PrismataPartChange: Hashable, Sendable {

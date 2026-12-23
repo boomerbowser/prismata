@@ -6,6 +6,12 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.6.0] - 2026-12-23
+
+Prismata 5.6 publishes its values as TypeScript numbers and the television distance, gives the Swift
+model each part's drawn sizes, and fixes what the web libraries found in 5.4 and 5.5. It changes no
+existing token. A library that generates its markup from the web map must handle `drawnBy: "root"`.
+
 ### Added
 
 - **`@prismata/core/typed`**: every typed value of the Swift package and the Rust module, in TypeScript and
@@ -14,6 +20,8 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 - **The room** (R-70): Prismata at television distance as numbers in `prismata.json` `room` and in the
   typed exports. That is the grid and factor, the safe inset, the target, the focus rise, the shelf gap,
   and each type role's desk and room size.
+- **`PrismataPart.layout`** in the Swift model: a part's own drawn numbers (icon size, width, height, ring size
+  and stroke), with `iconSize` as a property. An icon button's 22 and a close button's 20 no longer need typing.
 
 ### Changed
 
