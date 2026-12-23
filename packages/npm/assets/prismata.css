@@ -517,11 +517,12 @@ dialog.pr-dialog{position:fixed}
    icon.field (50px) where its glyph at 1.5x would come within 16px of a 44px well's edge, and
    further where the glyph's ink needs it: the boards (04, IC-1's rebuild) draw the search,
    password and number fields' wells at 50 and the date and date-time fields' at 52, the
-   calendar's 20pt of ink with 16pt above and below it. 52 is the drawing's number. */
-.pr-field-shell:has(use:is([href$="#search"], [href$="#eye"], [href$="#eye-off"], [href$="#minus"], [href$="#plus"])) :is(input,select) {
+   calendar's 20pt of ink with 16pt above and below it. 52 is the drawing's number. A glyph is
+   core's sprite symbol (<use href>) or an inline icon file marked with its id (<svg data-icon>). */
+.pr-field-shell:has(use:is([href$="#search"], [href$="#eye"], [href$="#eye-off"], [href$="#minus"], [href$="#plus"]), svg:is([data-icon=search], [data-icon=eye], [data-icon=eye-off], [data-icon=minus], [data-icon=plus])) :is(input,select) {
     min-height: var(--pr-icon-field, 50px);
 }
-.pr-field-shell:has(use[href$="#calendar"]) :is(input,select) {
+.pr-field-shell:has(use[href$="#calendar"], svg[data-icon=calendar]) :is(input,select) {
     min-height: max(var(--pr-icon-field, 50px), 52px);
 }
 /* The three recipes that take the coat off a control (a bare control, a
@@ -4042,6 +4043,17 @@ dialog.pr-dialog:has(> .pr-dialog-reading):not([open]) {
  * shell's own (0,1,0) inline layout and 20px radius in this layer; written in
  * `:where()`, as first drafted, it lost to both and centred the toolbar. */
 .pr-field-shell:has(> .pr-editor) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: calc(var(--pr-field-rim, 12px) - 1px);
+    border-radius: var(--pr-radius);
+}
+/* The same, for an editor that scrolls inside a drawn scroll area (Prismata React, 22 December 2026). */
+.pr-field-shell:has(> .pr-scroll-area > .pr-editor) {
     display: flex;
     flex-direction: column;
     align-items: stretch;
