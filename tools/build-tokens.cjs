@@ -483,6 +483,19 @@ function buildFlat(tokens) {
     max: vals(SZ.max),
     exceptions: SZ.exceptions,
   };
+  /* The room: Prismata at television distance (R-68 to R-75, confirmed). A screen read from 3m is drawn
+     on a 960 by 540 grid at twice the desk's size, so a point subtends what it does at a desk. The
+     numbers are the baseline's (baseline/record/native.json room). */
+  const NR = JSON.parse(fs.readFileSync(path.join(ROOT, 'baseline/record/native.json'), 'utf8'));
+  if (NR.status.room !== 'confirmed') throw new Error('native.json room is not confirmed');
+  const RM = NR.room;
+  flat.room = {
+    $description: 'Prismata at television distance. Each size is in pt at the desk and in the room: the room draws a ' + RM.grid.join(' by ') + ' grid shown at ' + RM.shown.join(' by ') + ', at ' + RM.factor + ' times the desk, so that text subtends about the same angle from ' + RM.distances.find((d) => d.id === 'room').at + 'm as from a desk. safe is the inset from each edge of the grid; rise is how far a focused item comes up (in a panel and in a bar, less). Written from baseline/record/native.json.',
+    factor: RM.factor, grid: { width: RM.grid[0], height: RM.grid[1] }, shown: { width: RM.shown[0], height: RM.shown[1] },
+    safe: RM.safe, minTarget: RM.minTarget, rise: RM.rise, riseInPanel: RM.riseInPanel, riseInBar: RM.riseInBar, shelfGap: RM.shelfGap,
+    distances: RM.distances,
+    type: Object.fromEntries(RM.type.map((t) => [t.name, { desk: t.desk, room: t.room }])),
+  };
   const projectGroup = (node) => Object.fromEntries(
     Object.entries(node)
       .filter(([key]) => !key.startsWith('$'))
