@@ -6,6 +6,20 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+### Added
+
+- **`@prismata/core/typed`**: every typed value of the Swift package and the Rust module, in TypeScript and
+  as numbers, in the same shapes (a length is `{ pt }`, a colour `{ r, g, b, a }` from 0 to 1). For Prismata
+  React Native and any library that draws without CSS; `prismata-tokens.ts` keeps its CSS strings.
+- **The room** (R-70): Prismata at television distance as numbers in `prismata.json` `room` and in the
+  typed exports. That is the grid and factor, the safe inset, the target, the focus rise, the shelf gap,
+  and each type role's desk and room size.
+
+### Changed
+
+- The library list names Prismata React Native and its package, `@prismata/react-native` (not yet published).
+- CONTRACT section 1 lists the typed exports, Swift, Rust and TypeScript, beside the string exports. It no longer says there is no Rust export.
+
 ## [5.5.0] - 2026-12-22
 
 Prismata 5.5 gives every web library core's reading of the model (the markup map, a layout stylesheet,

@@ -25,6 +25,7 @@
     ".": "./exports/prismata-tokens.ts",
     "./tokens": "./tokens/prismata.tokens.json",
     "./states": "./tokens/states.json",
+    "./typed": "./exports/prismata-typed.ts",
     "./rust": "./exports/prismata-tokens.rs",
     "./rust/icons": "./exports/prismata-icons.rs",
     "./kotlin/icons": "./exports/prismata-icons.kt",
