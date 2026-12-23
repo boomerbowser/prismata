@@ -77,3 +77,20 @@ test('the Swift product finds every recording and gives the same gains', { skip:
   for (const line of out) { const [l, id, voice, , found, late, lands] = line.split(' '), c = library(sounds, l).cues.find((q) => q.id === id); assert.equal(voice, c.voice, line); assert.equal(found, String(c.events.length > 0), line); assert.equal(late, found, line); assert.equal(lands, String(!!sounds.cues.find((q) => q.id === id).lands), line); }
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test('PrismataHaptics is the haptic record, typed for Swift: every cue, its default and its pattern', async () => {
+  const { createRequire } = await import('node:module');
+  const require = createRequire(import.meta.url);
+  const H = JSON.parse(fs.readFileSync(new URL('../packages/npm/tokens/haptics.json', import.meta.url), 'utf8'));
+  const swift = fs.readFileSync(new URL('../packages/swift/Sources/PrismataHaptics/PrismataHaptics.swift', import.meta.url), 'utf8');
+  assert.equal(swift, require('../tools/build-haptics-swift.cjs').build(), 'PrismataHaptics.swift is what the generator writes from haptics.json');
+  const pkg = fs.readFileSync(new URL('../packages/swift/Package.swift', import.meta.url), 'utf8');
+  assert.match(pkg, /\.library\(name: "PrismataHaptics"/, 'a product of its own');
+  for (const c of H.cues) {
+    const name = c.id.replace(/-([a-z])/g, (_, x) => x.toUpperCase());
+    const row = swift.split('\n').find((l) => l.includes(`case .${name}: PrismataHaptic(`));
+    assert.ok(row, `${c.id} has a row`);
+    assert.ok(row.includes(`on: ${!!c.on},`), `${c.id} plays by default only where the record says`);
+    assert.equal((row.split('landed:')[0].match(/\.(transient|continuous)\(/g) || []).length, c.pattern.length, `${c.id} carries every event`);
+  }
+});
