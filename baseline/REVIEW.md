@@ -3167,3 +3167,17 @@ the pages:
 The folders went to the Trash as `prismata-proposal-sizing-approved-2026-12-22` and
 `prismata-proposal-growth-approved-2026-12-22`, and both pages were deleted. The record that draws
 the ten documents, the builder and the documents did not change.
+
+## 2026-12-22 — The select cue
+
+Meridian, on the Prismata Rust preview: "this out of place sliding sound that does not accommodate the
+motion of one button becoming unpressed so that another button could become pressed". 5.4.0 shipped
+with it as a known issue ("Release now, fix select in 5.4.1 (Recommended)"). On a listening page,
+Meridian heard the Rust session's "up, down, seat" take and today's beside each other:
+
+> Both sound like the same sound done three times
+
+A third take was drawn from the library's own sounds: `release`, the last key coming up, then 90ms
+later `tap`, this key going down and seating. Asked whether it reads as one button coming up while the
+next goes down: "Yes, use two keys". It is `baseline/native/tools/data.mjs`'s select cue and haptic,
+drawn on the Sound and haptics board, and core's recordings are the takes Meridian heard, byte for byte.

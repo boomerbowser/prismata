@@ -6,6 +6,26 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+### Added
+
+- **The web's reading of the model, for every web library** (Meridian, 22 December 2026).
+  `@prismata/core/web/map` gives the element each role becomes, the class each part wears and the
+  attributes each state sets. `@prismata/core/web/layout.css` holds each component's own layout under
+  `pr-c-<id>`. CONTRACT section 15.
+- **The motion player as `@prismata/core/motion`**, with types, so every web library plays a recipe's
+  material tracks without copying the player.
+- **A key for every library.** React, Vue, Svelte, Angular and Web Components each have their own key
+  in the parity record and the library list, and share the web register. Its roles are ruled, terminal
+  and border-beam are not applicable on the web, and it records which native entries and blocks the
+  web carries.
+- The components chapter documents growing and shrinking.
+
+### Fixed
+
+- The main library's `select` is two keys: the last one comes up, then 90ms later this one goes down
+  and seats, each the library's own release and tap (Meridian, 22 December 2026). Its haptic follows
+  the same shape. This was 5.4.0's known issue.
+
 ## [5.4.0] - 2026-12-22
 
 Prismata 5.4 makes how components size themselves, and how they make room for what their states bring,

@@ -205,39 +205,55 @@
       "id": "select",
       "fires": "A choice changes",
       "voice": "resin",
-      "does": "You slide a piece into its place",
-      "passes": "travel, seat",
-      "ms": 150,
+      "does": "The last one comes up, then this one goes down and seats",
+      "passes": "up, down, seat",
+      "ms": 200,
       "events": [
+        {
+          "kind": "strike",
+          "prop": "chip",
+          "at": 4,
+          "gain": 0.55,
+          "tc": 1.7
+        },
         {
           "kind": "slide",
           "how": "across",
           "at": 0,
-          "ms": 84,
-          "gain": 0.42,
-          "from": 240,
-          "to": 760
+          "ms": 30,
+          "gain": 0.28,
+          "from": 420,
+          "to": 900
+        },
+        {
+          "kind": "slide",
+          "how": "across",
+          "at": 90,
+          "ms": 22,
+          "gain": 0.5,
+          "from": 260,
+          "to": 620
         },
         {
           "kind": "strike",
-          "prop": "chip",
-          "at": 82,
-          "gain": 0.9,
-          "tc": 1.9
+          "prop": "key",
+          "at": 98,
+          "gain": 0.8,
+          "tc": 2.2
         },
         {
           "kind": "strike",
           "prop": "table",
-          "at": 85,
+          "at": 103,
           "gain": 0.9,
-          "tc": 4.6
+          "tc": 5
         }
       ],
       "level": "cue",
       "lands": {
         "with": "selection-travel",
         "from": [
-          82
+          98
         ],
         "at": [
           365
