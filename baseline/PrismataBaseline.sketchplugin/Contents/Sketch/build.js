@@ -3150,11 +3150,11 @@ function avatarGroupCell(g, id, st, fam, p, m, x, y) {
   cpt(g, n === 3 ? '8 people: three shown, the chip counts the rest' : 'Four people, 7 overlap (core)', m, x, y + d + 14, 320, { name: 'Note', color: MU(p, m).sketch });
 }
 // Badge: a Resin pill with a Haze fill 2 in, on a host.
-// d18ay, d132v4 (Meridian, 23 December 2026): a static compact element is framed in Frost. Badge, Delta badge
-// and the key cap follow; the discount badge shares this pill and keeps its Resin shell until it is ruled.
-function badgePill(g, p, m, bx, by, s, sig, shell) {
+// Meridian, 23 December 2026: a static compact element is framed in Frost (the key cap, and the Badge, Delta,
+// Status and Discount badges).
+function badgePill(g, p, m, bx, by, s, sig) {
   const w = Math.max(32, Math.round(s.length * 7.6 + 16)), h = 32;
-  if (shell === 'resin') inShell(g, p, m, 'rest', bx, by, w, h, h / 2); else frostPanel(g, p, m, bx, by, w, h, 'Badge / Frost', h / 2);
+  frostPanel(g, p, m, bx, by, w, h, 'Badge / Frost', h / 2);
   hazePlate(g, p, m, 'Haze', bx + 2, by + 2, w - 4, h - 4, 'Badge / Haze', (h - 4) / 2);
   cpt(g, s, m, bx, by + 7, w, { name: 'Badge count', align: 'center', color: (sig ? col(p, m, sig + '-ink') : TX(p, m)).sketch, weight: 800 });
   return w;
@@ -3170,7 +3170,7 @@ function badgeCell(g, id, st, fam, p, m, x, y) {
 }
 function statusBadgeCell(g, id, st, fam, p, m, x, y) {
   const sig = SEED.stateFamilies.signalInk[st], word = { success: 'Live', attention: 'Review', danger: 'Failed', info: 'New', neutral: 'Draft' }[st], k = IWELL(24) - 1, h = 16 + k, /* R-67: 27, the 1.5x close keeps 8pt in its well and the badge stays under 44pt */ tw = Math.round(word.length * 9.6), w = 8 + k + 8 + tw + 16;
-  inShell(g, p, m, 'rest', x, y, w, h, h / 2);
+  frostPanel(g, p, m, x, y, w, h, 'Status / Frost', h / 2);
   const none = sig === 'none', ink = none ? MU(p, m) : col(p, m, sig + '-ink');
   new ShapePath({ name: 'Symbol well', shapeType: ShapePath.ShapeType.Oval, parent: g, frame: new Rectangle(x + 8, y + 8, k, k), style: { fills: Array.of(solid(colourRef(p, m, none ? 'surface-alt' : sig + '-surface'))), borders: [] } });
   const gl = none ? GLYPH.minus : sigGlyph(sig), gs = gl === GLYPH.alert ? 8 : 12; gl(g, x + 8 + k / 2 - gs / 2, y + 8 + k / 2 - gs / 2, gs, ink);
@@ -4049,7 +4049,7 @@ function priceCell(g, id, st, fam, p, m, x, y) {
   Array.of('€38.40', '€124.00', '€9.90').forEach((t, i) => cpt(g, t, m, x, y + 44 + i * 22, 72, { name: 'Column price', align: 'right', color: TX(p, m).sketch, weight: 600 }));
   cpt(g, 'Tabular figures align a column', m, x + 88, y + 66, 220, { name: 'Note', color: MU(p, m).sketch });
 }
-function discountCell(g, id, st, fam, p, m, x, y) { badgePill(g, p, m, x, y, '−20%', 'success', 'resin'); cpt(g, 'Haze pill, the success accent on its figure', m, x, y + 44, 300, { name: 'Note', color: MU(p, m).sketch }); }
+function discountCell(g, id, st, fam, p, m, x, y) { badgePill(g, p, m, x, y, '−20%', 'success'); cpt(g, 'Haze pill, the success accent on its figure', m, x, y + 44, 300, { name: 'Note', color: MU(p, m).sketch }); }
 function qtyStepper(g, p, m, fam, st, x, y) {
   const W = 168, H = 76, N = SPF().nest, wh = 44, P = inShell(g, p, m, fam === 'focus' ? 'focus' : 'rest', x, y, W, H, H / 2), dy = P.dy, ink = TX(p, m), K = SEED.control;
   inWell(g, p, m, x + N + wh + 4, y + N + dy, W - 2 * N - 2 * wh - 8, wh, wh / 2);
