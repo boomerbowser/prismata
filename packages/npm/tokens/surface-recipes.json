@@ -6472,16 +6472,10 @@
       "saturation": "var(--pr-resin-saturation)",
       "rim": "1px solid var(--pr-rim)",
       "shadow": "var(--pr-shadow-content)",
-      "radius": "var(--pr-radius)",
-      "padding": null,
-      "haze": {
-        "layer": "::after",
-        "inset": "6px",
-        "fill": "var(--pr-haze-fill)",
-        "feather": "var(--pr-haze-feather)",
-        "radius": "inherit"
-      },
-      "feather": "var(--pr-haze-feather)",
+      "radius": "calc(var(--pr-radius) + 6px)",
+      "padding": "calc(var(--pr-floor-nest,16px) - 1px)",
+      "haze": null,
+      "feather": null,
       "extras": {
         "container-type": "scroll-state",
         "isolation": "isolate",
@@ -6494,16 +6488,6 @@
         "touch-action": "pan-x pan-y"
       },
       "layers": {
-        "::after": {
-          "background": "var(--pr-haze-fill)",
-          "border-radius": "inherit",
-          "content": "''",
-          "filter": "blur(var(--pr-haze-feather))",
-          "inset": "6px",
-          "pointer-events": "none",
-          "position": "absolute",
-          "z-index": "-1"
-        },
         "::before": {
           "-webkit-backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
           "backdrop-filter": "blur(var(--pr-resin-blur)) saturate(var(--pr-resin-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))",
@@ -6522,11 +6506,6 @@
             "background": "var(--pr-surface)"
           },
           "layers": {
-            "::after": {
-              "-webkit-backdrop-filter": "none",
-              "backdrop-filter": "none",
-              "display": "none"
-            },
             "::before": {
               "-webkit-backdrop-filter": "none",
               "backdrop-filter": "none",
@@ -6539,11 +6518,6 @@
             "background": "var(--pr-surface)"
           },
           "layers": {
-            "::after": {
-              "-webkit-backdrop-filter": "none",
-              "backdrop-filter": "none",
-              "display": "none"
-            },
             "::before": {
               "-webkit-backdrop-filter": "none",
               "backdrop-filter": "none",
@@ -6559,11 +6533,6 @@
             "scrollbar-color": "CanvasText Canvas"
           },
           "layers": {
-            "::after": {
-              "-webkit-backdrop-filter": "none",
-              "backdrop-filter": "none",
-              "display": "none"
-            },
             "::before": {
               "-webkit-backdrop-filter": "none",
               "backdrop-filter": "none",
@@ -6671,7 +6640,9 @@
       },
       "shadowed": [],
       "diagnostics": [],
-      "missing": [],
+      "missing": [
+        "haze"
+      ],
       "also": {
         ".pr-table": {
           "selector": ".pr-table",
@@ -6687,6 +6658,8 @@
           "extras": {
             "border-collapse": "separate",
             "border-spacing": "0",
+            "padding-block-end": "8px",
+            "position": "relative",
             "width": "100%"
           },
           "layers": {},
@@ -6717,16 +6690,16 @@
             "haze",
             "radius"
           ],
-          "why": "A part: the table inside `.pr-table-scroll`, which carries the Resin shell and the Haze fill; the table is transparent on it."
+          "why": "A part: the table inside `.pr-table-scroll`, which carries the Resin frame; its Haze fill is on `.pr-table-scroll > .pr-table::before`."
         }
       },
+      "why": "The Resin frame. The Haze fill is the table's own (`.pr-table-scroll > .pr-table::before`), one nest floor inside the frame, so it goes with the columns when the table scrolls.",
       "tokens": [
         "--pr-atmosphere-base",
         "--pr-atmosphere-image",
         "--pr-canvas",
+        "--pr-floor-nest",
         "--pr-glass-brightness",
-        "--pr-haze-feather",
-        "--pr-haze-fill",
         "--pr-lite-h",
         "--pr-lite-under",
         "--pr-lite-w",
@@ -7824,6 +7797,7 @@
             "color": "inherit",
             "font": "inherit",
             "inline-size": "100%",
+            "margin-inline": "0",
             "min-height": "32px",
             "min-inline-size": "min(100%, var(--pr-sizing-min-slider, 130px))",
             "touch-action": "manipulation"
