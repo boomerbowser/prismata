@@ -33,6 +33,7 @@ movements no longer jump. No token changes.
 
 ### Fixed
 
+- A resizable table's grip sits inside its own column's end, so the next header no longer covers half of it.
 - A movement that interrupts another starts from where the element is, with its opacity and its shading, and
   not from its own first frame. A press let go early springs back from where it was, and a menu reopened
   while it closes no longer blinks out first. `presets.materialFrames` takes the shading as a fourth argument.

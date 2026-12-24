@@ -710,7 +710,7 @@ test('tables as 06 Data display draws them (tableCell): the fill, the band, the 
 
 test('the resizable table\'s grip and line are the board\'s (06 Data display, resizable-table)', () => {
   const rules = cssRules(COMPONENT), one = (sel, ...need) => assert.ok(rules.some((r) => r.selector === sel && need.every((d) => r.body.includes(d))), `${sel}: ${need.join('; ')}`);
-  one('.pr-table .pr-table-resizer', 'inset-block:6px', 'width:16px', 'center/2px20pxno-repeat');
+  one('.pr-table .pr-table-resizer', 'inset-block:6px', 'inset-inline-end:0', 'width:16px', '100%50%/2px20pxno-repeat');
   one('.pr-table[data-resizing] .pr-table-resizer[data-resizing]', 'var(--pr-primary)');
   one('.pr-table[data-resizing]::after', 'width:2px', 'background:var(--pr-primary)');
 });

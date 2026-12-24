@@ -2433,16 +2433,21 @@ input[type=file]::file-selector-button {
 .pr-table .pr-table-resizer {
     position:absolute;
     inset-block:6px;
-    inset-inline-end:-8px;
+    /* inside its own cell: a grip across the boundary is half covered by the next header's band when that
+       column is resizable too (Prismata React, 5.8.0) */
+    inset-inline-end:0;
     width:16px;
     z-index:2;
     padding:0;
     border:0;
     border-radius:8px;
-    background:linear-gradient(var(--pr-outline),var(--pr-outline)) center/2px 20px no-repeat;
+    background:linear-gradient(var(--pr-outline),var(--pr-outline)) 100% 50%/2px 20px no-repeat;
     box-shadow:none;
     cursor:col-resize;
     touch-action:none
+}
+.pr-table .pr-table-resizer:dir(rtl) {
+    background-position:0 50%
 }
 .pr-table[data-resizing] .pr-table-resizer[data-resizing] {
     background-image:linear-gradient(var(--pr-primary),var(--pr-primary))
