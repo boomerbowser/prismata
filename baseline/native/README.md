@@ -20,7 +20,8 @@ Every state of every new part is drawn, in light and dark.
 
 The boards use the baseline's own builder, read as it is. The ten approved documents, `build.js` and
 the record are not changed. Every number they do not hold is in `../record/native.json`. The documents are
-in `../Prismata Native/` and their pictures, at half size, in `../record/native-boards/`.
+in `../Prismata Native/` and their pictures, at half size, in `../record/native-boards/` once fetched
+(`node baseline/tools/boards-archive.mjs fetch`).
 
 ## What each plan row got
 

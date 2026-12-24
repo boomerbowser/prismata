@@ -20,7 +20,8 @@ repository.
 | Is a composition right (layout, layering, what sits on what)? | Every board at 0.5× in `record/boards/<document>/` (hashed in `record/boards-hashes.json`), the 2× conformance pictures in `record/reference/` (hashed in `record/reference-hashes.json`), and the ten committed documents in `Prismata Baseline/` | A Prismata 3 screenshot, or your memory of the web page |
 | Does it look right? | Meridian's review, recorded in `baseline/REVIEW.md` | Your own approval |
 
-Reference pictures come only from the baseline, and both sets are committed. `record/boards/`
+Reference pictures come only from the baseline. The conformance set is committed; the boards are in a GitHub
+release, so fetch them first with `node baseline/tools/boards-archive.mjs fetch`. `record/boards/`
 holds every board of the ten documents at 0.5× (`tools/export-boards.mjs`); `record/reference/`
 holds the conformance set (overlays, the material scenes, the docs hero chip and the motion
 still frames) at 2× (`tools/export-reference.mjs`). Both export from a copy of each document,

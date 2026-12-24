@@ -4,7 +4,7 @@
 
 ## Visual acceptance requirement
 
-The Sketch baseline (`baseline/`, approved by Meridian on 8 December 2026, R-58) and its record define the intended appearance. Every board is in `baseline/record/boards/` at 0.5×, and the conformance pictures are in `baseline/record/reference/`; no earlier screenshot is a reference. Every implementation must preserve their distinct opacity and diffusion, transmitted color, optical contours, elevation, soft reading-fill edges and crisp text. If a component or material departs from those qualities without an approved reason, treat it as a defect. Check actual UI screenshots as well as tokens. Dark mode and alternate palettes must preserve the same relationships; documented accessibility fallbacks remain required.
+The Sketch baseline (`baseline/`, approved by Meridian on 8 December 2026, R-58) and its record define the intended appearance. Every board at 0.5× is in `prismata-boards.zip` on the GitHub release that last changed a board (`node baseline/tools/boards-archive.mjs fetch` puts them in `baseline/record/boards/`), and the conformance pictures are in `baseline/record/reference/`; no earlier screenshot is a reference. Every implementation must preserve their distinct opacity and diffusion, transmitted color, optical contours, elevation, soft reading-fill edges and crisp text. If a component or material departs from those qualities without an approved reason, treat it as a defect. Check actual UI screenshots as well as tokens. Dark mode and alternate palettes must preserve the same relationships; documented accessibility fallbacks remain required.
 
 ## Recommended defaults
 
