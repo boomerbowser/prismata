@@ -1,0 +1,76 @@
+// The responsiveness diagnosis, component by component (Meridian, 23 December 2026; Continuity rk13jw).
+// For each of the 284 components it says where the fault lies: in the baseline (nothing drawn), in core
+// (ruled, not carried) or in the design-system site's renderer. It reads core's own files and the
+// measurements the design-system session took (evidence/sweep3.json), and writes diagnosis-table.md.
+//
+//   node baseline/proposals/responsiveness/tools/diagnose.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+
+const HERE = path.resolve(import.meta.dirname, '..'), ROOT = path.resolve(HERE, '../../..');
+const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8'), json = (f) => JSON.parse(read(f));
+const SITE = path.resolve(ROOT, '../sites/design-system/website/assets/hub.css');
+
+const comps = [];
+for (const { file } of json('packages/npm/tokens/components/index.json').categories) comps.push(...json('packages/npm/tokens/components/' + file).components);
+const layout = read('packages/npm/web/layout.css'), css = read('packages/npm/assets/prismata.css');
+const hub = fs.existsSync(SITE) ? fs.readFileSync(SITE, 'utf8') : '';
+const sweep = JSON.parse(fs.readFileSync(path.join(HERE, 'evidence/sweep3.json'), 'utf8'));
+
+/* What the site does to a component under 600px. */
+const zoomed = new Map([...hub.matchAll(/\[data-component=([a-z-]+)\]\s*\{\s*zoom:\s*([\d.]+)/g)].map((m) => [m[1], Number(m[2])]));
+const chartZoom = Number((hub.match(/\.a-chart\s*\{\s*zoom:\s*([\d.]+)/) || [])[1] || 0);
+
+/* The measurements, by component name: the most it spills at each width, and collisions with text doubled. */
+const byName = new Map();
+for (const r of sweep) {
+  const m = byName.get(r.n) || byName.set(r.n, { spill: {}, collide: 0, spill2: 0 }).get(r.n);
+  if (r.zoom === 1) m.spill[r.w] = Math.max(m.spill[r.w] || 0, r.over);
+  else { m.collide = Math.max(m.collide, r.ov); m.spill2 = Math.max(m.spill2, r.over); }
+}
+
+/* Does core carry the component's rule below its minimum? layout.css styles the root; prismata.css has a few
+   container rules of its own. Three rules are the library's to build by the contract (CONTRACT 10). */
+const LIBRARY = { collapse: 'the More menu', select: 'the swap to a select', simplify: 'fewer ticks and labels' };
+const rootRule = (id) => (layout.match(new RegExp(`\\.pr-c-${id} \\{([^}]*)\\}`)) || [])[1] || '';
+const OWN = { slider: /\.pr-slider/, 'button-group': /\.pr-actions/, table: /\.pr-table-scroll/, 'data-table': /\.pr-table-scroll/, 'resizable-table': /\.pr-table-scroll/, 'media-controls': /@container \(max-width: 420px\)/, caption: /@container \(max-width: 420px\)/ };
+function core(c) {
+  const b = c.sizing.below, r = rootRule(c.id);
+  if (!b) return ['none needed', 'no rule below a minimum'];
+  if (b === 'grow') return ['carried', 'it grows taller; nothing to do'];
+  if (b === 'scroll') return /overflow-x/.test(r) ? ['carried', 'scrolls inside itself'] : ['missing', 'no scroll rule'];
+  if (b === 'wrap') return /flex-wrap/.test(r) ? ['carried', 'wraps'] : ['missing', c.layout.direction === 'row' ? 'no wrap rule' : `wrap is ruled, and its layout is a ${c.layout.direction}`];
+  if (LIBRARY[b]) return ['left to the library', LIBRARY[b] + ' needs script'];
+  if (OWN[c.id] && OWN[c.id].test(css)) return ['carried in part', 'a container rule in prismata.css'];
+  return ['missing', `no ${b} rule in layout.css or prismata.css`];
+}
+
+/* The measurements name a component in PascalCase (ActionBar for action-bar). */
+const pascal = (id) => id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join('');
+const rows = comps.map((c) => {
+  const m = byName.get(pascal(c.id));
+  if (!m) throw new Error(`${c.id}: no measurements under ${pascal(c.id)}`);
+  const [carried, why] = core(c);
+  const z = zoomed.get(c.id) || (c.category === 'charts' && chartZoom) || 0;
+  const measured = [m.spill[272] > 2 && `spills ${m.spill[272]} at 272`, m.spill[390] > 2 && `${m.spill[390]} at 390`, m.collide > 0 && 'text collides at 2x'].filter(Boolean).join('; ');
+  /* Where the fault lies. The baseline draws every component once, at one width: no arrangement below a
+     minimum is drawn for any of them. That is the first fault wherever a component has a rule. */
+  const b = c.sizing.below;
+  const fault = !b || b === 'grow' ? (measured ? 'to look at: no rule, and it spills' : 'none found')
+    : carried === 'missing' ? 'baseline, then core' : carried === 'carried' ? 'baseline (not drawn); core carries the rule' : `baseline, then ${carried === 'left to the library' ? 'each library' : 'core'}`;
+  return { id: c.id, category: c.category, kind: c.sizing.kind, below: b || '', carried, why, site: z ? `shrinks to ${Math.round(z * 100)}%` : '', measured, fault };
+});
+
+const count = (f) => rows.filter(f).length, tally = (k) => rows.reduce((a, r) => (a[r[k]] = (a[r[k]] || 0) + 1, a), {});
+const out = [`# Diagnosis, component by component`, '',
+  `Generated by \`tools/diagnose.mjs\` from core's component model, \`web/layout.css\`, \`prismata.css\`, the`,
+  `design-system site's stylesheet and the design-system session's measurements. Do not edit by hand.`, '',
+  `- Components: ${rows.length}. With a rule below a minimum: ${count((r) => r.below)}.`,
+  `- Core carries the rule for ${count((r) => r.carried === 'carried' && r.below && r.below !== 'grow')}, in part for ${count((r) => r.carried === 'carried in part')}, leaves it to the library for ${count((r) => r.carried === 'left to the library')}, and has nothing for ${count((r) => r.carried === 'missing')}.`,
+  `- The site shrinks ${count((r) => r.site)} of them under 600px.`,
+  `- Measured: ${count((r) => /at 272/.test(r.measured))} spill at 272, ${count((r) => /at 390/.test(r.measured))} at 390, and text collides at twice its size in ${count((r) => /collides/.test(r.measured))}.`, '',
+  `"Measured" is a lead, not a verdict: the specimens were drawn by the site's renderer, which pins some sizes.`, '',
+  '| Component | Category | Takes width | Below its minimum | Baseline | Core | Site | Measured | Where the fault lies |', '|---|---|---|---|---|---|---|---|---|',
+  ...rows.map((r) => `| ${r.id} | ${r.category} | ${r.kind} | ${r.below || 'nothing'} | drawn at one width${r.below && r.below !== 'grow' ? '; the rule is in words' : ''} | ${r.carried}: ${r.why} | ${r.site} | ${r.measured} | ${r.fault} |`), ''];
+fs.writeFileSync(path.join(HERE, 'diagnosis-table.md'), out.join('\n'));
+console.log(JSON.stringify({ components: rows.length, core: tally('carried'), fault: tally('fault'), site: count((r) => r.site) }, null, 1));
