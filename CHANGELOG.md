@@ -6,6 +6,26 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.9.0] - 2026-12-23
+
+Prismata 5.9 follows a baseline change Meridian approved: badges and key caps are framed in Frost, six places
+keep their spacing floors, and the exclamation mark is drawn at the size of its sister signs. Interrupted
+movements no longer jump. No token changes.
+
+### Changed
+
+- **Badges and key caps are framed in Frost**, as every static compact element is: Badge, Delta badge, Status
+  badge, Discount badge and the keyboard key. In the component model and the web map their frame is `frost`
+  (`pr-frost`); part names are the same. `.pr-status` on a `span` or `div` draws the status badge as the board
+  does: a Frost pill 43 high, with no Haze pad and no sheen. Its symbol is its first child.
+- **Six drawings keep their spacing floors**: the digital clock's and year picker's cells are wider, the compare
+  table's difference dots sit inside the fill, the command bar's gaps are 16, the checkout steps' labels are
+  centred, and the discount badge has 16 each side of its text.
+- **The exclamation mark** (`alert`) is drawn at 12 beside the other signs, and has a small drawing, `alert-16`,
+  whose dot is as heavy as its line.
+- The baseline's board pictures are no longer in the repository. `node baseline/tools/boards-archive.mjs fetch`
+  brings them from the release named in `baseline/record/boards-release.json`.
+
 ### Fixed
 
 - A movement that interrupts another starts from where the element is, with its opacity and its shading, and
