@@ -2235,7 +2235,7 @@ input[type=file]::file-selector-button {
 }
 /* A status badge as 06 Data display draws it (statusBadgeCell; Meridian, 23 December 2026): static, so framed in
  * Frost, with no Haze pad and no sheen. A pill 43 high, its symbol well 27 wide and 8 inside, the word 8 after it. */
-span.pr-status {
+:is(span,div).pr-status {
     box-sizing:border-box;
     gap:8px;
     min-height:43px;
@@ -2249,26 +2249,26 @@ span.pr-status {
     -webkit-backdrop-filter:blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness));
     backdrop-filter:blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))
 }
-span.pr-status::before,
-span.pr-status::after {
+:is(span,div).pr-status::before,
+:is(span,div).pr-status::after {
     content:none
 }
-span.pr-status:has(> span:first-child) {
+:is(span,div).pr-status:has(> span:first-child) {
     padding-inline-start:7px
 }
 @media (prefers-reduced-transparency:reduce) {
-span.pr-status {
+:is(span,div).pr-status {
     background:var(--pr-surface);
     -webkit-backdrop-filter:none;
     backdrop-filter:none
 }
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
-span.pr-status {
+:is(span,div).pr-status {
     background:var(--pr-surface)
 }
 }
-span.pr-status>span {
+:is(span,div).pr-status>span:first-child {
     display:inline-grid;
     place-items:center;
     min-width:27px;
@@ -2539,7 +2539,7 @@ input[type=range]::-webkit-slider-thumb {
     background:ButtonText;
     border-color:Canvas
 }
-span.pr-status>span {
+:is(span,div).pr-status>span:first-child {
     background:Canvas;
     color:CanvasText
 }

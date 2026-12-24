@@ -662,7 +662,7 @@
     const style = getComputedStyle(element);
     const material = element.matches(OVERLAY_SURFACES)
       ? overlayMaterial(element)
-      : (element.matches('.pr-frost, .pr-frost-haze, span.pr-status') ? 'frost' : 'resin');
+      : (element.matches('.pr-frost, .pr-frost-haze, :is(span,div).pr-status') ? 'frost' : 'resin');
     if (!material) { unbend(element); return false; }
     const radius = parseFloat(style.borderTopLeftRadius) || 0;
     return applyShapeBend(material, box.width, box.height, radius, style, disperse, (val) => {

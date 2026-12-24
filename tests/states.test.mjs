@@ -714,3 +714,13 @@ test('the resizable table\'s grip and line are the board\'s (06 Data display, re
   one('.pr-table[data-resizing] .pr-table-resizer[data-resizing]', 'var(--pr-primary)');
   one('.pr-table[data-resizing]::after', 'width:2px', 'background:var(--pr-primary)');
 });
+
+test('a status badge is framed in Frost, whichever element wears it (06 Data display; Meridian, 23 December 2026)', () => {
+  const rules = cssRules(COMPONENT), frame = rules.find((r) => r.selector === ':is(span,div).pr-status' && r.body.includes('min-height:43px'));
+  assert.ok(frame, 'the frame, on a span or the web map\'s div');
+  for (const d of ['var(--pr-frost-fill)', 'box-shadow:var(--pr-shadow-panel)', 'blur(var(--pr-frost-blur))', 'border-radius:999px']) assert.ok(frame.body.includes(d), d);
+  assert.ok(rules.some((r) => /^:is\(span,div\)\.pr-status::before,\s*:is\(span,div\)\.pr-status::after$/.test(r.selector) && r.body.includes('content:none')), 'no Haze pad and no sheen');
+  assert.ok(rules.some((r) => r.selector === ':is(span,div).pr-status>span:first-child' && r.body.includes('height:27px')), 'the symbol well is the first child only, so the word may be a span');
+  const map = JSON.parse(readFileSync(new URL('../packages/npm/web/map.json', import.meta.url), 'utf8')).components['status-badge'].parts.Shell;
+  assert.ok(['span', 'div'].includes(map.element) && /\bpr-status\b/.test(map.class), 'the web map\'s element is one the rule paints');
+});
