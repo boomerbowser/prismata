@@ -67,6 +67,27 @@ easier to see because the frame is wider (23 December 2026).
 **Closing it.** Give the backdrop a layer that stays with the frame. The scroller can't carry it, because a
 backdrop filter on the scroller would cut off what the glass inside it samples.
 
+### D-47. A movement may never finish in a hidden or starved tab
+
+**What is suspected.** The engines drive pseudo-element effects from GSAP's clock, which pauses when a tab is
+hidden or the browser is starved. A movement started there may not settle until the tab is seen again, so
+anything that waits on its promise (closing a dialog after `dialog-out`) waits too. Prismata Angular saw 5 hangs
+in 6 runs while the shared Firefox was busy, and none in 96 clean runs (X-48, withdrawn 24 December 2026). Not
+reproduced, and not tested in a hidden window.
+
+**Closing it.** Test `dialog-out` in a hidden and in an occluded window in the three engines. If it stalls,
+settle the promise from a timer as well as the clock.
+
+### D-48. The static count class draws a smaller badge than the board
+
+**What is wrong.** `.pr-frost-haze.count` draws a 20px circle that grows to a pill, its Haze filled to its own
+edge. The board (06 Data display, badge) draws a pill 32 high with raised Haze 2 inside its Frost frame
+(Meridian, 24 December 2026). The web map gives a library the board's parts; markup written by hand with the
+class gets the 20px one.
+
+**Closing it.** Draw `.count` as the board does, compare it with the board in both modes, and check what the
+design-system site and Prismata React use it for first.
+
 ## Closed most recently
 
 | Closed | Entries | How |

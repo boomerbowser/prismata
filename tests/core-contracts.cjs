@@ -1891,6 +1891,9 @@ check('the web map gives every state attribute an element that may carry it', ()
     for (const [s, v] of Object.entries(c.states)) if (v['data-prismata-state'] === 'signal' && !['neutral', 'flat'].includes(s)) assert.ok(v['data-prismata-signal'], `${id} ${s}: a signal state that names no signal`);
   }
   assert.equal(m.components['app-bar'].element, 'header');
+  /* Prismata Angular, X-55; Prismata Svelte, X-16 */
+  for (const id of ['visually-hidden', 'skip-link']) assert.ok(!('hidden' in m.components[id].states.hidden), `${id}: the hidden attribute takes it from screen readers`);
+  for (const [id, c] of Object.entries(m.components)) if (c.states.active) assert.notEqual(c.states.active.live, ':active', `${id}: an active state is not a press`);
   assert.equal(m.components['skip-link'].parts['Skip link'].element, 'a');
   const at = (id, s) => m.components[id].states[s].on;
   assert.deepEqual(at('checkbox', 'checked'), { 'data-prismata-state': 'Box/Shell', checked: 'Box/Shell' });

@@ -2,14 +2,14 @@
  "about": "Every board of the ten committed documents at 0.5x (Meridian, 21 December 2026), exported by baseline/tools/export-boards.mjs and checked by baseline/tools/verify-hashes.mjs. Prismata 3 pictures are never a reference.",
  "documents": {
   "01 Foundations": "977d33af35952ce6d1a6c2ee438f2eec04904e76b5f8e866169089aa1afec4a3",
-  "02 Guides": "20663ea89c42edc7909b389121cb111e83c2679206a85af8d2eba7deb8d3fa05",
+  "02 Guides": "70af9c237f9f4e6571c7984bc2ac212b0ed56eb2e7cbdba7671e253e68bdbd21",
   "03 Motion": "5bc27cb19ecf0439c8df511e41b6467e490e9508139a8ea0dff15e39670069c9",
   "04 Actions and inputs": "78e143fa6a4ae74e0a3f769bbf2629b4f845b307d3dd8b7a18a0ee1259632d73",
   "05 Navigation, overlays and feedback": "ff7d1eb7509e02d761ce0b4eee322b10f56e05dc29b828336831ed5a7e991378",
-  "06 Data display and typography": "a4d0e076f388efe19371379ad7cb0d73fb15c422c0efc8ced8a693da4de7910d",
+  "06 Data display and typography": "f59aa988e1de155a69d7746c2c9ac72cb83406bad75ddb2ca624b271cb553e35",
   "07 Layout and utility": "6f687b6019bf3c4ab220bca171ab17c488aebe90f7bcb836f245d943d2e1d043",
   "08 Charts": "28803ab5e07132fdc5cf63a440db5cb0057f32ffd6d390a8172f6d17b320b7c4",
-  "09 Media and commerce": "c3da49a66ca5843c5d823c6de983607d32175ac32d111758a90f56090280a7c8",
+  "09 Media and commerce": "2ca997fd5e97e8e89910f4a93ada9f2be2929f779089ad8d6d3eb7aaabf2042d",
   "10 Blocks and screens": "4b76720406439709d4568388ddc0a10573b68532f1230106b5f32965e8e68ff3"
  },
  "pictures": {
@@ -1067,15 +1067,15 @@
    "page": "Surfaces",
    "board": "Surfaces / Prism / Dark",
    "scale": 0.5,
-   "bytes": 3975229,
-   "sha256": "30996b51189cafec71b6a694991e41f4a3e606c4e69671aa6ee090547bf99175"
+   "bytes": 3975839,
+   "sha256": "abcdc4f96801988105124200bf06fbe705e661dc04d1dbc9ee19cad9c7bdc80a"
   },
   "02 Guides/surfaces-surfaces-prism-light.png": {
    "page": "Surfaces",
    "board": "Surfaces / Prism / Light",
    "scale": 0.5,
-   "bytes": 3836988,
-   "sha256": "a3ad4c81d15eeb461d8369738af5161026aff6453649ff3af94e5583741bf09b"
+   "bytes": 3837297,
+   "sha256": "7ba47bbe94efbaf81336e0f5d4faff1e4106fc5a5dabc893af5cdd3e99c8d009"
   },
   "03 Motion/motion-studies-bar-still-frame-prism-dark.png": {
    "page": "Motion Studies",
@@ -1487,15 +1487,15 @@
    "page": "Data display",
    "board": "Data display / Prism / Dark",
    "scale": 0.5,
-   "bytes": 5384595,
-   "sha256": "cbaae11d721f3201cf77a0e30082a6989954b93c0393476d2b676404364894bb"
+   "bytes": 5387000,
+   "sha256": "9595a3e93aaf8adf27300874cb6002bae3511e321297f1d96cc4a95a5efa76d4"
   },
   "06 Data display and typography/data-display-data-display-prism-light.png": {
    "page": "Data display",
    "board": "Data display / Prism / Light",
    "scale": 0.5,
-   "bytes": 5103328,
-   "sha256": "e50700ea421d8d43eda7f4eba7c29a47a75775482757a373c4736502e6190361"
+   "bytes": 5104961,
+   "sha256": "1eef1255a47d4244b16e2fea313567ff9168290de118a4972422f5bf2998175b"
   },
   "06 Data display and typography/typography-typography-prism-dark.png": {
    "page": "Typography",
@@ -1627,15 +1627,15 @@
    "page": "Commerce",
    "board": "Commerce / Prism / Dark",
    "scale": 0.5,
-   "bytes": 3452775,
-   "sha256": "de85f5c7cc4b9fe9322a76de5d12e8b8969b92b6336b2e9383c0ab32fd7e71fd"
+   "bytes": 3453105,
+   "sha256": "2d51262163a827a9b656b0b80a6ea7b8fe3f805e4b2bb68f8007aaa538e20d3e"
   },
   "09 Media and commerce/commerce-commerce-prism-light.png": {
    "page": "Commerce",
    "board": "Commerce / Prism / Light",
    "scale": 0.5,
-   "bytes": 3277176,
-   "sha256": "9cbacb40ce35d75dbba9b99cc1a25ae5a8df1156ee251cdb5072b7b613d5a4b5"
+   "bytes": 3277578,
+   "sha256": "238cea593935b8519b0469d471b29e13974a1abf3e74ed0ab87a67f404951767"
   },
   "09 Media and commerce/media-media-prism-dark.png": {
    "page": "Media",

@@ -43,6 +43,8 @@ movements no longer jump. No token changes.
 
 - `@prismata/core/motion` no longer uses a top-level `await`, which a zone.js Angular application's build
   refuses. It also loads on a server without failing.
+- The web map no longer puts the `hidden` attribute on visually hidden content or a skip link at rest, which
+  took them out of the accessibility tree and the tab order. A state named `active` is no longer `:active`.
 - A resizable table's grip sits inside its own column's end, so the next header no longer covers half of it.
 - A movement that interrupts another starts from where the element is, with its opacity and its shading, and
   not from its own first frame. A press let go early springs back from where it was, and a menu reopened

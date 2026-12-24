@@ -41,7 +41,8 @@ const ROLES = {
    and its family data-prismata-state="<family>", which prismata.css draws (P-40 A). Hover, press
    and focus are the browser's own (:hover, :active, :focus-visible) and need nothing. */
 const BUSY = ['loading', 'busy', 'saving', 'uploading', 'validating', 'submitting', 'pending', 'updating', 'applying', 'adding', 'searching', 'filtering', 'requesting', 'resolving', 'reconnecting', 'buffering', 'changing', 'rejecting', 'accepting'];
-const ATTRIBUTE = (role, s) => {
+const SEEN_BY_READERS = new Set(['visually-hidden', 'skip-link']);
+const ATTRIBUTE = (role, s, id) => {
   if (s === 'disabled' || s === 'disabled-item') return role === 'action' || role === 'choice' || role === 'toggle' || role === 'range' || role === 'text-entry' ? { disabled: '' } : { 'aria-disabled': 'true' };
   if (s === 'read-only') return { readonly: '' };
   if (s === 'required') return { required: '' };
@@ -56,7 +57,9 @@ const ATTRIBUTE = (role, s) => {
   if (['selected', 'selected-row', 'highlighted'].includes(s)) return role === 'choice' ? { 'aria-selected': 'true' } : role === 'action' || role === 'toggle' ? { 'aria-pressed': 'true' } : { 'aria-selected': 'true' };
   if (['toggled', 'applied'].includes(s)) return role === 'action' || role === 'toggle' ? { 'aria-pressed': 'true' } : {};
   if (s === 'pressed') return role === 'toggle' ? { 'aria-pressed': 'true' } : {};
-  if (s === 'hidden') return { hidden: '' };
+  /* Visually hidden content and a skip link at rest are out of sight and still read and reached: the HTML
+     hidden attribute would take them out of the accessibility tree and the tab order (Prismata Angular, X-55). */
+  if (s === 'hidden') return SEEN_BY_READERS.has(id) ? {} : { hidden: '' };
   if (s === 'dragging') return { 'aria-grabbed': 'true' };
   if (s === 'sorted') return { 'aria-sort': 'ascending' };
   return {};
@@ -69,7 +72,8 @@ const SIGNAL = (s, v) => { const g = Object.values(v.parts || {}).map((p) => p.s
 const NATIVE_ROLES = ['range', 'toggle', 'choice', 'text-entry'];
 const NATIVE_KINDS = ['track', 'thumb', 'mark', 'well'];
 /* Hover, press and focus are the browser's own in use; data-prismata-state holds them for display. */
-const PSEUDO = { hover: ':hover', pressed: ':active', active: ':active', focus: ':focus-visible', 'focus-visible': ':focus-visible', focused: ':focus-visible' };
+/* A state named `active` is a trap, a step or an entry in use, never a pointer press (Prismata Svelte, X-16). */
+const PSEUDO = { hover: ':hover', pressed: ':active', focus: ':focus-visible', 'focus-visible': ':focus-visible', focused: ':focus-visible' };
 /* The native element a component's control is, and the part it stands at. */
 const NATIVE_AT = { 'text-entry': ['Well'], choice: ['Shell', 'Box'], toggle: ['Track'], range: ['Track'] };
 const FIELD_TYPE = { textarea: ['textarea', {}], 'json-input': ['textarea', {}], 'native-select': ['select', {}], 'number-input': ['input', { type: 'text', inputmode: 'numeric' }], 'password-input': ['input', { type: 'password' }], 'search-input': ['input', { type: 'search' }], 'text-input': ['input', { type: 'email' }], 'rich-text-surface': ['div', { role: 'textbox', 'aria-multiline': 'true', contenteditable: '' }] };
@@ -228,7 +232,7 @@ function build() {
         if (p.parts) walk(p.parts, path, drawsInside);
       });
       walk(c.parts, [], null);
-      const states = Object.fromEntries(Object.entries(c.states).map(([s, v]) => [s, { ...(PSEUDO[s] ? { live: PSEUDO[s] } : {}), 'data-pr-state': s, ...(v.family && v.family !== 'rest' && v.family !== 'content' ? { 'data-prismata-state': v.family } : {}), ...(v.family === 'signal' && SIGNAL(s, v) ? { 'data-prismata-signal': SIGNAL(s, v) } : {}), ...ATTRIBUTE(c.role, s) }]));
+      const states = Object.fromEntries(Object.entries(c.states).map(([s, v]) => [s, { ...(PSEUDO[s] ? { live: PSEUDO[s] } : {}), 'data-pr-state': s, ...(v.family && v.family !== 'rest' && v.family !== 'content' ? { 'data-prismata-state': v.family } : {}), ...(v.family === 'signal' && SIGNAL(s, v) ? { 'data-prismata-signal': SIGNAL(s, v) } : {}), ...ATTRIBUTE(c.role, s, c.id) }]));
       let root = rootOf(c, R), rootClass = 'pr-c-' + c.id;
       /* HTML allows no interactive element inside another (Prismata Svelte, F-02). Where the root and a part
          are both interactive: a part that is the whole control (a button's Button, a burger's Button)
