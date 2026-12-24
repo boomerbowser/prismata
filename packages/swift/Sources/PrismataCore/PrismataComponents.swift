@@ -167,7 +167,7 @@ public enum PrismataModel {
         public static let role: PrismataRole = .action
         public static let direction: PrismataDirection = .layer
         public static let sizing: PrismataSizing = PrismataSizing(kind: .hug, below: .grow)
-        public static let grows: [PrismataGrowth] = [PrismataGrowth(state: "copied", pattern: "B", subElement: "tick and label", axis: "width", side: "leading", size: "control.states.loading.progress.size", gap: "control.states.loading.progress.gap", enter: "copy-confirm", exit: "loading-out"), PrismataGrowth(state: "error", pattern: "A", subElement: "alert glyph", axis: "width", side: "leading", size: "control.states.loading.progress.size", gap: "control.states.loading.progress.gap", enter: "mark-in", exit: "loading-out")]
+        public static let grows: [PrismataGrowth] = [PrismataGrowth(state: "copied", pattern: "B", subElement: "tick and label", axis: "width", side: "replaces", enter: "copy-confirm", exit: "loading-out"), PrismataGrowth(state: "error", pattern: "B", subElement: "alert glyph and label", axis: "width", side: "replaces", enter: "mark-in", exit: "loading-out")]
         public enum Part: String, CaseIterable, Sendable { case button = "Button" }
         public enum State: String, CaseIterable, Sendable { case idle = "idle"; case copied = "copied"; case hover = "hover"; case pressed = "pressed"; case focus = "focus"; case error = "error" }
         public static let parts: [PrismataPart] = [PrismataPart(path: "Button", pattern: "button", variant: "neutral")]
@@ -986,7 +986,7 @@ public enum PrismataModel {
         public static let grows: [PrismataGrowth] = []
         public enum Part: String, CaseIterable, Sendable { case shell = "Shell"; case shellFill = "Shell/Fill"; case shellBadgeCount = "Shell/Badge count" }
         public enum State: String, CaseIterable, Sendable { case atRest = "at-rest" }
-        public static let parts: [PrismataPart] = [PrismataPart(path: "Shell", kind: "frame", surface: "frost"), PrismataPart(path: "Shell/Fill", kind: "pad", surface: "haze", geometry: ["corner": "shape.pill"]), PrismataPart(path: "Shell/Badge count", kind: "label", type: "caption")]
+        public static let parts: [PrismataPart] = [PrismataPart(path: "Shell", kind: "frame", surface: "frost"), PrismataPart(path: "Shell/Fill", kind: "pad", surface: "haze", form: "raised", geometry: ["corner": "shape.pill"]), PrismataPart(path: "Shell/Badge count", kind: "label", type: "caption")]
         public static let states: [PrismataState] = [PrismataState(name: "at-rest", family: .rest, changes: [PrismataPartChange(part: "Badge count", signal: .success)])]
         public static let motion: [PrismataRecipe] = [PrismataMotion.attention]
         public static let presets: [PrismataPreset] = []
@@ -1450,7 +1450,7 @@ public enum PrismataModel {
         public static let grows: [PrismataGrowth] = []
         public enum Part: String, CaseIterable, Sendable { case host = "Host"; case hostLight = "Host/Light"; case hostPad = "Host/Pad"; case hostGlyph = "Host/Glyph"; case hostLabel = "Host label"; case badge = "Badge"; case badgeFill = "Badge/Fill"; case badgeFillBadgeCount = "Badge/Fill/Badge count"; case dot = "Dot"; case emptyPlace = "Empty place" }
         public enum State: String, CaseIterable, Sendable { case count = "count"; case dot = "dot"; case zero = "zero"; case overflow = "overflow"; case hidden = "hidden" }
-        public static let parts: [PrismataPart] = [PrismataPart(path: "Host", kind: "shell", surface: "control", level: "float", role: .action), PrismataPart(path: "Host/Light", kind: "sheen"), PrismataPart(path: "Host/Pad", kind: "pad", surface: "haze"), PrismataPart(path: "Host/Glyph", kind: "symbol"), PrismataPart(path: "Host label", kind: "label", type: "label"), PrismataPart(path: "Badge", kind: "frame", surface: "frost", when: ["count", "zero", "overflow"]), PrismataPart(path: "Badge/Fill", kind: "pad", surface: "haze"), PrismataPart(path: "Badge/Fill/Badge count", kind: "label", type: "caption"), PrismataPart(path: "Dot", kind: "mark", when: ["dot"]), PrismataPart(path: "Empty place", kind: "mark", when: ["hidden"])]
+        public static let parts: [PrismataPart] = [PrismataPart(path: "Host", kind: "shell", surface: "control", level: "float", role: .action), PrismataPart(path: "Host/Light", kind: "sheen"), PrismataPart(path: "Host/Pad", kind: "pad", surface: "haze"), PrismataPart(path: "Host/Glyph", kind: "symbol"), PrismataPart(path: "Host label", kind: "label", type: "label"), PrismataPart(path: "Badge", kind: "frame", surface: "frost", when: ["count", "zero", "overflow"]), PrismataPart(path: "Badge/Fill", kind: "pad", surface: "haze", form: "raised"), PrismataPart(path: "Badge/Fill/Badge count", kind: "label", type: "caption"), PrismataPart(path: "Dot", kind: "mark", when: ["dot"]), PrismataPart(path: "Empty place", kind: "mark", when: ["hidden"])]
         public static let states: [PrismataState] = [PrismataState(name: "count", family: .content), PrismataState(name: "dot", family: .content), PrismataState(name: "zero", family: .quiet), PrismataState(name: "overflow", family: .content), PrismataState(name: "hidden", family: .quiet)]
         public static let motion: [PrismataRecipe] = [PrismataMotion.highlight, PrismataMotion.attention]
         public static let presets: [PrismataPreset] = []
@@ -1898,7 +1898,7 @@ public enum PrismataModel {
         public static let grows: [PrismataGrowth] = []
         public enum Part: String, CaseIterable, Sendable { case shell = "Shell"; case shellFill = "Shell/Fill"; case shellFillTrend = "Shell/Fill/Trend"; case shellFillDelta = "Shell/Fill/Delta" }
         public enum State: String, CaseIterable, Sendable { case positive = "positive"; case negative = "negative"; case neutral = "neutral" }
-        public static let parts: [PrismataPart] = [PrismataPart(path: "Shell", kind: "frame", surface: "frost"), PrismataPart(path: "Shell/Fill", kind: "pad", surface: "haze"), PrismataPart(path: "Shell/Fill/Trend", kind: "symbol"), PrismataPart(path: "Shell/Fill/Delta", kind: "label", type: "caption")]
+        public static let parts: [PrismataPart] = [PrismataPart(path: "Shell", kind: "frame", surface: "frost"), PrismataPart(path: "Shell/Fill", kind: "pad", surface: "haze", form: "raised"), PrismataPart(path: "Shell/Fill/Trend", kind: "symbol"), PrismataPart(path: "Shell/Fill/Delta", kind: "label", type: "caption")]
         public static let states: [PrismataState] = [PrismataState(name: "positive", family: .signal, changes: [PrismataPartChange(part: "Shell", signal: .success)]), PrismataState(name: "negative", family: .signal, changes: [PrismataPartChange(part: "Shell", signal: .danger)]), PrismataState(name: "neutral", family: .signal)]
         public static let motion: [PrismataRecipe] = [PrismataMotion.highlight]
         public static let presets: [PrismataPreset] = []

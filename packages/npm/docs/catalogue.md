@@ -1856,7 +1856,7 @@ Overlapping avatars with an overflow count. Four avatars. When overflowing, an o
 
 ### Badge
 
-A small count or label attached to a host element. A Resin shell holding its light, a Haze pad and a glyph and a host label. When count, zero or overflow, a Frost panel holding a Haze fill with a badge count. When dot, a dot. When hidden, an empty place.
+A small count or label attached to a host element. A Resin shell holding its light, a Haze pad and a glyph and a host label. When count, zero or overflow, a Frost panel holding a raised Haze fill with a badge count. When dot, a dot. When hidden, an empty place.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>count, dot, zero, overflow, hidden</td></tr>
@@ -2360,7 +2360,7 @@ Direction and magnitude of a change. A figure, a trend glyph and a change. Up ma
 
 ### Delta badge
 
-A compact signed change. A Frost panel holding a Haze fill with a trend glyph and a delta. Positive marks the shell with the success pair. Negative marks the shell with the danger pair.
+A compact signed change. A Frost panel holding a raised Haze fill with a trend glyph and a delta. Positive marks the shell with the success pair. Negative marks the shell with the danger pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>positive, negative, neutral</td></tr>
@@ -4133,7 +4133,7 @@ A from-to price, or a from price. A price range.
 
 ### Discount badge
 
-A reduction, as an amount or a percentage. A Frost panel holding a Haze fill and a badge count. At rest paints the badge count with the success pair.
+A reduction, as an amount or a percentage. A Frost panel holding a raised Haze fill and a badge count. At rest paints the badge count with the success pair.
 
 <div class="pr-table-scroll"><table class="pr-table pr-table-properties"><tbody>
 <tr><th scope="row">States</th><td>at-rest</td></tr>

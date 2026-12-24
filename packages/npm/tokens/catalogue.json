@@ -4393,7 +4393,7 @@
         {
           "id": "badge",
           "name": "Badge",
-          "anatomy": "A Resin shell holding its light, a Haze pad and a glyph and a host label. When count, zero or overflow, a Frost panel holding a Haze fill with a badge count. When dot, a dot. When hidden, an empty place.",
+          "anatomy": "A Resin shell holding its light, a Haze pad and a glyph and a host label. When count, zero or overflow, a Frost panel holding a raised Haze fill with a badge count. When dot, a dot. When hidden, an empty place.",
           "states": [
             "count",
             "dot",
@@ -5479,7 +5479,7 @@
         {
           "id": "delta-badge",
           "name": "Delta badge",
-          "anatomy": "A Frost panel holding a Haze fill with a trend glyph and a delta. Positive marks the shell with the success pair. Negative marks the shell with the danger pair.",
+          "anatomy": "A Frost panel holding a raised Haze fill with a trend glyph and a delta. Positive marks the shell with the success pair. Negative marks the shell with the danger pair.",
           "states": [
             "positive",
             "negative",
@@ -9080,7 +9080,7 @@
         {
           "id": "discount-badge",
           "name": "Discount badge",
-          "anatomy": "A Frost panel holding a Haze fill and a badge count. At rest paints the badge count with the success pair.",
+          "anatomy": "A Frost panel holding a raised Haze fill and a badge count. At rest paints the badge count with the success pair.",
           "states": [
             "at-rest"
           ],
