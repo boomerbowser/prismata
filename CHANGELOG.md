@@ -6,6 +6,11 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.10.0] - 2026-12-24
+
+Prismata 5.10 publishes the native motion recipes the baseline draws: sheets, swipes, focus at room distance and
+the rest, for every library that is not on the web. It changes no token and nothing the web plays.
+
 ### Added
 
 - **The native motion recipes** (R-71): `tokens/native-recipes.json` (`@prismata/core/native-recipes`) publishes the eleven movements the baseline
