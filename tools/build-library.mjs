@@ -63,6 +63,8 @@ run('tools/build-conformance-springs.mjs');
    After the states, which they read. */
 run('tools/build-typed-exports.cjs');
 /* The rest of the Swift package: palettes, paint, motion and the component model. */
+/* The native motion recipes (R-71), from the baseline's record, before the Swift package reads them. */
+run('tools/build-native-recipes.cjs');
 run('tools/build-swift-core.cjs');
 /* The icon set as path data, and its Rust, Kotlin and Swift forms (PrismataIcons). */
 run('tools/build-icon-exports.cjs');

@@ -90,8 +90,10 @@ public struct PrismataFrame: Hashable, Sendable {
     public let offset: Double, transform: [PrismataTransform], clip: PrismataClip?, opacity: Double?
     /// The part's width, a skeleton band's place, the loading slot and a soft flow's reach.
     public let width, sweep, slot: PrismataMeasure?, flowReach: Double?
-    init(offset: Double, transform: [PrismataTransform] = [], clip: PrismataClip? = nil, opacity: Double? = nil, width: PrismataMeasure? = nil, sweep: PrismataMeasure? = nil, slot: PrismataMeasure? = nil, flowReach: Double? = nil) {
-        self.offset = offset; self.transform = transform; self.clip = clip; self.opacity = opacity; self.width = width; self.sweep = sweep; self.slot = slot; self.flowReach = flowReach
+    /// Native recipes: the share of a swiped row's width its first action takes, and how far a strip has grown to full view (0 to 1).
+    public let reveal, grow: Double?
+    init(offset: Double, transform: [PrismataTransform] = [], clip: PrismataClip? = nil, opacity: Double? = nil, width: PrismataMeasure? = nil, sweep: PrismataMeasure? = nil, slot: PrismataMeasure? = nil, flowReach: Double? = nil, reveal: Double? = nil, grow: Double? = nil) {
+        self.offset = offset; self.transform = transform; self.clip = clip; self.opacity = opacity; self.width = width; self.sweep = sweep; self.slot = slot; self.flowReach = flowReach; self.reveal = reveal; self.grow = grow
     }
 }
 /// A recipe's spring. `response` and `dampingFraction` are SwiftUI's own parameters.
@@ -105,15 +107,19 @@ public struct PrismataBendTrack: Hashable, Sendable {
 public struct PrismataStagger: Hashable, Sendable { public let step, maxMarks: Double }
 public struct PrismataMotionPart: Hashable, Sendable { public let part: String, delay, duration: Double, easing: PrismataEase }
 /// One motion recipe. Durations are in ms. `bend`, `tint` and `depth` hold one entry a frame;
-/// `groove` is the state of the track the part moves in.
+/// `groove` is the state of the track the part moves in. A `depth` of "rest" is the element's own resting level.
 public struct PrismataRecipe: Hashable, Sendable {
     public let id, category: String, duration: Double, frames: [PrismataFrame], spring: PrismataSpring?
     public let reduced, material, signature: String, timing: PrismataTiming
     public let bend: [PrismataBendTrack], tint: [Double], depth: [String], groove: String?
     public let loops, neverOvershoots: Bool, stagger: PrismataStagger?, arrival: String?, parts: [PrismataMotionPart]
-    init(id: String, category: String, duration: Double, frames: [PrismataFrame], spring: PrismataSpring? = nil, reduced: String, material: String, signature: String, timing: PrismataTiming, bend: [PrismataBendTrack] = [], tint: [Double] = [], depth: [String] = [], groove: String? = nil, loops: Bool = false, neverOvershoots: Bool = false, stagger: PrismataStagger? = nil, arrival: String? = nil, parts: [PrismataMotionPart] = []) {
+    /// The element that loses the state plays the recipe backwards in this share of its duration (focus-move).
+    public let leavingDurationRatio: Double?
+    /// The spring to use where the movement must not pass its end (a sheet at its full detent).
+    public let criticalSpring: PrismataSpring?
+    init(id: String, category: String, duration: Double, frames: [PrismataFrame], spring: PrismataSpring? = nil, reduced: String, material: String, signature: String, timing: PrismataTiming, bend: [PrismataBendTrack] = [], tint: [Double] = [], depth: [String] = [], groove: String? = nil, loops: Bool = false, neverOvershoots: Bool = false, stagger: PrismataStagger? = nil, arrival: String? = nil, parts: [PrismataMotionPart] = [], leavingDurationRatio: Double? = nil, criticalSpring: PrismataSpring? = nil) {
         self.id = id; self.category = category; self.duration = duration; self.frames = frames; self.spring = spring; self.reduced = reduced; self.material = material; self.signature = signature; self.timing = timing
-        self.bend = bend; self.tint = tint; self.depth = depth; self.groove = groove; self.loops = loops; self.neverOvershoots = neverOvershoots; self.stagger = stagger; self.arrival = arrival; self.parts = parts
+        self.bend = bend; self.tint = tint; self.depth = depth; self.groove = groove; self.loops = loops; self.neverOvershoots = neverOvershoots; self.stagger = stagger; self.arrival = arrival; self.parts = parts; self.leavingDurationRatio = leavingDurationRatio; self.criticalSpring = criticalSpring
     }
 }
 public enum PrismataEdge: String, Sendable { case left, right, top, bottom }

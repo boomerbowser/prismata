@@ -417,6 +417,29 @@ correct is a material question; see the signature policy below.
 
 <!-- /generated:recipes -->
 
+## Native recipes
+
+Eleven movements belong to a phone, a tablet, a desktop or a television and not to the web: sheets (`sheet-in`,
+`sheet-out`, `sheet-detent`), swipes on a row (`swipe-reveal`, `swipe-commit`), a pull to refresh
+(`refresh-pull`), focus at room distance (`focus-move`), a preview rising from a long press (`preview-lift`), a
+strip growing to full view (`detail-expand`, `detail-collapse`) and following the keyboard (`keyboard-track`).
+The baseline draws them (R-71), and `tokens/native-recipes.json` publishes them from its record. The web's player
+doesn't play them, so they aren't in `motion-recipes.json`.
+
+Each has its frames as numbers, its material tracks, its part-way frame and its spring with every platform's
+parameters. Three things are particular to them:
+
+- `reveal` is the share of a swiped row's width its first action takes, and `grow` is how far a strip has grown
+  to full view, from 0 to 1.
+- `focus-move` never overshoots, and has `leaving`: the element that loses focus plays it backwards in two
+  thirds of the time.
+- `sheet-detent` has `springCritical`, for the full detent, so a full sheet never passes the top edge.
+  `keyboard-track` has no duration and no frames: the composer follows the keyboard's own edge.
+
+The same file holds the motion tiers and the device classes, which say how much of a recipe each kind of device
+plays. In Swift the ten that have frames are `PrismataMotion.focusMove` and the rest, listed in
+`PrismataMotion.native`.
+
 ## The shader contract
 
 <!-- generated:shaders -->
