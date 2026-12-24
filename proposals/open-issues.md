@@ -78,6 +78,16 @@ reproduced, and not tested in a hidden window.
 **Closing it.** Test `dialog-out` in a hidden and in an occluded window in the three engines. If it stalls,
 settle the promise from a timer as well as the clock.
 
+### D-48. The static count class draws a smaller badge than the board
+
+**What is wrong.** `.pr-frost-haze.count` draws a 20px circle that grows to a pill, its Haze filled to its own
+edge. The board (06 Data display, badge) draws a pill 32 high with raised Haze 2 inside its Frost frame
+(Meridian, 24 December 2026). The web map gives a library the board's parts; markup written by hand with the
+class gets the 20px one.
+
+**Closing it.** Draw `.count` as the board does, compare it with the board in both modes, and check what the
+design-system site and Prismata React use it for first.
+
 ## Closed most recently
 
 | Closed | Entries | How |
