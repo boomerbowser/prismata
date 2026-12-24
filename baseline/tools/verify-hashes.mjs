@@ -59,6 +59,8 @@ export function verifyBoards(dir = BOARDS, manifest = BOARDS_MANIFEST, folder = 
     else if (sha(fs.readFileSync(path.join(folder, doc + '.sketch'))) !== record.documents[doc]) fails.push(`${doc}: changed since the boards were exported; re-export them (export-boards.mjs, on a Mac)`);
   }
   if (!Object.keys(pictures).length) fails.push('the boards manifest lists no pictures');
+  // The pictures are not in git (boards-archive.mjs fetch brings them): without them the documents are still checked.
+  if (!fs.existsSync(dir)) return { fails, checked: Object.keys(pictures).length, pictures: false };
   for (const [name, want] of Object.entries(pictures)) {
     const file = path.join(dir, name);
     if (!fs.existsSync(file)) { fails.push(`${name}: missing`); continue; }
@@ -80,5 +82,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   console.log(`all ${checked} reference pictures match their manifest`);
   const boards = verifyBoards();
   if (boards.fails.length) { console.error(boards.fails.join('\n')); process.exit(1); }
-  console.log(`all ${boards.checked} boards match their manifest`);
+  console.log(boards.pictures === false ? `the ${boards.checked} boards' documents match the manifest; the pictures are not here (node baseline/tools/boards-archive.mjs fetch)` : `all ${boards.checked} boards match their manifest`);
 }

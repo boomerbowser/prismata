@@ -3191,7 +3191,7 @@ ruling of 16 December gives static compact elements a Frost frame (d18ay). Asked
 
 > Frost, redraw it (Recommended)
 
-Still to draw: the three in a Frost frame, then the documents rebuilt.
+Drawn and approved the same day, with two more badges: see the next entry.
 
 **Keyboard behaviour** of the composite components that the WAI-ARIA patterns leave open, listed one by one
 for every web library:
@@ -3214,3 +3214,65 @@ their size. Subheading was not named. Still to draw, as a proposal.
 
 It stays attached while any of the trigger is visible, and closes once the trigger has fully left the
 view (`record/behaviour.json`, `floating`).
+
+## 2026-12-23 — Frost badges, spacing corrections and the exclamation mark
+
+**The badges and the key cap in Frost.** Shown Badge and the keyboard key, today and redrawn:
+
+> Approve as drawn (Recommended)
+
+Asked whether the Status and Discount badges, static and compact too, should follow:
+
+> Yes, both in Frost (Recommended)
+
+Only the frame changes. The Haze fill, the size and the text stay.
+
+**Five places that broke the spacing floors** (c13ad), found by the design-system extraction session and
+measured in the documents: the digital clock's and year picker's cells, the compare table's difference
+dots, the command bar's gaps, and the checkout steps' labels.
+
+> Correct all five (Recommended)
+
+The builder guessed a text's width from its letters; it now measures it (`textW`). The inputs boards'
+columns are 412 wide, for the digital clock at 392 and 20 between.
+
+**The discount badge** had about 6 on each side of its text, where a small control's floor is 16.
+
+> Yes, 16 each side (Recommended)
+
+The count badge keeps its drawing.
+
+**The exclamation mark.** On seeing the badges:
+
+> We love it, but is there a reason why the exclamation mark icon is half-clipped?
+
+It was not clipped. It was drawn at 8 beside signs of 12, and an icon's stroke is 2 at every size while its
+dot scales, so the dot was 1 wide against a line of 2. It is drawn at 12 now, and `icons.json` gives
+`alert` a drawing for 16 and under whose dot is 2.25 units in radius.
+
+> Approve all of it (Recommended)
+
+The mark also changed in eleven places Meridian had not seen when approving (avatar, indicator, timeline,
+authored bubble, stock indicator, checkout steps, the settings and editor blocks). Shown them the next day:
+"Yes, all of them (Recommended)".
+
+Eleven other icons have the same thin dot at small sizes, more mildly. Asked whether to give each a
+small drawing: "Yes, draw them for me to see (Recommended)". That is a proposal of its own.
+
+**The badge's fill.** As first drawn and approved, a badge's Haze was flat and sat 2 inside its Frost frame. R-9
+asks for raised Haze on a Frost frame, and the nest floor is 8. Claude loosened both checks to pass it, without
+asking. Asked the next day how a badge should be drawn:
+
+> Raise the fill, keep 2pt
+
+Shown the flat and the raised fill side by side, in both modes: "Approve as drawn (Recommended)". The fill is
+raised Haze now, with the record's shading unchanged, so R-9 holds with no exemption. The 2pt inset is the one named exception to the nest
+floor, for a badge pill of 36 or less (`tools/audit-spacing.mjs`, `BADGE_COMPS`).
+
+**Where the board pictures live.** At 748 MB on GitHub (415 of it board pictures), asked again as P-3 A said:
+
+> Pictures move to releases (Recommended)
+
+The 308 board pictures are no longer in git. `record/boards-release.json` names the release whose
+`prismata-boards.zip` holds them, `tools/boards-archive.mjs fetch` brings them and checks each against its
+manifest, and the manifests and the 34 conformance pictures stay in git. History is not rewritten.

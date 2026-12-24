@@ -66,25 +66,27 @@
    "parts": [
     {
      "name": "Shell",
-     "kind": "shell",
-     "surface": "status",
+     "kind": "frame",
+     "surface": "frost",
      "parts": [
       {
        "name": "Fill",
        "kind": "pad",
-       "drawnAs": "Haze",
+       "drawnAs": "Haze raised",
        "surface": "haze",
        "parts": [],
        "geometry": {
         "corner": "shape.pill"
-       }
+       },
+       "form": "raised"
       },
       {
        "name": "Badge count",
        "kind": "label",
        "type": "caption"
       }
-     ]
+     ],
+     "drawnAs": "Frost"
     }
    ],
    "states": {

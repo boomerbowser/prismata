@@ -29,18 +29,18 @@ test('the committed icon exports are what a fresh build writes', () => {
 
 test('every icon in the manifest is a file and has geometry, and nothing else does', () => {
   const ids = manifest.icons.map((i) => i.id).sort();
-  assert.equal(ids.length, 1065);
+  assert.equal(ids.length, 1066);
   assert.deepEqual(Object.keys(geometry.icons).sort(), ids);
   for (const id of ids) assert.ok(fs.existsSync(path.join(npm, 'assets/icons', `${id}.svg`)), `${id}.svg`);
   const files = fs.readdirSync(path.join(npm, 'assets/icons')).filter((f) => f.endsWith('.svg')).map((f) => f.slice(0, -4)).sort();
   assert.deepEqual(files, ids);
-  assert.equal(Object.values(geometry.icons).filter((i) => i.source === 'prismata').length, 122);
+  assert.equal(Object.values(geometry.icons).filter((i) => i.source === 'prismata').length, 123);
   for (const [id, i] of Object.entries(geometry.icons)) {
     assert.ok(i.stroke || i.fill, `${id} draws nothing`);
     if (i.small) assert.equal(geometry.icons[i.small].smallOf, id);
     assert.match(`${i.stroke} ${i.fill}`.trim(), /^([MLCZ]( -?\d+(\.\d+)?)* ?)*$/, `${id}: only M, L, C and Z`);
   }
-  assert.equal(Object.values(geometry.icons).filter((i) => i.small).length, 5);
+  assert.equal(Object.values(geometry.icons).filter((i) => i.small).length, 6);
 });
 
 test("Prismata's own files draw what the sprite's symbols draw", () => {
@@ -142,7 +142,7 @@ fn main() {
   execFileSync('rustc', ['--edition', '2021', '-O', '-o', path.join(dir, 'main'), path.join(dir, 'main.rs')], { env, stdio: 'pipe' });
   const [count, segs] = execFileSync(path.join(dir, 'main'), { encoding: 'utf8' }).trim().split(' ').map(Number);
   const want = Object.values(geometry.icons).reduce((n, i) => n + `${i.stroke} ${i.fill}`.split(' ').filter((t) => /^[MLCZ]$/.test(t)).length, 0);
-  assert.equal(count, 1065);
+  assert.equal(count, 1066);
   assert.equal(segs, want);
 });
 
@@ -161,5 +161,5 @@ print(PrismataIcon.count, drawn, empty, PrismataIcon.named("nope") == nil, Int(c
 `);
   execFileSync('swiftc', ['-O', '-o', path.join(dir, 'main'), OUT.swift, path.join(dir, 'main.swift')], { env, stdio: 'pipe' });
   /* close is drawn from 5 to 19 on the 24 grid: 10 to 38 at 48pt. */
-  assert.equal(execFileSync(path.join(dir, 'main'), { encoding: 'utf8' }).trim(), '1065 1065 0 true 10 38');
+  assert.equal(execFileSync(path.join(dir, 'main'), { encoding: 'utf8' }).trim(), '1066 1066 0 true 10 38');
 });

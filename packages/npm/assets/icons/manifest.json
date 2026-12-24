@@ -68,7 +68,7 @@
     "Rich text",
     "Brand and interface"
   ],
-  "total": 1065,
+  "total": 1066,
   "required": [
     "heading-2",
     "heading-3",
@@ -84,7 +84,7 @@
   ],
   "sources": {
     "prismata": {
-      "count": 122,
+      "count": 123,
       "license": "Original work"
     },
     "lucide": {
@@ -164,7 +164,17 @@
         "toast (attention)",
         "copy-button (error)",
         "symbol well"
-      ]
+      ],
+      "small": "alert-16"
+    },
+    {
+      "id": "alert-16",
+      "name": "Alert (16px)",
+      "source": "prismata",
+      "license": "original",
+      "group": "Signals",
+      "drawnFor": 16,
+      "smallOf": "alert"
     },
     {
       "id": "alert-circle",

@@ -78,7 +78,7 @@
   "B": {
    "name": "The slot changes what it holds",
    "axis": "width",
-   "says": "The ring leaves and a tick takes the same slot; the label changes, and the control takes the new label's width. Then the tick leaves and the slot closes."
+   "says": "The ring leaves and a tick takes the same slot; the label changes, and the control takes the new label's width. Then the tick leaves and the slot closes. Where the control already has an icon (the copy button), the tick or alert glyph stands in the icon's own place and no slot opens: the width changes with the label alone (04 Actions, copy-button copied and error; side `replaces`)."
   },
   "C": {
    "name": "An indicator inside a field",

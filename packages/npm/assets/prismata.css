@@ -2233,16 +2233,46 @@ input[type=file]::file-selector-button {
     -webkit-backdrop-filter:none;
     backdrop-filter:none
 }
-span.pr-status {
+/* A status badge as 06 Data display draws it (statusBadgeCell; Meridian, 23 December 2026): static, so framed in
+ * Frost, with no Haze pad and no sheen. A pill 43 high, its symbol well 27 wide and 8 inside, the word 8 after it. */
+:is(span,div).pr-status {
+    box-sizing:border-box;
+    gap:8px;
+    min-height:43px;
     border-color:var(--pr-rim);
-    border-radius:18px;
-    padding:12px 18px
+    border-radius:999px;
+    padding:7px 15px;
+    font-size:var(--pr-text-label-size,16px);
+    font-weight:700;
+    background:url('grain-overlay.svg'),var(--pr-frost-fill);
+    box-shadow:var(--pr-shadow-panel);
+    -webkit-backdrop-filter:blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness));
+    backdrop-filter:blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))
 }
-span.pr-status>span {
+:is(span,div).pr-status::before,
+:is(span,div).pr-status::after {
+    content:none
+}
+:is(span,div).pr-status:has(> span:first-child) {
+    padding-inline-start:7px
+}
+@media (prefers-reduced-transparency:reduce) {
+:is(span,div).pr-status {
+    background:var(--pr-surface);
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none
+}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+:is(span,div).pr-status {
+    background:var(--pr-surface)
+}
+}
+:is(span,div).pr-status>span:first-child {
     display:inline-grid;
     place-items:center;
-    min-width:24px;
-    height:24px;
+    min-width:27px;
+    height:27px;
     border-radius:50%;
     background:var(--status-surface);
     color:var(--status-ink);
@@ -2403,16 +2433,21 @@ span.pr-status>span {
 .pr-table .pr-table-resizer {
     position:absolute;
     inset-block:6px;
-    inset-inline-end:-8px;
+    /* inside its own cell: a grip across the boundary is half covered by the next header's band when that
+       column is resizable too (Prismata React, 5.8.0) */
+    inset-inline-end:0;
     width:16px;
     z-index:2;
     padding:0;
     border:0;
     border-radius:8px;
-    background:linear-gradient(var(--pr-outline),var(--pr-outline)) center/2px 20px no-repeat;
+    background:linear-gradient(var(--pr-outline),var(--pr-outline)) 100% 50%/2px 20px no-repeat;
     box-shadow:none;
     cursor:col-resize;
     touch-action:none
+}
+.pr-table .pr-table-resizer:dir(rtl) {
+    background-position:0 50%
 }
 .pr-table[data-resizing] .pr-table-resizer[data-resizing] {
     background-image:linear-gradient(var(--pr-primary),var(--pr-primary))
@@ -2509,7 +2544,7 @@ input[type=range]::-webkit-slider-thumb {
     background:ButtonText;
     border-color:Canvas
 }
-span.pr-status>span {
+:is(span,div).pr-status>span:first-child {
     background:Canvas;
     color:CanvasText
 }

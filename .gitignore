@@ -26,3 +26,7 @@ CODEX.md
 .env
 .env.*
 !.env.example
+
+# The board pictures: in GitHub releases, not in git (node baseline/tools/boards-archive.mjs fetch)
+baseline/record/boards/
+baseline/record/native-boards/

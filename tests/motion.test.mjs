@@ -253,3 +253,12 @@ test('an interrupting movement starts from the shading the last one had reached 
   const src = readFileSync(new URL('../packages/npm/assets/motion.js', import.meta.url), 'utf8');
   assert.match(src, /const present=recipe\.loop\|\|options\.measured\?null:presentFrame\(element\);\n\s*stop\(element\)/, 'read before the running movement is stopped');
 });
+
+test('@prismata/core/motion has no top-level await, and loads on a server without a window (Prismata Angular, X-43)', () => {
+  for (const f of ['motion.js', 'motion-setup.js']) assert.doesNotMatch(readFileSync(resolve(ROOT, 'packages/npm', f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''), /\bawait\b/, f);
+  const player = readFileSync(resolve(ROOT, 'packages/npm/assets/motion.js'), 'utf8');
+  assert.match(player, /if\(!root\|\|typeof document==='undefined'\|\|root\.PrismataMotion\)return;/);
+  assert.doesNotThrow(() => new Function(player)(), 'the player, with no window');
+  const setup = readFileSync(resolve(ROOT, 'packages/npm/motion.js'), 'utf8');
+  assert.ok(setup.indexOf("'./motion-setup.js'") < setup.indexOf("'./assets/motion.js'"), 'the globals are set before the player reads them');
+});

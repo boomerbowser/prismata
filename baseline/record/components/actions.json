@@ -147,20 +147,16 @@
      "pattern": "B",
      "subElement": "tick and label",
      "axis": "width",
-     "side": "leading",
-     "size": "control.states.loading.progress.size",
-     "gap": "control.states.loading.progress.gap",
+     "side": "replaces",
      "enter": "copy-confirm",
      "exit": "loading-out"
     },
     {
      "state": "error",
-     "pattern": "A",
-     "subElement": "alert glyph",
+     "pattern": "B",
+     "subElement": "alert glyph and label",
      "axis": "width",
-     "side": "leading",
-     "size": "control.states.loading.progress.size",
-     "gap": "control.states.loading.progress.gap",
+     "side": "replaces",
      "enter": "mark-in",
      "exit": "loading-out"
     }

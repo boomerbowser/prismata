@@ -6,8 +6,38 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.9.0] - 2026-12-23
+
+Prismata 5.9 follows a baseline change Meridian approved: badges and key caps are framed in Frost, six places
+keep their spacing floors, and the exclamation mark is drawn at the size of its sister signs. Interrupted
+movements no longer jump. No token changes.
+
+### Changed
+
+- **Badges and key caps are framed in Frost**, as every static compact element is: Badge, Delta badge, Status
+  badge, Discount badge and the keyboard key. In the component model and the web map their frame is `frost`
+  (`pr-frost`); part names are the same. `.pr-status` on a `span` or `div` draws the status badge as the board
+  does: a Frost pill 43 high, with no Haze pad and no sheen. Its symbol is its first child.
+  A badge's Haze fill is raised and sits 2 inside its frame.
+- In the web map, a raised or dipped Haze part keeps its form: `pr-haze raised` or `pr-haze dipped`. It was
+  plain `pr-haze`.
+- The copy button's tick, and its alert glyph, stand in the copy icon's own place, as the board draws them;
+  `grows` says side `replaces`. No slot opens.
+- **Six drawings keep their spacing floors**: the digital clock's and year picker's cells are wider, the compare
+  table's difference dots sit inside the fill, the command bar's gaps are 16, the checkout steps' labels are
+  centred, and the discount badge has 16 each side of its text.
+- **The exclamation mark** (`alert`) is drawn at 12 beside the other signs, and has a small drawing, `alert-16`,
+  whose dot is as heavy as its line.
+- The baseline's board pictures are no longer in the repository. `node baseline/tools/boards-archive.mjs fetch`
+  brings them from the release named in `baseline/record/boards-release.json`.
+
 ### Fixed
 
+- `@prismata/core/motion` no longer uses a top-level `await`, which a zone.js Angular application's build
+  refuses. It also loads on a server without failing.
+- The web map no longer puts the `hidden` attribute on visually hidden content or a skip link at rest, which
+  took them out of the accessibility tree and the tab order. A state named `active` is no longer `:active`.
+- A resizable table's grip sits inside its own column's end, so the next header no longer covers half of it.
 - A movement that interrupts another starts from where the element is, with its opacity and its shading, and
   not from its own first frame. A press let go early springs back from where it was, and a menu reopened
   while it closes no longer blinks out first. `presets.materialFrames` takes the shading as a fourth argument.

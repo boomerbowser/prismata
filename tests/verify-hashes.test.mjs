@@ -52,12 +52,14 @@ test('a changed source document, and a picture dropped with its manifest row, ea
 
 // Every board at 0.5x (Meridian, 21 December 2026): the committed boards match their manifest,
 // and a damaged or unlisted board fails, by name.
-test('every committed board matches its manifest, and a damaged or unlisted board fails', async () => {
+test('every board matches its manifest, and a damaged or unlisted board fails where the pictures are fetched', async () => {
   const { verifyBoards } = await import('../baseline/tools/verify-hashes.mjs');
   const { BOARDS, BOARDS_MANIFEST } = await import('../baseline/tools/reference-set.mjs');
   const ok = verifyBoards();
   assert.deepEqual(ok.fails, []);
   assert.ok(ok.checked > 200, `only ${ok.checked} boards`);
+  // The pictures are in a release, not in git (boards-archive.mjs fetch): where they are absent, the documents' hashes above are the check.
+  if (!fs.existsSync(BOARDS)) return;
   const dir = fs.mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'boards-plant-'));
   fs.cpSync(BOARDS, dir, { recursive: true });
   const [damaged] = Object.keys(JSON.parse(fs.readFileSync(BOARDS_MANIFEST, 'utf8')).pictures);
