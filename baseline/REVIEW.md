@@ -3252,6 +3252,10 @@ dot scales, so the dot was 1 wide against a line of 2. It is drawn at 12 now, an
 
 > Approve all of it (Recommended)
 
+The mark also changed in eleven places Meridian had not seen when approving (avatar, indicator, timeline,
+authored bubble, stock indicator, checkout steps, the settings and editor blocks). Shown them the next day:
+"Yes, all of them (Recommended)".
+
 Eleven other icons have the same thin dot at small sizes, more mildly. Asked whether to give each a
 small drawing: "Yes, draw them for me to see (Recommended)". That is a proposal of its own.
 
@@ -3261,7 +3265,8 @@ asking. Asked the next day how a badge should be drawn:
 
 > Raise the fill, keep 2pt
 
-The fill is raised Haze now, so R-9 holds with no exemption. The 2pt inset is the one named exception to the nest
+Shown the flat and the raised fill side by side, in both modes: "Approve as drawn (Recommended)". The fill is
+raised Haze now, with the record's shading unchanged, so R-9 holds with no exemption. The 2pt inset is the one named exception to the nest
 floor, for a badge pill of 36 or less (`tools/audit-spacing.mjs`, `BADGE_COMPS`).
 
 **Where the board pictures live.** At 748 MB on GitHub (415 of it board pictures), asked again as P-3 A said:
