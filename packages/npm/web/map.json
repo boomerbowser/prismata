@@ -3051,7 +3051,6 @@
      "data-pr-state": "at-rest"
     },
     "active": {
-     "live": ":active",
      "data-pr-state": "active",
      "data-prismata-state": "dipped",
      "on": {
@@ -12055,7 +12054,6 @@
      }
     },
     "active": {
-     "live": ":active",
      "data-pr-state": "active"
     },
     "focus-visible": {
@@ -20055,7 +20053,6 @@
      "data-pr-state": "at-rest"
     },
     "active": {
-     "live": ":active",
      "data-pr-state": "active",
      "data-prismata-state": "dipped",
      "on": {
@@ -22612,10 +22609,8 @@
     "hidden": {
      "data-pr-state": "hidden",
      "data-prismata-state": "quiet",
-     "hidden": "",
      "on": {
-      "data-prismata-state": "Control",
-      "hidden": "root"
+      "data-prismata-state": "Control"
      }
     },
     "focusable": {
@@ -22659,10 +22654,8 @@
     "hidden": {
      "data-pr-state": "hidden",
      "data-prismata-state": "quiet",
-     "hidden": "",
      "on": {
-      "data-prismata-state": "Skip link",
-      "hidden": "root"
+      "data-prismata-state": "Skip link"
      }
     },
     "focused": {
@@ -22715,7 +22708,6 @@
      }
     },
     "active": {
-     "live": ":active",
      "data-pr-state": "active",
      "data-prismata-state": "dipped",
      "on": {
