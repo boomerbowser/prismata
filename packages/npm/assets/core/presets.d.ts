@@ -89,7 +89,7 @@ export function alignShadows(lists: Array<string | PrismataShadowLayer[]>): Pris
 /** Two aligned lists mixed: 0 is the first, 1 the second. */
 export function mixShadows(a: PrismataShadowLayer[], b: PrismataShadowLayer[], t: number): PrismataShadowLayer[];
 /** A recipe's material tracks as a box-shadow (and a tint) per keyframe; null when it has none to animate. */
-/** `own` is the element's own box-shadow: where the movement rests (an arrival's end, an exit's start) it takes the element's own shading rather than the level's token. */
-export function materialFrames(recipe: { keyframes: Array<{ offset?: number }>; tracks?: PrismataMaterialTracks }, shadows: PrismataMaterialShadows, own?: string): PrismataMaterialFrame[] | null;
+/** `own` is the element's own box-shadow: where the movement rests (an arrival's end, an exit's start) it takes the element's own shading rather than the level's token. `from` is the box-shadow an interrupted movement had reached: the first frame is that shading. */
+export function materialFrames(recipe: { keyframes: Array<{ offset?: number }>; tracks?: PrismataMaterialTracks }, shadows: PrismataMaterialShadows, own?: string, from?: string): PrismataMaterialFrame[] | null;
 /** The record's frame half-way through a movement (R-36, 18A). */
 export function partWayFrame(recipe: { partWay?: unknown }): unknown | null;

@@ -240,3 +240,16 @@ test('an arrival rests on the element\'s own shading, not on the level\'s token'
   assert.doesNotMatch(without[without.length - 1].boxShadow, /255, 255, 255, 0\.6/);
   assert.equal(P.materialFrames(arrival, shadows, undefined).length, without.length);
 });
+
+test('an interrupting movement starts from the shading the last one had reached (Prismata Svelte, F-05)', () => {
+  const s = shadowsFor('light'), P = presets, release = recipes().find((r) => r.id === 'release');
+  const half = P.alignShadows([s.rest, s.dipped]), reached = P.formatShadow(P.mixShadows(half[0], half[1], 0.5));
+  const frames = P.materialFrames(release, s, s.rest, reached), plain = P.materialFrames(release, s, s.rest);
+  const seen = (css) => P.parseShadow(css).filter((l) => l.rgba[3] > 0).map(P.formatLayer).sort();
+  assert.deepEqual(seen(frames[0].boxShadow), seen(reached), 'the first frame is what was seen');
+  assert.deepEqual(seen(frames.at(-1).boxShadow), seen(plain.at(-1).boxShadow), 'and it ends where it always did');
+  const slots = (css) => P.parseShadow(css).map((l) => [l.inset, l.x, l.y, l.blur, l.spread].join());
+  for (const f of frames) assert.deepEqual(slots(f.boxShadow), slots(frames[0].boxShadow), 'every frame has the same layers, so the shading moves and never jumps');
+  const src = readFileSync(new URL('../packages/npm/assets/motion.js', import.meta.url), 'utf8');
+  assert.match(src, /const present=recipe\.loop\|\|options\.measured\?null:presentFrame\(element\);\n\s*stop\(element\)/, 'read before the running movement is stopped');
+});
