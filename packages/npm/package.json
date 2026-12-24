@@ -128,6 +128,7 @@
     "exports/",
     "engines.js",
     "motion.js",
+    "motion-setup.js",
     "motion.d.ts",
     "licenses/",
     "README.md",

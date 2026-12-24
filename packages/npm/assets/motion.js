@@ -3,6 +3,8 @@
    repeats while its work is pending and is stopped by the caller when the work resolves. */
 (function(root){
   'use strict';
+  /* On a server there is nothing to move, and a player already loaded stays the one in use. */
+  if(!root||typeof document==='undefined'||root.PrismataMotion)return;
   const media=matchMedia('(prefers-reduced-motion: reduce)'),active=new Map();
   const directions=['left','bottom','right','top'];let flowIndex=0;
   const durationNames={plastic:'material',frost:'material',resin:'liquid',haze:'material',stone:'material',overlay:'flow','overlay-out':'departure',mirage:'flow','mirage-out':'departure',dismiss:'departure'};
@@ -248,4 +250,4 @@
      person starts. */
 
   root.PrismataMotion=Object.freeze({play,layout,travel,duration,recipes:Object.freeze(recipes),stop,stopAll,reduced,direction,presets:Object.freeze([...Object.keys(durationNames),...Object.keys(recipes)])});
-})(window);
+})(typeof window!=='undefined'?window:null);

@@ -33,6 +33,8 @@ movements no longer jump. No token changes.
 
 ### Fixed
 
+- `@prismata/core/motion` no longer uses a top-level `await`, which a zone.js Angular application's build
+  refuses. It also loads on a server without failing.
 - A resizable table's grip sits inside its own column's end, so the next header no longer covers half of it.
 - A movement that interrupts another starts from where the element is, with its opacity and its shading, and
   not from its own first frame. A press let go early springs back from where it was, and a menu reopened
