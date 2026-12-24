@@ -113,11 +113,11 @@ function clip(c) {
   if (c.shape === 'inset') return `.inset(top: ${measure(c.top)}, right: ${measure(c.right)}, bottom: ${measure(c.bottom)}, left: ${measure(c.left)}, corner: ${measure(c.round ?? zero)})`;
   throw new Error(`swift-core: clip ${c.shape}`);
 }
-const KNOWN = new Set(['offset', 'transform', 'clip', 'opacity', 'width', 'backgroundPosition', '--pr-loading-slot', '--pr-flow-reach']);
+const KNOWN = new Set(['offset', 'transform', 'clip', 'opacity', 'width', 'backgroundPosition', '--pr-loading-slot', '--pr-flow-reach', 'reveal', 'grow']);
 function frame(f) {
   for (const k of Object.keys(f)) if (!KNOWN.has(k)) throw new Error(`swift-core: frame property ${k}`);
   const reach = f['--pr-flow-reach'];
-  return `PrismataFrame(${args([['offset', num(f.offset)], ['transform', f.transform ? list(f.transform, transform) : undefined], ['clip', f.clip ? clip(f.clip) : undefined], ['opacity', opt(f.opacity)], ['width', f.width ? measure(f.width) : undefined], ['sweep', f.backgroundPosition ? measure(f.backgroundPosition.x) : undefined], ['slot', f['--pr-loading-slot'] ? measure(f['--pr-loading-slot']) : undefined], ['flowReach', reach ? num(reach.value / 100) : undefined]])})`;
+  return `PrismataFrame(${args([['offset', num(f.offset)], ['transform', f.transform ? list(f.transform, transform) : undefined], ['clip', f.clip ? clip(f.clip) : undefined], ['opacity', opt(f.opacity)], ['width', f.width ? measure(f.width) : undefined], ['sweep', f.backgroundPosition ? measure(f.backgroundPosition.x) : undefined], ['slot', f['--pr-loading-slot'] ? measure(f['--pr-loading-slot']) : undefined], ['flowReach', reach ? num(reach.value / 100) : undefined], ['reveal', f.reveal == null ? undefined : num(f.reveal)], ['grow', f.grow == null ? undefined : num(f.grow)]])})`;
 }
 const spring = (s) => `PrismataSpring(response: ${num(s.platform.swiftUI.response)}, dampingFraction: ${num(s.platform.swiftUI.dampingFraction)}, stiffness: ${num(s.stiffness)}, damping: ${num(s.damping)}, mass: ${num(s.mass)})`;
 function motion() {
@@ -125,13 +125,20 @@ function motion() {
   const recipe = (r) => {
     const T = r.tracks || {};
     return `PrismataRecipe(${args([['id', str(r.id)], ['category', str(r.category)], ['duration', num(r.duration)], ['frames', list(r.frames, frame)], ['spring', r.spring ? spring(r.spring) : undefined], ['reduced', str(r.reduced)], ['material', str(r.material)], ['signature', str(r.signature)], ['timing', dot(r.timing)],
-      ['bend', T.bend ? list(T.bend, (b) => `PrismataBendTrack(${dot(b.state)}, ${num(b.amount)})`) : undefined], ['tint', T.tint ? list(T.tint, num) : undefined], ['depth', T.depth ? list(T.depth, str) : undefined], ['groove', str(T.groove)],
+      ['bend', T.bend ? list(T.bend, (b) => `PrismataBendTrack(${dot(b.state)}, ${num(b.amount)})`) : undefined], ['tint', T.tint ? list(T.tint, num) : undefined], ['depth', T.depth ? list(T.depth, (d) => str(d ?? 'rest')) : undefined], ['groove', str(T.groove)],
       ['loops', r.loop ? 'true' : undefined], ['neverOvershoots', r.overshoot === 'never' ? 'true' : undefined], ['stagger', r.stagger ? `PrismataStagger(step: ${num(r.stagger.step)}, maxMarks: ${num(r.stagger.maxMarks)})` : undefined], ['arrival', r.arrival ? str(r.arrival) : undefined],
+      ['leavingDurationRatio', r.leaving ? num(r.leaving.durationRatio) : undefined], ['criticalSpring', r.springCritical ? spring(r.springCritical) : undefined],
       ['parts', r.parts ? list(r.parts, (p) => `PrismataMotionPart(part: ${str(p.part)}, delay: ${num(p.delay)}, duration: ${num(p.duration)}, easing: ${dot(p.easing)})`) : undefined]])})`;
   };
   let s = '/// Every motion recipe, by name, with its keyframes as numbers.\npublic enum PrismataMotion {\n';
   for (const r of recipes) s += constant(r.id, 'PrismataRecipe', recipe(r));
   s += constant('all', '[PrismataRecipe]', list(recipes, (r) => swiftName(r.id)));
+  /* The native recipes (R-71, tokens/native-recipes.json): the ones with frames. keyboard-track follows the
+     system's keyboard and has nothing to play. */
+  const native = read('native-recipes.json').recipes.filter((r) => r.frames.length);
+  s += '    /// The native recipes (R-71): sheets, swipes, a pull to refresh, focus at room distance, a preview, a strip growing to full view.\n';
+  for (const r of native) s += constant(r.id, 'PrismataRecipe', recipe(r));
+  s += constant('native', '[PrismataRecipe]', list(native, (r) => swiftName(r.id)));
   s += '    /// The arrival and departure of an overlay, and a dismissal.\n';
   for (const [id, p] of Object.entries(presets)) s += constant(`${id}-preset`, 'PrismataPreset', `PrismataPreset(id: ${str(id)}, duration: ${num(p.duration)}, easing: ${dot(p.easing.token)}, spring: ${spring(p.spring)}, variants: ${list(p.variants, (v) => `PrismataPresetVariant(${args([['from', v.when.from ? dot(v.when.from) : undefined], ['softFlow', v.when.softFlow == null ? undefined : String(v.when.softFlow)], ['anchored', v.when.anchored == null ? undefined : String(v.when.anchored)], ['frames', list(v.frames, frame)]])})`)})`);
   return { text: s + '}\n', ids: new Set(recipes.map((r) => r.id)), presets: new Set(Object.keys(presets)) };

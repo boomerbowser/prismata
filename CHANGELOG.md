@@ -6,6 +6,14 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+### Added
+
+- **The native motion recipes** (R-71): `tokens/native-recipes.json` publishes the eleven movements the baseline
+  draws for phones, tablets, desktops and televisions, with the motion tiers and device classes. Each has its
+  frames as numbers, material tracks, part-way frame and spring. In Swift they are `PrismataMotion.focusMove`
+  and the rest, listed in `PrismataMotion.native`; `PrismataFrame` gains `reveal` and `grow`, and
+  `PrismataRecipe` gains `leavingDurationRatio` and `criticalSpring`.
+
 ## [5.9.0] - 2026-12-23
 
 Prismata 5.9 follows a baseline change Meridian approved: badges and key caps are framed in Frost, six places
