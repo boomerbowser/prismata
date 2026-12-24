@@ -72,12 +72,13 @@
       {
        "name": "Fill",
        "kind": "pad",
-       "drawnAs": "Haze",
+       "drawnAs": "Haze raised",
        "surface": "haze",
        "parts": [],
        "geometry": {
         "corner": "shape.pill"
-       }
+       },
+       "form": "raised"
       },
       {
        "name": "Badge count",

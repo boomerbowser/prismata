@@ -3159,11 +3159,12 @@ function avatarGroupCell(g, id, st, fam, p, m, x, y) {
 }
 // Badge: a Resin pill with a Haze fill 2 in, on a host.
 // Meridian, 23 December 2026: a static compact element is framed in Frost (the key cap, and the Badge, Delta,
-// Status and Discount badges).
+// Status and Discount badges). A badge's fill is raised, as R-9 asks of Haze on Frost, and sits 2pt inside its frame
+// (Meridian, 24 December 2026: "Raise the fill, keep 2pt").
 function badgePill(g, p, m, bx, by, s, sig, edge) {
   const w = edge ? textW(g, s, m, 'caption', 800) + 2 * edge : Math.max(32, Math.round(s.length * 7.6 + 16)), h = 32;
   frostPanel(g, p, m, bx, by, w, h, 'Badge / Frost', h / 2);
-  hazePlate(g, p, m, 'Haze', bx + 2, by + 2, w - 4, h - 4, 'Badge / Haze', (h - 4) / 2);
+  hazePlate(g, p, m, 'Haze raised', bx + 2, by + 2, w - 4, h - 4, 'Badge / Haze', (h - 4) / 2);
   cpt(g, s, m, bx, by + 7, w, { name: 'Badge count', align: 'center', color: (sig ? col(p, m, sig + '-ink') : TX(p, m)).sketch, weight: 800 });
   return w;
 }
@@ -3466,7 +3467,7 @@ function trendCell(g, id, st, fam, p, m, x, y) {
 function deltaBadgeCell(g, id, st, fam, p, m, x, y) {
   const sig = SEED.stateFamilies.signalInk[st], none = sig === 'none', ink = none ? MU(p, m) : col(p, m, sig + '-ink'), s = st === 'positive' ? '+4.2%' : st === 'negative' ? '−3.1%' : '0.0%', h = 36, w = 2 + 8 + 12 + 8 + Math.round(s.length * 7.6) + 12;
   frostPanel(g, p, m, x, y, w, h, 'Delta / Frost', h / 2);
-  hazePlate(g, p, m, 'Haze', x + 2, y + 2, w - 4, h - 4, 'Delta / Haze', (h - 4) / 2);
+  hazePlate(g, p, m, 'Haze raised', x + 2, y + 2, w - 4, h - 4, 'Delta / Haze', (h - 4) / 2);
   trendGlyph(g, p, m, none ? 'flat' : sig === 'success' ? 'up' : 'down', x + 10, y + 12, 12, ink);
   cpt(g, s, m, x + 30, y + 9, w - 30, { name: 'Delta', color: ink.sketch, weight: 800 });
 }

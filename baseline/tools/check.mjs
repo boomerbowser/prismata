@@ -25,9 +25,6 @@ import { checkStamps } from './build-stamp.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// R-9 raises a Haze fill on a Frost frame. A badge is one pill, its Haze the face 2pt inside its own Frost rim,
-// approved as drawn (Meridian, 23 December 2026; REVIEW.md): only these, only Haze, only a pill 36pt high or less.
-const badgeFace = (where, mt, frost) => mt === 'Haze' && frost.frame.height <= 36 && /(^| |\/ ?)(badge\/|delta-badge\/|discount-badge\/|compact \/)/.test(where);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 // --json-only (Stage 8): read the documents and nothing else, for a machine with no Sketch (Linux
@@ -770,7 +767,7 @@ else { const r = checkDialogRim(FILE(), pages, seed, fails, process.env.TMPDIR);
         all.forEach((x, i) => { const mt = matOf(x.l); if (!mt || !/^(Haze|Stone)/.test(mt)) return; iframed++;
           const hold = conts.filter((q) => q.i < i && inside(x.r, q.x.r)).sort((p1, p2) => p1.x.r.w * p1.x.r.h - p2.x.r.w * p2.x.r.h)[0];
           if (!hold) fails.push(`${where}: ${mt} on Plastic (R-10)`);
-          else if (matOf(hold.x.l) === 'Frost' && !/^(Haze raised|Stone)$/.test(mt) && !badgeFace(where, mt, hold.x.l)) fails.push(`${where}: ${mt} directly on Frost (R-9: raised Haze on a Frost frame)`); });
+          else if (matOf(hold.x.l) === 'Frost' && !/^(Haze raised|Stone)$/.test(mt)) fails.push(`${where}: ${mt} directly on Frost (R-9: raised Haze on a Frost frame)`); });
         // core's sizes (record.inputGeometry)
         const shell = named(/^Shell$/)[0];
         const size = { checkbox: [IG.checkbox.box, IG.checkbox.box], radio: [IG.checkbox.box, IG.checkbox.box], switch: [IG.switch.w, IG.switch.h], chip: [null, IG.chip.h], slider: [IG.slider.thumb, IG.slider.thumb] }[c.id];
@@ -841,7 +838,7 @@ else { const r = checkDialogRim(FILE(), pages, seed, fails, process.env.TMPDIR);
       all.forEach((x, i) => { const mt = matOf(x.l); if (!mt || !/^(Haze|Stone)/.test(mt)) return; b3framed++;
         const hold = conts.filter((q) => q.i < i && inside(x.r, q.x.r)).sort((p1, p2) => p1.x.r.w * p1.x.r.h - p2.x.r.w * p2.x.r.h)[0];
         if (!hold) fails.push(`${where}: ${mt} on Plastic (R-10)`);
-        else if (matOf(hold.x.l) === 'Frost' && !/^(Haze raised|Stone)$/.test(mt) && !badgeFace(where, mt, hold.x.l)) fails.push(`${where}: ${mt} directly on Frost (R-9: raised Haze on a Frost frame)`); });
+        else if (matOf(hold.x.l) === 'Frost' && !/^(Haze raised|Stone)$/.test(mt)) fails.push(`${where}: ${mt} directly on Frost (R-9: raised Haze on a Frost frame)`); });
       // Mirage: the default option, where the record says, and nowhere else (R-17); no Frost on the Frost-built option (R-21)
       const ov = all.map((x) => styleName(x.l)).filter((s) => s && /^Overlay\//.test(s)), wantOv = (B3.mirageOn[c.id] || []).includes(st);
       b3mirage += ov.length;
@@ -901,7 +898,7 @@ else { const r = checkDialogRim(FILE(), pages, seed, fails, process.env.TMPDIR);
           all.forEach((x, i) => { const mt = matOf(x.l); if (!mt || !/^(Haze|Stone)/.test(mt)) return; nf++;
             const hold = conts.filter((q) => q.i < i && inside(x.r, q.x.r)).sort((p1, p2) => p1.x.r.w * p1.x.r.h - p2.x.r.w * p2.x.r.h)[0];
             if (!hold) fails.push(`${a.name} ${nm}: ${mt} on Plastic (R-10)`);
-            else if (matOf(hold.x.l) === 'Frost' && !/^(Haze raised|Stone)$/.test(mt) && !badgeFace(nm, mt, hold.x.l)) fails.push(`${a.name} ${nm}: ${mt} directly on Frost (R-9)`); }); } }
+            else if (matOf(hold.x.l) === 'Frost' && !/^(Haze raised|Stone)$/.test(mt)) fails.push(`${a.name} ${nm}: ${mt} directly on Frost (R-9)`); }); } }
       const want = seed.surfaces.list.reduce((n, S) => n + 1 + (S.also || []).length, 0) * 2;
       if (ns !== want) fails.push(`batch 7: ${ns} surface cells, want ${want} (every surface and variant in both modes)`);
       console.log(`checked ${ns} surface cells and ${nf} framed Haze and Stone layers (batch 7)`); }

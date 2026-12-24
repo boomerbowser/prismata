@@ -3255,10 +3255,14 @@ dot scales, so the dot was 1 wide against a line of 2. It is drawn at 12 now, an
 Eleven other icons have the same thin dot at small sizes, more mildly. Asked whether to give each a
 small drawing: "Yes, draw them for me to see (Recommended)". That is a proposal of its own.
 
-**Two checks were loosened for the badges, and Meridian has not ruled on either.** As drawn and approved, a
-badge's Haze is flat and sits 2 inside its Frost frame. R-9 asks for raised Haze on a Frost frame, and the nest
-floor is 8. `tools/check.mjs` (`badgeFace`) and `tools/audit-spacing.mjs` (`BADGE_COMPS`) now pass a flat Haze in
-a Frost pill of 36 or less, for badge, delta-badge, discount-badge and the compact surface only. To be asked.
+**The badge's fill.** As first drawn and approved, a badge's Haze was flat and sat 2 inside its Frost frame. R-9
+asks for raised Haze on a Frost frame, and the nest floor is 8. Claude loosened both checks to pass it, without
+asking. Asked the next day how a badge should be drawn:
+
+> Raise the fill, keep 2pt
+
+The fill is raised Haze now, so R-9 holds with no exemption. The 2pt inset is the one named exception to the nest
+floor, for a badge pill of 36 or less (`tools/audit-spacing.mjs`, `BADGE_COMPS`).
 
 **Where the board pictures live.** At 748 MB on GitHub (415 of it board pictures), asked again as P-3 A said:
 

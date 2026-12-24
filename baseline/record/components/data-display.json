@@ -1165,7 +1165,7 @@
       {
        "name": "Fill",
        "kind": "pad",
-       "drawnAs": "Haze",
+       "drawnAs": "Haze raised",
        "surface": "haze",
        "parts": [
         {
@@ -1173,7 +1173,8 @@
          "kind": "label",
          "type": "caption"
         }
-       ]
+       ],
+       "form": "raised"
       }
      ],
      "when": [
@@ -3922,7 +3923,7 @@
       {
        "name": "Fill",
        "kind": "pad",
-       "drawnAs": "Haze",
+       "drawnAs": "Haze raised",
        "surface": "haze",
        "parts": [
         {
@@ -3934,7 +3935,8 @@
          "kind": "label",
          "type": "caption"
         }
-       ]
+       ],
+       "form": "raised"
       }
      ],
      "drawnAs": "Frost"

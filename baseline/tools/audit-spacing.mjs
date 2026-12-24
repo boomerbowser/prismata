@@ -70,7 +70,8 @@ export function measureSpacing(pages, seed) {
     // A small control's face (checkbox, radio, switch track, chip): a well or plate set evenly no more than 4pt inside its own
     // shell, which is the control's rim, not a holder (Claude's call, R-46; the seventh batch kept core's 28pt switch track).
     // Its content is measured against the rim, and the face is not measured as a surface inside a surface.
-    // A badge is the same single pill in a Frost frame (Meridian, 23 December 2026, approved as drawn; REVIEW.md).
+    // A badge is one pill: its raised Haze sits 2pt inside its Frost frame, the one named exception to the nest floor
+    // (Meridian, 24 December 2026: "Raise the fill, keep 2pt"; REVIEW.md).
     const rimOf = (x) => { const H = surfs.filter((s) => s !== x && s.z < x.z && above(s, x.z) && (s.name === 'Shell' || (s.name === 'Frost' && BADGE_COMPS.test(comp))) && inside(x.r, s.r, 1)).sort((a, b) => a.r.w * a.r.h - b.r.w * b.r.h)[0]; if (!H || tierOf(H) !== 'compact') return null;
       const ins = [x.r.x - H.r.x, x.r.y - H.r.y, H.r.x + H.r.w - x.r.x - x.r.w, H.r.y + H.r.h - x.r.y - x.r.h]; return Math.max(...ins) <= 4.01 && Math.max(...ins) - Math.min(...ins) <= 2.01 /* a pressed face moves down 1pt */ ? H : null; };
     const on = new Map();
