@@ -217,7 +217,7 @@ function build() {
           const el = elementOf(c, p, trail);
           const cls = [own];
           if (p.pattern === 'button' || el.element === 'button' || el.element === 'a') { if (p.pattern === 'button' || p.surface === 'control' || (p.parts || []).some((q) => q.kind === 'shell' && q.surface === 'control')) cls.push('pr-button'); if (p.pattern === 'button' && p.variant && p.variant !== 'neutral') cls.push(p.variant); }
-          else if (p.surface && surfaceClass[p.surface] && p.surface !== 'control') cls.push(surfaceClass[p.surface]);
+          else if (p.surface && surfaceClass[p.surface] && p.surface !== 'control') { cls.push(surfaceClass[p.surface]); /* a raised or dipped fill keeps its form (prismata.css: .pr-haze.raised, .dipped; Prismata React) */ if (p.form === 'raised' || p.form === 'dipped') cls.push(p.form); }
           else if (p.surface === 'control' && el.cls) cls.push(el.cls);
           out = { kind: p.kind || (p.pattern ? 'pattern' : undefined), element: el.element, ...(el.attrs ? { attrs: el.attrs } : {}), class: [...new Set(cls)].join(' ') };
         }

@@ -18,6 +18,11 @@ movements no longer jump. No token changes.
   badge, Discount badge and the keyboard key. In the component model and the web map their frame is `frost`
   (`pr-frost`); part names are the same. `.pr-status` on a `span` or `div` draws the status badge as the board
   does: a Frost pill 43 high, with no Haze pad and no sheen. Its symbol is its first child.
+  A badge's Haze fill is raised and sits 2 inside its frame.
+- In the web map, a raised or dipped Haze part keeps its form: `pr-haze raised` or `pr-haze dipped`. It was
+  plain `pr-haze`.
+- The copy button's tick, and its alert glyph, stand in the copy icon's own place, as the board draws them;
+  `grows` says side `replaces`. No slot opens.
 - **Six drawings keep their spacing floors**: the digital clock's and year picker's cells are wider, the compare
   table's difference dots sit inside the fill, the command bar's gaps are 16, the checkout steps' labels are
   centred, and the discount badge has 16 each side of its text.
