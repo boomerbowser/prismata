@@ -62,6 +62,9 @@ const ATTRIBUTE = (role, s) => {
   return {};
 };
 
+/* The signal a state shows (prismata.css paints the pair it names): the part's own, else the record's by name. */
+const SIGNAL_INK = json(path.join(ROOT, 'baseline/record/seed.json')).stateFamilies.signalInk;
+const SIGNAL = (s, v) => { const g = Object.values(v.parts || {}).map((p) => p.signal).find(Boolean) || SIGNAL_INK[s]; return g === 'none' ? null : g; };
 /* A native input draws its own track, thumb, fill, well and box: those parts get no element. */
 const NATIVE_ROLES = ['range', 'toggle', 'choice', 'text-entry'];
 const NATIVE_KINDS = ['track', 'thumb', 'mark', 'well'];
@@ -88,6 +91,8 @@ function nativeOf(c) {
   if (c.id === 'range-slider') return { at: 'Start', element: 'input', attrs: { type: 'range' }, cls: '', siblings: ['Fill'], also: 'End' };
   return { at, element: 'input', attrs: { type: 'range' }, cls: '', siblings: ['Fill', 'Thumb'] };
 }
+/* A button holds only phrasing content, so a part of a component that is one button is a <span>. */
+const ROOT_BUTTON = (c) => !JSON.stringify(c.parts).includes('"pattern":"button"');
 /* An overlay's scene is behind it, outside its markup; its scrim is the dialog's ::backdrop. */
 function OVERLAY_SKIP(c, p) {
   if (c.role !== 'overlay') return null;
@@ -99,6 +104,7 @@ const TABS = /^tabs$/;
 function elementOf(c, p, trail) {
   if (p.pattern === 'button') return { element: 'button', attrs: { type: 'button' } };
   if (c.role === 'overlay' && p.kind === 'frame') return { element: 'dialog' };
+  if (c.id === 'skip-link' && p.name === 'Skip link') return { element: 'a', attrs: { href: '' } };
   if (TABS.test(c.id) && p.name === 'Plane') return { element: 'div', attrs: { role: 'tablist' }, cls: 'pr-group' };
   if (TABS.test(c.id) && /^Tab \d+$/.test(p.name)) return { element: 'button', attrs: { type: 'button', role: 'tab' } };
   if (TABS.test(c.id) && p.name === 'Tab panel') return { element: 'div', attrs: { role: 'tabpanel' } };
@@ -106,10 +112,10 @@ function elementOf(c, p, trail) {
   if (LISTBOX.test(c.id) && /^Option( \d+)?$/.test(p.name)) return { element: 'div', attrs: { role: 'option' } };
   if (c.role === 'text-entry' && p.name === 'Shell') return { element: 'span', cls: 'pr-field-shell' };
   if (LISTBOX.test(c.id) && p.name === 'Shell') return { element: 'span', cls: 'pr-field-shell' };
-  if (p.kind === 'label' && p.name === 'Label' && !(trail || []).length) return { element: 'label' };
+  if (p.kind === 'label' && p.name === 'Label' && !(trail || []).length && !['navigation', 'display'].includes(c.role)) return { element: 'label' };
   if (c.role === 'navigation' && p.kind === 'segment') return { element: 'a', attrs: { href: '' } };
   if (p.kind === 'segment' && (c.role === 'choice' || c.role === 'toggle')) return { element: 'label' };
-  if (['label', 'symbol', 'mark', 'face', 'sheen', 'well'].includes(p.kind)) return { element: 'span' };
+  if (['label', 'symbol', 'mark', 'face', 'sheen', 'well'].includes(p.kind) || c.role === 'action' && ROOT_BUTTON(c)) return { element: 'span' };
   return { element: 'div' };
 }
 /* The root: a native control is never the root; a navigation of several entries is a <nav>, a tab
@@ -118,12 +124,59 @@ const INTERACTIVE = new Set(['button', 'a', 'input', 'select', 'textarea', 'summ
 function rootOf(c, R) {
   if (c.role === 'overlay') return { element: c.parts.some((p) => p.kind === 'frame') ? 'div' : R.element, attrs: {}, note: 'The <dialog> is the Frame part, opened with showModal() or as a popover; aria-expanded and aria-controls go on the trigger that opens it.' };
   if (NATIVE_AT[c.role]) return { element: (c.role === 'toggle' || (c.role === 'choice' && !LISTBOX.test(c.id) && !/group|picker|selector/.test(c.id))) ? 'div' : 'div', attrs: c.role === 'choice' && /group|picker|selector/.test(c.id) ? { role: 'group' } : {} };
+  if (c.id === 'app-bar') return { element: 'header', attrs: {} };
+  if (c.id === 'affix' || c.id === 'skip-link') return { element: 'div', attrs: {} };
   if (c.role === 'navigation') {
     if (TABS.test(c.id)) return { element: 'div', attrs: {} };
     const entries = c.parts.filter((p) => p.kind === 'segment' || /\d+$/.test(p.name)).length;
     return entries > 1 || /rail|tree|menu|steps|stepper|pagination|breadcrumbs|dock|navigation|contents/.test(c.id) ? { element: 'nav', attrs: {} } : { element: 'a', attrs: { href: '' } };
   }
   return { element: R.element, attrs: R.attrs };
+}
+/* The element each of a state's attributes goes on (Prismata Svelte, F-07): "root", a part's path, or several.
+   The look (data-prismata-state) goes on the part the model says bends, else on the part prismata.css paints: the
+   field shell, the native control, the one button. A native or ARIA state goes on the control itself. What is
+   true of the whole component (busy, hidden) goes on the shell that shows it, else the root. */
+const PAINTED = /\bpr-(button|field-shell|nav-item|status|resin-haze|choice)\b/;
+const WHOLE = ['aria-busy', 'hidden', 'aria-grabbed'];
+/* Where the drawing doesn't say it: the part a choice or a press lands on. */
+const LANDS_ON = { 'calendar.selected': 'Frame/Grid/Day', 'tree-view.selected': 'Tree/First child', 'chip.selected': 'Shell', 'chip.disabled': 'Shell' };
+const OPENS = /(^|\/)([A-Z][a-z]* )?([Tt]rigger|Toggle|Parent row|Item)$/;
+function targetsOf(c, state, attrs, root, parts) {
+  const keys = Object.keys(parts);
+  const real = (k) => { let p = parts[k], n = 0; while (p && p.drawnBy && n++ < 9) { if (p.drawnBy === 'root') return 'root'; k = p.drawnBy; p = parts[k]; } return p && p.element ? k : null; };
+  const find = (name) => { const w = name.replace(/ \d+(?=\/|$)/g, ''); const k = keys.find((x) => x === w) || keys.find((x) => x.endsWith('/' + w)); return k && real(k); };
+  const named = [...new Set(Object.entries((c.states[state] || {}).parts || {}).filter(([, v]) => v.family && v.family === attrs['data-prismata-state']).map(([n]) => find(n)).filter(Boolean))];
+  const controls = keys.filter((k) => INTERACTIVE.has(parts[k].element));
+  const inputs = controls.filter((k) => /^(input|textarea|select)$/.test(parts[k].element));
+  const shell = keys.find((k) => parts[k].class && /\bpr-field-shell\b/.test(parts[k].class));
+  const one = (l) => (l.length === 1 ? l[0] : l);
+  const control = NATIVE_AT[c.role] && inputs.length ? one(inputs) : INTERACTIVE.has(root.element) ? 'root' : named.length ? one(named) : controls.length === 1 ? controls[0] : 'root';
+  const painted = keys.filter((k) => parts[k].class && PAINTED.test(parts[k].class));
+  const look = shell || (named.length ? one(named) : control !== 'root' ? control : painted.length === 1 ? painted[0] : 'root');
+  const el = (k) => (k === 'root' ? root.element : parts[k].element);
+  const set = [].concat(control), native = set.every((k) => INTERACTIVE.has(el(k)));
+  /* An attribute HTML or ARIA doesn't allow where the state lands is not a state's to set: a container is
+     aria-disabled, not disabled; only a control is invalid, required or read-only; a progress bar and a list
+     are not checked; a slider whose thumbs meet is not collapsed. */
+  if (!native && 'disabled' in attrs) { delete attrs.disabled; attrs['aria-disabled'] = 'true'; }
+  if (!native) { delete attrs.required; delete attrs.readonly; delete attrs.checked; }
+  if ('aria-invalid' in attrs && !set.some((k) => /^(input|textarea|select)$/.test(el(k))) && c.role !== 'choice') delete attrs['aria-invalid'];
+  if ('aria-checked' in attrs && !['choice', 'toggle', 'overlay'].includes(c.role)) delete attrs['aria-checked'];
+  if (c.role === 'range') delete attrs['aria-expanded'];
+  const lands = LANDS_ON[c.id + '.' + state];
+  if (lands && !parts[lands]) throw new Error(`${c.id}: no part ${lands} for ${state}`);
+  const on = {};
+  for (const a of Object.keys(attrs)) {
+    if (a === 'data-pr-state' || a === 'live' || a === 'trigger') continue;
+    if (lands && a.startsWith('aria-')) { on[a] = lands; continue; }
+    if (a === 'aria-expanded' && control === 'root' && !INTERACTIVE.has(root.element)) { on[a] = keys.find((k) => OPENS.test(k) && parts[k].element) || 'trigger'; continue; }
+    if (a === 'data-prismata-state' || a === 'data-prismata-signal') on[a] = look;
+    else if (a === 'open') on[a] = keys.find((k) => parts[k].element === 'dialog') || 'root';
+    else if (WHOLE.includes(a)) on[a] = shell && a === 'aria-busy' ? shell : 'root';
+    else on[a] = control;
+  }
+  return on;
 }
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -152,7 +205,10 @@ function build() {
         const own = 'pr-c-' + c.id + '__' + slug(path.join(' '));
         let out;
         const shellOwner = BUTTON_INSIDE(trail, partsOut);
-        if (inside) out = { kind: p.kind, drawnBy: inside };
+        /* The avatar's board stands two smaller avatars beside its initials to show its other sizes: they are
+           not in an avatar's markup (Prismata Svelte, F-09). */
+        if (c.id === 'avatar' && path[0] === 'Size') out = { kind: p.kind, specimen: true };
+        else if (inside) out = { kind: p.kind, drawnBy: inside };
         else if (NATIVE && NATIVE.siblings.includes(p.name) && partsOut[[...trail, NATIVE.at].join('/')]) out = { kind: p.kind, drawnBy: [...trail, NATIVE.at].join('/') };
         else if (shellOwner && ['shell', 'sheen', 'pad', 'face'].includes(p.kind)) out = { kind: p.kind, drawnBy: shellOwner };
         else if (NATIVE && (NATIVE.at === p.name || NATIVE.also === p.name)) out = { kind: p.kind, element: NATIVE.element, attrs: NATIVE.attrs, class: [own, NATIVE.cls].filter(Boolean).join(' ') };
@@ -172,7 +228,7 @@ function build() {
         if (p.parts) walk(p.parts, path, drawsInside);
       });
       walk(c.parts, [], null);
-      const states = Object.fromEntries(Object.entries(c.states).map(([s, v]) => [s, { ...(PSEUDO[s] ? { live: PSEUDO[s] } : {}), 'data-pr-state': s, ...(v.family && v.family !== 'rest' && v.family !== 'content' ? { 'data-prismata-state': v.family } : {}), ...ATTRIBUTE(c.role, s) }]));
+      const states = Object.fromEntries(Object.entries(c.states).map(([s, v]) => [s, { ...(PSEUDO[s] ? { live: PSEUDO[s] } : {}), 'data-pr-state': s, ...(v.family && v.family !== 'rest' && v.family !== 'content' ? { 'data-prismata-state': v.family } : {}), ...(v.family === 'signal' && SIGNAL(s, v) ? { 'data-prismata-signal': SIGNAL(s, v) } : {}), ...ATTRIBUTE(c.role, s) }]));
       let root = rootOf(c, R), rootClass = 'pr-c-' + c.id;
       /* HTML allows no interactive element inside another (Prismata Svelte, F-02). Where the root and a part
          are both interactive: a part that is the whole control (a button's Button, a burger's Button)
@@ -190,6 +246,7 @@ function build() {
           } else root = { element: 'div', attrs: {}, ...(root.note ? { note: root.note } : {}) };
         }
       }
+      for (const [s, v] of Object.entries(states)) { const on = targetsOf(c, s, v, root, partsOut); if (Object.keys(on).length) v.on = on; }
       components[c.id] = { role: c.role, element: root.element, attrs: root.attrs, class: rootClass, ...(root.note ? { note: root.note } : {}), parts: partsOut, states };
 
       /* layout.css: the component's own arrangement, from the model and the sizing contract */
@@ -201,6 +258,7 @@ function build() {
       if (z.kind === 'hug') rule.push('inline-size: fit-content', 'max-inline-size: 100%');
       if (z.min) rule.push(`min-inline-size: min(100%, var(--pr-sizing-min-${slug(z.min.replace(/([A-Z])/g, '-$1'))}))`);
       if (z.max) rule.push(z.max === 'bubble' ? 'max-inline-size: var(--pr-sizing-max-bubble)' : `max-inline-size: var(--pr-sizing-max-${slug(z.max)})`);
+      if (root.element === 'figure') rule.push('margin: 0'); // a browser gives a figure 40px at each side (Prismata Svelte, F-09)
       if (z.below === 'wrap' && (d === 'row')) rule.push('flex-wrap: wrap');
       if (z.below === 'scroll') rule.push('overflow-x: auto', 'overscroll-behavior-x: contain');
       if (z.kind === 'fixed' && z.min) rule.push(`inline-size: var(--pr-sizing-min-${slug(z.min.replace(/([A-Z])/g, '-$1'))})`);
@@ -213,7 +271,7 @@ function build() {
   }
   for (const side of ['min', 'max']) for (const k of Object.keys(sizing[side])) if (k !== 'bubble' && !css.join('\n').includes('--pr-sizing-' + side + '-' + slug(k.replace(/([A-Z])/g, '-$1'))) && !['column', 'reading', 'popover', 'toast', 'progress', 'pin', 'rangeSlider', 'segment', 'slider', 'dialog', 'tooltip', 'card', 'calendar', 'field'].includes(k)) throw new Error(`sizing ${side}.${k} is used by no component`);
   const map = {
-    $description: 'How the web draws Prismata\'s component model, for every Prismata Web library (d106io). Generated by tools/build-web-map.cjs from tokens/components, tokens/surfaces.json and platforms/web.json; do not edit. `roles`: the element each role becomes, as platforms/web.json rules, and what it still needs. `components.<id>`: the root element and its class `pr-c-<id>`; `parts.<path>.class`, the class each part wears (its own `pr-c-<id>__<part>`, then the pattern or surface class prismata.css draws), or `drawnBy: the element` where a native input draws the part itself, or `drawnBy: "root"` where the part is the whole control and the root is its element (no interactive element is inside another); `states.<name>`, the attributes a state sets: data-pr-state always, data-prismata-state with the family prismata.css draws (P-40 A) when the state is held for display, and the native or ARIA attribute where the web has one. `live` names the browser\'s own pseudo-class for hover, press and focus, which need no attribute in use. layout.css holds each component\'s own arrangement from its layout direction and sizing; load it after prismata.css.',
+    $description: 'How the web draws Prismata\'s component model, for every Prismata Web library (d106io). Generated by tools/build-web-map.cjs from tokens/components, tokens/surfaces.json and platforms/web.json; do not edit. `roles`: the element each role becomes, as platforms/web.json rules, and what it still needs. `components.<id>`: the root element and its class `pr-c-<id>`; `parts.<path>.class`, the class each part wears (its own `pr-c-<id>__<part>`, then the pattern or surface class prismata.css draws), or `drawnBy: the element` where a native input draws the part itself, or `drawnBy: "root"` where the part is the whole control and the root is its element (no interactive element is inside another), or `specimen: true` where the board shows an example that is not in the component\'s markup; `states.<name>`, the attributes a state sets: data-pr-state always, data-prismata-state with the family prismata.css draws (P-40 A) when the state is held for display, and the native or ARIA attribute where the web has one. `live` names the browser\'s own pseudo-class for hover, press and focus, which need no attribute in use; `states.<name>.on` gives the element each attribute goes on: "root", a part\'s path (or several), or "trigger", the control the library gives to open it. data-pr-state always goes on the root. layout.css holds each component\'s own arrangement from its layout direction and sizing; load it after prismata.css.',
     version: json(path.join(NPM, 'package.json')).version,
     roles: ROLES,
     surfaces: surfaceClass,

@@ -6,11 +6,56 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.8.0] - 2026-12-23
+
+Prismata 5.8 says which element each state's attributes go on, draws the resizable table's grip, and gives
+small controls their full press area. It adds one token value, `target.min`, and changes none.
+
+### Added
+
+- **The web map says which element each state's attributes go on**: `states.<name>.on` gives the root, a part's
+  path, or the trigger that opens the component. Before, a library had to work that out.
+- **`--pr-target-min`** (44px) and `target.min` in `prismata.json`: the smallest press area.
+- **The resizable table's grip and line**: `.pr-table-resizer` on a focusable separator in a header cell,
+  and a line down the rows while
+  `data-resizing` is on the table, at the distance the library sets in `--pr-table-resize`.
+- `data-prismata-signal` on every signal state in the web map, which `prismata.css` needs to paint the pair.
+
+### Fixed
+
+- The web map no longer sets attributes that HTML or ARIA doesn't allow on that element, such as `disabled` on a
+  container, `aria-invalid` on an image, or `aria-checked` on a progress bar.
+- A table keeps its fill and its held first column when its scroller is an element inside the frame.
+- The label of a checkbox or radio takes a press anywhere in 44px of height. Its drawn size is the same.
+- In the web map, an app bar is a `<header>`, an affix a `<div>` and a skip link's own part is the `<a>`; a part
+  inside a `<button>` is never a `<div>`.
+- WebKit no longer paints compact Resin, status and navigation shadows in forced colours.
+
+## [5.7.0] - 2026-12-23
+
+Prismata 5.7 lets iPhone, iPad and Apple TV apps ship Prismata's sounds, draws tables as the baseline does,
+and says how composite components answer the keyboard. It changes no token.
+
 ### Added
 
 - **Keyboard behaviour for 14 composite components**, ruled by Meridian for every web library: `keyboard` on
   the component in `tokens/components`, and CONTRACT section 16. The index also says what a disabled item
   does, and what a floating part does when its trigger scrolls away.
+
+### Changed
+
+- **Tables are drawn as the baseline draws them.** The Haze fill sits one nest floor (16) inside the Resin
+  frame, the header is one rounded band inside the fill, rows are 44 high with inset hairlines, and a raised
+  or selected row is a pill. A table wearing `.pr-table-scroll` and `.pr-table` takes this with no change to
+  its markup. A row's state is drawn by its last cell, so that cell can't be positioned itself.
+
+### Fixed
+
+- `PrismataSounds` builds into iPhone, iPad and Apple TV apps. Its folder of recordings was named
+  `Resources`, which codesign refuses in those apps; it is now `Sounds`. A Mac build never showed it.
+- A `<figure>` root and a range input no longer keep the browser's side margins, which pushed nine media
+  components and three sliders past the edge of the screen.
+- The web map no longer lists the avatar board's two example sizes as markup (`specimen: true`).
 
 ## [5.6.0] - 2026-12-23
 

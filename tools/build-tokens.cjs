@@ -483,6 +483,9 @@ function buildFlat(tokens) {
     max: vals(SZ.max),
     exceptions: SZ.exceptions,
   };
+  /* The smallest area a press or a tap may land on (seed.json control.minTarget; accessibility.md). A control may
+     be drawn smaller; its press area is not (Prismata Angular, X-25). */
+  flat.target = { min: JSON.parse(fs.readFileSync(path.join(ROOT, 'baseline/record/seed.json'), 'utf8')).control.minTarget };
   /* The room: Prismata at television distance (R-68 to R-75, confirmed). A screen read from 3m is drawn
      on a 960 by 540 grid at twice the desk's size, so a point subtends what it does at a desk. The
      numbers are the baseline's (baseline/record/native.json room). */

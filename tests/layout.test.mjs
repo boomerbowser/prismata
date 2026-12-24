@@ -87,3 +87,10 @@ test('a size container keeps a width in a shrink-to-fit parent, and a native dia
   }
   assert.ok(css.includes(':is(dialog,[popover]):is(.pr-frost,.pr-resin,.pr-glass){background:transparent;color:var(--pr-text)}'));
 });
+
+test('the 44pt target is published, and a choice label takes a press across it (Prismata Angular, X-25)', () => {
+  const seed = JSON.parse(read('baseline/record/seed.json'));
+  assert.equal(JSON.parse(read('packages/npm/tokens/prismata.json')).target.min, seed.control.minTarget);
+  assert.match(read('packages/npm/assets/prismata-theme.css'), new RegExp(`--pr-target-min: ${seed.control.minTarget}px;`));
+  assert.match(read('packages/npm/assets/prismata.css'), /height:max\(100%,var\(--pr-target-min,44px\)\)/);
+});

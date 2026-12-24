@@ -694,3 +694,23 @@ test('navigation: the entry wears the button shell on hover and the dipped shell
   assert.ok(rules.some((r) => r.selector.trim() === '.pr-nav-item.stacked' && r.body.includes('border-radius:18px')), 'a stacked entry is a rounded rectangle (the narrow rail)');
   assert.ok(rules.some((r) => r.selector.includes('a:not([class*=pr-]):focus-visible') && r.body.includes('outline-offset:7px') && r.body.includes('border-radius:4px')), 'a link\'s focus ring 9px out (the anchor)');
 });
+
+test('tables as 06 Data display draws them (tableCell): the fill, the band, the hairlines and a row\'s pill', () => {
+  const rules = cssRules(COMPONENT);
+  const one = (selector, ...need) => assert.ok(rules.some((r) => r.selector === selector && need.every((d) => r.body.includes(d))), `${selector}: ${need.join('; ')}`);
+  one(':is(.pr-table-scroll,.pr-table-scroll > *) > .pr-table::before', 'background:var(--pr-haze-fill)', 'inset:0');
+  one('.pr-table :is(th,td)', 'height:44px');
+  one('.pr-table thead th', 'height:56px', 'font-weight:700');
+  one('.pr-table thead th::before', 'inset-block:8px', 'background:var(--pr-primary-soft)');
+  one('.pr-table tbody tr:not(:first-child) > :last-child::after', 'inset-inline:16px', 'background:var(--pr-edge)');
+  one('.pr-table tbody tr:is(:hover,[data-prismata-state=convex]) > :last-child::before', 'background:var(--pr-button-hover-face)', 'box-shadow:var(--pr-button-hover-face-shadow)');
+  one('.pr-table tbody tr:is([aria-selected=true],[data-prismata-state=selected]) > :last-child::before', 'var(--pr-selected-tint),var(--pr-shadow-dipped)');
+  assert.ok(!rules.some((r) => /\.pr-table[^,]* tr[^ >]*::(before|after)/.test(r.selector)), 'a pseudo-element of a row is a cell of its own');
+});
+
+test('the resizable table\'s grip and line are the board\'s (06 Data display, resizable-table)', () => {
+  const rules = cssRules(COMPONENT), one = (sel, ...need) => assert.ok(rules.some((r) => r.selector === sel && need.every((d) => r.body.includes(d))), `${sel}: ${need.join('; ')}`);
+  one('.pr-table .pr-table-resizer', 'inset-block:6px', 'width:16px', 'center/2px20pxno-repeat');
+  one('.pr-table[data-resizing] .pr-table-resizer[data-resizing]', 'var(--pr-primary)');
+  one('.pr-table[data-resizing]::after', 'width:2px', 'background:var(--pr-primary)');
+});
