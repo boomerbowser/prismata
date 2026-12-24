@@ -6,6 +6,12 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+### Fixed
+
+- A movement that interrupts another starts from where the element is, with its opacity and its shading, and
+  not from its own first frame. A press let go early springs back from where it was, and a menu reopened
+  while it closes no longer blinks out first. `presets.materialFrames` takes the shading as a fourth argument.
+
 ## [5.8.0] - 2026-12-23
 
 Prismata 5.8 says which element each state's attributes go on, draws the resizable table's grip, and gives

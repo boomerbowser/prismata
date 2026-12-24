@@ -271,6 +271,10 @@ running on that element, because restarting mid-flight makes a continuous contro
 choppy. A page that drives a component itself marks that subtree
 `data-pr-motion="manual"`, so the delegated wiring does not fire the same recipe twice.
 
+A movement that interrupts a different one starts from where the element is seen: its place, its
+opacity and its shading. A press let go early springs back from where it had reached, and a menu
+reopened while it closes turns round without blinking out. It still ends where it always ends.
+
 `npm run verify:interactions` asserts all of this in a real browser against plain controls,
 including that reduced motion still applies the state instantly.
 

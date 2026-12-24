@@ -221,12 +221,15 @@
      panel and float (the elevation levels). Depth sets the level; bend adds its state's
      change from rest by its amount, the way Sketch mixes a state's shading with rest by
      opacity (NM-2). A loader's groove is drawn by the loader itself, so it has none. */
-  function materialFrames(recipe, shadows, own) {
+  function materialFrames(recipe, shadows, own, from) {
     const T = recipe && recipe.tracks;
     if (!T || (!T.bend && !T.depth && !T.tint)) return null;
     const names = ['rest', 'convex', 'dipped', ...LEVELS];
     const lists = names.map((n) => (n === 'flat' ? 'none' : shadows[n]));
-    const aligned = alignShadows(own == null ? lists : [...lists, own || 'none']);
+    const extra = [...(own == null ? [] : [own || 'none']), ...(from == null ? [] : [from || 'none'])];
+    const aligned = alignShadows([...lists, ...extra]);
+    /* The shading an interrupted movement had reached: the next one starts there, not at its own first frame. */
+    const present = from == null ? null : aligned[aligned.length - 1];
     const list = Object.fromEntries(names.map((n, i) => [n, aligned[i]]));
     const mine = own == null ? null : aligned[names.length];
     /* Where the movement rests, the element is its own surface: an arrival ends, an exit starts and
@@ -242,6 +245,7 @@
       else { resting.add(0); resting.add(n - 1); }
     }
     return recipe.keyframes.map((frame, i) => {
+      if (present && i === 0) return { offset: frame.offset, boxShadow: formatShadow(present), ...(T.tint ? { tint: T.tint[0] } : {}) };
       const level = T.depth && T.depth[i];
       let layers = resting.has(i) ? mine : level && list[level] ? list[level] : mine || list.rest;
       const bend = T.bend && T.bend[i];
