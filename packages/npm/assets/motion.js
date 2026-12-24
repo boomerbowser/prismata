@@ -47,14 +47,14 @@
      They run beside the keyframes with the same timing; when they end the state's own
      CSS takes over. Reduced motion is instant before this is reached, and the lite tier
      (low power) leaves the shading where the state puts it. */
-  function materialTracks(element,recipe,opts,animations){
+  function materialTracks(element,recipe,opts,animations,from){
     const P=root.PrismataCore&&root.PrismataCore.presets;
     if(!recipe.tracks||!P||typeof P.materialFrames!=='function')return;
     if(document.documentElement.dataset.prismataFidelity==='lite')return;
     const css=getComputedStyle(document.documentElement),v=name=>css.getPropertyValue(name).trim();
     const shadows={rest:v('--pr-button-default-shadow')||v('--pr-shadow-float'),convex:v('--pr-button-hover-shadow'),dipped:v('--pr-button-pressed-shadow'),content:v('--pr-shadow-content'),panel:v('--pr-shadow-panel'),float:v('--pr-shadow-float')};
     /* the element's own shading, read before anything moves, is where the movement rests */
-    const frames=P.materialFrames(recipe,shadows,getComputedStyle(element).boxShadow);
+    const frames=P.materialFrames(recipe,shadows,getComputedStyle(element).boxShadow,from);
     if(!frames)return;
     try{
       if(recipe.tracks.bend||recipe.tracks.depth)animations.push(PrismataEngines.frames(element,frames.map(f=>({offset:f.offset,boxShadow:f.boxShadow})),opts));
@@ -65,6 +65,19 @@
       }
     }catch{/* A material track is the state's shading in motion; the movement and the state still happen without it. */}
   }
+  /* What an interrupted movement had reached: its place, its opacity and its shading. The next movement
+     starts from there, so a press let go early springs back from where it was (Prismata Svelte, F-05), as the
+     travelling pill already does. Read before the running movement is stopped, which returns the element to rest. */
+  function presentFrame(element){
+    if(element.dataset.prMotionState!=='running'||!active.has(element))return null;
+    const css=getComputedStyle(element);return {transform:css.transform,opacity:css.opacity,boxShadow:css.boxShadow};
+  }
+  function fromPresent(element,frames,present){
+    if(!present)return frames;
+    const css=getComputedStyle(element),first={...frames[0]};
+    for(const key of ['transform','opacity'])if(key in first||present[key]!==css[key])first[key]=present[key];
+    return [first,...frames.slice(1)];
+  }
   function runComponent(element,name,frames,base,engine,options={}){
     if(!(element instanceof Element))throw new TypeError('PrismataMotion requires an element');
     /* `once` coalesces repeats of the same recipe on the same element. A continuous
@@ -74,8 +87,10 @@
        thing. A caller that wants a replay, as the catalogue does, omits the option. */
     if(options.once&&element.dataset.prMotionName===name&&element.dataset.prMotionState==='running')
       return Promise.resolve({status:'coalesced'});
-    stop(element);element.dataset.prMotionName=name;element.dataset.prMotionEngine=engine;
     const recipe=recipes[name]||{};
+    /* A caller that measured where the element is seen (the pill, a layout change) already starts from there. */
+    const present=recipe.loop||options.measured?null:presentFrame(element);
+    stop(element);element.dataset.prMotionName=name;element.dataset.prMotionEngine=engine;
     element.dataset.prMotionSignature=recipe.signature||'measured-layout';
     if(reduced()){element.dataset.prMotionState='instant';return Promise.resolve({status:'instant'});}
     const opts={duration:duration(base,options.rate),engine,easing:recipe.signature==='inertia'?'cubic-bezier(0.16, 0.7, 0.2, 1)':recipe.signature==='coalesce'?'cubic-bezier(0.34, 0.08, 0.24, 1)':'cubic-bezier(0.22, 0.65, 0.22, 1)'};
@@ -89,12 +104,18 @@
        stagger, because a mark cannot know it is the last. */
     if(recipe.stagger&&Number.isInteger(options.index)&&Number.isInteger(options.count)&&options.count<=recipe.stagger.maxMarks)
       opts.delay=duration(options.index*recipe.stagger.step,options.rate);
-    const animations=[PrismataEngines.frames(element,frames,opts)];
+    const animations=[PrismataEngines.frames(element,fromPresent(element,frames,present),opts)];
     /* The optical layers are finite decoration on a transition. On a loop they would
        repeat with it, and a feathered edge that ripples for as long as something is
        loading is ambient motion. */
     if(!recipe.loop)opticalLayers(element,recipe,opts,animations);
-    if(!recipe.loop)materialTracks(element,recipe,opts,animations);
+    if(!recipe.loop)materialTracks(element,recipe,opts,animations,present?present.boxShadow:undefined);
+    /* A recipe with no shading of its own still lets the interrupted one's settle. */
+    const P=root.PrismataCore&&root.PrismataCore.presets;
+    if(present&&P&&!(recipe.tracks&&(recipe.tracks.bend||recipe.tracks.depth))){
+      const rest=getComputedStyle(element).boxShadow;
+      if(present.boxShadow!==rest){const [a,b]=P.alignShadows([present.boxShadow,rest]);animations.push(PrismataEngines.frames(element,[{boxShadow:P.formatShadow(a)},{boxShadow:P.formatShadow(b)}],opts));}
+    }
     active.set(element,animations);element.dataset.prMotionState='running';
     return Promise.all(animations.map(animation=>animation.finished.then(()=>true,error=>{if(error.name!=='AbortError')throw error;return false;}))).then(results=>{
       const status=results.every(Boolean)?'finished':'cancelled';
@@ -104,7 +125,7 @@
   function layout(element,previous,options={}){const next=element.getBoundingClientRect(),dx=previous.left-next.left,dy=previous.top-next.top;
     const distance=Math.hypot(dx,dy),within=distance<=(options.extended===false?50:Math.hypot(innerWidth,innerHeight));
     element.dataset.prMotionTravel=within?String(Math.round(distance)):'0';
-    return runComponent(element,'layout',within?[{transform:`translate(${dx}px,${dy}px) scale(.98)`},{transform:'translate(0,0) scale(1)'}]:[{opacity:.65},{opacity:1}],Math.min(1200,380+distance*.65),'GSAP',options);
+    return runComponent(element,'layout',within?[{transform:`translate(${dx}px,${dy}px) scale(.98)`},{transform:'translate(0,0) scale(1)'}]:[{opacity:.65},{opacity:1}],Math.min(1200,380+distance*.65),'GSAP',{...options,measured:true});
   }
   /* The travelling selection pill (D-37). `pill` is the strip's one
      `.pr-indicator.pill`, a child of the plane (`.pr-dock`, `.pr-dock-inner` or
@@ -144,7 +165,7 @@
     const run=runComponent(pill,'selection-travel',[
       {transform:`translate(${dx}px,${dy}px)`,width:seen.width+'px',height:seen.height+'px',borderRadius:before},
       {transform:'translate(0px,0px)',width:next.width+'px',height:next.height+'px',borderRadius:corners},
-    ],recipe.duration,recipe.engine,options);
+    ],recipe.duration,recipe.engine,{...options,measured:true});
     if(pill.dataset.prMotionState==='running'){
       pill.setAttribute('data-travelling','');
       if(departing&&departing!==target&&departing.isConnected&&typeof target.animate==='function'){
