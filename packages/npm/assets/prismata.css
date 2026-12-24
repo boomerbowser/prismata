@@ -2233,16 +2233,46 @@ input[type=file]::file-selector-button {
     -webkit-backdrop-filter:none;
     backdrop-filter:none
 }
+/* A status badge as 06 Data display draws it (statusBadgeCell; Meridian, 23 December 2026): static, so framed in
+ * Frost, with no Haze pad and no sheen. A pill 43 high, its symbol well 27 wide and 8 inside, the word 8 after it. */
 span.pr-status {
+    box-sizing:border-box;
+    gap:8px;
+    min-height:43px;
     border-color:var(--pr-rim);
-    border-radius:18px;
-    padding:12px 18px
+    border-radius:999px;
+    padding:7px 15px;
+    font-size:var(--pr-text-label-size,16px);
+    font-weight:700;
+    background:url('grain-overlay.svg'),var(--pr-frost-fill);
+    box-shadow:var(--pr-shadow-panel);
+    -webkit-backdrop-filter:blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness));
+    backdrop-filter:blur(var(--pr-frost-blur)) saturate(var(--pr-frost-saturation)) contrast(calc(1 / var(--pr-glass-brightness))) brightness(var(--pr-glass-brightness))
+}
+span.pr-status::before,
+span.pr-status::after {
+    content:none
+}
+span.pr-status:has(> span:first-child) {
+    padding-inline-start:7px
+}
+@media (prefers-reduced-transparency:reduce) {
+span.pr-status {
+    background:var(--pr-surface);
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none
+}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+span.pr-status {
+    background:var(--pr-surface)
+}
 }
 span.pr-status>span {
     display:inline-grid;
     place-items:center;
-    min-width:24px;
-    height:24px;
+    min-width:27px;
+    height:27px;
     border-radius:50%;
     background:var(--status-surface);
     color:var(--status-ink);

@@ -66,7 +66,7 @@
     {
       "id": "discount-badge",
       "name": "Discount badge",
-      "anatomy": "A shell holding a Haze fill and a badge count. At rest paints the badge count with the success pair.",
+      "anatomy": "A Frost panel holding a Haze fill and a badge count. At rest paints the badge count with the success pair.",
       "states": [
         "at-rest"
       ],
@@ -74,7 +74,8 @@
       "surface": [
         "haze",
         "control",
-        "status"
+        "status",
+        "frost"
       ],
       "classes": [
         "phone",

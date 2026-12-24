@@ -602,7 +602,7 @@
   const PANEL_SURFACES = `.pr-frost, .pr-resin, .pr-glass, .pr-dock, .pr-table-scroll, .pr-frost-haze, .pr-dialog, ${OVERLAY_SURFACES}`;
   const CONTROL_SURFACES = 'button, a.pr-button, .pr-control, .pr-field-shell, .pr-resin-haze, .pr-status, .pr-group, .pr-choice, input[type=checkbox], input[type=radio]';
   const BEND_SURFACES = `${PANEL_SURFACES}, ${CONTROL_SURFACES}`;
-  const LIGHT_CONTROLS = 'button, a.pr-button, .pr-control, .pr-field-shell, .pr-resin-haze, .pr-status, .pr-resin, .pr-glass, .pr-dock, .pr-group, .pr-choice.outline';
+  const LIGHT_CONTROLS = 'button, a.pr-button, .pr-control, .pr-field-shell, .pr-resin-haze, .pr-resin, .pr-glass, .pr-dock, .pr-group, .pr-choice.outline';
 
   function overlayMaterial(element) {
     const style = getComputedStyle(element);
@@ -662,7 +662,7 @@
     const style = getComputedStyle(element);
     const material = element.matches(OVERLAY_SURFACES)
       ? overlayMaterial(element)
-      : (element.matches('.pr-frost, .pr-frost-haze') ? 'frost' : 'resin');
+      : (element.matches('.pr-frost, .pr-frost-haze, span.pr-status') ? 'frost' : 'resin');
     if (!material) { unbend(element); return false; }
     const radius = parseFloat(style.borderTopLeftRadius) || 0;
     return applyShapeBend(material, box.width, box.height, radius, style, disperse, (val) => {

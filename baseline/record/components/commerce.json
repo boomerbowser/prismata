@@ -66,8 +66,8 @@
    "parts": [
     {
      "name": "Shell",
-     "kind": "shell",
-     "surface": "status",
+     "kind": "frame",
+     "surface": "frost",
      "parts": [
       {
        "name": "Fill",
@@ -84,7 +84,8 @@
        "kind": "label",
        "type": "caption"
       }
-     ]
+     ],
+     "drawnAs": "Frost"
     }
    ],
    "states": {

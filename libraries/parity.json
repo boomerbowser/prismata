@@ -2384,7 +2384,8 @@
       "surface": [
         "compact",
         "control",
-        "haze"
+        "haze",
+        "frost"
       ],
       "motion": [
         "highlight",
@@ -2407,7 +2408,8 @@
       "name": "Status badge",
       "category": "data-display",
       "surface": [
-        "status"
+        "status",
+        "frost"
       ],
       "motion": [
         "success",
@@ -2637,7 +2639,8 @@
       "category": "data-display",
       "surface": [
         "compact",
-        "resin"
+        "resin",
+        "frost"
       ],
       "status": {
         "react": "implemented",
@@ -3024,7 +3027,8 @@
       "category": "data-display",
       "surface": [
         "haze",
-        "status"
+        "status",
+        "frost"
       ],
       "motion": [
         "highlight"
@@ -5128,7 +5132,8 @@
       "surface": [
         "haze",
         "control",
-        "status"
+        "status",
+        "frost"
       ],
       "motion": [
         "attention"

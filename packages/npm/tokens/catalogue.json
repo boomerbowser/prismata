@@ -119,7 +119,7 @@
         ".pr-tag",
         ".pr-resin-haze.count"
       ],
-      "use": "Small information displays that sit on content: tags, badges, labels, keyboard caps. A Resin shell with the inset Haze pad, 18px radius. Not for anything that opens. Transient overlays are Frost. `.count` is the size for a count: a 20px circle that grows to a pill, filled to its own edge, with no block padding.",
+      "use": "Small displays that sit on content and act: a tag that is removed or chosen, a compact control. A badge, a count or a keyboard cap is static and takes the static frame (`frost-haze`). A Resin shell with the inset Haze pad, 18px radius. Not for anything that opens. Transient overlays are Frost. `.count` is the size for a count: a 20px circle that grows to a pill, filled to its own edge, with no block padding.",
       "partial": {
         ".pr-tag": "The tag's geometry (the pill, the 48px floor, the type size), worn with `.pr-resin-haze`, which carries the coat."
       }
@@ -219,11 +219,10 @@
       "id": "status",
       "name": "Status badge",
       "materials": [
-        "Resin",
-        "Haze"
+        "Frost"
       ],
       "class": ".pr-status",
-      "use": "The semantic ink and surface pair behind a symbol, with words beside it. Status colours are independent of the palette and are never redefined by it."
+      "use": "Static, so framed in Frost: a pill with its symbol well and its word. The semantic ink and surface pair behind a symbol, with words beside it. Status colours are independent of the palette and are never redefined by it."
     },
     {
       "id": "bubble",
@@ -4394,7 +4393,7 @@
         {
           "id": "badge",
           "name": "Badge",
-          "anatomy": "A Resin shell holding its light, a Haze pad and a glyph and a host label. When count, zero or overflow, a Resin shell holding a Haze fill with a badge count. When dot, a dot. When hidden, an empty place.",
+          "anatomy": "A Resin shell holding its light, a Haze pad and a glyph and a host label. When count, zero or overflow, a Frost panel holding a Haze fill with a badge count. When dot, a dot. When hidden, an empty place.",
           "states": [
             "count",
             "dot",
@@ -4406,7 +4405,8 @@
           "surface": [
             "compact",
             "control",
-            "haze"
+            "haze",
+            "frost"
           ],
           "classes": [
             "phone",
@@ -4438,7 +4438,7 @@
         {
           "id": "status-badge",
           "name": "Status badge",
-          "anatomy": "A shell holding a symbol well (a symbol glyph) and a status word. Success marks the shell with the success pair. Attention marks the shell with the attention pair. Danger marks the shell with the danger pair. Info marks the shell with the info pair.",
+          "anatomy": "A panel holding a symbol well (a symbol glyph) and a status word. Success marks the shell with the success pair. Attention marks the shell with the attention pair. Danger marks the shell with the danger pair. Info marks the shell with the info pair.",
           "states": [
             "success",
             "attention",
@@ -4448,7 +4448,8 @@
           ],
           "material": "Tested semantic ink and surface pair behind the symbol; never a coloured perimeter stroke",
           "surface": [
-            "status"
+            "status",
+            "frost"
           ],
           "classes": [
             "phone",
@@ -4854,7 +4855,8 @@
           "material": "Resin cap with a defined lower rim",
           "surface": [
             "compact",
-            "resin"
+            "resin",
+            "frost"
           ],
           "classes": [
             "phone",
@@ -5477,7 +5479,7 @@
         {
           "id": "delta-badge",
           "name": "Delta badge",
-          "anatomy": "A shell holding a Haze fill with a trend glyph and a delta. Positive marks the shell with the success pair. Negative marks the shell with the danger pair.",
+          "anatomy": "A Frost panel holding a Haze fill with a trend glyph and a delta. Positive marks the shell with the success pair. Negative marks the shell with the danger pair.",
           "states": [
             "positive",
             "negative",
@@ -5486,7 +5488,8 @@
           "material": "Haze fill",
           "surface": [
             "haze",
-            "status"
+            "status",
+            "frost"
           ],
           "classes": [
             "phone",
@@ -9077,7 +9080,7 @@
         {
           "id": "discount-badge",
           "name": "Discount badge",
-          "anatomy": "A shell holding a Haze fill and a badge count. At rest paints the badge count with the success pair.",
+          "anatomy": "A Frost panel holding a Haze fill and a badge count. At rest paints the badge count with the success pair.",
           "states": [
             "at-rest"
           ],
@@ -9085,7 +9088,8 @@
           "surface": [
             "haze",
             "control",
-            "status"
+            "status",
+            "frost"
           ],
           "classes": [
             "phone",

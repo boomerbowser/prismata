@@ -1341,10 +1341,9 @@
     },
     {
      "name": "Badge",
-     "kind": "shell",
-     "drawnAs": "Shell",
-     "surface": "control",
-     "level": "float",
+     "kind": "frame",
+     "drawnAs": "Frost",
+     "surface": "frost",
      "parts": [
       {
        "name": "Fill",
@@ -1442,7 +1441,7 @@
    "parts": [
     {
      "name": "Shell",
-     "kind": "shell",
+     "kind": "frame",
      "surface": "status",
      "parts": [
       {
@@ -1460,7 +1459,8 @@
        "kind": "label",
        "type": "label"
       }
-     ]
+     ],
+     "drawnAs": "Frost"
     }
    ],
    "states": {
@@ -2765,9 +2765,8 @@
       {
        "name": "Cap",
        "kind": "frame",
-       "drawnAs": "Resin",
-       "surface": "resin",
-       "level": "content",
+       "drawnAs": "Frost",
+       "surface": "frost",
        "parts": [
         {
          "name": "Key",
@@ -2789,9 +2788,8 @@
       {
        "name": "Cap",
        "kind": "frame",
-       "drawnAs": "Resin",
-       "surface": "resin",
-       "level": "content",
+       "drawnAs": "Frost",
+       "surface": "frost",
        "parts": [
         {
          "name": "Key",
@@ -4784,8 +4782,8 @@
    "parts": [
     {
      "name": "Shell",
-     "kind": "shell",
-     "surface": "status",
+     "kind": "frame",
+     "surface": "frost",
      "parts": [
       {
        "name": "Fill",
@@ -4804,7 +4802,8 @@
         }
        ]
       }
-     ]
+     ],
+     "drawnAs": "Frost"
     }
    ],
    "states": {

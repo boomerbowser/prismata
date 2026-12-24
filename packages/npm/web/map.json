@@ -5648,9 +5648,9 @@
    "class": "pr-c-discount-badge",
    "parts": {
     "Shell": {
-     "kind": "shell",
+     "kind": "frame",
      "element": "div",
-     "class": "pr-c-discount-badge__shell pr-status"
+     "class": "pr-c-discount-badge__shell pr-frost"
     },
     "Shell/Fill": {
      "kind": "pad",
@@ -8686,9 +8686,9 @@
      "class": "pr-c-badge__host-label"
     },
     "Badge": {
-     "kind": "shell",
+     "kind": "frame",
      "element": "div",
-     "class": "pr-c-badge__badge",
+     "class": "pr-c-badge__badge pr-frost",
      "when": [
       "count",
       "zero",
@@ -8759,7 +8759,7 @@
    "class": "pr-c-status-badge",
    "parts": {
     "Shell": {
-     "kind": "shell",
+     "kind": "frame",
      "element": "div",
      "class": "pr-c-status-badge__shell pr-status"
     },
@@ -9723,7 +9723,7 @@
     "Key/Cap": {
      "kind": "frame",
      "element": "div",
-     "class": "pr-c-kbd__key-cap pr-resin",
+     "class": "pr-c-kbd__key-cap pr-frost",
      "repeats": true
     },
     "Key/Cap/Key": {
@@ -10998,9 +10998,9 @@
    "class": "pr-c-delta-badge",
    "parts": {
     "Shell": {
-     "kind": "shell",
+     "kind": "frame",
      "element": "div",
-     "class": "pr-c-delta-badge__shell pr-status"
+     "class": "pr-c-delta-badge__shell pr-frost"
     },
     "Shell/Fill": {
      "kind": "pad",
@@ -11024,8 +11024,8 @@
      "data-prismata-state": "signal",
      "data-prismata-signal": "success",
      "on": {
-      "data-prismata-state": "Shell",
-      "data-prismata-signal": "Shell"
+      "data-prismata-state": "root",
+      "data-prismata-signal": "root"
      }
     },
     "negative": {
@@ -11033,15 +11033,15 @@
      "data-prismata-state": "signal",
      "data-prismata-signal": "danger",
      "on": {
-      "data-prismata-state": "Shell",
-      "data-prismata-signal": "Shell"
+      "data-prismata-state": "root",
+      "data-prismata-signal": "root"
      }
     },
     "neutral": {
      "data-pr-state": "neutral",
      "data-prismata-state": "signal",
      "on": {
-      "data-prismata-state": "Shell"
+      "data-prismata-state": "root"
      }
     }
    }

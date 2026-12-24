@@ -115,11 +115,11 @@ Icon identifiers are public contract, so an icon leaves the set only in a major 
 
 | Source | Count | Licence |
 |---|---|---|
-| prismata | 122 | Original work |
+| prismata | 123 | Original work |
 | lucide | 943 | ISC ([notice](../licenses/lucide-LICENSE.txt)) |
-| **Total** | **1065** | |
+| **Total** | **1066** | |
 
 One grid: `0 0 24 24` view box, 2px strokes, round caps and round joins, and `currentColor` so every icon inherits a tested foreground colour.
 
-Prismata's own icons are the 122 symbols of the sprite `assets/icons.svg`: 117 icons, and a 16px drawing for 5 of them. Lucide's are one file per icon under `assets/icons/`, beside the manifest.
+Prismata's own icons are the 123 symbols of the sprite `assets/icons.svg`: 117 icons, and a 16px drawing for 6 of them. Lucide's are one file per icon under `assets/icons/`, beside the manifest.
 <!-- /generated:icon-counts -->
