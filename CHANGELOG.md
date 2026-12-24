@@ -8,7 +8,7 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ### Added
 
-- **The native motion recipes** (R-71): `tokens/native-recipes.json` publishes the eleven movements the baseline
+- **The native motion recipes** (R-71): `tokens/native-recipes.json` (`@prismata/core/native-recipes`) publishes the eleven movements the baseline
   draws for phones, tablets, desktops and televisions, with the motion tiers and device classes. Each has its
   frames as numbers, material tracks, part-way frame and spring. In Swift they are `PrismataMotion.focusMove`
   and the rest, listed in `PrismataMotion.native`; `PrismataFrame` gains `reveal` and `grow`, and

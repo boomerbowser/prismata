@@ -32,6 +32,7 @@
     "./conformance/*": "./tokens/conformance/*",
     "./geometry": "./tokens/geometry.json",
     "./presets": "./tokens/presets.json",
+    "./native-recipes": "./tokens/native-recipes.json",
     "./components": "./tokens/components/index.json",
     "./components/*": "./tokens/components/*",
     "./css": "./assets/prismata.css",

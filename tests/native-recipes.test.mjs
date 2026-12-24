@@ -14,6 +14,8 @@ test('the published file is what the generator writes from the record', () => {
   assert.equal(fs.readFileSync(file, 'utf8'), JSON.stringify(require('../tools/build-native-recipes.cjs').build(), null, 1) + '\n');
   assert.deepEqual(out.recipes.map((r) => r.id), record.recipes.map((r) => r.id));
   assert.equal(out.recipes.length, 11);
+  const pkg = JSON.parse(fs.readFileSync(path.join(root, 'packages/npm/package.json'), 'utf8'));
+  assert.equal(pkg.exports['./native-recipes'], './tokens/native-recipes.json', 'a library can import it');
 });
 
 test('every frame carries the record\'s numbers, and a resting property is left out of all of them', () => {
