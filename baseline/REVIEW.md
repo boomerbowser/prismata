@@ -3365,3 +3365,7 @@ correction above and offered the two drawings on the board's last row:
 
 The boxes narrow to 38 and take the compact rim and the 8 gap, as `min.pin` (268) already counts them. The
 code stays on one line.
+
+**The plan to build it** (`proposals/responsiveness/PLAN.md`: stage 1 the baseline, stage 2 core and 5.12.0):
+
+> Go ahead with both stages (Recommended)
