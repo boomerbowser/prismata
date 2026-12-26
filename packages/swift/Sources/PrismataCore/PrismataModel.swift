@@ -157,8 +157,10 @@ public struct PrismataFollow: Hashable, Sendable {
     /// Points of the input over which the change completes.
     public let distance: Double
     public let says: String, reduced: String
-    init(input: String, from: String, to: String, distance: Double, says: String, reduced: String) {
-        self.input = input; self.from = from; self.to = to; self.distance = distance; self.says = says; self.reduced = reduced
+    /// What the component's title does over the same distance, where it has one.
+    public let title: String?
+    init(input: String, from: String, to: String, distance: Double, says: String, reduced: String, title: String? = nil) {
+        self.input = input; self.from = from; self.to = to; self.distance = distance; self.says = says; self.reduced = reduced; self.title = title
     }
 }
 /// How a component takes width: the sizing contract's kinds (`Prismata.sizing`, Meridian 22 December 2026).
