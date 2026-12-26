@@ -1,8 +1,7 @@
 # Responsiveness and spacing: the plan
 
 Written 26 December 2026, after Meridian approved the proposal the same day (`REVIEW.md`, "Spacing by
-relationship, room, and text growth"). Nothing in this plan is started. It waits for Meridian's go-ahead, which is asked for only after board 4 and
-the six-digit pin input are ruled, because stage 1 depends on both.
+relationship, room, and text growth"). Nothing in this plan is started. It waits for Meridian's go-ahead.
 
 The order is the one every change follows: the baseline, then core, then the libraries.
 
@@ -13,9 +12,8 @@ The order is the one every change follows: the baseline, then core, then the lib
 - Rearranged parts keep the step of their relationship.
 - Floors and steps stay when a person enlarges text. This changes S-11.
 - The pin input's boxes narrow to fit the column.
-- A board draws wrap, collapse and scroll (board 4). Meridian has not yet seen it or the pin input drawn.
-
-Still to be ruled: six digits at comfortable density, which narrowing alone cannot fit in 272.
+- Board 4, which draws wrap, collapse and scroll, with chips an item step apart.
+- Six digits at comfortable density stay on one row and take the compact rim and gap.
 
 ## Stage 1: the baseline
 
@@ -32,7 +30,7 @@ here (R-64 allows it when Meridian changes the baseline).
 4. **The sizing contract names the step.** Each rule in `record/sizing.json` that rearranges parts (stack,
    wrap, reflow, simplify) gains the step that then sits between them. The pin input already has a minimum (`min.pin`, 268: six 38pt
    cells, 8 apart), which is what compact density draws once its boxes narrow. Its entry gains the rule that
-   boxes narrow, what six digits do at comfortable density as Meridian rules it, and its place beside the
+   boxes narrow, that six digits at comfortable density take the compact rim and gap, and its place beside the
    calendar day among parts that may go under the 44pt target.
 5. **A check.** `tools/measure-floors.mjs` moves to `baseline/tools/` and runs inside `check.mjs` on the
    new pages. It is extended to measure buttons and field wells, which it skips today. One fault is planted

@@ -3352,3 +3352,16 @@ and put to Meridian again.
 > Yes, add a fifth board (Recommended)
 
 Drawn at three widths with the new steps marked, and shown to Meridian before it counts.
+
+**Board 4, drawn as asked: wrap, collapse, scroll and the four-digit pin input narrowing.** The card named its
+one change from the 22 December drawings, chips 16 apart (8 compact) where they were 12:
+
+> Approve as drawn (Recommended)
+
+**Six digits at comfortable density, which narrowing alone cannot fit in 272.** The card carried the
+correction above and offered the two drawings on the board's last row:
+
+> One row, compact rim and gap (Recommended)
+
+The boxes narrow to 38 and take the compact rim and the 8 gap, as `min.pin` (268) already counts them. The
+code stays on one line.
