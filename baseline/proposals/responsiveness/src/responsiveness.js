@@ -1,0 +1,304 @@
+// ============================================================ responsiveness and spacing (proposal)
+// Appended to the baseline's own builder, read as it is: every material, control and floor below is one
+// of its functions, so nothing here drifts from the approved baseline. The proposal's numbers come from
+// spacing.json (tools/data.mjs, which reads them from the record); the other numbers here are layout:
+// where a specimen sits on its board.
+let RS = null;
+const inkR = (p, m) => col(p, m, 'text').sketch, mutR = (p, m) => col(p, m, 'muted').sketch, accR = (p, m) => col(p, m, 'primary').sketch;
+const REL = () => RS.relations[DENS], BH = () => (DENS === 'compact' ? 40 : SEED.control.height);
+const DENSITIES = Array.of('comfortable', 'compact');
+
+// A measure: a thin line between two edges, with its name and number beside it. Layout, not a part.
+function measureV(f, p, m, x, y, h, label) {
+  if (h < 1) return;
+  rect(f, 'Measure', x, y, 1, h, fillS(p, m, 'primary')); rect(f, 'Measure', x - 3, y, 7, 1, fillS(p, m, 'primary')); rect(f, 'Measure', x - 3, y + h - 1, 7, 1, fillS(p, m, 'primary'));
+  cpt(f, label, m, x + 10, y + h / 2 - 9, 120, { name: 'Measure label', color: accR(p, m), weight: 700 });
+}
+function measureH(f, p, m, x, y, w, label) {
+  if (w < 1) return;
+  rect(f, 'Measure', x, y, w, 1, fillS(p, m, 'primary')); rect(f, 'Measure', x, y - 3, 1, 7, fillS(p, m, 'primary')); rect(f, 'Measure', x + w - 1, y - 3, 1, 7, fillS(p, m, 'primary'));
+  cpt(f, label, m, x + w / 2 - 60, y + 6, 120, { name: 'Measure label', align: 'center', color: accR(p, m), weight: 700 });
+}
+// The space a specimen is given: a dashed box, so the width is what is being shown.
+function givenR(g, p, m, x, y, w, h) { const d = dashedBox(g, p, m, 'Space given', x - 8, y - 8, w + 16, h + 16, 12); d.style.opacity = 0.7; return d; }
+
+// ------------------------------------------------------------------ parts, at any width
+// A field from the baseline's parts (R-46, R-50): the shell, its well inside, text at the text edge.
+// The label sits a bound step above its field; a helper sits the wider bound step below.
+function rField(g, p, m, x, y, w, label, value, helper) {
+  const N = RIM('text-input'), F = SPF(), B = REL().bound, wh = IG().field.minH, h = wh + 2 * N, r = SEED.shape.wellRadius + N, fy = y + 18 + B[0];
+  cpt(g, label, m, x, y, w, { name: 'Field label', color: inkR(p, m), weight: 600 });
+  const P = inShell(g, p, m, 'rest', x, fy, w, h, r);
+  inWell(g, p, m, x + N, fy + N + P.dy, w - 2 * N, wh, SEED.shape.wellRadius, {});
+  cpt(g, value, m, x + N + F.textEdge, fy + N + P.dy + (wh - 18) / 2, Math.max(20, w - 2 * N - 2 * F.textEdge), { name: 'Value', color: inkR(p, m) });
+  if (helper) cpt(g, helper, m, x, fy + h + B[1], w, { name: 'Helper', color: mutR(p, m) });
+  return 18 + B[0] + h + (helper ? B[1] + 18 : 0);
+}
+const rFieldH = (helper) => 18 + REL().bound[0] + IG().field.minH + 2 * RIM('text-input') + (helper ? REL().bound[1] + 18 : 0);
+function rButtons(g, p, m, x, y, w, stacked) {
+  const B = REL().bound[1], H = BH(), o = { h: H, padX: SPF().textEdge };
+  if (stacked) { button(g, p, m, 'primary', 'default', x, y, 'Save changes', null, Object.assign({ w, name: 'Primary' }, o)); button(g, p, m, 'neutral', 'default', x, y + H + B, 'Cancel', null, Object.assign({ w, name: 'Cancel' }, o)); return 2 * H + B; }
+  /* A button's width comes from its label, so each is measured first and then drawn in its place. */
+  const wide = (v, t) => { const b = button(g, p, m, v, 'default', 0, y, t, null, o), bw = b.w; b.group.remove(); return bw; }, w1 = wide('primary', 'Save changes'), w2 = wide('neutral', 'Cancel');
+  button(g, p, m, 'primary', 'default', x + w - w1, y, 'Save changes', null, Object.assign({ name: 'Primary' }, o));
+  button(g, p, m, 'neutral', 'default', x + w - w1 - B - w2, y, 'Cancel', null, Object.assign({ name: 'Cancel' }, o)); return H;
+}
+
+// ------------------------------------------------------------------ board: spacing by relationship
+// One form, laid out twice: with every distance at the item step, and with each distance set by what the
+// two things are to each other. `S` gives the steps; the marks it returns are where each one falls.
+function rForm(g, p, m, x, y, w, S) {
+  const F = SPF(), N = F.nest, T = F.textEdge, X = x + N + T, iw = w - 2 * N - 2 * T, B = REL().bound, rows = [];
+  const add = (step, gap, h, draw) => rows.push({ step, gap, h, draw });
+  add(null, 0, 21, (cy) => lbl(g, 'Account', m, X, cy, iw, { name: 'Block title', color: inkR(p, m), weight: 700 }));
+  add('item', S.item, 18, (cy) => cpt(g, 'Profile', m, X, cy, iw, { name: 'Group title', color: mutR(p, m), weight: 700 }));
+  add('bound', B[1], rFieldH(true), (cy) => rField(g, p, m, X, cy, iw, 'Name', 'Ada Okafor', 'Shown on your invoices.'));
+  add('item', S.item, rFieldH(false), (cy) => rField(g, p, m, X, cy, iw, 'Email', 'ada@atlas.example'));
+  add('group', S.group, 18, (cy) => cpt(g, 'Address', m, X, cy, iw, { name: 'Group title', color: mutR(p, m), weight: 700 }));
+  add('bound', B[1], rFieldH(false), (cy) => rField(g, p, m, X, cy, iw, 'Street', '14 Harbour Row'));
+  add('item', S.item, rFieldH(false), (cy) => rField(g, p, m, X, cy, iw, 'City', 'Bristol'));
+  add('section', S.section, 21, (cy) => lbl(g, 'Security', m, X, cy, iw, { name: 'Section title', color: inkR(p, m), weight: 700 }));
+  add('item', S.item, rFieldH(false), (cy) => rField(g, p, m, X, cy, iw, 'Password', '••••••••••'));
+  add('section', S.section, BH(), (cy) => rButtons(g, p, m, X, cy, iw, false));
+  const inner = 2 * T - 8 + rows.reduce((a, r) => a + r.gap + r.h, 0), h = inner + 2 * N;
+  resinPanel(g, p, m, x, y, w, h, 'Form / Resin', FR()); hazePlate(g, p, m, 'Haze', x + N, y + N, w - 2 * N, inner, 'Form / Haze', IR());
+  let cy = y + N + T - 4; const marks = [];
+  rows.forEach((r) => { if (r.gap) marks.push({ step: r.step, y: cy, h: r.gap }); cy += r.gap; r.draw(cy); cy += r.h; });
+  return { h, marks };
+}
+function relationPage(page) {
+  const p = 'prism', FW = 400, LX = 32, LW = 400, X1 = LX + LW + 72, X2 = X1 + FW + 190, W = X2 + FW + 190, HEAD = 150;
+  /* The tallest form, measured from a dry drawing, sizes every board. */
+  const scratch = new Group({ name: 'Measure', parent: page }); let tall = 0;
+  DENSITIES.forEach((d) => { DENS = d; const R = REL(); tall = Math.max(tall, rForm(new Group({ name: 'm', parent: scratch }), p, 'light', 0, 0, FW, { item: R.item[0], group: R.group[0], section: R.section[0] }).h); });
+  DENS = 'comfortable'; scratch.remove();
+  const H = HEAD + 40 + tall + 72;
+  DENSITIES.forEach((d, di) => MODES.forEach((m, mi) => {
+    DENS = d; const R = REL(), TY = TYm(m), ink = inkR(p, m), mu = mutR(p, m), f = frame(page, 'Spacing by relationship / ' + cap(d) + ' / ' + cap(m), mi * (W + 120), di * (H + 120), W, H);
+    plasticGround(f, p, m, W, H);
+    text(f, 'Spacing by relationship · ' + d, TY + 'heading', new Rectangle(32, 24, W - 64, 30), { name: 'Title', color: ink });
+    text(f, 'A proposal; nothing here is rolled out. The floors say how close two things may come. They do not say how far apart things should sit, so everything ends up a floor apart and a long form reads as one list. The proposal adds five steps, each the gap floor times a plain number, and gives each to a relationship. The boards already draw the first two.', TY + 'caption', new Rectangle(32, 62, W - 64, 60), { name: 'Caption', color: ink });
+    /* The ladder: each step drawn to its own length. */
+    let ly = HEAD + 40;
+    text(f, 'The five steps', TY + 'label', new Rectangle(LX, HEAD, LW, 21), { name: 'Head / ladder', color: ink, weight: 700 });
+    RS.steps.forEach((s) => { const v = R[s.id], len = v[v.length - 1];
+      text(f, cap(s.id) + ' · ' + v.join(' or ') + (s.isNew ? ' · new' : ' · as the boards draw it'), TY + 'label', new Rectangle(LX, ly, LW, 21), { name: 'Step / ' + s.id, color: ink, weight: 700 });
+      rect(f, 'Step length / ' + s.id, LX, ly + 30, len, 8, fillS(p, m, 'primary'), 2);
+      text(f, s.says, TY + 'caption', new Rectangle(LX, ly + 46, LW - 20, 40), { name: 'Step says / ' + s.id, color: mu });
+      ly += 104; });
+    text(f, 'Every step is the gap floor (' + R.item[0] + ') times ¼, ½, 1, 1½, 2 or 3, so both densities keep the same proportions and no step sits under a floor. ' + (d === 'compact' ? 'The compact density’s 2 is its mark floor, the one value off the scale, as today.' : 'All six values are on today’s scale: nothing is added to it.'), TY + 'caption', new Rectangle(LX, ly, LW - 20, 60), { name: 'Ladder note', color: mu });
+    /* The form, twice. */
+    Array.of(Array.of(X1, 'Every distance at the floor', { item: R.item[0], group: R.item[0], section: R.item[0] }, false), Array.of(X2, 'Each distance by relationship', { item: R.item[0], group: R.group[0], section: R.section[0] }, true)).forEach((c) => {
+      text(f, c[1], TY + 'label', new Rectangle(c[0], HEAD, FW, 21), { name: 'Head / ' + (c[3] ? 'proposed' : 'floors'), color: ink, weight: 700 });
+      const g = new Group({ name: 'Comp / form / ' + (c[3] ? 'by relationship' : 'at the floor'), parent: f }), out = rForm(g, p, m, c[0], HEAD + 40, FW, c[2]); g.adjustToFit();
+      out.marks.forEach((k) => measureV(f, p, m, c[0] + FW + 16, k.y, k.h, c[3] ? k.step + ' ' + k.h : String(k.h)));
+    });
+  }));
+  DENS = 'comfortable'; LOG.steps.push('relation');
+}
+
+// ------------------------------------------------------------------ board: room
+// A panel from the baseline's parts: Resin, with a Haze reading fill a nest step inside.
+function rPanel(g, p, m, x, y, w, inner, name) { const N = SPF().nest; resinPanel(g, p, m, x, y, w, inner + 2 * N, name + ' / Resin', FR()); hazePlate(g, p, m, 'Haze', x + N, y + N, w - 2 * N, inner, name + ' / Haze', IR()); return inner + 2 * N; }
+function rTile(g, p, m, x, y, w, title, value) {
+  const F = SPF(), N = F.nest, T = F.textEdge, B = REL().bound, inner = 2 * T - 8 + 18 + B[1] + 30, h = rPanel(g, p, m, x, y, w, inner, 'Tile');
+  cpt(g, title, m, x + N + T, y + N + T - 4, w - 2 * N - 2 * T, { name: 'Tile title', color: mutR(p, m), weight: 650 });
+  text(g, value, TYm(m) + 'heading', new Rectangle(x + N + T, y + N + T - 4 + 18 + B[1], w - 2 * N - 2 * T, 30), { name: 'Tile value', color: inkR(p, m) });
+  return h;
+}
+function rList(g, p, m, x, y, w, title, rows) {
+  const F = SPF(), N = F.nest, T = F.textEdge, rh = 44, inner = 2 * T - 8 + 21 + F.gap + rows.length * rh - 13, h = rPanel(g, p, m, x, y, w, inner, 'List'), X = x + N + T, iw = w - 2 * N - 2 * T;
+  lbl(g, title, m, X, y + N + T - 4, iw, { name: 'Block title', color: inkR(p, m), weight: 700 });
+  rows.forEach((r, i) => { const ry = y + N + T - 4 + 21 + F.gap + i * rh; if (i) hline(g, p, m, X, ry - 13, iw, 'Row separator');
+    cpt(g, r[0], m, X, ry, iw - 80, { name: 'Row', color: inkR(p, m), weight: 600 }); cpt(g, r[1], m, X + iw - 80, ry, 80, { name: 'Row value', align: 'right', color: mutR(p, m) }); });
+  return h;
+}
+// A view in a container of width w. Its room is how many of the smallest column fit; the margin and the
+// distance between regions step with it, and the regions go side by side when there is room.
+function rView(f, g, p, m, x, y, w, room, mark) {
+  const F = SPF(), R = REL(), M = room.margin === 'textEdge' ? F.textEdge : R[room.margin][0], BT = R[room.between][0], n = RS.rooms.indexOf(room) + 1, cw = w - 2 * M, X = x + M;
+  let cy = y + M;
+  text(g, 'Overview', TYm(m) + 'heading', new Rectangle(X, cy, cw, 30), { name: 'View title', color: inkR(p, m) }); cpt(g, 'This week', m, X, cy + 30 + R.bound[0], cw, { name: 'View note', color: mutR(p, m) });
+  cy += 30 + R.bound[0] + 18;
+  if (mark) measureV(f, p, m, x + w + 16, cy, BT, room.between + ' ' + BT); cy += BT;
+  const tiles = Array.of(Array.of('Revenue', '£48.2k'), Array.of('Orders', '1,284')), tn = Math.min(2, n), tw = (cw - (tn - 1) * R.item[0]) / tn; let th = 0;
+  tiles.forEach((t, i) => { const tx = X + (i % tn) * (tw + R.item[0]), ty = cy + Math.floor(i / tn) * (th + R.item[0]); th = rTile(g, p, m, tx, ty, tw, t[0], t[1]); });
+  if (mark && tn === 1) measureV(f, p, m, x + w + 16, cy + th, R.item[0], 'item ' + R.item[0]);
+  if (mark && tn > 1) measureH(f, p, m, X + tw, cy + th + 6, R.item[0], 'item ' + R.item[0]);
+  cy += Math.ceil(2 / tn) * (th + R.item[0]) - R.item[0];
+  if (mark) measureV(f, p, m, x + w + 16, cy, BT, room.between + ' ' + BT); cy += BT;
+  const orders = Array.of(Array.of('Northwind', '£1,240'), Array.of('Harbour & Co', '£86'), Array.of('Atlas', '£4,900')), team = Array.of(Array.of('Ada Okafor', 'Owner'), Array.of('Sam Reyes', 'Editor'), Array.of('Lin Chao', 'Viewer'));
+  if (n >= 3) { const aw = (cw - BT) / 3, lw = cw - BT - aw, h1 = rList(g, p, m, X, cy, lw, 'Recent orders', orders); rList(g, p, m, X + lw + BT, cy, aw, 'Team', team);
+    if (mark) measureH(f, p, m, X + lw, cy + h1 + 6, BT, room.between + ' ' + BT); cy += h1; }
+  else { cy += rList(g, p, m, X, cy, cw, 'Recent orders', orders); if (mark) measureV(f, p, m, x + w + 16, cy, BT, room.between + ' ' + BT); cy += BT; cy += rList(g, p, m, X, cy, cw, 'Team', team); }
+  if (mark) measureV(f, p, m, x + w + 16, cy, M, 'margin ' + M);
+  return cy + M - y;
+}
+function roomPage(page) {
+  const p = 'prism', GAP = 190, widths = RS.rooms.map((r) => r.from), X0 = 48, W = X0 + widths.reduce((a, w) => a + w + GAP, 0) + 20, HEAD = 190;
+  const scratch = new Group({ name: 'Measure', parent: page }), hs = {};
+  DENSITIES.forEach((d) => { DENS = d; hs[d] = RS.rooms.map((r, i) => rView(scratch, new Group({ name: 'm', parent: scratch }), p, 'light', 0, 0, widths[i], r, false)); });
+  DENS = 'comfortable'; scratch.remove();
+  const H = HEAD + Math.max.apply(null, hs.comfortable.concat(hs.compact)) + 80;
+  DENSITIES.forEach((d, di) => MODES.forEach((m, mi) => {
+    DENS = d; const TY = TYm(m), ink = inkR(p, m), mu = mutR(p, m), f = frame(page, 'Room / ' + cap(d) + ' / ' + cap(m), mi * (W + 120), di * (H + 120), W, H);
+    plasticGround(f, p, m, W, H);
+    text(f, 'Room · ' + d, TY + 'heading', new Rectangle(32, 24, W - 64, 30), { name: 'Title', color: ink });
+    text(f, 'A proposal; nothing here is rolled out. A container’s room is how many of the smallest column (' + RS.column + ') fit across it, a gap apart, inside the text edge: one from ' + widths[0] + ', two from ' + widths[1] + ', three from ' + widths[2] + '. It is measured on the container, never the window, so a view in a side panel behaves as it does on a phone. Inside a component nothing changes with room. Between regions, the distance and the margin step up as room grows, and regions go side by side.', TY + 'caption', new Rectangle(32, 62, W - 64, 60), { name: 'Caption', color: ink });
+    let x = X0;
+    RS.rooms.forEach((r, i) => { const w = widths[i], g = new Group({ name: 'Comp / view / ' + r.id, parent: f });
+      text(f, r.name + ' · ' + w + 'pt', TY + 'label', new Rectangle(x, HEAD - 62, w + 100, 21), { name: 'Head / ' + r.id, color: ink, weight: 700 });
+      text(f, r.says, TY + 'caption', new Rectangle(x, HEAD - 38, Math.max(w, 420), 20), { name: 'Says / ' + r.id, color: mu });
+      const h = rView(f, g, p, m, x, HEAD, w, r, true); givenR(f, p, m, x, HEAD, w, h); g.adjustToFit(); x += w + GAP; });
+  }));
+  DENS = 'comfortable'; LOG.steps.push('room');
+}
+
+// ------------------------------------------------------------------ board: arrangements
+// A view's header: its title and its actions. Beside each other while both fit; then the actions go under
+// the title a group step below; then they stack full width, a bound step apart.
+function rHeader(g, p, m, x, y, w, form, f) {
+  const R = REL(), H = BH(), o = { h: H, padX: SPF().textEdge }, th = 30 + R.bound[0] + 18, ty = y + (form === 0 ? (H - th) / 2 : 0);
+  /* The title goes in first: Sketch removes a group once its last layer is taken away, and the buttons are measured by drawing them. */
+  text(g, 'Orders', TYm(m) + 'heading', new Rectangle(x, ty, 200, 30), { name: 'View title', color: inkR(p, m) }); cpt(g, '128 this week', m, x, ty + 30 + R.bound[0], 200, { name: 'View note', color: mutR(p, m) });
+  const wide = (v, t) => { const b = button(g, p, m, v, 'default', 0, y, t, null, o), bw = b.w; b.group.remove(); return bw; }, w1 = wide('primary', 'New order'), w2 = wide('neutral', 'Export');
+  if (form === 0) { button(g, p, m, 'primary', 'default', x + w - w1, y, 'New order', null, Object.assign({ name: 'Primary' }, o)); button(g, p, m, 'neutral', 'default', x + w - w1 - R.bound[1] - w2, y, 'Export', null, Object.assign({ name: 'Secondary' }, o));
+    if (f) measureH(f, p, m, x + w - w1 - R.bound[1], y + H + 16, R.bound[1], 'bound ' + R.bound[1]); return Math.max(H, th); }
+  const ay = y + th + R.group[0]; if (f) measureV(f, p, m, x + w + 18, y + th, R.group[0], 'group ' + R.group[0]);
+  if (form === 1) { button(g, p, m, 'primary', 'default', x, ay, 'New order', null, Object.assign({ name: 'Primary' }, o)); button(g, p, m, 'neutral', 'default', x + w1 + R.bound[1], ay, 'Export', null, Object.assign({ name: 'Secondary' }, o)); return th + R.group[0] + H; }
+  button(g, p, m, 'primary', 'default', x, ay, 'New order', null, Object.assign({ w, name: 'Primary' }, o)); button(g, p, m, 'neutral', 'default', x, ay + H + R.bound[1], 'Export', null, Object.assign({ w, name: 'Secondary' }, o));
+  if (f) measureV(f, p, m, x + w + 18, ay + H, R.bound[1], 'bound ' + R.bound[1]); return th + R.group[0] + 2 * H + R.bound[1];
+}
+// A cart line: picture, name and detail, quantity, price. One row while it fits; then the quantity and
+// price go under the name an item step below; the picture stays beside the name at every width.
+function rQuantity(g, p, m, x, y) { const h = 44, w = 124, P = inShell(g, p, m, 'rest', x, y, w, h, h / 2); GLYPH.minus(g, x + 16, y + 13 + P.dy, 18, MU(p, m)); cpt(g, '1', m, x, y + 13 + P.dy, w, { name: 'Quantity', align: 'center', color: inkR(p, m), weight: 700 }); GLYPH.plus(g, x + w - 34, y + 13 + P.dy, 18, MU(p, m)); return w; }
+function rCartLine(g, p, m, x, y, w, form, f) {
+  const F = SPF(), N = F.nest, T = F.textEdge, R = REL(), I = R.item[0], PIC = 72, QW = 124, PW = 56, X = x + N + T, iw = w - 2 * N - 2 * T;
+  const inner = 2 * T - 8 + (form === 0 ? PIC : PIC + I + 44), h = rPanel(g, p, m, x, y, w, inner, 'Cart line'), top = y + N + T - 4;
+  const pic = materialPlate(g, 'Haze dipped', p, m, X, top, PIC, PIC); pic.name = 'Picture / Well'; rounded(pic.layers[0], 12);
+  const tx = X + PIC + I, tw = form === 0 ? iw - PIC - I - QW - I - PW - I : iw - PIC - I;
+  lbl(g, 'Linen throw', m, tx, top + (PIC - 21 - R.bound[0] - 18) / 2, tw, { name: 'Product name', color: inkR(p, m), weight: 700 }); cpt(g, 'Oat · 130 × 170', m, tx, top + (PIC - 21 - R.bound[0] - 18) / 2 + 21 + R.bound[0], tw, { name: 'Product detail', color: mutR(p, m) });
+  if (form === 0) { rQuantity(g, p, m, X + iw - PW - I - QW, top + (PIC - 44) / 2); lbl(g, '£64', m, X + iw - PW, top + (PIC - 21) / 2, PW, { name: 'Price', align: 'right', color: inkR(p, m), weight: 700 }); }
+  else { const qx = form === 1 ? tx : X; if (f) measureV(f, p, m, x + w + 18, top + PIC, I, 'item ' + I); rQuantity(g, p, m, qx, top + PIC + I); lbl(g, '£64', m, X + iw - PW, top + PIC + I + (44 - 21) / 2, PW, { name: 'Price', align: 'right', color: inkR(p, m), weight: 700 }); }
+  return h;
+}
+// A chart with its legend. The legend sits beside the plot while the plot keeps its minimum; then under
+// it, an item step below; the plot then shows fewer ticks and labels, and its bars never thin.
+function rChart(g, p, m, x, y, w, form, f) {
+  const F = SPF(), N = F.nest, T = F.textEdge, R = REL(), I = R.item[0], X = x + N + T, iw = w - 2 * N - 2 * T, LW = 104, PH = 132, vals = Array.of(Array.of(0.42, 0.3), Array.of(0.66, 0.5), Array.of(0.5, 0.58), Array.of(0.82, 0.62), Array.of(0.94, 0.7)), labels = Array.of('Mon', 'Tue', 'Wed', 'Thu', 'Fri');
+  const pw = form === 0 ? iw - LW - I : iw, inner = 2 * T - 8 + 21 + I + PH + 18 + (form === 0 ? 0 : I + 18), h = rPanel(g, p, m, x, y, w, inner, 'Chart'), top = y + N + T - 4;
+  lbl(g, 'Orders by day', m, X, top, iw, { name: 'Chart title', color: inkR(p, m), weight: 700 });
+  const py = top + 21 + I, ticks = form === 2 ? 2 : 4; for (let i = 0; i <= ticks; i++) hline(g, p, m, X, py + Math.round(PH * i / ticks), pw, 'Grid line');
+  /* Two series, drawn in the baseline's own series colours: each bar 10 wide, the pair 2 apart, at every width. */
+  const bw = 10, pair = 2 * bw + 2, step = (pw - pair) / (vals.length - 1);
+  vals.forEach((v, i) => { const bx = X + Math.round(i * step);
+    v.forEach((q, k) => { const bh = Math.round(q * (PH - 8)); rect(g, 'Bar', bx + k * (bw + 2), py + PH - bh, bw, bh, fillS(p, m, 'chart-series-' + (k + 1)), Array.of(4, 4, 0, 0)); });
+    if (form !== 2 || i % 2 === 0) cpt(g, labels[i], m, bx - 12, py + PH + 6, pair + 24, { name: 'Axis label', align: 'center', color: mutR(p, m) }, 14); });
+  const lx = form === 0 ? X + pw + I : X, ly = form === 0 ? py : py + PH + 18 + I;
+  if (f && form) measureV(f, p, m, x + w + 18, py + PH + 18, I, 'item ' + I);
+  Array.of(Array.of('This week', 'chart-series-1'), Array.of('Last week', 'chart-series-2')).forEach((l, i) => { const ex = form === 0 ? lx : lx + i * 112, ey = form === 0 ? ly + i * (18 + R.bound[1]) : ly; ovalS(g, 'Mark', ex, ey + 5, 8, 8, fillS(p, m, l[1])); cpt(g, l[0], m, ex + 10 + R.bound[1], ey, 90, { name: 'Legend', color: inkR(p, m) }); });
+  return h;
+}
+function arrangeRows() {
+  return Array.of(
+    { id: 'page-header', name: 'A view’s header', rule: 'fill · stacks', note: 'The actions sit beside the title while both fit. Then they go under it, a group step below, because they are a group of their own. Then they stack full width, a bound step apart, the primary first.', w: Array.of(560, 380, RS.column), cap: Array.of('beside', 'under, a group step', 'stacked, a bound step'), draw: (g, p, m, x, y, w, i, f) => rHeader(g, p, m, x, y, w, i, f) },
+    { id: 'cart-item', name: 'A cart line', rule: 'fill · stacks', note: 'One row while the name keeps its width. Then the quantity and price go under the name, an item step below. The picture stays beside the name at every width, and the price keeps the trailing edge.', w: Array.of(600, 420, RS.column), cap: Array.of('one row', 'quantity under the name', 'quantity under the picture'), draw: (g, p, m, x, y, w, i, f) => rCartLine(g, p, m, x, y, w, i, f) },
+    { id: 'bar-chart', name: 'A chart and its legend', rule: 'ratio · simplifies', note: 'The legend sits beside the plot, an item step away. Then it goes under the plot, an item step below. Then the plot shows half its ticks and every other label. The bars keep their width at every size.', w: Array.of(600, 420, RS.column), cap: Array.of('legend beside', 'legend below', 'fewer ticks and labels'), draw: (g, p, m, x, y, w, i, f) => rChart(g, p, m, x, y, w, i, f) },
+  );
+}
+function arrangePage(page) {
+  const p = 'prism', rows = arrangeRows(), X0 = 380, COLS = Array.of(0, 1, 2).map((i) => Math.max.apply(null, rows.map((r) => r.w[i]))), GAP = 130, W = X0 + COLS.reduce((a, c) => a + c + GAP, 0) + 20;
+  const scratch = new Group({ name: 'Measure', parent: page }), rowH = {};
+  DENSITIES.forEach((d) => { DENS = d; rowH[d] = rows.map((r) => { let t = 0; r.w.forEach((w, i) => { t = Math.max(t, r.draw(new Group({ name: 'm', parent: scratch }), p, 'light', 0, 0, w, i)); }); return Math.max(190, t + 34 + 64); }); });
+  DENS = 'comfortable'; scratch.remove();
+  const H = 150 + Math.max(rowH.comfortable.reduce((a, b) => a + b, 0), rowH.compact.reduce((a, b) => a + b, 0)) + 20;
+  DENSITIES.forEach((d, di) => MODES.forEach((m, mi) => {
+    DENS = d; const TY = TYm(m), ink = inkR(p, m), mu = mutR(p, m), f = frame(page, 'Arrangements / ' + cap(d) + ' / ' + cap(m), mi * (W + 120), di * (H + 120), W, H);
+    plasticGround(f, p, m, W, H);
+    text(f, 'Arrangements · ' + d, TY + 'heading', new Rectangle(32, 24, W - 64, 30), { name: 'Title', color: ink });
+    text(f, 'A proposal; nothing here is rolled out. The sizing contract says in words what a component does with less room. These are three of the composites the boards draw at one width, drawn at three, with the step that sits between the parts once they move. The dashed box is the space given; everything inside it is the baseline’s own parts.', TY + 'caption', new Rectangle(32, 62, W - 64, 60), { name: 'Caption', color: ink });
+    let y = 150;
+    rows.forEach((r, ri) => {
+      text(f, r.name, TY + 'label', new Rectangle(32, y + 4, X0 - 72, 21), { name: 'Component / ' + r.id, color: ink, weight: 700 });
+      text(f, r.rule, TY + 'caption', new Rectangle(32, y + 28, X0 - 72, 18), { name: 'Rule / ' + r.id, color: ink, weight: 600 });
+      text(f, r.note, TY + 'caption', new Rectangle(32, y + 50, X0 - 72, 120), { name: 'Note / ' + r.id, color: mu });
+      let x = X0;
+      r.w.forEach((w, i) => { const g = new Group({ name: 'Comp / ' + r.id + ' / ' + w, parent: f });
+        cpt(f, w + 'pt · ' + r.cap[i], m, x - 8, y - 2, COLS[i], { name: 'Width / ' + r.id + ' / ' + w, color: mu, weight: 600 });
+        const h = r.draw(g, p, m, x, y + 34, w, i, f); givenR(f, p, m, x, y + 34, w, h); g.adjustToFit(); x += COLS[i] + GAP; });
+      y += rowH[d][ri];
+    });
+  }));
+  DENS = 'comfortable'; LOG.steps.push('arrange');
+}
+
+// ------------------------------------------------------------------ board: when text grows
+// Text at k times its size: the same style, larger, in a line box as much taller. Layout for the board;
+// a library takes the person's text size from the system.
+function grown(t, k) { const fr = t.frame; t.style.fontSize = t.style.fontSize * k; t.frame = new Rectangle(fr.x, fr.y, fr.width, fr.height * k); return t; }
+function grownButton(g, p, m, v, x, y, w, label, k, name) {
+  const H = BH() + 21 * (k - 1), b = button(g, p, m, v, 'default', x, y, label, null, { w, h: H, name, padX: SPF().textEdge }), lab = b.group.layers.find((l) => l.type === 'Text');
+  if (lab && k !== 1) { const fr = lab.frame, nw = fr.width * k + 8; lab.style.fontSize = lab.style.fontSize * k; lab.style.alignment = 'center'; lab.fixedWidth = true; lab.frame = new Rectangle(fr.x - (nw - fr.width) / 2, fr.y - fr.height * (k - 1) / 2, nw, fr.height * k); }
+  return H;
+}
+function rHeaderGrown(g, p, m, x, y, w, k, f) {
+  const R = REL();
+  grown(text(g, 'Orders', TYm(m) + 'heading', new Rectangle(x, y, w, 30), { name: 'View title', color: inkR(p, m) }), k);
+  grown(cpt(g, '128 this week', m, x, y + 30 * k + R.bound[0], w, { name: 'View note', color: mutR(p, m) }), k);
+  const th = 30 * k + R.bound[0] + 18 * k, ay = y + th + R.group[0]; if (f) measureV(f, p, m, x + w + 18, y + th, R.group[0], 'group ' + R.group[0]);
+  if (k === 1) { const wide = (v, t) => { const b = button(g, p, m, v, 'default', 0, y, t, null, { h: BH(), padX: SPF().textEdge }), bw = b.w; b.group.remove(); return bw; }, w1 = wide('primary', 'New order');
+    grownButton(g, p, m, 'primary', x, ay, null, 'New order', 1, 'Primary'); grownButton(g, p, m, 'neutral', x + w1 + R.bound[1], ay, null, 'Export', 1, 'Secondary'); return th + R.group[0] + BH(); }
+  const H = grownButton(g, p, m, 'primary', x, ay, w, 'New order', k, 'Primary'); grownButton(g, p, m, 'neutral', x, ay + H + R.bound[1], w, 'Export', k, 'Secondary');
+  if (f) measureV(f, p, m, x + w + 18, ay + H, R.bound[1], 'bound ' + R.bound[1]); return th + R.group[0] + 2 * H + R.bound[1];
+}
+function rTileGrown(g, p, m, x, y, w, k, f) {
+  const F = SPF(), N = F.nest, T = F.textEdge, B = REL().bound, inner = 2 * T - 8 + 18 * k + B[1] + 30 * k, h = rPanel(g, p, m, x, y, w, inner, 'Tile');
+  grown(cpt(g, 'Revenue', m, x + N + T, y + N + T - 4, w - 2 * N - 2 * T, { name: 'Tile title', color: mutR(p, m), weight: 650 }), k);
+  grown(text(g, '£48.2k', TYm(m) + 'heading', new Rectangle(x + N + T, y + N + T - 4 + 18 * k + B[1], w - 2 * N - 2 * T, 30), { name: 'Tile value', color: inkR(p, m) }), k);
+  if (f) { measureV(f, p, m, x + w + 18, y + N + T - 4 + 18 * k, B[1], 'bound ' + B[1]); measureH(f, p, m, x + N, y + h + 14, T, 'text edge ' + T); }
+  return h;
+}
+function grownPage(page) {
+  const p = 'prism', CW = 380, TW = RS.column, X0 = 380, GAP = 150, W = X0 + 2 * (CW + GAP) + 20, K = 2;
+  const scratch = new Group({ name: 'Measure', parent: page }); let h1 = 0, h2 = 0;
+  DENSITIES.forEach((d) => { DENS = d; h1 = Math.max(h1, rHeaderGrown(new Group({ name: 'm', parent: scratch }), p, 'light', 0, 0, CW, K)); h2 = Math.max(h2, rTileGrown(new Group({ name: 'm', parent: scratch }), p, 'light', 0, 0, TW, K)); });
+  DENS = 'comfortable'; scratch.remove();
+  const Y1 = 170, Y2 = Y1 + h1 + 110, H = Y2 + h2 + 90;
+  DENSITIES.forEach((d, di) => MODES.forEach((m, mi) => {
+    DENS = d; const TY = TYm(m), ink = inkR(p, m), mu = mutR(p, m), f = frame(page, 'When text grows / ' + cap(d) + ' / ' + cap(m), mi * (W + 120), di * (H + 120), W, H);
+    plasticGround(f, p, m, W, H);
+    text(f, 'When text grows · ' + d, TY + 'heading', new Rectangle(32, 24, W - 64, 30), { name: 'Title', color: ink });
+    text(f, 'A proposal; nothing here is rolled out. A person may set their text up to twice its size. The steps between things stay as they are: space is not text. What changes is the arrangement. A component’s minimum is counted with its text, so at twice the size it takes its narrower arrangement in twice the room, and it grows taller instead of being cut.', TY + 'caption', new Rectangle(32, 62, W - 64, 60), { name: 'Caption', color: ink });
+    Array.of(Array.of('A view’s header', 'In ' + CW + 'pt. At its own size the actions sit side by side under the title. At twice the size they no longer fit side by side, so they stack, as they would in half the room. The group step and the bound step are unchanged.', Y1, (g, x, k) => rHeaderGrown(g, p, m, x, Y1, CW, k, f), CW),
+      Array.of('A tile', 'In ' + TW + 'pt. The panel grows taller with its text. Its text edge, its nest step and the bound step between the title and the figure are unchanged.', Y2, (g, x, k) => rTileGrown(g, p, m, x, Y2, TW, k, f), TW)).forEach((r) => {
+      text(f, r[0], TY + 'label', new Rectangle(32, r[2] + 4, X0 - 72, 21), { name: 'Component', color: ink, weight: 700 });
+      text(f, r[1], TY + 'caption', new Rectangle(32, r[2] + 30, X0 - 72, 120), { name: 'Note', color: mu });
+      Array.of(1, K).forEach((k, i) => { const x = X0 + i * (CW + GAP), g = new Group({ name: 'Comp / ' + r[0] + ' / ' + k + 'x', parent: f });
+        cpt(f, k === 1 ? 'text at its own size' : 'text at twice its size', m, x - 8, r[2] - 36, CW, { name: 'Width', color: mu, weight: 600 });
+        const h = r[3](g, x, k); givenR(f, p, m, x, r[2], r[4], h); g.adjustToFit(); });
+    });
+  }));
+  DENS = 'comfortable'; LOG.steps.push('grown');
+}
+
+// ------------------------------------------------------------------ the run
+const RESPONSIVE_PAGES = Array.of('Spacing by relationship', 'Room', 'Arrangements', 'When text grows');
+function onResponsive(context) {
+  const HERE = String(context.scriptPath).split('/Responsiveness.sketchplugin/')[0];
+  try {
+    ROOT = HERE.split('/proposals/')[0];
+    SEED = JSON.parse(read(ROOT + '/record/seed.json')); ICONSET = JSON.parse(read(ROOT + '/' + SEED.icon.set)); RS = JSON.parse(read(HERE + '/spacing.json'));
+    RETIRED.on = true; LOG.doc = 'Responsiveness'; LOG.core = SEED.core; LOG.at = String(new Date());
+    framework('CoreText'); LOG.font = String(CTFontManagerRegisterFontsForURL(NSURL.fileURLWithPath(FONT_FILE), 1, null));
+    GRAIN = NSImage.alloc().initWithContentsOfFile(ROOT + '/assets/grain.png');
+    const OUT = HERE + '/Responsiveness.sketch';
+    Document.getDocuments().forEach((d) => { if (d.path && decodeURIComponent(String(d.path)).replace('file://', '') === OUT) d.close(); });
+    Document.getDocuments().forEach((d) => { if (!d.path && d.pages.length && RESPONSIVE_PAGES.indexOf(String(d.pages[0].name)) !== -1) d.close(); });
+    const keep = SEED.palettes; SEED.palettes = { prism: keep.prism };
+    const T0 = Date.now(), doc = new Document(); buildSwatches(doc); buildTextStyles(doc); buildLayerStyles(doc); LOG.steps.push('styles');
+    const draws = Array.of(relationPage, roomPage, arrangePage, grownPage);
+    RESPONSIVE_PAGES.forEach((name, i) => { const page = i ? new sketch.Page({ parent: doc }) : doc.selectedPage; page.name = name; draws[i](page); LOG.steps.push(name + ' ' + Math.round((Date.now() - T0) / 1000) + 's'); });
+    doc.save(OUT, {}, (err) => { LOG.saved = err ? String(err) : OUT; LOG.ok = !err; write(HERE + '/build-log.json', JSON.stringify(LOG, null, 1)); doc.close(); });
+  } catch (e) { LOG.error = String(e) + ' ' + (e.stack || ''); }
+  write(HERE + '/build-log.json', JSON.stringify(LOG, null, 1));
+}

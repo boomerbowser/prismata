@@ -1,0 +1,2 @@
+{ "name": "Prismata responsiveness and spacing", "identifier": "digital.meridian.prismata.responsiveness", "version": "0.1.0", "compatibleVersion": "2026",
+  "commands": [{ "name": "Build", "identifier": "build", "script": "build.js", "handler": "onResponsive" }], "menu": { "items": ["build"] } }

@@ -1,0 +1,151 @@
+{
+ "$about": "The numbers the responsiveness and spacing proposal draws (tools/data.mjs). A proposal: nothing here is approved.",
+ "scale": [
+  4,
+  8,
+  12,
+  16,
+  24,
+  32,
+  48
+ ],
+ "column": 272,
+ "steps": [
+  {
+   "id": "bound",
+   "times": [
+    0.25,
+    0.5
+   ],
+   "drawn": true,
+   "says": "A label and what it names; a note under what it explains; two buttons that make one choice."
+  },
+  {
+   "id": "item",
+   "times": [
+    1
+   ],
+   "drawn": true,
+   "says": "One thing and the next of its kind: a field and the next field, a tile and the next tile."
+  },
+  {
+   "id": "group",
+   "times": [
+    1.5
+   ],
+   "isNew": true,
+   "says": "One group of things and the next group."
+  },
+  {
+   "id": "section",
+   "times": [
+    2
+   ],
+   "isNew": true,
+   "says": "One titled section and the next; the content and its closing actions."
+  },
+  {
+   "id": "region",
+   "times": [
+    3
+   ],
+   "isNew": true,
+   "says": "One region of a view and the next, where there is room for it."
+  }
+ ],
+ "relations": {
+  "comfortable": {
+   "bound": [
+    4,
+    8
+   ],
+   "item": [
+    16
+   ],
+   "group": [
+    24
+   ],
+   "section": [
+    32
+   ],
+   "region": [
+    48
+   ]
+  },
+  "compact": {
+   "bound": [
+    2,
+    4
+   ],
+   "item": [
+    8
+   ],
+   "group": [
+    12
+   ],
+   "section": [
+    16
+   ],
+   "region": [
+    24
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": "one",
+   "name": "One column",
+   "from": 320,
+   "margin": "textEdge",
+   "between": "section",
+   "says": "Regions stack, a section step apart."
+  },
+  {
+   "id": "two",
+   "name": "Two columns",
+   "from": 608,
+   "margin": "section",
+   "between": "region",
+   "says": "Things of a kind sit side by side; regions a region step apart.",
+   "isNew": true
+  },
+  {
+   "id": "three",
+   "name": "Three columns",
+   "from": 896,
+   "margin": "region",
+   "between": "region",
+   "says": "Regions sit side by side, a region step apart.",
+   "isNew": true
+  }
+ ],
+ "floors": {
+  "comfortable": {
+   "textEdge": 24,
+   "textLine": 16,
+   "edge": 16,
+   "corner": 8,
+   "gap": 16,
+   "nest": 16,
+   "beside": 16,
+   "mark": 4
+  },
+  "compact": {
+   "textEdge": 12,
+   "textLine": 8,
+   "edge": 8,
+   "corner": 4,
+   "gap": 8,
+   "nest": 8,
+   "beside": 8,
+   "mark": 2
+  }
+ },
+ "card": {
+  "comfortable": 240,
+  "compact": 216
+ },
+ "offScale": [
+  "compact bound 2"
+ ]
+}
