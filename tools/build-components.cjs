@@ -61,7 +61,7 @@ function build() {
         /* What follows an input with no timing of its own (Meridian, 25 December 2026): the distance is the
            difference between the two drawn heights, never typed. */
         const f = (behaviour.follows || {})[c.id];
-        if (f) o.follows = { input: f.input, from: f.from, to: f.to, distance: f.fromHeight - f.toHeight, says: f.says, reduced: f.reduced, reading: f.reading };
+        if (f) o.follows = { input: f.input, from: f.from, to: f.to, distance: f.fromHeight - f.toHeight, says: f.says, reduced: f.reduced, title: f.title };
         o.availability = availability(c.id);
         return o;
       }),

@@ -3303,8 +3303,9 @@ side; the board draws its tick in the icon's place, as on the copy button, so it
 
 The card: "The bar shrinks in step with the finger or wheel over the first 16pt of scrolling, with no timing
 of its own". It is `follows` on the app bar (`record/behaviour.json`), with the distance taken from the two
-drawn heights. The question named the title stepping down a size and the option did not: that the title
-crosses in step with the bar is core's reading, to confirm.
+drawn heights. The question named the title stepping down a size and the option did not, so it was asked:
+
+> Yes, in step with the bar (Recommended)
 
 **How masonry tiles reach their new places.**
 

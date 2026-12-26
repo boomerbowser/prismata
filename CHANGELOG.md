@@ -6,6 +6,10 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+### Changed
+
+- The app bar's `follows` says the title steps down in step with the bar (`title`), as Meridian confirmed on 25 December; `reading` is gone.
+
 ## [5.11.0] - 2026-12-25
 
 Prismata 5.11 carries four rulings on things the baseline draws at both ends and gave no time or movement for.
