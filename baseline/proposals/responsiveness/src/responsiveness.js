@@ -209,10 +209,12 @@ function arrangeRows() {
     { id: 'line-chart', name: 'A chart and its legend', rule: 'ratio · simplifies', note: 'The legend sits beside the plot, an item step away. Then it goes under the plot, an item step below. Then the plot shows fewer ticks and every other label. The line and its points keep their size at every width.', w: Array.of(600, 420, RS.column), cap: Array.of('legend beside', 'legend below', 'fewer ticks and labels'), draw: (g, p, m, x, y, w, i, f) => rChart(g, p, m, x, y, w, i, f) },
   );
 }
+// A row may give its widths, captions and note per density (wBy, capBy, noteBy), where they differ.
+const perD = (r, k) => (r[k + 'By'] ? r[k + 'By'][DENS] : r[k]);
 function rowsBoard(page, title, caption, rows, step) {
-  const p = 'prism', X0 = 380, COLS = Array.of(0, 1, 2).map((i) => Math.max.apply(null, rows.map((r) => r.w[i]))), GAP = 130, W = X0 + COLS.reduce((a, c) => a + c + GAP, 0) + 20;
+  const p = 'prism', X0 = 380, COLS = Array.of(0, 1, 2).map((i) => Math.max.apply(null, rows.map((r) => (r.wBy ? Math.max(r.wBy.comfortable[i], r.wBy.compact[i]) : r.w[i])))), GAP = 130, W = X0 + COLS.reduce((a, c) => a + c + GAP, 0) + 20;
   const scratch = new Group({ name: 'Measure', parent: page }), rowH = {};
-  DENSITIES.forEach((d) => { DENS = d; rowH[d] = rows.map((r) => { let t = 0; r.w.forEach((w, i) => { t = Math.max(t, r.draw(new Group({ name: 'm', parent: scratch }), p, 'light', 0, 0, w, i)); }); return Math.max(190, t + 34 + 64); }); });
+  DENSITIES.forEach((d) => { DENS = d; rowH[d] = rows.map((r) => { let t = 0; perD(r, 'w').forEach((w, i) => { t = Math.max(t, r.draw(new Group({ name: 'm', parent: scratch }), p, 'light', 0, 0, w, i)); }); return Math.max(190, t + 34 + 64); }); });
   DENS = 'comfortable'; scratch.remove();
   const H = 150 + Math.max(rowH.comfortable.reduce((a, b) => a + b, 0), rowH.compact.reduce((a, b) => a + b, 0)) + 20;
   DENSITIES.forEach((d, di) => MODES.forEach((m, mi) => {
@@ -224,10 +226,10 @@ function rowsBoard(page, title, caption, rows, step) {
     rows.forEach((r, ri) => {
       text(f, r.name, TY + 'label', new Rectangle(32, y + 4, X0 - 72, 21), { name: 'Component / ' + r.id, color: ink, weight: 700 });
       text(f, r.rule, TY + 'caption', new Rectangle(32, y + 28, X0 - 72, 18), { name: 'Rule / ' + r.id, color: ink, weight: 600 });
-      text(f, r.note, TY + 'caption', new Rectangle(32, y + 50, X0 - 72, 120), { name: 'Note / ' + r.id, color: mu });
+      text(f, perD(r, 'note'), TY + 'caption', new Rectangle(32, y + 50, X0 - 72, 120), { name: 'Note / ' + r.id, color: mu });
       let x = X0;
-      r.w.forEach((w, i) => { const g = new Group({ name: 'Comp / ' + r.id + ' / ' + w, parent: f });
-        cpt(f, w + 'pt · ' + r.cap[i], m, x - 8, y - 2, COLS[i], { name: 'Width / ' + r.id + ' / ' + w, color: mu, weight: 600 });
+      perD(r, 'w').forEach((w, i) => { const g = new Group({ name: 'Comp / ' + r.id + ' / ' + w, parent: f });
+        cpt(f, w + 'pt · ' + perD(r, 'cap')[i], m, x - 8, y - 2, COLS[i], { name: 'Width / ' + r.id + ' / ' + w, color: mu, weight: 600 });
         const h = r.draw(g, p, m, x, y + 34, w, i, f); givenR(f, p, m, x, y + 34, w, h); g.adjustToFit(); x += COLS[i] + GAP; });
       y += rowH[d][ri];
     });
@@ -306,17 +308,24 @@ function rPin(g, p, m, x, y, w, f, n, mode) {
 }
 const pinFull = (n) => n * (IG().field.minH + 2 * RIM('pin-input')) + (n - 1) * SPF().beside;
 function moreRows() {
-  const full = pinFull(4), six = pinFull(6);
+  const D0 = DENS; DENS = 'compact'; const fullK = pinFull(4), sixK = pinFull(6); DENS = 'comfortable'; const full = pinFull(4), six = pinFull(6); DENS = D0;
+  const col = RS.column, kBox = Math.floor((col - 5 * 8) / 6);
   return Array.of(
     { id: 'chip', name: 'Chips and tags', rule: 'hug · wraps', note: 'Each chip is as wide as its label. A row of them flows onto more rows, and a chip is never cut short. Chips sit an item step apart, and so do their rows, as the tags input already draws them.', w: Array.of(440, RS.column, 176), cap: Array.of('one row', 'two rows', 'three rows'), draw: (g, p, m, x, y, w, i, f) => zChips(g, p, m, x, y, w, Array.of('Design', 'Research', 'Ops', 'Finance', 'Legal'), f) },
-    { id: 'breadcrumbs', name: 'Breadcrumbs', rule: 'fill · collapses', note: 'The crumbs between the first and the current one fold into a More menu, the parent last to go.', w: Array.of(440, 300, 200), cap: Array.of('every crumb', 'middle folded', 'parent and current'), draw: (g, p, m, x, y, w, i) => zCrumbs(g, p, m, x, y, w, i === 0 ? Array.of('Home', 'Library', 'Albums', 'Field notes') : i === 1 ? Array.of('Home', '…', 'Albums', 'Field notes') : Array.of('…', 'Albums', 'Field notes')) },
+    { id: 'breadcrumbs', name: 'Breadcrumbs', rule: 'fill · collapses', note: 'The crumbs between the first and the current one fold into a More menu, the parent last to go.', w: Array.of(440, 300, 216), cap: Array.of('every crumb', 'middle folded', 'parent and current'), draw: (g, p, m, x, y, w, i) => zCrumbs(g, p, m, x, y, w, i === 0 ? Array.of('Home', 'Library', 'Albums', 'Field notes') : i === 1 ? Array.of('Home', '…', 'Albums', 'Field notes') : Array.of('…', 'Albums', 'Field notes')) },
     { id: 'tabs', name: 'Tabs', rule: 'fill · scrolls', note: 'Tabs that do not fit scroll sideways inside their plane, with the selected tab kept in view.', w: Array.of(440, 312, RS.column), cap: Array.of('all fit', 'scrolls', 'scrolls'), draw: (g, p, m, x, y, w) => zTabs(g, p, m, x, y, w, Array.of('Overview', 'Activity', 'Billing', 'Settings'), 2) },
     { id: 'table', name: 'Table', rule: 'fill · scrolls', note: 'A table never squeezes its columns. Below its width the first column holds and the rest scroll inside the panel.', w: Array.of(560, 400, RS.column), cap: Array.of('every column', 'scrolls', 'scrolls'), draw: (g, p, m, x, y, w) => zTable(g, p, m, x, y, w) },
-    { id: 'pin-input', name: 'Pin input, four digits', rule: 'fixed · boxes shrink', note: 'Four digits are ' + full + 'pt across at comfortable density, as the board draws them. In less room each box narrows so the four fit, the shells still a floor apart. A box may go under the 44pt target in width, as a calendar day may; its height stays. Ruled 26 December 2026, drawn here to be seen.', w: Array.of(full, RS.column, 240), cap: Array.of('as the board draws it', 'the smallest column', 'narrower still'), draw: (g, p, m, x, y, w, i, f) => rPin(g, p, m, x, y, w, f, 4, 'narrow') },
-    { id: 'pin-input-six', name: 'Pin input, six digits', rule: 'fixed · needs Meridian’s word', note: 'Six digits are ' + six + 'pt across at comfortable density. Narrowing alone cannot fit them in ' + RS.column + ': at the comfortable gap each well would be 8pt wide. Two ways are drawn. In the first the boxes also take the compact rim and gap, which is what the sizing contract counts (six 38pt cells, 8 apart, 268). In the second they keep their size on two rows of three, an item step apart.', w: Array.of(six, RS.column, RS.column), cap: Array.of('as the board draws a digit', 'boxes shrink, compact rim and gap', 'two rows of three'), draw: (g, p, m, x, y, w, i, f) => rPin(g, p, m, x, y, w, f, 6, i === 0 ? 'narrow' : i === 1 ? 'tight' : 'rows') },
+    { id: 'pin-input', name: 'Pin input, four digits', rule: 'fixed · boxes shrink',
+      noteBy: { comfortable: 'Four digits are ' + full + 'pt across, as the board draws them. In less room each box narrows so the four fit, the shells still a floor apart. A box may go under the 44pt target in width, as a calendar day may; its height stays. Ruled 26 December 2026, drawn here to be seen.', compact: 'Four digits are ' + fullK + 'pt across at compact density, so they fit the smallest column (' + col + ') as the board draws them. In less room than that each box narrows, the shells still a floor apart, and its height stays.' },
+      wBy: { comfortable: Array.of(full, col, 240), compact: Array.of(fullK, 200, 176) }, capBy: { comfortable: Array.of('as the board draws it', 'the smallest column', 'narrower still'), compact: Array.of('as the board draws it', 'narrower', 'narrower still') },
+      draw: (g, p, m, x, y, w, i, f) => rPin(g, p, m, x, y, w, f, 4, 'narrow') },
+    { id: 'pin-input-six', name: 'Pin input, six digits', rule: 'fixed · needs Meridian’s word',
+      noteBy: { comfortable: 'Six digits are ' + six + 'pt across. Narrowing alone cannot fit them in ' + col + ': at this density’s rim and gap each well would be 8pt wide. Two ways are drawn. In the first the boxes also take the compact rim and gap, which is what the sizing contract’s minimum of 268 counts (six ' + kBox + 'pt cells, 8 apart). In the second they keep their size on two rows of three, an item step apart.', compact: 'Six digits are ' + sixK + 'pt across at compact density. Narrowing fits them in ' + col + ' with each box ' + kBox + 'pt wide and 8 apart, which is the sizing contract’s minimum of 268. Nothing is open at this density; two rows are drawn only to compare with the comfortable board.' },
+      wBy: { comfortable: Array.of(six, col, col), compact: Array.of(sixK, col, col) }, capBy: { comfortable: Array.of('as the board draws a digit', 'boxes shrink, compact rim and gap', 'two rows of three'), compact: Array.of('as the board draws a digit', 'boxes shrink', 'two rows of three, to compare') },
+      draw: (g, p, m, x, y, w, i, f) => rPin(g, p, m, x, y, w, f, 6, i === 0 ? 'narrow' : i === 1 ? 'tight' : 'rows') },
   );
 }
-function morePage(page) { rowsBoard(page, 'More arrangements', 'A proposal; nothing here is rolled out. Wrap, collapse and scroll are drawn here as the sizing proposal drew them. That proposal was approved and retired on 22 December 2026 and its drawings never reached the baseline’s boards, so no board shows these rules today. The one change from it: chips sit an item step apart, where it drew 12. The pin input is new: its boxes narrow to fit the column, and six digits are drawn two ways for Meridian to choose.', moreRows(), 'more'); }
+function morePage(page) { rowsBoard(page, 'More arrangements', 'A proposal; nothing here is rolled out. Wrap, collapse and scroll are drawn here as the sizing proposal drew them. That proposal was approved and retired on 22 December 2026 and its drawings never reached the baseline’s boards, so no board shows these rules today. The one change from it: chips sit an item step apart, where it drew 12. The pin input is new: its boxes narrow to fit the column. At comfortable density six digits are drawn two ways for Meridian to choose.', moreRows(), 'more'); }
 
 // ------------------------------------------------------------------ board: when text grows
 // Text at k times its size: the same style, larger, in a line box as much taller. Layout for the board;

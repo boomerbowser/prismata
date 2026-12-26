@@ -86,7 +86,7 @@ Sorted from the numbers, not yet by eye.
 
 | Kind | Components | Reading |
 |---|---|---|
-| A fixed size wider than the smallest column (272) | pin-input (304), calendar (308), gauge, color-swatch, quantity-stepper, avatar | The contract's own minimums exceed its smallest column. The calendar is ruled (days shrink inside the edge). The pin input needs a rule. |
+| A fixed size wider than the smallest column (272) | pin-input (304), calendar (308), gauge, color-swatch, quantity-stepper, avatar | The calendar's minimum exceeds the smallest column and is ruled (days shrink inside the edge). The pin input's 304 is the site's rendering: the contract's minimum is 268, and the board draws four digits at 320 (corrected 26 December 2026). |
 | The same spill at 272 and 390 | skeleton, year-picker, digital-clock, dropzone, upload-zone | An inner size pinned by the site's renderer. |
 | A label that does not wrap in the specimen | checkbox, radio, popconfirm, submenu, chart-tooltip | The contract says a hug label wraps; the specimen keeps it on one line. Renderer. |
 | Layout primitives shown with demonstration content | container, stack, divider, space, shared-element-transition, product-gallery, sort-select, video-player | The content spills, not the primitive. Renderer. |

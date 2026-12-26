@@ -3339,6 +3339,14 @@ approved proposal is built into the baseline, not before.
 Each box narrows so six fit the column, under the 44pt target as a calendar day may. The card said it is
 drawn for Meridian to see before it goes into the record.
 
+*Correction, the same day.* The card was wrong on three points, found while drawing it. The sizing contract
+does carry a minimum for the pin input (`min.pin`, 268: six 38pt cells, 8 apart). The 304 was the
+design-system site's rendering, measured in the diagnosis, and no board draws it: the board draws four
+digits, 320 across at comfortable density and 232 at compact. And six digits fit 272 by narrowing only at
+compact density; at comfortable each well would be 8pt wide. Four digits fit by narrowing at both. The
+answer above stands for what it can cover. Six digits at comfortable density are drawn two ways on board 4
+and put to Meridian again.
+
 **Wrap, scroll and collapse, which the retired sizing proposal drew and the baseline's boards do not.**
 
 > Yes, add a fifth board (Recommended)
