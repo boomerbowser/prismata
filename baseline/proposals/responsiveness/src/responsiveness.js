@@ -209,17 +209,17 @@ function arrangeRows() {
     { id: 'line-chart', name: 'A chart and its legend', rule: 'ratio · simplifies', note: 'The legend sits beside the plot, an item step away. Then it goes under the plot, an item step below. Then the plot shows fewer ticks and every other label. The line and its points keep their size at every width.', w: Array.of(600, 420, RS.column), cap: Array.of('legend beside', 'legend below', 'fewer ticks and labels'), draw: (g, p, m, x, y, w, i, f) => rChart(g, p, m, x, y, w, i, f) },
   );
 }
-function arrangePage(page) {
-  const p = 'prism', rows = arrangeRows(), X0 = 380, COLS = Array.of(0, 1, 2).map((i) => Math.max.apply(null, rows.map((r) => r.w[i]))), GAP = 130, W = X0 + COLS.reduce((a, c) => a + c + GAP, 0) + 20;
+function rowsBoard(page, title, caption, rows, step) {
+  const p = 'prism', X0 = 380, COLS = Array.of(0, 1, 2).map((i) => Math.max.apply(null, rows.map((r) => r.w[i]))), GAP = 130, W = X0 + COLS.reduce((a, c) => a + c + GAP, 0) + 20;
   const scratch = new Group({ name: 'Measure', parent: page }), rowH = {};
   DENSITIES.forEach((d) => { DENS = d; rowH[d] = rows.map((r) => { let t = 0; r.w.forEach((w, i) => { t = Math.max(t, r.draw(new Group({ name: 'm', parent: scratch }), p, 'light', 0, 0, w, i)); }); return Math.max(190, t + 34 + 64); }); });
   DENS = 'comfortable'; scratch.remove();
   const H = 150 + Math.max(rowH.comfortable.reduce((a, b) => a + b, 0), rowH.compact.reduce((a, b) => a + b, 0)) + 20;
   DENSITIES.forEach((d, di) => MODES.forEach((m, mi) => {
-    DENS = d; const TY = TYm(m), ink = inkR(p, m), mu = mutR(p, m), f = frame(page, 'Arrangements / ' + cap(d) + ' / ' + cap(m), mi * (W + 120), di * (H + 120), W, H);
+    DENS = d; const TY = TYm(m), ink = inkR(p, m), mu = mutR(p, m), f = frame(page, title + ' / ' + cap(d) + ' / ' + cap(m), mi * (W + 120), di * (H + 120), W, H);
     plasticGround(f, p, m, W, H);
-    text(f, 'Arrangements · ' + d, TY + 'heading', new Rectangle(32, 24, W - 64, 30), { name: 'Title', color: ink });
-    text(f, 'A proposal; nothing here is rolled out. The sizing contract says in words what a component does with less room. These are three things the boards draw at one width, drawn at three, with the step that sits between the parts once they move. The dashed box is the space given. The cart row and the chart are the baseline’s own parts; the view’s header is its heading, caption and buttons.', TY + 'caption', new Rectangle(32, 62, W - 64, 60), { name: 'Caption', color: ink });
+    text(f, title + ' · ' + d, TY + 'heading', new Rectangle(32, 24, W - 64, 30), { name: 'Title', color: ink });
+    text(f, caption, TY + 'caption', new Rectangle(32, 62, W - 64, 60), { name: 'Caption', color: ink });
     let y = 150;
     rows.forEach((r, ri) => {
       text(f, r.name, TY + 'label', new Rectangle(32, y + 4, X0 - 72, 21), { name: 'Component / ' + r.id, color: ink, weight: 700 });
@@ -232,8 +232,91 @@ function arrangePage(page) {
       y += rowH[d][ri];
     });
   }));
-  DENS = 'comfortable'; LOG.steps.push('arrange');
+  DENS = 'comfortable'; LOG.steps.push(step);
 }
+function arrangePage(page) { rowsBoard(page, 'Arrangements', 'A proposal; nothing here is rolled out. The sizing contract says in words what a component does with less room. These are three things the boards draw at one width, drawn at three, with the step that sits between the parts once they move. The dashed box is the space given. The cart row and the chart are the baseline’s own parts; the view’s header is its heading, caption and buttons.', arrangeRows(), 'arrange'); }
+
+
+// ------------------------------------------------------------------ board: more arrangements
+// Wrap, scroll and collapse, as the sizing proposal drew them (approved 22 December 2026, retired the same
+// day: its drawings never reached the baseline's boards), and the pin input. The z functions are that
+// proposal's own, unchanged but for the chips' distance, which is now the item step, 4pt more under the
+// table's last row, and a clip that paints nothing.
+const inkZ = inkR, mutZ = mutR;
+// A clip with nothing painted behind what scrolls in it (the baseline's clip paints white).
+function zClip(g, r, radius) { const c = clipGroup(g, 'Scrolls', r, radius); c.layers[0].style.fills = Array.of({ fillType: 'Color', color: '#00000000' }); return c; }
+function zChip(g, p, m, x, y, label) {
+  const h = IG().chip.h, k = 3, Sm = SPS(), te = Math.max(Sm.textEdge, Math.ceil((h - 2 * k) / 2)), w = Math.round(2 * k + 2 * te + label.length * 7.2);
+  const P = inShell(g, p, m, 'rest', x, y, w, h, h / 2); const hz = materialPlate(g, 'Haze', p, m, x + k, y + k + P.dy, w - 2 * k, h - 2 * k); hz.name = 'Content / Haze'; rounded(hz.layers[0], (h - 2 * k) / 2);
+  cpt(g, label, m, x, y + (h - 18) / 2 + P.dy, w, { name: 'Label', align: 'center', color: inkZ(p, m), weight: 650 });
+  return w;
+}
+function zCrumbs(g, p, m, x, y, w, items) {
+  const F = SPF(); let cx = x; const mid = y + 11;
+  items.forEach((t, i) => { const last = i === items.length - 1, tw = t === '…' ? 36 : textW(g, t, m, 'caption', last ? 700 : 600) + 2;
+    if (t === '…') { const P = inShell(g, p, m, 'rest', cx, mid - 14, 36, 28, 14); cpt(g, '…', m, cx, mid - 9 + P.dy, 36, { name: 'More', align: 'center', color: inkZ(p, m), weight: 700 }); }
+    else cpt(g, t, m, cx, mid - 9, tw, { name: last ? 'Current' : 'Crumb', color: last ? inkZ(p, m) : col(p, m, 'primary').sketch, weight: last ? 700 : 600 });
+    cx += tw; if (!last) { GLYPH.chevronRight(g, cx + 6, mid - 7, 14, MU(p, m)); cx += 26; } });
+  return 22;
+}
+function zSegmented(g, p, m, x, y, segs, sw, sel) {
+  const K = SEED.control, H = K.height;
+  button(g, p, m, 'neutral', 'default', x, y, null, null, { w: sw * segs.length, name: 'Part / plane', noPad: true });
+  segs.forEach((t, i) => { const sx = x + i * sw; if (i) hairline(g, p, m, sx, y + 12, H - 24);
+    if (i === sel) { dippedPatch(g, p, m, sx + 4, y + 4, sw - 8, H - 8, (H - 8) / 2); selectedTint(g, p, m, sx + 4, y + 4, sw - 8, H - 8, (H - 8) / 2); }
+    text(g, t, TYm(m) + 'label', new Rectangle(sx, y + (H - 21) / 2, sw, 21), { name: 'Label', align: 'center', color: (i === sel ? col(p, m, BP().markInk) : col(p, m, 'text')).sketch, weight: K.labelWeight }); });
+  return H;
+}
+function zTabs(g, p, m, x, y, w, tabs, sel) {
+  const tw = 104, H = SEED.control.height, need = tabs.length * tw, clip = need > w, c = clip ? zClip(g, new Rectangle(x - 6, y - 6, w + 12, H + 12), H / 2 + 6) : g;
+  const off = clip ? Math.min(0, w - (sel + 1) * tw - 24) : 0; // the selected tab is kept in view
+  zSegmented(c, p, m, x + off, y, tabs, tw, sel);
+  if (clip) cpt(g, 'scrolls; the selected tab stays in view', m, x, y + H + 10, w, { name: 'Note', color: mutZ(p, m) });
+  return H + (clip ? 28 : 0);
+}
+function zTable(g, p, m, x, y, w) {
+  const N = SPF().nest, T = SPF().textEdge, cols = Array.of(Array.of('Invoice', 110), Array.of('Customer', 150), Array.of('Due', 96), Array.of('Amount', 96)), rows = Array.of(Array.of('INV-204', 'Northwind', '3 Jan', '£1,240'), Array.of('INV-205', 'Harbour & Co', '9 Jan', '£86'), Array.of('INV-206', 'Atlas', '14 Jan', '£4,900')), rh = 44, need = 2 * N + 2 * T + cols.reduce((a, c) => a + c[1], 0), h = 2 * N + 44 + rows.length * rh + 4;
+  resinPanel(g, p, m, x, y, w, h, 'Table / Resin', FR()); hazePlate(g, p, m, 'Haze', x + N, y + N, w - 2 * N, h - 2 * N, 'Table / Haze', IR());
+  const scroll = need > w, first = cols[0][1], body = scroll ? zClip(g, new Rectangle(x + N + T + first, y + N, w - 2 * N - 2 * T - first + T, h - 2 * N), 0) : g;
+  let cx = x + N + T; cols.forEach((c, j) => { const host = j === 0 ? g : body; cpt(host, c[0], m, cx, y + N + 16, c[1] - 12, { name: 'Column', color: mutZ(p, m), weight: 700 }); rows.forEach((r, i) => { const ry = y + N + 44 + i * rh; if (j === 0) hline(g, p, m, x + N + T, ry, w - 2 * N - 2 * T, 'Row separator'); cpt(host, r[j], m, cx, ry + 13, c[1] - 12, { name: 'Cell', color: inkZ(p, m), weight: j === 0 ? 650 : 500 }); }); cx += c[1]; });
+  if (scroll) { cpt(g, 'the first column holds; the rest scroll', m, x, y + h + 10, w, { name: 'Note', color: mutZ(p, m) }); return h + 28; }
+  return h;
+}
+function zChips(g, p, m, x, y, w, labels, f) {
+  const gap = REL().item[0], h = IG().chip.h; let cx = x, cy = y, marked = false;
+  labels.forEach((t) => { const est = Math.round(6 + 2 * 13 + t.length * 7.2);
+    if (cx > x && cx + est > x + w) { if (f && !marked) { measureV(f, p, m, x + w + 18, cy + h, gap, 'item ' + gap); marked = true; } cx = x; cy += h + gap; }
+    cx += zChip(g, p, m, cx, cy, t) + gap; });
+  return cy - y + h;
+}
+// The pin input, with the baseline's own parts (pinCell in the builder): each digit a well in its shell,
+// the shells a beside floor apart. 'narrow': each box narrows to fit and its height stays. 'tight': the
+// boxes also take the compact density's rim and gap, which is what the sizing contract's 268 counts
+// (six 38pt cells, 8 apart). 'rows': the boxes keep their size and go onto two rows.
+function rPin(g, p, m, x, y, w, f, n, mode) {
+  const D0 = DENS; DENS = 'compact'; const Nc = RIM('pin-input'), bc = SPF().beside; DENS = D0;
+  const F = SPF(), tight = mode === 'tight', N = tight ? Nc : RIM('pin-input'), gap = tight ? bc : F.beside, wv = IG().field.minH, s = wv + 2 * N, per = mode === 'rows' ? n / 2 : n, bw = Math.min(s, Math.floor((w - (per - 1) * gap) / per)), d = Array.of('4', '7', '1', '9', '0', '2');
+  cpt(g, 'Code', m, x, y, 200, { name: 'Field label', color: inkR(p, m), weight: 600 });
+  for (let i = 0; i < n; i++) { const X = x + (i % per) * (bw + gap), Y = y + 22 + Math.floor(i / per) * (s + REL().item[0]), P = inShell(g, p, m, 'rest', X, Y, bw, s, SEED.shape.wellRadius + N);
+    inWell(g, p, m, X + N, Y + N + P.dy, bw - 2 * N, wv, SEED.shape.wellRadius);
+    if (i < n / 2) lbl(g, d[i], m, X + N - 6, Y + N + P.dy + (wv - 21) / 2, bw - 2 * N + 12, { name: 'Digit', align: 'center', color: inkR(p, m) }); }
+  const rowsH = mode === 'rows' ? 2 * s + REL().item[0] : s;
+  if (f) { measureH(f, p, m, x, y + 22 + rowsH + 10, bw, 'box ' + bw); if (bw >= 48) measureH(f, p, m, x + bw, y + 22 + rowsH + 10, gap, String(gap)); if (mode === 'rows') measureV(f, p, m, x + w + 18, y + 22 + s, REL().item[0], 'item ' + REL().item[0]); }
+  return 22 + rowsH + 30;
+}
+const pinFull = (n) => n * (IG().field.minH + 2 * RIM('pin-input')) + (n - 1) * SPF().beside;
+function moreRows() {
+  const full = pinFull(4), six = pinFull(6);
+  return Array.of(
+    { id: 'chip', name: 'Chips and tags', rule: 'hug · wraps', note: 'Each chip is as wide as its label. A row of them flows onto more rows, and a chip is never cut short. Chips sit an item step apart, and so do their rows, as the tags input already draws them.', w: Array.of(440, RS.column, 176), cap: Array.of('one row', 'two rows', 'three rows'), draw: (g, p, m, x, y, w, i, f) => zChips(g, p, m, x, y, w, Array.of('Design', 'Research', 'Ops', 'Finance', 'Legal'), f) },
+    { id: 'breadcrumbs', name: 'Breadcrumbs', rule: 'fill · collapses', note: 'The crumbs between the first and the current one fold into a More menu, the parent last to go.', w: Array.of(440, 300, 200), cap: Array.of('every crumb', 'middle folded', 'parent and current'), draw: (g, p, m, x, y, w, i) => zCrumbs(g, p, m, x, y, w, i === 0 ? Array.of('Home', 'Library', 'Albums', 'Field notes') : i === 1 ? Array.of('Home', '…', 'Albums', 'Field notes') : Array.of('…', 'Albums', 'Field notes')) },
+    { id: 'tabs', name: 'Tabs', rule: 'fill · scrolls', note: 'Tabs that do not fit scroll sideways inside their plane, with the selected tab kept in view.', w: Array.of(440, 312, RS.column), cap: Array.of('all fit', 'scrolls', 'scrolls'), draw: (g, p, m, x, y, w) => zTabs(g, p, m, x, y, w, Array.of('Overview', 'Activity', 'Billing', 'Settings'), 2) },
+    { id: 'table', name: 'Table', rule: 'fill · scrolls', note: 'A table never squeezes its columns. Below its width the first column holds and the rest scroll inside the panel.', w: Array.of(560, 400, RS.column), cap: Array.of('every column', 'scrolls', 'scrolls'), draw: (g, p, m, x, y, w) => zTable(g, p, m, x, y, w) },
+    { id: 'pin-input', name: 'Pin input, four digits', rule: 'fixed · boxes shrink', note: 'Four digits are ' + full + 'pt across at comfortable density, as the board draws them. In less room each box narrows so the four fit, the shells still a floor apart. A box may go under the 44pt target in width, as a calendar day may; its height stays. Ruled 26 December 2026, drawn here to be seen.', w: Array.of(full, RS.column, 240), cap: Array.of('as the board draws it', 'the smallest column', 'narrower still'), draw: (g, p, m, x, y, w, i, f) => rPin(g, p, m, x, y, w, f, 4, 'narrow') },
+    { id: 'pin-input-six', name: 'Pin input, six digits', rule: 'fixed · needs Meridian’s word', note: 'Six digits are ' + six + 'pt across at comfortable density. Narrowing alone cannot fit them in ' + RS.column + ': at the comfortable gap each well would be 8pt wide. Two ways are drawn. In the first the boxes also take the compact rim and gap, which is what the sizing contract counts (six 38pt cells, 8 apart, 268). In the second they keep their size on two rows of three, an item step apart.', w: Array.of(six, RS.column, RS.column), cap: Array.of('as the board draws a digit', 'boxes shrink, compact rim and gap', 'two rows of three'), draw: (g, p, m, x, y, w, i, f) => rPin(g, p, m, x, y, w, f, 6, i === 0 ? 'narrow' : i === 1 ? 'tight' : 'rows') },
+  );
+}
+function morePage(page) { rowsBoard(page, 'More arrangements', 'A proposal; nothing here is rolled out. Wrap, collapse and scroll are drawn here as the sizing proposal drew them. That proposal was approved and retired on 22 December 2026 and its drawings never reached the baseline’s boards, so no board shows these rules today. The one change from it: chips sit an item step apart, where it drew 12. The pin input is new: its boxes narrow to fit the column, and six digits are drawn two ways for Meridian to choose.', moreRows(), 'more'); }
 
 // ------------------------------------------------------------------ board: when text grows
 // Text at k times its size: the same style, larger, in a line box as much taller. Layout for the board;
@@ -289,7 +372,7 @@ function grownPage(page) {
 }
 
 // ------------------------------------------------------------------ the run
-const RESPONSIVE_PAGES = Array.of('Spacing by relationship', 'Room', 'Arrangements', 'When text grows');
+const RESPONSIVE_PAGES = Array.of('Spacing by relationship', 'Room', 'Arrangements', 'More arrangements', 'When text grows');
 function onResponsive(context) {
   const HERE = String(context.scriptPath).split('/Responsiveness.sketchplugin/')[0];
   try {
@@ -303,7 +386,7 @@ function onResponsive(context) {
     Document.getDocuments().forEach((d) => { if (!d.path && d.pages.length && RESPONSIVE_PAGES.indexOf(String(d.pages[0].name)) !== -1) d.close(); });
     const keep = SEED.palettes; SEED.palettes = { prism: keep.prism };
     const T0 = Date.now(), doc = new Document(); buildSwatches(doc); buildTextStyles(doc); buildLayerStyles(doc); LOG.steps.push('styles');
-    const draws = Array.of(relationPage, roomPage, arrangePage, grownPage);
+    const draws = Array.of(relationPage, roomPage, arrangePage, morePage, grownPage);
     RESPONSIVE_PAGES.forEach((name, i) => { const page = i ? new sketch.Page({ parent: doc }) : doc.selectedPage; page.name = name; draws[i](page); LOG.steps.push(name + ' ' + Math.round((Date.now() - T0) / 1000) + 's'); });
     doc.save(OUT, {}, (err) => { LOG.saved = err ? String(err) : OUT; LOG.ok = !err; write(HERE + '/build-log.json', JSON.stringify(LOG, null, 1)); doc.close(); });
   } catch (e) { LOG.error = String(e) + ' ' + (e.stack || ''); }
