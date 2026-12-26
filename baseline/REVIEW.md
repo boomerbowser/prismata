@@ -3276,3 +3276,38 @@ floor, for a badge pill of 36 or less (`tools/audit-spacing.mjs`, `BADGE_COMPS`)
 The 308 board pictures are no longer in git. `record/boards-release.json` names the release whose
 `prismata-boards.zip` holds them, `tools/boards-archive.mjs fetch` brings them and checks each against its
 manifest, and the manifests and the 34 conformance pictures stay in git. History is not rewritten.
+
+## 25 December 2026: the copy confirmation, the app bar and masonry
+
+Angular (X-61) and SwiftUI (X-20, X-22) needed three things the baseline draws at both ends and gives no
+time or movement for. Asked as one batch of cards.
+
+**How long "Copied" stays.**
+
+> 2 seconds (Recommended)
+
+Counted from when the confirmation has settled, as the card said. It is `hold: 2000` on the `copied`
+growth of the copy button and the code block.
+
+**How the label changes from "Copy" to "Copied" and back.**
+
+> Changes with the tick (Recommended)
+
+The word changes at once as the tick arrives and the button eases to the new width. No cross-fade. It is
+`label: "at-once"` on the same growth. The code block's Copy was recorded as opening a slot on the leading
+side; the board draws its tick in the icon's place, as on the copy button, so it is `replaces` now.
+
+**How the app bar gets from 72 to 56.**
+
+> It follows the scroll (Recommended)
+
+The card: "The bar shrinks in step with the finger or wheel over the first 16pt of scrolling, with no timing
+of its own". It is `follows` on the app bar (`record/behaviour.json`), with the distance taken from the two
+drawn heights. The question named the title stepping down a size and the option did not: that the title
+crosses in step with the bar is core's reading, to confirm.
+
+**How masonry tiles reach their new places.**
+
+> They slide, as reordering does (Recommended)
+
+Masonry lists the `reorder` recipe.

@@ -142,8 +142,23 @@ public enum PrismataDirection: String, Sendable { case layer, row, column, stack
 /// paths into the record; `enter` and `exit` are the recipes that open and close the room.
 public struct PrismataGrowth: Hashable, Sendable {
     public let state: String, pattern: String?, subElement: String?, axis: String, side: String?, size: String?, gap: String?, enter: String?, exit: String?
-    init(state: String, pattern: String? = nil, subElement: String? = nil, axis: String, side: String? = nil, size: String? = nil, gap: String? = nil, enter: String? = nil, exit: String? = nil) {
-        self.state = state; self.pattern = pattern; self.subElement = subElement; self.axis = axis; self.side = side; self.size = size; self.gap = gap; self.enter = enter; self.exit = exit
+    /// Milliseconds the sub-element stays once `enter` has settled, before `exit` plays; nil when something else ends the state.
+    public let holdMs: Int?
+    /// `at-once`: a label that changes with the state changes as the movement begins, with no cross-fade.
+    public let label: String?
+    init(state: String, pattern: String? = nil, subElement: String? = nil, axis: String, side: String? = nil, size: String? = nil, gap: String? = nil, enter: String? = nil, exit: String? = nil, holdMs: Int? = nil, label: String? = nil) {
+        self.state = state; self.pattern = pattern; self.subElement = subElement; self.axis = axis; self.side = side; self.size = size; self.gap = gap; self.enter = enter; self.exit = exit; self.holdMs = holdMs; self.label = label
+    }
+}
+/// A change that follows an input with no timing of its own (Meridian, 25 December 2026): the app bar
+/// loses a point of height for each point scrolled, from one state's size to the other's.
+public struct PrismataFollow: Hashable, Sendable {
+    public let input: String, from: String, to: String
+    /// Points of the input over which the change completes.
+    public let distance: Double
+    public let says: String, reduced: String
+    init(input: String, from: String, to: String, distance: Double, says: String, reduced: String) {
+        self.input = input; self.from = from; self.to = to; self.distance = distance; self.says = says; self.reduced = reduced
     }
 }
 /// How a component takes width: the sizing contract's kinds (`Prismata.sizing`, Meridian 22 December 2026).
@@ -193,4 +208,7 @@ public protocol PrismataComponent {
     static var states: [PrismataState] { get }
     static var motion: [PrismataRecipe] { get }
     static var presets: [PrismataPreset] { get }
+    /// What the component follows, if anything; nil for nearly all.
+    static var follows: PrismataFollow? { get }
 }
+public extension PrismataComponent { static var follows: PrismataFollow? { nil } }

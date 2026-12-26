@@ -40,6 +40,19 @@ const behaviour = json(path.join(ROOT, 'baseline/record/behaviour.json'));
     if (!k.pattern || !k.says) fail(`behaviour.json: ${id} needs a pattern and says`);
   }
   for (const c of Object.values(published)) if (c.keyboard && !behaviour.components[c.id]) fail(`${c.id}: a keyboard rule Meridian has not given`);
+  /* What follows an input (25 December 2026): on the component, between two of its own states, over the
+     distance the board draws. */
+  const builder = fs.readFileSync(path.join(ROOT, 'baseline/PrismataBaseline.sketchplugin/Contents/Sketch/build.js'), 'utf8');
+  for (const [id, f] of Object.entries(behaviour.follows || {})) {
+    const c = published[id];
+    if (!c) { fail(`behaviour.json follows: ${id} is not a component`); continue; }
+    if (!c.follows || c.follows.distance !== f.fromHeight - f.toHeight || c.follows.says !== f.says) fail(`${id}: the published model does not carry what it follows`);
+    for (const s of [f.from, f.to]) if (!c.states[s]) fail(`${id}: follows names ${s}, which is not one of its states`);
+    if (!f.input || !f.says || !f.reduced) fail(`behaviour.json follows: ${id} needs an input, says and reduced`);
+    if (!(f.fromHeight > f.toHeight)) fail(`behaviour.json follows: ${id} needs two heights, the first the larger`);
+    if (id === 'app-bar' && !builder.includes(`? ${f.toHeight} : ${f.fromHeight}`)) fail(`app-bar: the board no longer draws ${f.fromHeight} and ${f.toHeight}; read the heights again`);
+  }
+  for (const c of Object.values(published)) if (c.follows && !(behaviour.follows || {})[c.id]) fail(`${c.id}: follows an input Meridian has not ruled`);
   for (const k of ['disabledItems', 'floating']) if (!behaviour[k] || index[k] !== behaviour[k]) fail(`index.json does not carry behaviour.json ${k}`);
 }
 const surfaces = new Set(seed.surfaces.list.map((s) => s.id));

@@ -1,5 +1,5 @@
 {
- "$about": "How composite components answer the keyboard, and what a floating part does when its trigger scrolls away, where neither the component model nor the WAI-ARIA patterns settle it. Meridian, 23 December 2026 (REVIEW.md, \"Keyboard, floating parts, text growth and the compact frame\"). Read by tools/build-components.cjs, which puts each entry's rule on the component as `keyboard`.",
+ "$about": "How composite components answer the keyboard, and what a floating part does when its trigger scrolls away, where neither the component model nor the WAI-ARIA patterns settle it. Meridian, 23 December 2026 (REVIEW.md, \"Keyboard, floating parts, text growth and the compact frame\"). Read by tools/build-components.cjs, which puts each entry's rule on the component as `keyboard`. From 25 December 2026 it also holds what follows an input with no timing of its own (follows), which is for every platform.",
  "for": "Every Prismata Web library.",
  "components": {
   "cascader": {
@@ -60,5 +60,17 @@
   }
  },
  "disabledItems": "A disabled item inside a composite stays focusable and is announced as disabled.",
- "floating": "An open menu, popover or tooltip follows its trigger while any of the trigger is visible, and closes once the trigger has fully left the view."
+ "floating": "An open menu, popover or tooltip follows its trigger while any of the trigger is visible, and closes once the trigger has fully left the view.",
+ "follows": {
+  "app-bar": {
+   "input": "scroll",
+   "from": "at-rest",
+   "to": "condensed",
+   "fromHeight": 72,
+   "toHeight": 56,
+   "says": "The bar condenses by following the scroll: it loses a point of height for each point scrolled, from 72 to 56 over the first 16, and grows back the same way. It has no duration and no curve of its own, so it never lags behind the scroll or runs ahead of it.",
+   "reduced": "With reduced motion the bar changes at once when the scroll passes the distance.",
+   "reading": "Meridian ruled the bar. That the title steps down a size in step with it is core’s reading."
+  }
+ }
 }

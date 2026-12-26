@@ -359,6 +359,12 @@ sub-element over the label, never jumps to the new size, and never leaves the ro
 sub-element has gone. The button's loading ring is the drawn example: a 16pt ring and its 16pt gap
 open on the leading side, so the button widens and stays centred.
 
+A confirmation that leaves by itself carries `hold`: the milliseconds it stays once its opening
+recipe has settled, before the closing recipe plays. "Copied" stays 2000 (Meridian, 25 December
+2026). Where the label changes with the state, `label: "at-once"` says the word changes as the
+movement begins, both ways, with no cross-fade, while the width eases. A library reads both and
+types neither.
+
 What the baseline has not drawn yet is listed in `baseline/record/growth.json`, including growth that comes from content changing rather than a state (a button gaining its icon, an open dialog gaining its message). A library does not
 invent a growth for a state on that list. It reports the gap and waits for the drawing.
 
@@ -397,4 +403,5 @@ Every part with an `element` is an element of its own inside the part above it, 
 Where the WAI-ARIA patterns leave a composite component's keyboard behaviour open, Meridian has ruled it for every web library (23 December 2026). The rule is on the component in `tokens/components` as `keyboard`: `pattern` names the pattern to build and `says` gives the rule. A library doesn't choose another. Two rules in `tokens/components/index.json` hold for all of them:
 
 - `disabledItems`: a disabled item inside a composite stays focusable and is announced as disabled.
+- `follows` (every platform, 25 December 2026): a change that follows an input and has no timing of its own. The app bar loses a point of height for each point scrolled, from `at-rest` to `condensed` over `distance`, and grows back the same way; no recipe plays. With reduced motion it changes at once when the scroll passes the distance. That the title steps down in step with the bar is core's reading, not yet Meridian's words. Masonry is different: its tiles slide to their new places with the `reorder` recipe, listed in its `motion`.
 - `floating`: an open menu, popover or tooltip follows its trigger while any of the trigger is visible, and closes once the trigger has fully left the view.

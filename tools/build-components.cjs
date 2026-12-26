@@ -58,6 +58,10 @@ function build() {
         const o = { id: c.id, name: k.name, category: cat.category, role: c.role, layout: c.layout, sizing: c.sizing, grows: c.grows || [], parts: c.parts, states, motion: k.motion };
         if (c.uses) o.uses = c.uses;
         if (behaviour.components[c.id]) o.keyboard = behaviour.components[c.id];
+        /* What follows an input with no timing of its own (Meridian, 25 December 2026): the distance is the
+           difference between the two drawn heights, never typed. */
+        const f = (behaviour.follows || {})[c.id];
+        if (f) o.follows = { input: f.input, from: f.from, to: f.to, distance: f.fromHeight - f.toHeight, says: f.says, reduced: f.reduced, reading: f.reading };
         o.availability = availability(c.id);
         return o;
       }),

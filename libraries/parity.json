@@ -277,6 +277,9 @@
       "surface": [
         "none"
       ],
+      "motion": [
+        "reorder"
+      ],
       "status": {
         "react": "implemented",
         "vue": "not-started",

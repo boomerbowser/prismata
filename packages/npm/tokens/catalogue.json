@@ -1,6 +1,6 @@
 {
   "$description": "Prismata component catalogue, combined. Generated from packages/npm/tokens/catalogue/.",
-  "version": "5.10.0",
+  "version": "5.11.0",
   "surfaces": [
     {
       "id": "plastic",
@@ -769,6 +769,9 @@
           ],
           "geometry": "Gap follows the spacing scale; columns respond to container width.",
           "semantics": "A list when the items are a set; otherwise presentational.",
+          "motion": [
+            "reorder"
+          ],
           "prismata": "Spacing, breakpoint behaviour, reduced-motion reflow",
           "product": "Item content and ordering",
           "parity": [
