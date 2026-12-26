@@ -53,7 +53,7 @@
   </div>
 
   <h2>What was wrong</h2>
-  <p>The diagnosis covered all 284 components. 198 have a rule in the sizing contract for what they do with less room, in words. No board shows the result: which part goes first, how far apart the parts sit once they move. On the design-system site, 94 components spill at 272pt wide and 29 at 390pt, and the site hides this under 600px by shrinking 76 of them.</p>
+  <p>The diagnosis covered all 284 components. 198 have a rule in the sizing contract for what they do with less room, in words. No board in the baseline shows the result: which part goes first, how far apart the parts sit once they move. The sizing proposal drew ten of them at three widths, and those drawings went with the proposal when it retired on 22 December. On the design-system site, 94 components spill at 272pt wide and 29 at 390pt, and the site hides this under 600px by shrinking 76 of them.</p>
   <p>The second gap is in spacing itself. The eight floors say how close things may come. Nothing says how far apart things should sit, so every distance ends up at the floor and a long form reads as one list.</p>
 
   <h2>1. Spacing by relationship</h2>
@@ -66,7 +66,7 @@
     <tr><td>Section</td><td>One titled section and the next; content and its closing actions</td><td class="n">32</td><td class="n">16</td><td>2</td><td class="new">new</td></tr>
     <tr><td>Region</td><td>One block of a view and the next, where there is room</td><td class="n">48</td><td class="n">24</td><td>3</td><td class="new">new</td></tr>
   </table></div>
-  <p>Inside bound, today's boards draw 4 under a field's label, 6 between a title and its text (44 components) and 8 above a note. All three stay as drawn. Every other value is already on the scale of 4, 8, 12, 16, 24, 32, 48. The one exception is the compact 2, which is the compact mark floor today.</p>
+  <p>Inside bound, today's boards draw 4 under a field's label, 6 between most titles and their text (44 components), and 8 above a note. No board moves: bound is the range they already draw, and this proposal's own drawings use 4 and 8. The steps' values are already on the scale of 4, 8, 12, 16, 24, 32, 48. The one exception is the compact 2, which is the compact mark floor today.</p>
   <figure><a href="img/rel-cl.png" data-board="rel"><img src="img/rel-cl.png" alt="Board: the five steps, and one form drawn with every distance at the floor beside the same form spaced by relationship"></a><figcaption>The same account form twice. Left, every distance at the floor, as a library builds it today. Right, by relationship.</figcaption></figure>
 
   <h2>2. Room</h2>
@@ -86,8 +86,8 @@
 
   <h2>4. When text grows</h2>
   <p>Your ruling of 23 December stands: headings stop at twice their size, and smaller text grows as far as the person sets. The spacing guide also says the floors grow with enlarged text (S-11). This board draws both readings at twice the size, so you can compare them.</p>
-  <p>The proposal is that the steps and floors stay as they are when text grows. In the smallest column, doubled spacing leaves a tile's figure too little room, as the board shows. Material 3 keeps spacing fixed at 200% for the same reason. This changes S-11, which you ruled, so it is a question for you and the board assumes neither answer. In both readings a component's minimum is counted with its text, so it takes its narrower arrangement sooner and grows taller.</p>
-  <figure><a href="img/grow-cl.png" data-board="grow"><img src="img/grow-cl.png" alt="Board: a view's header and a tile at their own text size, at twice the size with the floors doubled, and at twice the size with the steps unchanged"></a><figcaption>Left to right: text at its own size; twice, with the floors and steps growing as S-11 says today; twice, with the steps staying, as proposed.</figcaption></figure>
+  <p>S-11 rules the floors only. The steps are new here, so the middle drawing shows them growing with the floors. The proposal is the right-hand drawing: floors and steps stay as they are when text grows. In the smallest column at comfortable density, doubled floors leave a tile's figure too little room for one line, as the board shows. Material 3 also keeps spacing fixed at 200%. This changes S-11, which you ruled, so it is a question for you and the board assumes neither answer. In both readings a component's minimum is counted with its text, so it takes its narrower arrangement sooner and grows taller.</p>
+  <figure><a href="img/grow-cl.png" data-board="grow"><img src="img/grow-cl.png" alt="Board: a view's header and a tile at their own text size, at twice the size with the floors doubled, and at twice the size with the steps unchanged"></a><figcaption>Left to right: text at its own size; twice, with the floors growing as S-11 rules today; twice, with floors and steps staying, as proposed.</figcaption></figure>
 
   <h2>Beside Fluent 2, Material 3 and Ant Design</h2>
   <p>Read from each system's own pages on 24 December 2026.</p>
@@ -108,12 +108,12 @@
   <ul>
     <li>The five steps and their values in both densities, as a record in the baseline that core then carries for every platform, with a check.</li>
     <li>The three rooms, their thresholds, and the margin and block distance in each.</li>
-    <li>The rule that rearranged parts keep the step of their relationship, for the 38 components that stack and the 18 that simplify. Each follows the drawn examples by rule. They are not each drawn here.</li>
+    <li>The rule that rearranged parts keep the step of their relationship, for the 38 components that stack and the 21 that simplify. Each follows the drawn examples by rule. They are not each drawn here.</li>
   </ul>
   <h3>Not covered, still open</h3>
   <ul>
     <li>The pin input is 304 wide, more than the smallest column of 272, and has no rule for less room. It needs one.</li>
-    <li>Four rules (wrap, scroll, collapse, and the reflow of cards) were drawn for the sizing contract on 22 December and are not redrawn here. The 39 components that reflow follow the room board by rule.</li>
+    <li>Wrap, scroll and collapse are not drawn here. The retired sizing proposal drew them, and the baseline's own boards do not. If you want them on a board, that is a fifth one. The 39 components that reflow follow the room board by rule.</li>
     <li>Of the 32 components that spill with no rule, 18 are faults in the site's renderer and 8 only appear when text doubles, which your answer on board 4 settles by rule. They have not been looked at one by one.</li>
     <li>Nothing has been measured on a phone or right to left.</li>
     <li>No plan for core is written. That follows your approval.</li>
@@ -121,8 +121,8 @@
 
   <h2>How it was checked</h2>
   <ul>
-    <li>By script (<code>tools/measure-floors.mjs</code>): the smallest distance on every board, read from the Sketch file. All 52 are at or above the floor of their density. Left out of that count are the chart's axis labels, which the baseline places itself, and the "as ruled today" drawings on board 4, whose floors are doubled on purpose.</li>
-    <li>By eye: every board in both modes and in both densities, though not all sixteen combinations of the final build.</li>
+    <li>By script (<code>tools/measure-floors.mjs</code>), read from the Sketch file: the smallest distance between two panels, between a fill and its frame, and between text and the fill it sits on, on every board. All are at or above the floor of their density. The script does not measure buttons, field wells or text that sits straight on the ground, such as the view's header. It also leaves out the chart's axis labels, which the baseline places itself, and the S-11 drawings on board 4, whose floors are doubled on purpose.</li>
+    <li>By eye: all sixteen exports of the final build.</li>
     <li>Not checked: a moving preview. Nothing in this proposal moves.</li>
   </ul>
 </main>
