@@ -18,7 +18,7 @@
     0.5
    ],
    "drawn": true,
-   "says": "A label and what it names; a note under what it explains; two buttons that make one choice."
+   "says": "A label and what it names; a note under what it explains; a title and its text."
   },
   {
    "id": "item",
@@ -26,7 +26,7 @@
     1
    ],
    "drawn": true,
-   "says": "One thing and the next of its kind: a field and the next field, a tile and the next tile."
+   "says": "One thing and the next of its kind: a field and the next field, a tile and the next tile, a button and the next button."
   },
   {
    "id": "group",
@@ -96,26 +96,29 @@
    "id": "one",
    "name": "One column",
    "from": 320,
+   "sum": "column + 2 × text edge",
    "margin": "textEdge",
    "between": "section",
-   "says": "Regions stack, a section step apart."
+   "says": "Blocks stack, a section step apart, inside the text edge."
   },
   {
    "id": "two",
    "name": "Two columns",
-   "from": 608,
+   "from": 624,
+   "sum": "2 × column + item + 2 × section",
    "margin": "section",
    "between": "region",
-   "says": "Things of a kind sit side by side; regions a region step apart.",
+   "says": "Things of a kind sit side by side; blocks a region step apart.",
    "isNew": true
   },
   {
    "id": "three",
    "name": "Three columns",
-   "from": 896,
+   "from": 976,
+   "sum": "3 × column + item + region + 2 × region",
    "margin": "region",
    "between": "region",
-   "says": "Regions sit side by side, a region step apart.",
+   "says": "A side region sits beside the main one, a region step away.",
    "isNew": true
   }
  ],

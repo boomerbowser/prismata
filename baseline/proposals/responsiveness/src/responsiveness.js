@@ -36,7 +36,7 @@ function rField(g, p, m, x, y, w, label, value, helper) {
 }
 const rFieldH = (helper) => 18 + REL().bound[0] + IG().field.minH + 2 * RIM('text-input') + (helper ? REL().bound[1] + 18 : 0);
 function rButtons(g, p, m, x, y, w, stacked) {
-  const B = REL().bound[1], H = BH(), o = { h: H, padX: SPF().textEdge };
+  const B = REL().item[0], H = BH(), o = { h: H, padX: SPF().textEdge };
   if (stacked) { button(g, p, m, 'primary', 'default', x, y, 'Save changes', null, Object.assign({ w, name: 'Primary' }, o)); button(g, p, m, 'neutral', 'default', x, y + H + B, 'Cancel', null, Object.assign({ w, name: 'Cancel' }, o)); return 2 * H + B; }
   /* A button's width comes from its label, so each is measured first and then drawn in its place. */
   const wide = (v, t) => { const b = button(g, p, m, v, 'default', 0, y, t, null, o), bw = b.w; b.group.remove(); return bw; }, w1 = wide('primary', 'Save changes'), w2 = wide('neutral', 'Cancel');
@@ -82,11 +82,11 @@ function relationPage(page) {
     let ly = HEAD + 40;
     text(f, 'The five steps', TY + 'label', new Rectangle(LX, HEAD, LW, 21), { name: 'Head / ladder', color: ink, weight: 700 });
     RS.steps.forEach((s) => { const v = R[s.id], len = v[v.length - 1];
-      text(f, cap(s.id) + ' · ' + v.join(' or ') + (s.isNew ? ' · new' : ' · as the boards draw it'), TY + 'label', new Rectangle(LX, ly, LW, 21), { name: 'Step / ' + s.id, color: ink, weight: 700 });
+      text(f, cap(s.id) + ' · ' + v.join(s.drawn ? ' to ' : ' or ') + (s.isNew ? ' · new' : ' · as the boards draw it'), TY + 'label', new Rectangle(LX, ly, LW, 21), { name: 'Step / ' + s.id, color: ink, weight: 700 });
       rect(f, 'Step length / ' + s.id, LX, ly + 30, len, 8, fillS(p, m, 'primary'), 2);
       text(f, s.says, TY + 'caption', new Rectangle(LX, ly + 46, LW - 20, 40), { name: 'Step says / ' + s.id, color: mu });
       ly += 104; });
-    text(f, 'Every step is the gap floor (' + R.item[0] + ') times ¼, ½, 1, 1½, 2 or 3, so both densities keep the same proportions and no step sits under a floor. ' + (d === 'compact' ? 'The compact density’s 2 is its mark floor, the one value off the scale, as today.' : 'All six values are on today’s scale: nothing is added to it.'), TY + 'caption', new Rectangle(LX, ly, LW - 20, 60), { name: 'Ladder note', color: mu });
+    text(f, (d === 'comfortable' ? 'Inside bound the boards draw 4 under a field’s label, 6 between a title and its text and 8 above a note. All three stay as drawn. ' : '') + 'Every step is the gap floor (' + R.item[0] + ') times ¼, ½, 1, 1½, 2 or 3, so both densities keep the same proportions and no step sits under a floor. ' + (d === 'compact' ? 'The compact density’s 2 is its mark floor, the one value off the scale, as today.' : 'All six values are on today’s scale: nothing is added to it.'), TY + 'caption', new Rectangle(LX, ly, LW - 20, 100), { name: 'Ladder note', color: mu });
     /* The form, twice. */
     Array.of(Array.of(X1, 'Every distance at the floor', { item: R.item[0], group: R.item[0], section: R.item[0] }, false), Array.of(X2, 'Each distance by relationship', { item: R.item[0], group: R.group[0], section: R.section[0] }, true)).forEach((c) => {
       text(f, c[1], TY + 'label', new Rectangle(c[0], HEAD, FW, 21), { name: 'Head / ' + (c[3] ? 'proposed' : 'floors'), color: ink, weight: 700 });
@@ -107,31 +107,33 @@ function rTile(g, p, m, x, y, w, title, value) {
   return h;
 }
 function rList(g, p, m, x, y, w, title, rows) {
-  const F = SPF(), N = F.nest, T = F.textEdge, rh = 44, inner = 2 * T - 8 + 21 + F.gap + rows.length * rh - 13, h = rPanel(g, p, m, x, y, w, inner, 'List'), X = x + N + T, iw = w - 2 * N - 2 * T;
+  const F = SPF(), N = F.nest, T = F.textEdge, pad = F.textLine * 0.75, rh = 18 + 2 * pad, inner = 2 * T - 8 + 21 + F.gap + (rows.length - 1) * rh + 18, h = rPanel(g, p, m, x, y, w, inner, 'List'), X = x + N + T, iw = w - 2 * N - 2 * T;
   lbl(g, title, m, X, y + N + T - 4, iw, { name: 'Block title', color: inkR(p, m), weight: 700 });
-  rows.forEach((r, i) => { const ry = y + N + T - 4 + 21 + F.gap + i * rh; if (i) hline(g, p, m, X, ry - 13, iw, 'Row separator');
+  rows.forEach((r, i) => { const ry = y + N + T - 4 + 21 + F.gap + i * rh; if (i) hline(g, p, m, X, ry - pad, iw, 'Row separator');
     cpt(g, r[0], m, X, ry, iw - 80, { name: 'Row', color: inkR(p, m), weight: 600 }); cpt(g, r[1], m, X + iw - 80, ry, 80, { name: 'Row value', align: 'right', color: mutR(p, m) }); });
   return h;
 }
 // A view in a container of width w. Its room is how many of the smallest column fit; the margin and the
 // distance between regions step with it, and the regions go side by side when there is room.
 function rView(f, g, p, m, x, y, w, room, mark) {
-  const F = SPF(), R = REL(), M = room.margin === 'textEdge' ? F.textEdge : R[room.margin][0], BT = R[room.between][0], n = RS.rooms.indexOf(room) + 1, cw = w - 2 * M, X = x + M;
+  const F = SPF(), R = REL(), I = R.item[0], M = room.margin === 'textEdge' ? F.textEdge : R[room.margin][0], BT = R[room.between][0], n = RS.rooms.indexOf(room) + 1, cw = w - 2 * M, X = x + M, MX = x + w + 16;
+  /* Three columns: a main region two columns wide and a side region of one, a region step apart. */
+  const side = n === 3 ? Math.floor((cw - BT - I) / 3) : 0, mw = n === 3 ? cw - BT - side : cw, tn = Math.min(2, n), tw = Math.floor((mw - (tn - 1) * I) / tn);
   let cy = y + M;
   text(g, 'Overview', TYm(m) + 'heading', new Rectangle(X, cy, cw, 30), { name: 'View title', color: inkR(p, m) }); cpt(g, 'This week', m, X, cy + 30 + R.bound[0], cw, { name: 'View note', color: mutR(p, m) });
   cy += 30 + R.bound[0] + 18;
-  if (mark) measureV(f, p, m, x + w + 16, cy, BT, room.between + ' ' + BT); cy += BT;
-  const tiles = Array.of(Array.of('Revenue', '£48.2k'), Array.of('Orders', '1,284')), tn = Math.min(2, n), tw = (cw - (tn - 1) * R.item[0]) / tn; let th = 0;
-  tiles.forEach((t, i) => { const tx = X + (i % tn) * (tw + R.item[0]), ty = cy + Math.floor(i / tn) * (th + R.item[0]); th = rTile(g, p, m, tx, ty, tw, t[0], t[1]); });
-  if (mark && tn === 1) measureV(f, p, m, x + w + 16, cy + th, R.item[0], 'item ' + R.item[0]);
-  if (mark && tn > 1) measureH(f, p, m, X + tw, cy + th + 6, R.item[0], 'item ' + R.item[0]);
-  cy += Math.ceil(2 / tn) * (th + R.item[0]) - R.item[0];
-  if (mark) measureV(f, p, m, x + w + 16, cy, BT, room.between + ' ' + BT); cy += BT;
+  if (mark) measureV(f, p, m, MX, cy, BT, room.between + ' ' + BT); cy += BT;
+  const top = cy, tiles = Array.of(Array.of('Revenue', '£48.2k'), Array.of('Orders', '1,284')); let th = 0;
+  tiles.forEach((t, i) => { const tx = tn === 1 ? X : (i ? X + mw - tw : X), ty = cy + (tn === 1 ? i * (th + I) : 0); th = rTile(g, p, m, tx, ty, tw, t[0], t[1]); });
+  if (mark && tn === 1) measureV(f, p, m, MX, cy + th, I, 'item ' + I);
+  if (mark && tn > 1) measureH(f, p, m, X + tw, cy + th + 6, mw - 2 * tw, 'item ' + (mw - 2 * tw));
+  cy += tn === 1 ? 2 * th + I : th;
+  if (mark) measureV(f, p, m, MX, cy, BT, room.between + ' ' + BT); cy += BT;
   const orders = Array.of(Array.of('Northwind', '£1,240'), Array.of('Harbour & Co', '£86'), Array.of('Atlas', '£4,900')), team = Array.of(Array.of('Ada Okafor', 'Owner'), Array.of('Sam Reyes', 'Editor'), Array.of('Lin Chao', 'Viewer'));
-  if (n >= 3) { const aw = (cw - BT) / 3, lw = cw - BT - aw, h1 = rList(g, p, m, X, cy, lw, 'Recent orders', orders); rList(g, p, m, X + lw + BT, cy, aw, 'Team', team);
-    if (mark) measureH(f, p, m, X + lw, cy + h1 + 6, BT, room.between + ' ' + BT); cy += h1; }
-  else { cy += rList(g, p, m, X, cy, cw, 'Recent orders', orders); if (mark) measureV(f, p, m, x + w + 16, cy, BT, room.between + ' ' + BT); cy += BT; cy += rList(g, p, m, X, cy, cw, 'Team', team); }
-  if (mark) measureV(f, p, m, x + w + 16, cy, M, 'margin ' + M);
+  if (n === 3) { const h1 = rList(g, p, m, X, cy, mw, 'Recent orders', orders); rList(g, p, m, X + mw + BT, top, side, 'Team', team);
+    if (mark) measureH(f, p, m, X + mw, cy + h1 + 6, BT, room.between + ' ' + BT); cy += h1; }
+  else { cy += rList(g, p, m, X, cy, cw, 'Recent orders', orders); if (mark) measureV(f, p, m, MX, cy, BT, room.between + ' ' + BT); cy += BT; cy += rList(g, p, m, X, cy, cw, 'Team', team); }
+  if (mark) measureV(f, p, m, MX, cy, M, 'margin ' + M);
   return cy + M - y;
 }
 function roomPage(page) {
@@ -144,7 +146,7 @@ function roomPage(page) {
     DENS = d; const TY = TYm(m), ink = inkR(p, m), mu = mutR(p, m), f = frame(page, 'Room / ' + cap(d) + ' / ' + cap(m), mi * (W + 120), di * (H + 120), W, H);
     plasticGround(f, p, m, W, H);
     text(f, 'Room · ' + d, TY + 'heading', new Rectangle(32, 24, W - 64, 30), { name: 'Title', color: ink });
-    text(f, 'A proposal; nothing here is rolled out. A container’s room is how many of the smallest column (' + RS.column + ') fit across it, a gap apart, inside the text edge: one from ' + widths[0] + ', two from ' + widths[1] + ', three from ' + widths[2] + '. It is measured on the container, never the window, so a view in a side panel behaves as it does on a phone. Inside a component nothing changes with room. Between regions, the distance and the margin step up as room grows, and regions go side by side.', TY + 'caption', new Rectangle(32, 62, W - 64, 60), { name: 'Caption', color: ink });
+    text(f, 'A proposal; nothing here is rolled out. A container’s room is how many of the smallest column (' + RS.column + ') fit across it. Each room starts where its columns fit inside its own margin: ' + RS.rooms.map((r) => r.from + ' (' + r.sum + ')').join(', ') + ', at comfortable density. It is measured on the container, never the window, so a view in a side panel behaves as it does on a phone. Inside a component nothing changes with room. Between the blocks of a view, the distance and the margin step up as room grows.', TY + 'caption', new Rectangle(32, 62, W - 64, 60), { name: 'Caption', color: ink });
     let x = X0;
     RS.rooms.forEach((r, i) => { const w = widths[i], g = new Group({ name: 'Comp / view / ' + r.id, parent: f });
       text(f, r.name + ' · ' + w + 'pt', TY + 'label', new Rectangle(x, HEAD - 62, w + 100, 21), { name: 'Head / ' + r.id, color: ink, weight: 700 });
@@ -156,54 +158,55 @@ function roomPage(page) {
 
 // ------------------------------------------------------------------ board: arrangements
 // A view's header: its title and its actions. Beside each other while both fit; then the actions go under
-// the title a group step below; then they stack full width, a bound step apart.
+// the title a group step below; then they stack full width, an item step apart.
 function rHeader(g, p, m, x, y, w, form, f) {
   const R = REL(), H = BH(), o = { h: H, padX: SPF().textEdge }, th = 30 + R.bound[0] + 18, ty = y + (form === 0 ? (H - th) / 2 : 0);
   /* The title goes in first: Sketch removes a group once its last layer is taken away, and the buttons are measured by drawing them. */
   text(g, 'Orders', TYm(m) + 'heading', new Rectangle(x, ty, 200, 30), { name: 'View title', color: inkR(p, m) }); cpt(g, '128 this week', m, x, ty + 30 + R.bound[0], 200, { name: 'View note', color: mutR(p, m) });
   const wide = (v, t) => { const b = button(g, p, m, v, 'default', 0, y, t, null, o), bw = b.w; b.group.remove(); return bw; }, w1 = wide('primary', 'New order'), w2 = wide('neutral', 'Export');
-  if (form === 0) { button(g, p, m, 'primary', 'default', x + w - w1, y, 'New order', null, Object.assign({ name: 'Primary' }, o)); button(g, p, m, 'neutral', 'default', x + w - w1 - R.bound[1] - w2, y, 'Export', null, Object.assign({ name: 'Secondary' }, o));
-    if (f) measureH(f, p, m, x + w - w1 - R.bound[1], y + H + 16, R.bound[1], 'bound ' + R.bound[1]); return Math.max(H, th); }
+  if (form === 0) { button(g, p, m, 'primary', 'default', x + w - w1, y, 'New order', null, Object.assign({ name: 'Primary' }, o)); button(g, p, m, 'neutral', 'default', x + w - w1 - R.item[0] - w2, y, 'Export', null, Object.assign({ name: 'Secondary' }, o));
+    if (f) measureH(f, p, m, x + w - w1 - R.item[0], y + H + 16, R.item[0], 'item ' + R.item[0]); return Math.max(H, th); }
   const ay = y + th + R.group[0]; if (f) measureV(f, p, m, x + w + 18, y + th, R.group[0], 'group ' + R.group[0]);
-  if (form === 1) { button(g, p, m, 'primary', 'default', x, ay, 'New order', null, Object.assign({ name: 'Primary' }, o)); button(g, p, m, 'neutral', 'default', x + w1 + R.bound[1], ay, 'Export', null, Object.assign({ name: 'Secondary' }, o)); return th + R.group[0] + H; }
-  button(g, p, m, 'primary', 'default', x, ay, 'New order', null, Object.assign({ w, name: 'Primary' }, o)); button(g, p, m, 'neutral', 'default', x, ay + H + R.bound[1], 'Export', null, Object.assign({ w, name: 'Secondary' }, o));
-  if (f) measureV(f, p, m, x + w + 18, ay + H, R.bound[1], 'bound ' + R.bound[1]); return th + R.group[0] + 2 * H + R.bound[1];
+  if (form === 1) { button(g, p, m, 'primary', 'default', x, ay, 'New order', null, Object.assign({ name: 'Primary' }, o)); button(g, p, m, 'neutral', 'default', x + w1 + R.item[0], ay, 'Export', null, Object.assign({ name: 'Secondary' }, o)); return th + R.group[0] + H; }
+  button(g, p, m, 'primary', 'default', x, ay, 'New order', null, Object.assign({ w, name: 'Primary' }, o)); button(g, p, m, 'neutral', 'default', x, ay + H + R.item[0], 'Export', null, Object.assign({ w, name: 'Secondary' }, o));
+  if (f) measureV(f, p, m, x + w + 18, ay + H, R.item[0], 'item ' + R.item[0]); return th + R.group[0] + 2 * H + R.item[0];
 }
-// A cart line: picture, name and detail, quantity, price. One row while it fits; then the quantity and
-// price go under the name an item step below; the picture stays beside the name at every width.
-function rQuantity(g, p, m, x, y) { const h = 44, w = 124, P = inShell(g, p, m, 'rest', x, y, w, h, h / 2); GLYPH.minus(g, x + 16, y + 13 + P.dy, 18, MU(p, m)); cpt(g, '1', m, x, y + 13 + P.dy, w, { name: 'Quantity', align: 'center', color: inkR(p, m), weight: 700 }); GLYPH.plus(g, x + w - 34, y + 13 + P.dy, 18, MU(p, m)); return w; }
+// A cart line, with the parts and the numbers of the baseline's own cart row (cartRow in the builder): a
+// Haze row in a Resin frame, the thumbnail 72 with 16 around it, the name, the detail and the line total.
+// The total sits on the name's line while both fit; then it goes under the detail, a bound step below.
 function rCartLine(g, p, m, x, y, w, form, f) {
-  const F = SPF(), N = F.nest, T = F.textEdge, R = REL(), I = R.item[0], PIC = 72, QW = 124, PW = 56, X = x + N + T, iw = w - 2 * N - 2 * T;
-  const inner = 2 * T - 8 + (form === 0 ? PIC : PIC + I + 44), h = rPanel(g, p, m, x, y, w, inner, 'Cart line'), top = y + N + T - 4;
-  const pic = materialPlate(g, 'Haze dipped', p, m, X, top, PIC, PIC); pic.name = 'Picture / Well'; rounded(pic.layers[0], 12);
-  const tx = X + PIC + I, tw = form === 0 ? iw - PIC - I - QW - I - PW - I : iw - PIC - I;
-  lbl(g, 'Linen throw', m, tx, top + (PIC - 21 - R.bound[0] - 18) / 2, tw, { name: 'Product name', color: inkR(p, m), weight: 700 }); cpt(g, 'Oat · 130 × 170', m, tx, top + (PIC - 21 - R.bound[0] - 18) / 2 + 21 + R.bound[0], tw, { name: 'Product detail', color: mutR(p, m) });
-  if (form === 0) { rQuantity(g, p, m, X + iw - PW - I - QW, top + (PIC - 44) / 2); lbl(g, '£64', m, X + iw - PW, top + (PIC - 21) / 2, PW, { name: 'Price', align: 'right', color: inkR(p, m), weight: 700 }); }
-  else { const qx = form === 1 ? tx : X; if (f) measureV(f, p, m, x + w + 18, top + PIC, I, 'item ' + I); rQuantity(g, p, m, qx, top + PIC + I); lbl(g, '£64', m, X + iw - PW, top + PIC + I + (44 - 21) / 2, PW, { name: 'Price', align: 'right', color: inkR(p, m), weight: 700 }); }
-  return h;
+  const F = SPF(), N = F.nest, B = REL().bound[0], H = 104, hx = x + N, hy = y + N, hw = w - 2 * N, tx = hx + 16 + 72 + F.gap;
+  frame4(g, p, m, true, x, y, w, H + 2 * N, 'Cart frame'); fill4(g, p, m, true, 'Haze', hx, hy, hw, H, 'Cart item / Haze');
+  imageRect(g, p, m, 'Thumbnail', hx + 16, hy + 16, 72, 72, 14);
+  lbl(g, 'Linen overshirt', m, tx, hy + F.textLine, 150, { name: 'Item name', color: inkR(p, m), weight: 700 });
+  cpt(g, 'Size M · Qty 2', m, tx, hy + F.textLine + 28, 150, { name: 'Item detail', color: mutR(p, m) });
+  if (form < 2) tstyle(g, '€76.80', m, 'subheading', hx + hw - F.textEdge - 80, hy + F.textLine, 80, 22, { name: 'Line total', align: 'right', color: inkR(p, m), weight: 700 });
+  else { tstyle(g, '€76.80', m, 'subheading', tx, hy + F.textLine + 28 + 18 + B, 80, 22, { name: 'Line total', color: inkR(p, m), weight: 700 }); if (f) measureV(f, p, m, x + w + 18, hy + F.textLine + 28 + 18, B, 'bound ' + B); }
+  return H + 2 * N;
 }
 // A chart with its legend. The legend sits beside the plot while the plot keeps its minimum; then under
 // it, an item step below; the plot then shows fewer ticks and labels, and its bars never thin.
 function rChart(g, p, m, x, y, w, form, f) {
-  const F = SPF(), N = F.nest, T = F.textEdge, R = REL(), I = R.item[0], X = x + N + T, iw = w - 2 * N - 2 * T, LW = 104, PH = 132, vals = Array.of(Array.of(0.42, 0.3), Array.of(0.66, 0.5), Array.of(0.5, 0.58), Array.of(0.82, 0.62), Array.of(0.94, 0.7)), labels = Array.of('Mon', 'Tue', 'Wed', 'Thu', 'Fri');
-  const pw = form === 0 ? iw - LW - I : iw, inner = 2 * T - 8 + 21 + I + PH + 18 + (form === 0 ? 0 : I + 18), h = rPanel(g, p, m, x, y, w, inner, 'Chart'), top = y + N + T - 4;
-  lbl(g, 'Orders by day', m, X, top, iw, { name: 'Chart title', color: inkR(p, m), weight: 700 });
-  const py = top + 21 + I, ticks = form === 2 ? 2 : 4; for (let i = 0; i <= ticks; i++) hline(g, p, m, X, py + Math.round(PH * i / ticks), pw, 'Grid line');
-  /* Two series, drawn in the baseline's own series colours: each bar 10 wide, the pair 2 apart, at every width. */
-  const bw = 10, pair = 2 * bw + 2, step = (pw - pair) / (vals.length - 1);
-  vals.forEach((v, i) => { const bx = X + Math.round(i * step);
-    v.forEach((q, k) => { const bh = Math.round(q * (PH - 8)); rect(g, 'Bar', bx + k * (bw + 2), py + PH - bh, bw, bh, fillS(p, m, 'chart-series-' + (k + 1)), Array.of(4, 4, 0, 0)); });
-    if (form !== 2 || i % 2 === 0) cpt(g, labels[i], m, bx - 12, py + PH + 6, pair + 24, { name: 'Axis label', align: 'center', color: mutR(p, m) }, 14); });
-  const lx = form === 0 ? X + pw + I : X, ly = form === 0 ? py : py + PH + 18 + I;
-  if (f && form) measureV(f, p, m, x + w + 18, py + PH + 18, I, 'item ' + I);
-  Array.of(Array.of('This week', 'chart-series-1'), Array.of('Last week', 'chart-series-2')).forEach((l, i) => { const ex = form === 0 ? lx : lx + i * 112, ey = form === 0 ? ly + i * (18 + R.bound[1]) : ly; ovalS(g, 'Mark', ex, ey + 5, 8, 8, fillS(p, m, l[1])); cpt(g, l[0], m, ex + 10 + R.bound[1], ey, 90, { name: 'Legend', color: inkR(p, m) }); });
-  return h;
+  /* The baseline's chart frame, grid, line and points (lineCell in the builder), with a second series and
+     the legend marks its pie chart draws. */
+  const F = SPF(), R = REL(), I = R.item[0], LW = 104, under = form ? I + 18 : 0, P0 = chartFrame(g, p, m, x, y, 'Sessions', { w, ph: CH_PH + under }), pw = P0.w - (form === 0 ? LW + I : 0), P = Object.assign({}, P0, { w: pw, h: P0.h - under });
+  chartGrid(g, p, m, P, form === 2 ? 1 : 3, form === 2 ? Array.of('0', '6k') : Array.of('0', '2k', '4k', '6k'));
+  const x0 = P.x + 52, step = (pw - 52 - 16) / 4, bh = P.h - 26, series = Array.of(Array.of('This week', 'chart-series-1', SERIES), Array.of('Last week', 'chart-series-2', Array.of(0.3, 0.46, 0.5, 0.58, 0.62)));
+  series.slice().reverse().forEach((sr) => { const pts = sr[2].map((v, i) => Array.of(Math.round(x0 + i * step), P.y + bh * (1 - v)));
+    poly(g, 'Line', pts, strokeS(p, m, sr[1], 2.5), false);
+    pts.forEach((q) => ovalS(g, 'Point', q[0] - 4, q[1] - 4, 8, 8, { fills: Array.of(solid(colourRef(p, m, sr[1]))), borders: Array.of({ color: colourRef(p, m, 'surface'), thickness: 2, position: 'Outside', fillType: 'Color' }) })); });
+  MONTHS.forEach((t, i) => { if (form !== 2 || i % 2 === 0) cpt(g, t, m, Math.round(x0 + i * step) - 20, P.y + P.h - 18, 40, { name: 'Axis label', align: 'center', color: mutR(p, m) }); });
+  const lx = form === 0 ? P.x + pw + I : P.x, ly = form === 0 ? P.y : P.y + P.h + I;
+  if (f && form) measureV(f, p, m, x + w + 18, P.y + P.h, I, 'item ' + I);
+  if (f && !form) measureH(f, p, m, P.x + pw, P.y + P.h + 30, I, 'item ' + I);
+  series.forEach((sr, i) => { const ex = form === 0 ? lx : lx + i * 112, ey = form === 0 ? ly + i * (18 + R.bound[1]) : ly; ovalS(g, 'Mark', ex, ey + 5, 8, 8, fillS(p, m, sr[1])); cpt(g, sr[0], m, ex + 8 + F.gap, ey, 80, { name: 'Legend', color: inkR(p, m), weight: 600 }); });
+  return P0.hy - y + P0.hh + F.nest;
 }
 function arrangeRows() {
   return Array.of(
-    { id: 'page-header', name: 'A view’s header', rule: 'fill · stacks', note: 'The actions sit beside the title while both fit. Then they go under it, a group step below, because they are a group of their own. Then they stack full width, a bound step apart, the primary first.', w: Array.of(560, 380, RS.column), cap: Array.of('beside', 'under, a group step', 'stacked, a bound step'), draw: (g, p, m, x, y, w, i, f) => rHeader(g, p, m, x, y, w, i, f) },
-    { id: 'cart-item', name: 'A cart line', rule: 'fill · stacks', note: 'One row while the name keeps its width. Then the quantity and price go under the name, an item step below. The picture stays beside the name at every width, and the price keeps the trailing edge.', w: Array.of(600, 420, RS.column), cap: Array.of('one row', 'quantity under the name', 'quantity under the picture'), draw: (g, p, m, x, y, w, i, f) => rCartLine(g, p, m, x, y, w, i, f) },
-    { id: 'bar-chart', name: 'A chart and its legend', rule: 'ratio · simplifies', note: 'The legend sits beside the plot, an item step away. Then it goes under the plot, an item step below. Then the plot shows half its ticks and every other label. The bars keep their width at every size.', w: Array.of(600, 420, RS.column), cap: Array.of('legend beside', 'legend below', 'fewer ticks and labels'), draw: (g, p, m, x, y, w, i, f) => rChart(g, p, m, x, y, w, i, f) },
+    { id: 'page-header', name: 'A view’s header', rule: 'fill · stacks', note: 'The actions sit beside the title while both fit. Then they go under it, a group step below, because they are a group of their own. Then they stack full width, an item step apart, the primary first.', w: Array.of(560, 380, RS.column), cap: Array.of('beside', 'under, a group step', 'stacked, an item step'), draw: (g, p, m, x, y, w, i, f) => rHeader(g, p, m, x, y, w, i, f) },
+    { id: 'cart-item', name: 'A cart line', rule: 'fill · stacks', note: 'The baseline’s cart row. The line total sits on the name’s line while both fit. In less room it goes under the detail, a bound step below, and the row keeps its height. The thumbnail stays beside the name at every width.', w: Array.of(480, 352, RS.column), cap: Array.of('total beside', 'total beside, as the board draws it', 'total under the detail'), draw: (g, p, m, x, y, w, i, f) => rCartLine(g, p, m, x, y, w, i, f) },
+    { id: 'line-chart', name: 'A chart and its legend', rule: 'ratio · simplifies', note: 'The legend sits beside the plot, an item step away. Then it goes under the plot, an item step below. Then the plot shows fewer ticks and every other label. The line and its points keep their size at every width.', w: Array.of(600, 420, RS.column), cap: Array.of('legend beside', 'legend below', 'fewer ticks and labels'), draw: (g, p, m, x, y, w, i, f) => rChart(g, p, m, x, y, w, i, f) },
   );
 }
 function arrangePage(page) {
@@ -216,7 +219,7 @@ function arrangePage(page) {
     DENS = d; const TY = TYm(m), ink = inkR(p, m), mu = mutR(p, m), f = frame(page, 'Arrangements / ' + cap(d) + ' / ' + cap(m), mi * (W + 120), di * (H + 120), W, H);
     plasticGround(f, p, m, W, H);
     text(f, 'Arrangements · ' + d, TY + 'heading', new Rectangle(32, 24, W - 64, 30), { name: 'Title', color: ink });
-    text(f, 'A proposal; nothing here is rolled out. The sizing contract says in words what a component does with less room. These are three of the composites the boards draw at one width, drawn at three, with the step that sits between the parts once they move. The dashed box is the space given; everything inside it is the baseline’s own parts.', TY + 'caption', new Rectangle(32, 62, W - 64, 60), { name: 'Caption', color: ink });
+    text(f, 'A proposal; nothing here is rolled out. The sizing contract says in words what a component does with less room. These are three things the boards draw at one width, drawn at three, with the step that sits between the parts once they move. The dashed box is the space given. The cart row and the chart are the baseline’s own parts; the view’s header is its heading, caption and buttons.', TY + 'caption', new Rectangle(32, 62, W - 64, 60), { name: 'Caption', color: ink });
     let y = 150;
     rows.forEach((r, ri) => {
       text(f, r.name, TY + 'label', new Rectangle(32, y + 4, X0 - 72, 21), { name: 'Component / ' + r.id, color: ink, weight: 700 });
@@ -235,47 +238,51 @@ function arrangePage(page) {
 // ------------------------------------------------------------------ board: when text grows
 // Text at k times its size: the same style, larger, in a line box as much taller. Layout for the board;
 // a library takes the person's text size from the system.
-function grown(t, k) { const fr = t.frame; t.style.fontSize = t.style.fontSize * k; t.frame = new Rectangle(fr.x, fr.y, fr.width, fr.height * k); return t; }
+function grown(t, k) { const fr = t.frame; if (t.style.lineHeight) t.style.lineHeight = t.style.lineHeight * k; t.style.fontSize = t.style.fontSize * k; t.frame = new Rectangle(fr.x, fr.y, fr.width, fr.height * k); return t; }
 function grownButton(g, p, m, v, x, y, w, label, k, name) {
   const H = BH() + 21 * (k - 1), b = button(g, p, m, v, 'default', x, y, label, null, { w, h: H, name, padX: SPF().textEdge }), lab = b.group.layers.find((l) => l.type === 'Text');
-  if (lab && k !== 1) { const fr = lab.frame, nw = fr.width * k + 8; lab.style.fontSize = lab.style.fontSize * k; lab.style.alignment = 'center'; lab.fixedWidth = true; lab.frame = new Rectangle(fr.x - (nw - fr.width) / 2, fr.y - fr.height * (k - 1) / 2, nw, fr.height * k); }
+  if (lab && k !== 1) { const fr = lab.frame, nw = fr.width * k + 8; if (lab.style.lineHeight) lab.style.lineHeight = lab.style.lineHeight * k; lab.style.fontSize = lab.style.fontSize * k; lab.style.alignment = 'center'; lab.fixedWidth = true; lab.frame = new Rectangle(fr.x - (nw - fr.width) / 2, fr.y - fr.height * (k - 1) / 2, nw, fr.height * k); }
   return H;
 }
-function rHeaderGrown(g, p, m, x, y, w, k, f) {
-  const R = REL();
+// k is how much the text has grown; fk is how much the floors and steps have grown with it (S-11 says k,
+// the proposal says 1).
+function rHeaderGrown(g, p, m, x, y, w, k, fk, f) {
+  const R = REL(), G = R.group[0] * fk, I = R.item[0] * fk, B = R.bound[0] * fk;
   grown(text(g, 'Orders', TYm(m) + 'heading', new Rectangle(x, y, w, 30), { name: 'View title', color: inkR(p, m) }), k);
-  grown(cpt(g, '128 this week', m, x, y + 30 * k + R.bound[0], w, { name: 'View note', color: mutR(p, m) }), k);
-  const th = 30 * k + R.bound[0] + 18 * k, ay = y + th + R.group[0]; if (f) measureV(f, p, m, x + w + 18, y + th, R.group[0], 'group ' + R.group[0]);
+  grown(cpt(g, '128 this week', m, x, y + 30 * k + B, w, { name: 'View note', color: mutR(p, m) }), k);
+  const th = 30 * k + B + 18 * k, ay = y + th + G; if (f) measureV(f, p, m, x + w + 18, y + th, G, 'group ' + G);
   if (k === 1) { const wide = (v, t) => { const b = button(g, p, m, v, 'default', 0, y, t, null, { h: BH(), padX: SPF().textEdge }), bw = b.w; b.group.remove(); return bw; }, w1 = wide('primary', 'New order');
-    grownButton(g, p, m, 'primary', x, ay, null, 'New order', 1, 'Primary'); grownButton(g, p, m, 'neutral', x + w1 + R.bound[1], ay, null, 'Export', 1, 'Secondary'); return th + R.group[0] + BH(); }
-  const H = grownButton(g, p, m, 'primary', x, ay, w, 'New order', k, 'Primary'); grownButton(g, p, m, 'neutral', x, ay + H + R.bound[1], w, 'Export', k, 'Secondary');
-  if (f) measureV(f, p, m, x + w + 18, ay + H, R.bound[1], 'bound ' + R.bound[1]); return th + R.group[0] + 2 * H + R.bound[1];
+    grownButton(g, p, m, 'primary', x, ay, null, 'New order', 1, 'Primary'); grownButton(g, p, m, 'neutral', x + w1 + I, ay, null, 'Export', 1, 'Secondary'); return th + G + BH(); }
+  const H = grownButton(g, p, m, 'primary', x, ay, w, 'New order', k, 'Primary'); grownButton(g, p, m, 'neutral', x, ay + H + I, w, 'Export', k, 'Secondary');
+  if (f) measureV(f, p, m, x + w + 18, ay + H, I, 'item ' + I); return th + G + 2 * H + I;
 }
-function rTileGrown(g, p, m, x, y, w, k, f) {
-  const F = SPF(), N = F.nest, T = F.textEdge, B = REL().bound, inner = 2 * T - 8 + 18 * k + B[1] + 30 * k, h = rPanel(g, p, m, x, y, w, inner, 'Tile');
-  grown(cpt(g, 'Revenue', m, x + N + T, y + N + T - 4, w - 2 * N - 2 * T, { name: 'Tile title', color: mutR(p, m), weight: 650 }), k);
-  grown(text(g, '£48.2k', TYm(m) + 'heading', new Rectangle(x + N + T, y + N + T - 4 + 18 * k + B[1], w - 2 * N - 2 * T, 30), { name: 'Tile value', color: inkR(p, m) }), k);
-  if (f) { measureV(f, p, m, x + w + 18, y + N + T - 4 + 18 * k, B[1], 'bound ' + B[1]); measureH(f, p, m, x + N, y + h + 14, T, 'text edge ' + T); }
+function rTileGrown(g, p, m, x, y, w, k, fk, f) {
+  const F = SPF(), N = F.nest * fk, T = F.textEdge * fk, B = REL().bound[1] * fk, inner = 2 * T - 8 * fk + 18 * k + B + 30 * k, h = inner + 2 * N;
+  resinPanel(g, p, m, x, y, w, h, 'Tile / Resin', FR()); hazePlate(g, p, m, 'Haze', x + N, y + N, w - 2 * N, inner, 'Tile / Haze', IR());
+  grown(cpt(g, 'Revenue', m, x + N + T, y + N + T - 4 * fk, w - 2 * N - 2 * T, { name: 'Tile title', color: mutR(p, m), weight: 650 }), k);
+  grown(text(g, '£48.2k', TYm(m) + 'heading', new Rectangle(x + N + T, y + N + T - 4 * fk + 18 * k + B, w - 2 * N - 2 * T, 30), { name: 'Tile value', color: inkR(p, m) }), k);
+  if (f) { measureV(f, p, m, x + w + 18, y + N + T - 4 * fk + 18 * k, B, 'bound ' + B); measureH(f, p, m, x + N, y + h + 14, T, 'text edge ' + T); }
   return h;
 }
 function grownPage(page) {
-  const p = 'prism', CW = 380, TW = RS.column, X0 = 380, GAP = 150, W = X0 + 2 * (CW + GAP) + 20, K = 2;
+  const p = 'prism', CW = 380, TW = RS.column, X0 = 380, GAP = 150, K = 2, W = X0 + 3 * (CW + GAP) + 20;
+  const kinds = Array.of(Array.of(1, 1, 'text at its own size'), Array.of(K, K, 'twice · as ruled today (S-11): the floors and steps grow too'), Array.of(K, 1, 'twice · as proposed: the steps stay'));
   const scratch = new Group({ name: 'Measure', parent: page }); let h1 = 0, h2 = 0;
-  DENSITIES.forEach((d) => { DENS = d; h1 = Math.max(h1, rHeaderGrown(new Group({ name: 'm', parent: scratch }), p, 'light', 0, 0, CW, K)); h2 = Math.max(h2, rTileGrown(new Group({ name: 'm', parent: scratch }), p, 'light', 0, 0, TW, K)); });
+  DENSITIES.forEach((d) => { DENS = d; h1 = Math.max(h1, rHeaderGrown(new Group({ name: 'm', parent: scratch }), p, 'light', 0, 0, CW, K, K)); h2 = Math.max(h2, rTileGrown(new Group({ name: 'm', parent: scratch }), p, 'light', 0, 0, TW, K, K)); });
   DENS = 'comfortable'; scratch.remove();
-  const Y1 = 170, Y2 = Y1 + h1 + 110, H = Y2 + h2 + 90;
+  const Y1 = 200, Y2 = Y1 + h1 + 110, H = Y2 + h2 + 90;
   DENSITIES.forEach((d, di) => MODES.forEach((m, mi) => {
     DENS = d; const TY = TYm(m), ink = inkR(p, m), mu = mutR(p, m), f = frame(page, 'When text grows / ' + cap(d) + ' / ' + cap(m), mi * (W + 120), di * (H + 120), W, H);
     plasticGround(f, p, m, W, H);
     text(f, 'When text grows · ' + d, TY + 'heading', new Rectangle(32, 24, W - 64, 30), { name: 'Title', color: ink });
-    text(f, 'A proposal; nothing here is rolled out. A person may set their text up to twice its size. The steps between things stay as they are: space is not text. What changes is the arrangement. A component’s minimum is counted with its text, so at twice the size it takes its narrower arrangement in twice the room, and it grows taller instead of being cut.', TY + 'caption', new Rectangle(32, 62, W - 64, 60), { name: 'Caption', color: ink });
-    Array.of(Array.of('A view’s header', 'In ' + CW + 'pt. At its own size the actions sit side by side under the title. At twice the size they no longer fit side by side, so they stack, as they would in half the room. The group step and the bound step are unchanged.', Y1, (g, x, k) => rHeaderGrown(g, p, m, x, Y1, CW, k, f), CW),
-      Array.of('A tile', 'In ' + TW + 'pt. The panel grows taller with its text. Its text edge, its nest step and the bound step between the title and the figure are unchanged.', Y2, (g, x, k) => rTileGrown(g, p, m, x, Y2, TW, k, f), TW)).forEach((r) => {
+    text(f, 'A proposal; nothing here is rolled out. Text grows with the person’s setting: headings stop at twice their size and the rest grows as far as they set (ruled 23 December 2026). The spacing guide says the floors grow with enlarged text (S-11). This board draws both at twice the size: the floors and steps growing with the text, as ruled today, and the steps staying as they are. The proposal is the second. Space is not text, and in the smallest column doubled spacing leaves the text too little room. It changes S-11, so it is Meridian’s to rule. In both, a component’s minimum is counted with its text, so it takes its narrower arrangement sooner and grows taller instead of being cut.', TY + 'caption', new Rectangle(32, 62, W - 64, 80), { name: 'Caption', color: ink });
+    Array.of(Array.of('A view’s header', 'In ' + CW + 'pt. At its own size the actions sit side by side under the title. At twice the size they no longer fit side by side, so they stack, as they would in half the room. As ruled today the group step and the item step double with the text; as proposed they stay.', Y1, (g, x, k, fk) => rHeaderGrown(g, p, m, x, Y1, CW, k, fk, f), CW),
+      Array.of('A tile', 'In ' + TW + 'pt, the smallest column. The panel grows taller with its text. As ruled today its text edge, its nest step and its bound step double, and the figure no longer fits the column. As proposed they stay, and it fits.', Y2, (g, x, k, fk) => rTileGrown(g, p, m, x, Y2, TW, k, fk, f), TW)).forEach((r) => {
       text(f, r[0], TY + 'label', new Rectangle(32, r[2] + 4, X0 - 72, 21), { name: 'Component', color: ink, weight: 700 });
-      text(f, r[1], TY + 'caption', new Rectangle(32, r[2] + 30, X0 - 72, 120), { name: 'Note', color: mu });
-      Array.of(1, K).forEach((k, i) => { const x = X0 + i * (CW + GAP), g = new Group({ name: 'Comp / ' + r[0] + ' / ' + k + 'x', parent: f });
-        cpt(f, k === 1 ? 'text at its own size' : 'text at twice its size', m, x - 8, r[2] - 36, CW, { name: 'Width', color: mu, weight: 600 });
-        const h = r[3](g, x, k); givenR(f, p, m, x, r[2], r[4], h); g.adjustToFit(); });
+      text(f, r[1], TY + 'caption', new Rectangle(32, r[2] + 30, X0 - 72, 140), { name: 'Note', color: mu });
+      kinds.forEach((kd, i) => { const x = X0 + i * (CW + GAP), g = new Group({ name: 'Comp / ' + r[0] + ' / ' + kd[0] + 'x / floors ' + kd[1] + 'x', parent: f });
+        cpt(f, kd[2], m, x - 8, r[2] - 36, CW + 100, { name: 'Width', color: mu, weight: 600 });
+        const h = r[3](g, x, kd[0], kd[1]); givenR(f, p, m, x, r[2], r[4], h); g.adjustToFit(); });
     });
   }));
   DENS = 'comfortable'; LOG.steps.push('grown');

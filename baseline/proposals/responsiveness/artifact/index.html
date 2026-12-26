@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prismata: responsiveness and spacing proposal</title>
+<style>
+  :root { color-scheme: light dark; --ink: #1b1630; --mute: #5d5873; --line: #d9d4e6; --ground: #f6f3fb; --card: #ffffff; --accent: #6a45d1; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #f1eefb; --mute: #a9a3c2; --line: #3a3352; --ground: #15111f; --card: #1e1930; --accent: #b79cff; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 24px 96px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 56px 0 8px; }
+  h3 { font-size: 17px; margin: 28px 0 6px; }
+  p, li { max-width: 74ch; }
+  .lede { color: var(--mute); margin: 0 0 24px; }
+  .stage { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 16px 20px; margin: 24px 0; }
+  .stage p { margin: 6px 0; }
+  .bar { position: sticky; top: 0; z-index: 2; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; padding: 12px 0; background: var(--ground); border-bottom: 1px solid var(--line); }
+  .bar span { color: var(--mute); font-size: 14px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .seg button { font: inherit; font-size: 14px; min-height: 44px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--ground); font-weight: 650; }
+  figure { margin: 16px 0 8px; }
+  figure a { display: block; border: 1px solid var(--line); border-radius: 12px; overflow: auto; background: var(--card); }
+  figure img { display: block; width: 100%; min-width: 900px; height: auto; }
+  figcaption { color: var(--mute); font-size: 14px; margin-top: 8px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 14.5px; margin: 12px 0; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  th { color: var(--mute); font-weight: 650; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .new { color: var(--accent); font-weight: 650; }
+  code { font-size: 0.92em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Responsiveness and spacing</h1>
+  <p class="lede">A proposal to the Prismata baseline, drawn in Sketch. 26 December 2026. Nothing here is approved or rolled out.</p>
+
+  <div class="stage">
+    <p><strong>Stage: draft.</strong> Four boards in <code>Responsiveness.sketch</code>, each drawn in both densities and both modes. The pictures below are exports of those boards. The Sketch file is the design, and this page shows it.</p>
+    <p><strong>What you would be approving:</strong> five spacing steps named by relationship and three rooms measured on the container. With them goes the step that sits between a component's parts once they rearrange. No floor changes, and no value is added to the scale. Whether spacing grows with enlarged text is put to you as a separate question, because it would change a requirement you ruled (S-11).</p>
+    <p><strong>What is drawn from the baseline:</strong> every material, the buttons, the fields, the cart row, the chart with its line and points, and all text styles. The form, the dashboard view and the view's header are compositions of those parts, made for this proposal. The purple measure marks and dashed boxes are annotations.</p>
+  </div>
+
+  <div class="bar" role="group" aria-label="Which export to show">
+    <span>Show the boards in</span>
+    <div class="seg" id="mode"><button type="button" data-v="l" aria-pressed="true">Light</button><button type="button" data-v="d" aria-pressed="false">Dark</button></div>
+    <div class="seg" id="dens"><button type="button" data-v="c" aria-pressed="true">Comfortable</button><button type="button" data-v="k" aria-pressed="false">Compact</button></div>
+  </div>
+
+  <h2>What was wrong</h2>
+  <p>The diagnosis covered all 284 components. 198 have a rule in the sizing contract for what they do with less room, in words. No board shows the result: which part goes first, how far apart the parts sit once they move. On the design-system site, 94 components spill at 272pt wide and 29 at 390pt, and the site hides this under 600px by shrinking 76 of them.</p>
+  <p>The second gap is in spacing itself. The eight floors say how close things may come. Nothing says how far apart things should sit, so every distance ends up at the floor and a long form reads as one list.</p>
+
+  <h2>1. Spacing by relationship</h2>
+  <p>Five steps, each the gap floor times a plain number, each given to a relationship. The boards already draw the first two consistently: 442 measured pairs show 4 to 8 between things that belong together and 16 between siblings. The proposal names those as they are and adds three wider steps.</p>
+  <div class="scroll"><table>
+    <tr><th>Step</th><th>Between</th><th class="n">Comfortable</th><th class="n">Compact</th><th>Gap floor ×</th><th></th></tr>
+    <tr><td>Bound</td><td>A label and what it names; a note under what it explains; a title and its text</td><td class="n">4 to 8</td><td class="n">2 to 4</td><td>¼ to ½</td><td>as drawn today</td></tr>
+    <tr><td>Item</td><td>One thing and the next of its kind: fields, tiles, buttons</td><td class="n">16</td><td class="n">8</td><td>1</td><td>as drawn today</td></tr>
+    <tr><td>Group</td><td>One group of things and the next group</td><td class="n">24</td><td class="n">12</td><td>1½</td><td class="new">new</td></tr>
+    <tr><td>Section</td><td>One titled section and the next; content and its closing actions</td><td class="n">32</td><td class="n">16</td><td>2</td><td class="new">new</td></tr>
+    <tr><td>Region</td><td>One block of a view and the next, where there is room</td><td class="n">48</td><td class="n">24</td><td>3</td><td class="new">new</td></tr>
+  </table></div>
+  <p>Inside bound, today's boards draw 4 under a field's label, 6 between a title and its text (44 components) and 8 above a note. All three stay as drawn. Every other value is already on the scale of 4, 8, 12, 16, 24, 32, 48. The one exception is the compact 2, which is the compact mark floor today.</p>
+  <figure><a href="img/rel-cl.png" data-board="rel"><img src="img/rel-cl.png" alt="Board: the five steps, and one form drawn with every distance at the floor beside the same form spaced by relationship"></a><figcaption>The same account form twice. Left, every distance at the floor, as a library builds it today. Right, by relationship.</figcaption></figure>
+
+  <h2>2. Room</h2>
+  <p>A container's room is how many of the smallest column (272pt) fit across it. Each room starts where its columns fit inside that room's own margin, so the thresholds are sums of values already in the system, with no separate list of breakpoints.</p>
+  <div class="scroll"><table>
+    <tr><th>Room</th><th class="n">From</th><th>The sum</th><th>Margin</th><th>Between blocks</th></tr>
+    <tr><td>One column</td><td class="n">320</td><td>column + 2 × text edge</td><td>text edge, 24</td><td>section, 32</td></tr>
+    <tr><td>Two columns</td><td class="n">624</td><td>2 × column + item + 2 × section</td><td>section, 32</td><td>region, 48</td></tr>
+    <tr><td>Three columns</td><td class="n">976</td><td>3 × column + item + region + 2 × region</td><td>region, 48</td><td>region, 48</td></tr>
+  </table></div>
+  <p>Room is measured on the container and never on the window, so a view in a side panel behaves as it does on a phone. That matches the sizing contract you approved on 22 December, which already goes by a component's own width. Inside a component nothing changes with room. Only the margin and the distance between blocks step up.</p>
+  <figure><a href="img/room-cl.png" data-board="room"><img src="img/room-cl.png" alt="Board: one dashboard view drawn at 320, 624 and 976 points wide"></a><figcaption>One view at the three thresholds.</figcaption></figure>
+
+  <h2>3. Arrangements</h2>
+  <p>Three rules of the sizing contract drawn at three widths each, with the step between the parts once they move. A stacked group keeps the step its relationship has. Actions under a title sit a group step below, and stacked buttons stay an item step apart.</p>
+  <figure><a href="img/arr-cl.png" data-board="arr"><img src="img/arr-cl.png" alt="Board: a view's header, a cart line and a chart with its legend, each at three widths"></a><figcaption>A view's header (stacks), the baseline's cart row (stacks) and a chart with its legend (simplifies).</figcaption></figure>
+
+  <h2>4. When text grows</h2>
+  <p>Your ruling of 23 December stands: headings stop at twice their size, and smaller text grows as far as the person sets. The spacing guide also says the floors grow with enlarged text (S-11). This board draws both readings at twice the size, so you can compare them.</p>
+  <p>The proposal is that the steps and floors stay as they are when text grows. In the smallest column, doubled spacing leaves a tile's figure too little room, as the board shows. Material 3 keeps spacing fixed at 200% for the same reason. This changes S-11, which you ruled, so it is a question for you and the board assumes neither answer. In both readings a component's minimum is counted with its text, so it takes its narrower arrangement sooner and grows taller.</p>
+  <figure><a href="img/grow-cl.png" data-board="grow"><img src="img/grow-cl.png" alt="Board: a view's header and a tile at their own text size, at twice the size with the floors doubled, and at twice the size with the steps unchanged"></a><figcaption>Left to right: text at its own size; twice, with the floors and steps growing as S-11 says today; twice, with the steps staying, as proposed.</figcaption></figure>
+
+  <h2>Beside Fluent 2, Material 3 and Ant Design</h2>
+  <p>Read from each system's own pages on 24 December 2026.</p>
+  <div class="scroll"><table>
+    <tr><th></th><th>Fluent 2</th><th>Material 3</th><th>Ant Design</th><th>Prismata today</th><th>Prismata as proposed</th></tr>
+    <tr><td>Scale</td><td>4 base, 17 steps to 56</td><td>8 base, 18 steps to 72</td><td>4 base, 7 or 8 steps to 48</td><td>4, 8, 12, 16, 24, 32, 48</td><td>the same seven</td></tr>
+    <tr><td>Named by</td><td>size</td><td>size, and by kind and position per component</td><td>size, XXS to XXL</td><td>size</td><td class="new">relationship</td></tr>
+    <tr><td>Relationship</td><td>in prose: component, pattern, layout</td><td>in prose: implicit and explicit grouping</td><td>8, 16, 24 by hierarchy, shown in pictures</td><td>floors only</td><td class="new">five steps, each with its pairs named</td></tr>
+    <tr><td>Changes with room</td><td>may change at breakpoints</td><td>per component, by form factor</td><td>content padding by screen size</td><td>never</td><td class="new">margin and block distance, by room</td></tr>
+    <tr><td>Measured on</td><td>the window, 6 classes</td><td>the window, 5 classes</td><td>the window, 7 breakpoints</td><td>the component</td><td>the container, 3 rooms</td></tr>
+    <tr><td>Density</td><td>none stated</td><td>opt-in scale, 4 a step</td><td>compact algorithm</td><td>comfortable and compact</td><td>the same two, every step halved</td></tr>
+    <tr><td>Text at 200%</td><td>not stated</td><td>spacing stays</td><td>not stated</td><td>floors grow with it (S-11)</td><td class="new">asked: stay, or grow as today</td></tr>
+  </table></div>
+  <p>Ant Design's 8, 16, 24 by hierarchy is the nearest relative. Prismata's version goes two steps further up and names the pairs each step applies to. None of the three measures a component by its own container.</p>
+
+  <h2>What approval would cover, and what it would not</h2>
+  <h3>Covered</h3>
+  <ul>
+    <li>The five steps and their values in both densities, as a record in the baseline that core then carries for every platform, with a check.</li>
+    <li>The three rooms, their thresholds, and the margin and block distance in each.</li>
+    <li>The rule that rearranged parts keep the step of their relationship, for the 38 components that stack and the 18 that simplify. Each follows the drawn examples by rule. They are not each drawn here.</li>
+  </ul>
+  <h3>Not covered, still open</h3>
+  <ul>
+    <li>The pin input is 304 wide, more than the smallest column of 272, and has no rule for less room. It needs one.</li>
+    <li>Four rules (wrap, scroll, collapse, and the reflow of cards) were drawn for the sizing contract on 22 December and are not redrawn here. The 39 components that reflow follow the room board by rule.</li>
+    <li>Of the 32 components that spill with no rule, 18 are faults in the site's renderer and 8 only appear when text doubles, which your answer on board 4 settles by rule. They have not been looked at one by one.</li>
+    <li>Nothing has been measured on a phone or right to left.</li>
+    <li>No plan for core is written. That follows your approval.</li>
+  </ul>
+
+  <h2>How it was checked</h2>
+  <ul>
+    <li>By script (<code>tools/measure-floors.mjs</code>): the smallest distance on every board, read from the Sketch file. All 52 are at or above the floor of their density. Left out of that count are the chart's axis labels, which the baseline places itself, and the "as ruled today" drawings on board 4, whose floors are doubled on purpose.</li>
+    <li>By eye: every board in both modes and in both densities, though not all sixteen combinations of the final build.</li>
+    <li>Not checked: a moving preview. Nothing in this proposal moves.</li>
+  </ul>
+</main>
+<script>
+  const st = { m: 'l', d: 'c' };
+  function show() { document.querySelectorAll('a[data-board]').forEach((a) => { const src = 'img/' + a.dataset.board + '-' + st.d + st.m + '.png'; a.href = src; a.querySelector('img').src = src; }); }
+  for (const [id, key] of [['mode', 'm'], ['dens', 'd']]) document.getElementById(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st[key] = b.dataset.v; b.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); show(); });
+</script>
+</body>
+</html>
