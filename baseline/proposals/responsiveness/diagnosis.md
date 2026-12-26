@@ -63,8 +63,36 @@ compared with the boards by eye.
   only the root, and give the three scripted rules a drawn target.
 - The site's zoom goes once core carries the narrow layouts. Removing it sooner would only show the spills.
 
+## What the boards already draw
+
+`tools/measure-relations.mjs` reads the distance from each element to the next one on the same surface, on every
+Prism light board (442 pairs; `evidence/relations.json`).
+
+| Between | The boards draw | How consistent |
+|---|---|---|
+| A label and what it names (field label over its field) | 4 | every form block |
+| A title and its body; a field and its helper | 6 to 8 | 44 components at 6, 14 at 8 |
+| One sibling surface and the next | 16 | 138 of 153 pairs |
+| A field and the next field's label | 16 | every form block |
+| Anything further apart | 22, 32 or 48 | 12 pairs in all |
+
+So the boards hold two of the steps a spacing system needs, drawn consistently: what belongs together (4 to 8)
+and what sits side by side (16). The wider steps are barely drawn, because each component is drawn alone and
+nothing shows one group beside the next. The proposal names the first two as they are and adds the rest.
+
+## The 32 that spill with no rule
+
+Sorted from the numbers, not yet by eye.
+
+| Kind | Components | Reading |
+|---|---|---|
+| A fixed size wider than the smallest column (272) | pin-input (304), calendar (308), gauge, color-swatch, quantity-stepper, avatar | The contract's own minimums exceed its smallest column. The calendar is ruled (days shrink inside the edge). The pin input needs a rule. |
+| The same spill at 272 and 390 | skeleton, year-picker, digital-clock, dropzone, upload-zone | An inner size pinned by the site's renderer. |
+| A label that does not wrap in the specimen | checkbox, radio, popconfirm, submenu, chart-tooltip | The contract says a hug label wraps; the specimen keeps it on one line. Renderer. |
+| Layout primitives shown with demonstration content | container, stack, divider, space, shared-element-transition, product-gallery, sort-select, video-player | The content spills, not the primitive. Renderer. |
+| Only when text doubles | loading-overlay, tour, command-palette, affix, dialog, drawer, watermark, drag-handle | Nothing says what spacing or arrangement does when text grows. The proposal answers it. |
+
 ## Not yet done
 
-- The 144 components Meridian named have not been looked at one by one against the boards.
-- Nothing has been measured on a phone, at compact density, or right to left.
-- The 32 that spill with no rule are not sorted into "missing rule" and "renderer".
+- The components Meridian named have been sorted by rule, not looked at one by one against the boards.
+- Nothing has been measured on a phone or right to left.
