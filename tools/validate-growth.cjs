@@ -45,6 +45,10 @@ for (const k of listed) if (!seen.has(k)) fail(`${k}: listed to draw in record/g
 for (const [k, g] of grows) {
   for (const p of ['size', 'gap']) if (g[p] && at(g[p]) === undefined) fail(`${k}: growth ${p} ${g[p]} is not in record/seed.json`);
   for (const p of ['enter', 'exit']) if (g[p] && !recipeIds.has(g[p])) fail(`${k}: growth ${p} recipe ${g[p]} is not in motion-recipes.json`);
+  /* A confirmation that leaves by itself says how long it stays (Meridian, 25 December 2026: 2 seconds). */
+  if (g.hold !== undefined && !(Number.isInteger(g.hold) && g.hold > 0 && g.exit)) fail(`${k}: hold is whole milliseconds, with the recipe that plays after it`);
+  if (g.state === 'copied' && !(g.hold && g.label)) fail(`${k}: a copied confirmation needs how long it stays and how its label changes; ask Meridian, never type it in a library`);
+  if (g.side === 'replaces' && (g.size || g.gap)) fail(`${k}: a sub-element that takes another's place opens no slot, so it has no size or gap`);
   if (g.subElement && g.axis !== 'none' && !(g.enter && g.exit)) fail(`${k}: a sub-element that makes room needs the recipes that open and close it`);
 }
 function fail(s) { fails.push(s); }

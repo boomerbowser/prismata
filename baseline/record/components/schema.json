@@ -418,6 +418,17 @@
      "type": "string",
      "description": "The recipe that opens the room."
     },
+    "hold": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Milliseconds the sub-element stays once enter has settled, before exit plays. Absent when the state lasts until something else ends it."
+    },
+    "label": {
+     "enum": [
+      "at-once"
+     ],
+     "description": "How a label that changes with the state crosses: at-once changes the word as the movement begins, both ways, with no cross-fade, while the width eases."
+    },
     "exit": {
      "type": "string",
      "description": "The recipe that closes it."

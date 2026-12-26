@@ -10,7 +10,7 @@ This chapter is generated from `packages/npm/tokens/catalogue/`. The same source
 
 | Category | Components | With motion |
 | --- | --- | --- |
-| [Layout and structure](#layout-and-structure) | 14 | 0 |
+| [Layout and structure](#layout-and-structure) | 14 | 1 |
 | [Navigation](#navigation) | 17 | 15 |
 | [Actions](#actions) | 9 | 9 |
 | [Inputs and forms](#inputs-and-forms) | 52 | 45 |
@@ -24,7 +24,7 @@ This chapter is generated from `packages/npm/tokens/catalogue/`. The same source
 | [Commerce](#commerce) | 24 | 15 |
 | [Screens](#screens) | 15 | 10 |
 | [Blocks](#blocks) | 20 | 6 |
-| **Total** | **284** | **163** |
+| **Total** | **284** | **164** |
 
 ## Surfaces
 
@@ -280,6 +280,7 @@ A column layout that packs items of unequal height without stretching them. Six 
 <tr><th scope="row">Semantics</th><td>A list when the items are a set; otherwise presentational.</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Spacing, breakpoint behaviour, reduced-motion reflow</td></tr>
 <tr><th scope="row">Product owns</th><td>Item content and ordering</td></tr>
+<tr><th scope="row">Motion</th><td><code>reorder</code></td></tr>
 <tr><th scope="row">Parity</th><td>antd:Masonry · mui:Masonry</td></tr>
 </tbody></table></div>
 

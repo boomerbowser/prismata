@@ -449,7 +449,7 @@ A slider shows how the rules work. It fills its space, and its track keeps at le
 
 ## Growing and shrinking
 
-A state that brings a sub-element, such as a loading ring, a tick, a message or a row, makes room for it and gives the room back when it leaves (Meridian, 22 December 2026). Each component in `tokens/components` names these in `grows`: the state, its pattern, the axis and side it grows on, its size and gap as record paths, and the recipes that open and close the room. A library plays them as written, never laying the sub-element over the label, never jumping to the new size, and never leaving the room open.
+A state that brings a sub-element, such as a loading ring, a tick, a message or a row, makes room for it and gives the room back when it leaves (Meridian, 22 December 2026). Each component in `tokens/components` names these in `grows`: the state, its pattern, the axis and side it grows on, its size and gap as record paths, and the recipes that open and close the room. A library plays them as written, never laying the sub-element over the label, never jumping to the new size, and never leaving the room open. A confirmation that leaves by itself also carries `hold`, the milliseconds it stays once it has settled: "Copied" stays 2000, and its word changes at once as the tick arrives (`label: "at-once"`).
 
 <!-- generated:growth -->
 

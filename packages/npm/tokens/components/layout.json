@@ -995,6 +995,15 @@
     }
    },
    "motion": [],
+   "follows": {
+    "input": "scroll",
+    "from": "at-rest",
+    "to": "condensed",
+    "distance": 16,
+    "says": "The bar condenses by following the scroll: it loses a point of height for each point scrolled, from 72 to 56 over the first 16, and grows back the same way. It has no duration and no curve of its own, so it never lags behind the scroll or runs ahead of it.",
+    "reduced": "With reduced motion the bar changes at once when the scroll passes the distance.",
+    "reading": "Meridian ruled the bar. That the title steps down a size in step with it is core’s reading."
+   },
    "availability": {
     "android": "prismata",
     "ios": "prismata",
@@ -1035,7 +1044,9 @@
      "family": "content"
     }
    },
-   "motion": [],
+   "motion": [
+    "reorder"
+   ],
    "availability": {
     "android": "prismata",
     "ios": "prismata",
