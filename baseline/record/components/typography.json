@@ -505,11 +505,11 @@
      "pattern": "B",
      "subElement": "tick and label",
      "axis": "width",
-     "side": "leading",
-     "size": "control.states.loading.progress.size",
-     "gap": "control.states.loading.progress.gap",
+     "side": "replaces",
      "enter": "copy-confirm",
-     "exit": "loading-out"
+     "exit": "loading-out",
+     "hold": 2000,
+     "label": "at-once"
     }
    ],
    "uses": [

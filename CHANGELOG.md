@@ -6,6 +6,31 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+### Changed
+
+- The app bar's `follows` says the title steps down in step with the bar (`title`), as Meridian confirmed on 25 December; `reading` is gone.
+
+## [5.11.0] - 2026-12-25
+
+Prismata 5.11 carries four rulings on things the baseline draws at both ends and gave no time or movement for.
+
+### Added
+
+- **How long "Copied" stays.** The `copied` growth of the copy button and the code block carries `hold: 2000`:
+  the milliseconds the tick and word stay once `copy-confirm` has settled, before `loading-out` plays. In Swift
+  it is `PrismataGrowth.holdMs`. A library that typed its own time reads this one.
+- **How the label changes.** `label: "at-once"` on the same growth: the word changes as the tick arrives, both
+  ways, with no cross-fade, while the width eases.
+- **The app bar follows the scroll.** `follows` on the app bar: it loses a point of height for each point
+  scrolled, from `at-rest` to `condensed` over 16, with no recipe and no timing of its own. In Swift it is
+  `PrismataComponents.AppBar.follows`. With reduced motion it changes at once.
+- **Masonry lists `reorder`**: its tiles slide to their new places as reordering does.
+
+### Fixed
+
+- The code block's Copy was recorded as opening a slot on the leading side. The board draws its tick in the
+  icon's place, as on the copy button, so its side is `replaces` and it has no size or gap.
+
 ## [5.10.0] - 2026-12-24
 
 Prismata 5.10 publishes the native motion recipes the baseline draws: sheets, swipes, focus at room distance and

@@ -282,7 +282,9 @@
      "axis": "width",
      "side": "replaces",
      "enter": "copy-confirm",
-     "exit": "loading-out"
+     "exit": "loading-out",
+     "hold": 2000,
+     "label": "at-once"
     },
     {
      "state": "error",
