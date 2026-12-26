@@ -3312,3 +3312,35 @@ drawn heights. The question named the title stepping down a size and the option 
 > They slide, as reordering does (Recommended)
 
 Masonry lists the `reorder` recipe.
+
+## 2026-12-26 — Spacing by relationship, room, and text growth
+
+The responsiveness and spacing proposal (`proposals/responsiveness`, four boards in both modes and both
+densities) was put to Meridian on cards, with its page.
+
+**The five steps and the three rooms.** Bound 4 to 8, item 16, group 24, section 32, region 48 (compact
+half); rooms from 320, 624 and 976, measured on the container:
+
+> Approve as drawn (Recommended)
+
+**What spacing does when text grows.** S-11 says the floors grow with enlarged text; board 4 drew that
+beside spacing that stays:
+
+> Floors and steps stay (Recommended)
+
+This changes S-11. The floors and the new steps stay as they are when a person enlarges text; a component
+takes its narrower arrangement sooner and grows taller. The record's S-11 wording is changed when the
+approved proposal is built into the baseline, not before.
+
+**The pin input, 304 wide in a 272 column.**
+
+> Boxes shrink to fit (Recommended)
+
+Each box narrows so six fit the column, under the 44pt target as a calendar day may. The card said it is
+drawn for Meridian to see before it goes into the record.
+
+**Wrap, scroll and collapse, which the retired sizing proposal drew and the baseline's boards do not.**
+
+> Yes, add a fifth board (Recommended)
+
+Drawn at three widths with the new steps marked, and shown to Meridian before it counts.
