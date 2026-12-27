@@ -4,7 +4,9 @@ description = "Prismata's core for Rust: every token, state, recipe and componen
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-license.workspace = true
+# The crate's code is MIT OR Apache-2.0. Manrope, in `assets/fonts/`, is under the SIL Open Font
+# License (Meridian, 27 December 2026: "Add OFL-1.1 for the font (Recommended)").
+license = "(MIT OR Apache-2.0) AND OFL-1.1"
 repository.workspace = true
 authors.workspace = true
 readme = "README.md"
@@ -12,6 +14,20 @@ keywords = ["prismata", "design-system", "ui", "tokens"]
 categories = ["gui", "no-std"]
 # The tests read 5 MB of conformance vectors; both stay in the repository.
 exclude = ["tests", "vectors"]
+
+# Core's files a Rust library bundles. Each is off unless asked for, and the crate stays `no_std`.
+[features]
+# Manrope as TrueType, with its licence.
+font = []
+# Frost's grain, as core describes it.
+grain = []
+# The component catalogue and the component model, as the JSON core's build writes.
+catalogue = []
+# The surface recipes, as the JSON core's build writes.
+recipes = []
+
+[package.metadata.docs.rs]
+all-features = true
 
 [dependencies]
 libm.workspace = true

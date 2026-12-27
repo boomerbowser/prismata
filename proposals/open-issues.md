@@ -97,6 +97,12 @@ does nothing. 5.12.0 carries the steps, the rooms and `sizing.between` without i
 rearranging component's part layout, family by family against the boards, then generate the rules, with
 rooms as container queries at 624 and 976.
 
+Two components need a drawing first (Prismata React, 27 December). The date range field (two typed dates
+and a calendar button in one shell) cannot hold both dates under about 420pt; the model says `below: stack`
+and the board draws only the calendar, so nothing shows how the field stacks, where the dash goes or where
+the button sits. The digital clock's grid of times is wider than a 320pt screen and no board draws it
+narrower.
+
 ### D-50. Core differs from the boards in places the libraries found (26 December 2026)
 
 Core follows the board in each; none needs a ruling.
@@ -120,28 +126,31 @@ Core follows the board in each; none needs a ruling.
   weight per step. The builder draws label at 16 with leading 1.3, and `seed.json` holds weights only
   where a board draws type. Until `values.json` has them, no core package can carry them.
 - **Navigation item** (Prismata React). `.pr-nav-item` has no pressed state in `prismata.css`.
+- **Library names** (Prismata React, 27 December). `tokens/libraries.json` has `name: null` for SwiftUI and
+  Compose and no field for where a library runs. The React docs' Platforms board names "Prismata SwiftUI"
+  and "Prismata Compose", with "iPhone, iPad, Mac", "Android", "Windows and Linux", "iOS and Android" and
+  "Web". The docs site holds those words itself until core carries them.
+- **Overlay surface text** (Prismata React, 27 December). The overlay surface's `use` in
+  `tokens/surfaces.json` still says "Mirage-family options", a name retired by R-61.
 
 ### D-52. What core's packages for native platforms still lack (27 December 2026)
 
 Meridian ruled on 27 December that a library takes core from the package for its own platform. 5.13.0 moves
-the crate `prismata-core` into `packages/cargo/`. These are left:
+the crate `prismata-core` into `packages/cargo/`. 5.15.0 adds Manrope, Frost's grain, the catalogue and the
+component model and the surface recipes as JSON behind the crate's features, the generator's mutation
+checks and a build on Rust 1.98. Prismata Rust's download of the npm package is then needed only for
+`tokens/icon-geometry.json`, which one of its appearance checks reads. These are left:
 
 - **The token data sits under `packages/npm/tokens/`.** `tools/build-cargo.mjs` and the Swift build read
   the record's values from there, inside this repository. Nothing is downloaded, and a test compares the
   crate with `baseline/record/values.json` directly, but a neutral folder for the built data would say
   what it is.
-- **Icons for Rust.** The 1,065 icons are `exports/prismata-icons.rs` in the npm package. They need a place
-  in cargo: a feature of `prismata-core` or a crate of their own.
-- **Manrope.** Prismata Rust reads `assets/fonts/manrope.woff2` and its licence from the npm package. They
-  need a cargo home.
-- **The catalogue, the sounds and the icon geometry.** Prismata Rust's disposition tool reads
-  `tokens/catalogue/*.json`, and its later entries need `sounds.json`, the sound files and
-  `icon-geometry.json`. None is in the crate.
-- **The generator's mutation checks.** Prismata Rust's `verify-generated` changed one colour and one model
-  entry and checked that only their own generated lines changed. `tools/build-cargo.mjs --check` does not
-  do that yet.
-- **Rust 1.98.** The crate declares 1.98 as its oldest compiler and core's gate builds it only on the pinned
-  1.100.1. Prismata Rust still checks 1.98 on its side.
+- **Icons for Rust.** The 1,065 icons are `exports/prismata-icons.rs` in the npm package, and their path
+  data is `tokens/icon-geometry.json`. They need a place in cargo: a feature of `prismata-core` or a crate
+  of their own. Lucide's icons are under the ISC licence, so the crate that carries them names it.
+- **The sounds and the icon geometry.** Prismata Rust's later entries need `sounds.json`, the sound files
+  and `icon-geometry.json`. Neither is in the crate. The sound files are 2.7 MB, so they may want a crate of
+  their own, and a new crate name needs Meridian to set up its publishing.
 - **The registers.** `platforms/*.json` are not in the crate. Prismata Rust's ruled registers go there with
   them (d145ez, d146z3, d147ou).
 - **Values only in core's JavaScript.** `prismata-core/src/ported.rs` types in values that exist only in
@@ -158,6 +167,11 @@ The baseline is silent or contested on each, so none is built until Meridian ans
 - White labels on hovered primary and secondary buttons measure under 4.5:1 in some light palettes
   (secondary in 7 of 16 themes, worst 4.39; primary 4.43 and 4.44). A finished checkout step's words
   measure 4.42 in Harbor light.
+- Manrope's characters (Prismata Rust, 27 December; measured in core the same day). The file core ships maps
+  218 characters: western European Latin, 4 of Latin Extended-A, no Greek and no Cyrillic. A Polish, Czech,
+  Hungarian, Romanian, Turkish or Croatian word mixes Manrope with the system's font inside one word, and
+  Greek and Russian text is wholly the system's font. The web falls back the same way (`system-ui`). A wider
+  file changes how such text looks on every platform, so it is Meridian's to decide.
 - Website display type above 32pt, a site header with section links and a footer, which the docs boards
   draw as labelled stand-ins (the design-system site, 16 December; Prismata React).
 
