@@ -24547,7 +24547,7 @@
      },
      {
       "id": "S-11",
-      "rule": "Each density has its own floors: comfortable (the default) these, compact half of them. They hold at every size of a component. When text is enlarged the floors and the steps stay as they are, and a component grows taller."
+      "rule": "Each density has its own floors: comfortable (the default) these, compact half of them. They hold at every size of a component, and they and the steps stay as they are when text is enlarged."
      },
      {
       "id": "S-12",
@@ -26545,7 +26545,7 @@
    },
    {
     "id": "S-11",
-    "rule": "Each density has its own floors: comfortable (the default) these, compact half of them. They hold at every size of a component. When text is enlarged the floors and the steps stay as they are, and a component grows taller."
+    "rule": "Each density has its own floors: comfortable (the default) these, compact half of them. They hold at every size of a component, and they and the steps stay as they are when text is enlarged."
    },
    {
     "id": "S-12",
