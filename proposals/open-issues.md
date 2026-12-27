@@ -122,13 +122,11 @@ The baseline is silent or contested on each, so none is built until Meridian ans
 
 - Masonry: which column a tile goes to (fill a column, or the shortest column), and what moves a tile to
   another column. With it, whether `reorder` plays when only the column count changes.
-- The copy button's `error` growth has no `hold`: whether "Couldn't copy" leaves after the same 2000.
-- The candlestick: the board fills rising and falling candles alike, in green and red, and the catalogue
-  says "never red and green alone".
+- Answered 27 December, to be drawn: the copy button's "Couldn't copy" stays the same 2000; rising candles
+  are hollow and falling ones filled; a floating part keeps 16pt from the window's edge, compact 8.
 - White labels on hovered primary and secondary buttons measure under 4.5:1 in some light palettes
   (secondary in 7 of 16 themes, worst 4.39; primary 4.43 and 4.44). A finished checkout step's words
   measure 4.42 in Harbor light.
-- How near the window's edge a menu, popover, tooltip, dialog or sheet may come (Rust, X-18).
 - Website display type above 32pt, a site header with section links and a footer, which the docs boards
   draw as labelled stand-ins (the design-system site, 16 December; Prismata React).
 
