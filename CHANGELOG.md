@@ -8,7 +8,8 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ### Changed
 
-- The app bar's `follows` says the title steps down in step with the bar (`title`), as Meridian confirmed on 25 December; `reading` is gone.
+- The app bar's `follows` says the title steps down in step with the bar (`title`), as Meridian confirmed on 25 December; `reading` is gone. In Swift it is `PrismataFollow.title`.
+- The contract says how masonry's tiles travel: from the place each had to the place it has, measured, over `reorder`'s duration and with its spring; the recipe's frames are the settle.
 
 ## [5.11.0] - 2026-12-25
 
