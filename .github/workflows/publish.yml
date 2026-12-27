@@ -247,6 +247,30 @@ jobs:
           export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/prismata-swift -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
           tools/publish-swift.sh "${GITHUB_REF_NAME#v}"
 
+      # Tell the sites that follow Prismata (prismata-preview and Prismata React's
+      # documentation) that a version is on the registry, so each adopts it in
+      # minutes rather than at its next hourly check. GITHUB_TOKEN cannot start a
+      # workflow in another repository, so this needs a token with Actions write
+      # on both, stored as PRISMATA_FOLLOWERS_TOKEN. The token stored under
+      # Prismata's name, PRISMATA_FOLLOWERS_TOKEN, is read until that one is set,
+      # because a secret's value cannot be read back to copy it. Without either
+      # the step is skipped and the hourly check still adopts the release.
+      - name: Notify the sites that follow Prismata
+        env:
+          GH_TOKEN: ${{ secrets.PRISMATA_FOLLOWERS_TOKEN || secrets.CRYSTAL_FOLLOWERS_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "PRISMATA_FOLLOWERS_TOKEN is not set; the followers will adopt ${GITHUB_REF_NAME} on their hourly check."
+            exit 0
+          fi
+          for repo in boomerbowser/prismata-preview boomerbowser/prismata-react; do
+            gh api "repos/$repo/dispatches" -f event_type=prismata-published -f "client_payload[version]=${GITHUB_REF_NAME#v}" \
+              || echo "::warning::Could not notify $repo; its hourly check will adopt the release."
+          done
+
+      # Last in the job, so that a failure here leaves npm, the release, Swift and the sites' notice
+      # done; re-run it with `gh workflow run publish.yml --ref vX.Y.Z`, every earlier step being safe
+      # to run twice.
       # Core's package for Rust, the crate prismata-core (Meridian, 27 December 2026: "crates.io
       # through CI"). crates.io Trusted Publishing exchanges this run's OIDC identity for a
       # short-lived token, so no crates.io token is stored here. It is set up once, by an owner
@@ -272,24 +296,3 @@ jobs:
           else
             cargo publish --locked --package prismata-core
           fi
-
-      # Tell the sites that follow Prismata (prismata-preview and Prismata React's
-      # documentation) that a version is on the registry, so each adopts it in
-      # minutes rather than at its next hourly check. GITHUB_TOKEN cannot start a
-      # workflow in another repository, so this needs a token with Actions write
-      # on both, stored as PRISMATA_FOLLOWERS_TOKEN. The token stored under
-      # Prismata's name, PRISMATA_FOLLOWERS_TOKEN, is read until that one is set,
-      # because a secret's value cannot be read back to copy it. Without either
-      # the step is skipped and the hourly check still adopts the release.
-      - name: Notify the sites that follow Prismata
-        env:
-          GH_TOKEN: ${{ secrets.PRISMATA_FOLLOWERS_TOKEN || secrets.CRYSTAL_FOLLOWERS_TOKEN }}
-        run: |
-          if [ -z "$GH_TOKEN" ]; then
-            echo "PRISMATA_FOLLOWERS_TOKEN is not set; the followers will adopt ${GITHUB_REF_NAME} on their hourly check."
-            exit 0
-          fi
-          for repo in boomerbowser/prismata-preview boomerbowser/prismata-react; do
-            gh api "repos/$repo/dispatches" -f event_type=prismata-published -f "client_payload[version]=${GITHUB_REF_NAME#v}" \
-              || echo "::warning::Could not notify $repo; its hourly check will adopt the release."
-          done
