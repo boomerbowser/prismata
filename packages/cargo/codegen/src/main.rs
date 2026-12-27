@@ -68,7 +68,39 @@ fn parse_args() -> Result<Args> {
     })
 }
 
+/// `font <core's manrope.woff2> <Manrope.ttf> [--check]`: the TrueType file inside
+/// core's WOFF2, which is what an application loads. Written once and
+/// committed; `--check` unpacks it again and compares.
+fn font(mut args: impl Iterator<Item = String>) -> Result<String> {
+    let from = args.next().ok_or("font: the path of manrope.woff2")?;
+    let to = PathBuf::from(
+        args.next()
+            .ok_or("font: the path to write Manrope.ttf to")?,
+    );
+    let check = args.next().as_deref() == Some("--check");
+    let packed = std::fs::read(&from).map_err(|e| format!("{from}: {e}"))?;
+    let face = wuff::decompress_woff2(&packed).map_err(|e| format!("{from}: {e:?}"))?;
+    if check {
+        let on_disk = std::fs::read(&to).unwrap_or_default();
+        if on_disk == face {
+            Ok(format!("font: {} is current", to.display()))
+        } else {
+            Err(format!("font: stale: {}", to.display()))
+        }
+    } else {
+        std::fs::write(&to, &face).map_err(|e| format!("{}: {e}", to.display()))?;
+        Ok(format!(
+            "font: wrote {} bytes to {}",
+            face.len(),
+            to.display()
+        ))
+    }
+}
+
 fn run() -> Result<String> {
+    if std::env::args().nth(1).as_deref() == Some("font") {
+        return font(std::env::args().skip(2));
+    }
     let args = parse_args()?;
     let files = generate(&args.core, &args.record)?;
     if args.check {

@@ -17,6 +17,9 @@
 //! - [`js`]: the JavaScript semantics those functions are defined over, since
 //!   they accept untrusted values (preferences read back from storage,
 //!   options a product passes in); [`math`]: the maths, through `libm`.
+//! - [`assets`]: core's files a library bundles, each behind a feature that is
+//!   off by default: Manrope (`font`), Frost's grain (`grain`), and the
+//!   catalogue and component model as JSON (`catalogue`).
 //! - [`ported`]: the values that exist only in core's JavaScript, cited by
 //!   line, until core publishes them (`export-needs.md` X-2).
 #![no_std]
@@ -24,6 +27,7 @@
 
 extern crate alloc;
 
+pub mod assets;
 pub mod fidelity;
 pub mod generated;
 pub mod haptics;

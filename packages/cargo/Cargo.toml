@@ -7,7 +7,7 @@ resolver = "3"
 members = ["prismata-core", "codegen"]
 
 [workspace.package]
-version = "5.14.0"
+version = "5.15.0"
 edition = "2024"
 rust-version = "1.98"
 license = "MIT OR Apache-2.0"
@@ -17,6 +17,8 @@ authors = ["Meridian Digital"]
 [workspace.dependencies]
 serde_json = { version = "1.0.154", features = ["float_roundtrip", "preserve_order"] }
 heck = "0.5.0"
+# The same decoder Prismata Rust took Manrope out with, so the bytes are the ones it bundles.
+wuff = "0.2.10"
 libm = "0.2.16"
 regex-automata = { version = "0.4.19", default-features = false, features = ["alloc", "syntax", "meta", "nfa-pikevm", "unicode-case", "unicode-perl"] }
 

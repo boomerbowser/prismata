@@ -12,6 +12,11 @@ baseline's record holds, typed for Rust, and draws nothing itself.
   `modality` and `fidelity`: core's arithmetic, each held to conformance vectors
   that core's reference implementation produces in the same build.
 
+- `assets`: core's files a library bundles, each behind a feature that is off
+  by default. `font` is Manrope as TrueType with its licence, `grain` is
+  Frost's grain, and `catalogue` is the component catalogue and the component
+  model as JSON. The same files are in the crate's `assets/` folder.
+
 It is `no_std` with `alloc`, forbids `unsafe`, and has the same version as
 every other core package (`@prismata/core` on npm, `PrismataCore` for Swift).
 A Rust library or application depends on this crate and on no other core

@@ -2,7 +2,7 @@
  "function": "resolver.resolve",
  "core": {
   "package": "@prismata/core",
-  "version": "5.14.0",
+  "version": "5.15.0",
   "record": "sha256-81abd18bb826fdecb5cf6c3b2259fa46ad8b45dc4e89e5c19385a9c95b54e9c3"
  },
  "engine": "node v24.22.2 darwin-arm64",

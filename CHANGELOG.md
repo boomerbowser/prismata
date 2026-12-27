@@ -6,6 +6,23 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.15.0] - 2026-12-27
+
+Prismata 5.15 puts the files a Rust library bundles into core's crate, so that Prismata Rust needs nothing
+from the npm package. No value, drawing or stylesheet rule changes.
+
+### Added
+
+- **`prismata-core` carries core's files behind three features**, each off by default; the crate stays
+  `no_std`. `font` gives `assets::MANROPE_TTF` and `assets::MANROPE_LICENCE`: the TrueType face inside the
+  WOFF2 core publishes for the web, byte for byte, with its licence. `grain` gives `assets::GRAIN_SVG`,
+  Frost's grain. `catalogue` gives `assets::CATALOGUE` and `assets::COMPONENT_MODEL`, each file's name and
+  its JSON. The files are in the crate's `assets/` folder too, for a tool that reads them from disk.
+- **The generator's mutation checks.** `node tools/build-cargo.mjs --check` changes one palette colour in a
+  copy of the token data and fails unless only the lines carrying it change, then changes one model entry
+  and fails unless only the model changes.
+- **The crate is built on Rust 1.98**, the oldest compiler it declares, in the same check.
+
 ## [5.14.0] - 2026-12-27
 
 Prismata 5.14 carries three answers Meridian gave on 27 December 2026, each drawn in the baseline first.

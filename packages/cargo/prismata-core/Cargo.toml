@@ -13,6 +13,18 @@ categories = ["gui", "no-std"]
 # The tests read 5 MB of conformance vectors; both stay in the repository.
 exclude = ["tests", "vectors"]
 
+# Core's files a Rust library bundles. Each is off unless asked for, and the crate stays `no_std`.
+[features]
+# Manrope as TrueType, with its licence.
+font = []
+# Frost's grain, as core describes it.
+grain = []
+# The component catalogue and the component model, as the JSON core's build writes.
+catalogue = []
+
+[package.metadata.docs.rs]
+all-features = true
+
 [dependencies]
 libm.workspace = true
 regex-automata.workspace = true
