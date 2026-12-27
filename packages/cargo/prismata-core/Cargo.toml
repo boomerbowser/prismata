@@ -6,7 +6,7 @@ edition.workspace = true
 rust-version.workspace = true
 # The crate's code is MIT OR Apache-2.0. Manrope, in `assets/fonts/`, is under the SIL Open Font
 # License (Meridian, 27 December 2026: "Add OFL-1.1 for the font (Recommended)"). The icons drawn
-# from Lucide are under ISC, named the same way.
+# from Lucide are under ISC (Meridian, the same day: "Add ISC for the icons (Recommended)").
 license = "(MIT OR Apache-2.0) AND OFL-1.1 AND ISC"
 repository.workspace = true
 authors.workspace = true
