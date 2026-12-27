@@ -3890,11 +3890,11 @@ Open, high, low and close per period. A Resin panel holding a chart title and a 
 <tr><th scope="row">States</th><td>at-rest, hover, focus-visible, empty</td></tr>
 <tr><th scope="row">Material</th><td>Inherits the chart surface</td></tr>
 <tr><th scope="row">Surface</th><td><a href="#surface-resin">Resin plane</a> → <a href="#surface-haze">Haze reading surface</a></td></tr>
-<tr><th scope="row">Geometry</th><td>Wick and body share one x centre; body has no radius.</td></tr>
+<tr><th scope="row">Geometry</th><td>Wick and body share one x centre; body has no radius. A rising body is an outline at the wick’s weight, inside the body’s width, and its wick stops at the body. A falling body is filled.</td></tr>
 <tr><th scope="row">Device classes</th><td>phone, tablet, desktop, tv</td></tr>
 <tr><th scope="row">Sizing</th><td>ratio · below its minimum: simplify · min.card</td></tr>
 <tr><th scope="row">Semantics</th><td>Each period is reachable and states all four values.</td></tr>
-<tr><th scope="row">Prismata supplies</th><td>Rise and fall colour from the status tokens, never red and green alone</td></tr>
+<tr><th scope="row">Prismata supplies</th><td>Rise and fall colour from the status tokens, never red and green alone: a rising candle is hollow and a falling one filled</td></tr>
 <tr><th scope="row">Product owns</th><td>Data and period</td></tr>
 <tr><th scope="row">Parity</th><td>mui-x-charts:BarChart</td></tr>
 </tbody></table></div>

@@ -6,6 +6,30 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.14.0] - 2026-12-27
+
+Prismata 5.14 carries three answers Meridian gave on 27 December 2026, each drawn in the baseline first.
+It is the first release whose Rust crate, `prismata-core`, goes to crates.io.
+
+### Added
+
+- **A floor between a floating part and the window's edge (S-14).** A menu, a popover, a tooltip or a
+  dialog keeps 16pt from the window's edge, 8 at compact density. A sheet keeps it from the edges it is not
+  attached to. It is `floors.comfortable.window` and `floors.compact.window` in `prismata.json` and in
+  every package, and `--pr-floor-window` in the theme. Core's stylesheet places no floating part, so a
+  library applies it where it positions one.
+- **How long "Couldn't copy" stays.** The copy button's error has `hold: 2000` in the component model, the
+  same as "Copied".
+
+### Changed
+
+- **The candlestick chart's rising candles are hollow.** A rising body is an outline at the wick's weight,
+  inside the body's width, and its wick stops at the body. A falling body is filled. Green and red stay.
+  The model names a rising candle's parts `Upper wick`, `Lower wick` and `Outline`, and the catalogue says
+  so. Core's stylesheet draws no candle, so each library draws this.
+- The Spacing Guide's floors board is 36pt taller for S-14, and the densities boards below it moved down
+  by as much. `02 Guides` and `08 Charts` are rebuilt; the other eight documents are the same.
+
 ## [5.13.0] - 2026-12-27
 
 Prismata 5.13 gives Rust a core package of its own. Until now a Rust library had to download the npm

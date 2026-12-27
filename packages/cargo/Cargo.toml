@@ -7,7 +7,7 @@ resolver = "3"
 members = ["prismata-core", "codegen"]
 
 [workspace.package]
-version = "5.13.0"
+version = "5.14.0"
 edition = "2024"
 rust-version = "1.98"
 license = "MIT OR Apache-2.0"

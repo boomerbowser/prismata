@@ -37,6 +37,8 @@ export function exportReference(out) {
       entries[name] = { board: b.name, document: doc, scale: SCALE, bytes: bytes.length, sha256: crypto.createHash('sha256').update(bytes).digest('hex') };
     }
   }
+  // The scratch copies are hundreds of megabytes a run; nothing reads them after this.
+  fs.rmSync(tmp, { recursive: true, force: true });
   return Object.fromEntries(Object.keys(entries).sort().map((k) => [k, entries[k]]));
 }
 
@@ -48,7 +50,9 @@ export function documentHashes() {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (process.argv.includes('--check')) {
     const want = JSON.parse(fs.readFileSync(MANIFEST, 'utf8')).pictures;
-    const got = exportReference(fs.mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'pr-ref-check-')));
+    const scratch = fs.mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'pr-ref-check-'));
+    const got = exportReference(scratch);
+    fs.rmSync(scratch, { recursive: true, force: true });
     const fails = [];
     for (const k of new Set([...Object.keys(want), ...Object.keys(got)])) {
       if (!want[k]) fails.push(`${k}: exported, not in the manifest`);

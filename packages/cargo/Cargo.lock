@@ -56,7 +56,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "prismata-codegen"
-version = "5.13.0"
+version = "5.14.0"
 dependencies = [
  "heck",
  "serde_json",
@@ -64,7 +64,7 @@ dependencies = [
 
 [[package]]
 name = "prismata-core"
-version = "5.13.0"
+version = "5.14.0"
 dependencies = [
  "libm",
  "regex-automata",

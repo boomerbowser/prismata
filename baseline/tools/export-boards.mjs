@@ -47,6 +47,8 @@ export function exportBoards(out) {
       entries[`${doc}/${name}`] = { page: where.page, board: where.board, scale: BOARDS_SCALE, bytes: bytes.length, sha256: sha(bytes) };
     }
   }
+  // The scratch copies are hundreds of megabytes a run; nothing reads them after this.
+  fs.rmSync(tmp, { recursive: true, force: true });
   return Object.fromEntries(Object.keys(entries).sort().map((k) => [k, entries[k]]));
 }
 
@@ -57,7 +59,9 @@ export function documentHashes() {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (process.argv.includes('--check')) {
     const want = JSON.parse(fs.readFileSync(BOARDS_MANIFEST, 'utf8')).pictures;
-    const got = exportBoards(fs.mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'pr-boards-check-')));
+    const scratch = fs.mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'pr-boards-check-'));
+    const got = exportBoards(scratch);
+    fs.rmSync(scratch, { recursive: true, force: true });
     const fails = [];
     for (const k of new Set([...Object.keys(want), ...Object.keys(got)])) {
       if (!want[k]) fails.push(`${k}: exported, not in the manifest`);

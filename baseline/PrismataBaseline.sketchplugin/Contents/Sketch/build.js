@@ -3922,7 +3922,11 @@ function candleCell(g, id, st, fam, p, m, x, y) {
   chartGrid(g, p, m, P, 3, Array.of('10', '12', '14', '16')); const bh = P.h - 26, C = Array.of(Array.of(0.3, 0.5, 0.2, 0.6), Array.of(0.5, 0.45, 0.35, 0.62), Array.of(0.45, 0.7, 0.4, 0.78), Array.of(0.7, 0.62, 0.55, 0.8), Array.of(0.62, 0.82, 0.58, 0.9), Array.of(0.82, 0.75, 0.68, 0.88));
   const Y = (v) => P.y + bh * (1 - v);
   C.forEach((c, i) => { const cx = P.x + 52 + i * 40, up = c[1] >= c[0], role = up ? 'success-ink' : 'danger-ink';
-    rect(g, 'Wick', cx - 0.75, Y(c[3]), 1.5, Y(c[2]) - Y(c[3]), fillS(p, m, role)); rect(g, 'Body', cx - 8, Y(Math.max(c[0], c[1])), 16, Math.max(2, Math.abs(Y(c[0]) - Y(c[1]))), fillS(p, m, role));
+    // Rising hollow, falling filled (Meridian, 27 December 2026): the catalogue never lets green and red alone say which.
+    // A rising body is an outline at the wick's weight, inside its 16, and the wick stops at the body so nothing shows through.
+    const top = Y(Math.max(c[0], c[1])), bh2 = Math.max(2, Math.abs(Y(c[0]) - Y(c[1])));
+    if (up) { rect(g, 'Wick', cx - 0.75, Y(c[3]), 1.5, top - Y(c[3]), fillS(p, m, role)); rect(g, 'Wick', cx - 0.75, top + bh2, 1.5, Y(c[2]) - top - bh2, fillS(p, m, role)); rect(g, 'Body', cx - 8, top, 16, bh2, { fills: [], borders: Array.of({ color: colourRef(p, m, role), thickness: 1.5, position: 'Inside', fillType: 'Color' }) }); }
+    else { rect(g, 'Wick', cx - 0.75, Y(c[3]), 1.5, Y(c[2]) - Y(c[3]), fillS(p, m, role)); rect(g, 'Body', cx - 8, top, 16, bh2, fillS(p, m, role)); }
     if (i === 2) datumState(g, p, m, fam, cx - 12, Y(c[3]) - 4, 24, Y(c[2]) - Y(c[3]) + 8, 6); });
 }
 function waterfallCell(g, id, st, fam, p, m, x, y) {
@@ -5378,7 +5382,7 @@ function motionTimingBoards(page, p, x0) {
 function pageMotionTimingOnly(doc, page) { page.name = 'Motion Studies'; motionTimingBoards(page, 'prism', 0); }
 function pageSpacing(doc, page) {
   page.name = 'Spacing Guide';
-  const S = SPG(), p = 'prism', TW = 310, TH = 250, W1 = 64 + 4 * TW, H1 = 150 + 2 * TH + 250, PW = 560, PH = 220, rowsB = Math.ceil(S.examples.length / 2), W2 = 64 + 2 * PW, H2 = 150 + rowsB * PH + 20;
+  const S = SPG(), p = 'prism', TW = 310, TH = 250, W1 = 64 + 4 * TW, H1 = 150 + 2 * TH + 70 + 36 * S.requirements.length, PW = 560, PH = 220, rowsB = Math.ceil(S.examples.length / 2), W2 = 64 + 2 * PW, H2 = 150 + rowsB * PH + 20;
   MODES.forEach((m, mi) => {
     const TY = TYm(m), ink = col(p, m, 'text').sketch, muted = col(p, m, 'muted').sketch;
     const f = frame(page, S.board + ' / Floors / ' + cap(m), mi * (W1 + 120), 0, W1, H1);
