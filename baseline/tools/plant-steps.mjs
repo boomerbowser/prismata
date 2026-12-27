@@ -28,6 +28,7 @@ const plants = [
   ['two panels 4pt nearer each other', /Room Comfortable Light: panel to panel 12, the floor is 16/, (pg) => { const c = board(pg, RM).layers.find((l) => l.name === 'Comp / view / two'), rs = []; (function w(l) { for (const x of l.layers || []) { if (/ \/ Resin$/.test(x.name)) rs.push([x, l]); w(x); } })(c); const [a] = rs.filter(([x]) => x.frame.x > rs[0][0].frame.x + 10).sort((p, q) => p[0].frame.y - q[0].frame.y || p[0].frame.x - q[0].frame.x); a[0].frame.x -= 4; }],
   ['a board left out', /More arrangements has no Compact Dark board/, (pg) => { for (const p of pg) p.layers = p.layers.filter((a) => a.name !== MO); }],
   ['a step changed in the record and spacing.json not written again', /record\/spacing\.json is not what tools\/build-spacing\.mjs writes/, (pg, sd) => { sd.spacingSteps.steps.find((x) => x.id === 'group').times = [2]; }],
+  ['a requirement too long for its line', /Spacing guide \/ Floors \/ Light S-11 is 1354 wide in a box of 1240/, (pg) => { const t = find(pg.find((p) => p.name === 'Spacing Guide'), (l) => l.name === 'Requirement / S-11'); t.glyphBounds = '{{0, 3}, {1354, 16}}'; }],
   ['a page left out', /the page Room is missing/, (pg) => { const i = pg.findIndex((p) => p.name === 'Room'); pg.splice(i, 1); }],
 ];
 let bad = 0;
