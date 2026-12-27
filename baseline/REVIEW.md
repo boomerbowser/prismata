@@ -3369,3 +3369,33 @@ code stays on one line.
 **The plan to build it** (`proposals/responsiveness/PLAN.md`: stage 1 the baseline, stage 2 core and 5.12.0):
 
 > Go ahead with both stages (Recommended)
+
+### Built into the baseline, and the proposal retired (26 December, RS-1)
+
+The approved proposal is in the baseline, and its folder is gone.
+
+- **The record.** `refinements.json` RS-1 carries the five steps and the three rooms as approved, and S-11's
+  new wording: "Each density has its own floors: comfortable (the default) these, compact half of them. They
+  hold at every size of a component. When text is enlarged the floors and the steps stay as they are, and a
+  component grows taller." `tools/build-spacing.mjs` writes the numbers to `record/spacing.json`, each room
+  with the sum that makes it, and the build stamps hash that file.
+- **The boards.** `02 Guides` has five new pages after the Spacing Guide: Spacing by relationship, Room,
+  Arrangements, More arrangements and When text grows, each in both densities and both modes. The other
+  nine documents were rebuilt and compared with their committed builds, value for value.
+- **The check.** `tools/check-steps.mjs` runs inside `tools/check.mjs`. On every one of the twenty boards it
+  reads each measure mark, compares its length with what its label says and with the record's step or
+  floor for that density, makes sure each end lies on the edge of a part of its own specimen, and measures
+  the floors. `tools/plant-steps.mjs` plants eleven faults and the check names each.
+- **Where the proposal's files went.** The diagnosis, its table, its evidence and the research notes are in
+  `handoff/responsiveness/`. The plan is `plan/2026-12-26-responsiveness-plan.md`. The questions are
+  `questions/2026-12-26-responsiveness-questions.md`. The proposal's own builder was ported into `build.js`
+  with its unchosen options left out (the pin input's two rows). Its measuring tools are replaced by the
+  check above. The folder went to the Trash as "responsiveness (proposal, ruled RS-1 26 Dec 2026, built
+  into 02 Guides)".
+
+One thing the plan asked for is carried differently. The plan said each of the 38 components that stack
+would name the step between its stacked parts. The boards draw three cases (actions under a title, a group
+step; stacked buttons, an item step; a cart row's total under its detail, a bound step), and the sizing
+contract does not say which parts of each component stack. So the cart row names `bound`, the button group
+names `item`, and the other 36 name `relationship`: the step of the parts that stack, by those three cases.
+No step was chosen for a component the boards do not draw.

@@ -5700,6 +5700,126 @@
     "why": "Each icon is drawn from record/icons.json into the box its caller gives, with a 2pt stroke at every size and its 16pt drawing at 16pt and under. The drawings carry the 1.5x of R-65, so the builder no longer scales them; icon.scale stays as R-67 measures a glyph inside a control to its box divided by it. Eye, eye-off, copy, calendar and search keep R-65 extent (IC-2.1 A)."
    }
   }
+ },
+ {
+  "id": "RS-1",
+  "date": "2026-12-26",
+  "scope": "record",
+  "status": "ruled (REVIEW.md, 26 December 2026: \"Spacing by relationship, room, and text growth\"): five spacing steps by relationship, three rooms measured on the container, and spacing that stays when text grows",
+  "meridian": "Approve as drawn (Recommended); Floors and steps stay (Recommended); Boxes shrink to fit (Recommended); Yes, add a fifth board (Recommended); Approve as drawn (Recommended); One row, compact rim and gap (Recommended)",
+  "question": "The responsiveness and spacing proposal (c83ht, c84wa, c85zw): its steps and rooms, what spacing does when text grows, the pin input in less room, and a board for wrap, collapse and scroll",
+  "set": {
+   "spacingSteps": {
+    "value": {
+     "status": "ruled (RS-1)",
+     "unit": "the gap floor of the density",
+     "steps": [
+      {
+       "id": "bound",
+       "times": [
+        0.25,
+        0.5
+       ],
+       "says": "A label and what it names; a note under what it explains; a title and its text."
+      },
+      {
+       "id": "item",
+       "times": [
+        1
+       ],
+       "says": "One thing and the next of its kind: a field and the next field, a tile and the next tile, a button and the next button."
+      },
+      {
+       "id": "group",
+       "times": [
+        1.5
+       ],
+       "says": "One group of things and the next group."
+      },
+      {
+       "id": "section",
+       "times": [
+        2
+       ],
+       "says": "One titled section and the next; the content and its closing actions."
+      },
+      {
+       "id": "region",
+       "times": [
+        3
+       ],
+       "says": "One region of a view and the next, where there is room for it."
+      }
+     ],
+     "rooms": [
+      {
+       "id": "one",
+       "name": "One column",
+       "columns": 1,
+        "gaps": [],
+       "margin": "textEdge",
+       "between": "section",
+       "says": "Blocks stack, a section step apart, inside the text edge."
+      },
+      {
+       "id": "two",
+       "name": "Two columns",
+       "columns": 2,
+        "gaps": [
+         "item"
+        ],
+       "margin": "section",
+       "between": "region",
+       "says": "Things of a kind sit side by side; blocks a region step apart."
+      },
+      {
+       "id": "three",
+       "name": "Three columns",
+       "columns": 3,
+        "gaps": [
+         "item",
+         "region"
+        ],
+       "margin": "region",
+       "between": "region",
+       "says": "A side region sits beside the main one, a region step away."
+      }
+     ],
+     "rearranged": "Parts that rearrange keep the step of their relationship: actions under a title sit a group step below, stacked buttons an item step apart, a line that moves under its detail a bound step below.",
+     "values": "record/spacing.json (tools/build-spacing.mjs)"
+    },
+    "core": "The floors (R-41) say how close two things may come and nothing says how far apart they should sit; core has no steps and no rooms",
+    "why": "Each step is the gap floor times a plain number, so both densities keep their proportions and nothing sits under a floor. A room is how many of the smallest column fit across a container, so a component answers to the room it is given, not to the screen."
+   },
+   "spacingProposal": {
+    "value": {
+     "requirements": [
+      {
+       "id": "S-9",
+       "rule": "The floors are minimums. A component may give more room; never less."
+      },
+      {
+       "id": "S-10",
+       "rule": "A developer’s settings (density, size, padding) can add room. A library raises any value under a floor to the floor, and says so in a development build."
+      },
+      {
+       "id": "S-11",
+       "rule": "Each density has its own floors: comfortable (the default) these, compact half of them. They hold at every size of a component. When text is enlarged the floors and the steps stay as they are, and a component grows taller."
+      },
+      {
+       "id": "S-12",
+       "rule": "Content keeps core’s gutter from the edge of a page or a section (18pt, 26pt or 44pt by width), and never sits against it."
+      },
+      {
+       "id": "S-13",
+       "rule": "Each library ships a check that measures these as the baseline’s does (tools/audit-spacing.mjs), and its build fails under a floor."
+      }
+     ]
+    },
+    "core": "S-11 (R-41): the floors grow with text enlarged for accessibility",
+    "why": "Meridian, 26 December 2026: \"Floors and steps stay (Recommended)\". With the floors doubled, a tile’s figure no longer fits on one line in the smallest column at comfortable density."
+   }
+  }
  }
  ]
 }

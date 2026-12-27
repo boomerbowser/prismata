@@ -1,9 +1,13 @@
 # Responsiveness: the diagnosis
 
+> This is the diagnosis the responsiveness and spacing proposal started from. The proposal was ruled on
+> 26 December 2026 (RS-1) and built into the baseline: the boards are in `02 Guides`, the numbers in
+> `record/spacing.json`, and the check is `tools/check-steps.mjs`. It is kept as it was written.
+
 For Meridian's request of 23 December 2026 (Continuity c83ht to c86vv, rk13jw). This is the first of four
 steps: diagnosis, a spacing proposal, the fix drawn in Sketch, then core. Nothing here is drawn or approved.
 
-The table for all 284 components is [diagnosis-table.md](diagnosis-table.md), written by `tools/diagnose.mjs`.
+The table for all 284 components is [diagnosis-table.md](diagnosis-table.md), written on 23 December 2026 by the proposal's `tools/diagnose.mjs`, which was retired with the proposal on 26 December.
 The three systems Meridian named are compared in [research-notes.md](research-notes.md).
 
 ## The short answer
