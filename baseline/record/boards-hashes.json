@@ -2,7 +2,7 @@
  "about": "Every board of the ten committed documents at 0.5x (Meridian, 21 December 2026), exported by baseline/tools/export-boards.mjs and checked by baseline/tools/verify-hashes.mjs. Prismata 3 pictures are never a reference.",
  "documents": {
   "01 Foundations": "977d33af35952ce6d1a6c2ee438f2eec04904e76b5f8e866169089aa1afec4a3",
-  "02 Guides": "8525b8e733cf84b7c97e451e2a1830e76a2d2aeb85daa91b16ee8664f2d81706",
+  "02 Guides": "60b0d35a6ba72a9c0c449729526cd5663e22bd3959122d09661640d041115bdd",
   "03 Motion": "5bc27cb19ecf0439c8df511e41b6467e490e9508139a8ea0dff15e39670069c9",
   "04 Actions and inputs": "78e143fa6a4ae74e0a3f769bbf2629b4f845b307d3dd8b7a18a0ee1259632d73",
   "05 Navigation, overlays and feedback": "ff7d1eb7509e02d761ce0b4eee322b10f56e05dc29b828336831ed5a7e991378",
@@ -1151,15 +1151,15 @@
    "page": "Spacing Guide",
    "board": "Spacing guide / Floors / Dark",
    "scale": 0.5,
-   "bytes": 334128,
-   "sha256": "1b20861be4fc02171bf7e9d906ba6173aef16dd6abe4f15d6cc319a74da5c8ce"
+   "bytes": 333101,
+   "sha256": "23479b278ee01d7bb6752f854c889662f9664ea3da2a303e712e4469a4212dbe"
   },
   "02 Guides/spacing-guide-spacing-guide-floors-light.png": {
    "page": "Spacing Guide",
    "board": "Spacing guide / Floors / Light",
    "scale": 0.5,
-   "bytes": 316541,
-   "sha256": "ff29c7122a2d59bd78148df81d01616f1b407fd62f18e8fe39cba07573bf8a60"
+   "bytes": 315469,
+   "sha256": "6f201d2c5a24f27e65dafe46c4eb6babac1a12639f4e6b97f010f25e9aa43f0a"
   },
   "02 Guides/states-states-sheet-prism-dark.png": {
    "page": "States",
