@@ -3399,3 +3399,19 @@ step; stacked buttons, an item step; a cart row's total under its detail, a boun
 contract does not say which parts of each component stack. So the cart row names `bound`, the button group
 names `item`, and the other 36 name `relationship`: the step of the parts that stack, by those three cases.
 No step was chosen for a component the boards do not draw.
+
+## 2026-12-27 — Four answers after 5.12.0
+
+Asked by question card once 5.12.0 was released. Each is Meridian's choice, word for word.
+
+- **The proposal's companion page.** Asked whether to delete the Artifact "Prismata: responsiveness and
+  spacing proposal": "Delete it (Recommended)". Deleted the same day.
+- **The copy button's error.** Asked how long "Couldn't copy" stays, the baseline giving no time for it:
+  "The same 2 seconds (Recommended)".
+- **The candlestick.** The board fills rising and falling candles alike, green and red, and the catalogue
+  says never red and green alone: "Rising hollow, falling filled (Recommended)". Green and red stay; a
+  rising candle is an outline. It is drawn in Sketch for approval before core takes it.
+- **A floating part and the window's edge.** Asked how near the window's edge a menu, popover, tooltip,
+  dialog or sheet may come: "16pt, compact 8 (Recommended)". The same number as S-6.
+
+None of the three is built yet. Each goes into the baseline first, then core.
