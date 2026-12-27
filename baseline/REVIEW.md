@@ -3434,3 +3434,5 @@ source. Asked by question card:
   "Yes, after cargo (Recommended)".
 - **The plan** (build from the record, a gate against the record, the contract rewritten, release, then
   Rust switches and drops its npm download): "Go ahead (Recommended)".
+- **The crate's licence.** Asked which licence `prismata-core` carries on crates.io, Prismata Rust having
+  declared MIT OR Apache-2.0 and the npm package naming no open licence: "MIT OR Apache-2.0 (Recommended)".
