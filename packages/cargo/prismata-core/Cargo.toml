@@ -5,8 +5,9 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 # The crate's code is MIT OR Apache-2.0. Manrope, in `assets/fonts/`, is under the SIL Open Font
-# License (Meridian, 27 December 2026: "Add OFL-1.1 for the font (Recommended)").
-license = "(MIT OR Apache-2.0) AND OFL-1.1"
+# License (Meridian, 27 December 2026: "Add OFL-1.1 for the font (Recommended)"). The icons drawn
+# from Lucide are under ISC, named the same way.
+license = "(MIT OR Apache-2.0) AND OFL-1.1 AND ISC"
 repository.workspace = true
 authors.workspace = true
 readme = "README.md"
@@ -25,6 +26,12 @@ grain = []
 catalogue = []
 # The surface recipes, as the JSON core's build writes.
 recipes = []
+# Every icon, typed (`icons`), with its path data as JSON and Lucide's licence.
+icons = []
+# The two sound libraries as WAV files, with their description as JSON.
+sounds = []
+# The platform registers, as JSON.
+registers = []
 
 [package.metadata.docs.rs]
 all-features = true

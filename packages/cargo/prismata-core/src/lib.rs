@@ -19,8 +19,10 @@
 //!   options a product passes in); [`math`]: the maths, through `libm`.
 //! - [`assets`]: core's files a library bundles, each behind a feature that is
 //!   off by default: Manrope (`font`), Frost's grain (`grain`), the catalogue
-//!   and component model as JSON (`catalogue`) and the surface recipes as JSON
-//!   (`recipes`).
+//!   and component model as JSON (`catalogue`), the surface recipes as JSON
+//!   (`recipes`), the sounds (`sounds`) and the platform registers
+//!   (`registers`).
+//! - `icons` (behind the feature `icons`): every icon as path data.
 //! - [`ported`]: the values that exist only in core's JavaScript, cited by
 //!   line, until core publishes them (`export-needs.md` X-2).
 #![no_std]
@@ -28,10 +30,27 @@
 
 extern crate alloc;
 
+#[rustfmt::skip]
 pub mod assets;
 pub mod fidelity;
 pub mod generated;
 pub mod haptics;
+/// Every icon in the set as path data on the 24-unit grid, written by core's
+/// icon build. Stroke each 2pt at every size with round caps and joins, and
+/// fill its `fill` path, both in the foreground colour.
+#[cfg(feature = "icons")]
+#[rustfmt::skip]
+#[allow(
+    missing_docs,
+    clippy::all,
+    clippy::pedantic,
+    clippy::indexing_slicing,
+    clippy::arithmetic_side_effects,
+    clippy::expect_used,
+    clippy::panic,
+    reason = "core's icon build writes this file for every Rust consumer, not under this crate's lints"
+)]
+pub mod icons;
 pub mod js;
 pub mod json;
 pub mod math;

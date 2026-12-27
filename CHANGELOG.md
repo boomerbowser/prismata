@@ -6,6 +6,26 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.16.0] - 2026-12-27
+
+Prismata 5.16 finishes what core's crate carries for a Rust library: the icons, the sounds and the
+platform registers. With it Prismata Rust reads nothing from the npm package. No value, drawing or
+stylesheet rule changes.
+
+### Added
+
+- **`prismata-core` gains three features**, each off by default. `icons` gives the module `icons` (every
+  icon as path data, the file core's icon build writes for Rust), `assets::ICON_GEOMETRY_JSON` and
+  `assets::LUCIDE_LICENCE`. `sounds` gives `assets::SOUNDS`, the 83 WAV files of the main and gentle
+  libraries, and `assets::SOUNDS_JSON`. `registers` gives `assets::REGISTERS`, the seven platform
+  registers as JSON.
+
+### Changed
+
+- **The crate's licence names Lucide's.** It is `(MIT OR Apache-2.0) AND OFL-1.1 AND ISC`: the icons drawn
+  from Lucide are under ISC, and their licence text travels in the crate.
+- The packed crate grows from about 0.5 MB to about 2 MB, most of it the sounds.
+
 ## [5.15.0] - 2026-12-27
 
 Prismata 5.15 puts the files a Rust library bundles into core's crate: the typeface, Frost's grain, the
