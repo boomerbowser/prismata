@@ -7,6 +7,7 @@
 //   - a measure mark's length is not the number beside it;
 //   - a mark that names a step or a floor does not carry the record's value for the board's density
 //     (twice it only in the drawings of When text grows that show the floors growing, which is not the rule);
+//   - a requirement on the Spacing Guide is wider than its one-line box;
 //   - an end of a mark does not lie on the edge of a part of its own specimen (or, for a margin, of the
 //     space given),
 //     so the mark measures nothing;
@@ -33,6 +34,16 @@ const textOf = (l) => (l.attributedString && l.attributedString.string) || '';
 export function checkSteps(pages, seed, fails) {
   for (const f of checkSpacingRecord(seed)) fails.push('steps (RS-1): ' + f);
   const S = buildSpacing(seed), n = { boards: 0, marks: 0, named: 0, floors: 0 };
+  /* The Spacing Guide writes each requirement on one line, in a box a line tall: a sentence wider than
+     its box wraps onto the requirement under it (S-11's first two wordings did, 26 December 2026). */
+  const guide = pages.find((p) => p.name === 'Spacing Guide');
+  if (guide) (function walk(l, board) {
+    for (const c of l.layers || []) {
+      const m = /^Requirement \/ (S-\d+)$/.exec(c.name), g = m && /\{\{[-\d.]+, [-\d.]+\}, \{([\d.]+), /.exec(c.glyphBounds || '');
+      if (m) { n.lines = (n.lines || 0) + 1; if (!g || Number(g[1]) > c.frame.width) fails.push(`steps (RS-1): ${board} ${m[1]} is ${g ? Math.round(Number(g[1])) : '?'} wide in a box of ${c.frame.width}, so it runs onto a second line`); }
+      walk(c, board || c.name);
+    }
+  })(guide, '');
   for (const name of STEP_PAGES) {
     const pg = pages.find((p) => p.name === name);
     if (!pg) { fails.push(`steps (RS-1): the page ${name} is missing`); continue; }
