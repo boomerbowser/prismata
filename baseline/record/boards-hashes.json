@@ -2,7 +2,7 @@
  "about": "Every board of the ten committed documents at 0.5x (Meridian, 21 December 2026), exported by baseline/tools/export-boards.mjs and checked by baseline/tools/verify-hashes.mjs. Prismata 3 pictures are never a reference.",
  "documents": {
   "01 Foundations": "977d33af35952ce6d1a6c2ee438f2eec04904e76b5f8e866169089aa1afec4a3",
-  "02 Guides": "70af9c237f9f4e6571c7984bc2ac212b0ed56eb2e7cbdba7671e253e68bdbd21",
+  "02 Guides": "8525b8e733cf84b7c97e451e2a1830e76a2d2aeb85daa91b16ee8664f2d81706",
   "03 Motion": "5bc27cb19ecf0439c8df511e41b6467e490e9508139a8ea0dff15e39670069c9",
   "04 Actions and inputs": "78e143fa6a4ae74e0a3f769bbf2629b4f845b307d3dd8b7a18a0ee1259632d73",
   "05 Navigation, overlays and feedback": "ff7d1eb7509e02d761ce0b4eee322b10f56e05dc29b828336831ed5a7e991378",
@@ -727,6 +727,34 @@
    "bytes": 22386,
    "sha256": "7582d5537afc62e01975fcaf14afe150f163bc621b81b546094dde6c319af29e"
   },
+  "02 Guides/arrangements-arrangements-comfortable-dark.png": {
+   "page": "Arrangements",
+   "board": "Arrangements / Comfortable / Dark",
+   "scale": 0.5,
+   "bytes": 575794,
+   "sha256": "2559b9f2e2e89bbd268deaa4c4115cac487e82a06d881fc11d75173f2197c28e"
+  },
+  "02 Guides/arrangements-arrangements-comfortable-light.png": {
+   "page": "Arrangements",
+   "board": "Arrangements / Comfortable / Light",
+   "scale": 0.5,
+   "bytes": 538571,
+   "sha256": "44c3d361d685b956d2cd53f814c1fea6a0aa9d03b619c3e5b6c9467e142408de"
+  },
+  "02 Guides/arrangements-arrangements-compact-dark.png": {
+   "page": "Arrangements",
+   "board": "Arrangements / Compact / Dark",
+   "scale": 0.5,
+   "bytes": 569939,
+   "sha256": "ebe4029390525cf9b98d7365ed8182ef66ea3daca6b68ca02af56c4a2cf22563"
+  },
+  "02 Guides/arrangements-arrangements-compact-light.png": {
+   "page": "Arrangements",
+   "board": "Arrangements / Compact / Light",
+   "scale": 0.5,
+   "bytes": 537389,
+   "sha256": "cce9e936fe9d8342a620b350c49d277b7623d589056f9e8320093cf76c9a336f"
+  },
   "02 Guides/colour-atmosphere-colour-atmosphere-cobalt-dark.png": {
    "page": "Colour atmosphere",
    "board": "Colour atmosphere / Cobalt / Dark",
@@ -1021,6 +1049,90 @@
    "bytes": 66696,
    "sha256": "06336337f9d2061317936ba152d0bdb65391d7c7628cd5b7f2538c170f4d3da8"
   },
+  "02 Guides/more-arrangements-more-arrangements-comfortable-dark.png": {
+   "page": "More arrangements",
+   "board": "More arrangements / Comfortable / Dark",
+   "scale": 0.5,
+   "bytes": 760048,
+   "sha256": "04f59bc60fd59191fdee33bcce69a225ecfde73e3f4b7bae70f304242b77357d"
+  },
+  "02 Guides/more-arrangements-more-arrangements-comfortable-light.png": {
+   "page": "More arrangements",
+   "board": "More arrangements / Comfortable / Light",
+   "scale": 0.5,
+   "bytes": 729574,
+   "sha256": "4a273dc3bc719aa7d5c09327ebd1224834a87747567f0e5cd92fe262f5446b4b"
+  },
+  "02 Guides/more-arrangements-more-arrangements-compact-dark.png": {
+   "page": "More arrangements",
+   "board": "More arrangements / Compact / Dark",
+   "scale": 0.5,
+   "bytes": 742529,
+   "sha256": "a0ee456dd23101aab887e74901d0c216dfbea468fd4c2c1ad07d874a615234b6"
+  },
+  "02 Guides/more-arrangements-more-arrangements-compact-light.png": {
+   "page": "More arrangements",
+   "board": "More arrangements / Compact / Light",
+   "scale": 0.5,
+   "bytes": 714174,
+   "sha256": "59a6661fe0a7b855737679cdc7ae077a7eb15fbd629a81ea0d88226e19bacfd9"
+  },
+  "02 Guides/room-room-comfortable-dark.png": {
+   "page": "Room",
+   "board": "Room / Comfortable / Dark",
+   "scale": 0.5,
+   "bytes": 610092,
+   "sha256": "c52f0643e209a9d608b4a2c309ec4e5d9fe0379796dd57e8152fcd44f9657f22"
+  },
+  "02 Guides/room-room-comfortable-light.png": {
+   "page": "Room",
+   "board": "Room / Comfortable / Light",
+   "scale": 0.5,
+   "bytes": 568632,
+   "sha256": "25b55f97dc0d44407ca4ed78ff706ab68879d414ab1eb9c260c00962b393cd21"
+  },
+  "02 Guides/room-room-compact-dark.png": {
+   "page": "Room",
+   "board": "Room / Compact / Dark",
+   "scale": 0.5,
+   "bytes": 600083,
+   "sha256": "9b50fc84878cb61605c6fda8140485edfa92bb180c1848cb81b17d90b24a0e8d"
+  },
+  "02 Guides/room-room-compact-light.png": {
+   "page": "Room",
+   "board": "Room / Compact / Light",
+   "scale": 0.5,
+   "bytes": 565054,
+   "sha256": "9d8d35f5ed99163c000865c833ced68bd7d0edc159e77e9fc9be1a11173faad9"
+  },
+  "02 Guides/spacing-by-relationship-spacing-by-relationship-comfortable-dark.png": {
+   "page": "Spacing by relationship",
+   "board": "Spacing by relationship / Comfortable / Dark",
+   "scale": 0.5,
+   "bytes": 410740,
+   "sha256": "d2e3589ef75dc407404e987060e11cca871af9f1f1e887815005cc836a65e929"
+  },
+  "02 Guides/spacing-by-relationship-spacing-by-relationship-comfortable-light.png": {
+   "page": "Spacing by relationship",
+   "board": "Spacing by relationship / Comfortable / Light",
+   "scale": 0.5,
+   "bytes": 379436,
+   "sha256": "4ee78a895c8c4b28ced4bad59a73bf26577731085be4b510d93a29c93b6730a3"
+  },
+  "02 Guides/spacing-by-relationship-spacing-by-relationship-compact-dark.png": {
+   "page": "Spacing by relationship",
+   "board": "Spacing by relationship / Compact / Dark",
+   "scale": 0.5,
+   "bytes": 396132,
+   "sha256": "5a80f0828d0cb3c6ca33dcd0d577eed84d6d8a5f88ce8de433b421c4b8a86954"
+  },
+  "02 Guides/spacing-by-relationship-spacing-by-relationship-compact-light.png": {
+   "page": "Spacing by relationship",
+   "board": "Spacing by relationship / Compact / Light",
+   "scale": 0.5,
+   "bytes": 372731,
+   "sha256": "56ca0b824d175a00f7c52cccd07d196fa3dd3b7c71e523277f8e361e2c32b336"
+  },
   "02 Guides/spacing-guide-spacing-guide-densities-dark.png": {
    "page": "Spacing Guide",
    "board": "Spacing guide / Densities / Dark",
@@ -1039,15 +1151,15 @@
    "page": "Spacing Guide",
    "board": "Spacing guide / Floors / Dark",
    "scale": 0.5,
-   "bytes": 333001,
-   "sha256": "c5c8dcc8615acb9244deae33fcf1ea031d15e0d808ea375621e3bc265881882a"
+   "bytes": 334128,
+   "sha256": "1b20861be4fc02171bf7e9d906ba6173aef16dd6abe4f15d6cc319a74da5c8ce"
   },
   "02 Guides/spacing-guide-spacing-guide-floors-light.png": {
    "page": "Spacing Guide",
    "board": "Spacing guide / Floors / Light",
    "scale": 0.5,
-   "bytes": 315405,
-   "sha256": "6129ccc85702ec38c489f84b383ae2ba39e20c44cd29c0e310fff8ae548f9a30"
+   "bytes": 316541,
+   "sha256": "ff29c7122a2d59bd78148df81d01616f1b407fd62f18e8fe39cba07573bf8a60"
   },
   "02 Guides/states-states-sheet-prism-dark.png": {
    "page": "States",
@@ -1076,6 +1188,34 @@
    "scale": 0.5,
    "bytes": 3837297,
    "sha256": "7ba47bbe94efbaf81336e0f5d4faff1e4106fc5a5dabc893af5cdd3e99c8d009"
+  },
+  "02 Guides/when-text-grows-when-text-grows-comfortable-dark.png": {
+   "page": "When text grows",
+   "board": "When text grows / Comfortable / Dark",
+   "scale": 0.5,
+   "bytes": 462292,
+   "sha256": "223932135f0ecebd32f551a4e167d3307ca0ed5ca46db16ad57b2835902da2df"
+  },
+  "02 Guides/when-text-grows-when-text-grows-comfortable-light.png": {
+   "page": "When text grows",
+   "board": "When text grows / Comfortable / Light",
+   "scale": 0.5,
+   "bytes": 445831,
+   "sha256": "889ede4d1565776966aecfda56eea2a70fc9ffc1439c9a3f5156185365c7b517"
+  },
+  "02 Guides/when-text-grows-when-text-grows-compact-dark.png": {
+   "page": "When text grows",
+   "board": "When text grows / Compact / Dark",
+   "scale": 0.5,
+   "bytes": 455484,
+   "sha256": "95cd28713650f1e7c4d82bfb3197f1b4b53efe9519e74eec368a640b216037f0"
+  },
+  "02 Guides/when-text-grows-when-text-grows-compact-light.png": {
+   "page": "When text grows",
+   "board": "When text grows / Compact / Light",
+   "scale": 0.5,
+   "bytes": 439619,
+   "sha256": "e481318712c2a4e3ea9980a916c84379f9d99ad42fa04a0fbf7033a131682efd"
   },
   "03 Motion/motion-studies-bar-still-frame-prism-dark.png": {
    "page": "Motion Studies",

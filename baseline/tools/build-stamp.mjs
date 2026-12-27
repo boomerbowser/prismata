@@ -38,10 +38,15 @@ export function builderHash() {
 
 // IC-1 (19 December 2026): the icons the builder draws are record/icons.json, named by the seed's
 // icon.set, so they are part of the record's hash.
+// RS-1 (26 December 2026): the steps and the rooms the builder draws are record/spacing.json, written
+// from the seed and the sizing contract by tools/build-spacing.mjs, so it is part of the hash too.
 export function recordHash() {
   const set = (JSON.parse(fs.readFileSync(SEED, 'utf8')).icon || {}).set;
-  if (!set) return sha(SEED);
-  return crypto.createHash('sha256').update(sha(SEED) + sha(path.join(ROOT, 'record', path.basename(set)))).digest('hex');
+  const parts = [sha(SEED)];
+  if (set) parts.push(sha(path.join(ROOT, 'record', path.basename(set))));
+  const spacing = path.join(ROOT, 'record/spacing.json');
+  if (fs.existsSync(spacing)) parts.push(sha(spacing));
+  return parts.length === 1 ? parts[0] : crypto.createHash('sha256').update(parts.join('')).digest('hex');
 }
 const read = () => (fs.existsSync(STAMPS) ? JSON.parse(fs.readFileSync(STAMPS, 'utf8')) : {});
 

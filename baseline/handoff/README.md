@@ -43,6 +43,8 @@ historical record.
 7. [07-palettes.md](07-palettes.md): the eight palettes (R-33): how each is built, the
    measures, the weak points Meridian saw, and the twelve departures from core. It was the
    palettes-2 proposal's design document, carried over when the proposal was retired (R-56).
+8. [08-spacing-steps.md](08-spacing-steps.md): spacing by relationship, room and text growth (RS-1):
+   the five steps, the three rooms, the changed S-11 and the check that reads the boards.
 
 ## Status words
 

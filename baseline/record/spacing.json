@@ -1,0 +1,153 @@
+{
+ "$about": "Prismata’s spacing steps and rooms as numbers (RS-1, ruled 26 December 2026). Written by baseline/tools/build-spacing.mjs from record/seed.json (spacingSteps, the floors) and record/sizing.json (the smallest column); never edited by hand.",
+ "unit": "the gap floor of the density",
+ "scale": [
+  4,
+  8,
+  12,
+  16,
+  24,
+  32,
+  48
+ ],
+ "column": 272,
+ "steps": [
+  {
+   "id": "bound",
+   "times": [
+    0.25,
+    0.5
+   ],
+   "says": "A label and what it names; a note under what it explains; a title and its text."
+  },
+  {
+   "id": "item",
+   "times": [
+    1
+   ],
+   "says": "One thing and the next of its kind: a field and the next field, a tile and the next tile, a button and the next button."
+  },
+  {
+   "id": "group",
+   "times": [
+    1.5
+   ],
+   "says": "One group of things and the next group."
+  },
+  {
+   "id": "section",
+   "times": [
+    2
+   ],
+   "says": "One titled section and the next; the content and its closing actions."
+  },
+  {
+   "id": "region",
+   "times": [
+    3
+   ],
+   "says": "One region of a view and the next, where there is room for it."
+  }
+ ],
+ "relations": {
+  "comfortable": {
+   "bound": [
+    4,
+    8
+   ],
+   "item": [
+    16
+   ],
+   "group": [
+    24
+   ],
+   "section": [
+    32
+   ],
+   "region": [
+    48
+   ]
+  },
+  "compact": {
+   "bound": [
+    2,
+    4
+   ],
+   "item": [
+    8
+   ],
+   "group": [
+    12
+   ],
+   "section": [
+    16
+   ],
+   "region": [
+    24
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": "one",
+   "name": "One column",
+   "columns": 1,
+   "from": 320,
+   "sum": "column + 2 × text edge",
+   "margin": "textEdge",
+   "between": "section",
+   "says": "Blocks stack, a section step apart, inside the text edge."
+  },
+  {
+   "id": "two",
+   "name": "Two columns",
+   "columns": 2,
+   "from": 624,
+   "sum": "2 × column + item + 2 × section",
+   "margin": "section",
+   "between": "region",
+   "says": "Things of a kind sit side by side; blocks a region step apart."
+  },
+  {
+   "id": "three",
+   "name": "Three columns",
+   "columns": 3,
+   "from": 976,
+   "sum": "3 × column + item + region + 2 × region",
+   "margin": "region",
+   "between": "region",
+   "says": "A side region sits beside the main one, a region step away."
+  }
+ ],
+ "rearranged": "Parts that rearrange keep the step of their relationship: actions under a title sit a group step below, stacked buttons an item step apart, a line that moves under its detail a bound step below.",
+ "textGrowth": "The floors and the steps stay as they are when text is enlarged (S-11).",
+ "floors": {
+  "comfortable": {
+   "textEdge": 24,
+   "textLine": 16,
+   "edge": 16,
+   "corner": 8,
+   "gap": 16,
+   "nest": 16,
+   "beside": 16,
+   "mark": 4
+  },
+  "compact": {
+   "textEdge": 12,
+   "textLine": 8,
+   "edge": 8,
+   "corner": 4,
+   "gap": 8,
+   "nest": 8,
+   "beside": 8,
+   "mark": 2
+  }
+ },
+ "card": {
+  "comfortable": 240,
+  "compact": 216
+ },
+ "offScale": [
+  "compact bound 2"
+ ]
+}

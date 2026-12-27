@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import { checkProposals } from './check-proposals.mjs';
 import { checkRuledMotion, RULED_FAMILIES } from './check-ruled-motion.mjs';
 import { checkSpacing } from './check-spacing.mjs';
+import { checkSteps } from './check-steps.mjs';
 import { checkTintOrder } from './check-tint-order.mjs';
 import { checkRingCentre } from './check-ring-centre.mjs';
 import { checkDialogRim } from './check-dialog-rim.mjs';
@@ -1283,6 +1284,7 @@ if (RETIRED) console.log(`retired (step 10): ${RETIRED_MOTION.join(', ')}, the M
 { const n = checkRingCentre(pages, fails); console.log(`checked ${n} loading rings without a label sit in the centre of their shells`); }
 { const set = JSON.parse(fs.readFileSync(path.join(ROOT, seed.icon.set), 'utf8')), r = checkIcons(pages, set, fails); console.log(`checked ${r.icons} icons (${r.ids} of the set's ${set.icons.length}) are drawn from record/icons.json, 2pt, inside their box (IC-1)`); }
 { const n = checkSpacing(pages, seed, fails); console.log(`checked spacing: ${n.cells} cells, ${n.measures} measures at or above the floors (10A, 11A); ${n.rims} field rims at 12pt (R-50)`); }
+{ const n = checkSteps(pages, seed, fails); console.log(`checked the spacing steps: ${n.marks} marks on ${n.boards} boards meet their parts and say their length, ${n.named} carry the record's steps and floors, ${n.floors} distances at or above the floors (RS-1)`); }
 { const n = checkRuledMotion(pages, seed, fails); console.log(`checked ${n.recipes} ruled recipes, ${n.boards} boards and ${n.frames} frames (R-45 with 6A to 9A, MD-43, NM-2, 18A)`); }
 { const n = checkProposals(pages, seed, fails, RETIRED); console.log(`checked ${n.timing} motion timing rows (M-6, option C ruled by R-42), ${n.spacing} spacing tiles and pairs (SP-1, ruled R-41) and ${n.dark} dark proposal cells (DK-3, a proposal)`); }
 // every document of the folder comes from the current builder and record (tools/build-stamp.mjs);
