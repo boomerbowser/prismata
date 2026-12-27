@@ -1,0 +1,73 @@
+{
+  "$description": "The platform register for Android (B-9, baseline-outside-the-web s4.4). materials: each material's technique (prismata | native | native-adjusted | degraded). components: only entries whose availability is not the default, prismata (B-8: native-styled | native-substitute | platform-only | not-applicable), each with its ruling, evidence and the OS it was reviewed for. technologies: platform services used in place of Prismata's own, with what each replaces and its fallback. No entry has been ruled yet, so every material is Prismata's own rendering and nothing differs from the catalogue. roles: how this platform presents each role of the component model (3A, Meridian, 16 December 2026), proposed and not yet ruled.",
+  "platform": "android",
+  "materials": {
+    "plastic": {
+      "technique": "prismata"
+    },
+    "frost": {
+      "technique": "prismata"
+    },
+    "resin": {
+      "technique": "prismata"
+    },
+    "haze": {
+      "technique": "prismata"
+    },
+    "stone": {
+      "technique": "prismata"
+    }
+  },
+  "components": {},
+  "technologies": {},
+  "roles": {
+    "action": {
+      "semantics": "Role.Button in Compose semantics (a clickable with onClickLabel)",
+      "status": "proposed"
+    },
+    "container": {
+      "semantics": "isTraversalGroup in Compose semantics, with a content description",
+      "status": "proposed"
+    },
+    "overlay": {
+      "semantics": "A Dialog, ModalBottomSheet or Popup window; paneTitle in Compose semantics",
+      "status": "proposed"
+    },
+    "display": {
+      "semantics": "No semantics: clearAndSetSemantics { } where it only decorates",
+      "status": "proposed"
+    },
+    "media": {
+      "semantics": "An Image with a contentDescription; decorative pictures null",
+      "status": "proposed"
+    },
+    "navigation": {
+      "semantics": "A clickable with Role.Button and a link annotation (LinkAnnotation in text)",
+      "status": "proposed"
+    },
+    "text-entry": {
+      "semantics": "EditText (Compose TextField, OutlinedTextField); contentDescription from the label",
+      "status": "proposed"
+    },
+    "choice": {
+      "semantics": "Checkbox, RadioButton, Spinner (Compose Checkbox, RadioButton, ExposedDropdownMenuBox); Modifier.selectable / toggleable with Role.Checkbox, Role.RadioButton, Role.DropdownList",
+      "status": "proposed"
+    },
+    "toggle": {
+      "semantics": "Switch (Compose Switch); Modifier.toggleable(role = Role.Switch)",
+      "status": "proposed"
+    },
+    "range": {
+      "semantics": "Slider (Compose Slider); semantics progressBarRangeInfo and setProgress",
+      "status": "proposed"
+    },
+    "status": {
+      "semantics": "liveRegion (LiveRegionMode.Polite, Assertive only when urgent) in Compose semantics; progressBarRangeInfo for progress",
+      "status": "proposed"
+    },
+    "chart": {
+      "semantics": "A view with a contentDescription summarising the data, and a data table alternative",
+      "status": "proposed"
+    }
+  }
+}

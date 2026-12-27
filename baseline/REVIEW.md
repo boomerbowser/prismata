@@ -3463,3 +3463,12 @@ declare the font's licence: "Add OFL-1.1 for the font (Recommended)".
 
 `prismata-core`'s licence is `(MIT OR Apache-2.0) AND OFL-1.1` from 5.15.0. Its code stays MIT or
 Apache-2.0; the font's licence text travels with the file.
+
+## 2026-12-27 — The crate's licence, with the icons in it
+
+Core's crate was about to carry the icon set, most of it drawn from Lucide under the ISC licence. Asked by
+question card whether the crate should name Lucide's licence as it names the font's: "Add ISC for the icons
+(Recommended)".
+
+`prismata-core`'s licence is `(MIT OR Apache-2.0) AND OFL-1.1 AND ISC` from 5.16.0. Lucide's licence text
+travels in the crate, and each icon says whether it is Lucide's.

@@ -59,12 +59,24 @@ function assets() {
   take('assets/fonts/Manrope-LICENSE.txt', 'assets/fonts/Manrope-LICENSE.txt');
   take('assets/grain.svg', 'assets/grain.svg');
   take('assets/surface-recipes.json', 'tokens/surface-recipes.json');
+  take('assets/icon-geometry.json', 'tokens/icon-geometry.json');
+  take('assets/licenses/lucide-LICENSE.txt', 'licenses/lucide-LICENSE.txt');
+  take('assets/sounds.json', 'tokens/sounds.json');
+  const sounds = ['main', 'gentle'].flatMap((set) => fs.readdirSync(path.join(npm, 'assets/sounds', set)).filter((f) => f.endsWith('.wav')).sort().map((f) => `${set}/${f}`));
+  for (const f of sounds) take(`assets/sounds/${f}`, `assets/sounds/${f}`);
+  const registers = fs.readdirSync(path.join(root, 'platforms')).filter((f) => f.endsWith('.json')).sort();
+  for (const f of registers) files.set(`assets/registers/${f}`, fs.readFileSync(path.join(root, 'platforms', f)));
+  // The icons, as core's icon build writes them for Rust. The crate is `no_std`, so `Vec` is named; the
+  // lints the file was not written under are allowed where lib.rs declares the module.
+  const icons = fs.readFileSync(path.join(npm, 'exports/prismata-icons.rs'), 'utf8');
+  if (!icons.includes('#![allow(clippy::all, dead_code)]\n')) fail('exports/prismata-icons.rs no longer opens with the attribute build-cargo replaces');
+  files.set('src/icons.rs', Buffer.from(icons.replace('#![allow(clippy::all, dead_code)]\n', 'use alloc::vec::Vec;\n')));
   const listed = (dir) => fs.readdirSync(path.join(npm, 'tokens', dir)).filter((f) => f.endsWith('.json')).sort();
   const catalogue = listed('catalogue');
   const components = listed('components');
   for (const f of catalogue) take(`assets/catalogue/${f}`, `tokens/catalogue/${f}`);
   for (const f of components) take(`assets/components/${f}`, `tokens/components/${f}`);
-  const table = (dir, names) => names.map((f) => `    (\n        "${f}",\n        include_str!("../assets/${dir}/${f}"),\n    ),\n`).join('');
+  const table = (dir, names, macro = 'include_str') => names.map((f) => `    (\n        "${f}",\n        ${macro}!("../assets/${dir}/${f}"),\n    ),\n`).join('');
   files.set('src/assets.rs', Buffer.from(`//! Core's files that a library bundles, each behind a feature that is off by
 //! default. Written by core's build (\`tools/build-cargo.mjs\`) from the same
 //! release as the rest of the crate; do not edit.
@@ -86,6 +98,32 @@ pub const GRAIN_SVG: &str = include_str!("../assets/grain.svg");
 /// this is what core's build wrote it from.
 #[cfg(feature = "recipes")]
 pub const SURFACE_RECIPES_JSON: &str = include_str!("../assets/surface-recipes.json");
+
+/// Every icon as path data on the 24-unit grid, as JSON. The typed form is
+/// [\`crate::icons\`].
+#[cfg(feature = "icons")]
+pub const ICON_GEOMETRY_JSON: &str = include_str!("../assets/icon-geometry.json");
+
+/// Lucide's licence (ISC, with Feather's MIT notice), which travels with the
+/// icons drawn from Lucide.
+#[cfg(feature = "icons")]
+pub const LUCIDE_LICENCE: &str = include_str!("../assets/licenses/lucide-LICENSE.txt");
+
+/// The sound libraries' description as JSON: each sound's recipe, its takes
+/// and the role it plays.
+#[cfg(feature = "sounds")]
+pub const SOUNDS_JSON: &str = include_str!("../assets/sounds.json");
+
+/// Every sound as a WAV file: its path under the library (\`main/…\` or
+/// \`gentle/…\`) and its bytes.
+#[cfg(feature = "sounds")]
+pub const SOUNDS: &[(&str, &[u8])] = &[
+${table('sounds', sounds, 'include_bytes')}];
+
+/// The platform registers as JSON: each system's file name and its text.
+#[cfg(feature = "registers")]
+pub const REGISTERS: &[(&str, &str)] = &[
+${table('registers', registers)}];
 
 /// The component catalogue: each category's file name and its JSON, in core's
 /// order.

@@ -4,7 +4,10 @@
     feature = "font",
     feature = "grain",
     feature = "catalogue",
-    feature = "recipes"
+    feature = "recipes",
+    feature = "icons",
+    feature = "sounds",
+    feature = "registers"
 ))]
 #![allow(
     clippy::unwrap_used,
@@ -33,6 +36,36 @@ fn the_grain_is_an_svg_filter() {
 fn the_recipes_are_json() {
     let value: Value = serde_json::from_str(assets::SURFACE_RECIPES_JSON).expect("JSON");
     assert!(value.is_object());
+}
+
+#[test]
+fn every_icon_reads_and_the_json_has_the_same_set() {
+    use prismata_core::icons;
+    assert!(icons::ICONS.len() > 1000);
+    for icon in icons::ICONS {
+        assert!(!icons::segments(icon.stroke).is_empty() || !icons::segments(icon.fill).is_empty());
+    }
+    let json: Value = serde_json::from_str(assets::ICON_GEOMETRY_JSON).expect("JSON");
+    assert_eq!(
+        json["icons"].as_object().expect("icons").len(),
+        icons::ICONS.len()
+    );
+    assert!(assets::LUCIDE_LICENCE.starts_with("ISC License"));
+}
+
+#[test]
+fn every_sound_is_a_wav_file_and_every_register_is_json() {
+    assert_eq!(assets::SOUNDS.len(), 83);
+    for (name, bytes) in assets::SOUNDS {
+        assert_eq!(&bytes[..4], b"RIFF", "{name}");
+    }
+    let sounds: Value = serde_json::from_str(assets::SOUNDS_JSON).expect("JSON");
+    assert_eq!(sounds["rate"], 48000);
+    assert_eq!(assets::REGISTERS.len(), 7);
+    for (name, text) in assets::REGISTERS {
+        let register: Value = serde_json::from_str(text).unwrap_or_else(|e| panic!("{name}: {e}"));
+        assert!(register.is_object());
+    }
 }
 
 #[test]
