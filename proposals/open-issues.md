@@ -116,6 +116,42 @@ Core follows the board in each; none needs a ruling.
   raised buttons, and `.pr-dock` strips the coat from buttons inside it. The board keeps the coupon well
   dipped while a code is sent and once it is accepted, and core lays a read-only well flat.
 
+- **Type scale** (Prismata Rust, X-20). `baseline/record/values.json` has no `label` type step and no
+  weight per step. The builder draws label at 16 with leading 1.3, and `seed.json` holds weights only
+  where a board draws type. Until `values.json` has them, no core package can carry them.
+- **Navigation item** (Prismata React). `.pr-nav-item` has no pressed state in `prismata.css`.
+
+### D-52. What core's packages for native platforms still lack (27 December 2026)
+
+Meridian ruled on 27 December that a library takes core from the package for its own platform. 5.13.0 moves
+the crate `prismata-core` into `packages/cargo/`. These are left:
+
+- **The token data sits under `packages/npm/tokens/`.** `tools/build-cargo.mjs` and the Swift build read
+  the record's values from there, inside this repository. Nothing is downloaded, and a test compares the
+  crate with `baseline/record/values.json` directly, but a neutral folder for the built data would say
+  what it is.
+- **Icons for Rust.** The 1,065 icons are `exports/prismata-icons.rs` in the npm package. They need a place
+  in cargo: a feature of `prismata-core` or a crate of their own.
+- **Manrope.** Prismata Rust reads `assets/fonts/manrope.woff2` and its licence from the npm package. They
+  need a cargo home.
+- **The catalogue, the sounds and the icon geometry.** Prismata Rust's disposition tool reads
+  `tokens/catalogue/*.json`, and its later entries need `sounds.json`, the sound files and
+  `icon-geometry.json`. None is in the crate.
+- **The generator's mutation checks.** Prismata Rust's `verify-generated` changed one colour and one model
+  entry and checked that only their own generated lines changed. `tools/build-cargo.mjs --check` does not
+  do that yet.
+- **Rust 1.98.** The crate declares 1.98 as its oldest compiler and core's gate builds it only on the pinned
+  1.100.1. Prismata Rust still checks 1.98 on its side.
+- **The registers.** `platforms/*.json` are not in the crate. Prismata Rust's ruled registers go there with
+  them (d145ez, d146z3, d147ou).
+- **Values only in core's JavaScript.** `prismata-core/src/ported.rs` types in values that exist only in
+  `packages/npm/assets/` (the crate's export need X-2). Each belongs in the record.
+- **A Kotlin package.** Meridian: "Yes, after cargo". Compose reads `exports/prismata-tokens.kt` in the npm
+  package until then.
+- **crates.io Trusted Publishing.** Meridian sets it up for `prismata-core`, repository
+  `boomerbowser/prismata`, workflow `publish.yml`, then sets the repository variable `CRATES_IO_TRUSTED` to
+  `true`. The publish step is skipped until then.
+
 ### D-51. Questions for Meridian the libraries raised (26 December 2026)
 
 The baseline is silent or contested on each, so none is built until Meridian answers.

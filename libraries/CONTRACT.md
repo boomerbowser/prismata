@@ -6,7 +6,18 @@ Prismata is the base. A library implements Prismata for a platform; it does not 
 
 ## 1. Consume generated tokens. Never redeclare a value.
 
-The canonical source is `packages/npm/tokens/prismata.tokens.json`, a W3C DTCG file, generated from `baseline/record/values.json`. Generated exports for TypeScript, Swift and Kotlin are emitted from it into `packages/npm/exports/`, each value as a CSS string. The same values typed, with their units, are the Swift package `PrismataCore`, the Rust module `exports/prismata-tokens.rs` (`@prismata/core/rust`) and the TypeScript module `exports/prismata-typed.ts` (`@prismata/core/typed`), all written by `tools/build-typed-exports.cjs`. A library imports one of those. A hard-coded `#7C4FD8`, `40px` or `1.95px` anywhere in a library is a defect, because it is a value that can no longer be changed centrally.
+The source is the baseline's record, `baseline/record/` in core's repository. Core's build writes every value from it, and core publishes one package per platform, all at one version. A library takes core from the package for its own platform and from no other (Meridian, 27 December 2026):
+
+| Platform | Core's package | Where it is built |
+|---|---|---|
+| Web (TypeScript, JavaScript, CSS) | `@prismata/core` on npm | `packages/npm/` |
+| Swift | `PrismataCore`, a Swift package | `packages/swift/` |
+| Rust | `prismata-core` on crates.io | `packages/cargo/` |
+| Kotlin | not yet its own package: `exports/prismata-tokens.kt` and `prismata-icons.kt` in the npm package until core's Kotlin package is released | `packages/npm/exports/` |
+
+A library that is not a web library does not download, pin or unpack `@prismata/core`. If a value it needs is missing from its platform's package, that is a defect in core: report it, and do not read it from another package. `packages/npm/tokens/prismata.tokens.json`, a W3C DTCG file, is the web package's form of the record, and the place core's other generators read the record's values from inside this repository. It is not a source a native library reads.
+
+In each package the values are typed, with their units: `PrismataCore` for Swift, `prismata_core::generated` for Rust (written by `tools/build-cargo.mjs`, and held to the record by `tests/cargo-package.test.mjs`), and `exports/prismata-typed.ts` (`@prismata/core/typed`) for TypeScript. The npm package also carries each value as a CSS string for TypeScript, Swift and Kotlin in `exports/`. `exports/prismata-tokens.rs` and `exports/prismata-icons.rs` stay in the npm package until its next major version and are not what a Rust library reads. A hard-coded `#7C4FD8`, `40px` or `1.95px` anywhere in a library is a defect, because it is a value that can no longer be changed centrally.
 
 Derived values (elevation-scaled shadows, rgba composites, scaled motion durations) are computed, not stored. Reuse the resolver's arithmetic rather than reimplementing it, because two implementations of the same formula will diverge.
 

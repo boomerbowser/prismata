@@ -21,8 +21,9 @@ React Native libraries on purpose. Its preliminary parity guide is
 
 The full contract is [`CONTRACT.md`](CONTRACT.md). In outline, a library must:
 
-- Consume Prismata's published tokens and redeclare no value. The canonical source
-  is `packages/npm/tokens/prismata.tokens.json`, generated from the Sketch baseline's record. The catalogue names every component's
+- Consume Prismata's values from core's package for its own platform and redeclare none: npm for
+  the web, the Swift package, the cargo crate. Each is written from the Sketch baseline's record, and
+  a native library does not read the npm package (CONTRACT.md §1). The catalogue names every component's
   surface from `packages/npm/tokens/surfaces.json`, and a library implements each surface
   once.
 - Implement the material hierarchy Plastic → Frost → Resin, plus Haze, Stone and

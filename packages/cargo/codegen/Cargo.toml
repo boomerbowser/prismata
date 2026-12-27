@@ -1,0 +1,17 @@
+[package]
+name = "prismata-codegen"
+description = "Generates prismata-core's typed Rust from core's token data. Run by core's build and gates, never by a consumer's build."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+serde_json.workspace = true
+heck.workspace = true
+
+[lints]
+workspace = true
