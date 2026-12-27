@@ -8,16 +8,19 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [5.15.0] - 2026-12-27
 
-Prismata 5.15 puts the files a Rust library bundles into core's crate, so that Prismata Rust needs nothing
-from the npm package. No value, drawing or stylesheet rule changes.
+Prismata 5.15 puts the files a Rust library bundles into core's crate: the typeface, Frost's grain, the
+catalogue, the component model and the surface recipes. Prismata Rust still reads the icons' path data
+from the npm package for one check, until the icons have a place in cargo. No value, drawing or stylesheet rule changes.
 
 ### Added
 
-- **`prismata-core` carries core's files behind three features**, each off by default; the crate stays
+- **`prismata-core` carries core's files behind four features**, each off by default; the crate stays
   `no_std`. `font` gives `assets::MANROPE_TTF` and `assets::MANROPE_LICENCE`: the TrueType face inside the
   WOFF2 core publishes for the web, byte for byte, with its licence. `grain` gives `assets::GRAIN_SVG`,
   Frost's grain. `catalogue` gives `assets::CATALOGUE` and `assets::COMPONENT_MODEL`, each file's name and
-  its JSON. The files are in the crate's `assets/` folder too, for a tool that reads them from disk.
+  its JSON. `recipes` gives `assets::SURFACE_RECIPES_JSON`. The files are in the crate's `assets/` folder too, for a tool that reads them from disk.
+- **The crate's licence names the font's.** It is `(MIT OR Apache-2.0) AND OFL-1.1`: the code is MIT or
+  Apache-2.0 as before, and Manrope is under the SIL Open Font License.
 - **The generator's mutation checks.** `node tools/build-cargo.mjs --check` changes one palette colour in a
   copy of the token data and fails unless only the lines carrying it change, then changes one model entry
   and fails unless only the model changes.

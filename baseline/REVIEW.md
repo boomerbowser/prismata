@@ -3454,3 +3454,12 @@ the edges it is not attached to." The floors board grew by 36pt for the line. Th
 candle as an outline of 1.5pt inside its 16pt body, with its wick in two pieces. The copy button's error
 holds for 2000 in the component model; no board draws a time. `02 Guides` differs in 238 values and
 `08 Charts` in 27208; the other eight documents are the same and keep their committed builds.
+
+## 2026-12-27 — The crate's licence, with Manrope in it
+
+Core's crate was about to carry the Manrope file, which is under the SIL Open Font License, while the
+crate's licence was ruled "MIT OR Apache-2.0" the same day. Asked by question card how the crate should
+declare the font's licence: "Add OFL-1.1 for the font (Recommended)".
+
+`prismata-core`'s licence is `(MIT OR Apache-2.0) AND OFL-1.1` from 5.15.0. Its code stays MIT or
+Apache-2.0; the font's licence text travels with the file.

@@ -15,6 +15,11 @@ pub const MANROPE_LICENCE: &str = include_str!("../assets/fonts/Manrope-LICENSE.
 #[cfg(feature = "grain")]
 pub const GRAIN_SVG: &str = include_str!("../assets/grain.svg");
 
+/// The surface recipes as JSON. The typed form is [`crate::generated::surfaces`];
+/// this is what core's build wrote it from.
+#[cfg(feature = "recipes")]
+pub const SURFACE_RECIPES_JSON: &str = include_str!("../assets/surface-recipes.json");
+
 /// The component catalogue: each category's file name and its JSON, in core's
 /// order.
 #[cfg(feature = "catalogue")]

@@ -14,8 +14,8 @@ baseline's record holds, typed for Rust, and draws nothing itself.
 
 - `assets`: core's files a library bundles, each behind a feature that is off
   by default. `font` is Manrope as TrueType with its licence, `grain` is
-  Frost's grain, and `catalogue` is the component catalogue and the component
-  model as JSON. The same files are in the crate's `assets/` folder.
+  Frost's grain, `catalogue` is the component catalogue and the component model as JSON,
+  and `recipes` is the surface recipes as JSON. The same files are in the crate's `assets/` folder.
 
 It is `no_std` with `alloc`, forbids `unsafe`, and has the same version as
 every other core package (`@prismata/core` on npm, `PrismataCore` for Swift).
@@ -33,4 +33,6 @@ Prismata Rust: a comment that cites "design 01", a spike (`S-06`), a plan entry
 (`F-02`) or an export need (`X-2`) refers to that library's documents in
 `boomerbowser/prismata-rust`.
 
-Licensed under either of MIT or Apache-2.0, at your option.
+The crate's code is licensed under either of MIT or Apache-2.0, at your option.
+Manrope, the typeface in `assets/fonts/`, is under the SIL Open Font License 1.1;
+its licence text is beside it and in `assets::MANROPE_LICENCE`.

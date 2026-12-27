@@ -1,6 +1,11 @@
 //! The files behind the crate's features are whole and agree with the typed
 //! model: the gate runs these with every feature on.
-#![cfg(all(feature = "font", feature = "grain", feature = "catalogue"))]
+#![cfg(all(
+    feature = "font",
+    feature = "grain",
+    feature = "catalogue",
+    feature = "recipes"
+))]
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -22,6 +27,12 @@ fn manrope_is_a_truetype_file_with_its_licence() {
 #[test]
 fn the_grain_is_an_svg_filter() {
     assert!(assets::GRAIN_SVG.contains("feTurbulence"));
+}
+
+#[test]
+fn the_recipes_are_json() {
+    let value: Value = serde_json::from_str(assets::SURFACE_RECIPES_JSON).expect("JSON");
+    assert!(value.is_object());
 }
 
 #[test]

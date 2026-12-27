@@ -137,15 +137,17 @@ Core follows the board in each; none needs a ruling.
 
 Meridian ruled on 27 December that a library takes core from the package for its own platform. 5.13.0 moves
 the crate `prismata-core` into `packages/cargo/`. 5.15.0 adds Manrope, Frost's grain, the catalogue and the
-component model as JSON behind the crate's features, the generator's mutation checks and a build on Rust
-1.98, which ends Prismata Rust's download of the npm package. These are left:
+component model and the surface recipes as JSON behind the crate's features, the generator's mutation
+checks and a build on Rust 1.98. Prismata Rust's download of the npm package is then needed only for
+`tokens/icon-geometry.json`, which one of its appearance checks reads. These are left:
 
 - **The token data sits under `packages/npm/tokens/`.** `tools/build-cargo.mjs` and the Swift build read
   the record's values from there, inside this repository. Nothing is downloaded, and a test compares the
   crate with `baseline/record/values.json` directly, but a neutral folder for the built data would say
   what it is.
-- **Icons for Rust.** The 1,065 icons are `exports/prismata-icons.rs` in the npm package. They need a place
-  in cargo: a feature of `prismata-core` or a crate of their own.
+- **Icons for Rust.** The 1,065 icons are `exports/prismata-icons.rs` in the npm package, and their path
+  data is `tokens/icon-geometry.json`. They need a place in cargo: a feature of `prismata-core` or a crate
+  of their own. Lucide's icons are under the ISC licence, so the crate that carries them names it.
 - **The sounds and the icon geometry.** Prismata Rust's later entries need `sounds.json`, the sound files
   and `icon-geometry.json`. Neither is in the crate. The sound files are 2.7 MB, so they may want a crate of
   their own, and a new crate name needs Meridian to set up its publishing.
