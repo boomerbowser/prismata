@@ -11,6 +11,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "max": "reading"
    },
    "parts": [
@@ -30,6 +31,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "max": "reading"
    },
    "parts": [
@@ -77,6 +79,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "max": "reading"
    },
    "parts": [
@@ -131,6 +134,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "max": "reading"
    },
    "parts": [
@@ -167,6 +171,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "max": "reading"
    },
    "parts": [
@@ -224,6 +229,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "max": "reading"
    },
    "parts": [
@@ -270,6 +276,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "max": "reading"
    },
    "parts": [
@@ -289,6 +296,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "max": "reading"
    },
    "parts": [
@@ -309,6 +317,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "max": "reading"
    },
    "parts": [
@@ -341,6 +350,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "max": "reading"
    },
    "parts": [
@@ -361,6 +371,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "max": "reading"
    },
    "parts": [
@@ -608,6 +619,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "max": "reading"
    },
    "parts": [
@@ -632,6 +644,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "max": "reading"
    },
    "parts": [
@@ -671,6 +684,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "max": "reading"
    },
    "parts": [
@@ -691,6 +705,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "max": "reading"
    },
    "parts": [

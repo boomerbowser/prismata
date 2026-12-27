@@ -12,7 +12,8 @@
    },
    "sizing": {
     "kind": "container",
-    "below": "reflow"
+    "below": "reflow",
+    "between": "item"
    },
    "grows": [],
    "parts": [
@@ -318,7 +319,8 @@
    },
    "sizing": {
     "kind": "container",
-    "below": "reflow"
+    "below": "reflow",
+    "between": "item"
    },
    "grows": [],
    "parts": [
@@ -401,7 +403,8 @@
    },
    "sizing": {
     "kind": "container",
-    "below": "reflow"
+    "below": "reflow",
+    "between": "item"
    },
    "grows": [],
    "parts": [
@@ -566,7 +569,8 @@
    },
    "sizing": {
     "kind": "container",
-    "below": "wrap"
+    "below": "wrap",
+    "between": "item"
    },
    "grows": [],
    "parts": [
@@ -1024,7 +1028,8 @@
    },
    "sizing": {
     "kind": "container",
-    "below": "reflow"
+    "below": "reflow",
+    "between": "item"
    },
    "grows": [],
    "parts": [

@@ -452,6 +452,16 @@ function sizingTables() {
   out.push('', '| Value | Width | Made from |', '|---|---|---|');
   for (const [k, v] of Object.entries(sizing.min)) out.push(`| \`min.${k}\` | ${pt(v)} | ${rec.min[k].from} |`);
   for (const [k, v] of Object.entries(sizing.max)) out.push(`| \`max.${k}\` | ${k === 'bubble' ? `${Math.round(v * 100)}% of the thread` : pt(v)} | ${rec.max[k].from} |`);
+  /* The spacing steps and the rooms (RS-1, Meridian, 26 December 2026), from the record. */
+  const RS = JSON.parse(fs.readFileSync(path.join(ROOT, 'baseline/record/spacing.json'), 'utf8'));
+  const span = (v) => (v.length > 1 ? `${v[0]} to ${v[1]}pt` : `${v[0]}pt`);
+  out.push('', '| Step | Comfortable | Compact | Between |', '|---|---|---|---|');
+  for (const st of RS.steps) out.push(`| \`steps.${st.id}\` | ${span(RS.relations.comfortable[st.id])} | ${span(RS.relations.compact[st.id])} | ${st.says} |`);
+  out.push('', '| Room | From | Made from | Margin | Between blocks | What it holds |', '|---|---|---|---|---|---|');
+  for (const r of RS.rooms) out.push(`| \`rooms.${r.id}\` | ${r.from}pt | ${r.sum} | \`${r.margin}\` | \`${r.between}\` | ${r.says} |`);
+  out.push('', '| Rule | Components | Step between the rearranged parts |', '|---|---|---|');
+  for (const [k, v] of Object.entries(sizing.between)) out.push(`| \`${k}\` | ${n((c) => c.sizing.below === k)} | ${v.says} |`);
+  out.push('', sizing.textGrowth);
   return out.join('\n');
 }
 

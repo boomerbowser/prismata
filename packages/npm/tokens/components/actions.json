@@ -360,7 +360,8 @@
    },
    "sizing": {
     "kind": "hug",
-    "below": "stack"
+    "below": "stack",
+    "between": "item"
    },
    "grows": [],
    "parts": [

@@ -1,4 +1,4 @@
-// Prismata 5.11.0 design tokens.
+// Prismata 5.12.0 design tokens.
 // Generated from baseline/record/values.json. Do not edit by hand.
 
 export const prismataTokens = {
@@ -229,6 +229,22 @@ export const prismataTokens = {
   "sizing.max.tooltip": "352px",
   "sizing.max.toast": "420px",
   "sizing.max.bubble": "0.8",
+  "steps.comfortable.bound.min": "4px",
+  "steps.comfortable.bound.max": "8px",
+  "steps.comfortable.item": "16px",
+  "steps.comfortable.group": "24px",
+  "steps.comfortable.section": "32px",
+  "steps.comfortable.region": "48px",
+  "steps.compact.bound.min": "2px",
+  "steps.compact.bound.max": "4px",
+  "steps.compact.item": "8px",
+  "steps.compact.group": "12px",
+  "steps.compact.section": "16px",
+  "steps.compact.region": "24px",
+  "rooms.column": "272px",
+  "rooms.one.from": "320px",
+  "rooms.two.from": "624px",
+  "rooms.three.from": "976px",
 } as const;
 
 export type PrismataToken = keyof typeof prismataTokens;

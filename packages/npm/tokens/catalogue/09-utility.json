@@ -271,7 +271,8 @@
       "summary": "A region whose size the person controls, with a visible grab handle.",
       "sizing": {
         "kind": "container",
-        "below": "stack"
+        "below": "stack",
+        "between": "relationship"
       }
     },
     {

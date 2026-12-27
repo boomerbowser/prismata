@@ -338,6 +338,30 @@ as a segmented control becoming a select, a More menu, or a table holding its fi
 library builds that mechanism; the contract decides when it happens. The smallest screen is 320pt,
 nothing scrolls sideways, and nothing is clipped: a component grows taller instead.
 
+### How far apart, and how much room (RS-1)
+
+The floors say how close two things may come. Five steps say how far apart they sit, by their
+relationship (Meridian, 26 December 2026): `bound`, `item`, `group`, `section` and `region`, each the
+gap floor times a plain number, in `prismata.json` `steps` per density and in every token export. A
+library spaces a form, a card or a view with them and types no distance of its own.
+
+- **A rearranged component keeps its step.** A component whose rule moves its parts (`stack`, `wrap`,
+  `reflow`, `simplify`) names the step between them in its `sizing.between`. `relationship` on a
+  stacking component means the step of the parts that stack: `group` for actions under their text,
+  `item` for things of a kind, `bound` for a line that moves under what it belongs to.
+  `tools/validate-components.cjs` fails a component that has such a rule and no step.
+- **Room is measured on the container.** `prismata.json` `rooms` gives where a container has room for
+  one, two and three columns (320, 624 and 976pt in both densities), with the margin and the step
+  between blocks in each. A library measures the container it lays out in, never the window.
+- **Spacing does not grow with text.** When text is enlarged the floors and the steps stay as they are
+  (S-11). A component's minimum is counted with its text, so it takes its narrower arrangement sooner
+  and grows taller. On the web the theme gives the steps in px for this reason.
+- **A pin input shrinks.** Six digits in one row at comfortable density take the compact rim and gap
+  before the boxes narrow (`below: shrink`).
+
+The boards are in the baseline's `02 Guides`: Spacing by relationship, Room, Arrangements, More
+arrangements and When text grows.
+
 ## 11. Offer sound and haptics, and never impose them.
 
 Every library gives its platform optional access to Prismata's two sound libraries, `main` and `gentle`, and to its haptic patterns. The chapter is `packages/npm/docs/sound-and-haptics.md`; the data is `@prismata/core/sounds` and `@prismata/core/haptics`.

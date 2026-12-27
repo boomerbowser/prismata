@@ -30,7 +30,8 @@
       "summary": "A monetary amount with its currency and locale.",
       "sizing": {
         "kind": "hug",
-        "below": "wrap"
+        "below": "wrap",
+        "between": "item"
       }
     },
     {
@@ -60,7 +61,8 @@
       "summary": "A from-to price, or a from price.",
       "sizing": {
         "kind": "hug",
-        "below": "wrap"
+        "below": "wrap",
+        "between": "item"
       }
     },
     {
@@ -97,7 +99,8 @@
       "summary": "A reduction, as an amount or a percentage.",
       "sizing": {
         "kind": "hug",
-        "below": "wrap"
+        "below": "wrap",
+        "between": "item"
       }
     },
     {
@@ -174,7 +177,8 @@
       "summary": "Choice among product variants, with availability.",
       "sizing": {
         "kind": "fill",
-        "below": "wrap"
+        "below": "wrap",
+        "between": "item"
       }
     },
     {
@@ -207,7 +211,8 @@
       "summary": "Availability, with urgency where it applies.",
       "sizing": {
         "kind": "hug",
-        "below": "wrap"
+        "below": "wrap",
+        "between": "item"
       }
     },
     {
@@ -249,6 +254,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "card"
       }
     },
@@ -328,6 +334,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "bound",
         "min": "column"
       }
     },
@@ -362,6 +369,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "card"
       }
     },
@@ -404,6 +412,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "field"
       }
     },
@@ -484,6 +493,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "card"
       }
     },
@@ -524,6 +534,7 @@
       "sizing": {
         "kind": "fill",
         "below": "reflow",
+        "between": "item",
         "min": "field"
       }
     },
@@ -559,6 +570,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "card"
       }
     },
@@ -599,6 +611,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "card"
       }
     },
@@ -631,7 +644,8 @@
       "summary": "When something will arrive.",
       "sizing": {
         "kind": "hug",
-        "below": "wrap"
+        "below": "wrap",
+        "between": "item"
       }
     },
     {
@@ -703,6 +717,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "card"
       }
     },
@@ -737,6 +752,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "card"
       }
     },
@@ -774,6 +790,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "card"
       }
     },

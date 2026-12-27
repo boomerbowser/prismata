@@ -6,10 +6,46 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.12.0] - 2026-12-26
+
+Prismata 5.12 says how far apart things sit and how much room a container has, where 5.11 and earlier said
+only how close two things may come (RS-1, Meridian, 26 December 2026).
+
+### Added
+
+- **Five spacing steps, by relationship.** `steps` in `prismata.json` and in every token export, per density:
+  `bound` (4 to 8pt, 2 to 4 compact), `item` (16, 8), `group` (24, 12), `section` (32, 16) and `region`
+  (48, 24). Each is the gap floor times a plain number, so no step sits under a floor. The theme gives them
+  as `--pr-step-item` and the rest, in px. In Swift they are `Prismata.steps`.
+- **Three rooms, measured on the container.** `rooms` gives where a container has room for one, two and
+  three columns (320, 624 and 976pt in both densities), with the margin and the step between blocks in
+  each. In Swift they are `Prismata.rooms`.
+- **The step between rearranged parts.** Each of the 139 components whose rule moves its parts (`stack`,
+  `wrap`, `reflow`, `simplify`) names it in `sizing.between`, and `prismata.json` `sizing.between` says it for
+  each rule. A stacking component names `relationship` where the boards do not draw it alone: `group` for
+  actions under their text, `item` for things of a kind, `bound` for a line under what it belongs to.
+  `tools/validate-components.cjs` fails a component with such a rule and no step. In Swift it is
+  `PrismataSizing.between`.
+- **`shrink`, a tenth rule below a minimum.** The pin input's boxes narrow so they all fit, their height
+  kept. Six digits at comfortable density take the compact rim and gap first. In Swift it is
+  `PrismataBelowMinimum.shrink`.
+- **Five boards in the baseline's `02 Guides`**: Spacing by relationship, Room, Arrangements, More
+  arrangements and When text grows, with a check that reads every measure mark on them.
+
 ### Changed
 
+- **Spacing does not grow with text.** S-11 said the floors grow when a person enlarges text. They now
+  stay, and so do the steps: a component takes its narrower arrangement sooner and grows taller. A library
+  that scaled its padding or gaps with the text size stops doing so.
 - The app bar's `follows` says the title steps down in step with the bar (`title`), as Meridian confirmed on 25 December; `reading` is gone. In Swift it is `PrismataFollow.title`.
 - The contract says how masonry's tiles travel: from the place each had to the place it has, measured, over `reorder`'s duration and with its spring; the recipe's frames are the settle.
+
+### Not in this release
+
+- `web/layout.css` still lays out each component's root only. Stacking, wrapping and reflowing a
+  component's parts needs each part's layout in the model, which 23 of 2,985 parts carry today. That is
+  modelled next, family by family against the boards. Until then a web library builds those arrangements
+  from `sizing.below`, `sizing.between`, `steps` and `rooms`, as every other platform does.
 
 ## [5.11.0] - 2026-12-25
 

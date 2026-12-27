@@ -1,4 +1,4 @@
-// Prismata 5.11.0 design tokens.
+// Prismata 5.12.0 design tokens.
 // Generated from baseline/record/values.json. Do not edit by hand.
 
 object PrismataToken {
@@ -229,4 +229,20 @@ object PrismataToken {
     const val sizingMaxTooltip = "352px"
     const val sizingMaxToast = "420px"
     const val sizingMaxBubble = "0.8"
+    const val stepsComfortableBoundMin = "4px"
+    const val stepsComfortableBoundMax = "8px"
+    const val stepsComfortableItem = "16px"
+    const val stepsComfortableGroup = "24px"
+    const val stepsComfortableSection = "32px"
+    const val stepsComfortableRegion = "48px"
+    const val stepsCompactBoundMin = "2px"
+    const val stepsCompactBoundMax = "4px"
+    const val stepsCompactItem = "8px"
+    const val stepsCompactGroup = "12px"
+    const val stepsCompactSection = "16px"
+    const val stepsCompactRegion = "24px"
+    const val roomsColumn = "272px"
+    const val roomsOneFrom = "320px"
+    const val roomsTwoFrom = "624px"
+    const val roomsThreeFrom = "976px"
 }

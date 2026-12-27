@@ -308,6 +308,9 @@
       ...Object.fromEntries(Object.entries(data.floors[s.density]).filter(([,v])=>typeof v==='number').map(([k,v])=>['--pr-floor-'+camelToKebab(k),v+'px'])),
       ...Object.fromEntries(Object.entries(data.floors[s.density].small).map(([k,v])=>['--pr-floor-small-'+camelToKebab(k),v+'px'])),
       '--pr-field-rim':data.floors.fieldRim[s.density]+'px',
+      /* The spacing steps for the density (RS-1): how far apart two things sit by their relationship.
+         They are lengths in px on purpose: spacing does not grow when text is enlarged (S-11). */
+      ...(data.steps?Object.fromEntries(Object.entries(data.steps[s.density]).flatMap(([k,v])=>typeof v==='number'?[['--pr-step-'+camelToKebab(k),v+'px']]:[['--pr-step-'+camelToKebab(k)+'-min',v.min+'px'],['--pr-step-'+camelToKebab(k)+'-max',v.max+'px']])):{}),
       '--pr-target-min':data.target.min+'px',
       /* The sizing contract (prismata.json sizing): each minimum and maximum for the density, so the
          stylesheet keeps them; the bubble's maximum is a share of its thread. */

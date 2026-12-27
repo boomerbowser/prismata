@@ -725,7 +725,9 @@
    },
    "sizing": {
     "kind": "fixed",
-    "min": "pin"
+    "below": "shrink",
+    "min": "pin",
+    "exception": "pin-box"
    },
    "grows": [
     {
@@ -973,6 +975,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "min": "field"
    },
    "parts": [
@@ -1163,6 +1166,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "min": "field"
    },
    "parts": [
@@ -3021,6 +3025,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "column"
    },
    "parts": [
@@ -3398,6 +3403,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "min": "field"
    },
    "parts": [
@@ -3556,6 +3562,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "min": "field"
    },
    "parts": [
@@ -4065,7 +4072,8 @@
    },
    "sizing": {
     "kind": "fill",
-    "below": "wrap"
+    "below": "wrap",
+    "between": "item"
    },
    "parts": [
     {
@@ -4442,6 +4450,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "calendar",
     "exception": "calendar-day"
    },
@@ -5313,6 +5322,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "slider"
    },
    "parts": [
@@ -5373,6 +5383,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "rangeSlider"
    },
    "parts": [
@@ -5444,6 +5455,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "slider"
    },
    "parts": [
@@ -6072,6 +6084,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "field"
    },
    "parts": [
@@ -6159,6 +6172,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "min": "field"
    },
    "parts": [
@@ -6251,7 +6265,8 @@
    },
    "sizing": {
     "kind": "fill",
-    "below": "wrap"
+    "below": "wrap",
+    "between": "item"
    },
    "grows": [
     {

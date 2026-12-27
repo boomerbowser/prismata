@@ -151,6 +151,17 @@ function sizingTree() {
   const side = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k === 'bubble' ? { t: 'number', v } : typeof v === 'number' ? length(v) : { comfortable: length(v.comfortable), compact: length(v.compact) }]));
   return { smallestScreen: length(sizing.smallestScreen), min: side(sizing.min), max: side(sizing.max) };
 }
+/* The spacing steps by density, and the rooms: the smallest column and where each room starts
+   (tokens/prismata.json steps, rooms; RS-1). */
+function stepsTree() {
+  const { steps } = JSON.parse(fs.readFileSync(path.join(NPM, 'tokens/prismata.json'), 'utf8'));
+  const one = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'number' ? length(v) : { min: length(v.min), max: length(v.max) }]));
+  return { comfortable: one(steps.comfortable), compact: one(steps.compact) };
+}
+function roomsTree() {
+  const { rooms } = JSON.parse(fs.readFileSync(path.join(NPM, 'tokens/prismata.json'), 'utf8'));
+  return { column: length(rooms.column), ...Object.fromEntries(Object.entries(rooms).filter(([, v]) => v && typeof v === 'object').map(([k, v]) => [k, { columns: { t: 'number', v: v.columns }, from: length(v.from) }])) };
+}
 /* The room: Prismata at television distance (tokens/prismata.json room). Lengths in pt on the room's grid;
    type is each role's size at the desk and in the room. */
 function roomTree() {
@@ -214,7 +225,7 @@ function lightTree() {
 }
 
 function tree() {
-  return { tokens: dtcgTree(), floors: floorsTree(), states: statesTree(), buttonLight: lightTree(), sizing: sizingTree(), room: roomTree() };
+  return { tokens: dtcgTree(), floors: floorsTree(), states: statesTree(), buttonLight: lightTree(), sizing: sizingTree(), room: roomTree(), steps: stepsTree(), rooms: roomsTree() };
 }
 
 /* Every leaf, by path, for the tests. */
