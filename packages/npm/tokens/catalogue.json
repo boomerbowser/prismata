@@ -1,6 +1,6 @@
 {
   "$description": "Prismata component catalogue, combined. Generated from packages/npm/tokens/catalogue/.",
-  "version": "5.13.0",
+  "version": "5.14.0",
   "surfaces": [
     {
       "id": "plastic",
@@ -8658,9 +8658,9 @@
             "desktop",
             "tv"
           ],
-          "geometry": "Wick and body share one x centre; body has no radius.",
+          "geometry": "Wick and body share one x centre; body has no radius. A rising body is an outline at the wick’s weight, inside the body’s width, and its wick stops at the body. A falling body is filled.",
           "semantics": "Each period is reachable and states all four values.",
-          "prismata": "Rise and fall colour from the status tokens, never red and green alone",
+          "prismata": "Rise and fall colour from the status tokens, never red and green alone: a rising candle is hollow and a falling one filled",
           "product": "Data and period",
           "parity": [
             "mui-x-charts:BarChart"

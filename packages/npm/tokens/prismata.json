@@ -1,5 +1,5 @@
 {
-  "version": "5.13.0",
+  "version": "5.14.0",
   "name": "Prismata",
   "basis": "Prismata Sketch baseline (R-58); Meridian Digital design system",
   "default": {
@@ -2668,6 +2668,7 @@
       "nest": 16,
       "beside": 16,
       "mark": 4,
+      "window": 16,
       "small": {
         "textEdge": 16,
         "textLine": 8,
@@ -2688,6 +2689,7 @@
       "nest": 8,
       "beside": 8,
       "mark": 2,
+      "window": 8,
       "small": {
         "textEdge": 8,
         "textLine": 4,

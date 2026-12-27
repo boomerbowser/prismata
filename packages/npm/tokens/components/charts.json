@@ -2852,12 +2852,19 @@
            "kind": "segment",
            "parts": [
             {
-             "name": "Wick",
-             "kind": "mark"
+             "name": "Upper wick",
+             "kind": "mark",
+             "drawnAs": "Wick"
             },
             {
-             "name": "Body",
-             "kind": "mark"
+             "name": "Lower wick",
+             "kind": "mark",
+             "drawnAs": "Wick"
+            },
+            {
+             "name": "Outline",
+             "kind": "mark",
+             "drawnAs": "Body"
             }
            ]
           },
@@ -2880,12 +2887,19 @@
            "kind": "segment",
            "parts": [
             {
-             "name": "Wick",
-             "kind": "mark"
+             "name": "Upper wick",
+             "kind": "mark",
+             "drawnAs": "Wick"
             },
             {
-             "name": "Body",
-             "kind": "mark"
+             "name": "Lower wick",
+             "kind": "mark",
+             "drawnAs": "Wick"
+            },
+            {
+             "name": "Outline",
+             "kind": "mark",
+             "drawnAs": "Body"
             }
            ]
           },
@@ -2908,12 +2922,19 @@
            "kind": "segment",
            "parts": [
             {
-             "name": "Wick",
-             "kind": "mark"
+             "name": "Upper wick",
+             "kind": "mark",
+             "drawnAs": "Wick"
             },
             {
-             "name": "Body",
-             "kind": "mark"
+             "name": "Lower wick",
+             "kind": "mark",
+             "drawnAs": "Wick"
+            },
+            {
+             "name": "Outline",
+             "kind": "mark",
+             "drawnAs": "Body"
             }
            ]
           },

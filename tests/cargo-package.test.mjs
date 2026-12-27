@@ -76,3 +76,21 @@ test('the crate does not come from another core package', () => {
     assert.ok(!/registry\.npmjs\.org|\.tgz/.test(read(file)), `${file} downloads a package`);
   }
 });
+
+test('the window-edge floor (S-14) is the nest floor, in the record, the token file, the theme and the crate', () => {
+  const floors = JSON.parse(fs.readFileSync(path.join(root, 'baseline/record/values.json'), 'utf8')).floors;
+  const flat = JSON.parse(fs.readFileSync(path.join(root, 'packages/npm/tokens/prismata.json'), 'utf8')).floors;
+  const rust = consts(read('prismata-core/src/generated/tokens.rs'));
+  for (const [density, want] of [['comfortable', 16], ['compact', 8]]) {
+    assert.equal(floors[density].window.value, want);
+    assert.equal(floors[density].window.value, floors[density].nest.value, 'S-14 is the same number as S-6');
+    assert.equal(flat[density].window, want);
+    assert.equal(flat[density].small.window, undefined, 'S-14 has no small value');
+    assert.equal(rust.get(`floors.${density}.window`), `Length::Px(${want}.0)`);
+  }
+  const theme = fs.readFileSync(path.join(root, 'packages/npm/assets/prismata-theme.css'), 'utf8');
+  assert.ok(theme.includes('--pr-floor-window: 16px;'));
+  assert.ok(!/--pr-floor-small-window|--pr-floor-window: undefined/.test(theme));
+  const requirements = JSON.parse(fs.readFileSync(path.join(root, 'baseline/record/seed.json'), 'utf8')).spacingProposal.requirements;
+  assert.ok(requirements.some((r) => r.id === 'S-14' && /16pt from the window/.test(r.rule)), 'the Spacing Guide states S-14');
+});

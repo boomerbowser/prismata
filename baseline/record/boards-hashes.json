@@ -2,13 +2,13 @@
  "about": "Every board of the ten committed documents at 0.5x (Meridian, 21 December 2026), exported by baseline/tools/export-boards.mjs and checked by baseline/tools/verify-hashes.mjs. Prismata 3 pictures are never a reference.",
  "documents": {
   "01 Foundations": "977d33af35952ce6d1a6c2ee438f2eec04904e76b5f8e866169089aa1afec4a3",
-  "02 Guides": "60b0d35a6ba72a9c0c449729526cd5663e22bd3959122d09661640d041115bdd",
+  "02 Guides": "11ed390838e7fe16ac920e5fb52f6ef57ba081cc6f55e064b033eee10efc7d26",
   "03 Motion": "5bc27cb19ecf0439c8df511e41b6467e490e9508139a8ea0dff15e39670069c9",
   "04 Actions and inputs": "78e143fa6a4ae74e0a3f769bbf2629b4f845b307d3dd8b7a18a0ee1259632d73",
   "05 Navigation, overlays and feedback": "ff7d1eb7509e02d761ce0b4eee322b10f56e05dc29b828336831ed5a7e991378",
   "06 Data display and typography": "f59aa988e1de155a69d7746c2c9ac72cb83406bad75ddb2ca624b271cb553e35",
   "07 Layout and utility": "6f687b6019bf3c4ab220bca171ab17c488aebe90f7bcb836f245d943d2e1d043",
-  "08 Charts": "28803ab5e07132fdc5cf63a440db5cb0057f32ffd6d390a8172f6d17b320b7c4",
+  "08 Charts": "76db86e63078624821872795e0aa90bac1d8d2597ba811d792253183f7e6afef",
   "09 Media and commerce": "2ca997fd5e97e8e89910f4a93ada9f2be2929f779089ad8d6d3eb7aaabf2042d",
   "10 Blocks and screens": "4b76720406439709d4568388ddc0a10573b68532f1230106b5f32965e8e68ff3"
  },
@@ -1151,15 +1151,15 @@
    "page": "Spacing Guide",
    "board": "Spacing guide / Floors / Dark",
    "scale": 0.5,
-   "bytes": 333101,
-   "sha256": "23479b278ee01d7bb6752f854c889662f9664ea3da2a303e712e4469a4212dbe"
+   "bytes": 347950,
+   "sha256": "fb6ec525e9d9e5e77ee8f944cb9bb2dd0d0ef04266482e1ea4867624cf7b3679"
   },
   "02 Guides/spacing-guide-spacing-guide-floors-light.png": {
    "page": "Spacing Guide",
    "board": "Spacing guide / Floors / Light",
    "scale": 0.5,
-   "bytes": 315469,
-   "sha256": "6f201d2c5a24f27e65dafe46c4eb6babac1a12639f4e6b97f010f25e9aa43f0a"
+   "bytes": 330953,
+   "sha256": "3af3150bad9fd5ed29752b5b3ea5c2da01e3425c05a5920ac5a68feca7210165"
   },
   "02 Guides/states-states-sheet-prism-dark.png": {
    "page": "States",
@@ -1711,29 +1711,29 @@
    "page": "All palettes / Charts",
    "board": "All palettes / Charts / Dark",
    "scale": 0.5,
-   "bytes": 18226186,
-   "sha256": "d767668ab2a11b8bfc617a5e7d812a8f360dada0a12a4322dfce7125816f87e2"
+   "bytes": 18226846,
+   "sha256": "403ef8b16d944d6c615a68fd1fd881b6208e1ed031a3f8f696a4822eddec0590"
   },
   "08 Charts/all-palettes-charts-all-palettes-charts-light.png": {
    "page": "All palettes / Charts",
    "board": "All palettes / Charts / Light",
    "scale": 0.5,
-   "bytes": 17290394,
-   "sha256": "af7ddb1398f31a4245bae2109ada92a0d55827f4e81acdc7cab561415a774499"
+   "bytes": 17291899,
+   "sha256": "2a7e59eaf18c6340fcdf176645859a22faeda47a58a3bfa95769ad4f2354800b"
   },
   "08 Charts/charts-charts-prism-dark.png": {
    "page": "Charts",
    "board": "Charts / Prism / Dark",
    "scale": 0.5,
-   "bytes": 2874169,
-   "sha256": "96a8c32e0cb88a07b81ac28e07d711eb0974faa394dee285c816d8168c68ba0b"
+   "bytes": 2874452,
+   "sha256": "a9f83dced103f23e1733daedcafe4fca1ef14d13f9d908bed7b48bae2d60567d"
   },
   "08 Charts/charts-charts-prism-light.png": {
    "page": "Charts",
    "board": "Charts / Prism / Light",
    "scale": 0.5,
-   "bytes": 2517524,
-   "sha256": "dfdf8cdcdb1b93b892e4581d6613a6cd51e7c34e1550f396e7c9a996947ee794"
+   "bytes": 2517533,
+   "sha256": "b22e1a0b19479f07fda1423da0796b0350bd942be19cd16d7c789d6b186f2e13"
   },
   "09 Media and commerce/all-palettes-media-commerce-all-palettes-commerce-dark.png": {
    "page": "All palettes / Media, Commerce",

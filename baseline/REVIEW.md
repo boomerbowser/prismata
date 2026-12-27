@@ -3436,3 +3436,21 @@ source. Asked by question card:
   Rust switches and drops its npm download): "Go ahead (Recommended)".
 - **The crate's licence.** Asked which licence `prismata-core` carries on crates.io, Prismata Rust having
   declared MIT OR Apache-2.0 and the npm package naming no open licence: "MIT OR Apache-2.0 (Recommended)".
+
+## 2026-12-27 — The three answers, drawn
+
+The copy error's time, the hollow rising candle and the window-edge floor were built into the baseline and
+shown to Meridian as pictures (the candlestick row in light and dark, and the Spacing Guide's floors board).
+Asked by question card:
+
+- **The candlestick as redrawn** (rising candles as green outlines, falling ones filled red, the wick
+  stopping at the body): "Approve as drawn (Recommended)".
+- **Sheets and S-14.** A sheet is attached to an edge and cannot keep 16pt from it; S-14 says a sheet keeps
+  the distance from the edges it is not attached to: "Yes, sheets keep the other edges (Recommended)".
+
+What was built. Refinement RS-2 adds S-14 to the Spacing Guide: "A part that floats over the page (a menu,
+a popover, a tooltip, a dialog) keeps 16pt from the window’s edge, compact 8, as S-6. A sheet keeps it from
+the edges it is not attached to." The floors board grew by 36pt for the line. The builder draws a rising
+candle as an outline of 1.5pt inside its 16pt body, with its wick in two pieces. The copy button's error
+holds for 2000 in the component model; no board draws a time. `02 Guides` differs in 238 values and
+`08 Charts` in 27208; the other eight documents are the same and keep their committed builds.

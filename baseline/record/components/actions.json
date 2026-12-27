@@ -160,7 +160,8 @@
      "axis": "width",
      "side": "replaces",
      "enter": "mark-in",
-     "exit": "loading-out"
+     "exit": "loading-out",
+     "hold": 2000
     }
    ],
    "parts": [

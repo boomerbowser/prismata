@@ -3,7 +3,7 @@
   "$description": "Prismata design tokens, W3C DTCG format. Three tiers: primitive holds raw values, semantic names roles and aliases primitives, component binds semantics to control surfaces. Derived values (elevation-scaled shadows, rgba composites, scaled motion) are computed by the resolver, not stored here.",
   "$meta": {
     "system": "Prismata",
-    "version": "5.13.0",
+    "version": "5.14.0",
     "basis": "Prismata Sketch baseline (R-58); Meridian Digital design system",
     "generatedFrom": "tokens/prismata.json"
   },
@@ -5612,7 +5612,7 @@
     }
   },
   "floors": {
-    "$description": "The spacing floors (R-41, R-46): minimums a component may exceed and never go under, per density; small controls (under smallUnder) take the small values. fieldRim (R-50): the rim around a text field or select well, the nest floor less 4.",
+    "$description": "The spacing floors (R-41, R-46): minimums a component may exceed and never go under, per density; small controls (under smallUnder) take the small values. window (S-14, 27 December 2026): the floor between a floating part and the window’s edge; it has no small value. fieldRim (R-50): the rim around a text field or select well, the nest floor less 4.",
     "comfortable": {
       "textEdge": {
         "$type": "dimension",
@@ -5645,6 +5645,11 @@
       "mark": {
         "$type": "dimension",
         "$value": "4px"
+      },
+      "window": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$description": "S-14: how far a part that floats over the page (a menu, a popover, a tooltip, a dialog) keeps from the window’s edge. A sheet keeps it from the edges it is not attached to. The same number as nest."
       },
       "small": {
         "textEdge": {
@@ -5713,6 +5718,11 @@
       "mark": {
         "$type": "dimension",
         "$value": "2px"
+      },
+      "window": {
+        "$type": "dimension",
+        "$value": "8px",
+        "$description": "S-14: how far a part that floats over the page (a menu, a popover, a tooltip, a dialog) keeps from the window’s edge. A sheet keeps it from the edges it is not attached to. The same number as nest."
       },
       "small": {
         "textEdge": {

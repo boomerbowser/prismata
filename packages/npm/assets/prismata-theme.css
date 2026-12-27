@@ -1,4 +1,4 @@
-/* Prismata 5.13.0 · Prism
+/* Prismata 5.14.0 · Prism
    Generated from explicit semantic tokens. Pair with assets/prismata.css.
    Set data-prismata-mode="light" or "dark" on <html> to override.
    This token export is not an accessibility certification. */
@@ -57,6 +57,7 @@
   --pr-floor-nest: 16px;
   --pr-floor-beside: 16px;
   --pr-floor-mark: 4px;
+  --pr-floor-window: 16px;
   --pr-floor-small-text-edge: 16px;
   --pr-floor-small-text-line: 8px;
   --pr-floor-small-edge: 8px;
@@ -374,6 +375,7 @@
   --pr-floor-nest: 16px;
   --pr-floor-beside: 16px;
   --pr-floor-mark: 4px;
+  --pr-floor-window: 16px;
   --pr-floor-small-text-edge: 16px;
   --pr-floor-small-text-line: 8px;
   --pr-floor-small-edge: 8px;
@@ -683,6 +685,7 @@
   --pr-floor-nest: 16px;
   --pr-floor-beside: 16px;
   --pr-floor-mark: 4px;
+  --pr-floor-window: 16px;
   --pr-floor-small-text-edge: 16px;
   --pr-floor-small-text-line: 8px;
   --pr-floor-small-edge: 8px;
