@@ -247,6 +247,32 @@ jobs:
           export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/prismata-swift -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
           tools/publish-swift.sh "${GITHUB_REF_NAME#v}"
 
+      # Core's package for Rust, the crate prismata-core (Meridian, 27 December 2026: "crates.io
+      # through CI"). crates.io Trusted Publishing exchanges this run's OIDC identity for a
+      # short-lived token, so no crates.io token is stored here. It is set up once, by an owner
+      # of the crate on crates.io: Settings -> Trusted Publishing -> repository
+      # boomerbowser/prismata, workflow publish.yml. Until then the repository variable
+      # CRATES_IO_TRUSTED is unset, this is skipped, and a Rust library takes the crate from
+      # this repository at the release's tag. A version already on crates.io is not sent again.
+      - name: A crates.io token through OIDC
+        if: vars.CRATES_IO_TRUSTED == 'true'
+        id: crates
+        uses: rust-lang/crates-io-auth-action@v1
+      - name: Publish prismata-core to crates.io
+        if: vars.CRATES_IO_TRUSTED == 'true'
+        working-directory: packages/cargo
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.crates.outputs.token }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          grep -q "^version = \"$version\"$" Cargo.toml || { echo "::error::packages/cargo is not at $version"; exit 1; }
+          if curl -fsS -A "prismata-publish" "https://crates.io/api/v1/crates/prismata-core/$version" >/dev/null 2>&1; then
+            echo "prismata-core $version is already on crates.io"
+          else
+            cargo publish --locked --package prismata-core
+          fi
+
       # Tell the sites that follow Prismata (prismata-preview and Prismata React's
       # documentation) that a version is on the registry, so each adopts it in
       # minutes rather than at its next hourly check. GITHUB_TOKEN cannot start a

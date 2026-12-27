@@ -6,6 +6,37 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.13.0] - 2026-12-27
+
+Prismata 5.13 gives Rust a core package of its own. Until now a Rust library had to download the npm
+package and generate its values from that (Meridian, 27 December 2026).
+
+### Added
+
+- **`prismata-core`, core's crate for Rust**, in `packages/cargo/`. It carries every token, state,
+  surface recipe, motion recipe, haptic pattern and component model entry, typed, with the resolver and
+  its arithmetic. It is `no_std` with `alloc` and has no renderer. The crate was written in Prismata
+  Rust and moves here unchanged in what it offers, except that `generated::CORE_INTEGRITY` (an npm
+  hash) is now `generated::CORE_RECORD`, the SHA-256 of `baseline/record/values.json`.
+- **`tools/build-cargo.mjs`** writes the crate's version, its generated files and its conformance
+  vectors in core's build. Nothing is downloaded. `--check` is in `npm test`.
+- **`tests/cargo-package.test.mjs`** compares every literal colour and length of the baseline record
+  with the crate, without the token files between them.
+- **Publishing to crates.io** from the release workflow, through crates.io Trusted Publishing. It is
+  skipped until that is set up; a Rust library can take the crate from this repository at a release's
+  tag meanwhile.
+
+### Changed
+
+- **The library contract, §1.** The source is the baseline's record, and a library takes core from the
+  package for its own platform and from no other. It used to name the npm token file as the source and
+  put Rust's module inside the npm package.
+
+### Deprecated
+
+- `exports/prismata-tokens.rs` and `exports/prismata-icons.rs` in the npm package. They stay until the
+  next major version. The icons have no place in the crate yet (D-52).
+
 ## [5.12.0] - 2026-12-26
 
 Prismata 5.12 says how far apart things sit and how much room a container has, where 5.11 and earlier said

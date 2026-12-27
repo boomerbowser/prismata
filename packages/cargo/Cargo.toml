@@ -1,0 +1,42 @@
+# Prismata's core for Rust. `prismata-core` is the crate a Rust library or
+# application depends on; `codegen` writes its `src/generated/` from the
+# repository's token data, which `tools/` builds from `baseline/record/`.
+# Run `node tools/build-cargo.mjs` from the repository root, never cargo alone.
+[workspace]
+resolver = "3"
+members = ["prismata-core", "codegen"]
+
+[workspace.package]
+version = "5.13.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/boomerbowser/prismata"
+authors = ["Meridian Digital"]
+
+[workspace.dependencies]
+serde_json = { version = "1.0.154", features = ["float_roundtrip", "preserve_order"] }
+heck = "0.5.0"
+libm = "0.2.16"
+regex-automata = { version = "0.4.19", default-features = false, features = ["alloc", "syntax", "meta", "nfa-pikevm", "unicode-case", "unicode-perl"] }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_docs = "deny"
+unreachable_pub = "deny"
+
+[workspace.lints.clippy]
+pedantic = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+unreachable = "deny"
+todo = "deny"
+unimplemented = "deny"
+indexing_slicing = "deny"
+arithmetic_side_effects = "deny"
+# Every allowance states why (design 09 §2: "counted and reviewed").
+allow_attributes_without_reason = "deny"
+
+[profile.release]
+lto = "thin"

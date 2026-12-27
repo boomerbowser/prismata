@@ -30,3 +30,6 @@ CODEX.md
 # The board pictures: in GitHub releases, not in git (node baseline/tools/boards-archive.mjs fetch)
 baseline/record/boards/
 baseline/record/native-boards/
+
+# Cargo's build output for packages/cargo
+packages/cargo/target/

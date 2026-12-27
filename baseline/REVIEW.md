@@ -3415,3 +3415,22 @@ Asked by question card once 5.12.0 was released. Each is Meridian's choice, word
   dialog or sheet may come: "16pt, compact 8 (Recommended)". The same number as S-6.
 
 None of the three is built yet. Each goes into the baseline first, then core.
+
+## 2026-12-27 — Rust takes core from cargo
+
+Prismata Rust reported values missing from the npm token files. Meridian, the same day:
+
+> "Rust should not be consuming tokens from npm's core package, it should be consuming tokens from cargo's core package (the core values drawn for Rust, from the baseline)."
+
+Core published no cargo package. Prismata Rust downloaded `@prismata/core` from npm at a pinned version and
+generated its `prismata-core` crate from that, and core's own contract (§1) named the npm token file as the
+source. Asked by question card:
+
+- **Which crate is cargo's core package.** "Move prismata-core into core (Recommended)": the crate moves to
+  `packages/cargo/`, with the resolver and arithmetic, and Prismata Rust depends on it.
+- **How it reaches a Rust library.** "crates.io through CI (Recommended)". Meridian sets up crates.io
+  Trusted Publishing once; until then the crate is taken from this repository at a release's tag.
+- **Kotlin.** Asked whether core gets a Kotlin package of its own too, so that only web libraries read npm:
+  "Yes, after cargo (Recommended)".
+- **The plan** (build from the record, a gate against the record, the contract rewritten, release, then
+  Rust switches and drops its npm download): "Go ahead (Recommended)".

@@ -1,0 +1,24 @@
+[package]
+name = "prismata-core"
+description = "Prismata's core for Rust: every token, state, recipe and component model entry of the design system, typed, with the resolver and its arithmetic. No renderer."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+readme = "README.md"
+keywords = ["prismata", "design-system", "ui", "tokens"]
+categories = ["gui", "no-std"]
+# The tests read 5 MB of conformance vectors; both stay in the repository.
+exclude = ["tests", "vectors"]
+
+[dependencies]
+libm.workspace = true
+regex-automata.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

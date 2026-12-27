@@ -116,6 +116,33 @@ Core follows the board in each; none needs a ruling.
   raised buttons, and `.pr-dock` strips the coat from buttons inside it. The board keeps the coupon well
   dipped while a code is sent and once it is accepted, and core lays a read-only well flat.
 
+- **Type scale** (Prismata Rust, X-20). The record has no `label` type step and no weight per step, and
+  the builder draws label at 16 with leading 1.3. A core package cannot carry what the record lacks.
+- **Navigation item** (Prismata React). `.pr-nav-item` has no pressed state in `prismata.css`.
+
+### D-52. What core's packages for native platforms still lack (27 December 2026)
+
+Meridian ruled on 27 December that a library takes core from the package for its own platform. 5.13.0 moves
+the crate `prismata-core` into `packages/cargo/`. These are left:
+
+- **The token data sits under `packages/npm/tokens/`.** `tools/build-cargo.mjs` and the Swift build read
+  the record's values from there, inside this repository. Nothing is downloaded, and a test compares the
+  crate with `baseline/record/values.json` directly, but a neutral folder for the built data would say
+  what it is.
+- **Icons for Rust.** The 1,065 icons are `exports/prismata-icons.rs` in the npm package. They need a place
+  in cargo: a feature of `prismata-core` or a crate of their own.
+- **Manrope and the native tolerances.** Prismata Rust reads the font files and
+  `docs/conformance/native-tolerances.json` from the npm package. Both need a cargo home.
+- **The registers.** `platforms/*.json` are not in the crate. Prismata Rust's ruled registers go there with
+  them (d145ez, d146z3, d147ou).
+- **Values only in core's JavaScript.** `prismata-core/src/ported.rs` types in values that exist only in
+  `packages/npm/assets/` (the crate's export need X-2). Each belongs in the record.
+- **A Kotlin package.** Meridian: "Yes, after cargo". Compose reads `exports/prismata-tokens.kt` in the npm
+  package until then.
+- **crates.io Trusted Publishing.** Meridian sets it up for `prismata-core`, repository
+  `boomerbowser/prismata`, workflow `publish.yml`, then sets the repository variable `CRATES_IO_TRUSTED` to
+  `true`. The publish step is skipped until then.
+
 ### D-51. Questions for Meridian the libraries raised (26 December 2026)
 
 The baseline is silent or contested on each, so none is built until Meridian answers.
