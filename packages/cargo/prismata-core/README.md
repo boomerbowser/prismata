@@ -17,6 +17,10 @@ every other core package (`@prismata/core` on npm, `PrismataCore` for Swift).
 A Rust library or application depends on this crate and on no other core
 package.
 
+**Its Rust API is not stable yet.** The values follow core's version, so a value changes only when
+core says so. The shape of the Rust code (module paths, type names, function signatures) may still
+change in a minor version until Prismata Rust reaches 1.0.
+
 It lives in `packages/cargo/` of
 [boomerbowser/prismata](https://github.com/boomerbowser/prismata) and is
 generated there by `node tools/build-cargo.mjs`. It was first written in

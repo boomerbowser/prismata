@@ -14,6 +14,7 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 
 const root = path.resolve(import.meta.dirname, '..');
 const cargoDir = path.join(root, 'packages/cargo');
@@ -72,7 +73,8 @@ function run() {
     console.log('build-cargo: no cargo on this machine, so the generated Rust is not checked here');
     return;
   }
-  const generated = spawnSync(cargo, [...codegen, '--check'], { cwd: cargoDir, env, stdio: 'inherit' });
+  // --locked: a lockfile that is not at this version fails here, not later at `cargo publish --locked`.
+  const generated = spawnSync(cargo, [codegen[0], '--locked', ...codegen.slice(1), '--check'], { cwd: cargoDir, env, stdio: 'inherit' });
   if (generated.status !== 0) fail('src/generated/ is not what a fresh build writes; run node tools/build-cargo.mjs');
 
   // V8's transcendental results depend on the platform, so the vectors are compared only under the
@@ -89,9 +91,9 @@ function run() {
   } else {
     console.log(`build-cargo: the vectors were written by ${recorded}; this is ${local}, so their freshness is not checked here`);
   }
-  const tests = spawnSync(cargo, ['test', '--quiet', '--package', 'prismata-core'], { cwd: cargoDir, env, stdio: 'inherit' });
+  const tests = spawnSync(cargo, ['test', '--locked', '--quiet', '--package', 'prismata-core'], { cwd: cargoDir, env, stdio: 'inherit' });
   if (tests.status !== 0) fail('prismata-core\'s tests fail');
   console.log(`build-cargo: prismata-core ${version} is current with ${record}`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) run();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) run();
