@@ -132,8 +132,16 @@ the crate `prismata-core` into `packages/cargo/`. These are left:
   what it is.
 - **Icons for Rust.** The 1,065 icons are `exports/prismata-icons.rs` in the npm package. They need a place
   in cargo: a feature of `prismata-core` or a crate of their own.
-- **Manrope and the native tolerances.** Prismata Rust reads the font files and
-  `docs/conformance/native-tolerances.json` from the npm package. Both need a cargo home.
+- **Manrope.** Prismata Rust reads `assets/fonts/manrope.woff2` and its licence from the npm package. They
+  need a cargo home.
+- **The catalogue, the sounds and the icon geometry.** Prismata Rust's disposition tool reads
+  `tokens/catalogue/*.json`, and its later entries need `sounds.json`, the sound files and
+  `icon-geometry.json`. None is in the crate.
+- **The generator's mutation checks.** Prismata Rust's `verify-generated` changed one colour and one model
+  entry and checked that only their own generated lines changed. `tools/build-cargo.mjs --check` does not
+  do that yet.
+- **Rust 1.98.** The crate declares 1.98 as its oldest compiler and core's gate builds it only on the pinned
+  1.100.1. Prismata Rust still checks 1.98 on its side.
 - **The registers.** `platforms/*.json` are not in the crate. Prismata Rust's ruled registers go there with
   them (d145ez, d146z3, d147ou).
 - **Values only in core's JavaScript.** `prismata-core/src/ported.rs` types in values that exist only in
