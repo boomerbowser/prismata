@@ -341,7 +341,19 @@
       "select",
       "simplify",
       "truncate",
-      "grow"
+      "grow",
+      "shrink"
+     ]
+    },
+    "between": {
+     "description": "The spacing step between the component's parts once its rule has rearranged them; \"relationship\" is a stacking component whose step is that of the parts that stack: group for actions under text, item for things of a kind, bound for a line under what it belongs to (record/sizing.json between; record/spacing.json; RS-1, 26 December 2026).",
+     "enum": [
+      "bound",
+      "item",
+      "group",
+      "section",
+      "region",
+      "relationship"
      ]
     },
     "min": {

@@ -10,7 +10,8 @@
    },
    "sizing": {
     "kind": "hug",
-    "below": "wrap"
+    "below": "wrap",
+    "between": "item"
    },
    "parts": [
     {
@@ -43,7 +44,8 @@
    },
    "sizing": {
     "kind": "hug",
-    "below": "wrap"
+    "below": "wrap",
+    "between": "item"
    },
    "parts": [
     {
@@ -61,7 +63,8 @@
    },
    "sizing": {
     "kind": "hug",
-    "below": "wrap"
+    "below": "wrap",
+    "between": "item"
    },
    "parts": [
     {
@@ -185,7 +188,8 @@
    },
    "sizing": {
     "kind": "fill",
-    "below": "wrap"
+    "below": "wrap",
+    "between": "item"
    },
    "parts": [
     {
@@ -429,7 +433,8 @@
    },
    "sizing": {
     "kind": "hug",
-    "below": "wrap"
+    "below": "wrap",
+    "between": "item"
    },
    "parts": [
     {
@@ -520,6 +525,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "card"
    },
    "parts": [
@@ -792,6 +798,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "bound",
     "min": "column"
    },
    "grows": [
@@ -887,6 +894,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "card"
    },
    "parts": [
@@ -1005,6 +1013,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "field"
    },
    "parts": [
@@ -1325,6 +1334,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "card"
    },
    "parts": [
@@ -1525,6 +1535,7 @@
    "sizing": {
     "kind": "fill",
     "below": "reflow",
+    "between": "item",
     "min": "field"
    },
    "grows": [
@@ -1695,6 +1706,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "card"
    },
    "grows": [
@@ -1822,6 +1834,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "card"
    },
    "parts": [
@@ -2006,7 +2019,8 @@
    },
    "sizing": {
     "kind": "hug",
-    "below": "wrap"
+    "below": "wrap",
+    "between": "item"
    },
    "grows": [
     {
@@ -2111,6 +2125,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "card"
    },
    "parts": [
@@ -2176,6 +2191,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "card"
    },
    "parts": [
@@ -2393,6 +2409,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "card"
    },
    "grows": [

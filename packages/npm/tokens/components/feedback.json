@@ -13,6 +13,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "column"
    },
    "grows": [
@@ -182,6 +183,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "column",
     "max": "toast"
    },
@@ -307,6 +309,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "column"
    },
    "grows": [],
@@ -916,6 +919,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "column"
    },
    "grows": [
@@ -1056,6 +1060,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "column"
    },
    "grows": [
@@ -1691,6 +1696,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "column"
    },
    "grows": [],

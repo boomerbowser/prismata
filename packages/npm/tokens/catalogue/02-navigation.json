@@ -116,7 +116,8 @@
       "summary": "A vertical Frost panel of nav links, collapsible to icons.",
       "sizing": {
         "kind": "fixed",
-        "below": "reflow"
+        "below": "reflow",
+        "between": "item"
       }
     },
     {
@@ -448,6 +449,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "column"
       }
     },
@@ -600,6 +602,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "column"
       }
     },

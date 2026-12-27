@@ -143,7 +143,8 @@
    },
    "sizing": {
     "kind": "fixed",
-    "below": "reflow"
+    "below": "reflow",
+    "between": "item"
    },
    "grows": [],
    "parts": [
@@ -1305,6 +1306,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "column"
    },
    "grows": [
@@ -1946,6 +1948,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "column"
    },
    "grows": [],

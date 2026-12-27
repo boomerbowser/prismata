@@ -1105,7 +1105,7 @@ A row of single-character Resin wells that advance automatically. A label and fo
 <tr><th scope="row">Surface</th><td><a href="#surface-field">Field shell</a> → <a href="#surface-haze">Haze reading surface</a> → <a href="#surface-control">Resin control</a></td></tr>
 <tr><th scope="row">Geometry</th><td>Square-ish wells at the field radius; 44px minimum</td></tr>
 <tr><th scope="row">Device classes</th><td>phone, tablet, desktop, tv</td></tr>
-<tr><th scope="row">Sizing</th><td>fixed · min.pin</td></tr>
+<tr><th scope="row">Sizing</th><td>fixed · below its minimum: shrink · min.pin</td></tr>
 <tr><th scope="row">Semantics</th><td>One labelled group; paste must fill the whole value; backspace must move back</td></tr>
 <tr><th scope="row">Prismata supplies</th><td>Well geometry, advance and focus treatment</td></tr>
 <tr><th scope="row">Product owns</th><td>Length, masking and verification</td></tr>

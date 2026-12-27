@@ -136,7 +136,8 @@
       "summary": "Adjacent actions sharing one Resin plane with internal hairlines.",
       "sizing": {
         "kind": "hug",
-        "below": "stack"
+        "below": "stack",
+        "between": "item"
       }
     },
     {

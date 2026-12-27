@@ -1,6 +1,6 @@
 {
   "$description": "Prismata component catalogue, combined. Generated from packages/npm/tokens/catalogue/.",
-  "version": "5.11.0",
+  "version": "5.12.0",
   "surfaces": [
     {
       "id": "plastic",
@@ -387,7 +387,8 @@
           "summary": "Plastic foundation, optional Frost sidebar and header, a content region, and a floating Resin destination group.",
           "sizing": {
             "kind": "container",
-            "below": "reflow"
+            "below": "reflow",
+            "between": "item"
           }
         },
         {
@@ -450,7 +451,8 @@
           "summary": "Column grid with a consistent gutter and responsive column counts.",
           "sizing": {
             "kind": "container",
-            "below": "reflow"
+            "below": "reflow",
+            "between": "item"
           }
         },
         {
@@ -482,7 +484,8 @@
           "summary": "Equal-width auto-flowing cells.",
           "sizing": {
             "kind": "container",
-            "below": "reflow"
+            "below": "reflow",
+            "between": "item"
           }
         },
         {
@@ -546,7 +549,8 @@
           "summary": "Horizontal arrangement with wrapping and alignment control.",
           "sizing": {
             "kind": "container",
-            "below": "wrap"
+            "below": "wrap",
+            "between": "item"
           }
         },
         {
@@ -781,7 +785,8 @@
           "summary": "A column layout that packs items of unequal height without stretching them.",
           "sizing": {
             "kind": "container",
-            "below": "reflow"
+            "below": "reflow",
+            "between": "item"
           }
         },
         {
@@ -937,7 +942,8 @@
           "summary": "A vertical Frost panel of nav links, collapsible to icons.",
           "sizing": {
             "kind": "fixed",
-            "below": "reflow"
+            "below": "reflow",
+            "between": "item"
           }
         },
         {
@@ -1269,6 +1275,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "column"
           }
         },
@@ -1421,6 +1428,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "column"
           }
         },
@@ -1642,7 +1650,8 @@
           "summary": "Adjacent actions sharing one Resin plane with internal hairlines.",
           "sizing": {
             "kind": "hug",
-            "below": "stack"
+            "below": "stack",
+            "between": "item"
           }
         },
         {
@@ -2342,6 +2351,7 @@
           "sizing": {
             "kind": "fill",
             "below": "wrap",
+            "between": "item",
             "min": "field"
           }
         },
@@ -2424,6 +2434,7 @@
           "sizing": {
             "kind": "fill",
             "below": "wrap",
+            "between": "item",
             "min": "field"
           }
         },
@@ -2511,6 +2522,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "slider"
           }
         },
@@ -2551,6 +2563,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "rangeSlider"
           }
         },
@@ -2681,7 +2694,9 @@
           "summary": "A row of single-character Resin wells that advance automatically.",
           "sizing": {
             "kind": "fixed",
-            "min": "pin"
+            "below": "shrink",
+            "min": "pin",
+            "exception": "pin-box"
           }
         },
         {
@@ -2728,6 +2743,7 @@
           "sizing": {
             "kind": "fill",
             "below": "wrap",
+            "between": "item",
             "min": "field"
           }
         },
@@ -2963,6 +2979,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "calendar",
             "exception": "calendar-day"
           }
@@ -3133,6 +3150,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "field"
           }
         },
@@ -3171,6 +3189,7 @@
           "sizing": {
             "kind": "fill",
             "below": "wrap",
+            "between": "item",
             "min": "field"
           }
         },
@@ -3213,6 +3232,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "column"
           }
         },
@@ -3389,7 +3409,8 @@
           "summary": "Guidance beneath a field, replaced by an error message when the field is invalid.",
           "sizing": {
             "kind": "fill",
-            "below": "wrap"
+            "below": "wrap",
+            "between": "item"
           }
         },
         {
@@ -3859,6 +3880,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "slider"
           }
         },
@@ -3961,7 +3983,8 @@
           "summary": "A set of swatches, one selectable.",
           "sizing": {
             "kind": "fill",
-            "below": "wrap"
+            "below": "wrap",
+            "between": "item"
           }
         },
         {
@@ -4007,6 +4030,7 @@
           "sizing": {
             "kind": "fill",
             "below": "wrap",
+            "between": "item",
             "min": "field"
           }
         },
@@ -4146,6 +4170,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "card"
           }
         },
@@ -4286,6 +4311,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "column"
           }
         },
@@ -4320,6 +4346,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "column"
           }
         },
@@ -4435,7 +4462,8 @@
           "summary": "A small count or label attached to a host element.",
           "sizing": {
             "kind": "hug",
-            "below": "wrap"
+            "below": "wrap",
+            "between": "item"
           }
         },
         {
@@ -4477,7 +4505,8 @@
           "summary": "A semantic symbol in a circular well, followed by a visible word.",
           "sizing": {
             "kind": "hug",
-            "below": "wrap"
+            "below": "wrap",
+            "between": "item"
           }
         },
         {
@@ -4601,6 +4630,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "column"
           }
         },
@@ -4646,6 +4676,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "column"
           }
         },
@@ -4687,6 +4718,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "column"
           }
         },
@@ -4724,6 +4756,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "column"
           }
         },
@@ -4810,6 +4843,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "card"
           }
         },
@@ -4878,7 +4912,8 @@
           "summary": "A small raised key cap representing a physical key.",
           "sizing": {
             "kind": "hug",
-            "below": "wrap"
+            "below": "wrap",
+            "between": "item"
           }
         },
         {
@@ -4990,7 +5025,8 @@
           "summary": "Descriptive text accompanying media, placed below or over the media surface.",
           "sizing": {
             "kind": "fill",
-            "below": "wrap"
+            "below": "wrap",
+            "between": "item"
           }
         },
         {
@@ -5073,6 +5109,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "column"
           }
         },
@@ -5181,7 +5218,8 @@
           "summary": "A number that animates digit by digit when it changes.",
           "sizing": {
             "kind": "hug",
-            "below": "wrap"
+            "below": "wrap",
+            "between": "item"
           }
         },
         {
@@ -5249,7 +5287,8 @@
           "summary": "Content that scrolls continuously along one axis.",
           "sizing": {
             "kind": "fill",
-            "below": "wrap"
+            "below": "wrap",
+            "between": "item"
           }
         },
         {
@@ -5284,7 +5323,8 @@
           "summary": "A badge positioned over the corner of another element.",
           "sizing": {
             "kind": "hug",
-            "below": "wrap"
+            "below": "wrap",
+            "between": "item"
           }
         },
         {
@@ -5323,6 +5363,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "column"
           }
         },
@@ -5400,6 +5441,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "card"
           }
         },
@@ -5440,6 +5482,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "card"
           }
         },
@@ -5476,7 +5519,8 @@
           "summary": "Direction and magnitude of a change.",
           "sizing": {
             "kind": "hug",
-            "below": "wrap"
+            "below": "wrap",
+            "between": "item"
           }
         },
         {
@@ -5514,7 +5558,8 @@
           "summary": "A compact signed change.",
           "sizing": {
             "kind": "hug",
-            "below": "wrap"
+            "below": "wrap",
+            "between": "item"
           }
         }
       ]
@@ -5563,6 +5608,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "column"
           }
         },
@@ -5607,6 +5653,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "column",
             "max": "toast"
           }
@@ -5648,6 +5695,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "column"
           }
         },
@@ -5876,6 +5924,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "column"
           }
         },
@@ -5917,6 +5966,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "column"
           }
         },
@@ -6106,6 +6156,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "column"
           }
         }
@@ -6596,6 +6647,7 @@
           "sizing": {
             "kind": "fill",
             "below": "wrap",
+            "between": "item",
             "max": "reading"
           }
         },
@@ -6634,6 +6686,7 @@
           "sizing": {
             "kind": "fill",
             "below": "wrap",
+            "between": "item",
             "max": "reading"
           }
         },
@@ -6668,6 +6721,7 @@
           "sizing": {
             "kind": "fill",
             "below": "wrap",
+            "between": "item",
             "max": "reading"
           }
         },
@@ -6704,6 +6758,7 @@
           "sizing": {
             "kind": "fill",
             "below": "wrap",
+            "between": "item",
             "max": "reading"
           }
         },
@@ -6737,6 +6792,7 @@
           "sizing": {
             "kind": "fill",
             "below": "wrap",
+            "between": "item",
             "max": "reading"
           }
         },
@@ -6773,6 +6829,7 @@
           "sizing": {
             "kind": "fill",
             "below": "wrap",
+            "between": "item",
             "max": "reading"
           }
         },
@@ -6804,6 +6861,7 @@
           "sizing": {
             "kind": "fill",
             "below": "wrap",
+            "between": "item",
             "max": "reading"
           }
         },
@@ -6836,6 +6894,7 @@
           "sizing": {
             "kind": "fill",
             "below": "wrap",
+            "between": "item",
             "max": "reading"
           }
         },
@@ -6868,6 +6927,7 @@
           "sizing": {
             "kind": "fill",
             "below": "wrap",
+            "between": "item",
             "max": "reading"
           }
         },
@@ -6899,6 +6959,7 @@
           "sizing": {
             "kind": "fill",
             "below": "wrap",
+            "between": "item",
             "max": "reading"
           }
         },
@@ -6933,6 +6994,7 @@
           "sizing": {
             "kind": "fill",
             "below": "wrap",
+            "between": "item",
             "max": "reading"
           }
         },
@@ -7032,6 +7094,7 @@
           "sizing": {
             "kind": "fill",
             "below": "wrap",
+            "between": "item",
             "max": "reading"
           }
         },
@@ -7063,6 +7126,7 @@
           "sizing": {
             "kind": "fill",
             "below": "wrap",
+            "between": "item",
             "max": "reading"
           }
         },
@@ -7094,6 +7158,7 @@
           "sizing": {
             "kind": "fill",
             "below": "wrap",
+            "between": "item",
             "max": "reading"
           }
         },
@@ -7125,6 +7190,7 @@
           "sizing": {
             "kind": "fill",
             "below": "wrap",
+            "between": "item",
             "max": "reading"
           }
         }
@@ -7403,7 +7469,8 @@
           "summary": "A region whose size the person controls, with a visible grab handle.",
           "sizing": {
             "kind": "container",
-            "below": "stack"
+            "below": "stack",
+            "between": "relationship"
           }
         },
         {
@@ -7980,6 +8047,7 @@
           "sizing": {
             "kind": "ratio",
             "below": "simplify",
+            "between": "item",
             "min": "card"
           }
         },
@@ -8020,6 +8088,7 @@
           "sizing": {
             "kind": "ratio",
             "below": "simplify",
+            "between": "item",
             "min": "card"
           }
         },
@@ -8059,6 +8128,7 @@
           "sizing": {
             "kind": "ratio",
             "below": "simplify",
+            "between": "item",
             "min": "card"
           }
         },
@@ -8094,6 +8164,7 @@
           "sizing": {
             "kind": "ratio",
             "below": "simplify",
+            "between": "item",
             "min": "card"
           }
         },
@@ -8132,6 +8203,7 @@
           "sizing": {
             "kind": "ratio",
             "below": "simplify",
+            "between": "item",
             "min": "card"
           }
         },
@@ -8167,6 +8239,7 @@
           "sizing": {
             "kind": "ratio",
             "below": "simplify",
+            "between": "item",
             "min": "card"
           }
         },
@@ -8202,6 +8275,7 @@
           "sizing": {
             "kind": "ratio",
             "below": "simplify",
+            "between": "item",
             "min": "card"
           }
         },
@@ -8238,6 +8312,7 @@
           "sizing": {
             "kind": "ratio",
             "below": "simplify",
+            "between": "item",
             "min": "card"
           }
         },
@@ -8271,6 +8346,7 @@
           "sizing": {
             "kind": "fill",
             "below": "simplify",
+            "between": "item",
             "min": "progress"
           }
         },
@@ -8337,6 +8413,7 @@
           "sizing": {
             "kind": "ratio",
             "below": "simplify",
+            "between": "item",
             "min": "card"
           }
         },
@@ -8372,6 +8449,7 @@
           "sizing": {
             "kind": "ratio",
             "below": "simplify",
+            "between": "item",
             "min": "card"
           }
         },
@@ -8409,7 +8487,8 @@
           "summary": "Names the series in a chart and toggles them.",
           "sizing": {
             "kind": "fill",
-            "below": "wrap"
+            "below": "wrap",
+            "between": "item"
           }
         },
         {
@@ -8482,6 +8561,7 @@
           "sizing": {
             "kind": "ratio",
             "below": "simplify",
+            "between": "item",
             "min": "card"
           }
         },
@@ -8517,6 +8597,7 @@
           "sizing": {
             "kind": "ratio",
             "below": "simplify",
+            "between": "item",
             "min": "card"
           }
         },
@@ -8552,6 +8633,7 @@
           "sizing": {
             "kind": "ratio",
             "below": "simplify",
+            "between": "item",
             "min": "card"
           }
         },
@@ -8587,6 +8669,7 @@
           "sizing": {
             "kind": "ratio",
             "below": "simplify",
+            "between": "item",
             "min": "card"
           }
         },
@@ -8622,6 +8705,7 @@
           "sizing": {
             "kind": "ratio",
             "below": "simplify",
+            "between": "item",
             "min": "card"
           }
         },
@@ -8655,6 +8739,7 @@
           "sizing": {
             "kind": "fill",
             "below": "simplify",
+            "between": "item",
             "min": "progress"
           }
         },
@@ -8690,6 +8775,7 @@
           "sizing": {
             "kind": "ratio",
             "below": "simplify",
+            "between": "item",
             "min": "card"
           }
         },
@@ -8725,6 +8811,7 @@
           "sizing": {
             "kind": "ratio",
             "below": "simplify",
+            "between": "item",
             "min": "card"
           }
         },
@@ -8760,6 +8847,7 @@
           "sizing": {
             "kind": "ratio",
             "below": "simplify",
+            "between": "item",
             "min": "card"
           }
         },
@@ -8795,6 +8883,7 @@
           "sizing": {
             "kind": "ratio",
             "below": "simplify",
+            "between": "item",
             "min": "card"
           }
         }
@@ -8894,6 +8983,7 @@
           "sizing": {
             "kind": "fill",
             "below": "wrap",
+            "between": "item",
             "min": "column"
           }
         },
@@ -8930,6 +9020,7 @@
           "sizing": {
             "kind": "fill",
             "below": "wrap",
+            "between": "item",
             "min": "column"
           }
         },
@@ -8971,7 +9062,8 @@
           "summary": "A set of media with a full-screen viewer.",
           "sizing": {
             "kind": "container",
-            "below": "reflow"
+            "below": "reflow",
+            "between": "item"
           }
         },
         {
@@ -9047,7 +9139,8 @@
           "summary": "A monetary amount with its currency and locale.",
           "sizing": {
             "kind": "hug",
-            "below": "wrap"
+            "below": "wrap",
+            "between": "item"
           }
         },
         {
@@ -9077,7 +9170,8 @@
           "summary": "A from-to price, or a from price.",
           "sizing": {
             "kind": "hug",
-            "below": "wrap"
+            "below": "wrap",
+            "between": "item"
           }
         },
         {
@@ -9114,7 +9208,8 @@
           "summary": "A reduction, as an amount or a percentage.",
           "sizing": {
             "kind": "hug",
-            "below": "wrap"
+            "below": "wrap",
+            "between": "item"
           }
         },
         {
@@ -9191,7 +9286,8 @@
           "summary": "Choice among product variants, with availability.",
           "sizing": {
             "kind": "fill",
-            "below": "wrap"
+            "below": "wrap",
+            "between": "item"
           }
         },
         {
@@ -9224,7 +9320,8 @@
           "summary": "Availability, with urgency where it applies.",
           "sizing": {
             "kind": "hug",
-            "below": "wrap"
+            "below": "wrap",
+            "between": "item"
           }
         },
         {
@@ -9266,6 +9363,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "card"
           }
         },
@@ -9345,6 +9443,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "bound",
             "min": "column"
           }
         },
@@ -9379,6 +9478,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "card"
           }
         },
@@ -9421,6 +9521,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "field"
           }
         },
@@ -9501,6 +9602,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "card"
           }
         },
@@ -9541,6 +9643,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "field"
           }
         },
@@ -9576,6 +9679,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "card"
           }
         },
@@ -9616,6 +9720,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "card"
           }
         },
@@ -9648,7 +9753,8 @@
           "summary": "When something will arrive.",
           "sizing": {
             "kind": "hug",
-            "below": "wrap"
+            "below": "wrap",
+            "between": "item"
           }
         },
         {
@@ -9720,6 +9826,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "card"
           }
         },
@@ -9754,6 +9861,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "card"
           }
         },
@@ -9791,6 +9899,7 @@
           "sizing": {
             "kind": "fill",
             "below": "stack",
+            "between": "relationship",
             "min": "card"
           }
         },
@@ -9948,6 +10057,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -9981,6 +10091,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10059,6 +10170,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10100,6 +10212,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10199,6 +10312,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10238,6 +10352,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10274,6 +10389,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10309,6 +10425,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10346,6 +10463,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10382,6 +10500,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10417,6 +10536,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10453,6 +10573,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         }
@@ -10497,6 +10618,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10531,6 +10653,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10567,6 +10690,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10605,6 +10729,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10641,6 +10766,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10677,6 +10803,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10715,6 +10842,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10751,6 +10879,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10791,6 +10920,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10832,6 +10962,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10868,6 +10999,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10909,6 +11041,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10945,6 +11078,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -10979,6 +11113,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -11016,6 +11151,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -11056,6 +11192,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column",
             "max": "dialog"
           }
@@ -11092,6 +11229,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         },
@@ -11133,6 +11271,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column",
             "max": "dialog"
           }
@@ -11179,6 +11318,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column",
             "max": "dialog"
           }
@@ -11216,6 +11356,7 @@
           "sizing": {
             "kind": "fill",
             "below": "reflow",
+            "between": "item",
             "min": "column"
           }
         }

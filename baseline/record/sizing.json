@@ -1,5 +1,5 @@
 {
- "$about": "Prismata's sizing contract (Meridian, 22 December 2026: approved as drawn; the sizing proposal, retired 22 December 2026; baseline/REVIEW.md). How a component takes width (kinds), what it does with less than its minimum (below), and every minimum and maximum, each with the sum that makes it. Each component's own sizing is in record/components. Written by tools/build-sizing.mjs; do not edit.",
+ "$about": "Prismata's sizing contract (Meridian, 22 December 2026: approved as drawn; the sizing proposal, retired 22 December 2026; baseline/REVIEW.md). How a component takes width (kinds), what it does with less than its minimum (below), the step between its parts once that rule has rearranged them (between; RS-1, 26 December 2026), and every minimum and maximum, each with the sum that makes it. Each component's own sizing is in record/components. Written by tools/build-sizing.mjs; do not edit.",
  "screen": {
   "smallest": 320,
   "sideways": "never"
@@ -21,8 +21,28 @@
   "select": "Its options become a select with the same choices.",
   "simplify": "Fewer ticks and labels, the legend below; marks never go below their minimum size.",
   "truncate": "One line with an ellipsis, only where the full text stays reachable (a tooltip and the accessible name).",
-  "grow": "It grows taller instead, never narrower than its minimum."
+  "grow": "It grows taller instead, never narrower than its minimum.",
+  "shrink": "Its boxes narrow so they all fit, their height kept and still a floor apart. A box may go under the 44pt target in width."
  },
+ "between": {
+  "stack": {
+   "step": "relationship",
+   "says": "Stacked parts keep the step of their relationship: actions under a title or its text sit a group step below; stacked buttons, fields and tiles sit an item step apart; a line that moves under its detail sits a bound step below."
+  },
+  "wrap": {
+   "step": "item",
+   "says": "Items sit an item step apart, and so do their rows."
+  },
+  "reflow": {
+   "step": "item",
+   "says": "Columns that become rows sit an item step apart. The blocks of a view take their room’s distance: a section step in one column, a region step in two or three."
+  },
+  "simplify": {
+   "step": "item",
+   "says": "The legend moves under the plot, an item step below it."
+  }
+ },
+ "spacing": "record/spacing.json: the steps named in `between`, their values in both densities, and the rooms (RS-1).",
  "min": {
   "column": {
    "value": {
@@ -70,7 +90,7 @@
   },
   "pin": {
    "value": 268,
-   "from": "six 38pt cells, each with its 44pt target reaching into the 8pt gaps beside it"
+   "from": "six 38pt cells, each with its 44pt target reaching into the 8pt gaps beside it: what compact density draws once its boxes narrow, and what six digits take at comfortable density, with the compact rim and gap (Meridian, 26 December 2026)"
   }
  },
  "max": {
@@ -100,8 +120,10 @@
   }
  },
  "exceptions": {
-  "calendar-day": "A calendar's day may be narrower than the 44pt target, down to a seventh of the column, so a month fits the smallest screen inside its text edge (Meridian, 22 December 2026)."
+  "calendar-day": "A calendar's day may be narrower than the 44pt target, down to a seventh of the column, so a month fits the smallest screen inside its text edge (Meridian, 22 December 2026).",
+  "pin-box": "A pin input's box may be narrower than the 44pt target, as a calendar's day may; its height stays. Four digits narrow at their own density's rim and gap. Six digits at comfortable density also take the compact rim and gap and stay on one row (Meridian, 26 December 2026)."
  },
+ "textGrowth": "When text is enlarged the floors and the steps stay as they are (S-11). A component's minimum is counted with its text, so it takes its rule sooner.",
  "height": "Every component grows taller with its content and with the person's text size, and is never clipped. Height has no maximum except a scroll container's.",
  "text": "Labels, titles and messages wrap. Only the truncate rule cuts text, and only where the full text stays reachable.",
  "counts": {

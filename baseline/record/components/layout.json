@@ -10,7 +10,8 @@
    },
    "sizing": {
     "kind": "container",
-    "below": "reflow"
+    "below": "reflow",
+    "between": "item"
    },
    "uses": [
     "nav-rail",
@@ -274,7 +275,8 @@
    },
    "sizing": {
     "kind": "container",
-    "below": "reflow"
+    "below": "reflow",
+    "between": "item"
    },
    "parts": [
     {
@@ -339,7 +341,8 @@
    },
    "sizing": {
     "kind": "container",
-    "below": "reflow"
+    "below": "reflow",
+    "between": "item"
    },
    "parts": [
     {
@@ -468,7 +471,8 @@
    },
    "sizing": {
     "kind": "container",
-    "below": "wrap"
+    "below": "wrap",
+    "between": "item"
    },
    "parts": [
     {
@@ -776,7 +780,8 @@
    },
    "sizing": {
     "kind": "container",
-    "below": "reflow"
+    "below": "reflow",
+    "between": "item"
    },
    "parts": [
     {

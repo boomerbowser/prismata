@@ -250,6 +250,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "min": "column"
    },
    "uses": [
@@ -420,6 +421,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "min": "column"
    },
    "parts": [
@@ -515,7 +517,8 @@
    },
    "sizing": {
     "kind": "container",
-    "below": "reflow"
+    "below": "reflow",
+    "between": "item"
    },
    "uses": [
     "lightbox"

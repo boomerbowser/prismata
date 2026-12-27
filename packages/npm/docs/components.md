@@ -423,6 +423,7 @@ Every component knows how it takes width, the least room it works in, and what i
 | `simplify` | 21 | Fewer ticks and labels, the legend below; marks never go below their minimum size. |
 | `truncate` | 1 | One line with an ellipsis, only where the full text stays reachable (a tooltip and the accessible name). |
 | `grow` | 28 | It grows taller instead, never narrower than its minimum. |
+| `shrink` | 1 | Its boxes narrow so they all fit, their height kept and still a floor apart. A box may go under the 44pt target in width. |
 
 | Value | Width | Made from |
 |---|---|---|
@@ -434,13 +435,36 @@ Every component knows how it takes width, the least room it works in, and what i
 | `min.segment` | 68pt | the segment the baseline draws (Day, Week, Month) |
 | `min.card` | 240pt / 216pt | four control heights of content and the text edge each side |
 | `min.calendar` | 272pt / 296pt | seven days across the column: a day may go under the 44pt target, to a seventh of it (Meridian, 22 December 2026, option B) |
-| `min.pin` | 268pt | six 38pt cells, each with its 44pt target reaching into the 8pt gaps beside it |
+| `min.pin` | 268pt | six 38pt cells, each with its 44pt target reaching into the 8pt gaps beside it: what compact density draws once its boxes narrow, and what six digits take at comfortable density, with the compact rim and gap (Meridian, 26 December 2026) |
 | `max.reading` | 680pt | 75 characters of 16pt reading type (principles: 45 to 75 a line) |
 | `max.dialog` | 480pt | core's component.overlay.maxWidth (prismata.json) |
 | `max.popover` | 320pt | one column of a 320pt screen |
 | `max.tooltip` | 352pt | core's component.overlay.tooltipMaxWidth (prismata.json) |
 | `max.toast` | 420pt | a two-line message and one action |
 | `max.bubble` | 80% of the thread | a fraction of the thread's width, so the two sides read |
+
+| Step | Comfortable | Compact | Between |
+|---|---|---|---|
+| `steps.bound` | 4 to 8pt | 2 to 4pt | A label and what it names; a note under what it explains; a title and its text. |
+| `steps.item` | 16pt | 8pt | One thing and the next of its kind: a field and the next field, a tile and the next tile, a button and the next button. |
+| `steps.group` | 24pt | 12pt | One group of things and the next group. |
+| `steps.section` | 32pt | 16pt | One titled section and the next; the content and its closing actions. |
+| `steps.region` | 48pt | 24pt | One region of a view and the next, where there is room for it. |
+
+| Room | From | Made from | Margin | Between blocks | What it holds |
+|---|---|---|---|---|---|
+| `rooms.one` | 320pt | column + 2 × text edge | `textEdge` | `section` | Blocks stack, a section step apart, inside the text edge. |
+| `rooms.two` | 624pt | 2 × column + item + 2 × section | `section` | `region` | Things of a kind sit side by side; blocks a region step apart. |
+| `rooms.three` | 976pt | 3 × column + item + region + 2 × region | `region` | `region` | A side region sits beside the main one, a region step away. |
+
+| Rule | Components | Step between the rearranged parts |
+|---|---|---|
+| `stack` | 38 | Stacked parts keep the step of their relationship: actions under a title or its text sit a group step below; stacked buttons, fields and tiles sit an item step apart; a line that moves under its detail sits a bound step below. |
+| `wrap` | 41 | Items sit an item step apart, and so do their rows. |
+| `reflow` | 39 | Columns that become rows sit an item step apart. The blocks of a view take their room’s distance: a section step in one column, a region step in two or three. |
+| `simplify` | 21 | The legend moves under the plot, an item step below it. |
+
+When text is enlarged the floors and the steps stay as they are (S-11). A component's minimum is counted with its text, so it takes its rule sooner.
 <!-- /generated:sizing -->
 
 On the web, `prismata.css` carries the contract with each number as a `--pr-sizing-*` property: a range input fills its space and keeps its track; a field fills from its minimum; segments keep theirs; tabs scroll inside their plane; a dialog stops at its maximum; a table scrolls and holds its first column while it can scroll; and `.pr-cards` reflows a card grid. Four classes carry the arrangements a component makes of its parts: `.pr-slider` (a label, the range and an output, on one line while the track keeps its minimum, stacked below that), `.pr-actions` (side by side at the end, stacked full width with the primary first), `.pr-cards` and `.pr-measure` (the reading width). What CSS cannot decide, such as turning segments into a select or keeping the selected tab in view, is the library's to build, at the point the contract gives.

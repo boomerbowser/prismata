@@ -942,7 +942,9 @@
    },
    "sizing": {
     "kind": "fixed",
-    "min": "pin"
+    "below": "shrink",
+    "min": "pin",
+    "exception": "pin-box"
    },
    "grows": [
     {
@@ -1220,6 +1222,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "min": "field"
    },
    "grows": [],
@@ -1445,6 +1448,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "min": "field"
    },
    "grows": [],
@@ -3717,6 +3721,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "column"
    },
    "grows": [],
@@ -4181,6 +4186,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "min": "field"
    },
    "grows": [],
@@ -4359,6 +4365,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "min": "field"
    },
    "grows": [],
@@ -5028,7 +5035,8 @@
    },
    "sizing": {
     "kind": "fill",
-    "below": "wrap"
+    "below": "wrap",
+    "between": "item"
    },
    "grows": [],
    "parts": [
@@ -5456,6 +5464,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "calendar",
     "exception": "calendar-day"
    },
@@ -6461,6 +6470,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "slider"
    },
    "grows": [],
@@ -6549,6 +6559,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "rangeSlider"
    },
    "grows": [],
@@ -6648,6 +6659,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "slider"
    },
    "grows": [],
@@ -7507,6 +7519,7 @@
    "sizing": {
     "kind": "fill",
     "below": "stack",
+    "between": "relationship",
     "min": "field"
    },
    "grows": [],
@@ -7615,6 +7628,7 @@
    "sizing": {
     "kind": "fill",
     "below": "wrap",
+    "between": "item",
     "min": "field"
    },
    "grows": [],
@@ -7727,7 +7741,8 @@
    },
    "sizing": {
     "kind": "fill",
-    "below": "wrap"
+    "below": "wrap",
+    "between": "item"
    },
    "grows": [
     {

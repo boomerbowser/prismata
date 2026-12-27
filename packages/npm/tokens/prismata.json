@@ -1,5 +1,5 @@
 {
-  "version": "5.11.0",
+  "version": "5.12.0",
   "name": "Prismata",
   "basis": "Prismata Sketch baseline (R-58); Meridian Digital design system",
   "default": {
@@ -896,8 +896,28 @@
       "select": "Its options become a select with the same choices.",
       "simplify": "Fewer ticks and labels, the legend below; marks never go below their minimum size.",
       "truncate": "One line with an ellipsis, only where the full text stays reachable (a tooltip and the accessible name).",
-      "grow": "It grows taller instead, never narrower than its minimum."
+      "grow": "It grows taller instead, never narrower than its minimum.",
+      "shrink": "Its boxes narrow so they all fit, their height kept and still a floor apart. A box may go under the 44pt target in width."
     },
+    "between": {
+      "stack": {
+        "step": "relationship",
+        "says": "Stacked parts keep the step of their relationship: actions under a title or its text sit a group step below; stacked buttons, fields and tiles sit an item step apart; a line that moves under its detail sits a bound step below."
+      },
+      "wrap": {
+        "step": "item",
+        "says": "Items sit an item step apart, and so do their rows."
+      },
+      "reflow": {
+        "step": "item",
+        "says": "Columns that become rows sit an item step apart. The blocks of a view take their room’s distance: a section step in one column, a region step in two or three."
+      },
+      "simplify": {
+        "step": "item",
+        "says": "The legend moves under the plot, an item step below it."
+      }
+    },
+    "textGrowth": "When text is enlarged the floors and the steps stay as they are (S-11). A component's minimum is counted with its text, so it takes its rule sooner.",
     "min": {
       "column": {
         "comfortable": 272,
@@ -930,7 +950,8 @@
       "bubble": 0.8
     },
     "exceptions": {
-      "calendar-day": "A calendar's day may be narrower than the 44pt target, down to a seventh of the column, so a month fits the smallest screen inside its text edge (Meridian, 22 December 2026)."
+      "calendar-day": "A calendar's day may be narrower than the 44pt target, down to a seventh of the column, so a month fits the smallest screen inside its text edge (Meridian, 22 December 2026).",
+      "pin-box": "A pin input's box may be narrower than the 44pt target, as a calendar's day may; its height stays. Four digits narrow at their own density's rim and gap. Six digits at comfortable density also take the compact rim and gap and stay on one row (Meridian, 26 December 2026)."
     }
   },
   "target": {
@@ -2780,6 +2801,52 @@
         "rule": "Each library ships a check that measures these as the baseline’s does (tools/audit-spacing.mjs), and its build fails under a floor."
       }
     ]
+  },
+  "steps": {
+    "comfortable": {
+      "bound": {
+        "min": 4,
+        "max": 8
+      },
+      "item": 16,
+      "group": 24,
+      "section": 32,
+      "region": 48
+    },
+    "compact": {
+      "bound": {
+        "min": 2,
+        "max": 4
+      },
+      "item": 8,
+      "group": 12,
+      "section": 16,
+      "region": 24
+    }
+  },
+  "rooms": {
+    "column": 272,
+    "one": {
+      "columns": 1,
+      "from": 320,
+      "sum": "column + 2 × text edge",
+      "margin": "textEdge",
+      "between": "section"
+    },
+    "two": {
+      "columns": 2,
+      "from": 624,
+      "sum": "2 × column + item + 2 × section",
+      "margin": "section",
+      "between": "region"
+    },
+    "three": {
+      "columns": 3,
+      "from": 976,
+      "sum": "3 × column + item + region + 2 × region",
+      "margin": "region",
+      "between": "region"
+    }
   },
   "atmosphere": {
     "setting": {

@@ -88,6 +88,50 @@ class gets the 20px one.
 **Closing it.** Draw `.count` as the board does, compare it with the board in both modes, and check what the
 design-system site and Prismata React use it for first.
 
+### D-49. `web/layout.css` lays out a component's root, not its parts
+
+Found on 26 December 2026, building RS-1. The plan had `layout.css` stack, wrap and reflow each
+component's parts. It cannot yet: 23 of 2,985 parts in the model carry a `layout`, and the parts that
+rearrange are usually nested (an alert's reading and dismiss sit inside its panel), so a rule on the root
+does nothing. 5.12.0 carries the steps, the rooms and `sizing.between` without it. To close: model each
+rearranging component's part layout, family by family against the boards, then generate the rules, with
+rooms as container queries at 624 and 976.
+
+### D-50. Core differs from the boards in places the libraries found (26 December 2026)
+
+Core follows the board in each; none needs a ruling.
+
+- **App bar** (Prismata SwiftUI). The bar's two heights, 72 at rest and 56 condensed, are only in the words
+  of `follows.says`. Account and Search carry no icon size, and the board draws 18. The Title part is
+  `label` in every state, and the board draws `heading` at rest and scrolled, `label` when condensed.
+- **Charts** (Prismata React, read from `build.js`). Heat cells, the calendar heatmap and the geo map tint
+  series 1 on the board, and core's ramp is the primary. `chart.stroke` is 2 and the board 2.5.
+  `chart.linkOpacity` is .45 and the board .35. `chart.ringThickness` is .32 of the radius and the board a
+  hole of .6. `chart.gaugeSweep` is 270 and the board 180. `chart.fillOpacity` is .25 and the board .24.
+- **Hover in the model** (Prismata Rust, X-19). 59 components with the role action, toggle, choice, range
+  or navigation have no `hover` state, and `stateFamilyFor(id, 'hover')` answers `convex` for each. Read
+  the boards: where one draws hover the model gains it. Where none does, that is a question for Meridian.
+- **Split view, command bar, coupon input** (Prismata React). The board's split handle is a bar 4 by 32 with
+  a 44 target, and `.pr-resin.divider` is a full-height line. The board's command bar is a Resin pill of
+  raised buttons, and `.pr-dock` strips the coat from buttons inside it. The board keeps the coupon well
+  dipped while a code is sent and once it is accepted, and core lays a read-only well flat.
+
+### D-51. Questions for Meridian the libraries raised (26 December 2026)
+
+The baseline is silent or contested on each, so none is built until Meridian answers.
+
+- Masonry: which column a tile goes to (fill a column, or the shortest column), and what moves a tile to
+  another column. With it, whether `reorder` plays when only the column count changes.
+- The copy button's `error` growth has no `hold`: whether "Couldn't copy" leaves after the same 2000.
+- The candlestick: the board fills rising and falling candles alike, in green and red, and the catalogue
+  says "never red and green alone".
+- White labels on hovered primary and secondary buttons measure under 4.5:1 in some light palettes
+  (secondary in 7 of 16 themes, worst 4.39; primary 4.43 and 4.44). A finished checkout step's words
+  measure 4.42 in Harbor light.
+- How near the window's edge a menu, popover, tooltip, dialog or sheet may come (Rust, X-18).
+- Website display type above 32pt, a site header with section links and a footer, which the docs boards
+  draw as labelled stand-ins (the design-system site, 16 December; Prismata React).
+
 ## Closed most recently
 
 | Closed | Entries | How |

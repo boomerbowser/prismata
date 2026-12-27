@@ -1,4 +1,4 @@
-/* Prismata 5.11.0 · Prism
+/* Prismata 5.12.0 · Prism
    Generated from explicit semantic tokens. Pair with assets/prismata.css.
    Set data-prismata-mode="light" or "dark" on <html> to override.
    This token export is not an accessibility certification. */
@@ -66,6 +66,12 @@
   --pr-floor-small-beside: 8px;
   --pr-floor-small-mark: 4px;
   --pr-field-rim: 12px;
+  --pr-step-bound-min: 4px;
+  --pr-step-bound-max: 8px;
+  --pr-step-item: 16px;
+  --pr-step-group: 24px;
+  --pr-step-section: 32px;
+  --pr-step-region: 48px;
   --pr-target-min: 44px;
   --pr-sizing-min-column: 272px;
   --pr-sizing-min-field: 200px;
@@ -377,6 +383,12 @@
   --pr-floor-small-beside: 8px;
   --pr-floor-small-mark: 4px;
   --pr-field-rim: 12px;
+  --pr-step-bound-min: 4px;
+  --pr-step-bound-max: 8px;
+  --pr-step-item: 16px;
+  --pr-step-group: 24px;
+  --pr-step-section: 32px;
+  --pr-step-region: 48px;
   --pr-target-min: 44px;
   --pr-sizing-min-column: 272px;
   --pr-sizing-min-field: 200px;
@@ -680,6 +692,12 @@
   --pr-floor-small-beside: 8px;
   --pr-floor-small-mark: 4px;
   --pr-field-rim: 12px;
+  --pr-step-bound-min: 4px;
+  --pr-step-bound-max: 8px;
+  --pr-step-item: 16px;
+  --pr-step-group: 24px;
+  --pr-step-section: 32px;
+  --pr-step-region: 48px;
   --pr-target-min: 44px;
   --pr-sizing-min-column: 272px;
   --pr-sizing-min-field: 200px;

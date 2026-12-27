@@ -353,7 +353,8 @@
    },
    "sizing": {
     "kind": "container",
-    "below": "stack"
+    "below": "stack",
+    "between": "relationship"
    },
    "parts": [
     {

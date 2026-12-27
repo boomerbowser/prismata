@@ -33,6 +33,7 @@
       "sizing": {
         "kind": "fill",
         "below": "wrap",
+        "between": "item",
         "max": "reading"
       }
     },
@@ -71,6 +72,7 @@
       "sizing": {
         "kind": "fill",
         "below": "wrap",
+        "between": "item",
         "max": "reading"
       }
     },
@@ -105,6 +107,7 @@
       "sizing": {
         "kind": "fill",
         "below": "wrap",
+        "between": "item",
         "max": "reading"
       }
     },
@@ -141,6 +144,7 @@
       "sizing": {
         "kind": "fill",
         "below": "wrap",
+        "between": "item",
         "max": "reading"
       }
     },
@@ -174,6 +178,7 @@
       "sizing": {
         "kind": "fill",
         "below": "wrap",
+        "between": "item",
         "max": "reading"
       }
     },
@@ -210,6 +215,7 @@
       "sizing": {
         "kind": "fill",
         "below": "wrap",
+        "between": "item",
         "max": "reading"
       }
     },
@@ -241,6 +247,7 @@
       "sizing": {
         "kind": "fill",
         "below": "wrap",
+        "between": "item",
         "max": "reading"
       }
     },
@@ -273,6 +280,7 @@
       "sizing": {
         "kind": "fill",
         "below": "wrap",
+        "between": "item",
         "max": "reading"
       }
     },
@@ -305,6 +313,7 @@
       "sizing": {
         "kind": "fill",
         "below": "wrap",
+        "between": "item",
         "max": "reading"
       }
     },
@@ -336,6 +345,7 @@
       "sizing": {
         "kind": "fill",
         "below": "wrap",
+        "between": "item",
         "max": "reading"
       }
     },
@@ -370,6 +380,7 @@
       "sizing": {
         "kind": "fill",
         "below": "wrap",
+        "between": "item",
         "max": "reading"
       }
     },
@@ -469,6 +480,7 @@
       "sizing": {
         "kind": "fill",
         "below": "wrap",
+        "between": "item",
         "max": "reading"
       }
     },
@@ -500,6 +512,7 @@
       "sizing": {
         "kind": "fill",
         "below": "wrap",
+        "between": "item",
         "max": "reading"
       }
     },
@@ -531,6 +544,7 @@
       "sizing": {
         "kind": "fill",
         "below": "wrap",
+        "between": "item",
         "max": "reading"
       }
     },
@@ -562,6 +576,7 @@
       "sizing": {
         "kind": "fill",
         "below": "wrap",
+        "between": "item",
         "max": "reading"
       }
     }

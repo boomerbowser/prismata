@@ -42,7 +42,7 @@ const min = {
   segment: { value: 68, from: 'the segment the baseline draws (Day, Week, Month)' },
   card: { value: per((d) => 4 * seed.control.height + 2 * D[d].floors.textEdge), from: 'four control heights of content and the text edge each side', isNew: true },
   calendar: { value: per(column), from: `seven days across the column: a day may go under the ${T}pt target, to a seventh of it (Meridian, 22 December 2026, option B)` },
-  pin: { value: 6 * 38 + 5 * D.comfortable.floors.gap / 2, from: `six 38pt cells, each with its ${T}pt target reaching into the 8pt gaps beside it` },
+  pin: { value: 6 * 38 + 5 * D.comfortable.floors.gap / 2, from: `six 38pt cells, each with its ${T}pt target reaching into the 8pt gaps beside it: what compact density draws once its boxes narrow, and what six digits take at comfortable density, with the compact rim and gap (Meridian, 26 December 2026)` },
 };
 const max = {
   reading: { value: 680, from: '75 characters of 16pt reading type (principles: 45 to 75 a line)', isNew: true },
@@ -73,6 +73,16 @@ const SQUEEZE = {
   simplify: 'Fewer ticks and labels, the legend below; marks never go below their minimum size.',
   truncate: 'One line with an ellipsis, only where the full text stays reachable (a tooltip and the accessible name).',
   grow: 'It grows taller instead, never narrower than its minimum.',
+  shrink: 'Its boxes narrow so they all fit, their height kept and still a floor apart. A box may go under the 44pt target in width.',
+};
+/* The step that sits between a component's parts once a rule has rearranged them (RS-1, Meridian,
+   26 December 2026: "Approve as drawn"; the boards Arrangements and More arrangements). The steps and
+   their values are record/spacing.json. */
+const BETWEEN = {
+  stack: { step: 'relationship', says: 'Stacked parts keep the step of their relationship: actions under a title or its text sit a group step below; stacked buttons, fields and tiles sit an item step apart; a line that moves under its detail sits a bound step below.' },
+  wrap: { step: 'item', says: 'Items sit an item step apart, and so do their rows.' },
+  reflow: { step: 'item', says: 'Columns that become rows sit an item step apart. The blocks of a view take their room’s distance: a section step in one column, a region step in two or three.' },
+  simplify: { step: 'item', says: 'The legend moves under the plot, an item step below it.' },
 };
 
 // id -> [kind, squeeze, minimum key or number, maximum key]
@@ -130,7 +140,7 @@ set('popconfirm tour popover hover-card menu context-menu submenu', ['hug', 'gro
 // inputs
 set('text-input textarea number-input password-input search-input mask-input json-input date-input time-input date-time-picker color-input select native-select combobox autocomplete multi-select cascader mentions file-input', ['fill', null, 'field']);
 set('tags-input token-field', ['fill', 'wrap', 'field']);
-set('pin-input', ['fixed', null, 'pin']);
+set('pin-input', ['fixed', 'shrink', 'pin']);
 set('rich-text-surface', ['fill', 'collapse', 'column']);
 set('form-field', ['fill', 'stack', 'field']);
 set('fieldset checkbox-group radio-group', ['fill', 'wrap', 'field']);
@@ -163,10 +173,19 @@ set('truncate', ['fill', 'truncate']);
 // utility
 set('resizable', ['container', 'stack']);
 
+/* A stacking component's parts keep the step of their relationship (BETWEEN.stack), which depends on
+   which parts stack: the contract does not say that for each component, and the boards draw three cases.
+   So a stacking component names "relationship", and only the ones a board settles name a step: the cart
+   row (Arrangements: its total under its detail, a bound step) and the button group (Arrangements, the
+   view's header: stacked buttons an item step apart). */
+const STACK_OF = { 'cart-item': 'bound', 'button-group': 'item' };
+const betweenOf = (id, below) => (below === 'stack' ? STACK_OF[id] || 'relationship' : BETWEEN[below] ? BETWEEN[below].step : null);
+
 /* One exception to the target, ruled by Meridian: a calendar's day may be narrower than the 44pt
    target, down to a seventh of the column, so a month fits a 320pt screen inside its text edge. */
-const EXCEPTIONS = { 'calendar-day': `A calendar's day may be narrower than the ${T}pt target, down to a seventh of the column, so a month fits the smallest screen inside its text edge (Meridian, 22 December 2026).` };
-const EXCEPTION_OF = { calendar: 'calendar-day', 'date-picker': 'calendar-day', 'date-range-picker': 'calendar-day' };
+const EXCEPTIONS = { 'calendar-day': `A calendar's day may be narrower than the ${T}pt target, down to a seventh of the column, so a month fits the smallest screen inside its text edge (Meridian, 22 December 2026).`,
+  'pin-box': `A pin input's box may be narrower than the ${T}pt target, as a calendar's day may; its height stays. Four digits narrow at their own density's rim and gap. Six digits at comfortable density also take the compact rim and gap and stay on one row (Meridian, 26 December 2026).` };
+const EXCEPTION_OF = { calendar: 'calendar-day', 'date-picker': 'calendar-day', 'date-range-picker': 'calendar-day', 'pin-input': 'pin-box' };
 
 const files = fs.readdirSync(MODEL).filter((f) => f.endsWith('.json') && !['patterns.json', 'schema.json'].includes(f)).sort();
 const ids = [];
@@ -179,7 +198,7 @@ for (const f of files) {
     const a = A[c.id];
     if (!a) return c;
     const [kind, below, mn, mx] = a;
-    const sizing = { kind, ...(below && { below }), ...(mn && { min: mn }), ...(mx && { max: mx }), ...(EXCEPTION_OF[c.id] && { exception: EXCEPTION_OF[c.id] }) };
+    const sizing = { kind, ...(below && { below }), ...(betweenOf(c.id, below) && { between: betweenOf(c.id, below) }), ...(mn && { min: mn }), ...(mx && { max: mx }), ...(EXCEPTION_OF[c.id] && { exception: EXCEPTION_OF[c.id] }) };
     const o = {};
     for (const [k, v] of Object.entries(c)) { if (k === 'sizing') continue; o[k] = v; if (k === 'layout') o.sizing = sizing; }
     return o;
@@ -187,6 +206,8 @@ for (const f of files) {
   const text = JSON.stringify(cat, null, 1) + '\n';
   if (text !== raw) { stale.push(f); if (!check) fs.writeFileSync(file, text); }
 }
+const overstepped = Object.keys(STACK_OF).filter((id) => !A[id] || A[id][1] !== 'stack');
+if (overstepped.length) { console.error(`Named a stacking step but does not stack: ${overstepped.join(', ')}.`); process.exit(1); }
 const missing = ids.filter((id) => !A[id]);
 const extra = Object.keys(A).filter((id) => !ids.includes(id));
 if (missing.length || extra.length) {
@@ -195,13 +216,16 @@ if (missing.length || extra.length) {
 }
 const count = (k) => ids.filter((id) => A[id][0] === k).length;
 const out = {
-  $about: 'Prismata\'s sizing contract (Meridian, 22 December 2026: approved as drawn; the sizing proposal, retired 22 December 2026; baseline/REVIEW.md). How a component takes width (kinds), what it does with less than its minimum (below), and every minimum and maximum, each with the sum that makes it. Each component\'s own sizing is in record/components. Written by tools/build-sizing.mjs; do not edit.',
+  $about: 'Prismata\'s sizing contract (Meridian, 22 December 2026: approved as drawn; the sizing proposal, retired 22 December 2026; baseline/REVIEW.md). How a component takes width (kinds), what it does with less than its minimum (below), the step between its parts once that rule has rearranged them (between; RS-1, 26 December 2026), and every minimum and maximum, each with the sum that makes it. Each component\'s own sizing is in record/components. Written by tools/build-sizing.mjs; do not edit.',
   screen: { smallest: SCREEN, sideways: 'never' },
   kinds: KINDS,
   below: SQUEEZE,
+  between: BETWEEN,
+  spacing: 'record/spacing.json: the steps named in `between`, their values in both densities, and the rooms (RS-1).',
   min: Object.fromEntries(Object.entries(min).map(([k, v]) => [k, { value: v.value, from: v.from }])),
   max: Object.fromEntries(Object.entries(max).map(([k, v]) => [k, { value: v.value, from: v.from }])),
   exceptions: EXCEPTIONS,
+  textGrowth: 'When text is enlarged the floors and the steps stay as they are (S-11). A component\'s minimum is counted with its text, so it takes its rule sooner.',
   height: 'Every component grows taller with its content and with the person\'s text size, and is never clipped. Height has no maximum except a scroll container\'s.',
   text: 'Labels, titles and messages wrap. Only the truncate rule cuts text, and only where the full text stays reachable.',
   counts: Object.fromEntries(Object.keys(KINDS).map((k) => [k, count(k)])),

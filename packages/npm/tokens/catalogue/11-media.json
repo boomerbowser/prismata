@@ -92,6 +92,7 @@
       "sizing": {
         "kind": "fill",
         "below": "wrap",
+        "between": "item",
         "min": "column"
       }
     },
@@ -128,6 +129,7 @@
       "sizing": {
         "kind": "fill",
         "below": "wrap",
+        "between": "item",
         "min": "column"
       }
     },
@@ -169,7 +171,8 @@
       "summary": "A set of media with a full-screen viewer.",
       "sizing": {
         "kind": "container",
-        "below": "reflow"
+        "below": "reflow",
+        "between": "item"
       }
     },
     {

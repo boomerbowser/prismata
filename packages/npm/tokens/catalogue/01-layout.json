@@ -38,7 +38,8 @@
       "summary": "Plastic foundation, optional Frost sidebar and header, a content region, and a floating Resin destination group.",
       "sizing": {
         "kind": "container",
-        "below": "reflow"
+        "below": "reflow",
+        "between": "item"
       }
     },
     {
@@ -101,7 +102,8 @@
       "summary": "Column grid with a consistent gutter and responsive column counts.",
       "sizing": {
         "kind": "container",
-        "below": "reflow"
+        "below": "reflow",
+        "between": "item"
       }
     },
     {
@@ -133,7 +135,8 @@
       "summary": "Equal-width auto-flowing cells.",
       "sizing": {
         "kind": "container",
-        "below": "reflow"
+        "below": "reflow",
+        "between": "item"
       }
     },
     {
@@ -197,7 +200,8 @@
       "summary": "Horizontal arrangement with wrapping and alignment control.",
       "sizing": {
         "kind": "container",
-        "below": "wrap"
+        "below": "wrap",
+        "between": "item"
       }
     },
     {
@@ -432,7 +436,8 @@
       "summary": "A column layout that packs items of unequal height without stretching them.",
       "sizing": {
         "kind": "container",
-        "below": "reflow"
+        "below": "reflow",
+        "between": "item"
       }
     },
     {

@@ -1,4 +1,4 @@
-// Prismata 5.11.0 design tokens.
+// Prismata 5.12.0 design tokens.
 // Generated from baseline/record/values.json. Do not edit by hand.
 
 public enum PrismataToken {
@@ -229,4 +229,20 @@ public enum PrismataToken {
     public static let sizingMaxTooltip = "352px"
     public static let sizingMaxToast = "420px"
     public static let sizingMaxBubble = "0.8"
+    public static let stepsComfortableBoundMin = "4px"
+    public static let stepsComfortableBoundMax = "8px"
+    public static let stepsComfortableItem = "16px"
+    public static let stepsComfortableGroup = "24px"
+    public static let stepsComfortableSection = "32px"
+    public static let stepsComfortableRegion = "48px"
+    public static let stepsCompactBoundMin = "2px"
+    public static let stepsCompactBoundMax = "4px"
+    public static let stepsCompactItem = "8px"
+    public static let stepsCompactGroup = "12px"
+    public static let stepsCompactSection = "16px"
+    public static let stepsCompactRegion = "24px"
+    public static let roomsColumn = "272px"
+    public static let roomsOneFrom = "320px"
+    public static let roomsTwoFrom = "624px"
+    public static let roomsThreeFrom = "976px"
 }

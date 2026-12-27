@@ -460,6 +460,7 @@
       "sizing": {
         "kind": "fill",
         "below": "wrap",
+        "between": "item",
         "min": "field"
       }
     },
@@ -542,6 +543,7 @@
       "sizing": {
         "kind": "fill",
         "below": "wrap",
+        "between": "item",
         "min": "field"
       }
     },
@@ -629,6 +631,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "slider"
       }
     },
@@ -669,6 +672,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "rangeSlider"
       }
     },
@@ -799,7 +803,9 @@
       "summary": "A row of single-character Resin wells that advance automatically.",
       "sizing": {
         "kind": "fixed",
-        "min": "pin"
+        "below": "shrink",
+        "min": "pin",
+        "exception": "pin-box"
       }
     },
     {
@@ -846,6 +852,7 @@
       "sizing": {
         "kind": "fill",
         "below": "wrap",
+        "between": "item",
         "min": "field"
       }
     },
@@ -1081,6 +1088,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "calendar",
         "exception": "calendar-day"
       }
@@ -1251,6 +1259,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "field"
       }
     },
@@ -1289,6 +1298,7 @@
       "sizing": {
         "kind": "fill",
         "below": "wrap",
+        "between": "item",
         "min": "field"
       }
     },
@@ -1331,6 +1341,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "column"
       }
     },
@@ -1507,7 +1518,8 @@
       "summary": "Guidance beneath a field, replaced by an error message when the field is invalid.",
       "sizing": {
         "kind": "fill",
-        "below": "wrap"
+        "below": "wrap",
+        "between": "item"
       }
     },
     {
@@ -1977,6 +1989,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "slider"
       }
     },
@@ -2079,7 +2092,8 @@
       "summary": "A set of swatches, one selectable.",
       "sizing": {
         "kind": "fill",
-        "below": "wrap"
+        "below": "wrap",
+        "between": "item"
       }
     },
     {
@@ -2125,6 +2139,7 @@
       "sizing": {
         "kind": "fill",
         "below": "wrap",
+        "between": "item",
         "min": "field"
       }
     },

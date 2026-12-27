@@ -479,6 +479,8 @@ function buildFlat(tokens) {
     smallestScreen: SZ.screen.smallest,
     kinds: SZ.kinds,
     below: SZ.below,
+    between: SZ.between,
+    textGrowth: SZ.textGrowth,
     min: vals(SZ.min),
     max: vals(SZ.max),
     exceptions: SZ.exceptions,
@@ -608,14 +610,15 @@ function buildFlat(tokens) {
       glow: L.glow, tint: L.tint,
     };
   }
-  /* The spacing floors (R-41, R-46, R-50) and the colour atmosphere's rule (R-52, R-54), carried
-     whole with each dimension or number as its bare value, for every platform's own check. */
+  /* The spacing floors (R-41, R-46, R-50), the spacing steps and the rooms (RS-1) and the colour
+     atmosphere's rule (R-52, R-54), carried whole with each dimension or number as its bare value, for
+     every platform's own check. */
   const leaves = (node) => JSON.parse(JSON.stringify(node, (key, value) => {
     if (key.startsWith('$')) return undefined;
     if (value && typeof value === 'object' && !Array.isArray(value) && '$value' in value) return value.$type === 'dimension' ? unpx(value.$value) : value.$value;
     return value;
   }));
-  for (const group of ['floors', 'atmosphere']) {
+  for (const group of ['floors', 'steps', 'rooms', 'atmosphere']) {
     if (!tokens[group]) throw new Error(`The token source has no "${group}" group (baseline/record/values.json).`);
     flat[group] = leaves(tokens[group]);
   }
@@ -674,6 +677,14 @@ function platformExports(tokens) {
     if (typeof value === 'object') for (const [d, v] of Object.entries(value)) rows.push([`sizing.${side}.${name}.${d}`, `${v}px`, 'dimension']);
     else rows.push([`sizing.${side}.${name}`, side === 'max' && name === 'bubble' ? String(value) : `${value}px`, side === 'max' && name === 'bubble' ? 'number' : 'dimension']);
   }
+  /* The spacing steps by density and where each room starts (RS-1; baseline/record/values.json steps, rooms). */
+  const pxOf = (leaf) => leaf.$value;
+  for (const d of ['comfortable', 'compact']) for (const [name, leaf] of Object.entries(tokens.steps[d])) {
+    if (name === 'bound') { rows.push([`steps.${d}.bound.min`, pxOf(leaf.min), 'dimension'], [`steps.${d}.bound.max`, pxOf(leaf.max), 'dimension']); continue; }
+    rows.push([`steps.${d}.${name}`, pxOf(leaf), 'dimension']);
+  }
+  rows.push(['rooms.column', pxOf(tokens.rooms.column), 'dimension']);
+  for (const [id, room] of Object.entries(tokens.rooms)) if (room && room.from) rows.push([`rooms.${id}.from`, pxOf(room.from), 'dimension']);
   const camel = (s) => s.replace(/[.-](\w)/g, (_, c) => c.toUpperCase());
   const banner = (c) => `${c} Prismata ${tokens.$meta.version} design tokens.\n${c} Generated from baseline/record/values.json. Do not edit by hand.\n`;
   const lit = (v) => JSON.stringify(String(v));

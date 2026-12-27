@@ -169,6 +169,7 @@ if (!process.env.PRISMATA_MODEL_DIR && files.length) {
 // maximums that exist, and no minimum is wider than the column the smallest screen leaves
 {
   const SZ = json(path.join(ROOT, 'baseline/record/sizing.json'));
+  const STEPS = json(path.join(ROOT, 'baseline/record/spacing.json')).relations.comfortable;
   const col = SZ.min.column.value, fits = (v, d) => (typeof v === 'object' ? v[d] : v) <= col[d];
   for (const cat of categories) for (const c of cat.components) {
     const z = c.sizing, w = `${cat.category} ${c.id}`;
@@ -177,6 +178,10 @@ if (!process.env.PRISMATA_MODEL_DIR && files.length) {
     if (z.min && !SZ.min[z.min]) fail(`${w}: sizing min "${z.min}" is not in record/sizing.json`);
     if (z.max && !SZ.max[z.max]) fail(`${w}: sizing max "${z.max}" is not in record/sizing.json`);
     if (z.exception && !SZ.exceptions[z.exception]) fail(`${w}: sizing exception "${z.exception}" is not in record/sizing.json`);
+    // RS-1 (26 December 2026): a rule that rearranges a component's parts names the step between them
+    if (z.below && SZ.between[z.below] && !z.between) fail(`${w}: its rule "${z.below}" rearranges its parts, and it names no step between them (record/sizing.json between)`);
+    if (z.between && !STEPS[z.between] && !(z.between === 'relationship' && z.below === 'stack')) fail(`${w}: sizing between "${z.between}" is not a spacing step (record/spacing.json)`);
+    if (z.between && !(z.below && SZ.between[z.below])) fail(`${w}: it names the step "${z.between}" and has no rule that rearranges its parts`);
     if (z.min && SZ.min[z.min]) for (const d of ['comfortable', 'compact']) if (!fits(SZ.min[z.min].value, d)) fail(`${w}: its minimum ${z.min} is wider than the ${SZ.screen.smallest}pt screen's ${d} column`);
   }
 }

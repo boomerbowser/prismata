@@ -49,6 +49,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "card"
       }
     },
@@ -189,6 +190,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "column"
       }
     },
@@ -223,6 +225,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "column"
       }
     },
@@ -338,7 +341,8 @@
       "summary": "A small count or label attached to a host element.",
       "sizing": {
         "kind": "hug",
-        "below": "wrap"
+        "below": "wrap",
+        "between": "item"
       }
     },
     {
@@ -380,7 +384,8 @@
       "summary": "A semantic symbol in a circular well, followed by a visible word.",
       "sizing": {
         "kind": "hug",
-        "below": "wrap"
+        "below": "wrap",
+        "between": "item"
       }
     },
     {
@@ -504,6 +509,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "column"
       }
     },
@@ -549,6 +555,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "column"
       }
     },
@@ -590,6 +597,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "column"
       }
     },
@@ -627,6 +635,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "column"
       }
     },
@@ -713,6 +722,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "card"
       }
     },
@@ -781,7 +791,8 @@
       "summary": "A small raised key cap representing a physical key.",
       "sizing": {
         "kind": "hug",
-        "below": "wrap"
+        "below": "wrap",
+        "between": "item"
       }
     },
     {
@@ -893,7 +904,8 @@
       "summary": "Descriptive text accompanying media, placed below or over the media surface.",
       "sizing": {
         "kind": "fill",
-        "below": "wrap"
+        "below": "wrap",
+        "between": "item"
       }
     },
     {
@@ -976,6 +988,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "column"
       }
     },
@@ -1084,7 +1097,8 @@
       "summary": "A number that animates digit by digit when it changes.",
       "sizing": {
         "kind": "hug",
-        "below": "wrap"
+        "below": "wrap",
+        "between": "item"
       }
     },
     {
@@ -1152,7 +1166,8 @@
       "summary": "Content that scrolls continuously along one axis.",
       "sizing": {
         "kind": "fill",
-        "below": "wrap"
+        "below": "wrap",
+        "between": "item"
       }
     },
     {
@@ -1187,7 +1202,8 @@
       "summary": "A badge positioned over the corner of another element.",
       "sizing": {
         "kind": "hug",
-        "below": "wrap"
+        "below": "wrap",
+        "between": "item"
       }
     },
     {
@@ -1226,6 +1242,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "column"
       }
     },
@@ -1303,6 +1320,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "card"
       }
     },
@@ -1343,6 +1361,7 @@
       "sizing": {
         "kind": "fill",
         "below": "stack",
+        "between": "relationship",
         "min": "card"
       }
     },
@@ -1379,7 +1398,8 @@
       "summary": "Direction and magnitude of a change.",
       "sizing": {
         "kind": "hug",
-        "below": "wrap"
+        "below": "wrap",
+        "between": "item"
       }
     },
     {
@@ -1417,7 +1437,8 @@
       "summary": "A compact signed change.",
       "sizing": {
         "kind": "hug",
-        "below": "wrap"
+        "below": "wrap",
+        "between": "item"
       }
     }
   ]

@@ -36,6 +36,7 @@
       "sizing": {
         "kind": "ratio",
         "below": "simplify",
+        "between": "item",
         "min": "card"
       }
     },
@@ -76,6 +77,7 @@
       "sizing": {
         "kind": "ratio",
         "below": "simplify",
+        "between": "item",
         "min": "card"
       }
     },
@@ -115,6 +117,7 @@
       "sizing": {
         "kind": "ratio",
         "below": "simplify",
+        "between": "item",
         "min": "card"
       }
     },
@@ -150,6 +153,7 @@
       "sizing": {
         "kind": "ratio",
         "below": "simplify",
+        "between": "item",
         "min": "card"
       }
     },
@@ -188,6 +192,7 @@
       "sizing": {
         "kind": "ratio",
         "below": "simplify",
+        "between": "item",
         "min": "card"
       }
     },
@@ -223,6 +228,7 @@
       "sizing": {
         "kind": "ratio",
         "below": "simplify",
+        "between": "item",
         "min": "card"
       }
     },
@@ -258,6 +264,7 @@
       "sizing": {
         "kind": "ratio",
         "below": "simplify",
+        "between": "item",
         "min": "card"
       }
     },
@@ -294,6 +301,7 @@
       "sizing": {
         "kind": "ratio",
         "below": "simplify",
+        "between": "item",
         "min": "card"
       }
     },
@@ -327,6 +335,7 @@
       "sizing": {
         "kind": "fill",
         "below": "simplify",
+        "between": "item",
         "min": "progress"
       }
     },
@@ -393,6 +402,7 @@
       "sizing": {
         "kind": "ratio",
         "below": "simplify",
+        "between": "item",
         "min": "card"
       }
     },
@@ -428,6 +438,7 @@
       "sizing": {
         "kind": "ratio",
         "below": "simplify",
+        "between": "item",
         "min": "card"
       }
     },
@@ -465,7 +476,8 @@
       "summary": "Names the series in a chart and toggles them.",
       "sizing": {
         "kind": "fill",
-        "below": "wrap"
+        "below": "wrap",
+        "between": "item"
       }
     },
     {
@@ -538,6 +550,7 @@
       "sizing": {
         "kind": "ratio",
         "below": "simplify",
+        "between": "item",
         "min": "card"
       }
     },
@@ -573,6 +586,7 @@
       "sizing": {
         "kind": "ratio",
         "below": "simplify",
+        "between": "item",
         "min": "card"
       }
     },
@@ -608,6 +622,7 @@
       "sizing": {
         "kind": "ratio",
         "below": "simplify",
+        "between": "item",
         "min": "card"
       }
     },
@@ -643,6 +658,7 @@
       "sizing": {
         "kind": "ratio",
         "below": "simplify",
+        "between": "item",
         "min": "card"
       }
     },
@@ -678,6 +694,7 @@
       "sizing": {
         "kind": "ratio",
         "below": "simplify",
+        "between": "item",
         "min": "card"
       }
     },
@@ -711,6 +728,7 @@
       "sizing": {
         "kind": "fill",
         "below": "simplify",
+        "between": "item",
         "min": "progress"
       }
     },
@@ -746,6 +764,7 @@
       "sizing": {
         "kind": "ratio",
         "below": "simplify",
+        "between": "item",
         "min": "card"
       }
     },
@@ -781,6 +800,7 @@
       "sizing": {
         "kind": "ratio",
         "below": "simplify",
+        "between": "item",
         "min": "card"
       }
     },
@@ -816,6 +836,7 @@
       "sizing": {
         "kind": "ratio",
         "below": "simplify",
+        "between": "item",
         "min": "card"
       }
     },
@@ -851,6 +872,7 @@
       "sizing": {
         "kind": "ratio",
         "below": "simplify",
+        "between": "item",
         "min": "card"
       }
     }
