@@ -6,6 +6,13 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+### Added
+
+- `docs/accessibility.md` has "A hovered pad's label": the label's contrast on a primary and a
+  secondary pad at rest and hovered, in every palette, computed by the resolver.
+- `docs/components.md` has "Which components hover": the seven families HP-1 gave a hover, and
+  the six components that keep none, read from the baseline's record.
+
 ## [5.25.0] - 2026-12-28
 
 Prismata 5.25 carries the pointer states Meridian approved on 28 December (HP-1,

@@ -357,6 +357,58 @@ function contrastFigures() {
   ].join('\n');
 }
 
+/* The label on a hovered primary or secondary pad (HP-1): the resolver's own colours, in every palette.
+   The amount and the modes it applies in are the record's (pointerStates.contrast in prismata.json). */
+function hoverContrastTable() {
+  const P = require(path.join(ROOT, 'packages/npm/assets/prismata.js'));
+  const data = read('packages/npm/tokens/prismata.json'), HC = data.pointerStates.contrast;
+  const hex = (c) => (/^#/.test(c) ? c : '#' + c.match(/\d+/g).slice(0, 3).map((n) => (+n).toString(16).padStart(2, '0')).join(''));
+  const rows = [], lows = { rest: Infinity, hover: Infinity };
+  for (const palette of Object.keys(data.palettes)) for (const mode of HC.modes) {
+    const t = P.resolve({ palette }, mode), cells = [];
+    for (const role of HC.pads) {
+      const rest = P.contrast(hex(t[`--pr-on-${role}`]), hex(t[`--pr-${role}`]));
+      const hover = P.contrast(hex(t[`--pr-on-${role}`]), hex(t[`--pr-button-hover-${role}`]));
+      lows.rest = Math.min(lows.rest, rest); lows.hover = Math.min(lows.hover, hover);
+      cells.push(`${rest.toFixed(2)}:1`, `${hover.toFixed(2)}:1`);
+    }
+    rows.push(`| ${palette}, ${mode} | ${cells.join(' | ')} |`);
+  }
+  const pct = `${Math.round(HC.amount * 100)}%`, other = ['light', 'dark'].filter((m) => !HC.modes.includes(m));
+  return [
+    `In ${HC.modes.join(' and ')} mode a hovered ${HC.pads.join(' or ')} pad is its role mixed ${pct} toward black`,
+    '(HP-1; `pointerStates.contrast` in `prismata.json`). Hover lights the pad from above, so its label',
+    'sits on a lighter ground than at rest, and the darker pad gives that back. The figures are the label',
+    'on the pad\'s flat colour, before hover\'s lights:',
+    '',
+    `| Palette | ${HC.pads.map((r) => `${r[0].toUpperCase() + r.slice(1)}, at rest | ${r[0].toUpperCase() + r.slice(1)}, hovered`).join(' | ')} |`,
+    `|---|${HC.pads.map(() => '---|---|').join('')}`,
+    ...rows,
+    '',
+    `The lowest is ${lows.rest.toFixed(2)}:1 at rest and ${lows.hover.toFixed(2)}:1 hovered.` +
+      (other.length ? ` ${other.map((m) => m[0].toUpperCase() + m.slice(1)).join(' and ')} mode keeps the role itself: its pads are light and their labels dark, so a darker pad would lower the contrast.` : ''),
+    'A finished checkout step\'s ink (`--pr-step-done-ink`) is darkened by the same rule.',
+  ].join('\n');
+}
+
+/* The components that keep no hover, and why (HP-1): the record's own list. */
+function noHoverList() {
+  const H = JSON.parse(fs.readFileSync(path.join(ROOT, 'baseline/record/seed.json'), 'utf8')).pointerStates.hover;
+  const total = Object.values(H.families).reduce((n, f) => n + f.ids.length, 0);
+  const why = H.none.why[0].toLowerCase() + H.none.why.slice(1);
+  return [
+    `HP-1 gave ${total} components a hover, in ${Object.keys(H.families).length} families. Each is drawn convex:`,
+    '',
+    '| Family | Components |',
+    '|---|---|',
+    ...Object.entries(H.families).map(([name, f]) => `| ${name[0].toUpperCase() + name.slice(1)} (${f.ids.length}) | ${f.ids.map((id) => `\`${id}\``).join(', ')} |`),
+    '',
+    `${H.none.ids.length} components keep no hover: ${H.none.ids.map((id) => `\`${id}\``).join(', ')}.`,
+    `They have ${why}.`,
+    ...(H.none.already && H.none.already.length ? ['', `Already drawn before HP-1 under another name: ${H.none.already.map((s) => s.replace(/^(\S+)/, '`$1`')).join(', ')}.`] : []),
+  ].join('\n');
+}
+
 function iconFigures() {
   const sprite = fs.readFileSync(path.join(ROOT, 'packages/npm/assets/icons.svg'), 'utf8');
   const ui = (sprite.match(/<symbol /g) || []).length;
@@ -512,6 +564,8 @@ const changed = [
   replaceSection('packages/npm/docs/components.md', 'sizing', sizingTables()),
   replaceSection('packages/npm/docs/components.md', 'growth', growthTable()),
   replaceSection('packages/npm/docs/accessibility.md', 'contrast', contrastFigures()),
+  replaceSection('packages/npm/docs/accessibility.md', 'hover-contrast', hoverContrastTable()),
+  replaceSection('packages/npm/docs/components.md', 'hover-components', noHoverList()),
   replaceSection('packages/npm/docs/icons.md', 'icon-counts', iconFigures()),
   replaceSection('packages/npm/docs/icons.md', 'icon-construction', iconConstruction()),
   replaceSection('packages/npm/docs/icons.md', 'icon-groups', iconGroups()),
