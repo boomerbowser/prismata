@@ -73,7 +73,7 @@ import java.io.InputStream
 
 /**
  * Core's files that a library bundles, as resources of this package. Each path is relative to the
- * package's resource folder; [open] reads one. They are the same files core's other packages carry.
+ * package's resource folder (/prismata/core/); [open] reads one. They are the same files core's other packages carry.
  */
 public object PrismataAssets {
     /** Manrope, Prismata's typeface, as the TrueType file an application loads. */
@@ -120,7 +120,8 @@ ${list('COMPONENT_MODEL', 'The component model: its JSON files, under `component
 ${list('REGISTERS', 'The platform registers: one JSON file per system, under `registers/`.', registers.map((f) => `registers/${f}`))}
     /** Opens one of the files above. The caller closes it. */
     public fun open(path: String): InputStream =
-        requireNotNull(PrismataAssets::class.java.getResourceAsStream(path)) { "prismata-core has no file $path" }
+        // An absolute path: a minified application may move this class, and its files stay where they are.
+        requireNotNull(PrismataAssets::class.java.getResourceAsStream("/prismata/core/$path")) { "prismata-core has no file $path" }
 
     /** Reads one of the files above as text. */
     public fun text(path: String): String = open(path).use { it.readBytes().toString(Charsets.UTF_8) }

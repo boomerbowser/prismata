@@ -154,7 +154,9 @@ registers, so Prismata Rust needs nothing from the npm package. These are left:
   later"). To publish it Meridian creates a Sonatype Central account, verifies the group id, adds a
   signing key and a token to this repository, and rules the licence of the package's own code. Still to
   write: the component model, motion recipes and palettes as typed Kotlin, a port of the resolver held to
-  the conformance vectors, and an artifact for the sound recordings (its name is Meridian's).
+  the conformance vectors, and an artifact for the sound recordings (its name is Meridian's). The package
+  is JVM-only (`kotlin("jvm")`, `java.io`), so Compose Multiplatform (PD-4) needs a later step. Gradle is
+  not pinned as cargo is: the gate uses whichever Gradle is installed (9.9.3 on this Mac).
 
 ### D-51. Questions for Meridian the libraries raised (26 December 2026)
 

@@ -540,7 +540,7 @@ public data class PrismataEm(val em: Double)
 /** A duration in milliseconds. */
 public data class PrismataDuration(val ms: Double) {
     /** The same duration in seconds. */
-    val seconds: Double get() = ms / 1000
+    public val seconds: Double get() = ms / 1000
 }
 
 /** A cubic Bézier timing curve. */

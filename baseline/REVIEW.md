@@ -3472,3 +3472,15 @@ question card whether the crate should name Lucide's licence as it names the fon
 
 `prismata-core`'s licence is `(MIT OR Apache-2.0) AND OFL-1.1 AND ISC` from 5.16.0. Lucide's licence text
 travels in the crate, and each icon says whether it is Lucide's.
+
+## 2026-12-27 — Core's Kotlin package: its group id and when it is published
+
+Asked by question card before the package was built.
+
+- **The Maven group id** for core's Kotlin package and Prismata Compose, which the Compose plan (PD-1)
+  left for Meridian: "io.github.boomerbowser (Recommended)". The artifacts are
+  `io.github.boomerbowser:prismata-core` and `io.github.boomerbowser:prismata-compose`.
+- **When it is published**, since Prismata Compose has no code yet and Maven Central needs an account,
+  a verified group id, a signing key and a token: "Build it now, publish later (Recommended)".
+
+The package is in `packages/kotlin/` from 5.17.0, built and tested by core's gate and not published.
