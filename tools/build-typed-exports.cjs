@@ -6,6 +6,9 @@
  *   packages/swift/                       the Swift package PrismataCore (Q-2 A): Package.swift and
  *                                         Sources/PrismataCore/, released by tag to the release-only
  *                                         repository Meridian creates (Q-3 A)
+ *   packages/kotlin/                      the Kotlin package prismata-core (Maven group
+ *                                         io.github.boomerbowser): Prismata.kt and PrismataTypes.kt,
+ *                                         plain Kotlin with no Android or Compose dependency
  *   packages/npm/exports/prismata-tokens.rs  one Rust module, for Prismata Rust's adapter
  *   packages/npm/exports/prismata-typed.ts   the same in TypeScript, as numbers (@prismata/core/typed),
  *                                         for Prismata React Native (X-1) and any library that draws
@@ -32,6 +35,7 @@ const NPM = path.join(ROOT, 'packages/npm');
 const SWIFT = path.join(ROOT, 'packages/swift');
 const RUST_OUT = path.join(NPM, 'exports/prismata-tokens.rs');
 const TS_OUT = path.join(NPM, 'exports/prismata-typed.ts');
+const KOTLIN = path.join(ROOT, 'packages/kotlin/src/main/kotlin/prismata/core');
 
 /* ---------- reading values ---------- */
 
@@ -478,14 +482,122 @@ export interface PrismataShadowLayer { readonly inset: boolean; readonly x: numb
   return s;
 }
 
+/* ---------- Kotlin ---------- */
+
+const KOTLIN_KEYWORDS = new Set(['as', 'break', 'class', 'continue', 'do', 'else', 'false', 'for', 'fun', 'if', 'in', 'interface', 'is', 'null', 'object', 'package', 'return', 'super', 'this', 'throw', 'true', 'try', 'typealias', 'typeof', 'val', 'var', 'when', 'while']);
+const kotlinName = (k) => {
+  let s = k.replace(/[^A-Za-z0-9]+(.)?/g, (_, c) => (c ? c.toUpperCase() : ''));
+  if (/^\d/.test(s)) s = '_' + s;
+  return KOTLIN_KEYWORDS.has(s) ? '`' + s + '`' : s;
+};
+
+function kotlinValue(v) {
+  switch (v.t) {
+    case 'color': return `PrismataColor(${f64(v.r)}, ${f64(v.g)}, ${f64(v.b)}, ${f64(v.a)})`;
+    case 'length': return `PrismataLength(${f64(v.pt)})`;
+    case 'em': return `PrismataEm(${f64(v.em)})`;
+    case 'duration': return `PrismataDuration(${f64(v.ms)})`;
+    case 'number': return f64(v.v);
+    case 'bezier': return `PrismataCurve(${f64(v.x1)}, ${f64(v.y1)}, ${f64(v.x2)}, ${f64(v.y2)})`;
+    case 'bool': return String(v.v);
+    case 'string': return str(v.v).replace(/\$/g, () => '\\$');
+    case 'shadow': return 'listOf(' + v.layers.map((l) => `PrismataShadowLayer(${l.inset}, ${f64(l.x)}, ${f64(l.y)}, ${f64(l.blur)}, ${f64(l.spread)}, ${l.ink.role ? `PrismataInk.Role(${str(l.ink.role)}, ${l.ink.alpha == null ? 'null' : f64(l.ink.alpha)})` : `PrismataInk.Color(${kotlinValue(l.ink.color)})`})`).join(', ') + ')';
+    default: throw new Error(v.t);
+  }
+}
+const kotlinType = (v) => ({ color: 'PrismataColor', length: 'PrismataLength', em: 'PrismataEm', duration: 'PrismataDuration', number: 'Double', bezier: 'PrismataCurve', bool: 'Boolean', string: 'String', shadow: 'List<PrismataShadowLayer>' }[v.t]);
+/* A number, a truth value and a string are compile-time constants on the JVM; the rest are objects. */
+const kotlinConst = (v) => ['number', 'bool', 'string'].includes(v.t);
+
+function kotlinNode(name, node, depth, where) {
+  const pad = '    '.repeat(depth);
+  if (node.t) return `${pad}public ${kotlinConst(node) ? 'const val' : 'val'} ${kotlinName(name)}: ${kotlinType(node)} = ${kotlinValue(node)}\n`;
+  // Each nested object is a class file of its own, and a Mac's file system does not tell case apart.
+  const seen = new Map();
+  for (const k of Object.keys(node)) {
+    const lower = kotlinName(k).toLowerCase();
+    if (seen.has(lower)) throw new Error(`typed-exports: ${[...where, name].join('.')} holds ${seen.get(lower)} and ${k}, one name to a file system that ignores case`);
+    seen.set(lower, k);
+  }
+  let s = `${pad}public object ${kotlinName(name)} {\n`;
+  for (const [k, v] of Object.entries(node)) s += kotlinNode(k, v, depth + 1, [...where, name]);
+  return s + `${pad}}\n`;
+}
+
+function kotlinFiles(t, version) {
+  const types = `${BANNER('//', version)}
+package prismata.core
+
+/** An sRGB colour, encoded (not linear), each channel 0 to 1. */
+public data class PrismataColor(val red: Double, val green: Double, val blue: Double, val alpha: Double)
+
+/** A length in points: 1pt is 1 Android dp, 1 iOS point and 1 CSS px. */
+public data class PrismataLength(val pt: Double)
+
+/** A length relative to the type size, as letter-spacing is: multiply by the size in pt. */
+public data class PrismataEm(val em: Double)
+
+/** A duration in milliseconds. */
+public data class PrismataDuration(val ms: Double) {
+    /** The same duration in seconds. */
+    public val seconds: Double get() = ms / 1000
+}
+
+/** A cubic Bézier timing curve. */
+public data class PrismataCurve(val x1: Double, val y1: Double, val x2: Double, val y2: Double)
+
+/**
+ * What a shadow layer is inked with: a palette role (resolved against the palette and mode in use,
+ * at the given alpha when there is one) or a colour.
+ */
+public sealed interface PrismataInk {
+    /** A palette role by name, at [alpha] when it is not null. */
+    public data class Role(val role: String, val alpha: Double?) : PrismataInk
+
+    /** A colour. */
+    public data class Color(val color: PrismataColor) : PrismataInk
+}
+
+/** One layer of a shadow, in paint order. Lengths in pt; [blur] is the CSS blur radius. */
+public data class PrismataShadowLayer(
+    val inset: Boolean,
+    val x: Double,
+    val y: Double,
+    val blur: Double,
+    val spread: Double,
+    val ink: PrismataInk,
+)
+`;
+  let values = `${BANNER('//', version)}
+@file:Suppress("ClassName", "ObjectPropertyName", "unused", "RedundantVisibilityModifier")
+
+package prismata.core
+
+/**
+ * Every Prismata value, typed. \`tokens\` follows the DTCG source's tiers; \`floors\` are the spacing
+ * floors by density; \`states\` are the resolved control states by palette and mode; \`sizing\` and
+ * \`room\` are the sizing contract and the television distance. The names are core's own, as the Swift
+ * package and the Rust crate spell them.
+ */
+public object Prismata {
+    /** The core release these values are from. */
+    public const val version: String = ${str(version)}
+`;
+  for (const [k, v] of Object.entries(t)) values += kotlinNode(k, v, 1, ['Prismata']);
+  values += '}\n';
+  return { 'PrismataTypes.kt': types, 'Prismata.kt': values };
+}
+
 function build() {
   const version = JSON.parse(fs.readFileSync(path.join(NPM, 'package.json'), 'utf8')).version;
   const t = tree();
-  return { swift: swiftFiles(t, version), rust: rustFile(t, version), ts: tsFile(t, version), tree: t };
+  return { swift: swiftFiles(t, version), rust: rustFile(t, version), ts: tsFile(t, version), kotlin: kotlinFiles(t, version), tree: t };
 }
 
 if (require.main === module) {
-  const { swift, rust, ts, tree: t } = build();
+  const { swift, rust, ts, kotlin, tree: t } = build();
+  fs.mkdirSync(KOTLIN, { recursive: true });
+  for (const [name, text] of Object.entries(kotlin)) fs.writeFileSync(path.join(KOTLIN, name), text);
   for (const [rel, text] of Object.entries(swift)) {
     fs.mkdirSync(path.dirname(path.join(SWIFT, rel)), { recursive: true });
     fs.writeFileSync(path.join(SWIFT, rel), text);
@@ -495,4 +607,4 @@ if (require.main === module) {
   console.log(`Wrote packages/swift/, exports/prismata-tokens.rs and exports/prismata-typed.ts: ${leaves(t).length} typed values.`);
 }
 
-module.exports = { build, tree, leaves, swiftName, rustMod, rustConst, colour };
+module.exports = { build, tree, leaves, swiftName, kotlinName, rustMod, rustConst, colour };

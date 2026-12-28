@@ -33,3 +33,6 @@ baseline/record/native-boards/
 
 # Cargo's build output for packages/cargo
 packages/cargo/target/
+packages/kotlin/build/
+packages/kotlin/.gradle/
+packages/kotlin/.kotlin/
