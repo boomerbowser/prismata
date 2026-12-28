@@ -2545,7 +2545,8 @@
          "when": [
           "at-rest",
           "dragging",
-          "focus-visible"
+          "focus-visible",
+          "hover"
          ]
         },
         {
@@ -2619,7 +2620,8 @@
          "when": [
           "at-rest",
           "playing",
-          "focus-visible"
+          "focus-visible",
+          "hover"
          ]
         }
        ]
@@ -2654,6 +2656,14 @@
    "states": {
     "at-rest": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Row 2": {
+       "family": "convex"
+      }
+     }
     },
     "playing": {
      "family": "dipped"
@@ -3573,7 +3583,8 @@
        "parts": [],
        "when": [
         "at-rest",
-        "focus-visible"
+        "focus-visible",
+        "hover"
        ]
       },
       {
@@ -3615,6 +3626,14 @@
    "states": {
     "at-rest": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Choose 1": {
+       "family": "convex"
+      }
+     }
     },
     "recommended": {
      "family": "signal",

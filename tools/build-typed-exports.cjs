@@ -199,10 +199,12 @@ function statesTree() {
         const st = s[name];
         const e = { shadow: stateShadow(st.layers), offset: length(st.offset), lightOpacity: { t: 'number', v: st.lightOpacity } };
         if (st.padSqueeze != null) e.padSqueeze = length(st.padSqueeze);
+        if (st.pads) e.pads = Object.fromEntries(Object.entries(st.pads).map(([role, v]) => [role, colour(v)])); // HP-1: the hovered primary and secondary pads
         m[name] = e;
       }
       m.selectedTint = colour(s.selectedTint);
       m.skeleton = { bone: colour(s.skeleton.bone) };
+      m.stepDoneInk = colour(s.stepDoneInk); // HP-1: a finished checkout step's words
       m.quietDarkWash = colour(s.quietDarkWash);
       m.loadingRing = { size: length(s.loadingRing.size), stroke: length(s.loadingRing.stroke), gap: length(s.loadingRing.gap), trackInk: colour(s.loadingRing.trackInk) };
       out[palette][mode] = m;

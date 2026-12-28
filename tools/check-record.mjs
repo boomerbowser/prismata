@@ -189,6 +189,10 @@ function checkStates({ record, want, env, mode, palette, compare }) {
   // selected tint (R-31, R-39)
   const T = record.selectedTint, tint = want.colours[T.role];
   compare('selected tint', `${T.role} at ${T.alpha[mode]}`, () => ({ value: env['--pr-selected-tint'], same: sameColour(colour(env['--pr-selected-tint'], env), rgbaOf(tint.rgb, T.alpha[mode])) }));
+  // HP-1: a hovered primary or secondary pad and a finished step's words, mixed toward black in the modes the record names
+  { const HC = record.pointerStates.contrast, on = HC.modes.includes(mode), mixed = (role) => want.colours[role].rgb.map((v) => (on ? Math.round(v * (1 - HC.amount)) : v));
+    for (const role of HC.pads) compare(`hovered ${role} pad (HP-1)`, `rgb(${mixed(role).join(', ')})`, () => ({ value: env[`--pr-button-hover-${role}`], same: sameColour(colour(env[`--pr-button-hover-${role}`], env), rgbaOf(mixed(role), 1)) }));
+    compare('finished step ink (HP-1)', `rgb(${mixed('primary').join(', ')})`, () => ({ value: env['--pr-step-done-ink'], same: sameColour(colour(env['--pr-step-done-ink'], env), rgbaOf(mixed('primary'), 1)) })); }
   // skeleton (R-8, R-44 5A)
   const sk = record.skeleton, fill = want.colours[sk.fill].rgb, toward = want.colours[ruled.q13.bone.role].rgb;
   const boneWant = mode === 'dark' ? fill.map((v, i) => Math.round(v + (toward[i] - v) * ruled.q13.bone.amount)) : fill;

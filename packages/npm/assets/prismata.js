@@ -166,6 +166,13 @@
       out[`--pr-button-${st}-light-opacity`]=String(S.lightOpacity==null?1:S.lightOpacity);
     });
     out['--pr-button-pressed-pad-squeeze']=`${K.pressed.padSqueeze}px`;
+    /* HP-1: in the modes the record names, a hovered primary or secondary pad and a finished checkout
+       step's words are mixed toward black, so the label over hover's lights reads at 4.5:1. In every
+       other mode they are the role as it is. */
+    const HC=data.pointerStates.contrast,darker=HC.modes.includes(mode);
+    const hoverInk=role=>darker?`rgb(${inkOf({role,toward:'black',amount:HC.amount}).join(', ')})`:tokens['--pr-'+role];
+    for(const role of HC.pads)out[`--pr-button-hover-${role}`]=hoverInk(role);
+    out['--pr-step-done-ink']=hoverInk('primary');
     /* Hover's convex shell, and the bulge across the pad (the face), whose edges are inner layers. */
     const convex=forMode(K.hover.convex);
     const stopOf=(st,at)=>({c:inkOf(st),a:forMode(st.alpha),at});

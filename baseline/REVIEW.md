@@ -3519,3 +3519,104 @@ Asked by question card, in two batches. Each question is given as asked, then th
 - **The pin input at 5 digits and at 7 or more.** "Prismata React gives a 5-digit pin, and 7 digits or more,
   the same sizes as the 6-digit drawing. Is that right?": "Yes, 5 and up as the 6-digit one (Recommended)".
   Core records the rule in the model; no new drawing.
+
+## 2026-12-28 — HP-1 approved: hover on 52 components, a pressed entry, the rail's entry, 4% darker hovered fills
+
+Asked by question card after the drawings were shown on the companion page "Pointer states proposal".
+Each question is given as asked, then the answer.
+
+- **Hover.** "The Pointer states proposal page … draws a hover for 52 components that have none, in seven
+  families: fields, toggles, cells, ranges, entries, links, actions. Each takes the hover its nearest
+  relative already has in the baseline. Seven components stay without one. Approve the hover drawings?":
+  "Approve all seven families (Recommended)". The 52 hovers enter the baseline as drawn. App bar, view
+  stack, focus mode, affix, skip link and focusable have none; the date range picker keeps its hover
+  preview.
+- **Pressed.** "Section "A pressed navigation entry" on the same page draws a pressed state for the
+  navigation link, rail entry and dock destination: the entry dips, as the bottom navigation's destination
+  does, without the selected tint, so pressed and current stay different. Approve it?": "Approve as drawn
+  (Recommended)".
+- **The rail's entry.** "Rail entries sit 4pt apart. Drawn as the navigation link, a hovered or pressed rail
+  entry is a second raised pill 1pt to 4pt from the current entry's pill, under the 16pt floor for surfaces
+  side by side. … Which should the rail use?": "No raised pill (Recommended)". In a rail the entry takes the
+  hover face, or a dipped patch when pressed, 4pt inside its row, as the dock's destinations do. The
+  raised-pill drawing is not built.
+- **Contrast.** "Light mode only: white labels on hovered secondary buttons measure 4.33 to 4.37 on the
+  Sketch board in seven of eight palettes (4.5 is needed); hovered primary is under in four. … At 4% the
+  lowest label is 4.57, at 6% it is 4.71. The board and React's browser measure differ by about 0.06. Which
+  amount?": "4% darker (Recommended)". In light mode the hovered primary and secondary pads are mixed 4%
+  toward black, and a finished checkout step's words the same. Dark mode stays as it is.
+
+## 2026-12-28 — HP-1 built into the baseline
+
+The four answers above are in the record (`refinements.json`, entry HP-1; `seed.json`, `pointerStates`)
+and the builder. All ten documents were rebuilt and each compared with its committed build, value for
+value.
+
+- Unchanged: 02 Guides (1,704,344 values), 03 Motion (1,425,225), 08 Charts (3,196,342). Their
+  committed builds stay, with stamps verified against the new builder and record.
+- Changed, with each difference named: 01 Foundations has four values, the hovered primary pad on the
+  Elevation guide at 4% darker in light mode. 04, 05, 06, 07, 09 and 10 differ in the 52 components'
+  hover cells, the pressed cells of the navigation link, rail and dock, the hovered primary and secondary
+  pads in light mode, the finished checkout step's words and tick in light mode, and the boards and
+  all-palettes sheets that grew to hold the new cells. Every other component on those boards moved and
+  changed in nothing else.
+- `tools/check.mjs` passes on the ten documents. Its added-state rule now names 19A and HP-1
+  and allows no other added state: hover maps to convex, pressed to dipped. A hovered swatch is checked as
+  drawn (raised under its colour, no face over it), a hovered breadcrumb by its 2pt underline, a hovered
+  step by its face. `tools/check-pointer.mjs` is new: it checks 37 hovered pads and 31 finished steps
+  against the record's 4%, and 36 rail entries for one raised pill and a 4pt inset. `tools/plant-pointer.mjs`
+  plants seven faults against it, all caught, and a clean copy passes. Spacing: 1,188 cells, 9,053
+  measures at or above the floors.
+- Looked at: the new cells on the Navigation boards in light and dark and on the Commerce and Choices
+  boards in light, beside the state before each, from the rebuilt documents. The others are drawn by the
+  cell functions the approved proposal board used, which was looked at whole in both modes.
+- `ALL=1 node tools/check.mjs` prints every failure; without it the list still stops at 40.
+
+### The all-palettes sheets keep the states they showed
+
+An all-palettes sheet shows one state of each family for a component, in all eight palettes. The first
+build took the first state of each family, so an added hover or pressed state replaced four states the
+sheets had shown since they were drawn: the navigation link's current entry, the dropzone's accepting
+state, the upload zone's drag-over and the drag handle's drop target. 19A displaced none, so no ruling
+covered it. The builder now takes an added state for a sheet only where the catalogue names no state of
+that family (`paletteSheetPick`), and `tools/check.mjs` expects the same picks.
+
+All ten documents were rebuilt again and each compared with the build before it, value for value. Seven
+are the same: 01, 02, 03, 06, 08, 09 and 10. Three differ, on their all-palettes sheets alone: 04 Actions
+and inputs in 118,672 values, 05 Navigation, overlays and feedback in 37,424, and 07 Layout and utility in
+122,432. Every one of those values belongs to the four restored states, the four added states that had
+taken their places, or the order of the layers in a palette's group. No component board changed.
+
+Two of the rebuilt documents, 04 and 05, were saved again after their build with the layer list's
+expanded state changed on their first boards and nothing else (108 and 392 values). Their stamps no
+longer named them, so both were built once more. Each new build differs from the re-saved copy in
+that state alone.
+
+`tools/plant-pointer.mjs` gained four faults planted in the record: a hover in the wrong family, a hover
+no ruling gives, a component in two hover families, and a link whose hover is not its underline. The
+swatch and stepper branches read only the drawing and have no plant.
+
+One line is left as written: the builder's comment above `addedTag` still calls HP-1 a proposal. It is
+corrected with the next change to the baseline, because an edit to the builder would mark all ten
+documents stale.
+
+Looked at after this rebuild, from the exported boards: the five dark input boards whole (choices,
+selects, pickers, sliders and dials, files and forms), the dark Commerce board's steps, payment and
+shipping rows, and the navigation sheet in light. Each new hover is convex, lit along its upper edge in
+the palette's colour, and reads apart from rest, selected, focus and the convex states that were there
+before it (accepting, drag-over). Not looked at again: the hover cells on the dark Utility, Blocks and
+Data display boards, which the same cell functions draw. The four restored states were looked at on the
+Prism rows of their sheets in light and dark: the navigation link's current entry beside its hover, the
+dropzone accepting, the upload zone's drag-over and the drag handle's drop target, each where it was.
+
+The board pictures and the reference set were exported again (262 boards, 34 reference pictures), and
+`record/boards-release.json` names v5.25.0, the release that carries their archive.
+
+### The pointer-states proposal is retired
+
+HP-1's four answers are built: the 52 hovers, the three pressed entries, the rail's entry and the 4%
+darker fills are in the record, the builder, the ten documents and their checks, as the entry above
+names them. Nothing else read the proposal's folder. `baseline/proposals/pointer-states` went to the
+Trash as "pointer-states (HP-1, approved by Meridian 28 Dec 2026)": its two Sketch documents and the
+pictures its page showed. The page's local copy was in git and is in its history. The record's own entry for HP-1 is unchanged, because
+its status is copied into `seed.json` and an edit would mark every document stale.

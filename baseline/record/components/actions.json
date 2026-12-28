@@ -530,7 +530,16 @@
       "iconSize": 24
      }
     }
-   ]
+   ],
+   "states": {
+    "hover": {
+     "parts": {
+      "Trigger": {
+       "family": "convex"
+      }
+     }
+    }
+   }
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
  "$about": "The GitHub release whose archive holds the board pictures that match boards-hashes.json and native-boards-hashes.json. Change it with the version that changes a picture. Fetch them with: node baseline/tools/boards-archive.mjs fetch",
- "release": "v5.14.0",
+ "release": "v5.25.0",
  "archive": "prismata-boards.zip"
 }

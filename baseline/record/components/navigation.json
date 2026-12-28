@@ -49,7 +49,8 @@
      "drawnAs": "Shell",
      "when": [
       "hover",
-      "current"
+      "current",
+      "pressed"
      ]
     },
     {
@@ -119,14 +120,18 @@
          "type": "label",
          "when": [
           "expanded",
-          "narrow"
+          "narrow",
+          "hover",
+          "pressed"
          ]
         },
         {
          "name": "Location dot",
          "kind": "mark",
          "when": [
-          "expanded"
+          "expanded",
+          "hover",
+          "pressed"
          ]
         }
        ]
@@ -147,10 +152,15 @@
          "type": "label",
          "when": [
           "expanded",
-          "narrow"
+          "narrow",
+          "hover",
+          "pressed"
          ]
         }
-       ]
+       ],
+       "geometry": {
+        "stateInset": "pointerStates.rail.inset"
+       }
       },
       {
        "name": "Destination 3",
@@ -168,7 +178,9 @@
          "type": "label",
          "when": [
           "expanded",
-          "narrow"
+          "narrow",
+          "hover",
+          "pressed"
          ]
         }
        ]
@@ -189,14 +201,32 @@
          "type": "label",
          "when": [
           "expanded",
-          "narrow"
+          "narrow",
+          "hover",
+          "pressed"
          ]
         }
        ]
       }
      ]
     }
-   ]
+   ],
+   "states": {
+    "hover": {
+     "parts": {
+      "Destination 2": {
+       "family": "convex"
+      }
+     }
+    },
+    "pressed": {
+     "parts": {
+      "Destination 2": {
+       "family": "dipped"
+      }
+     }
+    }
+   }
   },
   {
    "id": "dock",
@@ -247,7 +277,8 @@
          "when": [
           "default",
           "hover",
-          "focus"
+          "focus",
+          "pressed"
          ]
         },
         {
@@ -257,7 +288,8 @@
          "when": [
           "default",
           "hover",
-          "focus"
+          "focus",
+          "pressed"
          ]
         },
         {
@@ -319,6 +351,13 @@
        "family": "focus"
       }
      }
+    },
+    "pressed": {
+     "parts": {
+      "Destination 2": {
+       "family": "dipped"
+      }
+     }
     }
    }
   },
@@ -360,7 +399,8 @@
      "role": "navigation",
      "when": [
       "default",
-      "current"
+      "current",
+      "hover"
      ],
      "parts": [
       {
@@ -778,7 +818,8 @@
        "when": [
         "upcoming",
         "current",
-        "disabled"
+        "disabled",
+        "hover"
        ]
       },
       {
@@ -851,6 +892,13 @@
      "parts": {
       "Step 2": {
        "family": "quiet"
+      }
+     }
+    },
+    "hover": {
+     "parts": {
+      "Step 2": {
+       "family": "convex"
       }
      }
     }
@@ -1074,14 +1122,23 @@
          "name": "Face",
          "kind": "face",
          "drawnAs": "Haze",
-         "surface": "haze"
+         "surface": "haze",
+         "when": [
+          "collapsed",
+          "expanded",
+          "selected",
+          "focus",
+          "disabled",
+          "loading"
+         ]
         },
         {
          "name": "Closed",
          "kind": "symbol",
          "drawnAs": "chevron-right",
          "when": [
-          "collapsed"
+          "collapsed",
+          "hover"
          ]
         },
         {
@@ -1249,6 +1306,13 @@
        "family": "held"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Parent row": {
+       "family": "convex"
+      }
+     }
     }
    }
   },
@@ -1330,7 +1394,8 @@
          "when": [
           "at-rest",
           "pressed",
-          "focus-visible"
+          "focus-visible",
+          "hover"
          ]
         },
         {
@@ -1340,7 +1405,8 @@
          "when": [
           "at-rest",
           "pressed",
-          "focus-visible"
+          "focus-visible",
+          "hover"
          ]
         },
         {
@@ -1394,7 +1460,8 @@
          "surface": "haze",
          "when": [
           "at-rest",
-          "focus-visible"
+          "focus-visible",
+          "hover"
          ]
         },
         {
@@ -1442,6 +1509,13 @@
        "family": "focus"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Destination 2": {
+       "family": "convex"
+      }
+     }
     }
    }
   },
@@ -1485,7 +1559,8 @@
        "surface": "control",
        "level": "dipped",
        "when": [
-        "open"
+        "open",
+        "hover"
        ]
       },
       {
@@ -1576,6 +1651,13 @@
      "parts": {
       "Item 2": {
        "family": "focus"
+      }
+     }
+    },
+    "hover": {
+     "parts": {
+      "Item 2": {
+       "family": "convex"
       }
      }
     }
@@ -1679,6 +1761,13 @@
        "family": "focus"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Entry 2": {
+       "family": "convex"
+      }
+     }
     }
    }
   },
@@ -1717,7 +1806,8 @@
        "surface": "control",
        "level": "dipped",
        "when": [
-        "open"
+        "open",
+        "hover"
        ]
       },
       {
@@ -1780,6 +1870,13 @@
        "family": "focus"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Item 2": {
+       "family": "convex"
+      }
+     }
     }
    }
   },
@@ -1817,7 +1914,8 @@
        "drawnAs": "Haze raised",
        "when": [
         "open",
-        "focus-visible"
+        "focus-visible",
+        "hover"
        ]
       },
       {

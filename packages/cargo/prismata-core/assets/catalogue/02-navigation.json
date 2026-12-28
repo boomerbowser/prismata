@@ -42,10 +42,11 @@
     {
       "id": "nav-link",
       "name": "Nav link",
-      "anatomy": "A glyph and a label. When hover or current, a fill. When current, a location dot.",
+      "anatomy": "A glyph and a label. When hover, current or pressed, a fill. When current, a location dot.",
       "states": [
         "default",
         "hover",
+        "pressed",
         "focus",
         "current",
         "disabled"
@@ -84,6 +85,8 @@
       "anatomy": "A Frost panel holding four destinations.",
       "states": [
         "expanded",
+        "hover",
+        "pressed",
         "collapsed",
         "narrow"
       ],
@@ -128,6 +131,7 @@
         "default",
         "selected",
         "hover",
+        "pressed",
         "focus"
       ],
       "material": "Resin plane, Stone label backing; the selected destination dips under the selected tint",
@@ -164,9 +168,10 @@
     {
       "id": "breadcrumbs",
       "name": "Breadcrumbs",
-      "anatomy": "A crumb, a chevron right glyph, a chevron right glyph and a current page. When default or current, a crumb. When collapsed, a collapsed crumb.",
+      "anatomy": "A crumb, a chevron right glyph, a chevron right glyph and a current page. When default, current or hover, a crumb. When collapsed, a collapsed crumb.",
       "states": [
         "default",
+        "hover",
         "collapsed",
         "current"
       ],
@@ -289,6 +294,7 @@
       "anatomy": "Two steps, a first connector, a step: a Resin shell, a number and a step label and a second connector. Current takes the selected tint. Error marks step 2 with the danger pair.",
       "states": [
         "upcoming",
+        "hover",
         "current",
         "complete",
         "error",
@@ -413,6 +419,7 @@
       "anatomy": "A Resin panel holding a parent row, a first child when expanded, selected, focus, disabled or loading, a hairline when expanded, selected, focus, disabled or loading, a second child when expanded, selected, focus or disabled, a hairline when expanded, selected, focus or disabled and a sibling row.",
       "states": [
         "collapsed",
+        "hover",
         "expanded",
         "selected",
         "focus",
@@ -492,6 +499,7 @@
       "anatomy": "A Resin shell holding its light and three destinations.",
       "states": [
         "at-rest",
+        "hover",
         "selected",
         "pressed",
         "focus-visible"
@@ -532,6 +540,7 @@
       "anatomy": "Three items. When open, a Frost panel holding two links.",
       "states": [
         "closed",
+        "hover",
         "open",
         "focus-visible"
       ],
@@ -573,6 +582,7 @@
       "anatomy": "A Resin panel holding a Haze fill with four entries. Active takes the selected tint.",
       "states": [
         "at-rest",
+        "hover",
         "active",
         "focus-visible"
       ],
@@ -612,6 +622,7 @@
       "anatomy": "Three items. When open, a Frost panel holding three rows.",
       "states": [
         "closed",
+        "hover",
         "open",
         "focus-visible"
       ],
@@ -648,9 +659,10 @@
     {
       "id": "submenu",
       "name": "Submenu",
-      "anatomy": "A Frost panel holding a first row, raised Haze when open or focus visible, an open row and a last row. When open or focus visible, a Frost panel holding two rows.",
+      "anatomy": "A Frost panel holding a first row, raised Haze when open, focus visible or hover, an open row and a last row. When open or focus visible, a Frost panel holding two rows.",
       "states": [
         "closed",
+        "hover",
         "open",
         "focus-visible"
       ],

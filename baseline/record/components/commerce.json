@@ -177,6 +177,13 @@
        "family": "quiet"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Increase": {
+       "family": "convex"
+      }
+     }
     }
    }
   },
@@ -420,6 +427,13 @@
      "parts": {
       "Option 2": {
        "family": "focus"
+      }
+     }
+    },
+    "hover": {
+     "parts": {
+      "Option 2": {
+       "family": "convex"
       }
      }
     }
@@ -1322,6 +1336,13 @@
        "family": "focus"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Step 2": {
+       "family": "convex"
+      }
+     }
     }
    }
   },
@@ -1521,6 +1542,13 @@
      "parts": {
       "Option 1": {
        "family": "focus"
+      }
+     }
+    },
+    "hover": {
+     "parts": {
+      "Option 1": {
+       "family": "convex"
       }
      }
     }
@@ -2008,6 +2036,13 @@
        "family": "focus"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Option 1": {
+       "family": "convex"
+      }
+     }
     }
    }
   },
@@ -2111,6 +2146,13 @@
      "parts": {
       "Wishlist": {
        "family": "focus"
+      }
+     }
+    },
+    "hover": {
+     "parts": {
+      "Wishlist": {
+       "family": "convex"
       }
      }
     }
@@ -2679,6 +2721,13 @@
        "family": "focus"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Chip M": {
+       "family": "convex"
+      }
+     }
     }
    }
   },
@@ -2809,6 +2858,13 @@
      "parts": {
       "Shell": {
        "family": "dipped"
+      }
+     }
+    },
+    "hover": {
+     "parts": {
+      "Shell": {
+       "family": "convex"
       }
      }
     }

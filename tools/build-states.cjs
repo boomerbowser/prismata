@@ -64,6 +64,8 @@ function build() {
       entry.hover.convex = t['--pr-button-hover-convex'];
       entry.hover.face = t['--pr-button-hover-face'];
       entry.hover.faceShadow = t['--pr-button-hover-face-shadow'];
+      entry.hover.pads = Object.fromEntries(flat.pointerStates.contrast.pads.map((role) => [role, t[`--pr-button-hover-${role}`]])); // HP-1
+      entry.stepDoneInk = t['--pr-step-done-ink'];
       entry.pressed.padSqueeze = t['--pr-button-pressed-pad-squeeze'];
       entry.selectedTint = t['--pr-selected-tint'];
       entry.skeleton = { bone: t['--pr-skeleton-bone'], glint: t['--pr-skeleton-glint'], glintWidth: t['--pr-skeleton-glint-width'] };

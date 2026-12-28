@@ -378,6 +378,13 @@
     "switch / Track: width"
    ]
   },
+  "pointerStates.rail.inset": {
+   "value": 4,
+   "unit": "pt",
+   "usedBy": [
+    "nav-rail / Destination 2: stateInset"
+   ]
+  },
   "progressBar.height": {
    "value": 8,
    "unit": "pt",

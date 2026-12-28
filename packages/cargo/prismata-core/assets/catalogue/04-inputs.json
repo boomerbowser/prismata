@@ -237,6 +237,7 @@
       "anatomy": "A label and a Resin shell holding a dipped Haze well, a caret when focus, the value and a chevron glyph. When invalid, an alert glyph and a line of text. When open, a Frost panel holding three options. Invalid marks the well with the danger pair.",
       "states": [
         "idle",
+        "hover",
         "focus",
         "open",
         "filled",
@@ -287,6 +288,7 @@
       "anatomy": "A label and a Resin shell holding a dipped Haze well, a caret when focus, the value and a chevron glyph. When invalid, an alert glyph and a line of text. When open, filtering or empty, a Frost panel holding an option when open or empty, an option when open or filtering and an option when open. Invalid marks the well with the danger pair.",
       "states": [
         "idle",
+        "hover",
         "focus",
         "open",
         "filtering",
@@ -332,9 +334,10 @@
     {
       "id": "multi-select",
       "name": "Multi select",
-      "anatomy": "A label and a Resin shell holding two tags when open, filled, at limit or invalid, a tag when at limit, a dipped Haze well, the value when idle, focus or disabled and a chevron glyph. When at limit or invalid, an alert glyph and a line of text. When open, a Frost panel holding three options. At limit marks the well with the attention pair. Invalid marks the well with the danger pair.",
+      "anatomy": "A label and a Resin shell holding two tags when open, filled, at limit or invalid, a tag when at limit, a dipped Haze well, the value when idle, focus, disabled or hover and a chevron glyph. When at limit or invalid, an alert glyph and a line of text. When open, a Frost panel holding three options. At limit marks the well with the attention pair. Invalid marks the well with the danger pair.",
       "states": [
         "idle",
+        "hover",
         "focus",
         "open",
         "filled",
@@ -386,6 +389,7 @@
       "anatomy": "A box: a Resin shell holding a dipped Haze well, a dash when indeterminate and a check glyph when checked and a line of text. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair. Checked and indeterminate take the selected tint.",
       "states": [
         "unchecked",
+        "hover",
         "checked",
         "indeterminate",
         "focus",
@@ -433,6 +437,7 @@
       "anatomy": "A label and three options. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair.",
       "states": [
         "default",
+        "hover",
         "invalid",
         "disabled"
       ],
@@ -470,6 +475,7 @@
       "anatomy": "A box: a Resin shell holding a dipped Haze well and a dot when selected and a line of text. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair. Selected takes the selected tint.",
       "states": [
         "unselected",
+        "hover",
         "selected",
         "focus",
         "disabled",
@@ -514,6 +520,7 @@
       "anatomy": "A label and three options. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair.",
       "states": [
         "default",
+        "hover",
         "invalid",
         "disabled"
       ],
@@ -553,6 +560,7 @@
       "anatomy": "A Resin track holding a dipped Haze well and a thumb and a line of text. On takes the selected tint.",
       "states": [
         "off",
+        "hover",
         "on",
         "focus",
         "disabled",
@@ -641,6 +649,7 @@
       "anatomy": "A label, a reading, a dipped track, a fill, a Resin start thumb and a Resin end thumb.",
       "states": [
         "default",
+        "hover",
         "focus",
         "dragging",
         "disabled",
@@ -995,6 +1004,7 @@
       "anatomy": "A Resin panel holding a head and four cells. Selected takes the selected tint. Today marks cell 2 with the info pair.",
       "states": [
         "default",
+        "hover",
         "selected",
         "today",
         "in-range",
@@ -1142,9 +1152,10 @@
     {
       "id": "file-input",
       "name": "File input",
-      "anatomy": "A choose button. When selected, uploading or error, a Resin panel holding a Haze row, a name and a close glyph. When empty, disabled or pressed, a note that nothing is there yet. Error marks the row with the danger pair.",
+      "anatomy": "A choose button. When selected, uploading or error, a Resin panel holding a Haze row, a name and a close glyph. When empty, disabled, pressed or hover, a note that nothing is there yet. Error marks the row with the danger pair.",
       "states": [
         "empty",
+        "hover",
         "selected",
         "uploading",
         "error",
@@ -1186,9 +1197,10 @@
     {
       "id": "dropzone",
       "name": "Dropzone",
-      "anatomy": "A Resin shell holding a dipped Haze well holding an upload glyph when idle, accepting, rejecting or disabled and a message. Rejecting marks the well with the danger pair.",
+      "anatomy": "A Resin shell holding a dipped Haze well holding an upload glyph when idle, accepting, rejecting, disabled or hover and a message. Rejecting marks the well with the danger pair.",
       "states": [
         "idle",
+        "hover",
         "accepting",
         "rejecting",
         "uploading",
@@ -1305,9 +1317,10 @@
     {
       "id": "transfer",
       "name": "Transfer",
-      "anatomy": "A Resin panel holding a note that nothing is there yet when empty, an item when default, selected, filtering or disabled and two items when default, selected or disabled, a Resin panel holding an item and a move button.",
+      "anatomy": "A Resin panel holding a note that nothing is there yet when empty, an item when default, selected, filtering, disabled or hover and two items when default, selected, disabled or hover, a Resin panel holding an item and a move button.",
       "states": [
         "default",
+        "hover",
         "selected",
         "empty",
         "filtering",
@@ -1351,6 +1364,7 @@
       "anatomy": "A label and a Resin shell holding a dipped Haze well, the value and a chevron glyph. When open, a Frost panel holding two options, two options and a hairline.",
       "states": [
         "idle",
+        "hover",
         "open",
         "partial",
         "complete",
@@ -1528,6 +1542,7 @@
       "anatomy": "A label and a Resin shell holding a dipped Haze well, a caret when focus visible and the value. When invalid, an alert glyph and a line of text. When open, a Frost panel holding three options. Invalid marks the well with the danger pair.",
       "states": [
         "at-rest",
+        "hover",
         "focus-visible",
         "open",
         "loading",
@@ -1574,6 +1589,7 @@
       "anatomy": "A label and a Resin shell holding a dipped Haze well, a caret when focus visible, the value and a chevron glyph. When invalid, an alert glyph and a line of text. Invalid marks the well with the danger pair.",
       "states": [
         "at-rest",
+        "hover",
         "focus-visible",
         "invalid",
         "disabled"
@@ -1617,6 +1633,7 @@
       "anatomy": "A label and a Resin shell holding a dipped Haze well, a caret when focus visible, the value and a calendar glyph. When invalid, an alert glyph and a line of text. When open, a Frost panel holding three options. Invalid marks the well with the danger pair.",
       "states": [
         "at-rest",
+        "hover",
         "focus-visible",
         "open",
         "invalid",
@@ -1664,6 +1681,7 @@
       "anatomy": "A Frost panel holding a Resin panel holding a head and four cells. Selected takes the selected tint.",
       "states": [
         "at-rest",
+        "hover",
         "selected",
         "focus-visible",
         "disabled"
@@ -1703,6 +1721,7 @@
       "anatomy": "A Frost panel holding a Resin panel holding a head and four cells. Selected takes the selected tint.",
       "states": [
         "at-rest",
+        "hover",
         "selected",
         "focus-visible",
         "disabled"
@@ -1742,6 +1761,7 @@
       "anatomy": "A Frost panel holding a Resin panel holding a head and four cells. Selected takes the selected tint.",
       "states": [
         "at-rest",
+        "hover",
         "selected",
         "focus-visible",
         "disabled"
@@ -1780,6 +1800,7 @@
       "anatomy": "A Resin shell holding a dipped Haze groove, a reading and a Resin thumb.",
       "states": [
         "at-rest",
+        "hover",
         "dragging",
         "focus-visible",
         "disabled"
@@ -1816,6 +1837,7 @@
       "anatomy": "A Resin shell holding a dipped Haze groove holding a value track and a value arc, a Resin body and a pointer.",
       "states": [
         "at-rest",
+        "hover",
         "dragging",
         "focus-visible",
         "disabled"
@@ -1931,6 +1953,7 @@
       "anatomy": "A dipped field and a Resin thumb.",
       "states": [
         "at-rest",
+        "hover",
         "dragging",
         "focus-visible",
         "disabled"
@@ -1964,6 +1987,7 @@
       "anatomy": "A label, a reading, a dipped track and a Resin thumb.",
       "states": [
         "at-rest",
+        "hover",
         "dragging",
         "focus-visible",
         "disabled"
@@ -1999,6 +2023,7 @@
       "anatomy": "A dipped field and a Resin thumb.",
       "states": [
         "at-rest",
+        "hover",
         "dragging",
         "focus-visible",
         "disabled"
@@ -2032,6 +2057,7 @@
       "anatomy": "A swatch.",
       "states": [
         "at-rest",
+        "hover",
         "selected",
         "focus-visible"
       ],
@@ -2066,6 +2092,7 @@
       "anatomy": "Four swatches.",
       "states": [
         "at-rest",
+        "hover",
         "selected",
         "focus-visible"
       ],
@@ -2146,9 +2173,10 @@
     {
       "id": "upload",
       "name": "Upload",
-      "anatomy": "A choose button. When uploading, succeeded or failed, a Resin panel holding a Haze row, a name and a close glyph. When idle, selecting or focus visible, a note that nothing is there yet. Succeeded marks the row with the success pair. Failed marks the row with the danger pair.",
+      "anatomy": "A choose button. When uploading, succeeded or failed, a Resin panel holding a Haze row, a name and a close glyph. When idle, selecting, focus visible or hover, a note that nothing is there yet. Succeeded marks the row with the success pair. Failed marks the row with the danger pair.",
       "states": [
         "idle",
+        "hover",
         "selecting",
         "uploading",
         "succeeded",
@@ -2188,9 +2216,10 @@
     {
       "id": "upload-zone",
       "name": "Upload zone",
-      "anatomy": "A Resin shell holding a dipped Haze well holding an upload glyph when idle, drag over, rejected or focus visible and a message. Rejected marks the well with the danger pair.",
+      "anatomy": "A Resin shell holding a dipped Haze well holding an upload glyph when idle, drag over, rejected, focus visible or hover and a message. Rejected marks the well with the danger pair.",
       "states": [
         "idle",
+        "hover",
         "drag-over",
         "uploading",
         "rejected",

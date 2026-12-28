@@ -153,6 +153,13 @@
    ]
   },
   {
+   "name": "Raise",
+   "from": "hazeRaised",
+   "families": [
+    "convex"
+   ]
+  },
+  {
    "name": "Grain",
    "from": "palettes.prism.light.materials.frost.grain",
    "follows": "Frost"

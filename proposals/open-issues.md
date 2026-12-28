@@ -144,6 +144,41 @@ registers, so Prismata Rust needs nothing from the npm package. These are left:
   is JVM-only (`kotlin("jvm")`, `java.io`), so Compose Multiplatform (PD-4) needs a later step. Gradle is
   not pinned as cargo is: the gate uses whichever Gradle is installed (9.9.3 on this Mac).
 
+### D-53. What the stylesheet draws of HP-1's hovers, and what it does not (28 December 2026)
+
+**What is wrong.** HP-1 gave 52 components a hover and three navigation entries a pressed state.
+Core 5.25 carries all of it in the state map, the component model and the web map. Of the things
+`prismata.css` draws itself, these follow the baseline: a button (so the action family's buttons),
+the hovered primary and secondary pad, `.pr-nav-item` hovered and pressed, and a dock destination
+hovered and pressed. These do not yet:
+
+| What the stylesheet draws | Under a live pointer | Held at `data-prismata-state="convex"` |
+|---|---|---|
+| A field shell holding a select (`.pr-field-shell`) | Nothing changes | The convex shell |
+| `.pr-choice` | Nothing changes | The convex shell |
+| Native checkbox and radio | Nothing changes | Nothing changes |
+| The switch (`input[role=switch]`) | Nothing changes | Nothing changes |
+| The thumb of `input[type=range]` | Nothing changes | Nothing changes |
+| A swatch (`.pr-swatch`, `[data-swatch]`) | Nothing changes | No rule of its own. A button swatch falls under the general convex rule, whose gradient can lie over a colour set as `background-color`; the baseline keeps the colour clear and raises it |
+| `.pr-drag-handle` | Its ink becomes the text ink; no convex grip | Nothing changes |
+| A rail's entry | It is a `.pr-nav-item`, so it raises a shell | The same; the stylesheet has no rail, so the 4pt inset face is not drawn |
+
+Breadcrumbs, the pickers' cells, menus, the tree, the stepper, the dropzone and the other newly
+hovered components have no class in `prismata.css`; a library draws them from the model.
+
+**Why it matters.** A page built on `prismata.css` alone shows no hover on a select, a checkbox, a
+radio, a switch or a slider's thumb, where the baseline now draws one, and a rail built from
+`.pr-nav-item` shows a second raised pill under the pointer, which HP-1 rules out. A text field's
+shell has no hover in the baseline, so the select's cannot be a rule on every `.pr-field-shell`.
+
+**Also seen.** A dock destination held in hover by attribute sits 1px higher than one hovered live,
+because the general convex rule moves it and the dock's rule does not put it back.
+
+**Closing it.** Draw each row from its hover cell in 04 Actions and inputs and 05 Navigation, under
+`:hover` inside the hover media block and under the attribute; give the rail a container the entry's
+rule can see; compare with the boards in both modes; add a test for each. Reset the dock's held hover
+to no movement.
+
 ### D-51. Questions for Meridian the libraries raised (26 December 2026)
 
 The baseline is silent or contested on each. Meridian answered the first four on 28 December
@@ -154,19 +189,22 @@ The baseline is silent or contested on each. Meridian answered the first four on
   for none of the other 59 with the role action, toggle, choice, range or navigation: `select`, `checkbox`,
   `radio`, `switch`, the date pickers, `file-input`, `breadcrumbs`, `menubar` and the rest. `prismata.css`
   agrees: it changes nothing on them under a pointer. So the model is right as it stands.
-  **Answered: "Draw them for me to see".** Core draws hover in Sketch family by family, and nothing is
-  built until Meridian approves the drawings.
+  **Answered: "Draw them for me to see"**, then "Approve all seven families" (HP-1). The baseline draws
+  hover for 52 of them and core 5.25 carries it; the other six have none. What the stylesheet still lacks
+  is D-53.
 - A pressed navigation entry (Prismata React; read on 28 December). The baseline draws `pressed` for 12
   components, and among navigation only for the bottom navigation's destinations, as a dipped Haze fill.
   A navigation link, a rail entry and a dock destination have no pressed state, so `.pr-nav-item` without
   one follows the baseline. On the web the bottom navigation is `.pr-dock`, which has no pressed rule for a
   destination either; that one is core's to build with D-49's web layout.
-  **Answered: "Draw it for me to see"**, for the link, the rail entry and the dock destination, in the
-  same Sketch pass as hover.
+  **Answered: "Draw it for me to see"**, then "Approve as drawn" (HP-1). Built in 5.25: the link, the
+  rail entry and the dock destination dip without the selected tint, and `.pr-nav-item` and `.pr-dock`
+  paint it.
 - White labels on hovered primary and secondary buttons measure under 4.5:1 in some light palettes
   (secondary in 7 of 16 themes, worst 4.39; primary 4.43 and 4.44). A finished checkout step's words
-  measure 4.42 in Harbor light. **Answered: "Darken the fills, show me first".** Core proposes the
-  smallest change, drawn in Sketch.
+  measure 4.42 in Harbor light. **Answered: "Darken the fills, show me first"**, then "4% darker"
+  (HP-1). Built in 5.25: a hovered primary or secondary pad and a finished step's words are 4% darker in
+  light mode.
 - Website display type above 32pt, a site header with section links and a footer, which the docs boards
   draw as labelled stand-ins (the design-system site, 16 December; Prismata React).
 
