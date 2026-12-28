@@ -3519,3 +3519,29 @@ Asked by question card, in two batches. Each question is given as asked, then th
 - **The pin input at 5 digits and at 7 or more.** "Prismata React gives a 5-digit pin, and 7 digits or more,
   the same sizes as the 6-digit drawing. Is that right?": "Yes, 5 and up as the 6-digit one (Recommended)".
   Core records the rule in the model; no new drawing.
+
+## 2026-12-28 — HP-1 approved: hover on 52 components, a pressed entry, the rail's entry, 4% darker hovered fills
+
+Asked by question card after the drawings were shown on the companion page "Pointer states proposal".
+Each question is given as asked, then the answer.
+
+- **Hover.** "The Pointer states proposal page … draws a hover for 52 components that have none, in seven
+  families: fields, toggles, cells, ranges, entries, links, actions. Each takes the hover its nearest
+  relative already has in the baseline. Seven components stay without one. Approve the hover drawings?":
+  "Approve all seven families (Recommended)". The 52 hovers enter the baseline as drawn. App bar, view
+  stack, focus mode, affix, skip link and focusable have none; the date range picker keeps its hover
+  preview.
+- **Pressed.** "Section "A pressed navigation entry" on the same page draws a pressed state for the
+  navigation link, rail entry and dock destination: the entry dips, as the bottom navigation's destination
+  does, without the selected tint, so pressed and current stay different. Approve it?": "Approve as drawn
+  (Recommended)".
+- **The rail's entry.** "Rail entries sit 4pt apart. Drawn as the navigation link, a hovered or pressed rail
+  entry is a second raised pill 1pt to 4pt from the current entry's pill, under the 16pt floor for surfaces
+  side by side. … Which should the rail use?": "No raised pill (Recommended)". In a rail the entry takes the
+  hover face, or a dipped patch when pressed, 4pt inside its row, as the dock's destinations do. The
+  raised-pill drawing is not built.
+- **Contrast.** "Light mode only: white labels on hovered secondary buttons measure 4.33 to 4.37 on the
+  Sketch board in seven of eight palettes (4.5 is needed); hovered primary is under in four. … At 4% the
+  lowest label is 4.57, at 6% it is 4.71. The board and React's browser measure differ by about 0.06. Which
+  amount?": "4% darker (Recommended)". In light mode the hovered primary and secondary pads are mixed 4%
+  toward black, and a finished checkout step's words the same. Dark mode stays as it is.
