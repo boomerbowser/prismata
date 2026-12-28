@@ -6,6 +6,30 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.23.0] - 2026-12-28
+
+Prismata 5.23 builds four of Meridian's answers of 28 December that need no drawing.
+
+### Added
+
+- **The system's services are in the platform registers.** A native library uses the system's file panel,
+  photo picker, share sheet and print dialog in place of Prismata-drawn ones, and the Mac's menu bar for a
+  `menubar`. Each entry names what it replaces and its fallback: share falls back to copy, and a print
+  trigger is not shown where nothing prints. Windows has three, Linux two, macOS five, iOS and Android
+  five each with the select menu ruled on 22 December. Television has none.
+- **`tokens/libraries.json` says where each library runs** (`systems`), from its ruled design
+  (`systemsFrom`), with systems ruled for a later release in `systemsLater`. The adoption guide's table
+  shows it. Prismata SwiftUI runs on iOS, iPadOS, macOS and tvOS; Prismata Rust on all eight systems.
+- **Masonry says where a tile goes**: `sizing.placement` is `shortest-column`. Each tile goes to the
+  column that is shortest so far. A tile changes column only when the number of columns changes, and
+  then it slides with the reorder motion. The rule's text is in `sizing.placement` of `prismata.json`,
+  `Sizing::placement()` in the crate and `PrismataSizing.placement` in Swift.
+
+### Changed
+
+- **The pin input's exception covers every length.** Five digits, and seven or more, take the six-digit
+  sizes when the boxes narrow (`sizing.exceptions.pin-box`).
+
 ## [5.22.0] - 2026-12-28
 
 Prismata 5.22 puts what Meridian ruled for Prismata Rust on 23 December into core's platform registers,

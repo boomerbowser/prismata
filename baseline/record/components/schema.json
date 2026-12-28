@@ -367,6 +367,10 @@
     "exception": {
      "type": "string",
      "description": "A name in record/sizing.json exceptions."
+    },
+    "placement": {
+     "type": "string",
+     "description": "A name in record/sizing.json placement: where a container puts each child."
     }
    },
    "additionalProperties": false

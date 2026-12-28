@@ -1152,6 +1152,8 @@ check('the library registry covers the parity platforms', () => {
   assert.deepEqual([...new Set(libraries.map((l) => l.platform))], platforms, 'libraries.json platforms differ from parity.json');
   for (const l of libraries) {
     assert.ok(['built', 'in-development', 'planned'].includes(l.status), `${l.platform}: status "${l.status}"`);
+    assert.ok(Array.isArray(l.systems) && l.systems.length && l.systemsFrom, `${l.key}: says where it runs, and from which ruling`);
+    assert.equal(l.platform === 'web', l.systems.join() === 'Web', `${l.key}: a web library runs on the web, and only a web library does`);
     if (l.status === 'in-development') assert.ok(l.name && l.repository, `${l.platform}: a library in development names itself and its repository`);
     if (l.status === 'built') assert.ok(l.package && l.registry && l.repository, `${l.platform}: a built library names its package, registry and repository`);
   }

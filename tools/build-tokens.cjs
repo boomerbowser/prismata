@@ -484,6 +484,7 @@ function buildFlat(tokens) {
     min: vals(SZ.min),
     max: vals(SZ.max),
     exceptions: SZ.exceptions,
+    placement: SZ.placement,
   };
   /* The smallest area a press or a tap may land on (seed.json control.minTarget; accessibility.md). A control may
      be drawn smaller; its press area is not (Prismata Angular, X-25). */

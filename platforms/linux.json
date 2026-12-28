@@ -1,5 +1,5 @@
 {
-  "$description": "The platform register for Linux (B-9, baseline-outside-the-web s4.4). materials: each material's technique (prismata | native | native-adjusted | degraded). components: only entries whose availability is not the default, prismata (B-8: native-styled | native-substitute | platform-only | not-applicable), each with its ruling, evidence and the OS it was reviewed for. technologies: platform services used in place of Prismata's own, with what each replaces and its fallback. Every material is Prismata's own rendering. Five catalogue entries do not apply here: no-ssr, ssr-provider, global-styles, terminal and border-beam. roles: what each role of the component model reports to this system's accessibility interface, whatever draws the component (3A, Meridian, 16 December 2026), ruled on 23 December 2026 as Prismata Rust proposed.",
+  "$description": "The platform register for Linux (B-9, baseline-outside-the-web s4.4). materials: each material's technique (prismata | native | native-adjusted | degraded). components: only entries whose availability is not the default, prismata (B-8: native-styled | native-substitute | platform-only | not-applicable), each with its ruling, evidence and the OS it was reviewed for. technologies: platform services used in place of Prismata's own, with what each replaces and its fallback. Every material is Prismata's own rendering. Five catalogue entries do not apply here: no-ssr, ssr-provider, global-styles, terminal and border-beam. roles: what each role of the component model reports to this system's accessibility interface, whatever draws the component (3A, Meridian, 16 December 2026), ruled on 23 December 2026 as Prismata Rust proposed. technologies: the system's own file panel, photo picker, share sheet and print dialog (and the Mac's menu bar) in place of Prismata-drawn ones, each with its fallback, ruled on 28 December 2026.",
   "platform": "linux",
   "materials": {
     "plastic": {
@@ -60,7 +60,28 @@
       "reviewedFor": "GNOME 48 and KDE Plasma 6.3"
     }
   },
-  "technologies": {},
+  "technologies": {
+    "file-panel": {
+      "implementation": "The FileChooser portal",
+      "replaces": "A file browser drawn by Prismata",
+      "fallback": "The trigger says that files cannot be opened here",
+      "evidence": [
+        "rust/docs/spikes/S-09-platform-services.md"
+      ],
+      "reviewedFor": "GNOME 48 and KDE Plasma 6.3",
+      "ruling": "Meridian, 28 December 2026 (Prismata Rust P-3, the system's services)"
+    },
+    "print-panel": {
+      "implementation": "The Print portal",
+      "replaces": "A print dialog drawn by Prismata",
+      "fallback": "The trigger is not shown",
+      "evidence": [
+        "rust/docs/spikes/S-09-platform-services.md"
+      ],
+      "reviewedFor": "GNOME 48 and KDE Plasma 6.3",
+      "ruling": "Meridian, 28 December 2026 (Prismata Rust P-3, the system's services)"
+    }
+  },
   "roles": {
     "action": {
       "semantics": "AT-SPI ROLE_PUSH_BUTTON",

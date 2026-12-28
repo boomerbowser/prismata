@@ -1,6 +1,6 @@
 {
   "$description": "Prismata component catalogue, combined. Generated from packages/npm/tokens/catalogue/.",
-  "version": "5.22.0",
+  "version": "5.23.0",
   "surfaces": [
     {
       "id": "plastic",
@@ -786,7 +786,8 @@
           "sizing": {
             "kind": "container",
             "below": "reflow",
-            "between": "item"
+            "between": "item",
+            "placement": "shortest-column"
           }
         },
         {

@@ -437,7 +437,8 @@
       "sizing": {
         "kind": "container",
         "below": "reflow",
-        "between": "item"
+        "between": "item",
+        "placement": "shortest-column"
       }
     },
     {

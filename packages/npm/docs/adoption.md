@@ -121,17 +121,17 @@ A component library implements Prismata for one platform, in its own repository,
 
 <!-- generated:libraries -->
 
-| Platform | Library | Status | Package | Documentation |
-|---|---|---|---|---|
-| React | Prismata React | Built (alpha) | [`@prismata/react`](https://www.npmjs.com/package/@prismata/react) | [Documentation](https://prismata-react.vercel.app) |
-| Vue | Prismata Vue | Planned | `@prismata/vue`, not yet published | Not yet |
-| Svelte | Prismata Svelte | Planned | Not yet published | Not yet |
-| Angular | Prismata Angular | Planned | Not yet published | Not yet |
-| Web Components | Prismata Web Components | Planned | Not yet published | Not yet |
-| React Native | Prismata React Native | Planned | `@prismata/react-native`, not yet published | Not yet |
-| SwiftUI | Prismata SwiftUI | In development | `PrismataSwiftUI`, not yet published | [Repository](https://github.com/boomerbowser/prismata-swiftui); no website yet |
-| Jetpack Compose | Prismata Compose | Planned | Not yet published | Not yet |
-| Rust | Prismata Rust | In development | Not yet published | [Repository](https://github.com/boomerbowser/prismata-rust); no website yet |
+| Platform | Library | Runs on | Status | Package | Documentation |
+|---|---|---|---|---|---|
+| React | Prismata React | Web | Built (alpha) | [`@prismata/react`](https://www.npmjs.com/package/@prismata/react) | [Documentation](https://prismata-react.vercel.app) |
+| Vue | Prismata Vue | Web | Planned | `@prismata/vue`, not yet published | Not yet |
+| Svelte | Prismata Svelte | Web | Planned | Not yet published | Not yet |
+| Angular | Prismata Angular | Web | Planned | Not yet published | Not yet |
+| Web Components | Prismata Web Components | Web | Planned | Not yet published | Not yet |
+| React Native | Prismata React Native | iOS, iPadOS, Android; later tvOS, Android TV | Planned | `@prismata/react-native`, not yet published | Not yet |
+| SwiftUI | Prismata SwiftUI | iOS, iPadOS, macOS, tvOS; later visionOS | In development | `PrismataSwiftUI`, not yet published | [Repository](https://github.com/boomerbowser/prismata-swiftui); no website yet |
+| Jetpack Compose | Prismata Compose | Android | Planned | Not yet published | Not yet |
+| Rust | Prismata Rust | Windows, Linux, macOS, iOS, iPadOS, tvOS, Android, Android TV | In development | Not yet published | [Repository](https://github.com/boomerbowser/prismata-rust); no website yet |
 <!-- /generated:libraries -->
 
 ## Named material API and compatibility

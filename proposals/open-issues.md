@@ -115,10 +115,6 @@ Core follows the board in each; none needs a ruling.
   raised buttons, and `.pr-dock` strips the coat from buttons inside it. The board keeps the coupon well
   dipped while a code is sent and once it is accepted, and core lays a read-only well flat.
 
-- **Where a library runs** (Prismata React, 27 December). `tokens/libraries.json` has no field for where a
-  library runs. The React docs' Platforms board says "iPhone, iPad, Mac", "Android", "Windows and Linux",
-  "iOS and Android" and "Web", and the docs site holds those words itself. They say what each library
-  supports, which is Meridian's to state: a question for them. The two missing names are in from 5.18.0.
 
 ### D-52. What core's packages for native platforms still lack (27 December 2026)
 
@@ -133,11 +129,10 @@ registers, so Prismata Rust needs nothing from the npm package. These are left:
   crate with `baseline/record/values.json` directly, but a neutral folder for the built data would say
   what it is.
 - **The Apple roles, and the system services.** Prismata Rust's ruled roles, materials and not-applicable
-  entries are in `platforms/*.json` from 5.22.0. Two things are not: the roles on macOS and iOS, ruled for
-  Prismata SwiftUI on 21 December (D-5: 11 of 12, the overlay reworded, five additions), whose entries that
-  library has yet to write (its export need X-13, which also asks for a system on each television row); and the system
-  services (file panel, photo picker, share, print, the menu bar), which Prismata Rust proposed and
-  Meridian has not ruled.
+  entries are in `platforms/*.json` from 5.22.0. The system services are ruled and in the registers from
+  5.23.0. Still out: the roles on macOS and iOS, ruled for Prismata SwiftUI on 21 December (D-5: 11 of 12,
+  the overlay reworded, five additions), whose entries that library has yet to write. Its export need X-13
+  also asks for a system named on each television row.
 - **Values only in core's JavaScript.** `prismata-core/src/ported.rs` types in values that exist only in
   `packages/npm/assets/` (the crate's export need X-2). Each belongs in the record.
 - **The Kotlin package is not published, and is thinner than Swift's.** `packages/kotlin/` is built and
@@ -151,29 +146,32 @@ registers, so Prismata Rust needs nothing from the npm package. These are left:
 
 ### D-51. Questions for Meridian the libraries raised (26 December 2026)
 
-The baseline is silent or contested on each, so none is built until Meridian answers.
+The baseline is silent or contested on each. Meridian answered the first four on 28 December
+(`baseline/REVIEW.md`); what is left to do is under each. The last is still to be asked.
 
 - Hover on 59 components (Prismata Rust, X-19; read on 28 December). The model takes each component's
   states from the baseline's state map (`seed.json`, `stateMap`). It draws `hover` for 17 components and
   for none of the other 59 with the role action, toggle, choice, range or navigation: `select`, `checkbox`,
   `radio`, `switch`, the date pickers, `file-input`, `breadcrumbs`, `menubar` and the rest. `prismata.css`
-  agrees: it changes nothing on them under a pointer. So the model is right as it stands, and whether a
-  pointer should change them is Meridian's to say.
+  agrees: it changes nothing on them under a pointer. So the model is right as it stands.
+  **Answered: "Draw them for me to see".** Core draws hover in Sketch family by family, and nothing is
+  built until Meridian approves the drawings.
 - A pressed navigation entry (Prismata React; read on 28 December). The baseline draws `pressed` for 12
   components, and among navigation only for the bottom navigation's destinations, as a dipped Haze fill.
   A navigation link, a rail entry and a dock destination have no pressed state, so `.pr-nav-item` without
   one follows the baseline. On the web the bottom navigation is `.pr-dock`, which has no pressed rule for a
   destination either; that one is core's to build with D-49's web layout.
-- Masonry: which column a tile goes to (fill a column, or the shortest column), and what moves a tile to
-  another column. With it, whether `reorder` plays when only the column count changes.
+  **Answered: "Draw it for me to see"**, for the link, the rail entry and the dock destination, in the
+  same Sketch pass as hover.
 - White labels on hovered primary and secondary buttons measure under 4.5:1 in some light palettes
   (secondary in 7 of 16 themes, worst 4.39; primary 4.43 and 4.44). A finished checkout step's words
-  measure 4.42 in Harbor light.
+  measure 4.42 in Harbor light. **Answered: "Darken the fills, show me first".** Core proposes the
+  smallest change, drawn in Sketch.
 - Manrope's characters (Prismata Rust, 27 December; measured in core the same day). The file core ships maps
   218 characters: western European Latin, 4 of Latin Extended-A, no Greek and no Cyrillic. A Polish, Czech,
   Hungarian, Romanian, Turkish or Croatian word mixes Manrope with the system's font inside one word, and
-  Greek and Russian text is wholly the system's font. The web falls back the same way (`system-ui`). A wider
-  file changes how such text looks on every platform, so it is Meridian's to decide.
+  Greek and Russian text is wholly the system's font. The web falls back the same way (`system-ui`). **Answered: "Latin Extended, Greek,
+  Cyrillic".** Core reports the file's size before releasing it.
 - Website display type above 32pt, a site header with section links and a footer, which the docs boards
   draw as labelled stand-ins (the design-system site, 16 December; Prismata React).
 
