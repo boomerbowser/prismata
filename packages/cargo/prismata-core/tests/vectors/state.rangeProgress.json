@@ -2,8 +2,8 @@
  "function": "state.rangeProgress",
  "core": {
   "package": "@prismata/core",
-  "version": "5.18.0",
-  "record": "sha256-87be49af3072b7326bcafbd968f043f0e783c153e6143eb2932b08df3de34fb1"
+  "version": "5.19.0",
+  "record": "sha256-d9f4a60f2cc82392f1486ec6ad3eb26cbb3671607b9acc197a0e1d61a7223277"
  },
  "engine": "node v24.22.2 darwin-arm64",
  "generator": "packages/cargo/prismata-core/vectors/gen-core-vectors.mjs",

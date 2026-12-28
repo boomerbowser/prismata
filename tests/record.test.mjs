@@ -130,10 +130,28 @@ test('reduced transparency gives every palette solid fills', () => {
   }
 });
 
-test('a palette made from a brand colour is what 3.2.2 makes', () => {
+/* The intensity ramp is the one part that left 3.2.2: the Charts board draws a heat cell as the
+   first series colour at 0.12 + 0.8 x its value, and 3.2.2 made five opaque steps in the brand hue. */
+test('a palette made from a brand colour is what 3.2.2 makes, but for the intensity ramp', () => {
   const now = require('../packages/npm/assets/core/palette.js').generatePalette;
   const then = require('../baseline/record/core-3.2.2/packages/npm/assets/core/palette.js').generatePalette;
-  for (const seed of ['#00C2A8', '#B5402A', '#777777']) assert.deepEqual(now({ seed }), then({ seed }));
+  const heat = /^chart(On)?Heat\d/;
+  const without = (made) => ({
+    ...made,
+    modes: Object.fromEntries(Object.entries(made.modes).map(([mode, roles]) => [mode, Object.fromEntries(Object.entries(roles).filter(([role]) => !heat.test(role)))])),
+    checks: made.checks.filter((c) => !heat.test(c.role)),
+  });
+  for (const seed of ['#00C2A8', '#B5402A', '#777777']) {
+    const made = now({ seed });
+    assert.deepEqual(without(made), without(then({ seed })));
+    for (const roles of Object.values(made.modes)) {
+      const [r, g, b] = [1, 3, 5].map((i) => parseInt(roles.chartSeries1.slice(i, i + 2), 16));
+      [0.12, 0.32, 0.52, 0.72, 0.92].forEach((alpha, i) => assert.equal(roles[`chartHeat${i + 1}`], `rgba(${r}, ${g}, ${b}, ${alpha})`));
+    }
+    const inks = made.checks.filter((c) => heat.test(c.role));
+    assert.equal(inks.length, 30);
+    assert.ok(inks.every((c) => c.pass), `${seed}: an ink on an intensity step is under 4.5:1`);
+  }
 });
 
 test("the signal colours are the baseline's, and the same in every palette", () => {

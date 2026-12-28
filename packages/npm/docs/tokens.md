@@ -56,16 +56,16 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.prism.light.chartSeries4` | color | `#008A1A` | Chart series 4 |
 | `primitive.palette.prism.light.chartSeries5` | color | `#00818B` | Chart series 5 |
 | `primitive.palette.prism.light.chartSeries6` | color | `#3969D9` | Chart series 6 |
-| `primitive.palette.prism.light.chartHeat1` | color | `#EFECFF` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.prism.light.chartHeat1` | color | `rgba(162, 67, 171, 0.12)` | Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on |
 | `primitive.palette.prism.light.chartOnHeat1` | color | `#000000` | Ink on intensity step 1 |
-| `primitive.palette.prism.light.chartHeat2` | color | `#D7CFFA` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.prism.light.chartHeat2` | color | `rgba(162, 67, 171, 0.32)` | Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on |
 | `primitive.palette.prism.light.chartOnHeat2` | color | `#000000` | Ink on intensity step 2 |
-| `primitive.palette.prism.light.chartHeat3` | color | `#C0B3F3` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.prism.light.chartHeat3` | color | `rgba(162, 67, 171, 0.52)` | Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on |
 | `primitive.palette.prism.light.chartOnHeat3` | color | `#000000` | Ink on intensity step 3 |
-| `primitive.palette.prism.light.chartHeat4` | color | `#AA97EA` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.prism.light.chartHeat4` | color | `rgba(162, 67, 171, 0.72)` | Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on |
 | `primitive.palette.prism.light.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
-| `primitive.palette.prism.light.chartHeat5` | color | `#957AE1` | Intensity step 5, for a heatmap or calendar cell |
-| `primitive.palette.prism.light.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
+| `primitive.palette.prism.light.chartHeat5` | color | `rgba(162, 67, 171, 0.92)` | Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on |
+| `primitive.palette.prism.light.chartOnHeat5` | color | `#FFFFFF` | Ink on intensity step 5 |
 | `primitive.palette.prism.light.chartAxis` | color | `#6F5FA0` | Chart axis rule |
 | `primitive.palette.prism.light.chartGrid` | color | `rgba(28, 21, 47, 0.12)` | Chart gridline |
 | `primitive.palette.prism.dark.canvas` | color | `#100C1D` | Foundation behind every surface |
@@ -91,15 +91,15 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.prism.dark.chartSeries4` | color | `#50C054` | Chart series 4 |
 | `primitive.palette.prism.dark.chartSeries5` | color | `#00BAC8` | Chart series 5 |
 | `primitive.palette.prism.dark.chartSeries6` | color | `#76A2FF` | Chart series 6 |
-| `primitive.palette.prism.dark.chartHeat1` | color | `#2E2B3C` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.prism.dark.chartHeat1` | color | `rgba(218, 120, 227, 0.12)` | Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on |
 | `primitive.palette.prism.dark.chartOnHeat1` | color | `#FFFFFF` | Ink on intensity step 1 |
-| `primitive.palette.prism.dark.chartHeat2` | color | `#494165` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.prism.dark.chartHeat2` | color | `rgba(218, 120, 227, 0.32)` | Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on |
 | `primitive.palette.prism.dark.chartOnHeat2` | color | `#FFFFFF` | Ink on intensity step 2 |
-| `primitive.palette.prism.dark.chartHeat3` | color | `#665891` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.prism.dark.chartHeat3` | color | `rgba(218, 120, 227, 0.52)` | Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on |
 | `primitive.palette.prism.dark.chartOnHeat3` | color | `#FFFFFF` | Ink on intensity step 3 |
-| `primitive.palette.prism.dark.chartHeat4` | color | `#8571C0` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.prism.dark.chartHeat4` | color | `rgba(218, 120, 227, 0.72)` | Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on |
 | `primitive.palette.prism.dark.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
-| `primitive.palette.prism.dark.chartHeat5` | color | `#A48AF2` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.prism.dark.chartHeat5` | color | `rgba(218, 120, 227, 0.92)` | Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on |
 | `primitive.palette.prism.dark.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
 | `primitive.palette.prism.dark.chartAxis` | color | `#9B8EC8` | Chart axis rule |
 | `primitive.palette.prism.dark.chartGrid` | color | `rgba(244, 242, 252, 0.16)` | Chart gridline |
@@ -129,16 +129,16 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.fuchsia.light.chartSeries4` | color | `#00818B` | Chart series 4 |
 | `primitive.palette.fuchsia.light.chartSeries5` | color | `#3969D9` | Chart series 5 |
 | `primitive.palette.fuchsia.light.chartSeries6` | color | `#A243AB` | Chart series 6 |
-| `primitive.palette.fuchsia.light.chartHeat1` | color | `#FFE7F0` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.fuchsia.light.chartHeat1` | color | `rgba(197, 53, 58, 0.12)` | Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on |
 | `primitive.palette.fuchsia.light.chartOnHeat1` | color | `#000000` | Ink on intensity step 1 |
-| `primitive.palette.fuchsia.light.chartHeat2` | color | `#F7C6D8` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.fuchsia.light.chartHeat2` | color | `rgba(197, 53, 58, 0.32)` | Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on |
 | `primitive.palette.fuchsia.light.chartOnHeat2` | color | `#000000` | Ink on intensity step 2 |
-| `primitive.palette.fuchsia.light.chartHeat3` | color | `#ECA6C2` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.fuchsia.light.chartHeat3` | color | `rgba(197, 53, 58, 0.52)` | Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on |
 | `primitive.palette.fuchsia.light.chartOnHeat3` | color | `#000000` | Ink on intensity step 3 |
-| `primitive.palette.fuchsia.light.chartHeat4` | color | `#E085AB` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.fuchsia.light.chartHeat4` | color | `rgba(197, 53, 58, 0.72)` | Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on |
 | `primitive.palette.fuchsia.light.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
-| `primitive.palette.fuchsia.light.chartHeat5` | color | `#D36495` | Intensity step 5, for a heatmap or calendar cell |
-| `primitive.palette.fuchsia.light.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
+| `primitive.palette.fuchsia.light.chartHeat5` | color | `rgba(197, 53, 58, 0.92)` | Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on |
+| `primitive.palette.fuchsia.light.chartOnHeat5` | color | `#FFFFFF` | Ink on intensity step 5 |
 | `primitive.palette.fuchsia.light.chartAxis` | color | `#985270` | Chart axis rule |
 | `primitive.palette.fuchsia.light.chartGrid` | color | `rgba(44, 16, 28, 0.12)` | Chart gridline |
 | `primitive.palette.fuchsia.dark.canvas` | color | `#1B0910` | Foundation behind every surface |
@@ -164,15 +164,15 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.fuchsia.dark.chartSeries4` | color | `#00BAC8` | Chart series 4 |
 | `primitive.palette.fuchsia.dark.chartSeries5` | color | `#76A2FF` | Chart series 5 |
 | `primitive.palette.fuchsia.dark.chartSeries6` | color | `#DA78E3` | Chart series 6 |
-| `primitive.palette.fuchsia.dark.chartHeat1` | color | `#3A282F` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.fuchsia.dark.chartHeat1` | color | `rgba(255, 113, 109, 0.12)` | Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on |
 | `primitive.palette.fuchsia.dark.chartOnHeat1` | color | `#FFFFFF` | Ink on intensity step 1 |
-| `primitive.palette.fuchsia.dark.chartHeat2` | color | `#613A4A` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.fuchsia.dark.chartHeat2` | color | `rgba(255, 113, 109, 0.32)` | Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on |
 | `primitive.palette.fuchsia.dark.chartOnHeat2` | color | `#FFFFFF` | Ink on intensity step 2 |
-| `primitive.palette.fuchsia.dark.chartHeat3` | color | `#8B4C67` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.fuchsia.dark.chartHeat3` | color | `rgba(255, 113, 109, 0.52)` | Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on |
 | `primitive.palette.fuchsia.dark.chartOnHeat3` | color | `#FFFFFF` | Ink on intensity step 3 |
-| `primitive.palette.fuchsia.dark.chartHeat4` | color | `#B65F85` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.fuchsia.dark.chartHeat4` | color | `rgba(255, 113, 109, 0.72)` | Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on |
 | `primitive.palette.fuchsia.dark.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
-| `primitive.palette.fuchsia.dark.chartHeat5` | color | `#E473A5` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.fuchsia.dark.chartHeat5` | color | `rgba(255, 113, 109, 0.92)` | Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on |
 | `primitive.palette.fuchsia.dark.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
 | `primitive.palette.fuchsia.dark.chartAxis` | color | `#C2829C` | Chart axis rule |
 | `primitive.palette.fuchsia.dark.chartGrid` | color | `rgba(252, 240, 244, 0.16)` | Chart gridline |
@@ -202,15 +202,15 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.ember.light.chartSeries4` | color | `#3969D9` | Chart series 4 |
 | `primitive.palette.ember.light.chartSeries5` | color | `#A243AB` | Chart series 5 |
 | `primitive.palette.ember.light.chartSeries6` | color | `#C5353A` | Chart series 6 |
-| `primitive.palette.ember.light.chartHeat1` | color | `#FFEADD` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.ember.light.chartHeat1` | color | `rgba(144, 107, 0, 0.12)` | Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on |
 | `primitive.palette.ember.light.chartOnHeat1` | color | `#000000` | Ink on intensity step 1 |
-| `primitive.palette.ember.light.chartHeat2` | color | `#F6CCB1` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.ember.light.chartHeat2` | color | `rgba(144, 107, 0, 0.32)` | Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on |
 | `primitive.palette.ember.light.chartOnHeat2` | color | `#000000` | Ink on intensity step 2 |
-| `primitive.palette.ember.light.chartHeat3` | color | `#ECAE86` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.ember.light.chartHeat3` | color | `rgba(144, 107, 0, 0.52)` | Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on |
 | `primitive.palette.ember.light.chartOnHeat3` | color | `#000000` | Ink on intensity step 3 |
-| `primitive.palette.ember.light.chartHeat4` | color | `#E0905A` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.ember.light.chartHeat4` | color | `rgba(144, 107, 0, 0.72)` | Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on |
 | `primitive.palette.ember.light.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
-| `primitive.palette.ember.light.chartHeat5` | color | `#D37121` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.ember.light.chartHeat5` | color | `rgba(144, 107, 0, 0.92)` | Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on |
 | `primitive.palette.ember.light.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
 | `primitive.palette.ember.light.chartAxis` | color | `#985A2E` | Chart axis rule |
 | `primitive.palette.ember.light.chartGrid` | color | `rgba(44, 19, 2, 0.12)` | Chart gridline |
@@ -237,15 +237,15 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.ember.dark.chartSeries4` | color | `#76A2FF` | Chart series 4 |
 | `primitive.palette.ember.dark.chartSeries5` | color | `#DA78E3` | Chart series 5 |
 | `primitive.palette.ember.dark.chartSeries6` | color | `#FF716D` | Chart series 6 |
-| `primitive.palette.ember.dark.chartHeat1` | color | `#3A2A1F` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.ember.dark.chartHeat1` | color | `rgba(208, 155, 0, 0.12)` | Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on |
 | `primitive.palette.ember.dark.chartOnHeat1` | color | `#FFFFFF` | Ink on intensity step 1 |
-| `primitive.palette.ember.dark.chartHeat2` | color | `#613E27` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.ember.dark.chartHeat2` | color | `rgba(208, 155, 0, 0.32)` | Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on |
 | `primitive.palette.ember.dark.chartOnHeat2` | color | `#FFFFFF` | Ink on intensity step 2 |
-| `primitive.palette.ember.dark.chartHeat3` | color | `#8B542E` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.ember.dark.chartHeat3` | color | `rgba(208, 155, 0, 0.52)` | Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on |
 | `primitive.palette.ember.dark.chartOnHeat3` | color | `#FFFFFF` | Ink on intensity step 3 |
-| `primitive.palette.ember.dark.chartHeat4` | color | `#B76A32` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.ember.dark.chartHeat4` | color | `rgba(208, 155, 0, 0.72)` | Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on |
 | `primitive.palette.ember.dark.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
-| `primitive.palette.ember.dark.chartHeat5` | color | `#E48135` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.ember.dark.chartHeat5` | color | `rgba(208, 155, 0, 0.92)` | Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on |
 | `primitive.palette.ember.dark.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
 | `primitive.palette.ember.dark.chartAxis` | color | `#C28A65` | Chart axis rule |
 | `primitive.palette.ember.dark.chartGrid` | color | `rgba(251, 241, 235, 0.16)` | Chart gridline |
@@ -275,15 +275,15 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.ion.light.chartSeries4` | color | `#A243AB` | Chart series 4 |
 | `primitive.palette.ion.light.chartSeries5` | color | `#C5353A` | Chart series 5 |
 | `primitive.palette.ion.light.chartSeries6` | color | `#906B00` | Chart series 6 |
-| `primitive.palette.ion.light.chartHeat1` | color | `#E8F3DE` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.ion.light.chartHeat1` | color | `rgba(0, 138, 26, 0.12)` | Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on |
 | `primitive.palette.ion.light.chartOnHeat1` | color | `#000000` | Ink on intensity step 1 |
-| `primitive.palette.ion.light.chartHeat2` | color | `#C9DEB5` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.ion.light.chartHeat2` | color | `rgba(0, 138, 26, 0.32)` | Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on |
 | `primitive.palette.ion.light.chartOnHeat2` | color | `#000000` | Ink on intensity step 2 |
-| `primitive.palette.ion.light.chartHeat3` | color | `#ABCA8C` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.ion.light.chartHeat3` | color | `rgba(0, 138, 26, 0.52)` | Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on |
 | `primitive.palette.ion.light.chartOnHeat3` | color | `#000000` | Ink on intensity step 3 |
-| `primitive.palette.ion.light.chartHeat4` | color | `#8DB562` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.ion.light.chartHeat4` | color | `rgba(0, 138, 26, 0.72)` | Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on |
 | `primitive.palette.ion.light.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
-| `primitive.palette.ion.light.chartHeat5` | color | `#70A030` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.ion.light.chartHeat5` | color | `rgba(0, 138, 26, 0.92)` | Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on |
 | `primitive.palette.ion.light.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
 | `primitive.palette.ion.light.chartAxis` | color | `#587735` | Chart axis rule |
 | `primitive.palette.ion.light.chartGrid` | color | `rgba(19, 31, 4, 0.12)` | Chart gridline |
@@ -310,15 +310,15 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.ion.dark.chartSeries4` | color | `#DA78E3` | Chart series 4 |
 | `primitive.palette.ion.dark.chartSeries5` | color | `#FF716D` | Chart series 5 |
 | `primitive.palette.ion.dark.chartSeries6` | color | `#D09B00` | Chart series 6 |
-| `primitive.palette.ion.dark.chartHeat1` | color | `#293121` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.ion.dark.chartHeat1` | color | `rgba(80, 192, 84, 0.12)` | Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on |
 | `primitive.palette.ion.dark.chartOnHeat1` | color | `#FFFFFF` | Ink on intensity step 1 |
-| `primitive.palette.ion.dark.chartHeat2` | color | `#3D4E2B` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.ion.dark.chartHeat2` | color | `rgba(80, 192, 84, 0.32)` | Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on |
 | `primitive.palette.ion.dark.chartOnHeat2` | color | `#FFFFFF` | Ink on intensity step 2 |
-| `primitive.palette.ion.dark.chartHeat3` | color | `#526D34` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.ion.dark.chartHeat3` | color | `rgba(80, 192, 84, 0.52)` | Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on |
 | `primitive.palette.ion.dark.chartOnHeat3` | color | `#FFFFFF` | Ink on intensity step 3 |
-| `primitive.palette.ion.dark.chartHeat4` | color | `#688E3B` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.ion.dark.chartHeat4` | color | `rgba(80, 192, 84, 0.72)` | Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on |
 | `primitive.palette.ion.dark.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
-| `primitive.palette.ion.dark.chartHeat5` | color | `#7FB042` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.ion.dark.chartHeat5` | color | `rgba(80, 192, 84, 0.92)` | Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on |
 | `primitive.palette.ion.dark.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
 | `primitive.palette.ion.dark.chartAxis` | color | `#87A36B` | Chart axis rule |
 | `primitive.palette.ion.dark.chartGrid` | color | `rgba(240, 245, 236, 0.16)` | Chart gridline |
@@ -348,15 +348,15 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.harbor.light.chartSeries4` | color | `#C5353A` | Chart series 4 |
 | `primitive.palette.harbor.light.chartSeries5` | color | `#906B00` | Chart series 5 |
 | `primitive.palette.harbor.light.chartSeries6` | color | `#008A1A` | Chart series 6 |
-| `primitive.palette.harbor.light.chartHeat1` | color | `#DBF6ED` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.harbor.light.chartHeat1` | color | `rgba(0, 129, 139, 0.12)` | Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on |
 | `primitive.palette.harbor.light.chartOnHeat1` | color | `#000000` | Ink on intensity step 1 |
-| `primitive.palette.harbor.light.chartHeat2` | color | `#ADE3D3` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.harbor.light.chartHeat2` | color | `rgba(0, 129, 139, 0.32)` | Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on |
 | `primitive.palette.harbor.light.chartOnHeat2` | color | `#000000` | Ink on intensity step 2 |
-| `primitive.palette.harbor.light.chartHeat3` | color | `#7CD1B9` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.harbor.light.chartHeat3` | color | `rgba(0, 129, 139, 0.52)` | Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on |
 | `primitive.palette.harbor.light.chartOnHeat3` | color | `#000000` | Ink on intensity step 3 |
-| `primitive.palette.harbor.light.chartHeat4` | color | `#3DBEA0` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.harbor.light.chartHeat4` | color | `rgba(0, 129, 139, 0.72)` | Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on |
 | `primitive.palette.harbor.light.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
-| `primitive.palette.harbor.light.chartHeat5` | color | `#00A789` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.harbor.light.chartHeat5` | color | `rgba(0, 129, 139, 0.92)` | Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on |
 | `primitive.palette.harbor.light.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
 | `primitive.palette.harbor.light.chartAxis` | color | `#047E67` | Chart axis rule |
 | `primitive.palette.harbor.light.chartGrid` | color | `rgba(0, 33, 25, 0.12)` | Chart gridline |
@@ -383,15 +383,15 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.harbor.dark.chartSeries4` | color | `#FF716D` | Chart series 4 |
 | `primitive.palette.harbor.dark.chartSeries5` | color | `#D09B00` | Chart series 5 |
 | `primitive.palette.harbor.dark.chartSeries6` | color | `#50C054` | Chart series 6 |
-| `primitive.palette.harbor.dark.chartHeat1` | color | `#1D332D` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.harbor.dark.chartHeat1` | color | `rgba(0, 186, 200, 0.12)` | Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on |
 | `primitive.palette.harbor.dark.chartOnHeat1` | color | `#FFFFFF` | Ink on intensity step 1 |
-| `primitive.palette.harbor.dark.chartHeat2` | color | `#1E5245` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.harbor.dark.chartHeat2` | color | `rgba(0, 186, 200, 0.32)` | Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on |
 | `primitive.palette.harbor.dark.chartOnHeat2` | color | `#FFFFFF` | Ink on intensity step 2 |
-| `primitive.palette.harbor.dark.chartHeat3` | color | `#13745F` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.harbor.dark.chartHeat3` | color | `rgba(0, 186, 200, 0.52)` | Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on |
 | `primitive.palette.harbor.dark.chartOnHeat3` | color | `#FFFFFF` | Ink on intensity step 3 |
-| `primitive.palette.harbor.dark.chartHeat4` | color | `#00967B` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.harbor.dark.chartHeat4` | color | `rgba(0, 186, 200, 0.72)` | Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on |
 | `primitive.palette.harbor.dark.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
-| `primitive.palette.harbor.dark.chartHeat5` | color | `#00B998` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.harbor.dark.chartHeat5` | color | `rgba(0, 186, 200, 0.92)` | Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on |
 | `primitive.palette.harbor.dark.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
 | `primitive.palette.harbor.dark.chartAxis` | color | `#5BAA94` | Chart axis rule |
 | `primitive.palette.harbor.dark.chartGrid` | color | `rgba(234, 247, 243, 0.16)` | Chart gridline |
@@ -421,15 +421,15 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.cobalt.light.chartSeries4` | color | `#906B00` | Chart series 4 |
 | `primitive.palette.cobalt.light.chartSeries5` | color | `#008A1A` | Chart series 5 |
 | `primitive.palette.cobalt.light.chartSeries6` | color | `#00818B` | Chart series 6 |
-| `primitive.palette.cobalt.light.chartHeat1` | color | `#DDF2FF` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.cobalt.light.chartHeat1` | color | `rgba(57, 105, 217, 0.12)` | Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on |
 | `primitive.palette.cobalt.light.chartOnHeat1` | color | `#000000` | Ink on intensity step 1 |
-| `primitive.palette.cobalt.light.chartHeat2` | color | `#B0DDF8` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.cobalt.light.chartHeat2` | color | `rgba(57, 105, 217, 0.32)` | Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on |
 | `primitive.palette.cobalt.light.chartOnHeat2` | color | `#000000` | Ink on intensity step 2 |
-| `primitive.palette.cobalt.light.chartHeat3` | color | `#82C8EF` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.cobalt.light.chartHeat3` | color | `rgba(57, 105, 217, 0.52)` | Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on |
 | `primitive.palette.cobalt.light.chartOnHeat3` | color | `#000000` | Ink on intensity step 3 |
-| `primitive.palette.cobalt.light.chartHeat4` | color | `#4CB2E6` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.cobalt.light.chartHeat4` | color | `rgba(57, 105, 217, 0.72)` | Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on |
 | `primitive.palette.cobalt.light.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
-| `primitive.palette.cobalt.light.chartHeat5` | color | `#009BD5` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.cobalt.light.chartHeat5` | color | `rgba(57, 105, 217, 0.92)` | Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on |
 | `primitive.palette.cobalt.light.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
 | `primitive.palette.cobalt.light.chartAxis` | color | `#1E749D` | Chart axis rule |
 | `primitive.palette.cobalt.light.chartGrid` | color | `rgba(0, 30, 45, 0.12)` | Chart gridline |
@@ -456,15 +456,15 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.cobalt.dark.chartSeries4` | color | `#D09B00` | Chart series 4 |
 | `primitive.palette.cobalt.dark.chartSeries5` | color | `#50C054` | Chart series 5 |
 | `primitive.palette.cobalt.dark.chartSeries6` | color | `#00BAC8` | Chart series 6 |
-| `primitive.palette.cobalt.dark.chartHeat1` | color | `#1E303B` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.cobalt.dark.chartHeat1` | color | `rgba(118, 162, 255, 0.12)` | Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on |
 | `primitive.palette.cobalt.dark.chartOnHeat1` | color | `#FFFFFF` | Ink on intensity step 1 |
-| `primitive.palette.cobalt.dark.chartHeat2` | color | `#234D63` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.cobalt.dark.chartHeat2` | color | `rgba(118, 162, 255, 0.32)` | Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on |
 | `primitive.palette.cobalt.dark.chartOnHeat2` | color | `#FFFFFF` | Ink on intensity step 2 |
-| `primitive.palette.cobalt.dark.chartHeat3` | color | `#226B8F` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.cobalt.dark.chartHeat3` | color | `rgba(118, 162, 255, 0.52)` | Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on |
 | `primitive.palette.cobalt.dark.chartOnHeat3` | color | `#FFFFFF` | Ink on intensity step 3 |
-| `primitive.palette.cobalt.dark.chartHeat4` | color | `#178BBC` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.cobalt.dark.chartHeat4` | color | `rgba(118, 162, 255, 0.72)` | Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on |
 | `primitive.palette.cobalt.dark.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
-| `primitive.palette.cobalt.dark.chartHeat5` | color | `#00ACEB` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.cobalt.dark.chartHeat5` | color | `rgba(118, 162, 255, 0.92)` | Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on |
 | `primitive.palette.cobalt.dark.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
 | `primitive.palette.cobalt.dark.chartAxis` | color | `#60A1C5` | Chart axis rule |
 | `primitive.palette.cobalt.dark.chartGrid` | color | `rgba(235, 245, 252, 0.16)` | Chart gridline |
@@ -494,15 +494,15 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.graphite.light.chartSeries4` | color | `#717900` | Chart series 4 |
 | `primitive.palette.graphite.light.chartSeries5` | color | `#00856D` | Chart series 5 |
 | `primitive.palette.graphite.light.chartSeries6` | color | `#007BAA` | Chart series 6 |
-| `primitive.palette.graphite.light.chartHeat1` | color | `#EEEEEE` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.graphite.light.chartHeat1` | color | `rgba(122, 85, 206, 0.12)` | Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on |
 | `primitive.palette.graphite.light.chartOnHeat1` | color | `#000000` | Ink on intensity step 1 |
-| `primitive.palette.graphite.light.chartHeat2` | color | `#D6D6D6` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.graphite.light.chartHeat2` | color | `rgba(122, 85, 206, 0.32)` | Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on |
 | `primitive.palette.graphite.light.chartOnHeat2` | color | `#000000` | Ink on intensity step 2 |
-| `primitive.palette.graphite.light.chartHeat3` | color | `#BEBEBE` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.graphite.light.chartHeat3` | color | `rgba(122, 85, 206, 0.52)` | Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on |
 | `primitive.palette.graphite.light.chartOnHeat3` | color | `#000000` | Ink on intensity step 3 |
-| `primitive.palette.graphite.light.chartHeat4` | color | `#A6A6A6` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.graphite.light.chartHeat4` | color | `rgba(122, 85, 206, 0.72)` | Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on |
 | `primitive.palette.graphite.light.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
-| `primitive.palette.graphite.light.chartHeat5` | color | `#8F8F8F` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.graphite.light.chartHeat5` | color | `rgba(122, 85, 206, 0.92)` | Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on |
 | `primitive.palette.graphite.light.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
 | `primitive.palette.graphite.light.chartAxis` | color | `#6C6C6C` | Chart axis rule |
 | `primitive.palette.graphite.light.chartGrid` | color | `rgba(27, 27, 27, 0.12)` | Chart gridline |
@@ -529,15 +529,15 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.graphite.dark.chartSeries4` | color | `#A4AF00` | Chart series 4 |
 | `primitive.palette.graphite.dark.chartSeries5` | color | `#00C09E` | Chart series 5 |
 | `primitive.palette.graphite.dark.chartSeries6` | color | `#00B2F4` | Chart series 6 |
-| `primitive.palette.graphite.dark.chartHeat1` | color | `#2E2E2E` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.graphite.dark.chartHeat1` | color | `rgba(171, 142, 255, 0.12)` | Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on |
 | `primitive.palette.graphite.dark.chartOnHeat1` | color | `#FFFFFF` | Ink on intensity step 1 |
-| `primitive.palette.graphite.dark.chartHeat2` | color | `#484848` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.graphite.dark.chartHeat2` | color | `rgba(171, 142, 255, 0.32)` | Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on |
 | `primitive.palette.graphite.dark.chartOnHeat2` | color | `#FFFFFF` | Ink on intensity step 2 |
-| `primitive.palette.graphite.dark.chartHeat3` | color | `#636363` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.graphite.dark.chartHeat3` | color | `rgba(171, 142, 255, 0.52)` | Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on |
 | `primitive.palette.graphite.dark.chartOnHeat3` | color | `#FFFFFF` | Ink on intensity step 3 |
-| `primitive.palette.graphite.dark.chartHeat4` | color | `#808080` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.graphite.dark.chartHeat4` | color | `rgba(171, 142, 255, 0.72)` | Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on |
 | `primitive.palette.graphite.dark.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
-| `primitive.palette.graphite.dark.chartHeat5` | color | `#9E9E9E` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.graphite.dark.chartHeat5` | color | `rgba(171, 142, 255, 0.92)` | Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on |
 | `primitive.palette.graphite.dark.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
 | `primitive.palette.graphite.dark.chartAxis` | color | `#989898` | Chart axis rule |
 | `primitive.palette.graphite.dark.chartGrid` | color | `rgba(243, 243, 243, 0.16)` | Chart gridline |
@@ -567,15 +567,15 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.fog.light.chartSeries4` | color | `#AD5600` | Chart series 4 |
 | `primitive.palette.fog.light.chartSeries5` | color | `#717900` | Chart series 5 |
 | `primitive.palette.fog.light.chartSeries6` | color | `#00856D` | Chart series 6 |
-| `primitive.palette.fog.light.chartHeat1` | color | `#D8F5F8` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.fog.light.chartHeat1` | color | `rgba(0, 123, 170, 0.12)` | Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on |
 | `primitive.palette.fog.light.chartOnHeat1` | color | `#000000` | Ink on intensity step 1 |
-| `primitive.palette.fog.light.chartHeat2` | color | `#C0DCDF` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.fog.light.chartHeat2` | color | `rgba(0, 123, 170, 0.32)` | Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on |
 | `primitive.palette.fog.light.chartOnHeat2` | color | `#000000` | Ink on intensity step 2 |
-| `primitive.palette.fog.light.chartHeat3` | color | `#A8C4C7` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.fog.light.chartHeat3` | color | `rgba(0, 123, 170, 0.52)` | Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on |
 | `primitive.palette.fog.light.chartOnHeat3` | color | `#000000` | Ink on intensity step 3 |
-| `primitive.palette.fog.light.chartHeat4` | color | `#91ACAF` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.fog.light.chartHeat4` | color | `rgba(0, 123, 170, 0.72)` | Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on |
 | `primitive.palette.fog.light.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
-| `primitive.palette.fog.light.chartHeat5` | color | `#7A9598` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.fog.light.chartHeat5` | color | `rgba(0, 123, 170, 0.92)` | Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on |
 | `primitive.palette.fog.light.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
 | `primitive.palette.fog.light.chartAxis` | color | `#587174` | Chart axis rule |
 | `primitive.palette.fog.light.chartGrid` | color | `rgba(11, 30, 32, 0.12)` | Chart gridline |
@@ -602,15 +602,15 @@ Raw values. A component never references a primitive directly: a primitive is wh
 | `primitive.palette.fog.dark.chartSeries4` | color | `#F87F02` | Chart series 4 |
 | `primitive.palette.fog.dark.chartSeries5` | color | `#A4AF00` | Chart series 5 |
 | `primitive.palette.fog.dark.chartSeries6` | color | `#00C09E` | Chart series 6 |
-| `primitive.palette.fog.dark.chartHeat1` | color | `#1B3235` | Intensity step 1, for a heatmap or calendar cell |
+| `primitive.palette.fog.dark.chartHeat1` | color | `rgba(0, 178, 244, 0.12)` | Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on |
 | `primitive.palette.fog.dark.chartOnHeat1` | color | `#FFFFFF` | Ink on intensity step 1 |
-| `primitive.palette.fog.dark.chartHeat2` | color | `#344D4F` | Intensity step 2, for a heatmap or calendar cell |
+| `primitive.palette.fog.dark.chartHeat2` | color | `rgba(0, 178, 244, 0.32)` | Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on |
 | `primitive.palette.fog.dark.chartOnHeat2` | color | `#FFFFFF` | Ink on intensity step 2 |
-| `primitive.palette.fog.dark.chartHeat3` | color | `#4F696B` | Intensity step 3, for a heatmap or calendar cell |
+| `primitive.palette.fog.dark.chartHeat3` | color | `rgba(0, 178, 244, 0.52)` | Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on |
 | `primitive.palette.fog.dark.chartOnHeat3` | color | `#FFFFFF` | Ink on intensity step 3 |
-| `primitive.palette.fog.dark.chartHeat4` | color | `#6C8688` | Intensity step 4, for a heatmap or calendar cell |
+| `primitive.palette.fog.dark.chartHeat4` | color | `rgba(0, 178, 244, 0.72)` | Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on |
 | `primitive.palette.fog.dark.chartOnHeat4` | color | `#000000` | Ink on intensity step 4 |
-| `primitive.palette.fog.dark.chartHeat5` | color | `#89A4A7` | Intensity step 5, for a heatmap or calendar cell |
+| `primitive.palette.fog.dark.chartHeat5` | color | `rgba(0, 178, 244, 0.92)` | Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on |
 | `primitive.palette.fog.dark.chartOnHeat5` | color | `#000000` | Ink on intensity step 5 |
 | `primitive.palette.fog.dark.chartAxis` | color | `#839EA1` | Chart axis rule |
 | `primitive.palette.fog.dark.chartGrid` | color | `rgba(238, 245, 246, 0.16)` | Chart gridline |
@@ -893,7 +893,7 @@ What a value means: the surface a card sits on, the duration a control settles o
 
 Values that belong to one component family and would be wrong to reuse elsewhere. This tier exists so a component can be specific without inventing a private constant.
 
-67 tokens.
+70 tokens.
 
 ### Component · action
 
@@ -1051,7 +1051,10 @@ Values that belong to one component family and would be wrong to reuse elsewhere
 | `component.chart.ringThickness` | number | `0.4` | A donut's ring thickness as a proportion of its outer radius: the hole is six tenths of the radius, which leaves room for a summary in the centre. Declared rather than chosen per chart so a donut is recognisably the same object at every size. |
 | `component.chart.fillOpacity` | number | `0.24` | Opacity of a fill whose job is to show extent without hiding what is behind it, such as the region under a line or the inside of a radar polygon. Low enough that two overlapping series are still two, and that the gridlines a reader measures against are still legible through both. |
 | `component.chart.linkOpacity` | number | `0.35` | Opacity of a flow between two nodes. Higher than a fill because a link is the mark rather than its backing, and low enough that a crossing reads as two links rather than as a third shape. |
-| `component.chart.intensitySteps` | number | `5` | How many buckets an intensity scale has, for a heatmap cell or a calendar day. Five, because a reader comparing cells is matching them to a key rather than reading a gradient, and a key with more entries than a hand has fingers is a key nobody uses. |
+| `component.chart.intensityFloor` | number | `0.12` | Opacity of the first series colour in a heatmap cell or a calendar day at the lowest value. Above nothing, so an empty cell is still a cell and the grid stays readable. |
+| `component.chart.intensitySpan` | number | `0.8` | How far the opacity rises from the floor to the highest value: a cell or a map region is drawn at its floor plus this times its value between 0 and 1. It stops short of solid so the highest cell is still a tint of the plate it sits on. |
+| `component.chart.regionFloor` | number | `0.15` | Opacity of the first series colour in a map region at the lowest value. A little above a cell's floor, because a region is outlined and stands alone where cells sit in a grid; the span is the same. |
+| `component.chart.intensitySteps` | number | `5` | How many buckets an intensity scale has when it is drawn against a key, for a heatmap cell or a calendar day: the steps at the values 0, a quarter, a half, three quarters and 1. Five, because a reader comparing cells is matching them to a key rather than reading a gradient, and a key with more entries than a hand has fingers is a key nobody uses. |
 | `component.chart.gaugeSweep` | number | `180` | Degrees an arc gauge sweeps: a half circle over the top, from the range's low end on the left to its high end on the right. Not a full circle, because a full circle has no ends and a gauge is a value between two of them. The value is written inside the arc, on its baseline, and the two ends of the range sit under the arc's ends. |
 
 ### Component · progress

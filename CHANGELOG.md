@@ -6,6 +6,37 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.19.0] - 2026-12-28
+
+Prismata 5.19 makes the intensity ramp what the Charts board draws: a heat cell is the first chart colour,
+more opaque as its value rises. Every heatmap and calendar heatmap drawn from core's ramp changes colour
+with it.
+
+### Changed
+
+- **`chartHeat1` to `chartHeat5` are tints of series 1**, at 12%, 32%, 52%, 72% and 92%, written
+  `rgba(r, g, b, a)`. They were five opaque colours in the palette's own hue. Measured on the Prism boards,
+  each drawn cell is series 1 at 0.12 + 0.8 times its value over the plot's plate, to within 2 levels of
+  255. A tint matches the board on any plate, which an opaque colour cannot.
+- **`chartOnHeat1` to `chartOnHeat5`** are chosen again for the new steps: the ink that reads best over
+  the canvas and both surfaces. Each clears 4.5:1 over all three; the lowest of the 240 is 4.57.
+- **A palette made from a brand colour** gets the same ramp, in JavaScript and in the crate. Its audit
+  checks each ink over the three grounds, so it reports 80 pairs where it reported 60. A palette someone
+  stored before 5.19 keeps its opaque steps and still passes.
+
+### Added
+
+- **`component.chart.intensityFloor` (0.12) and `intensitySpan` (0.8)**, the board's rule, for a chart
+  that draws a continuous scale. The five steps are the rule at the values 0, a quarter, a half, three
+  quarters and 1.
+- **`component.chart.regionFloor` (0.15)**: the board's map draws a region at 0.15 + 0.8 times its value.
+
+### Not changed
+
+- `baseline/record/palettes.json` and `palettes-chosen.json` keep the five opaque steps they were drawn
+  with. No board draws them and nothing reads them; the files are the approved palette design and stay
+  as approved (R-64).
+
 ## [5.18.0] - 2026-12-28
 
 Prismata 5.18 sets five chart values to what the Charts board draws. Each was measured from the board's

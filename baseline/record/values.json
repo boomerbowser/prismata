@@ -142,8 +142,8 @@
           },
           "chartHeat1": {
             "$type": "color",
-            "value": "#EFECFF",
-            "$description": "Intensity step 1, for a heatmap or calendar cell"
+            "value": "rgba(162, 67, 171, 0.12)",
+            "$description": "Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on"
           },
           "chartOnHeat1": {
             "$type": "color",
@@ -152,8 +152,8 @@
           },
           "chartHeat2": {
             "$type": "color",
-            "value": "#D7CFFA",
-            "$description": "Intensity step 2, for a heatmap or calendar cell"
+            "value": "rgba(162, 67, 171, 0.32)",
+            "$description": "Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on"
           },
           "chartOnHeat2": {
             "$type": "color",
@@ -162,8 +162,8 @@
           },
           "chartHeat3": {
             "$type": "color",
-            "value": "#C0B3F3",
-            "$description": "Intensity step 3, for a heatmap or calendar cell"
+            "value": "rgba(162, 67, 171, 0.52)",
+            "$description": "Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on"
           },
           "chartOnHeat3": {
             "$type": "color",
@@ -172,8 +172,8 @@
           },
           "chartHeat4": {
             "$type": "color",
-            "value": "#AA97EA",
-            "$description": "Intensity step 4, for a heatmap or calendar cell"
+            "value": "rgba(162, 67, 171, 0.72)",
+            "$description": "Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on"
           },
           "chartOnHeat4": {
             "$type": "color",
@@ -182,12 +182,12 @@
           },
           "chartHeat5": {
             "$type": "color",
-            "value": "#957AE1",
-            "$description": "Intensity step 5, for a heatmap or calendar cell"
+            "value": "rgba(162, 67, 171, 0.92)",
+            "$description": "Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on"
           },
           "chartOnHeat5": {
             "$type": "color",
-            "value": "#000000",
+            "value": "#FFFFFF",
             "$description": "Ink on intensity step 5"
           },
           "chartAxis": {
@@ -319,8 +319,8 @@
           },
           "chartHeat1": {
             "$type": "color",
-            "value": "#2E2B3C",
-            "$description": "Intensity step 1, for a heatmap or calendar cell"
+            "value": "rgba(218, 120, 227, 0.12)",
+            "$description": "Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on"
           },
           "chartOnHeat1": {
             "$type": "color",
@@ -329,8 +329,8 @@
           },
           "chartHeat2": {
             "$type": "color",
-            "value": "#494165",
-            "$description": "Intensity step 2, for a heatmap or calendar cell"
+            "value": "rgba(218, 120, 227, 0.32)",
+            "$description": "Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on"
           },
           "chartOnHeat2": {
             "$type": "color",
@@ -339,8 +339,8 @@
           },
           "chartHeat3": {
             "$type": "color",
-            "value": "#665891",
-            "$description": "Intensity step 3, for a heatmap or calendar cell"
+            "value": "rgba(218, 120, 227, 0.52)",
+            "$description": "Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on"
           },
           "chartOnHeat3": {
             "$type": "color",
@@ -349,8 +349,8 @@
           },
           "chartHeat4": {
             "$type": "color",
-            "value": "#8571C0",
-            "$description": "Intensity step 4, for a heatmap or calendar cell"
+            "value": "rgba(218, 120, 227, 0.72)",
+            "$description": "Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on"
           },
           "chartOnHeat4": {
             "$type": "color",
@@ -359,8 +359,8 @@
           },
           "chartHeat5": {
             "$type": "color",
-            "value": "#A48AF2",
-            "$description": "Intensity step 5, for a heatmap or calendar cell"
+            "value": "rgba(218, 120, 227, 0.92)",
+            "$description": "Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on"
           },
           "chartOnHeat5": {
             "$type": "color",
@@ -512,8 +512,8 @@
           },
           "chartHeat1": {
             "$type": "color",
-            "value": "#FFE7F0",
-            "$description": "Intensity step 1, for a heatmap or calendar cell"
+            "value": "rgba(197, 53, 58, 0.12)",
+            "$description": "Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on"
           },
           "chartOnHeat1": {
             "$type": "color",
@@ -522,8 +522,8 @@
           },
           "chartHeat2": {
             "$type": "color",
-            "value": "#F7C6D8",
-            "$description": "Intensity step 2, for a heatmap or calendar cell"
+            "value": "rgba(197, 53, 58, 0.32)",
+            "$description": "Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on"
           },
           "chartOnHeat2": {
             "$type": "color",
@@ -532,8 +532,8 @@
           },
           "chartHeat3": {
             "$type": "color",
-            "value": "#ECA6C2",
-            "$description": "Intensity step 3, for a heatmap or calendar cell"
+            "value": "rgba(197, 53, 58, 0.52)",
+            "$description": "Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on"
           },
           "chartOnHeat3": {
             "$type": "color",
@@ -542,8 +542,8 @@
           },
           "chartHeat4": {
             "$type": "color",
-            "value": "#E085AB",
-            "$description": "Intensity step 4, for a heatmap or calendar cell"
+            "value": "rgba(197, 53, 58, 0.72)",
+            "$description": "Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on"
           },
           "chartOnHeat4": {
             "$type": "color",
@@ -552,12 +552,12 @@
           },
           "chartHeat5": {
             "$type": "color",
-            "value": "#D36495",
-            "$description": "Intensity step 5, for a heatmap or calendar cell"
+            "value": "rgba(197, 53, 58, 0.92)",
+            "$description": "Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on"
           },
           "chartOnHeat5": {
             "$type": "color",
-            "value": "#000000",
+            "value": "#FFFFFF",
             "$description": "Ink on intensity step 5"
           },
           "chartAxis": {
@@ -689,8 +689,8 @@
           },
           "chartHeat1": {
             "$type": "color",
-            "value": "#3A282F",
-            "$description": "Intensity step 1, for a heatmap or calendar cell"
+            "value": "rgba(255, 113, 109, 0.12)",
+            "$description": "Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on"
           },
           "chartOnHeat1": {
             "$type": "color",
@@ -699,8 +699,8 @@
           },
           "chartHeat2": {
             "$type": "color",
-            "value": "#613A4A",
-            "$description": "Intensity step 2, for a heatmap or calendar cell"
+            "value": "rgba(255, 113, 109, 0.32)",
+            "$description": "Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on"
           },
           "chartOnHeat2": {
             "$type": "color",
@@ -709,8 +709,8 @@
           },
           "chartHeat3": {
             "$type": "color",
-            "value": "#8B4C67",
-            "$description": "Intensity step 3, for a heatmap or calendar cell"
+            "value": "rgba(255, 113, 109, 0.52)",
+            "$description": "Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on"
           },
           "chartOnHeat3": {
             "$type": "color",
@@ -719,8 +719,8 @@
           },
           "chartHeat4": {
             "$type": "color",
-            "value": "#B65F85",
-            "$description": "Intensity step 4, for a heatmap or calendar cell"
+            "value": "rgba(255, 113, 109, 0.72)",
+            "$description": "Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on"
           },
           "chartOnHeat4": {
             "$type": "color",
@@ -729,8 +729,8 @@
           },
           "chartHeat5": {
             "$type": "color",
-            "value": "#E473A5",
-            "$description": "Intensity step 5, for a heatmap or calendar cell"
+            "value": "rgba(255, 113, 109, 0.92)",
+            "$description": "Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on"
           },
           "chartOnHeat5": {
             "$type": "color",
@@ -882,8 +882,8 @@
           },
           "chartHeat1": {
             "$type": "color",
-            "value": "#FFEADD",
-            "$description": "Intensity step 1, for a heatmap or calendar cell"
+            "value": "rgba(144, 107, 0, 0.12)",
+            "$description": "Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on"
           },
           "chartOnHeat1": {
             "$type": "color",
@@ -892,8 +892,8 @@
           },
           "chartHeat2": {
             "$type": "color",
-            "value": "#F6CCB1",
-            "$description": "Intensity step 2, for a heatmap or calendar cell"
+            "value": "rgba(144, 107, 0, 0.32)",
+            "$description": "Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on"
           },
           "chartOnHeat2": {
             "$type": "color",
@@ -902,8 +902,8 @@
           },
           "chartHeat3": {
             "$type": "color",
-            "value": "#ECAE86",
-            "$description": "Intensity step 3, for a heatmap or calendar cell"
+            "value": "rgba(144, 107, 0, 0.52)",
+            "$description": "Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on"
           },
           "chartOnHeat3": {
             "$type": "color",
@@ -912,8 +912,8 @@
           },
           "chartHeat4": {
             "$type": "color",
-            "value": "#E0905A",
-            "$description": "Intensity step 4, for a heatmap or calendar cell"
+            "value": "rgba(144, 107, 0, 0.72)",
+            "$description": "Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on"
           },
           "chartOnHeat4": {
             "$type": "color",
@@ -922,8 +922,8 @@
           },
           "chartHeat5": {
             "$type": "color",
-            "value": "#D37121",
-            "$description": "Intensity step 5, for a heatmap or calendar cell"
+            "value": "rgba(144, 107, 0, 0.92)",
+            "$description": "Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on"
           },
           "chartOnHeat5": {
             "$type": "color",
@@ -1059,8 +1059,8 @@
           },
           "chartHeat1": {
             "$type": "color",
-            "value": "#3A2A1F",
-            "$description": "Intensity step 1, for a heatmap or calendar cell"
+            "value": "rgba(208, 155, 0, 0.12)",
+            "$description": "Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on"
           },
           "chartOnHeat1": {
             "$type": "color",
@@ -1069,8 +1069,8 @@
           },
           "chartHeat2": {
             "$type": "color",
-            "value": "#613E27",
-            "$description": "Intensity step 2, for a heatmap or calendar cell"
+            "value": "rgba(208, 155, 0, 0.32)",
+            "$description": "Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on"
           },
           "chartOnHeat2": {
             "$type": "color",
@@ -1079,8 +1079,8 @@
           },
           "chartHeat3": {
             "$type": "color",
-            "value": "#8B542E",
-            "$description": "Intensity step 3, for a heatmap or calendar cell"
+            "value": "rgba(208, 155, 0, 0.52)",
+            "$description": "Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on"
           },
           "chartOnHeat3": {
             "$type": "color",
@@ -1089,8 +1089,8 @@
           },
           "chartHeat4": {
             "$type": "color",
-            "value": "#B76A32",
-            "$description": "Intensity step 4, for a heatmap or calendar cell"
+            "value": "rgba(208, 155, 0, 0.72)",
+            "$description": "Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on"
           },
           "chartOnHeat4": {
             "$type": "color",
@@ -1099,8 +1099,8 @@
           },
           "chartHeat5": {
             "$type": "color",
-            "value": "#E48135",
-            "$description": "Intensity step 5, for a heatmap or calendar cell"
+            "value": "rgba(208, 155, 0, 0.92)",
+            "$description": "Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on"
           },
           "chartOnHeat5": {
             "$type": "color",
@@ -1252,8 +1252,8 @@
           },
           "chartHeat1": {
             "$type": "color",
-            "value": "#E8F3DE",
-            "$description": "Intensity step 1, for a heatmap or calendar cell"
+            "value": "rgba(0, 138, 26, 0.12)",
+            "$description": "Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on"
           },
           "chartOnHeat1": {
             "$type": "color",
@@ -1262,8 +1262,8 @@
           },
           "chartHeat2": {
             "$type": "color",
-            "value": "#C9DEB5",
-            "$description": "Intensity step 2, for a heatmap or calendar cell"
+            "value": "rgba(0, 138, 26, 0.32)",
+            "$description": "Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on"
           },
           "chartOnHeat2": {
             "$type": "color",
@@ -1272,8 +1272,8 @@
           },
           "chartHeat3": {
             "$type": "color",
-            "value": "#ABCA8C",
-            "$description": "Intensity step 3, for a heatmap or calendar cell"
+            "value": "rgba(0, 138, 26, 0.52)",
+            "$description": "Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on"
           },
           "chartOnHeat3": {
             "$type": "color",
@@ -1282,8 +1282,8 @@
           },
           "chartHeat4": {
             "$type": "color",
-            "value": "#8DB562",
-            "$description": "Intensity step 4, for a heatmap or calendar cell"
+            "value": "rgba(0, 138, 26, 0.72)",
+            "$description": "Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on"
           },
           "chartOnHeat4": {
             "$type": "color",
@@ -1292,8 +1292,8 @@
           },
           "chartHeat5": {
             "$type": "color",
-            "value": "#70A030",
-            "$description": "Intensity step 5, for a heatmap or calendar cell"
+            "value": "rgba(0, 138, 26, 0.92)",
+            "$description": "Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on"
           },
           "chartOnHeat5": {
             "$type": "color",
@@ -1429,8 +1429,8 @@
           },
           "chartHeat1": {
             "$type": "color",
-            "value": "#293121",
-            "$description": "Intensity step 1, for a heatmap or calendar cell"
+            "value": "rgba(80, 192, 84, 0.12)",
+            "$description": "Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on"
           },
           "chartOnHeat1": {
             "$type": "color",
@@ -1439,8 +1439,8 @@
           },
           "chartHeat2": {
             "$type": "color",
-            "value": "#3D4E2B",
-            "$description": "Intensity step 2, for a heatmap or calendar cell"
+            "value": "rgba(80, 192, 84, 0.32)",
+            "$description": "Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on"
           },
           "chartOnHeat2": {
             "$type": "color",
@@ -1449,8 +1449,8 @@
           },
           "chartHeat3": {
             "$type": "color",
-            "value": "#526D34",
-            "$description": "Intensity step 3, for a heatmap or calendar cell"
+            "value": "rgba(80, 192, 84, 0.52)",
+            "$description": "Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on"
           },
           "chartOnHeat3": {
             "$type": "color",
@@ -1459,8 +1459,8 @@
           },
           "chartHeat4": {
             "$type": "color",
-            "value": "#688E3B",
-            "$description": "Intensity step 4, for a heatmap or calendar cell"
+            "value": "rgba(80, 192, 84, 0.72)",
+            "$description": "Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on"
           },
           "chartOnHeat4": {
             "$type": "color",
@@ -1469,8 +1469,8 @@
           },
           "chartHeat5": {
             "$type": "color",
-            "value": "#7FB042",
-            "$description": "Intensity step 5, for a heatmap or calendar cell"
+            "value": "rgba(80, 192, 84, 0.92)",
+            "$description": "Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on"
           },
           "chartOnHeat5": {
             "$type": "color",
@@ -1622,8 +1622,8 @@
           },
           "chartHeat1": {
             "$type": "color",
-            "value": "#DBF6ED",
-            "$description": "Intensity step 1, for a heatmap or calendar cell"
+            "value": "rgba(0, 129, 139, 0.12)",
+            "$description": "Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on"
           },
           "chartOnHeat1": {
             "$type": "color",
@@ -1632,8 +1632,8 @@
           },
           "chartHeat2": {
             "$type": "color",
-            "value": "#ADE3D3",
-            "$description": "Intensity step 2, for a heatmap or calendar cell"
+            "value": "rgba(0, 129, 139, 0.32)",
+            "$description": "Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on"
           },
           "chartOnHeat2": {
             "$type": "color",
@@ -1642,8 +1642,8 @@
           },
           "chartHeat3": {
             "$type": "color",
-            "value": "#7CD1B9",
-            "$description": "Intensity step 3, for a heatmap or calendar cell"
+            "value": "rgba(0, 129, 139, 0.52)",
+            "$description": "Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on"
           },
           "chartOnHeat3": {
             "$type": "color",
@@ -1652,8 +1652,8 @@
           },
           "chartHeat4": {
             "$type": "color",
-            "value": "#3DBEA0",
-            "$description": "Intensity step 4, for a heatmap or calendar cell"
+            "value": "rgba(0, 129, 139, 0.72)",
+            "$description": "Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on"
           },
           "chartOnHeat4": {
             "$type": "color",
@@ -1662,8 +1662,8 @@
           },
           "chartHeat5": {
             "$type": "color",
-            "value": "#00A789",
-            "$description": "Intensity step 5, for a heatmap or calendar cell"
+            "value": "rgba(0, 129, 139, 0.92)",
+            "$description": "Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on"
           },
           "chartOnHeat5": {
             "$type": "color",
@@ -1799,8 +1799,8 @@
           },
           "chartHeat1": {
             "$type": "color",
-            "value": "#1D332D",
-            "$description": "Intensity step 1, for a heatmap or calendar cell"
+            "value": "rgba(0, 186, 200, 0.12)",
+            "$description": "Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on"
           },
           "chartOnHeat1": {
             "$type": "color",
@@ -1809,8 +1809,8 @@
           },
           "chartHeat2": {
             "$type": "color",
-            "value": "#1E5245",
-            "$description": "Intensity step 2, for a heatmap or calendar cell"
+            "value": "rgba(0, 186, 200, 0.32)",
+            "$description": "Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on"
           },
           "chartOnHeat2": {
             "$type": "color",
@@ -1819,8 +1819,8 @@
           },
           "chartHeat3": {
             "$type": "color",
-            "value": "#13745F",
-            "$description": "Intensity step 3, for a heatmap or calendar cell"
+            "value": "rgba(0, 186, 200, 0.52)",
+            "$description": "Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on"
           },
           "chartOnHeat3": {
             "$type": "color",
@@ -1829,8 +1829,8 @@
           },
           "chartHeat4": {
             "$type": "color",
-            "value": "#00967B",
-            "$description": "Intensity step 4, for a heatmap or calendar cell"
+            "value": "rgba(0, 186, 200, 0.72)",
+            "$description": "Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on"
           },
           "chartOnHeat4": {
             "$type": "color",
@@ -1839,8 +1839,8 @@
           },
           "chartHeat5": {
             "$type": "color",
-            "value": "#00B998",
-            "$description": "Intensity step 5, for a heatmap or calendar cell"
+            "value": "rgba(0, 186, 200, 0.92)",
+            "$description": "Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on"
           },
           "chartOnHeat5": {
             "$type": "color",
@@ -1992,8 +1992,8 @@
           },
           "chartHeat1": {
             "$type": "color",
-            "value": "#DDF2FF",
-            "$description": "Intensity step 1, for a heatmap or calendar cell"
+            "value": "rgba(57, 105, 217, 0.12)",
+            "$description": "Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on"
           },
           "chartOnHeat1": {
             "$type": "color",
@@ -2002,8 +2002,8 @@
           },
           "chartHeat2": {
             "$type": "color",
-            "value": "#B0DDF8",
-            "$description": "Intensity step 2, for a heatmap or calendar cell"
+            "value": "rgba(57, 105, 217, 0.32)",
+            "$description": "Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on"
           },
           "chartOnHeat2": {
             "$type": "color",
@@ -2012,8 +2012,8 @@
           },
           "chartHeat3": {
             "$type": "color",
-            "value": "#82C8EF",
-            "$description": "Intensity step 3, for a heatmap or calendar cell"
+            "value": "rgba(57, 105, 217, 0.52)",
+            "$description": "Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on"
           },
           "chartOnHeat3": {
             "$type": "color",
@@ -2022,8 +2022,8 @@
           },
           "chartHeat4": {
             "$type": "color",
-            "value": "#4CB2E6",
-            "$description": "Intensity step 4, for a heatmap or calendar cell"
+            "value": "rgba(57, 105, 217, 0.72)",
+            "$description": "Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on"
           },
           "chartOnHeat4": {
             "$type": "color",
@@ -2032,8 +2032,8 @@
           },
           "chartHeat5": {
             "$type": "color",
-            "value": "#009BD5",
-            "$description": "Intensity step 5, for a heatmap or calendar cell"
+            "value": "rgba(57, 105, 217, 0.92)",
+            "$description": "Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on"
           },
           "chartOnHeat5": {
             "$type": "color",
@@ -2169,8 +2169,8 @@
           },
           "chartHeat1": {
             "$type": "color",
-            "value": "#1E303B",
-            "$description": "Intensity step 1, for a heatmap or calendar cell"
+            "value": "rgba(118, 162, 255, 0.12)",
+            "$description": "Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on"
           },
           "chartOnHeat1": {
             "$type": "color",
@@ -2179,8 +2179,8 @@
           },
           "chartHeat2": {
             "$type": "color",
-            "value": "#234D63",
-            "$description": "Intensity step 2, for a heatmap or calendar cell"
+            "value": "rgba(118, 162, 255, 0.32)",
+            "$description": "Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on"
           },
           "chartOnHeat2": {
             "$type": "color",
@@ -2189,8 +2189,8 @@
           },
           "chartHeat3": {
             "$type": "color",
-            "value": "#226B8F",
-            "$description": "Intensity step 3, for a heatmap or calendar cell"
+            "value": "rgba(118, 162, 255, 0.52)",
+            "$description": "Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on"
           },
           "chartOnHeat3": {
             "$type": "color",
@@ -2199,8 +2199,8 @@
           },
           "chartHeat4": {
             "$type": "color",
-            "value": "#178BBC",
-            "$description": "Intensity step 4, for a heatmap or calendar cell"
+            "value": "rgba(118, 162, 255, 0.72)",
+            "$description": "Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on"
           },
           "chartOnHeat4": {
             "$type": "color",
@@ -2209,8 +2209,8 @@
           },
           "chartHeat5": {
             "$type": "color",
-            "value": "#00ACEB",
-            "$description": "Intensity step 5, for a heatmap or calendar cell"
+            "value": "rgba(118, 162, 255, 0.92)",
+            "$description": "Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on"
           },
           "chartOnHeat5": {
             "$type": "color",
@@ -2362,8 +2362,8 @@
           },
           "chartHeat1": {
             "$type": "color",
-            "value": "#EEEEEE",
-            "$description": "Intensity step 1, for a heatmap or calendar cell"
+            "value": "rgba(122, 85, 206, 0.12)",
+            "$description": "Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on"
           },
           "chartOnHeat1": {
             "$type": "color",
@@ -2372,8 +2372,8 @@
           },
           "chartHeat2": {
             "$type": "color",
-            "value": "#D6D6D6",
-            "$description": "Intensity step 2, for a heatmap or calendar cell"
+            "value": "rgba(122, 85, 206, 0.32)",
+            "$description": "Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on"
           },
           "chartOnHeat2": {
             "$type": "color",
@@ -2382,8 +2382,8 @@
           },
           "chartHeat3": {
             "$type": "color",
-            "value": "#BEBEBE",
-            "$description": "Intensity step 3, for a heatmap or calendar cell"
+            "value": "rgba(122, 85, 206, 0.52)",
+            "$description": "Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on"
           },
           "chartOnHeat3": {
             "$type": "color",
@@ -2392,8 +2392,8 @@
           },
           "chartHeat4": {
             "$type": "color",
-            "value": "#A6A6A6",
-            "$description": "Intensity step 4, for a heatmap or calendar cell"
+            "value": "rgba(122, 85, 206, 0.72)",
+            "$description": "Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on"
           },
           "chartOnHeat4": {
             "$type": "color",
@@ -2402,8 +2402,8 @@
           },
           "chartHeat5": {
             "$type": "color",
-            "value": "#8F8F8F",
-            "$description": "Intensity step 5, for a heatmap or calendar cell"
+            "value": "rgba(122, 85, 206, 0.92)",
+            "$description": "Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on"
           },
           "chartOnHeat5": {
             "$type": "color",
@@ -2539,8 +2539,8 @@
           },
           "chartHeat1": {
             "$type": "color",
-            "value": "#2E2E2E",
-            "$description": "Intensity step 1, for a heatmap or calendar cell"
+            "value": "rgba(171, 142, 255, 0.12)",
+            "$description": "Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on"
           },
           "chartOnHeat1": {
             "$type": "color",
@@ -2549,8 +2549,8 @@
           },
           "chartHeat2": {
             "$type": "color",
-            "value": "#484848",
-            "$description": "Intensity step 2, for a heatmap or calendar cell"
+            "value": "rgba(171, 142, 255, 0.32)",
+            "$description": "Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on"
           },
           "chartOnHeat2": {
             "$type": "color",
@@ -2559,8 +2559,8 @@
           },
           "chartHeat3": {
             "$type": "color",
-            "value": "#636363",
-            "$description": "Intensity step 3, for a heatmap or calendar cell"
+            "value": "rgba(171, 142, 255, 0.52)",
+            "$description": "Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on"
           },
           "chartOnHeat3": {
             "$type": "color",
@@ -2569,8 +2569,8 @@
           },
           "chartHeat4": {
             "$type": "color",
-            "value": "#808080",
-            "$description": "Intensity step 4, for a heatmap or calendar cell"
+            "value": "rgba(171, 142, 255, 0.72)",
+            "$description": "Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on"
           },
           "chartOnHeat4": {
             "$type": "color",
@@ -2579,8 +2579,8 @@
           },
           "chartHeat5": {
             "$type": "color",
-            "value": "#9E9E9E",
-            "$description": "Intensity step 5, for a heatmap or calendar cell"
+            "value": "rgba(171, 142, 255, 0.92)",
+            "$description": "Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on"
           },
           "chartOnHeat5": {
             "$type": "color",
@@ -2732,8 +2732,8 @@
           },
           "chartHeat1": {
             "$type": "color",
-            "value": "#D8F5F8",
-            "$description": "Intensity step 1, for a heatmap or calendar cell"
+            "value": "rgba(0, 123, 170, 0.12)",
+            "$description": "Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on"
           },
           "chartOnHeat1": {
             "$type": "color",
@@ -2742,8 +2742,8 @@
           },
           "chartHeat2": {
             "$type": "color",
-            "value": "#C0DCDF",
-            "$description": "Intensity step 2, for a heatmap or calendar cell"
+            "value": "rgba(0, 123, 170, 0.32)",
+            "$description": "Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on"
           },
           "chartOnHeat2": {
             "$type": "color",
@@ -2752,8 +2752,8 @@
           },
           "chartHeat3": {
             "$type": "color",
-            "value": "#A8C4C7",
-            "$description": "Intensity step 3, for a heatmap or calendar cell"
+            "value": "rgba(0, 123, 170, 0.52)",
+            "$description": "Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on"
           },
           "chartOnHeat3": {
             "$type": "color",
@@ -2762,8 +2762,8 @@
           },
           "chartHeat4": {
             "$type": "color",
-            "value": "#91ACAF",
-            "$description": "Intensity step 4, for a heatmap or calendar cell"
+            "value": "rgba(0, 123, 170, 0.72)",
+            "$description": "Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on"
           },
           "chartOnHeat4": {
             "$type": "color",
@@ -2772,8 +2772,8 @@
           },
           "chartHeat5": {
             "$type": "color",
-            "value": "#7A9598",
-            "$description": "Intensity step 5, for a heatmap or calendar cell"
+            "value": "rgba(0, 123, 170, 0.92)",
+            "$description": "Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on"
           },
           "chartOnHeat5": {
             "$type": "color",
@@ -2909,8 +2909,8 @@
           },
           "chartHeat1": {
             "$type": "color",
-            "value": "#1B3235",
-            "$description": "Intensity step 1, for a heatmap or calendar cell"
+            "value": "rgba(0, 178, 244, 0.12)",
+            "$description": "Intensity step 1, for a heatmap or calendar cell: the first series colour at 12%, over the plate the plot sits on"
           },
           "chartOnHeat1": {
             "$type": "color",
@@ -2919,8 +2919,8 @@
           },
           "chartHeat2": {
             "$type": "color",
-            "value": "#344D4F",
-            "$description": "Intensity step 2, for a heatmap or calendar cell"
+            "value": "rgba(0, 178, 244, 0.32)",
+            "$description": "Intensity step 2, for a heatmap or calendar cell: the first series colour at 32%, over the plate the plot sits on"
           },
           "chartOnHeat2": {
             "$type": "color",
@@ -2929,8 +2929,8 @@
           },
           "chartHeat3": {
             "$type": "color",
-            "value": "#4F696B",
-            "$description": "Intensity step 3, for a heatmap or calendar cell"
+            "value": "rgba(0, 178, 244, 0.52)",
+            "$description": "Intensity step 3, for a heatmap or calendar cell: the first series colour at 52%, over the plate the plot sits on"
           },
           "chartOnHeat3": {
             "$type": "color",
@@ -2939,8 +2939,8 @@
           },
           "chartHeat4": {
             "$type": "color",
-            "value": "#6C8688",
-            "$description": "Intensity step 4, for a heatmap or calendar cell"
+            "value": "rgba(0, 178, 244, 0.72)",
+            "$description": "Intensity step 4, for a heatmap or calendar cell: the first series colour at 72%, over the plate the plot sits on"
           },
           "chartOnHeat4": {
             "$type": "color",
@@ -2949,8 +2949,8 @@
           },
           "chartHeat5": {
             "$type": "color",
-            "value": "#89A4A7",
-            "$description": "Intensity step 5, for a heatmap or calendar cell"
+            "value": "rgba(0, 178, 244, 0.92)",
+            "$description": "Intensity step 5, for a heatmap or calendar cell: the first series colour at 92%, over the plate the plot sits on"
           },
           "chartOnHeat5": {
             "$type": "color",
@@ -4863,10 +4863,25 @@
         "value": 0.35,
         "$description": "Opacity of a flow between two nodes. Higher than a fill because a link is the mark rather than its backing, and low enough that a crossing reads as two links rather than as a third shape."
       },
+      "intensityFloor": {
+        "$type": "number",
+        "value": 0.12,
+        "$description": "Opacity of the first series colour in a heatmap cell or a calendar day at the lowest value. Above nothing, so an empty cell is still a cell and the grid stays readable."
+      },
+      "intensitySpan": {
+        "$type": "number",
+        "value": 0.8,
+        "$description": "How far the opacity rises from the floor to the highest value: a cell or a map region is drawn at its floor plus this times its value between 0 and 1. It stops short of solid so the highest cell is still a tint of the plate it sits on."
+      },
+      "regionFloor": {
+        "$type": "number",
+        "value": 0.15,
+        "$description": "Opacity of the first series colour in a map region at the lowest value. A little above a cell's floor, because a region is outlined and stands alone where cells sit in a grid; the span is the same."
+      },
       "intensitySteps": {
         "$type": "number",
         "value": 5,
-        "$description": "How many buckets an intensity scale has, for a heatmap cell or a calendar day. Five, because a reader comparing cells is matching them to a key rather than reading a gradient, and a key with more entries than a hand has fingers is a key nobody uses."
+        "$description": "How many buckets an intensity scale has when it is drawn against a key, for a heatmap cell or a calendar day: the steps at the values 0, a quarter, a half, three quarters and 1. Five, because a reader comparing cells is matching them to a key rather than reading a gradient, and a key with more entries than a hand has fingers is a key nobody uses."
       },
       "gaugeSweep": {
         "$type": "number",

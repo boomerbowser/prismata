@@ -2,8 +2,8 @@
  "function": "preferences.normalise",
  "core": {
   "package": "@prismata/core",
-  "version": "5.18.0",
-  "record": "sha256-87be49af3072b7326bcafbd968f043f0e783c153e6143eb2932b08df3de34fb1"
+  "version": "5.19.0",
+  "record": "sha256-d9f4a60f2cc82392f1486ec6ad3eb26cbb3671607b9acc197a0e1d61a7223277"
  },
  "engine": "node v24.22.2 darwin-arm64",
  "generator": "packages/cargo/prismata-core/vectors/gen-core-vectors.mjs",
@@ -943,15 +943,15 @@
        "chartSeries4": "#B84452",
        "chartSeries5": "#976700",
        "chartSeries6": "#43841C",
-       "chartHeat1": "#DDF5EA",
+       "chartHeat1": "rgba(0, 130, 132, 0.12)",
        "chartOnHeat1": "#000000",
-       "chartHeat2": "#B1E3CD",
+       "chartHeat2": "rgba(0, 130, 132, 0.32)",
        "chartOnHeat2": "#000000",
-       "chartHeat3": "#83D1B1",
+       "chartHeat3": "rgba(0, 130, 132, 0.52)",
        "chartOnHeat3": "#000000",
-       "chartHeat4": "#68B999",
+       "chartHeat4": "rgba(0, 130, 132, 0.72)",
        "chartOnHeat4": "#000000",
-       "chartHeat5": "#50A183",
+       "chartHeat5": "rgba(0, 130, 132, 0.92)",
        "chartOnHeat5": "#000000",
        "chartAxis": "#0E8563",
        "chartGrid": "rgba(0, 28, 18, 0.12)"
@@ -980,15 +980,15 @@
        "chartSeries4": "#EF7D85",
        "chartSeries5": "#D59726",
        "chartSeries6": "#7AB85D",
-       "chartHeat1": "#1F332A",
+       "chartHeat1": "rgba(0, 188, 190, 0.12)",
        "chartOnHeat1": "#FFFFFF",
-       "chartHeat2": "#235241",
+       "chartHeat2": "rgba(0, 188, 190, 0.32)",
        "chartOnHeat2": "#FFFFFF",
-       "chartHeat3": "#217358",
+       "chartHeat3": "rgba(0, 188, 190, 0.52)",
        "chartOnHeat3": "#FFFFFF",
-       "chartHeat4": "#409274",
+       "chartHeat4": "rgba(0, 188, 190, 0.72)",
        "chartOnHeat4": "#000000",
-       "chartHeat5": "#60B192",
+       "chartHeat5": "rgba(0, 188, 190, 0.92)",
        "chartOnHeat5": "#000000",
        "chartAxis": "#3F9979",
        "chartGrid": "rgba(227, 243, 235, 0.12)"
@@ -1222,47 +1222,137 @@
       },
       {
        "mode": "light",
-       "role": "chartOnHeat1 on chartHeat1",
+       "role": "chartOnHeat1 on chartHeat1 over canvas",
        "fg": "#000000",
-       "bg": "#DDF5EA",
+       "bg": "#D1ECE7",
        "floor": 4.5,
-       "ratio": 18.32,
+       "ratio": 16.86,
        "pass": true
       },
       {
        "mode": "light",
-       "role": "chartOnHeat2 on chartHeat2",
+       "role": "chartOnHeat1 on chartHeat1 over surface",
        "fg": "#000000",
-       "bg": "#B1E3CD",
+       "bg": "#DDEFEE",
        "floor": 4.5,
-       "ratio": 14.74,
+       "ratio": 17.66,
        "pass": true
       },
       {
        "mode": "light",
-       "role": "chartOnHeat3 on chartHeat3",
+       "role": "chartOnHeat1 on chartHeat1 over surfaceAlt",
        "fg": "#000000",
-       "bg": "#83D1B1",
+       "bg": "#C8E7E0",
        "floor": 4.5,
-       "ratio": 11.72,
+       "ratio": 15.96,
        "pass": true
       },
       {
        "mode": "light",
-       "role": "chartOnHeat4 on chartHeat4",
+       "role": "chartOnHeat2 on chartHeat2 over canvas",
        "fg": "#000000",
-       "bg": "#68B999",
+       "bg": "#A2D4D1",
        "floor": 4.5,
-       "ratio": 8.99,
+       "ratio": 12.87,
        "pass": true
       },
       {
        "mode": "light",
-       "role": "chartOnHeat5 on chartHeat5",
+       "role": "chartOnHeat2 on chartHeat2 over surface",
        "fg": "#000000",
-       "bg": "#50A183",
+       "bg": "#ABD6D6",
        "floor": 4.5,
-       "ratio": 6.77,
+       "ratio": 13.32,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat2 on chartHeat2 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#9AD0CB",
+       "floor": 4.5,
+       "ratio": 12.26,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat3 on chartHeat3 over canvas",
+       "fg": "#000000",
+       "bg": "#72BCBA",
+       "floor": 4.5,
+       "ratio": 9.62,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat3 on chartHeat3 over surface",
+       "fg": "#000000",
+       "bg": "#78BEBE",
+       "floor": 4.5,
+       "ratio": 9.91,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat3 on chartHeat3 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#6DB9B6",
+       "floor": 4.5,
+       "ratio": 9.27,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat4 on chartHeat4 over canvas",
+       "fg": "#000000",
+       "bg": "#43A4A4",
+       "floor": 4.5,
+       "ratio": 7.08,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat4 on chartHeat4 over surface",
+       "fg": "#000000",
+       "bg": "#46A5A6",
+       "floor": 4.5,
+       "ratio": 7.19,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat4 on chartHeat4 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#40A2A1",
+       "floor": 4.5,
+       "ratio": 6.9,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat5 on chartHeat5 over canvas",
+       "fg": "#000000",
+       "bg": "#138C8D",
+       "floor": 4.5,
+       "ratio": 5.16,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat5 on chartHeat5 over surface",
+       "fg": "#000000",
+       "bg": "#148C8E",
+       "floor": 4.5,
+       "ratio": 5.17,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat5 on chartHeat5 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#128B8C",
+       "floor": 4.5,
+       "ratio": 5.1,
        "pass": true
       },
       {
@@ -1492,47 +1582,137 @@
       },
       {
        "mode": "dark",
-       "role": "chartOnHeat1 on chartHeat1",
+       "role": "chartOnHeat1 on chartHeat1 over canvas",
        "fg": "#FFFFFF",
-       "bg": "#1F332A",
+       "bg": "#062622",
        "floor": 4.5,
-       "ratio": 13.42,
+       "ratio": 16.05,
        "pass": true
       },
       {
        "mode": "dark",
-       "role": "chartOnHeat2 on chartHeat2",
+       "role": "chartOnHeat1 on chartHeat1 over surface",
        "fg": "#FFFFFF",
-       "bg": "#235241",
+       "bg": "#0C302B",
        "floor": 4.5,
-       "ratio": 8.92,
+       "ratio": 14.25,
        "pass": true
       },
       {
        "mode": "dark",
-       "role": "chartOnHeat3 on chartHeat3",
+       "role": "chartOnHeat1 on chartHeat1 over surfaceAlt",
        "fg": "#FFFFFF",
-       "bg": "#217358",
+       "bg": "#153C35",
        "floor": 4.5,
-       "ratio": 5.74,
+       "ratio": 12.14,
        "pass": true
       },
       {
        "mode": "dark",
-       "role": "chartOnHeat4 on chartHeat4",
+       "role": "chartOnHeat2 on chartHeat2 over canvas",
+       "fg": "#FFFFFF",
+       "bg": "#054846",
+       "floor": 4.5,
+       "ratio": 10.39,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat2 on chartHeat2 over surface",
+       "fg": "#FFFFFF",
+       "bg": "#0A504C",
+       "floor": 4.5,
+       "ratio": 9.27,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat2 on chartHeat2 over surfaceAlt",
+       "fg": "#FFFFFF",
+       "bg": "#105954",
+       "floor": 4.5,
+       "ratio": 8.14,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat3 on chartHeat3 over canvas",
+       "fg": "#FFFFFF",
+       "bg": "#036A69",
+       "floor": 4.5,
+       "ratio": 6.42,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat3 on chartHeat3 over surface",
+       "fg": "#FFFFFF",
+       "bg": "#07706E",
+       "floor": 4.5,
+       "ratio": 5.91,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat3 on chartHeat3 over surfaceAlt",
+       "fg": "#FFFFFF",
+       "bg": "#0C7673",
+       "floor": 4.5,
+       "ratio": 5.45,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat4 on chartHeat4 over canvas",
        "fg": "#000000",
-       "bg": "#409274",
+       "bg": "#028C8C",
        "floor": 4.5,
-       "ratio": 5.58,
+       "ratio": 5.13,
        "pass": true
       },
       {
        "mode": "dark",
-       "role": "chartOnHeat5 on chartHeat5",
+       "role": "chartOnHeat4 on chartHeat4 over surface",
        "fg": "#000000",
-       "bg": "#60B192",
+       "bg": "#048F8F",
        "floor": 4.5,
-       "ratio": 8.2,
+       "ratio": 5.33,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat4 on chartHeat4 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#079392",
+       "floor": 4.5,
+       "ratio": 5.6,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat5 on chartHeat5 over canvas",
+       "fg": "#000000",
+       "bg": "#01AEB0",
+       "floor": 4.5,
+       "ratio": 7.68,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat5 on chartHeat5 over surface",
+       "fg": "#000000",
+       "bg": "#01AFB1",
+       "floor": 4.5,
+       "ratio": 7.77,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat5 on chartHeat5 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#02B0B2",
+       "floor": 4.5,
+       "ratio": 7.86,
        "pass": true
       }
      ]
@@ -1572,15 +1752,15 @@
        "chartSeries4": "#B84452",
        "chartSeries5": "#976700",
        "chartSeries6": "#43841C",
-       "chartHeat1": "#DDF5EA",
+       "chartHeat1": "rgba(0, 130, 132, 0.12)",
        "chartOnHeat1": "#000000",
-       "chartHeat2": "#B1E3CD",
+       "chartHeat2": "rgba(0, 130, 132, 0.32)",
        "chartOnHeat2": "#000000",
-       "chartHeat3": "#83D1B1",
+       "chartHeat3": "rgba(0, 130, 132, 0.52)",
        "chartOnHeat3": "#000000",
-       "chartHeat4": "#68B999",
+       "chartHeat4": "rgba(0, 130, 132, 0.72)",
        "chartOnHeat4": "#000000",
-       "chartHeat5": "#50A183",
+       "chartHeat5": "rgba(0, 130, 132, 0.92)",
        "chartOnHeat5": "#000000",
        "chartAxis": "#0E8563",
        "chartGrid": "rgba(0, 28, 18, 0.12)"
@@ -1609,15 +1789,15 @@
        "chartSeries4": "#EF7D85",
        "chartSeries5": "#D59726",
        "chartSeries6": "#7AB85D",
-       "chartHeat1": "#1F332A",
+       "chartHeat1": "rgba(0, 188, 190, 0.12)",
        "chartOnHeat1": "#FFFFFF",
-       "chartHeat2": "#235241",
+       "chartHeat2": "rgba(0, 188, 190, 0.32)",
        "chartOnHeat2": "#FFFFFF",
-       "chartHeat3": "#217358",
+       "chartHeat3": "rgba(0, 188, 190, 0.52)",
        "chartOnHeat3": "#FFFFFF",
-       "chartHeat4": "#409274",
+       "chartHeat4": "rgba(0, 188, 190, 0.72)",
        "chartOnHeat4": "#000000",
-       "chartHeat5": "#60B192",
+       "chartHeat5": "rgba(0, 188, 190, 0.92)",
        "chartOnHeat5": "#000000",
        "chartAxis": "#3F9979",
        "chartGrid": "rgba(227, 243, 235, 0.12)"
@@ -1851,47 +2031,137 @@
       },
       {
        "mode": "light",
-       "role": "chartOnHeat1 on chartHeat1",
+       "role": "chartOnHeat1 on chartHeat1 over canvas",
        "fg": "#000000",
-       "bg": "#DDF5EA",
+       "bg": "#D1ECE7",
        "floor": 4.5,
-       "ratio": 18.32,
+       "ratio": 16.86,
        "pass": true
       },
       {
        "mode": "light",
-       "role": "chartOnHeat2 on chartHeat2",
+       "role": "chartOnHeat1 on chartHeat1 over surface",
        "fg": "#000000",
-       "bg": "#B1E3CD",
+       "bg": "#DDEFEE",
        "floor": 4.5,
-       "ratio": 14.74,
+       "ratio": 17.66,
        "pass": true
       },
       {
        "mode": "light",
-       "role": "chartOnHeat3 on chartHeat3",
+       "role": "chartOnHeat1 on chartHeat1 over surfaceAlt",
        "fg": "#000000",
-       "bg": "#83D1B1",
+       "bg": "#C8E7E0",
        "floor": 4.5,
-       "ratio": 11.72,
+       "ratio": 15.96,
        "pass": true
       },
       {
        "mode": "light",
-       "role": "chartOnHeat4 on chartHeat4",
+       "role": "chartOnHeat2 on chartHeat2 over canvas",
        "fg": "#000000",
-       "bg": "#68B999",
+       "bg": "#A2D4D1",
        "floor": 4.5,
-       "ratio": 8.99,
+       "ratio": 12.87,
        "pass": true
       },
       {
        "mode": "light",
-       "role": "chartOnHeat5 on chartHeat5",
+       "role": "chartOnHeat2 on chartHeat2 over surface",
        "fg": "#000000",
-       "bg": "#50A183",
+       "bg": "#ABD6D6",
        "floor": 4.5,
-       "ratio": 6.77,
+       "ratio": 13.32,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat2 on chartHeat2 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#9AD0CB",
+       "floor": 4.5,
+       "ratio": 12.26,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat3 on chartHeat3 over canvas",
+       "fg": "#000000",
+       "bg": "#72BCBA",
+       "floor": 4.5,
+       "ratio": 9.62,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat3 on chartHeat3 over surface",
+       "fg": "#000000",
+       "bg": "#78BEBE",
+       "floor": 4.5,
+       "ratio": 9.91,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat3 on chartHeat3 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#6DB9B6",
+       "floor": 4.5,
+       "ratio": 9.27,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat4 on chartHeat4 over canvas",
+       "fg": "#000000",
+       "bg": "#43A4A4",
+       "floor": 4.5,
+       "ratio": 7.08,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat4 on chartHeat4 over surface",
+       "fg": "#000000",
+       "bg": "#46A5A6",
+       "floor": 4.5,
+       "ratio": 7.19,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat4 on chartHeat4 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#40A2A1",
+       "floor": 4.5,
+       "ratio": 6.9,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat5 on chartHeat5 over canvas",
+       "fg": "#000000",
+       "bg": "#138C8D",
+       "floor": 4.5,
+       "ratio": 5.16,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat5 on chartHeat5 over surface",
+       "fg": "#000000",
+       "bg": "#148C8E",
+       "floor": 4.5,
+       "ratio": 5.17,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat5 on chartHeat5 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#128B8C",
+       "floor": 4.5,
+       "ratio": 5.1,
        "pass": true
       },
       {
@@ -2121,47 +2391,137 @@
       },
       {
        "mode": "dark",
-       "role": "chartOnHeat1 on chartHeat1",
+       "role": "chartOnHeat1 on chartHeat1 over canvas",
        "fg": "#FFFFFF",
-       "bg": "#1F332A",
+       "bg": "#062622",
        "floor": 4.5,
-       "ratio": 13.42,
+       "ratio": 16.05,
        "pass": true
       },
       {
        "mode": "dark",
-       "role": "chartOnHeat2 on chartHeat2",
+       "role": "chartOnHeat1 on chartHeat1 over surface",
        "fg": "#FFFFFF",
-       "bg": "#235241",
+       "bg": "#0C302B",
        "floor": 4.5,
-       "ratio": 8.92,
+       "ratio": 14.25,
        "pass": true
       },
       {
        "mode": "dark",
-       "role": "chartOnHeat3 on chartHeat3",
+       "role": "chartOnHeat1 on chartHeat1 over surfaceAlt",
        "fg": "#FFFFFF",
-       "bg": "#217358",
+       "bg": "#153C35",
        "floor": 4.5,
-       "ratio": 5.74,
+       "ratio": 12.14,
        "pass": true
       },
       {
        "mode": "dark",
-       "role": "chartOnHeat4 on chartHeat4",
+       "role": "chartOnHeat2 on chartHeat2 over canvas",
+       "fg": "#FFFFFF",
+       "bg": "#054846",
+       "floor": 4.5,
+       "ratio": 10.39,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat2 on chartHeat2 over surface",
+       "fg": "#FFFFFF",
+       "bg": "#0A504C",
+       "floor": 4.5,
+       "ratio": 9.27,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat2 on chartHeat2 over surfaceAlt",
+       "fg": "#FFFFFF",
+       "bg": "#105954",
+       "floor": 4.5,
+       "ratio": 8.14,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat3 on chartHeat3 over canvas",
+       "fg": "#FFFFFF",
+       "bg": "#036A69",
+       "floor": 4.5,
+       "ratio": 6.42,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat3 on chartHeat3 over surface",
+       "fg": "#FFFFFF",
+       "bg": "#07706E",
+       "floor": 4.5,
+       "ratio": 5.91,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat3 on chartHeat3 over surfaceAlt",
+       "fg": "#FFFFFF",
+       "bg": "#0C7673",
+       "floor": 4.5,
+       "ratio": 5.45,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat4 on chartHeat4 over canvas",
        "fg": "#000000",
-       "bg": "#409274",
+       "bg": "#028C8C",
        "floor": 4.5,
-       "ratio": 5.58,
+       "ratio": 5.13,
        "pass": true
       },
       {
        "mode": "dark",
-       "role": "chartOnHeat5 on chartHeat5",
+       "role": "chartOnHeat4 on chartHeat4 over surface",
        "fg": "#000000",
-       "bg": "#60B192",
+       "bg": "#048F8F",
        "floor": 4.5,
-       "ratio": 8.2,
+       "ratio": 5.33,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat4 on chartHeat4 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#079392",
+       "floor": 4.5,
+       "ratio": 5.6,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat5 on chartHeat5 over canvas",
+       "fg": "#000000",
+       "bg": "#01AEB0",
+       "floor": 4.5,
+       "ratio": 7.68,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat5 on chartHeat5 over surface",
+       "fg": "#000000",
+       "bg": "#01AFB1",
+       "floor": 4.5,
+       "ratio": 7.77,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat5 on chartHeat5 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#02B0B2",
+       "floor": 4.5,
+       "ratio": 7.86,
        "pass": true
       }
      ]
@@ -2255,15 +2615,15 @@
        "chartSeries4": "#B84452",
        "chartSeries5": "#976700",
        "chartSeries6": "#43841C",
-       "chartHeat1": "#DDF5EA",
+       "chartHeat1": "rgba(0, 130, 132, 0.12)",
        "chartOnHeat1": "#000000",
-       "chartHeat2": "#B1E3CD",
+       "chartHeat2": "rgba(0, 130, 132, 0.32)",
        "chartOnHeat2": "#000000",
-       "chartHeat3": "#83D1B1",
+       "chartHeat3": "rgba(0, 130, 132, 0.52)",
        "chartOnHeat3": "#000000",
-       "chartHeat4": "#68B999",
+       "chartHeat4": "rgba(0, 130, 132, 0.72)",
        "chartOnHeat4": "#000000",
-       "chartHeat5": "#50A183",
+       "chartHeat5": "rgba(0, 130, 132, 0.92)",
        "chartOnHeat5": "#000000",
        "chartAxis": "#0E8563",
        "chartGrid": "rgba(0, 28, 18, 0.12)"
@@ -2292,15 +2652,15 @@
        "chartSeries4": "#EF7D85",
        "chartSeries5": "#D59726",
        "chartSeries6": "#7AB85D",
-       "chartHeat1": "#1F332A",
+       "chartHeat1": "rgba(0, 188, 190, 0.12)",
        "chartOnHeat1": "#FFFFFF",
-       "chartHeat2": "#235241",
+       "chartHeat2": "rgba(0, 188, 190, 0.32)",
        "chartOnHeat2": "#FFFFFF",
-       "chartHeat3": "#217358",
+       "chartHeat3": "rgba(0, 188, 190, 0.52)",
        "chartOnHeat3": "#FFFFFF",
-       "chartHeat4": "#409274",
+       "chartHeat4": "rgba(0, 188, 190, 0.72)",
        "chartOnHeat4": "#000000",
-       "chartHeat5": "#60B192",
+       "chartHeat5": "rgba(0, 188, 190, 0.92)",
        "chartOnHeat5": "#000000",
        "chartAxis": "#3F9979",
        "chartGrid": "rgba(227, 243, 235, 0.12)"
@@ -2534,47 +2894,137 @@
       },
       {
        "mode": "light",
-       "role": "chartOnHeat1 on chartHeat1",
+       "role": "chartOnHeat1 on chartHeat1 over canvas",
        "fg": "#000000",
-       "bg": "#DDF5EA",
+       "bg": "#D1ECE7",
        "floor": 4.5,
-       "ratio": 18.32,
+       "ratio": 16.86,
        "pass": true
       },
       {
        "mode": "light",
-       "role": "chartOnHeat2 on chartHeat2",
+       "role": "chartOnHeat1 on chartHeat1 over surface",
        "fg": "#000000",
-       "bg": "#B1E3CD",
+       "bg": "#DDEFEE",
        "floor": 4.5,
-       "ratio": 14.74,
+       "ratio": 17.66,
        "pass": true
       },
       {
        "mode": "light",
-       "role": "chartOnHeat3 on chartHeat3",
+       "role": "chartOnHeat1 on chartHeat1 over surfaceAlt",
        "fg": "#000000",
-       "bg": "#83D1B1",
+       "bg": "#C8E7E0",
        "floor": 4.5,
-       "ratio": 11.72,
+       "ratio": 15.96,
        "pass": true
       },
       {
        "mode": "light",
-       "role": "chartOnHeat4 on chartHeat4",
+       "role": "chartOnHeat2 on chartHeat2 over canvas",
        "fg": "#000000",
-       "bg": "#68B999",
+       "bg": "#A2D4D1",
        "floor": 4.5,
-       "ratio": 8.99,
+       "ratio": 12.87,
        "pass": true
       },
       {
        "mode": "light",
-       "role": "chartOnHeat5 on chartHeat5",
+       "role": "chartOnHeat2 on chartHeat2 over surface",
        "fg": "#000000",
-       "bg": "#50A183",
+       "bg": "#ABD6D6",
        "floor": 4.5,
-       "ratio": 6.77,
+       "ratio": 13.32,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat2 on chartHeat2 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#9AD0CB",
+       "floor": 4.5,
+       "ratio": 12.26,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat3 on chartHeat3 over canvas",
+       "fg": "#000000",
+       "bg": "#72BCBA",
+       "floor": 4.5,
+       "ratio": 9.62,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat3 on chartHeat3 over surface",
+       "fg": "#000000",
+       "bg": "#78BEBE",
+       "floor": 4.5,
+       "ratio": 9.91,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat3 on chartHeat3 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#6DB9B6",
+       "floor": 4.5,
+       "ratio": 9.27,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat4 on chartHeat4 over canvas",
+       "fg": "#000000",
+       "bg": "#43A4A4",
+       "floor": 4.5,
+       "ratio": 7.08,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat4 on chartHeat4 over surface",
+       "fg": "#000000",
+       "bg": "#46A5A6",
+       "floor": 4.5,
+       "ratio": 7.19,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat4 on chartHeat4 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#40A2A1",
+       "floor": 4.5,
+       "ratio": 6.9,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat5 on chartHeat5 over canvas",
+       "fg": "#000000",
+       "bg": "#138C8D",
+       "floor": 4.5,
+       "ratio": 5.16,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat5 on chartHeat5 over surface",
+       "fg": "#000000",
+       "bg": "#148C8E",
+       "floor": 4.5,
+       "ratio": 5.17,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat5 on chartHeat5 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#128B8C",
+       "floor": 4.5,
+       "ratio": 5.1,
        "pass": true
       },
       {
@@ -2804,47 +3254,137 @@
       },
       {
        "mode": "dark",
-       "role": "chartOnHeat1 on chartHeat1",
+       "role": "chartOnHeat1 on chartHeat1 over canvas",
        "fg": "#FFFFFF",
-       "bg": "#1F332A",
+       "bg": "#062622",
        "floor": 4.5,
-       "ratio": 13.42,
+       "ratio": 16.05,
        "pass": true
       },
       {
        "mode": "dark",
-       "role": "chartOnHeat2 on chartHeat2",
+       "role": "chartOnHeat1 on chartHeat1 over surface",
        "fg": "#FFFFFF",
-       "bg": "#235241",
+       "bg": "#0C302B",
        "floor": 4.5,
-       "ratio": 8.92,
+       "ratio": 14.25,
        "pass": true
       },
       {
        "mode": "dark",
-       "role": "chartOnHeat3 on chartHeat3",
+       "role": "chartOnHeat1 on chartHeat1 over surfaceAlt",
        "fg": "#FFFFFF",
-       "bg": "#217358",
+       "bg": "#153C35",
        "floor": 4.5,
-       "ratio": 5.74,
+       "ratio": 12.14,
        "pass": true
       },
       {
        "mode": "dark",
-       "role": "chartOnHeat4 on chartHeat4",
+       "role": "chartOnHeat2 on chartHeat2 over canvas",
+       "fg": "#FFFFFF",
+       "bg": "#054846",
+       "floor": 4.5,
+       "ratio": 10.39,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat2 on chartHeat2 over surface",
+       "fg": "#FFFFFF",
+       "bg": "#0A504C",
+       "floor": 4.5,
+       "ratio": 9.27,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat2 on chartHeat2 over surfaceAlt",
+       "fg": "#FFFFFF",
+       "bg": "#105954",
+       "floor": 4.5,
+       "ratio": 8.14,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat3 on chartHeat3 over canvas",
+       "fg": "#FFFFFF",
+       "bg": "#036A69",
+       "floor": 4.5,
+       "ratio": 6.42,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat3 on chartHeat3 over surface",
+       "fg": "#FFFFFF",
+       "bg": "#07706E",
+       "floor": 4.5,
+       "ratio": 5.91,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat3 on chartHeat3 over surfaceAlt",
+       "fg": "#FFFFFF",
+       "bg": "#0C7673",
+       "floor": 4.5,
+       "ratio": 5.45,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat4 on chartHeat4 over canvas",
        "fg": "#000000",
-       "bg": "#409274",
+       "bg": "#028C8C",
        "floor": 4.5,
-       "ratio": 5.58,
+       "ratio": 5.13,
        "pass": true
       },
       {
        "mode": "dark",
-       "role": "chartOnHeat5 on chartHeat5",
+       "role": "chartOnHeat4 on chartHeat4 over surface",
        "fg": "#000000",
-       "bg": "#60B192",
+       "bg": "#048F8F",
        "floor": 4.5,
-       "ratio": 8.2,
+       "ratio": 5.33,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat4 on chartHeat4 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#079392",
+       "floor": 4.5,
+       "ratio": 5.6,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat5 on chartHeat5 over canvas",
+       "fg": "#000000",
+       "bg": "#01AEB0",
+       "floor": 4.5,
+       "ratio": 7.68,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat5 on chartHeat5 over surface",
+       "fg": "#000000",
+       "bg": "#01AFB1",
+       "floor": 4.5,
+       "ratio": 7.77,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat5 on chartHeat5 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#02B0B2",
+       "floor": 4.5,
+       "ratio": 7.86,
        "pass": true
       }
      ]
@@ -2884,15 +3424,15 @@
        "chartSeries4": "#B84452",
        "chartSeries5": "#976700",
        "chartSeries6": "#43841C",
-       "chartHeat1": "#DDF5EA",
+       "chartHeat1": "rgba(0, 130, 132, 0.12)",
        "chartOnHeat1": "#000000",
-       "chartHeat2": "#B1E3CD",
+       "chartHeat2": "rgba(0, 130, 132, 0.32)",
        "chartOnHeat2": "#000000",
-       "chartHeat3": "#83D1B1",
+       "chartHeat3": "rgba(0, 130, 132, 0.52)",
        "chartOnHeat3": "#000000",
-       "chartHeat4": "#68B999",
+       "chartHeat4": "rgba(0, 130, 132, 0.72)",
        "chartOnHeat4": "#000000",
-       "chartHeat5": "#50A183",
+       "chartHeat5": "rgba(0, 130, 132, 0.92)",
        "chartOnHeat5": "#000000",
        "chartAxis": "#0E8563",
        "chartGrid": "rgba(0, 28, 18, 0.12)"
@@ -2921,15 +3461,15 @@
        "chartSeries4": "#EF7D85",
        "chartSeries5": "#D59726",
        "chartSeries6": "#7AB85D",
-       "chartHeat1": "#1F332A",
+       "chartHeat1": "rgba(0, 188, 190, 0.12)",
        "chartOnHeat1": "#FFFFFF",
-       "chartHeat2": "#235241",
+       "chartHeat2": "rgba(0, 188, 190, 0.32)",
        "chartOnHeat2": "#FFFFFF",
-       "chartHeat3": "#217358",
+       "chartHeat3": "rgba(0, 188, 190, 0.52)",
        "chartOnHeat3": "#FFFFFF",
-       "chartHeat4": "#409274",
+       "chartHeat4": "rgba(0, 188, 190, 0.72)",
        "chartOnHeat4": "#000000",
-       "chartHeat5": "#60B192",
+       "chartHeat5": "rgba(0, 188, 190, 0.92)",
        "chartOnHeat5": "#000000",
        "chartAxis": "#3F9979",
        "chartGrid": "rgba(227, 243, 235, 0.12)"
@@ -3163,47 +3703,137 @@
       },
       {
        "mode": "light",
-       "role": "chartOnHeat1 on chartHeat1",
+       "role": "chartOnHeat1 on chartHeat1 over canvas",
        "fg": "#000000",
-       "bg": "#DDF5EA",
+       "bg": "#D1ECE7",
        "floor": 4.5,
-       "ratio": 18.32,
+       "ratio": 16.86,
        "pass": true
       },
       {
        "mode": "light",
-       "role": "chartOnHeat2 on chartHeat2",
+       "role": "chartOnHeat1 on chartHeat1 over surface",
        "fg": "#000000",
-       "bg": "#B1E3CD",
+       "bg": "#DDEFEE",
        "floor": 4.5,
-       "ratio": 14.74,
+       "ratio": 17.66,
        "pass": true
       },
       {
        "mode": "light",
-       "role": "chartOnHeat3 on chartHeat3",
+       "role": "chartOnHeat1 on chartHeat1 over surfaceAlt",
        "fg": "#000000",
-       "bg": "#83D1B1",
+       "bg": "#C8E7E0",
        "floor": 4.5,
-       "ratio": 11.72,
+       "ratio": 15.96,
        "pass": true
       },
       {
        "mode": "light",
-       "role": "chartOnHeat4 on chartHeat4",
+       "role": "chartOnHeat2 on chartHeat2 over canvas",
        "fg": "#000000",
-       "bg": "#68B999",
+       "bg": "#A2D4D1",
        "floor": 4.5,
-       "ratio": 8.99,
+       "ratio": 12.87,
        "pass": true
       },
       {
        "mode": "light",
-       "role": "chartOnHeat5 on chartHeat5",
+       "role": "chartOnHeat2 on chartHeat2 over surface",
        "fg": "#000000",
-       "bg": "#50A183",
+       "bg": "#ABD6D6",
        "floor": 4.5,
-       "ratio": 6.77,
+       "ratio": 13.32,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat2 on chartHeat2 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#9AD0CB",
+       "floor": 4.5,
+       "ratio": 12.26,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat3 on chartHeat3 over canvas",
+       "fg": "#000000",
+       "bg": "#72BCBA",
+       "floor": 4.5,
+       "ratio": 9.62,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat3 on chartHeat3 over surface",
+       "fg": "#000000",
+       "bg": "#78BEBE",
+       "floor": 4.5,
+       "ratio": 9.91,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat3 on chartHeat3 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#6DB9B6",
+       "floor": 4.5,
+       "ratio": 9.27,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat4 on chartHeat4 over canvas",
+       "fg": "#000000",
+       "bg": "#43A4A4",
+       "floor": 4.5,
+       "ratio": 7.08,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat4 on chartHeat4 over surface",
+       "fg": "#000000",
+       "bg": "#46A5A6",
+       "floor": 4.5,
+       "ratio": 7.19,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat4 on chartHeat4 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#40A2A1",
+       "floor": 4.5,
+       "ratio": 6.9,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat5 on chartHeat5 over canvas",
+       "fg": "#000000",
+       "bg": "#138C8D",
+       "floor": 4.5,
+       "ratio": 5.16,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat5 on chartHeat5 over surface",
+       "fg": "#000000",
+       "bg": "#148C8E",
+       "floor": 4.5,
+       "ratio": 5.17,
+       "pass": true
+      },
+      {
+       "mode": "light",
+       "role": "chartOnHeat5 on chartHeat5 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#128B8C",
+       "floor": 4.5,
+       "ratio": 5.1,
        "pass": true
       },
       {
@@ -3433,47 +4063,137 @@
       },
       {
        "mode": "dark",
-       "role": "chartOnHeat1 on chartHeat1",
+       "role": "chartOnHeat1 on chartHeat1 over canvas",
        "fg": "#FFFFFF",
-       "bg": "#1F332A",
+       "bg": "#062622",
        "floor": 4.5,
-       "ratio": 13.42,
+       "ratio": 16.05,
        "pass": true
       },
       {
        "mode": "dark",
-       "role": "chartOnHeat2 on chartHeat2",
+       "role": "chartOnHeat1 on chartHeat1 over surface",
        "fg": "#FFFFFF",
-       "bg": "#235241",
+       "bg": "#0C302B",
        "floor": 4.5,
-       "ratio": 8.92,
+       "ratio": 14.25,
        "pass": true
       },
       {
        "mode": "dark",
-       "role": "chartOnHeat3 on chartHeat3",
+       "role": "chartOnHeat1 on chartHeat1 over surfaceAlt",
        "fg": "#FFFFFF",
-       "bg": "#217358",
+       "bg": "#153C35",
        "floor": 4.5,
-       "ratio": 5.74,
+       "ratio": 12.14,
        "pass": true
       },
       {
        "mode": "dark",
-       "role": "chartOnHeat4 on chartHeat4",
+       "role": "chartOnHeat2 on chartHeat2 over canvas",
+       "fg": "#FFFFFF",
+       "bg": "#054846",
+       "floor": 4.5,
+       "ratio": 10.39,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat2 on chartHeat2 over surface",
+       "fg": "#FFFFFF",
+       "bg": "#0A504C",
+       "floor": 4.5,
+       "ratio": 9.27,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat2 on chartHeat2 over surfaceAlt",
+       "fg": "#FFFFFF",
+       "bg": "#105954",
+       "floor": 4.5,
+       "ratio": 8.14,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat3 on chartHeat3 over canvas",
+       "fg": "#FFFFFF",
+       "bg": "#036A69",
+       "floor": 4.5,
+       "ratio": 6.42,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat3 on chartHeat3 over surface",
+       "fg": "#FFFFFF",
+       "bg": "#07706E",
+       "floor": 4.5,
+       "ratio": 5.91,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat3 on chartHeat3 over surfaceAlt",
+       "fg": "#FFFFFF",
+       "bg": "#0C7673",
+       "floor": 4.5,
+       "ratio": 5.45,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat4 on chartHeat4 over canvas",
        "fg": "#000000",
-       "bg": "#409274",
+       "bg": "#028C8C",
        "floor": 4.5,
-       "ratio": 5.58,
+       "ratio": 5.13,
        "pass": true
       },
       {
        "mode": "dark",
-       "role": "chartOnHeat5 on chartHeat5",
+       "role": "chartOnHeat4 on chartHeat4 over surface",
        "fg": "#000000",
-       "bg": "#60B192",
+       "bg": "#048F8F",
        "floor": 4.5,
-       "ratio": 8.2,
+       "ratio": 5.33,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat4 on chartHeat4 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#079392",
+       "floor": 4.5,
+       "ratio": 5.6,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat5 on chartHeat5 over canvas",
+       "fg": "#000000",
+       "bg": "#01AEB0",
+       "floor": 4.5,
+       "ratio": 7.68,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat5 on chartHeat5 over surface",
+       "fg": "#000000",
+       "bg": "#01AFB1",
+       "floor": 4.5,
+       "ratio": 7.77,
+       "pass": true
+      },
+      {
+       "mode": "dark",
+       "role": "chartOnHeat5 on chartHeat5 over surfaceAlt",
+       "fg": "#000000",
+       "bg": "#02B0B2",
+       "floor": 4.5,
+       "ratio": 7.86,
        "pass": true
       }
      ]
