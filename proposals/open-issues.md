@@ -110,15 +110,11 @@ Core follows the board in each; none needs a ruling.
 - **Icon sizes** (Prismata SwiftUI, on the app bar). None of the model's 187 symbol parts says how large
   its icon is drawn. The app bar's Account and Search are 18 on the board. This is part layout, so it is
   done with D-49. The app bar's heights and its title's type per state are in the model from 5.20.0.
-- **Hover in the model** (Prismata Rust, X-19). 59 components with the role action, toggle, choice, range
-  or navigation have no `hover` state, and `stateFamilyFor(id, 'hover')` answers `convex` for each. Read
-  the boards: where one draws hover the model gains it. Where none does, that is a question for Meridian.
 - **Split view, command bar, coupon input** (Prismata React). The board's split handle is a bar 4 by 32 with
   a 44 target, and `.pr-resin.divider` is a full-height line. The board's command bar is a Resin pill of
   raised buttons, and `.pr-dock` strips the coat from buttons inside it. The board keeps the coupon well
   dipped while a code is sent and once it is accepted, and core lays a read-only well flat.
 
-- **Navigation item** (Prismata React). `.pr-nav-item` has no pressed state in `prismata.css`.
 - **Where a library runs** (Prismata React, 27 December). `tokens/libraries.json` has no field for where a
   library runs. The React docs' Platforms board says "iPhone, iPad, Mac", "Android", "Windows and Linux",
   "iOS and Android" and "Web", and the docs site holds those words itself. They say what each library
@@ -157,6 +153,17 @@ registers, so Prismata Rust needs nothing from the npm package. These are left:
 
 The baseline is silent or contested on each, so none is built until Meridian answers.
 
+- Hover on 59 components (Prismata Rust, X-19; read on 28 December). The model takes each component's
+  states from the baseline's state map (`seed.json`, `stateMap`). It draws `hover` for 17 components and
+  for none of the other 59 with the role action, toggle, choice, range or navigation: `select`, `checkbox`,
+  `radio`, `switch`, the date pickers, `file-input`, `breadcrumbs`, `menubar` and the rest. `prismata.css`
+  agrees: it changes nothing on them under a pointer. So the model is right as it stands, and whether a
+  pointer should change them is Meridian's to say.
+- A pressed navigation entry (Prismata React; read on 28 December). The baseline draws `pressed` for 12
+  components, and among navigation only for the bottom navigation's destinations, as a dipped Haze fill.
+  A navigation link, a rail entry and a dock destination have no pressed state, so `.pr-nav-item` without
+  one follows the baseline. On the web the bottom navigation is `.pr-dock`, which has no pressed rule for a
+  destination either; that one is core's to build with D-49's web layout.
 - Masonry: which column a tile goes to (fill a column, or the shortest column), and what moves a tile to
   another column. With it, whether `reorder` plays when only the column count changes.
 - White labels on hovered primary and secondary buttons measure under 4.5:1 in some light palettes
