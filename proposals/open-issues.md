@@ -149,8 +149,12 @@ registers, so Prismata Rust needs nothing from the npm package. These are left:
   registers (d145ez, d146z3, d147ou) are not yet in those files.
 - **Values only in core's JavaScript.** `prismata-core/src/ported.rs` types in values that exist only in
   `packages/npm/assets/` (the crate's export need X-2). Each belongs in the record.
-- **A Kotlin package.** Meridian: "Yes, after cargo". Compose reads `exports/prismata-tokens.kt` in the npm
-  package until then.
+- **The Kotlin package is not published, and is thinner than Swift's.** `packages/kotlin/` is built and
+  tested from 5.17.0 (Meridian, 27 December: group id `io.github.boomerbowser`, "Build it now, publish
+  later"). To publish it Meridian creates a Sonatype Central account, verifies the group id, adds a
+  signing key and a token to this repository, and rules the licence of the package's own code. Still to
+  write: the component model, motion recipes and palettes as typed Kotlin, a port of the resolver held to
+  the conformance vectors, and an artifact for the sound recordings (its name is Meridian's).
 
 ### D-51. Questions for Meridian the libraries raised (26 December 2026)
 

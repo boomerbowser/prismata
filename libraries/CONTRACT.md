@@ -13,7 +13,7 @@ The source is the baseline's record, `baseline/record/` in core's repository. Co
 | Web (TypeScript, JavaScript, CSS) | `@prismata/core` on npm | `packages/npm/` |
 | Swift | `PrismataCore`, a Swift package | `packages/swift/` |
 | Rust | `prismata-core` on crates.io | `packages/cargo/` |
-| Kotlin | not yet its own package: `exports/prismata-tokens.kt` and `prismata-icons.kt` in the npm package until core's Kotlin package is released | `packages/npm/exports/` |
+| Kotlin | `io.github.boomerbowser:prismata-core`, built and tested in core; not on Maven Central until Meridian has set up its publishing | `packages/kotlin/` |
 
 A library that is not a web library does not download, pin or unpack `@prismata/core`. If a value it needs is missing from its platform's package, that is a defect in core: report it, and do not read it from another package. `packages/npm/tokens/prismata.tokens.json`, a W3C DTCG file, is the web package's form of the record, and the place core's other generators read the record's values from inside this repository. It is not a source a native library reads.
 

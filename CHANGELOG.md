@@ -6,6 +6,37 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.17.0] - 2026-12-27
+
+Prismata 5.17 adds core's package for Kotlin, which Prismata Compose will take core from. It is built and
+tested in core and is not published yet. No value, drawing or stylesheet rule changes.
+
+### Added
+
+- **`packages/kotlin/`, the package `io.github.boomerbowser:prismata-core`.** Plain Kotlin with no Android
+  or Compose dependency, in the namespace `prismata.core`. `Prismata` holds every value typed with its
+  unit, in the same tree as the Swift package and the typed TypeScript: tokens, floors, states, sizing,
+  steps and rooms. `PrismataIcons` is the icon set as path data. `PrismataAssets` names and opens the
+  files a library bundles: Manrope with its licence, Frost's grain, the catalogue, the component model,
+  the states, the surface, motion and native recipes, the haptics, the presets, the geometry and the
+  platform registers. Meridian chose the group id and "Build it now, publish later" on 27 December 2026.
+- **Its gate.** `node tools/build-kotlin.mjs --check` holds the package's files to a fresh build, then
+  compiles it with every warning an error and runs its tests. `tests/kotlin-package.test.mjs` compares
+  every literal colour and length of the baseline record with the typed Kotlin.
+
+### Changed
+
+- `exports/prismata-icons.kt` writes each member's visibility and type, so it compiles in a library's
+  explicit API mode. Nothing a consumer calls is renamed.
+
+### Not in the Kotlin package yet
+
+- The component model, the motion recipes and the palettes are JSON files in it, not typed Kotlin as in
+  the Swift package, and it has no port of the resolver's arithmetic.
+- The sound recordings are left out, since an Android app would carry their 2.7 MB whether or not it
+  plays them. They need an artifact of their own.
+- Its own code has no licence declared. Meridian rules that with the publishing setup.
+
 ## [5.16.0] - 2026-12-27
 
 Prismata 5.16 finishes what core's crate carries for a Rust library: the icons, the sounds and the

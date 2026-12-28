@@ -171,24 +171,26 @@ function kotlinFile(icons, version) {
 @file:Suppress("unused")
 
 /** One icon. [stroke] is stroked and [fill] filled; either may be empty. [small] names the 16pt drawing, if there is one. */
-data class PrismataIcon(val id: String, val lucide: Boolean, val stroke: String, val fill: String, val small: String?)
+public data class PrismataIcon(val id: String, val lucide: Boolean, val stroke: String, val fill: String, val small: String?)
 
-object PrismataIcons {
+/** The icon set as path data. Every member's visibility and type is written out, so the file also compiles in a library's explicit API mode. */
+public object PrismataIcons {
     /** The grid every icon is drawn on, in units. */
-    const val GRID = 24f
+    public const val GRID: Float = 24f
     /** The stroke width in dp at every size: it does not scale with the icon. */
-    const val STROKE_WIDTH = 2f
-    const val COUNT = ${icons.length}
+    public const val STROKE_WIDTH: Float = 2f
+    /** How many icons the set holds. */
+    public const val COUNT: Int = ${icons.length}
 
     /** Every icon, by id. */
-    val all: Map<String, PrismataIcon> by lazy {
+    public val all: Map<String, PrismataIcon> by lazy {
         val m = HashMap<String, PrismataIcon>(${Math.ceil(icons.length / 0.75) + 1})
 ${chunks.map((_, n) => `        part${n}(m)`).join('\n')}
         m
     }
 
     /** The icon with this id, if the set has one. */
-    operator fun get(id: String): PrismataIcon? = all[id]
+    public operator fun get(id: String): PrismataIcon? = all[id]
 
 ${fns}
 }
