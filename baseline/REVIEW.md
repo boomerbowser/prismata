@@ -3571,3 +3571,52 @@ value.
   boards in light, beside the state before each, from the rebuilt documents. The others are drawn by the
   cell functions the approved proposal board used, which was looked at whole in both modes.
 - `ALL=1 node tools/check.mjs` prints every failure; without it the list still stops at 40.
+
+### The all-palettes sheets keep the states they showed
+
+An all-palettes sheet shows one state of each family for a component, in all eight palettes. The first
+build took the first state of each family, so an added hover or pressed state replaced four states the
+sheets had shown since they were drawn: the navigation link's current entry, the dropzone's accepting
+state, the upload zone's drag-over and the drag handle's drop target. 19A displaced none, so no ruling
+covered it. The builder now takes an added state for a sheet only where the catalogue names no state of
+that family (`paletteSheetPick`), and `tools/check.mjs` expects the same picks.
+
+All ten documents were rebuilt again and each compared with the build before it, value for value. Seven
+are the same: 01, 02, 03, 06, 08, 09 and 10. Three differ, on their all-palettes sheets alone: 04 Actions
+and inputs in 118,672 values, 05 Navigation, overlays and feedback in 37,424, and 07 Layout and utility in
+122,432. Every one of those values belongs to the four restored states, the four added states that had
+taken their places, or the order of the layers in a palette's group. No component board changed.
+
+Two of the rebuilt documents, 04 and 05, were saved again after their build with the layer list's
+expanded state changed on their first boards and nothing else (108 and 392 values). Their stamps no
+longer named them, so both were built once more. Each new build differs from the re-saved copy in
+that state alone.
+
+`tools/plant-pointer.mjs` gained four faults planted in the record: a hover in the wrong family, a hover
+no ruling gives, a component in two hover families, and a link whose hover is not its underline. The
+swatch and stepper branches read only the drawing and have no plant.
+
+One line is left as written: the builder's comment above `addedTag` still calls HP-1 a proposal. It is
+corrected with the next change to the baseline, because an edit to the builder would mark all ten
+documents stale.
+
+Looked at after this rebuild, from the exported boards: the five dark input boards whole (choices,
+selects, pickers, sliders and dials, files and forms), the dark Commerce board's steps, payment and
+shipping rows, and the navigation sheet in light. Each new hover is convex, lit along its upper edge in
+the palette's colour, and reads apart from rest, selected, focus and the convex states that were there
+before it (accepting, drag-over). Not looked at again: the hover cells on the dark Utility, Blocks and
+Data display boards, which the same cell functions draw. The four restored states were looked at on the
+Prism rows of their sheets in light and dark: the navigation link's current entry beside its hover, the
+dropzone accepting, the upload zone's drag-over and the drag handle's drop target, each where it was.
+
+The board pictures and the reference set were exported again (262 boards, 34 reference pictures), and
+`record/boards-release.json` names v5.25.0, the release that carries their archive.
+
+### The pointer-states proposal is retired
+
+HP-1's four answers are built: the 52 hovers, the three pressed entries, the rail's entry and the 4%
+darker fills are in the record, the builder, the ten documents and their checks, as the entry above
+names them. Nothing else read the proposal's folder. `baseline/proposals/pointer-states` went to the
+Trash as "pointer-states (HP-1, approved by Meridian 28 Dec 2026)": its two Sketch documents and the
+pictures its page showed. The page's local copy was in git and is in its history. The record's own entry for HP-1 is unchanged, because
+its status is copied into `seed.json` and an edit would mark every document stale.

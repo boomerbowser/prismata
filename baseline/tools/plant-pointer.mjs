@@ -28,5 +28,20 @@ let bad = 0;
 { const fails = []; const n = checkPointer(fresh(), seed, fails); if (fails.length || !(n.pads && n.steps && n.rails)) { bad++; console.log('clean copy FAILS: ' + fails.slice(0, 3).join('; ')); } else console.log(`clean copy passes (${n.pads} pads, ${n.steps} steps, ${n.rails} rail entries)`); }
 for (const [name, want, plant] of plants) { const pages = fresh(), fails = []; plant(pages); checkPointer(pages, seed, fails);
   if (fails.some((f) => want.test(f))) console.log('caught: ' + name); else { bad++; console.log('MISSED: ' + name + (fails.length ? ' (said: ' + fails[0] + ')' : '')); } }
-console.log(bad ? `${bad} planted fault(s) missed` : `${plants.length} of ${plants.length} planted faults caught`);
+// The added-state rule and the underline branch are in check.mjs itself, which takes another record by SEED. Four
+// faults go into one copy of the record and one run must name each. The swatch and stepper branches read only the
+// drawing, which check.mjs takes from the committed documents alone, so they have no plant here.
+const recordPlants = [
+  ['a hover in the wrong family', /added states: select \/ hover is dipped, want convex/, (s) => { s.stateMap.find((c) => c.id === 'select').states.hover = 'dipped'; }],
+  ['a hover no ruling gives', /added states: app-bar has hover, which no ruling gives it/, (s) => { const c = s.components.find((x) => x.id === 'app-bar'); c.addedStates = (c.addedStates || []).concat('hover'); }],
+  ['a component in two hover families', /a component is in two hover families/, (s) => { s.pointerStates.hover.families.toggles.ids.push('combobox'); }],
+  ['a link whose hover is not its underline', /breadcrumbs.*not convex/, (s) => { const F = s.pointerStates.hover.families; F.links.ids = F.links.ids.filter((id) => id !== 'breadcrumbs'); F.actions.ids.push('breadcrumbs'); }],
+];
+{ const s = JSON.parse(JSON.stringify(seed)); recordPlants.forEach((p) => p[2](s));
+  const dir = fs.mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'pr-plant-seed-')), file = path.join(dir, 'seed.json'); fs.writeFileSync(file, JSON.stringify(s));
+  let out = ''; try { out = execFileSync(process.execPath, [path.join(ROOT, 'tools/check.mjs'), '--json-only'], { encoding: 'utf8', env: { ...process.env, SEED: file, ALL: '1' }, stdio: 'pipe', maxBuffer: 1 << 28 }); } catch (e) { out = String(e.stdout) + String(e.stderr); }
+  fs.rmSync(dir, { recursive: true, force: true });
+  for (const [name, want] of recordPlants) if (want.test(out)) console.log('caught: ' + name); else { bad++; console.log('MISSED: ' + name); } }
+const total = plants.length + recordPlants.length;
+console.log(bad ? `${bad} planted fault(s) missed` : `${total} of ${total} planted faults caught`);
 process.exit(bad ? 1 : 0);

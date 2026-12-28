@@ -1,16 +1,16 @@
 {
  "about": "Every board of the ten committed documents at 0.5x (Meridian, 21 December 2026), exported by baseline/tools/export-boards.mjs and checked by baseline/tools/verify-hashes.mjs. Prismata 3 pictures are never a reference.",
  "documents": {
-  "01 Foundations": "977d33af35952ce6d1a6c2ee438f2eec04904e76b5f8e866169089aa1afec4a3",
+  "01 Foundations": "b42cb3ce862bd674f89bc963aa2394074cb9fd4893bcb7448b136310a4490831",
   "02 Guides": "11ed390838e7fe16ac920e5fb52f6ef57ba081cc6f55e064b033eee10efc7d26",
   "03 Motion": "5bc27cb19ecf0439c8df511e41b6467e490e9508139a8ea0dff15e39670069c9",
-  "04 Actions and inputs": "78e143fa6a4ae74e0a3f769bbf2629b4f845b307d3dd8b7a18a0ee1259632d73",
-  "05 Navigation, overlays and feedback": "ff7d1eb7509e02d761ce0b4eee322b10f56e05dc29b828336831ed5a7e991378",
-  "06 Data display and typography": "f59aa988e1de155a69d7746c2c9ac72cb83406bad75ddb2ca624b271cb553e35",
-  "07 Layout and utility": "6f687b6019bf3c4ab220bca171ab17c488aebe90f7bcb836f245d943d2e1d043",
+  "04 Actions and inputs": "171957081e254b5c9129060a80d52ed13f5773510adae7a714a427f9c06e05ae",
+  "05 Navigation, overlays and feedback": "ff25f11d675b5c6aa64bb865b993ca7b8c4e7af716acaee42059c3fb5fba344b",
+  "06 Data display and typography": "990cd995429d4b8fdc4163646cd5692b37475bd1dbb48f019c3f70b95a5852cc",
+  "07 Layout and utility": "9c97e3fe486accc20b061ad5fc575deb7a57e44e915021cdae01d1db3fd0fdf6",
   "08 Charts": "76db86e63078624821872795e0aa90bac1d8d2597ba811d792253183f7e6afef",
-  "09 Media and commerce": "2ca997fd5e97e8e89910f4a93ada9f2be2929f779089ad8d6d3eb7aaabf2042d",
-  "10 Blocks and screens": "4b76720406439709d4568388ddc0a10573b68532f1230106b5f32965e8e68ff3"
+  "09 Media and commerce": "3f811bb5f96755260497288ba9e5e9c15b9ed7a6966cb4fe8ae195b380c74faf",
+  "10 Blocks and screens": "929525e799f3cee0d2a54a659ecf8c2c68417fa44836e06ed5cf90c668008d5c"
  },
  "pictures": {
   "01 Foundations/combinations-combinations-prism-dark.png": {
@@ -39,7 +39,7 @@
    "board": "Elevation guide / Prism / Light",
    "scale": 0.5,
    "bytes": 294882,
-   "sha256": "2bd2c88a99bde199afbda54999253c3ff9caf3e60c4a02a0e38496d15c966ab1"
+   "sha256": "53791ff84196b80f28a5e1377c73bf59ff648ab2420a0633042ebba83296d878"
   },
   "01 Foundations/material-studies-study-cobalt-dark.png": {
    "page": "Material studies",
@@ -1361,43 +1361,43 @@
    "page": "Actions",
    "board": "Actions / Prism / Dark",
    "scale": 0.5,
-   "bytes": 700283,
-   "sha256": "51cade0717cddd575a8e665f710511e591a588069408fa3bcb4e1774a3a81189"
+   "bytes": 704048,
+   "sha256": "f0bf0b1713899f36a983bdc20e251a2178d231bf63beff1fb745f44c48b98496"
   },
   "04 Actions and inputs/actions-actions-prism-light.png": {
    "page": "Actions",
    "board": "Actions / Prism / Light",
    "scale": 0.5,
-   "bytes": 685369,
-   "sha256": "930d08f3d514ecbb462ddd9445f3646ec258ed20d3a82673c82ac2906d4dda12"
+   "bytes": 688851,
+   "sha256": "764846aa795b3ab71876a8a904c2919c3f4d479bcca5925f0465987f30c78b8c"
   },
   "04 Actions and inputs/all-palettes-actions-inputs-all-palettes-actions-dark.png": {
    "page": "All palettes / Actions, Inputs",
    "board": "All palettes / Actions / Dark",
    "scale": 0.5,
-   "bytes": 2872155,
-   "sha256": "fd2ef2aeb8816984e8b8b28299f910b6bc91449b6363104b742b3a37fbe0b14d"
+   "bytes": 2888443,
+   "sha256": "b762d04d070d50dfcb57dbbf9d66067f4f6c4a9d99f7a910fd249a171ee3d274"
   },
   "04 Actions and inputs/all-palettes-actions-inputs-all-palettes-actions-light.png": {
    "page": "All palettes / Actions, Inputs",
    "board": "All palettes / Actions / Light",
    "scale": 0.5,
-   "bytes": 2889119,
-   "sha256": "88e5c916a4a0af2ba04392045644ff54806f0e54061f77ee62ff3f0cddf0ad15"
+   "bytes": 2907099,
+   "sha256": "181185dd054fedd8968df01cb7f09129eaaaaa269e6b65489530a351f713df44"
   },
   "04 Actions and inputs/all-palettes-actions-inputs-all-palettes-inputs-dark.png": {
    "page": "All palettes / Actions, Inputs",
    "board": "All palettes / Inputs / Dark",
    "scale": 0.5,
-   "bytes": 22875465,
-   "sha256": "93ea2bcfd9bf3fcbdc0488c6685c7ada1489deba50b75230832197debbebc383"
+   "bytes": 24944219,
+   "sha256": "399502680f015c131226165492536acda9f9f39f12846b5ee68d6c83831f0caa"
   },
   "04 Actions and inputs/all-palettes-actions-inputs-all-palettes-inputs-light.png": {
    "page": "All palettes / Actions, Inputs",
    "board": "All palettes / Inputs / Light",
    "scale": 0.5,
-   "bytes": 22924357,
-   "sha256": "612df5cd55141fe8a60918dd83b3669f103d53c1aaf8cb05aa8105b301542f66"
+   "bytes": 25010871,
+   "sha256": "67219def9d07aa7fe7b8b8f45c6ecfb264e9de41e849914eeb137c0f095a417e"
   },
   "04 Actions and inputs/components-button-all-palettes-dark.png": {
    "page": "Components",
@@ -1410,8 +1410,8 @@
    "page": "Components",
    "board": "Button / All palettes / Light",
    "scale": 0.5,
-   "bytes": 1377223,
-   "sha256": "9bbee766c34ad393765d9c87292db02501f68a508939009e67cc32e30d37e93a"
+   "bytes": 1377956,
+   "sha256": "5aa6a01632ea910403cae2a6b4d4f512ce60a2da24c48d0323c2d42a4e9b08a3"
   },
   "04 Actions and inputs/components-button-prism-dark.png": {
    "page": "Components",
@@ -1424,78 +1424,78 @@
    "page": "Components",
    "board": "Button / Prism / Light",
    "scale": 0.5,
-   "bytes": 239921,
-   "sha256": "b93d8a9f13d2f0c4d8ee6776cbcca9fc3c2f38b15af0b5c93107cc14551c062d"
+   "bytes": 240137,
+   "sha256": "67301e58376e75cdda7e5830987a9b58449c290c7b53cb4ab70d738061d34e46"
   },
   "04 Actions and inputs/inputs-inputs-choices-prism-dark.png": {
    "page": "Inputs",
    "board": "Inputs / Choices / Prism / Dark",
    "scale": 0.5,
-   "bytes": 1227266,
-   "sha256": "7c7da4769095953cf5bcb289eb44f92e9e2c676c5ff014087c4301eda475edaf"
+   "bytes": 1248552,
+   "sha256": "75b1c4dc696895f480098d167a679ce0633b51484fc595676d918bf4b8f8d79c"
   },
   "04 Actions and inputs/inputs-inputs-choices-prism-light.png": {
    "page": "Inputs",
    "board": "Inputs / Choices / Prism / Light",
    "scale": 0.5,
-   "bytes": 1196496,
-   "sha256": "4ccd0eb99950a90c4f6067c211d79b3f125420fc7a58470eb94294db044aedda"
+   "bytes": 1219410,
+   "sha256": "6e54080e90f5bd6e1e6b4f3b1b86f77c33f0767cb08238ed462124f6c1e4b575"
   },
   "04 Actions and inputs/inputs-inputs-files-and-forms-prism-dark.png": {
    "page": "Inputs",
    "board": "Inputs / Files and forms / Prism / Dark",
    "scale": 0.5,
-   "bytes": 1002781,
-   "sha256": "d6c87053b5c57445058b9fcee649e123657a1b54e270f35bb3dff5537ff1c079"
+   "bytes": 1137721,
+   "sha256": "8aa13d11127204363eb773da21f1a1089b588b114ad8c3ade3c11b61dc65260a"
   },
   "04 Actions and inputs/inputs-inputs-files-and-forms-prism-light.png": {
    "page": "Inputs",
    "board": "Inputs / Files and forms / Prism / Light",
    "scale": 0.5,
-   "bytes": 976438,
-   "sha256": "ac6dcd55a264498e0d78917052aa282089f2d87c6ea06f89f7a88a3f29a8ab76"
+   "bytes": 1107875,
+   "sha256": "af6eb7406e9fbaf96cb1dfe1a92468f4733f212c9e41522eaf106d2fb1d0e3d1"
   },
   "04 Actions and inputs/inputs-inputs-pickers-prism-dark.png": {
    "page": "Inputs",
    "board": "Inputs / Pickers / Prism / Dark",
    "scale": 0.5,
-   "bytes": 968804,
-   "sha256": "75db91b6a37a9c5510611eecb29d94762e5be0fa07755ff9368c9b6e198d57fa"
+   "bytes": 1097807,
+   "sha256": "9eca3129132e53816356367cb67ff2b5cd3a64a462255a01f55a862c128aca69"
   },
   "04 Actions and inputs/inputs-inputs-pickers-prism-light.png": {
    "page": "Inputs",
    "board": "Inputs / Pickers / Prism / Light",
    "scale": 0.5,
-   "bytes": 913686,
-   "sha256": "198245e7b8266d106f39f902f33e4c848d5b96a4d3308cecdc731a9e8662da8e"
+   "bytes": 1031328,
+   "sha256": "d49c4b255038cf9abf990c71e9ef81c9520c5f3c80a0baf4be6843c71db2914a"
   },
   "04 Actions and inputs/inputs-inputs-selects-prism-dark.png": {
    "page": "Inputs",
    "board": "Inputs / Selects / Prism / Dark",
    "scale": 0.5,
-   "bytes": 1765169,
-   "sha256": "6998c39b60fe2a9ad6e05bff9ad0ba6eb7f7052131a9763d9e3111ef9cf89f2d"
+   "bytes": 1954037,
+   "sha256": "e4879b51fd975c5441754678cd020f22cced4156a8557429c861343c49f66991"
   },
   "04 Actions and inputs/inputs-inputs-selects-prism-light.png": {
    "page": "Inputs",
    "board": "Inputs / Selects / Prism / Light",
    "scale": 0.5,
-   "bytes": 1717838,
-   "sha256": "738d49569374ab4f7d0309de351e9c4f392f5917a239c810e6e5e396f3c98df3"
+   "bytes": 1901315,
+   "sha256": "c2638d82e6b6248e913a0b10be722de9bc60e7f15e68df88916f7187bc36b668"
   },
   "04 Actions and inputs/inputs-inputs-sliders-and-dials-prism-dark.png": {
    "page": "Inputs",
    "board": "Inputs / Sliders and dials / Prism / Dark",
    "scale": 0.5,
-   "bytes": 775322,
-   "sha256": "35e1c7f896aee8abc93c6050a60a0fa463d57e35038e2e259ff65fa7711fcf5f"
+   "bytes": 894948,
+   "sha256": "bc5339578a3b47b1924161221884f6c09fb17ee07d2e83acb0cdc058287664c5"
   },
   "04 Actions and inputs/inputs-inputs-sliders-and-dials-prism-light.png": {
    "page": "Inputs",
    "board": "Inputs / Sliders and dials / Prism / Light",
    "scale": 0.5,
-   "bytes": 750777,
-   "sha256": "e9d1fba29c1a7cdfe8e1d61e9b3b266cc907e922078b89b9108721c5fcca4e58"
+   "bytes": 868375,
+   "sha256": "9620d27c1c84116cf74dfb1ab95852045ad15ab95a3ee351009209c306aee962"
   },
   "04 Actions and inputs/inputs-inputs-text-fields-prism-dark.png": {
    "page": "Inputs",
@@ -1529,15 +1529,15 @@
    "page": "All palettes / Navigation, Overlay components, Feedback",
    "board": "All palettes / Navigation / Dark",
    "scale": 0.5,
-   "bytes": 8247518,
-   "sha256": "4dbe67e0a15f284636285957da5d117a85a80988342644c936231ba1c9ea2595"
+   "bytes": 11906870,
+   "sha256": "23a5fbb3b1de98d1a79eac29b952897101dc9857da90fdbfea3ccd9eb2b8bb04"
   },
   "05 Navigation, overlays and feedback/all-palettes-navigation-overlay-components-feedback-all-palettes-navigation-light.png": {
    "page": "All palettes / Navigation, Overlay components, Feedback",
    "board": "All palettes / Navigation / Light",
    "scale": 0.5,
-   "bytes": 8259062,
-   "sha256": "3a6075c349c3dfbbd1caf4627341d8efc22ecb013ef92fc78e68916d76bfae21"
+   "bytes": 12045124,
+   "sha256": "ada4244d4a5d44c88e682d614d445fa3fd1d5c567c11f13a7ca6514efa872800"
   },
   "05 Navigation, overlays and feedback/all-palettes-navigation-overlay-components-feedback-all-palettes-overlay-components-dark.png": {
    "page": "All palettes / Navigation, Overlay components, Feedback",
@@ -1571,15 +1571,15 @@
    "page": "Navigation",
    "board": "Navigation / Prism / Dark",
    "scale": 0.5,
-   "bytes": 2405933,
-   "sha256": "75e5f1cbb718756999ec9ca4a1d173f8cb14ce42de77aecc26959eeb5ef7485b"
+   "bytes": 3088470,
+   "sha256": "6d21255eca433901582e26d190f81fedd05da7ce2c1716a934272dff611f2660"
   },
   "05 Navigation, overlays and feedback/navigation-navigation-prism-light.png": {
    "page": "Navigation",
    "board": "Navigation / Prism / Light",
    "scale": 0.5,
-   "bytes": 2334058,
-   "sha256": "88d3c85fe2d0ccb4c2a37677547d95aada2a54f4af4d21e78697dd17161d6ad3"
+   "bytes": 3004866,
+   "sha256": "23760daa35ed36b1c774a4b80cac01942166c5bbfd6ecd210163af93c3e60324"
   },
   "05 Navigation, overlays and feedback/overlay-components-overlay-components-prism-dark.png": {
    "page": "Overlay components",
@@ -1599,15 +1599,15 @@
    "page": "All palettes / Data display, Typography",
    "board": "All palettes / Data display / Dark",
    "scale": 0.5,
-   "bytes": 15277856,
-   "sha256": "fd24ba93b8c63c9d1fd820909b707d35e3a4062ef319213a616730f491c83f3c"
+   "bytes": 15265880,
+   "sha256": "f8ee79cc1b8b69d8fb299bf425007a78cfbcbe480c2ccd27418d1960c8683684"
   },
   "06 Data display and typography/all-palettes-data-display-typography-all-palettes-data-display-light.png": {
    "page": "All palettes / Data display, Typography",
    "board": "All palettes / Data display / Light",
    "scale": 0.5,
-   "bytes": 14961747,
-   "sha256": "6879682648da633e6009b27a59839e5a83594c86a50320ac4a5b2c1e8370cf84"
+   "bytes": 14941824,
+   "sha256": "fe84dda211f53e4148ad9d1f22e9ed41cb7e7904179b5d0649a798e9e04fd0b4"
   },
   "06 Data display and typography/all-palettes-data-display-typography-all-palettes-typography-dark.png": {
    "page": "All palettes / Data display, Typography",
@@ -1627,15 +1627,15 @@
    "page": "Data display",
    "board": "Data display / Prism / Dark",
    "scale": 0.5,
-   "bytes": 5387000,
-   "sha256": "9595a3e93aaf8adf27300874cb6002bae3511e321297f1d96cc4a95a5efa76d4"
+   "bytes": 5388725,
+   "sha256": "eb149a336db2a2421dfb8d689939692ef620d14fa132cb8d3571da26052cb291"
   },
   "06 Data display and typography/data-display-data-display-prism-light.png": {
    "page": "Data display",
    "board": "Data display / Prism / Light",
    "scale": 0.5,
-   "bytes": 5104961,
-   "sha256": "1eef1255a47d4244b16e2fea313567ff9168290de118a4972422f5bf2998175b"
+   "bytes": 5105584,
+   "sha256": "4dd7a460856661f7ecb06e13405f037f5f36fc3a8f333ed8df90b8c5c29ad5c3"
   },
   "06 Data display and typography/typography-typography-prism-dark.png": {
    "page": "Typography",
@@ -1669,15 +1669,15 @@
    "page": "All palettes / Layout, Utility",
    "board": "All palettes / Utility / Dark",
    "scale": 0.5,
-   "bytes": 4449503,
-   "sha256": "52a1ff759a1d0ea0535a129f33b0389ecf5d088c630f08a3c9e52b18a931d7b1"
+   "bytes": 4458704,
+   "sha256": "2fe5cc05f3aa15cbc848c9443f79cca4fe83eac99e6c7200910bd00d962858cf"
   },
   "07 Layout and utility/all-palettes-layout-utility-all-palettes-utility-light.png": {
    "page": "All palettes / Layout, Utility",
    "board": "All palettes / Utility / Light",
    "scale": 0.5,
-   "bytes": 4384379,
-   "sha256": "0786f3870692e16a6a8ada1b5f70aac12504fa2a7744f75bfc2ef1b5911edf83"
+   "bytes": 4395700,
+   "sha256": "0fe041b453f97525c3535283c43b2388d665daf807ec7c6d73e63eb0d257bcd9"
   },
   "07 Layout and utility/layout-layout-prism-dark.png": {
    "page": "Layout",
@@ -1697,15 +1697,15 @@
    "page": "Utility",
    "board": "Utility / Prism / Dark",
    "scale": 0.5,
-   "bytes": 3574910,
-   "sha256": "7a28082c4e3f71cb74510d19bcb3029e1c9b4d8467ed603a3b03890bdaa1a2f2"
+   "bytes": 3582243,
+   "sha256": "b3f0c58e699099b75a1ed0345947788d0fc763a75ea27d0c459b780bb6f11d54"
   },
   "07 Layout and utility/utility-utility-prism-light.png": {
    "page": "Utility",
    "board": "Utility / Prism / Light",
    "scale": 0.5,
-   "bytes": 3458935,
-   "sha256": "accb0133e9ced04ec2c07a343a38335efa65ac4205c1cbe71b67274d49f24fb2"
+   "bytes": 3463659,
+   "sha256": "01e523d64cc7e3d21ae30eda3a1cb1a49d292ee8fcb8f6ea068089f202a0178e"
   },
   "08 Charts/all-palettes-charts-all-palettes-charts-dark.png": {
    "page": "All palettes / Charts",
@@ -1739,15 +1739,15 @@
    "page": "All palettes / Media, Commerce",
    "board": "All palettes / Commerce / Dark",
    "scale": 0.5,
-   "bytes": 13323700,
-   "sha256": "94cf80752d47ceaf111224125e04568905acd4eecc9f5e2b9f918d5f00d31ac0"
+   "bytes": 13978927,
+   "sha256": "83f8c150fdb3875cd8f164bb143015015d3ab25fe11e74c21e4e43e51a20e38a"
   },
   "09 Media and commerce/all-palettes-media-commerce-all-palettes-commerce-light.png": {
    "page": "All palettes / Media, Commerce",
    "board": "All palettes / Commerce / Light",
    "scale": 0.5,
-   "bytes": 13345331,
-   "sha256": "dbafde64778b6ac07b2e6247c834a295d08aac874393238bd46541f7e4a7ccf1"
+   "bytes": 14002170,
+   "sha256": "7ae54d0b56b51b60b9c7f1266900cf5dfaaa1e948e41464e4321febb0f74e49a"
   },
   "09 Media and commerce/all-palettes-media-commerce-all-palettes-media-dark.png": {
    "page": "All palettes / Media, Commerce",
@@ -1767,15 +1767,15 @@
    "page": "Commerce",
    "board": "Commerce / Prism / Dark",
    "scale": 0.5,
-   "bytes": 3453105,
-   "sha256": "2d51262163a827a9b656b0b80a6ea7b8fe3f805e4b2bb68f8007aaa538e20d3e"
+   "bytes": 3991000,
+   "sha256": "291793ec2a4203380335bfc4e4c09167f0d8b754bd44cd21a41302a7a865ae13"
   },
   "09 Media and commerce/commerce-commerce-prism-light.png": {
    "page": "Commerce",
    "board": "Commerce / Prism / Light",
    "scale": 0.5,
-   "bytes": 3277578,
-   "sha256": "238cea593935b8519b0469d471b29e13974a1abf3e74ed0ab87a67f404951767"
+   "bytes": 3794968,
+   "sha256": "fc3a4bce79c72751a50f24a87cd886d4fdfe7ef20ea5a86ab8cff6e1b76a6dbb"
   },
   "09 Media and commerce/media-media-prism-dark.png": {
    "page": "Media",
@@ -1795,15 +1795,15 @@
    "page": "All palettes / Blocks, Screens",
    "board": "All palettes / Blocks / Dark",
    "scale": 0.5,
-   "bytes": 22777120,
-   "sha256": "c804317c4f391c2eda5d177cb952a00e45119c8a52728d3341910ea9ad861539"
+   "bytes": 26727542,
+   "sha256": "fc5ebf32ab9426f449a8a35bd92e1558afd017cf1cfbdb1d13b50815e555e489"
   },
   "10 Blocks and screens/all-palettes-blocks-screens-all-palettes-blocks-light.png": {
    "page": "All palettes / Blocks, Screens",
    "board": "All palettes / Blocks / Light",
    "scale": 0.5,
-   "bytes": 22373931,
-   "sha256": "2674e84f5d51e3f644d363ef27fb163ec42f62c2112f94745d25872abcc4ebac"
+   "bytes": 26490378,
+   "sha256": "2fc572ae006d117d2cde9e11c6952146f08f7f0cafc74a1111ce3d1b49c3e6cf"
   },
   "10 Blocks and screens/all-palettes-blocks-screens-all-palettes-screens-dark.png": {
    "page": "All palettes / Blocks, Screens",
@@ -1823,15 +1823,15 @@
    "page": "Blocks",
    "board": "Blocks / Prism / Dark",
    "scale": 0.5,
-   "bytes": 4461139,
-   "sha256": "d69e7fa6ab69d756783e5e2be4d6fb7ab7cabb67e6a5d5ac3116b34a92e80387"
+   "bytes": 4463385,
+   "sha256": "14921bdab9e9f7fdf167dd49e2315e23ab59736f9678044d491a3f28978bc480"
   },
   "10 Blocks and screens/blocks-blocks-prism-light.png": {
    "page": "Blocks",
    "board": "Blocks / Prism / Light",
    "scale": 0.5,
-   "bytes": 4152990,
-   "sha256": "b890c0a89279d2d5c85ab28e2c953fe7e7af3a498bcaf320bd2fb27b64e4d98b"
+   "bytes": 4146155,
+   "sha256": "4de212cbf0098cbb1dfac5645966abd4d39fc06a4efdb6ee89657601bd364a32"
   },
   "10 Blocks and screens/screens-screens-prism-dark.png": {
    "page": "Screens",
