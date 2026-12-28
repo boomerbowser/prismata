@@ -1,4 +1,4 @@
-// Prismata 5.17.0 design tokens.
+// Prismata 5.18.0 design tokens.
 // Generated from baseline/record/values.json. Do not edit by hand.
 
 public enum PrismataToken {
@@ -196,17 +196,19 @@ public enum PrismataToken {
     public static let chartSeriesChroma = "0.18"
     public static let chartSeriesHueOffset = "30"
     public static let chartSeriesContrast = "3"
+    public static let chartLineStroke = "2.5px"
     public static let chartStroke = "2px"
+    public static let chartFineStroke = "1.5px"
     public static let chartHairline = "1px"
     public static let chartPointMin = "6px"
     public static let chartPointMax = "18px"
     public static let chartBarRadius = "4px"
     public static let chartCellGap = "2px"
-    public static let chartRingThickness = "0.32"
-    public static let chartFillOpacity = "0.25"
-    public static let chartLinkOpacity = "0.45"
+    public static let chartRingThickness = "0.4"
+    public static let chartFillOpacity = "0.24"
+    public static let chartLinkOpacity = "0.35"
     public static let chartIntensitySteps = "5"
-    public static let chartGaugeSweep = "270"
+    public static let chartGaugeSweep = "180"
     public static let progressRingStroke = "6px"
     public static let progressBarStillSegmentWidth = "0.4"
     public static let progressBarStillSegmentCentre = "0.5"

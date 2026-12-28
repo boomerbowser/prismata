@@ -4800,11 +4800,23 @@
         "value": 3,
         "$description": "The floor every series colour clears against both the surface and the canvas of its mode. A data mark is a graphical object carrying information, so WCAG 1.4.11 applies to it and 3:1 is the bar. Where a hue cannot reach the floor at the stated lightness, its lightness moves until it does. The floor is fixed, and the family resemblance gives way."
       },
+      "lineStroke": {
+        "$type": "dimension",
+        "value": 2.5,
+        "unit": "pt",
+        "$description": "Weight of the line a line or area chart draws through its values. The heaviest data stroke, because the line is the whole chart: nothing else on the plot carries the series."
+      },
       "stroke": {
         "$type": "dimension",
         "value": 2,
         "unit": "pt",
-        "$description": "Line and edge weight for a data mark: a chart line, a polygon edge, a candle wick."
+        "$description": "Edge weight for a data mark that is not a chart's own line: a radar polygon's edge, a spark line."
+      },
+      "fineStroke": {
+        "$type": "dimension",
+        "value": 1.5,
+        "unit": "pt",
+        "$description": "Weight of the thin parts of a compound mark: a candle's wicks and outline, a box plot's whiskers and box, the ring of an outlier. Lighter than an edge so the mark's body, not its frame, carries the value."
       },
       "hairline": {
         "$type": "dimension",
@@ -4838,17 +4850,17 @@
       },
       "ringThickness": {
         "$type": "number",
-        "value": 0.32,
-        "$description": "A donut's ring thickness as a proportion of its outer radius. Declared rather than chosen per chart so a donut is recognisably the same object at every size."
+        "value": 0.4,
+        "$description": "A donut's ring thickness as a proportion of its outer radius: the hole is six tenths of the radius, which leaves room for a summary in the centre. Declared rather than chosen per chart so a donut is recognisably the same object at every size."
       },
       "fillOpacity": {
         "$type": "number",
-        "value": 0.25,
+        "value": 0.24,
         "$description": "Opacity of a fill whose job is to show extent without hiding what is behind it, such as the region under a line or the inside of a radar polygon. Low enough that two overlapping series are still two, and that the gridlines a reader measures against are still legible through both."
       },
       "linkOpacity": {
         "$type": "number",
-        "value": 0.45,
+        "value": 0.35,
         "$description": "Opacity of a flow between two nodes. Higher than a fill because a link is the mark rather than its backing, and low enough that a crossing reads as two links rather than as a third shape."
       },
       "intensitySteps": {
@@ -4858,8 +4870,8 @@
       },
       "gaugeSweep": {
         "$type": "number",
-        "value": 270,
-        "$description": "Degrees an arc gauge sweeps, centred on the bottom. Not a full circle, because a full circle has no ends and a gauge is a value between two of them; not a half, because three quarters gives the same travel half the diameter would and leaves the centre square for the value."
+        "value": 180,
+        "$description": "Degrees an arc gauge sweeps: a half circle over the top, from the range's low end on the left to its high end on the right. Not a full circle, because a full circle has no ends and a gauge is a value between two of them. The value is written inside the arc, on its baseline, and the two ends of the range sit under the arc's ends."
       }
     },
     "progress": {

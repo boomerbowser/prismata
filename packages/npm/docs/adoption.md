@@ -129,8 +129,8 @@ A component library implements Prismata for one platform, in its own repository,
 | Angular | Prismata Angular | Planned | Not yet published | Not yet |
 | Web Components | Prismata Web Components | Planned | Not yet published | Not yet |
 | React Native | Prismata React Native | Planned | `@prismata/react-native`, not yet published | Not yet |
-| SwiftUI | Not yet named | Planned | Not yet published | Not yet |
-| Jetpack Compose | Not yet named | Planned | Not yet published | Not yet |
+| SwiftUI | Prismata SwiftUI | Planned | Not yet published | Not yet |
+| Jetpack Compose | Prismata Compose | Planned | Not yet published | Not yet |
 | Rust | Prismata Rust | In development | Not yet published | [Repository](https://github.com/boomerbowser/prismata-rust); no website yet |
 <!-- /generated:libraries -->
 

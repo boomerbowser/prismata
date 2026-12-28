@@ -1,6 +1,6 @@
 {
   "$description": "Prismata component catalogue, combined. Generated from packages/npm/tokens/catalogue/.",
-  "version": "5.17.0",
+  "version": "5.18.0",
   "surfaces": [
     {
       "id": "plastic",
@@ -174,7 +174,7 @@
       "also": [
         ".pr-dialog::backdrop"
       ],
-      "use": "The overlay layer behind a modal, drawer, or scrim. Carries no material of its own; instead renders whichever of the five Mirage-family options (`glimmer` default, `reverie`, `oasis`, `aura`, `sky`) is chosen in `data-prismata-overlay`, falling back to accessible `0.88` over canvas paints under reduced transparency or the opaque setting."
+      "use": "The overlay layer behind a modal, drawer, or scrim. Carries no material of its own; instead renders whichever of the five overlays (`glimmer` default, `reverie`, `oasis`, `aura`, `sky`) is chosen in `data-prismata-overlay`, falling back to accessible `0.88` over canvas paints under reduced transparency or the opaque setting."
     },
     {
       "id": "mirage",

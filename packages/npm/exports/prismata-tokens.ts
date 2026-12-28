@@ -1,4 +1,4 @@
-// Prismata 5.17.0 design tokens.
+// Prismata 5.18.0 design tokens.
 // Generated from baseline/record/values.json. Do not edit by hand.
 
 export const prismataTokens = {
@@ -196,17 +196,19 @@ export const prismataTokens = {
   "chart.seriesChroma": "0.18",
   "chart.seriesHueOffset": "30",
   "chart.seriesContrast": "3",
+  "chart.lineStroke": "2.5px",
   "chart.stroke": "2px",
+  "chart.fineStroke": "1.5px",
   "chart.hairline": "1px",
   "chart.pointMin": "6px",
   "chart.pointMax": "18px",
   "chart.barRadius": "4px",
   "chart.cellGap": "2px",
-  "chart.ringThickness": "0.32",
-  "chart.fillOpacity": "0.25",
-  "chart.linkOpacity": "0.45",
+  "chart.ringThickness": "0.4",
+  "chart.fillOpacity": "0.24",
+  "chart.linkOpacity": "0.35",
   "chart.intensitySteps": "5",
-  "chart.gaugeSweep": "270",
+  "chart.gaugeSweep": "180",
   "progress.ringStroke": "6px",
   "progressBar.stillSegment.width": "0.4",
   "progressBar.stillSegment.centre": "0.5",

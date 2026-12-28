@@ -893,7 +893,7 @@ What a value means: the surface a card sits on, the duration a control settles o
 
 Values that belong to one component family and would be wrong to reuse elsewhere. This tier exists so a component can be specific without inventing a private constant.
 
-65 tokens.
+67 tokens.
 
 ### Component · action
 
@@ -1040,17 +1040,19 @@ Values that belong to one component family and would be wrong to reuse elsewhere
 | `component.chart.seriesChroma` | number | `0.18` | OKLab chroma asked for at each series hue, reduced per hue only where sRGB cannot hold it. Asking for one chroma and clipping is what keeps the six equally saturated to the eye. |
 | `component.chart.seriesHueOffset` | number | `30` | Degrees the ring of series hues is turned from the palette's own seed hue. Half a step, so the palette hue falls exactly between the first and last series rather than on the first. The ring is centred on the palette rather than started from it for one reason: a series colour sitting on the seed hue at the lightness these are drawn at is the palette's action colour, and a data mark that is the colour of every button on the page is a data mark people try to press. |
 | `component.chart.seriesContrast` | number | `3` | The floor every series colour clears against both the surface and the canvas of its mode. A data mark is a graphical object carrying information, so WCAG 1.4.11 applies to it and 3:1 is the bar. Where a hue cannot reach the floor at the stated lightness, its lightness moves until it does. The floor is fixed, and the family resemblance gives way. |
-| `component.chart.stroke` | dimension | `2px` | Line and edge weight for a data mark: a chart line, a polygon edge, a candle wick. |
+| `component.chart.lineStroke` | dimension | `2.5px` | Weight of the line a line or area chart draws through its values. The heaviest data stroke, because the line is the whole chart: nothing else on the plot carries the series. |
+| `component.chart.stroke` | dimension | `2px` | Edge weight for a data mark that is not a chart's own line: a radar polygon's edge, a spark line. |
+| `component.chart.fineStroke` | dimension | `1.5px` | Weight of the thin parts of a compound mark: a candle's wicks and outline, a box plot's whiskers and box, the ring of an outlier. Lighter than an edge so the mark's body, not its frame, carries the value. |
 | `component.chart.hairline` | dimension | `1px` | The separation a chart draws in the surface colour rather than in ink, between pie segments, heatmap cells, treemap rectangles and map regions. It is a gap that shows the ground through. |
 | `component.chart.pointMin` | dimension | `6px` | Smallest drawn point diameter. Points are sized on a scale between this and pointMax; the hit area is the action minimum regardless, so a 6px point is still a 44px target. |
 | `component.chart.pointMax` | dimension | `18px` | Largest drawn point diameter. |
 | `component.chart.barRadius` | dimension | `4px` | Radius on the value end of a bar only. The base end stays square because it sits on the axis, and rounding it would lift the bar off the line it is measured from. |
 | `component.chart.cellGap` | dimension | `2px` | Gap between the square cells of a heatmap or calendar heatmap. |
-| `component.chart.ringThickness` | number | `0.32` | A donut's ring thickness as a proportion of its outer radius. Declared rather than chosen per chart so a donut is recognisably the same object at every size. |
-| `component.chart.fillOpacity` | number | `0.25` | Opacity of a fill whose job is to show extent without hiding what is behind it, such as the region under a line or the inside of a radar polygon. Low enough that two overlapping series are still two, and that the gridlines a reader measures against are still legible through both. |
-| `component.chart.linkOpacity` | number | `0.45` | Opacity of a flow between two nodes. Higher than a fill because a link is the mark rather than its backing, and low enough that a crossing reads as two links rather than as a third shape. |
+| `component.chart.ringThickness` | number | `0.4` | A donut's ring thickness as a proportion of its outer radius: the hole is six tenths of the radius, which leaves room for a summary in the centre. Declared rather than chosen per chart so a donut is recognisably the same object at every size. |
+| `component.chart.fillOpacity` | number | `0.24` | Opacity of a fill whose job is to show extent without hiding what is behind it, such as the region under a line or the inside of a radar polygon. Low enough that two overlapping series are still two, and that the gridlines a reader measures against are still legible through both. |
+| `component.chart.linkOpacity` | number | `0.35` | Opacity of a flow between two nodes. Higher than a fill because a link is the mark rather than its backing, and low enough that a crossing reads as two links rather than as a third shape. |
 | `component.chart.intensitySteps` | number | `5` | How many buckets an intensity scale has, for a heatmap cell or a calendar day. Five, because a reader comparing cells is matching them to a key rather than reading a gradient, and a key with more entries than a hand has fingers is a key nobody uses. |
-| `component.chart.gaugeSweep` | number | `270` | Degrees an arc gauge sweeps, centred on the bottom. Not a full circle, because a full circle has no ends and a gauge is a value between two of them; not a half, because three quarters gives the same travel half the diameter would and leaves the centre square for the value. |
+| `component.chart.gaugeSweep` | number | `180` | Degrees an arc gauge sweeps: a half circle over the top, from the range's low end on the left to its high end on the right. Not a full circle, because a full circle has no ends and a gauge is a value between two of them. The value is written inside the arc, on its baseline, and the two ends of the range sit under the arc's ends. |
 
 ### Component · progress
 
