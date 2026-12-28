@@ -184,7 +184,10 @@ const betweenOf = (id, below) => (below === 'stack' ? STACK_OF[id] || 'relations
 /* One exception to the target, ruled by Meridian: a calendar's day may be narrower than the 44pt
    target, down to a seventh of the column, so a month fits a 320pt screen inside its text edge. */
 const EXCEPTIONS = { 'calendar-day': `A calendar's day may be narrower than the ${T}pt target, down to a seventh of the column, so a month fits the smallest screen inside its text edge (Meridian, 22 December 2026).`,
-  'pin-box': `A pin input's box may be narrower than the ${T}pt target, as a calendar's day may; its height stays. Four digits narrow at their own density's rim and gap. Six digits at comfortable density also take the compact rim and gap and stay on one row (Meridian, 26 December 2026).` };
+  'pin-box': `A pin input's box may be narrower than the ${T}pt target, as a calendar's day may; its height stays. Four digits narrow at their own density's rim and gap. Six digits at comfortable density also take the compact rim and gap and stay on one row (Meridian, 26 December 2026). Five digits, and seven or more, take the six-digit sizes (Meridian, 28 December 2026).` };
+// Where a container puts each child (Meridian, 28 December 2026).
+const PLACEMENT = { 'shortest-column': "Each tile goes to the column that is shortest so far. A tile changes column only when the number of columns changes, and then it slides with the component's reorder motion (Meridian, 28 December 2026)." };
+const PLACEMENT_OF = { masonry: 'shortest-column' };
 const EXCEPTION_OF = { calendar: 'calendar-day', 'date-picker': 'calendar-day', 'date-range-picker': 'calendar-day', 'pin-input': 'pin-box' };
 
 const files = fs.readdirSync(MODEL).filter((f) => f.endsWith('.json') && !['patterns.json', 'schema.json'].includes(f)).sort();
@@ -198,7 +201,7 @@ for (const f of files) {
     const a = A[c.id];
     if (!a) return c;
     const [kind, below, mn, mx] = a;
-    const sizing = { kind, ...(below && { below }), ...(betweenOf(c.id, below) && { between: betweenOf(c.id, below) }), ...(mn && { min: mn }), ...(mx && { max: mx }), ...(EXCEPTION_OF[c.id] && { exception: EXCEPTION_OF[c.id] }) };
+    const sizing = { kind, ...(below && { below }), ...(betweenOf(c.id, below) && { between: betweenOf(c.id, below) }), ...(mn && { min: mn }), ...(mx && { max: mx }), ...(EXCEPTION_OF[c.id] && { exception: EXCEPTION_OF[c.id] }), ...(PLACEMENT_OF[c.id] && { placement: PLACEMENT_OF[c.id] }) };
     const o = {};
     for (const [k, v] of Object.entries(c)) { if (k === 'sizing') continue; o[k] = v; if (k === 'layout') o.sizing = sizing; }
     return o;
@@ -225,6 +228,7 @@ const out = {
   min: Object.fromEntries(Object.entries(min).map(([k, v]) => [k, { value: v.value, from: v.from }])),
   max: Object.fromEntries(Object.entries(max).map(([k, v]) => [k, { value: v.value, from: v.from }])),
   exceptions: EXCEPTIONS,
+  placement: PLACEMENT,
   textGrowth: 'When text is enlarged the floors and the steps stay as they are (S-11). A component\'s minimum is counted with its text, so it takes its rule sooner.',
   height: 'Every component grows taller with its content and with the person\'s text size, and is never clipped. Height has no maximum except a scroll container\'s.',
   text: 'Labels, titles and messages wrap. Only the truncate rule cuts text, and only where the full text stays reachable.',

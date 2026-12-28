@@ -1,5 +1,5 @@
 {
-  "$description": "The platform register for macOS (B-9, baseline-outside-the-web s4.4). materials: each material's technique (prismata | native | native-adjusted | degraded). components: only entries whose availability is not the default, prismata (B-8: native-styled | native-substitute | platform-only | not-applicable), each with its ruling, evidence and the OS it was reviewed for. technologies: platform services used in place of Prismata's own, with what each replaces and its fallback. Frost and Resin are Prismata's own over everything a library draws, with the system's thin blur beneath them over content an application cannot read; the other materials are Prismata's own. Five catalogue entries do not apply here: no-ssr, ssr-provider, global-styles, terminal and border-beam. roles: how this platform presents each role of the component model (3A, Meridian, 16 December 2026). Meridian ruled 11 of the 12 for Prismata SwiftUI on 21 December 2026 (D-5), with the overlay reworded and five additions; the entries here are still the proposed text, until that library writes the ruled one (its export need X-13).",
+  "$description": "The platform register for macOS (B-9, baseline-outside-the-web s4.4). materials: each material's technique (prismata | native | native-adjusted | degraded). components: only entries whose availability is not the default, prismata (B-8: native-styled | native-substitute | platform-only | not-applicable), each with its ruling, evidence and the OS it was reviewed for. technologies: platform services used in place of Prismata's own, with what each replaces and its fallback. Frost and Resin are Prismata's own over everything a library draws, with the system's thin blur beneath them over content an application cannot read; the other materials are Prismata's own. Five catalogue entries do not apply here: no-ssr, ssr-provider, global-styles, terminal and border-beam. roles: how this platform presents each role of the component model (3A, Meridian, 16 December 2026). Meridian ruled 11 of the 12 for Prismata SwiftUI on 21 December 2026 (D-5), with the overlay reworded and five additions; the entries here are still the proposed text, until that library writes the ruled one (its export need X-13). technologies: the system's own file panel, photo picker, share sheet and print dialog (and the Mac's menu bar) in place of Prismata-drawn ones, each with its fallback, ruled on 28 December 2026.",
   "platform": "macos",
   "materials": {
     "plastic": {
@@ -79,7 +79,58 @@
       "reviewedFor": "macOS 27"
     }
   },
-  "technologies": {},
+  "technologies": {
+    "file-panel": {
+      "implementation": "NSOpenPanel, NSSavePanel",
+      "replaces": "A file browser drawn by Prismata",
+      "fallback": "The trigger says that files cannot be opened here",
+      "evidence": [
+        "rust/docs/spikes/S-09-platform-services.md"
+      ],
+      "reviewedFor": "macOS 27",
+      "ruling": "Meridian, 28 December 2026 (Prismata Rust P-3, the system's services)"
+    },
+    "photo-picker": {
+      "implementation": "PHPickerViewController",
+      "replaces": "A photo browser drawn by Prismata",
+      "fallback": "The file panel",
+      "evidence": [
+        "rust/docs/spikes/S-09-platform-services.md"
+      ],
+      "reviewedFor": "macOS 27",
+      "ruling": "Meridian, 28 December 2026 (Prismata Rust P-3, the system's services)"
+    },
+    "share-panel": {
+      "implementation": "NSSharingServicePicker",
+      "replaces": "A share sheet drawn by Prismata",
+      "fallback": "Copy to the clipboard",
+      "evidence": [
+        "rust/docs/spikes/S-09-platform-services.md"
+      ],
+      "reviewedFor": "macOS 27",
+      "ruling": "Meridian, 28 December 2026 (Prismata Rust P-3, the system's services)"
+    },
+    "print-panel": {
+      "implementation": "NSPrintPanel",
+      "replaces": "A print dialog drawn by Prismata",
+      "fallback": "The trigger is not shown",
+      "evidence": [
+        "rust/docs/spikes/S-09-platform-services.md"
+      ],
+      "reviewedFor": "macOS 27",
+      "ruling": "Meridian, 28 December 2026 (Prismata Rust P-3, the system's services)"
+    },
+    "menu-bar": {
+      "implementation": "NSMenu, built from the component's own menu model",
+      "replaces": "`menubar` drawn in the window",
+      "fallback": "`menubar` drawn in the window",
+      "evidence": [
+        "rust/docs/spikes/S-09-platform-services.md"
+      ],
+      "reviewedFor": "macOS 27",
+      "ruling": "Meridian, 28 December 2026 (Prismata Rust P-3, the system's services)"
+    }
+  },
   "roles": {
     "action": {
       "semantics": "NSAccessibility.Role.button",

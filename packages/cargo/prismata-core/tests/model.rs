@@ -175,6 +175,11 @@ fn every_component_says_how_it_takes_its_size() {
         c.sizing().and_then(|s| s.below()) == Some(Below::Reflow)
     };
     assert_eq!(components().filter(reflows).count(), 39);
+    // Masonry alone says where a tile goes (Meridian, 28 December 2026).
+    let placed: Vec<_> = components()
+        .filter_map(|c| c.sizing().and_then(|s| s.placement()).map(|p| (c.id(), p)))
+        .collect();
+    assert_eq!(placed, [("masonry", "shortest-column")]);
 }
 
 #[test]

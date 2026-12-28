@@ -327,6 +327,11 @@ impl Sizing {
     pub fn exception(&self) -> Option<&'static str> {
         text(self.0, "exception")
     }
+    /// Where a container puts each child, such as `shortest-column` for masonry.
+    #[must_use]
+    pub fn placement(&self) -> Option<&'static str> {
+        text(self.0, "placement")
+    }
 }
 
 /// How a component makes room for what a state brings, and gives it back.

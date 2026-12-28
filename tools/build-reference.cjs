@@ -422,12 +422,13 @@ function iconGroups() {
 function librariesTable() {
   const { libraries } = JSON.parse(fs.readFileSync(path.join(ROOT, 'packages/npm/tokens/libraries.json'), 'utf8'));
   const link = (label, href) => (href ? `[${label}](${href})` : '');
-  const lines = ['| Platform | Library | Status | Package | Documentation |', '|---|---|---|---|---|'];
+  const lines = ['| Platform | Library | Runs on | Status | Package | Documentation |', '|---|---|---|---|---|---|'];
   for (const l of libraries) {
     const status = l.status === 'built' ? `Built${l.stage ? ` (${l.stage})` : ''}` : l.status === 'in-development' ? 'In development' : 'Planned';
     const pkg = l.package ? (l.registry ? link(`\`${l.package}\``, l.registry) : `\`${l.package}\`, not yet published`) : 'Not yet published';
     const docs = l.documentation ? link('Documentation', l.documentation) : (l.repository ? `${link('Repository', l.repository)}; no website yet` : 'Not yet');
-    lines.push(`| ${l.framework} | ${l.name ?? 'Not yet named'} | ${status} | ${pkg} | ${docs} |`);
+    const runs = l.systems.join(', ') + (l.systemsLater ? `; later ${l.systemsLater.join(', ')}` : '');
+    lines.push(`| ${l.framework} | ${l.name ?? 'Not yet named'} | ${runs} | ${status} | ${pkg} | ${docs} |`);
   }
   return lines.join('\n');
 }

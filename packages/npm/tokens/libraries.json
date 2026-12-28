@@ -1,5 +1,5 @@
 {
-  "$description": "Prismata's component libraries: one per platform in libraries/parity.json, planned, in development or built. The canonical record of which exist, their package and where their documentation is. A library's version is not recorded here, because it is the package's own on its registry: a site that shows it resolves it from the registry when it builds. tests/core-contracts.cjs holds the platforms to parity.json's. Each library has its own `key`; the web libraries share the `web` platform and its register (Meridian, 22 December 2026, d104rc).",
+  "$description": "Prismata's component libraries: one per platform in libraries/parity.json, planned, in development or built. The canonical record of which exist, their package and where their documentation is. A library's version is not recorded here, because it is the package's own on its registry: a site that shows it resolves it from the registry when it builds. tests/core-contracts.cjs holds the platforms to parity.json's. Each library has its own `key`; the web libraries share the `web` platform and its register (Meridian, 22 December 2026, d104rc). `systems` says where a library runs, from its ruled design (`systemsFrom`); `systemsLater` names systems ruled for a later release (Meridian, 28 December 2026).",
   "libraries": [
     {
       "key": "react",
@@ -11,7 +11,11 @@
       "package": "@prismata/react",
       "registry": "https://www.npmjs.com/package/@prismata/react",
       "repository": "https://github.com/boomerbowser/prismata-react",
-      "documentation": "https://prismata-react.vercel.app"
+      "documentation": "https://prismata-react.vercel.app",
+      "systems": [
+        "Web"
+      ],
+      "systemsFrom": "The web register (Meridian, 22 December 2026, d104rc)"
     },
     {
       "key": "vue",
@@ -19,28 +23,44 @@
       "name": "Prismata Vue",
       "framework": "Vue",
       "status": "planned",
-      "package": "@prismata/vue"
+      "package": "@prismata/vue",
+      "systems": [
+        "Web"
+      ],
+      "systemsFrom": "The web register (Meridian, 22 December 2026, d104rc)"
     },
     {
       "key": "svelte",
       "platform": "web",
       "name": "Prismata Svelte",
       "framework": "Svelte",
-      "status": "planned"
+      "status": "planned",
+      "systems": [
+        "Web"
+      ],
+      "systemsFrom": "The web register (Meridian, 22 December 2026, d104rc)"
     },
     {
       "key": "angular",
       "platform": "web",
       "name": "Prismata Angular",
       "framework": "Angular",
-      "status": "planned"
+      "status": "planned",
+      "systems": [
+        "Web"
+      ],
+      "systemsFrom": "The web register (Meridian, 22 December 2026, d104rc)"
     },
     {
       "key": "web-components",
       "platform": "web",
       "name": "Prismata Web Components",
       "framework": "Web Components",
-      "status": "planned"
+      "status": "planned",
+      "systems": [
+        "Web"
+      ],
+      "systemsFrom": "The web register (Meridian, 22 December 2026, d104rc)"
     },
     {
       "key": "react-native",
@@ -52,7 +72,17 @@
       "package": "@prismata/react-native",
       "registry": null,
       "repository": null,
-      "documentation": null
+      "documentation": null,
+      "systems": [
+        "iOS",
+        "iPadOS",
+        "Android"
+      ],
+      "systemsLater": [
+        "tvOS",
+        "Android TV"
+      ],
+      "systemsFrom": "Prismata React Native D-1 (Meridian, 22 December 2026): phones and tablets first; television follows once core models the room scale"
     },
     {
       "key": "swiftui",
@@ -64,7 +94,17 @@
       "package": "PrismataSwiftUI",
       "registry": null,
       "repository": "https://github.com/boomerbowser/prismata-swiftui",
-      "documentation": null
+      "documentation": null,
+      "systems": [
+        "iOS",
+        "iPadOS",
+        "macOS",
+        "tvOS"
+      ],
+      "systemsLater": [
+        "visionOS"
+      ],
+      "systemsFrom": "Prismata SwiftUI D-1 (Meridian, 21 December 2026): iOS and iPadOS 17, macOS 14 and tvOS 17; visionOS once core has a register for it"
     },
     {
       "key": "compose",
@@ -76,7 +116,11 @@
       "package": null,
       "registry": null,
       "repository": null,
-      "documentation": null
+      "documentation": null,
+      "systems": [
+        "Android"
+      ],
+      "systemsFrom": "Prismata Compose PD-4 (Meridian, 28 November 2026): Android first, from API 26 (PD-2)"
     },
     {
       "key": "rust",
@@ -88,7 +132,18 @@
       "package": null,
       "registry": null,
       "repository": "https://github.com/boomerbowser/prismata-rust",
-      "documentation": null
+      "documentation": null,
+      "systems": [
+        "Windows",
+        "Linux",
+        "macOS",
+        "iOS",
+        "iPadOS",
+        "tvOS",
+        "Android",
+        "Android TV"
+      ],
+      "systemsFrom": "Prismata Rust D-1 (Meridian, 2 December 2026): all eight systems"
     }
   ]
 }

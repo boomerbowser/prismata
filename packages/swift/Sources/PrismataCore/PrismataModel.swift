@@ -182,8 +182,10 @@ public enum PrismataStep: String, Sendable { case bound, item, group, section, r
 public struct PrismataSizing: Hashable, Sendable {
     public let kind: PrismataSizingKind, below: PrismataBelowMinimum?, between: PrismataStep?
     public let min, max, exception: String?
-    init(kind: PrismataSizingKind, below: PrismataBelowMinimum? = nil, between: PrismataStep? = nil, min: String? = nil, max: String? = nil, exception: String? = nil) {
-        self.kind = kind; self.below = below; self.between = between; self.min = min; self.max = max; self.exception = exception
+    /// Where a container puts each child, such as `shortest-column` for masonry.
+    public let placement: String?
+    init(kind: PrismataSizingKind, below: PrismataBelowMinimum? = nil, between: PrismataStep? = nil, min: String? = nil, max: String? = nil, exception: String? = nil, placement: String? = nil) {
+        self.kind = kind; self.below = below; self.between = between; self.min = min; self.max = max; self.exception = exception; self.placement = placement
     }
 }
 public struct PrismataPart: Hashable, Sendable {

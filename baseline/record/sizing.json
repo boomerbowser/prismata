@@ -121,7 +121,10 @@
  },
  "exceptions": {
   "calendar-day": "A calendar's day may be narrower than the 44pt target, down to a seventh of the column, so a month fits the smallest screen inside its text edge (Meridian, 22 December 2026).",
-  "pin-box": "A pin input's box may be narrower than the 44pt target, as a calendar's day may; its height stays. Four digits narrow at their own density's rim and gap. Six digits at comfortable density also take the compact rim and gap and stay on one row (Meridian, 26 December 2026)."
+  "pin-box": "A pin input's box may be narrower than the 44pt target, as a calendar's day may; its height stays. Four digits narrow at their own density's rim and gap. Six digits at comfortable density also take the compact rim and gap and stay on one row (Meridian, 26 December 2026). Five digits, and seven or more, take the six-digit sizes (Meridian, 28 December 2026)."
+ },
+ "placement": {
+  "shortest-column": "Each tile goes to the column that is shortest so far. A tile changes column only when the number of columns changes, and then it slides with the component's reorder motion (Meridian, 28 December 2026)."
  },
  "textGrowth": "When text is enlarged the floors and the steps stay as they are (S-11). A component's minimum is counted with its text, so it takes its rule sooner.",
  "height": "Every component grows taller with its content and with the person's text size, and is never clipped. Height has no maximum except a scroll container's.",
