@@ -1008,6 +1008,10 @@ pub fn resolve(value: &JsValue, mode: &JsValue) -> Result<Vec<(String, JsValue)>
             format!("--pr-text-{step}-tracking"),
             text_of(member(*v, "tracking")),
         );
+        t.text(
+            format!("--pr-text-{step}-weight"),
+            n(num_of(member(*v, "weight"))),
+        );
     }
     for (key, v) in data(&["component", "layout"]).as_object().unwrap_or(&[]) {
         t.text(

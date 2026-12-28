@@ -1,5 +1,5 @@
 {
-  "version": "5.20.0",
+  "version": "5.21.0",
   "name": "Prismata",
   "basis": "Prismata Sketch baseline (R-58); Meridian Digital design system",
   "default": {
@@ -1592,32 +1592,44 @@
       "display": {
         "ratio": 2,
         "leading": 1.1,
-        "tracking": "-0.055em"
+        "tracking": "-0.055em",
+        "weight": 700
       },
       "title": {
         "ratio": 1.5,
         "leading": 1.2,
-        "tracking": "-0.04em"
+        "tracking": "-0.04em",
+        "weight": 700
       },
       "heading": {
         "ratio": 1.25,
         "leading": 1.3,
-        "tracking": "-0.03em"
+        "tracking": "-0.03em",
+        "weight": 700
       },
       "subheading": {
         "ratio": 1.0625,
         "leading": 1.45,
-        "tracking": "-0.01em"
+        "tracking": "-0.01em",
+        "weight": 600
       },
       "body": {
         "ratio": 1,
         "leading": 1.6,
-        "tracking": "0"
+        "tracking": "0",
+        "weight": 400
+      },
+      "label": {
+        "ratio": 1,
+        "leading": 1.3,
+        "tracking": "0",
+        "weight": 750
       },
       "caption": {
         "ratio": 0.8125,
         "leading": 1.45,
-        "tracking": "0"
+        "tracking": "0",
+        "weight": 400
       }
     }
   },

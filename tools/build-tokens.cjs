@@ -633,6 +633,7 @@ function buildFlat(tokens) {
       ratio: values.ratio.$value,
       leading: values.leading.$value,
       tracking: values.tracking.$value,
+      weight: values.weight.$value,
     }]));
   flat.schemaNote = 'Generated from baseline/record/values.json, by way of prismata.tokens.json (W3C DTCG). Do not edit by hand.';
   flat.materials = MATERIALS;

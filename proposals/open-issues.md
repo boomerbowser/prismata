@@ -118,9 +118,6 @@ Core follows the board in each; none needs a ruling.
   raised buttons, and `.pr-dock` strips the coat from buttons inside it. The board keeps the coupon well
   dipped while a code is sent and once it is accepted, and core lays a read-only well flat.
 
-- **Type scale** (Prismata Rust, X-20). `baseline/record/values.json` has no `label` type step and no
-  weight per step. The builder draws label at 16 with leading 1.3, and `seed.json` holds weights only
-  where a board draws type. Until `values.json` has them, no core package can carry them.
 - **Navigation item** (Prismata React). `.pr-nav-item` has no pressed state in `prismata.css`.
 - **Where a library runs** (Prismata React, 27 December). `tokens/libraries.json` has no field for where a
   library runs. The React docs' Platforms board says "iPhone, iPad, Mac", "Android", "Windows and Linux",

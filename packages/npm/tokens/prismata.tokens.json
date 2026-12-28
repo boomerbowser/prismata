@@ -3,7 +3,7 @@
   "$description": "Prismata design tokens, W3C DTCG format. Three tiers: primitive holds raw values, semantic names roles and aliases primitives, component binds semantics to control surfaces. Derived values (elevation-scaled shadows, rgba composites, scaled motion) are computed by the resolver, not stored here.",
   "$meta": {
     "system": "Prismata",
-    "version": "5.20.0",
+    "version": "5.21.0",
     "basis": "Prismata Sketch baseline (R-58); Meridian Digital design system",
     "generatedFrom": "tokens/prismata.json"
   },
@@ -4104,6 +4104,11 @@
             "$type": "dimension",
             "$value": "-0.055em",
             "$description": "display: letter spacing"
+          },
+          "weight": {
+            "$type": "number",
+            "$value": 700,
+            "$description": "display: Manrope's weight"
           }
         },
         "title": {
@@ -4121,6 +4126,11 @@
             "$type": "dimension",
             "$value": "-0.04em",
             "$description": "title: letter spacing"
+          },
+          "weight": {
+            "$type": "number",
+            "$value": 700,
+            "$description": "title: Manrope's weight"
           }
         },
         "heading": {
@@ -4138,6 +4148,11 @@
             "$type": "dimension",
             "$value": "-0.03em",
             "$description": "heading: letter spacing"
+          },
+          "weight": {
+            "$type": "number",
+            "$value": 700,
+            "$description": "heading: Manrope's weight"
           }
         },
         "subheading": {
@@ -4155,6 +4170,11 @@
             "$type": "dimension",
             "$value": "-0.01em",
             "$description": "subheading: letter spacing"
+          },
+          "weight": {
+            "$type": "number",
+            "$value": 600,
+            "$description": "subheading: Manrope's weight"
           }
         },
         "body": {
@@ -4172,6 +4192,33 @@
             "$type": "dimension",
             "$value": "0",
             "$description": "body: letter spacing"
+          },
+          "weight": {
+            "$type": "number",
+            "$value": 400,
+            "$description": "body: Manrope's weight"
+          }
+        },
+        "label": {
+          "ratio": {
+            "$type": "number",
+            "$value": 1,
+            "$description": "label: multiple of the reading size"
+          },
+          "leading": {
+            "$type": "number",
+            "$value": 1.3,
+            "$description": "label: line height as a multiple of its own size"
+          },
+          "tracking": {
+            "$type": "dimension",
+            "$value": "0",
+            "$description": "label: letter spacing"
+          },
+          "weight": {
+            "$type": "number",
+            "$value": 750,
+            "$description": "label: Manrope's weight"
           }
         },
         "caption": {
@@ -4189,6 +4236,11 @@
             "$type": "dimension",
             "$value": "0",
             "$description": "caption: letter spacing"
+          },
+          "weight": {
+            "$type": "number",
+            "$value": 400,
+            "$description": "caption: Manrope's weight"
           }
         }
       }

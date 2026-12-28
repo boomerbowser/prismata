@@ -1,4 +1,4 @@
-// Prismata 5.20.0 design tokens.
+// Prismata 5.21.0 design tokens.
 // Generated from baseline/record/values.json. Do not edit by hand.
 
 object PrismataToken {
@@ -89,21 +89,31 @@ object PrismataToken {
     const val typographyScaleDisplayRatio = "2"
     const val typographyScaleDisplayLeading = "1.1"
     const val typographyScaleDisplayTracking = "-0.055em"
+    const val typographyScaleDisplayWeight = "700"
     const val typographyScaleTitleRatio = "1.5"
     const val typographyScaleTitleLeading = "1.2"
     const val typographyScaleTitleTracking = "-0.04em"
+    const val typographyScaleTitleWeight = "700"
     const val typographyScaleHeadingRatio = "1.25"
     const val typographyScaleHeadingLeading = "1.3"
     const val typographyScaleHeadingTracking = "-0.03em"
+    const val typographyScaleHeadingWeight = "700"
     const val typographyScaleSubheadingRatio = "1.0625"
     const val typographyScaleSubheadingLeading = "1.45"
     const val typographyScaleSubheadingTracking = "-0.01em"
+    const val typographyScaleSubheadingWeight = "600"
     const val typographyScaleBodyRatio = "1"
     const val typographyScaleBodyLeading = "1.6"
     const val typographyScaleBodyTracking = "0"
+    const val typographyScaleBodyWeight = "400"
+    const val typographyScaleLabelRatio = "1"
+    const val typographyScaleLabelLeading = "1.3"
+    const val typographyScaleLabelTracking = "0"
+    const val typographyScaleLabelWeight = "750"
     const val typographyScaleCaptionRatio = "0.8125"
     const val typographyScaleCaptionLeading = "1.45"
     const val typographyScaleCaptionTracking = "0"
+    const val typographyScaleCaptionWeight = "400"
     const val spacing2xs = "4px"
     const val spacingXs = "8px"
     const val spacingSm = "12px"
