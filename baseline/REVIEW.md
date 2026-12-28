@@ -3484,3 +3484,38 @@ Asked by question card before the package was built.
   a verified group id, a signing key and a token: "Build it now, publish later (Recommended)".
 
 The package is in `packages/kotlin/` from 5.17.0, built and tested by core's gate and not published.
+
+## 2026-12-28 — Eight answers: hover, a pressed entry, where a library runs, the system's services, contrast, masonry, Manrope, the pin input
+
+Asked by question card, in two batches. Each question is given as asked, then the answer.
+
+- **Hover on 59 components.** "The baseline draws a hover state for 17 components (buttons, chip, slider,
+  tabs, navigation link and others). 59 more that are pressed or chosen have none: select, checkbox, radio,
+  switch, the date pickers, file input, breadcrumbs, menubar and others. So a pointer changes nothing on
+  them in any library. What should a resting pointer do on those 59?": "Draw them for me to see
+  (Recommended)". Core draws hover in Sketch family by family, in the baseline's convex face, and nothing is
+  built until Meridian approves the drawings.
+- **A pressed navigation entry.** "A navigation link, a rail entry and a dock destination go from hover
+  straight to current, with nothing drawn while the finger or pointer is down. Prismata React asked for a
+  pressed look on them. Should they get one?": "Draw it for me to see (Recommended)". Drawn in the same
+  pass as hover.
+- **Where a library runs.** "Should core's library list say where each library runs, so every site reads one
+  source?": "Yes, from each ruled design (Recommended)". `tokens/libraries.json` gains the systems each
+  library was ruled to support, taken from that library's approved design.
+- **The system's services.** "Prismata Rust proposed that native libraries use the system's own file panel,
+  photo picker, share sheet and print dialog in place of Prismata-drawn ones, and the Mac's menu bar for a
+  menubar. Where a system has none, the trigger says so or falls back (share falls back to copy) … Rule the
+  services as proposed?": "Rule them as proposed (Recommended)". They go into the platform registers.
+- **Labels under 4.5:1.** "White labels on hovered primary and secondary buttons measure just under the
+  4.5:1 that text needs, in some light palettes: the secondary button in 7 of 16 themes (worst 4.39), the
+  primary at 4.43 and 4.44. A finished checkout step's words measure 4.42 in Harbor light. What should
+  happen to them?": "Darken the fills, show me first (Recommended)". Core proposes the smallest change,
+  drawn in Sketch for approval before it is built.
+- **Masonry.** "Which rule should it follow?": "Shortest column, slide on recount (Recommended)". Each tile
+  goes to the column that is shortest so far. Tiles change column only when the number of columns changes,
+  and then they slide with the reordering motion.
+- **Manrope's characters.** "Should core ship a wider Manrope?": "Latin Extended, Greek, Cyrillic
+  (Recommended)". Core reports the file's size before releasing it.
+- **The pin input at 5 digits and at 7 or more.** "Prismata React gives a 5-digit pin, and 7 digits or more,
+  the same sizes as the 6-digit drawing. Is that right?": "Yes, 5 and up as the 6-digit one (Recommended)".
+  Core records the rule in the model; no new drawing.
