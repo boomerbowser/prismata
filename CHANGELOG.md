@@ -6,6 +6,23 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.24.0] - 2026-12-28
+
+Prismata 5.24 ships a wider Manrope (Meridian, 28 December: "Latin Extended, Greek, Cyrillic", and
+"Release it" once the size was reported).
+
+### Changed
+
+- **Manrope covers 583 characters**, up from 218: Latin Extended, Greek and Cyrillic join western
+  European Latin. A Polish, Czech, Hungarian, Romanian, Turkish or Croatian word is now Manrope
+  throughout, and so is Greek and Russian text. The file is 46 KB, up from 25 KB, on every platform.
+  Vietnamese is not in it.
+- The file is cut from Manrope 4.505 (the earlier one was 4.504). Line heights, character widths and
+  every existing character's shape are the same, but for the division sign: its lower dot sits 0.4pt
+  lower at 16pt. `baseline/record/font.json` records the source, the characters and how the file is
+  made, and a test holds the shipped file to it.
+- The font's licence text is the one that comes with the source file.
+
 ## [5.23.0] - 2026-12-28
 
 Prismata 5.23 builds four of Meridian's answers of 28 December that need no drawing.
