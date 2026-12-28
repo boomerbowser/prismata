@@ -17,6 +17,7 @@ import { checkSpacing } from './check-spacing.mjs';
 import { checkSteps } from './check-steps.mjs';
 import { checkTintOrder } from './check-tint-order.mjs';
 import { checkRingCentre } from './check-ring-centre.mjs';
+import { checkPointer } from './check-pointer.mjs';
 import { checkDialogRim } from './check-dialog-rim.mjs';
 import { checkAtmosphere } from './check-atmosphere.mjs';
 import { checkIcons } from './check-icons.mjs';
@@ -632,12 +633,19 @@ else { const r = checkDialogRim(FILE(), pages, seed, fails, process.env.TMPDIR);
   for (const c of seed.stateMap || []) for (const [st, fam] of Object.entries(c.states)) { n++; if (!fams.includes(fam)) fails.push(`state map: ${c.id} / ${st} is ${fam} (R-28)`); }
   const C = seed.catalogueCounts || {};
   if (!seed.components || C.components !== seed.components.length || n !== C.states + (C.addedStates || 0)) fails.push(`state map: ${n} states mapped, catalogue has ${C.states} and ${C.addedStates || 0} added`);
-  // 19A (R-48): the pressed state added to four components, dipped, and nothing else added
+  // 19A (R-48): the pressed state added to four components, dipped. HP-1 (28 December 2026): hover added to
+  // the components its families name, convex, and pressed to its three navigation entries, dipped. Nothing else added.
   { const P = seed.batch2Ruled && seed.batch2Ruled.seventh && seed.batch2Ruled.seventh.pressed, ids = P ? P.ids : [];
+    const HP = seed.pointerStates || { hover: { families: {} }, pressed: { ids: [] } };
+    const hov = Object.values(HP.hover.families).flatMap((f) => f.ids), want = { pressed: 'dipped', hover: 'convex' };
+    if (new Set(hov).size !== hov.length) fails.push('HP-1: a component is in two hover families');
+    for (const id of hov.concat(HP.pressed.ids, ids)) if (!seed.components.some((c) => c.id === id)) fails.push(`HP-1/19A: ${id} is not a component`);
     for (const c of seed.components) { const add = c.addedStates || [];
-      if (ids.includes(c.id) && !(add.length === 1 && add[0] === 'pressed')) fails.push(`19A: ${c.id} has no added pressed state`);
-      if (!ids.includes(c.id) && add.length) fails.push(`19A: ${c.id} has added states ${add.join(', ')} no ruling gives it`);
-      for (const st of add) { const mp = (seed.stateMap.find((q) => q.id === c.id) || { states: {} }).states[st]; if (mp !== 'dipped') fails.push(`19A: ${c.id} / ${st} is ${mp}, want dipped`); } } }
+      const ruled = [].concat(ids.includes(c.id) ? [['pressed', '19A']] : [], hov.includes(c.id) ? [['hover', 'HP-1']] : [], HP.pressed.ids.includes(c.id) ? [['pressed', 'HP-1']] : []);
+      for (const [st, by] of ruled) if (!add.includes(st)) fails.push(`${by}: ${c.id} has no added ${st} state`);
+      for (const st of add) { if (!ruled.some((r) => r[0] === st)) fails.push(`added states: ${c.id} has ${st}, which no ruling gives it`);
+        const mp = (seed.stateMap.find((q) => q.id === c.id) || { states: {} }).states[st]; if (mp !== want[st]) fails.push(`added states: ${c.id} / ${st} is ${mp}, want ${want[st]}`);
+        if (c.states.filter((x) => x === st).length !== 1) fails.push(`added states: ${c.id} lists ${st} ${c.states.filter((x) => x === st).length} times`); } } }
   const inks = ['success', 'attention', 'danger', 'info', 'none'], SI = seed.stateFamilies.signalInk || {};
   for (const c of seed.stateMap || []) for (const [st, fam] of Object.entries(c.states)) if (fam === 'signal' && !inks.includes(SI[st])) fails.push(`state map: ${c.id} / ${st} has no signal ink`);
   console.log(`checked ${n} catalogue states mapped to families`);
@@ -733,6 +741,9 @@ else { const r = checkDialogRim(FILE(), pages, seed, fails, process.env.TMPDIR);
       if (min < DIS - 0.001) fails.push(`${where}: dimmed to ${min.toFixed(2)}, below the disabled ${DIS} (dimmed twice)`);
       if (fam === 'quiet' && !hit) fails.push(`${where}: not at the disabled opacity`); };
     // One cell, checked by value against palette T in mode M (also used by the all-palettes sheet).
+    // HP-1: a hovered swatch keeps its colour clear: a Raise shape under it carries the raised Haze's shadows
+    const HPS = { swatches: ['color-swatch', 'color-swatch-picker'], links: (((seed.pointerStates || {}).hover || { families: {} }).families.links || { ids: [] }).ids };
+    const swatchRaised = (l, id) => HPS.swatches.includes(id) && l.name === 'Raise' && ((l.style && l.style.shadows) || []).some((s) => s.isEnabled && !s.isInnerShadow);
     const cellOk = (g, c, st, T, M, where) => {
         const r0 = seed.dipped.recipe[M][0], r0rgb = expectedRgb(T, r0);
         const dipped = (l) => ((l.style && l.style.shadows) || []).some((s) => s.isEnabled && s.isInnerShadow && near(s.offsetY, r0.y, 0.01) && near(s.blurRadius, r0.blur, 0.01) && sameRgb(s.color, r0rgb) && (near(s.color.alpha, pickMode(r0.alpha, M), 0.01) || near(s.color.alpha, Math.min(1, pickMode(r0.alpha, M) * k9T(T, M)), 0.01))); // 1A: Graphite and Fog dark at 1.6
@@ -749,7 +760,8 @@ else { const r = checkDialogRim(FILE(), pages, seed, fails, process.env.TMPDIR);
         if (fam === 'dipped' && BP.tintExempt.includes(c.id) && !named(/^Selection ring$/).length) fails.push(`${where}: a selected swatch takes core's ring`);
         if (fam === 'dipped' && marks.includes(c.id) && !named(/^Mark/).length) fails.push(`${where}: the mark carries the state (Q4)`);
         if (fam === 'dipped' && !marks.includes(c.id) && !all.some((x) => x.l.name !== 'Well' && (dipped(x.l) || /^(Haze|Stone) dipped$/.test(matOf(x.l) || '')))) fails.push(`${where}: not dipped (no dipped inner shadow outside the resting well)`);
-        if (fam === 'convex' && !all.some((x) => (x.l.name === 'Face' && fillsOf(x.l)[0] && fillsOf(x.l)[0].gradient && fillsOf(x.l)[0].gradient.stops.length === seed.control.states.hover.face[M].stops.length) || matOf(x.l) === 'Haze raised')) fails.push(`${where}: not convex (no hover face or raised Haze)`);
+        if (fam === 'convex' && !all.some((x) => (x.l.name === 'Face' && fillsOf(x.l)[0] && fillsOf(x.l)[0].gradient && fillsOf(x.l)[0].gradient.stops.length === seed.control.states.hover.face[M].stops.length) || matOf(x.l) === 'Haze raised' || swatchRaised(x.l, c.id))) fails.push(`${where}: not convex (no hover face or raised Haze)`);
+        if (fam === 'convex' && HPS.swatches.includes(c.id) && named(/^Face$/).length) fails.push(`${where}: a hovered swatch is raised, with no face over its colour (HP-1)`);
         if (fam === 'focus') { const f = named(/^Focus core$/); if (!f.length || !f.every((x) => { const b = bordersOf(x.l)[0]; return b && sameRgb(b.color, T.colours['focus-core'].rgb) && near(b.thickness, seed.focus.coreWidth, 0.01); })) fails.push(`${where}: no focus ring in focus-core at ${seed.focus.coreWidth}pt`); }
         if (fam === 'held' && !named(/^Progress arc$/).some((x) => near(x.r.w, PRs, 0.01))) fails.push(`${where}: held without its ${PRs}pt ring (R-6)`);
         if (fam === 'signal') { const ink = seed.stateFamilies.signalInk[st], rgbs = ink === 'none' ? ['surface-alt', 'muted', 'text'].map((k) => T.colours[k].rgb) : [T.colours[ink + '-ink'].rgb, T.colours[ink + '-surface'].rgb]; // a neutral signal (core: none) is drawn in the neutral pair
@@ -796,6 +808,7 @@ else { const r = checkDialogRim(FILE(), pages, seed, fails, process.env.TMPDIR);
     const DEFO = seed.explorations.overlays.find((O) => O.base === seed.overlays.picking.default).name, FROSTO = seed.explorations.overlays.find((O) => O.base === 'frost').name;
     const tint3 = (id, st) => famOf(id, st) === 'dipped' && (seed.selectedTint.states.includes(st) || (B3.tintFor[id] || []).includes(st));
     let b3cells = 0, b3framed = 0, b3mirage = 0;
+    const HPL = (((seed.pointerStates || {}).hover || { families: {} }).families.links || { ids: [] }).ids; // HP-1: a link's hover is its 2pt underline
     const cell3 = (g, c, st, T, M, where, P) => {
       const fam = famOf(c.id, st), all = walk(g, 0, 0, []), named = (re) => all.filter((x) => re.test(x.l.name));
       const r0 = seed.dipped.recipe[M][0], r0rgb = expectedRgb(T, r0);
@@ -804,12 +817,12 @@ else { const r = checkDialogRim(FILE(), pages, seed, fails, process.env.TMPDIR);
       dimOk(g, fam, where);
       if (tint3(c.id, st)) { const t = named(/^Selected tint$/).map((x) => fillsOf(x.l)[0]); if (!t.length || !t.every((f) => f && sameRgb(f.color, T.colours[seed.selectedTint.role].rgb) && near(f.color.alpha, seed.selectedTint.alpha[M], 0.01))) fails.push(`${where}: R-31 tint missing or not ${seed.selectedTint.role} at ${seed.selectedTint.alpha[M]}`); }
       if (fam === 'dipped' && !all.some((x) => dipped(x.l) || /^(Haze|Stone) dipped$/.test(matOf(x.l) || ''))) fails.push(`${where}: not dipped`);
-      if (fam === 'convex') { const ok = c.id === 'anchor' ? named(/^Underline$/).some((x) => near(x.r.h, 2, 0.01))
+      if (fam === 'convex') { const ok = c.id === 'anchor' || HPL.includes(c.id) ? named(/^Underline$/).some((x) => near(x.r.h, 2, 0.01))
         : all.some((x) => (x.l.name === 'Face' && fillsOf(x.l)[0] && fillsOf(x.l)[0].gradient && fillsOf(x.l)[0].gradient.stops.length === seed.control.states.hover.face[M].stops.length) || matOf(x.l) === 'Haze raised');
         if (!ok) fails.push(`${where}: not convex (no hover face, raised Haze or thicker underline)`); }
       if (c.id === 'stepper') { // R-35: a completed step is raised (hover's face, at rest); no other step is
         const faceIn = (n) => { const sp = (g.layers || []).find((l) => l.name === 'Step / ' + n); return !!sp && walk(sp, 0, 0, []).some((x) => x.l.name === 'Face' && fillsOf(x.l)[0] && fillsOf(x.l)[0].gradient && fillsOf(x.l)[0].gradient.stops.length === seed.control.states.hover.face[M].stops.length); };
-        const want = [true, st === 'complete', false], got = [1, 2, 3].map(faceIn);
+        const want = [true, st === 'complete' || st === 'hover', false] /* HP-1: the hovered step takes the same face */, got = [1, 2, 3].map(faceIn);
         if (got.some((v, k) => v !== want[k])) fails.push(`${where}: raised steps ${got.map((v) => (v ? 'up' : 'flat')).join(',')}, want ${want.map((v) => (v ? 'up' : 'flat')).join(',')} (R-35: completed is raised)`);
         if ((fam === 'raised') !== (st === 'complete')) fails.push(`${where}: family ${fam} (R-35: only complete is raised)`); }
       { // R-36: a movement state with a core recipe is drawn again part-way; no other cell is
@@ -1281,6 +1294,8 @@ if (RETIRED) console.log(`retired (step 10): ${RETIRED_MOTION.join(', ')}, the M
   console.log(`checked ${drc} dark raised study cells (DK-2, ruled R-38)`);
 }
 { const n = checkTintOrder(pages, fails); console.log(`checked ${n} selected tints lie under their labels and glyphs (R-31)`); }
+{ const r = checkPointer(pages, seed, fails); console.log(`checked ${r.pads} hovered pads and ${r.steps} finished steps at the record's darker fill, ${r.rails} rail entries without a second raised pill (HP-1)`);
+  if (!TARGET && !(r.pads && r.steps && r.rails)) fails.push('HP-1: no hovered pad, finished step or rail entry was found to check'); }
 { const n = checkRingCentre(pages, fails); console.log(`checked ${n} loading rings without a label sit in the centre of their shells`); }
 { const set = JSON.parse(fs.readFileSync(path.join(ROOT, seed.icon.set), 'utf8')), r = checkIcons(pages, set, fails); console.log(`checked ${r.icons} icons (${r.ids} of the set's ${set.icons.length}) are drawn from record/icons.json, 2pt, inside their box (IC-1)`); }
 { const n = checkSpacing(pages, seed, fails); console.log(`checked spacing: ${n.cells} cells, ${n.measures} measures at or above the floors (10A, 11A); ${n.rims} field rims at 12pt (R-50)`); }
@@ -1292,5 +1307,5 @@ if (RETIRED) console.log(`retired (step 10): ${RETIRED_MOTION.join(', ')}, the M
 if (!TARGET && !process.env.SEED) { const n = checkStamps(fails); console.log(`checked ${n} documents were built by the current builder from the current record`); }
 if (counts.chosen) console.log(`checked ${counts.chosen} palette values against the chosen design (R-33)`);
 console.log(`checked ${counts.swatches} swatches, ${counts.styles} material styles, ${counts.text} text styles, ${counts.scenes} Haze over Resin scenes, ${counts.buttons} button states, ${counts.transitions} loading transition frames, ${counts.extra} raised-Haze and overlay styles, ${counts.layers} layers against record (core ${seed.core})`);
-if (fails.length) { console.log(`${fails.length} mismatch(es):`); fails.slice(0, 40).forEach((f) => console.log('  - ' + f)); if (fails.length > 40) console.log(`  … ${fails.length - 40} more`); process.exit(1); }
+if (fails.length) { console.log(`${fails.length} mismatch(es):`); { const cap = process.env.ALL ? fails.length : 40; fails.slice(0, cap).forEach((f) => console.log('  - ' + f)); if (fails.length > cap) console.log(`  … ${fails.length - cap} more (ALL=1 prints every one)`); } process.exit(1); }
 console.log('baseline matches the record');

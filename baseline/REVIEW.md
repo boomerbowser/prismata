@@ -3545,3 +3545,29 @@ Each question is given as asked, then the answer.
   lowest label is 4.57, at 6% it is 4.71. The board and React's browser measure differ by about 0.06. Which
   amount?": "4% darker (Recommended)". In light mode the hovered primary and secondary pads are mixed 4%
   toward black, and a finished checkout step's words the same. Dark mode stays as it is.
+
+## 2026-12-28 — HP-1 built into the baseline
+
+The four answers above are in the record (`refinements.json`, entry HP-1; `seed.json`, `pointerStates`)
+and the builder. All ten documents were rebuilt and each compared with its committed build, value for
+value.
+
+- Unchanged: 02 Guides (1,704,344 values), 03 Motion (1,425,225), 08 Charts (3,196,342). Their
+  committed builds stay, with stamps verified against the new builder and record.
+- Changed, with each difference named: 01 Foundations has four values, the hovered primary pad on the
+  Elevation guide at 4% darker in light mode. 04, 05, 06, 07, 09 and 10 differ in the 52 components'
+  hover cells, the pressed cells of the navigation link, rail and dock, the hovered primary and secondary
+  pads in light mode, the finished checkout step's words and tick in light mode, and the boards and
+  all-palettes sheets that grew to hold the new cells. Every other component on those boards moved and
+  changed in nothing else.
+- `tools/check.mjs` passes on the ten documents. Its added-state rule now names 19A and HP-1
+  and allows no other added state: hover maps to convex, pressed to dipped. A hovered swatch is checked as
+  drawn (raised under its colour, no face over it), a hovered breadcrumb by its 2pt underline, a hovered
+  step by its face. `tools/check-pointer.mjs` is new: it checks 37 hovered pads and 31 finished steps
+  against the record's 4%, and 36 rail entries for one raised pill and a 4pt inset. `tools/plant-pointer.mjs`
+  plants seven faults against it, all caught, and a clean copy passes. Spacing: 1,188 cells, 9,053
+  measures at or above the floors.
+- Looked at: the new cells on the Navigation boards in light and dark and on the Commerce and Choices
+  boards in light, beside the state before each, from the rebuilt documents. The others are drawn by the
+  cell functions the approved proposal board used, which was looked at whole in both modes.
+- `ALL=1 node tools/check.mjs` prints every failure; without it the list still stops at 40.
