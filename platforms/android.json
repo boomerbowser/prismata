@@ -1,5 +1,5 @@
 {
-  "$description": "The platform register for Android (B-9, baseline-outside-the-web s4.4). materials: each material's technique (prismata | native | native-adjusted | degraded). components: only entries whose availability is not the default, prismata (B-8: native-styled | native-substitute | platform-only | not-applicable), each with its ruling, evidence and the OS it was reviewed for. technologies: platform services used in place of Prismata's own, with what each replaces and its fallback. No entry has been ruled yet, so every material is Prismata's own rendering and nothing differs from the catalogue. roles: how this platform presents each role of the component model (3A, Meridian, 16 December 2026), proposed and not yet ruled.",
+  "$description": "The platform register for Android (B-9, baseline-outside-the-web s4.4). materials: each material's technique (prismata | native | native-adjusted | degraded). components: only entries whose availability is not the default, prismata (B-8: native-styled | native-substitute | platform-only | not-applicable), each with its ruling, evidence and the OS it was reviewed for. technologies: platform services used in place of Prismata's own, with what each replaces and its fallback. Every material is Prismata's own rendering. Five catalogue entries do not apply here: no-ssr, ssr-provider, global-styles, terminal and border-beam. roles: what each role of the component model reports to this system's accessibility interface, whatever draws the component (3A, Meridian, 16 December 2026), ruled on 23 December 2026 as Prismata Rust proposed.",
   "platform": "android",
   "materials": {
     "plastic": {
@@ -18,56 +18,145 @@
       "technique": "prismata"
     }
   },
-  "components": {},
+  "components": {
+    "no-ssr": {
+      "availability": "not-applicable",
+      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1)",
+      "evidence": [
+        "rust/docs/disposition.md"
+      ],
+      "reviewedFor": "Android 17"
+    },
+    "global-styles": {
+      "availability": "not-applicable",
+      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1)",
+      "evidence": [
+        "rust/docs/disposition.md"
+      ],
+      "reviewedFor": "Android 17"
+    },
+    "terminal": {
+      "availability": "not-applicable",
+      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1)",
+      "evidence": [
+        "rust/docs/disposition.md"
+      ],
+      "reviewedFor": "Android 17"
+    },
+    "border-beam": {
+      "availability": "not-applicable",
+      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1)",
+      "evidence": [
+        "rust/docs/disposition.md"
+      ],
+      "reviewedFor": "Android 17"
+    },
+    "ssr-provider": {
+      "availability": "not-applicable",
+      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1)",
+      "evidence": [
+        "rust/docs/disposition.md"
+      ],
+      "reviewedFor": "Android 17"
+    }
+  },
   "technologies": {},
   "roles": {
     "action": {
-      "semantics": "Role.Button in Compose semantics (a clickable with onClickLabel)",
-      "status": "proposed"
+      "semantics": "A node of class android.widget.Button with the click action (Compose: Role.Button)",
+      "status": "ruled",
+      "ruling": "Meridian, 23 December 2026 (Prismata Rust P3-1)",
+      "evidence": [
+        "S-02: TalkBack read it"
+      ]
     },
     "container": {
-      "semantics": "isTraversalGroup in Compose semantics, with a content description",
-      "status": "proposed"
+      "semantics": "A traversal group with a description; a list gives its length and each row its place",
+      "status": "ruled",
+      "ruling": "Meridian, 23 December 2026 (Prismata Rust P3-1)",
+      "evidence": [
+        "Not heard yet. F-11 checks it"
+      ]
     },
     "overlay": {
-      "semantics": "A Dialog, ModalBottomSheet or Popup window; paneTitle in Compose semantics",
-      "status": "proposed"
+      "semantics": "A dialog window or a pane with a title, which announces its title and question as it opens, since TalkBack reads only the button that takes the focus. What lies behind a modal one leaves the tree",
+      "status": "ruled",
+      "ruling": "Meridian, 23 December 2026 (Prismata Rust P3-1)",
+      "evidence": [
+        "S-02: TalkBack read it"
+      ]
     },
     "display": {
       "semantics": "No semantics: clearAndSetSemantics { } where it only decorates",
-      "status": "proposed"
+      "status": "ruled",
+      "ruling": "Meridian, 23 December 2026 (Prismata Rust P3-1)",
+      "evidence": [
+        "Not heard yet. F-11 checks it"
+      ]
     },
     "media": {
       "semantics": "An Image with a contentDescription; decorative pictures null",
-      "status": "proposed"
+      "status": "ruled",
+      "ruling": "Meridian, 23 December 2026 (Prismata Rust P3-1)",
+      "evidence": [
+        "Not heard yet. F-11 checks it"
+      ]
     },
     "navigation": {
       "semantics": "A clickable with Role.Button and a link annotation (LinkAnnotation in text)",
-      "status": "proposed"
+      "status": "ruled",
+      "ruling": "Meridian, 23 December 2026 (Prismata Rust P3-1)",
+      "evidence": [
+        "Not heard yet. F-11 checks it"
+      ]
     },
     "text-entry": {
-      "semantics": "EditText (Compose TextField, OutlinedTextField); contentDescription from the label",
-      "status": "proposed"
+      "semantics": "A node of class android.widget.EditText with its text and selection, named by its label",
+      "status": "ruled",
+      "ruling": "Meridian, 23 December 2026 (Prismata Rust P3-1)",
+      "evidence": [
+        "S-02: TalkBack read it"
+      ]
     },
     "choice": {
       "semantics": "Checkbox, RadioButton, Spinner (Compose Checkbox, RadioButton, ExposedDropdownMenuBox); Modifier.selectable / toggleable with Role.Checkbox, Role.RadioButton, Role.DropdownList",
-      "status": "proposed"
+      "status": "ruled",
+      "ruling": "Meridian, 23 December 2026 (Prismata Rust P3-1)",
+      "evidence": [
+        "Not heard yet. F-11 checks it"
+      ]
     },
     "toggle": {
       "semantics": "Switch (Compose Switch); Modifier.toggleable(role = Role.Switch)",
-      "status": "proposed"
+      "status": "ruled",
+      "ruling": "Meridian, 23 December 2026 (Prismata Rust P3-1)",
+      "evidence": [
+        "Not heard yet. F-11 checks it"
+      ]
     },
     "range": {
       "semantics": "Slider (Compose Slider); semantics progressBarRangeInfo and setProgress",
-      "status": "proposed"
+      "status": "ruled",
+      "ruling": "Meridian, 23 December 2026 (Prismata Rust P3-1)",
+      "evidence": [
+        "Not heard yet. F-11 checks it"
+      ]
     },
     "status": {
       "semantics": "liveRegion (LiveRegionMode.Polite, Assertive only when urgent) in Compose semantics; progressBarRangeInfo for progress",
-      "status": "proposed"
+      "status": "ruled",
+      "ruling": "Meridian, 23 December 2026 (Prismata Rust P3-1)",
+      "evidence": [
+        "S-02: TalkBack read it"
+      ]
     },
     "chart": {
       "semantics": "A view with a contentDescription summarising the data, and a data table alternative",
-      "status": "proposed"
+      "status": "ruled",
+      "ruling": "Meridian, 23 December 2026 (Prismata Rust P3-1)",
+      "evidence": [
+        "Not heard yet. F-11 checks it"
+      ]
     }
   }
 }

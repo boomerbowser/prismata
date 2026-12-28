@@ -2,7 +2,7 @@
  "function": "state.overlayFor",
  "core": {
   "package": "@prismata/core",
-  "version": "5.21.0",
+  "version": "5.22.0",
   "record": "sha256-294da9de170a66a9bb10cebe06227d3242cc7ef455eb27eaa58255249a46ef62"
  },
  "engine": "node v24.22.2 darwin-arm64",

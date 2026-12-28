@@ -932,13 +932,13 @@
    },
    "motion": [],
    "availability": {
-    "android": "prismata",
-    "ios": "prismata",
-    "linux": "prismata",
-    "macos": "prismata",
-    "tv": "prismata",
+    "android": "not-applicable",
+    "ios": "not-applicable",
+    "linux": "not-applicable",
+    "macos": "not-applicable",
+    "tv": "not-applicable",
     "web": "prismata",
-    "windows": "prismata"
+    "windows": "not-applicable"
    }
   },
   {
@@ -982,13 +982,13 @@
    },
    "motion": [],
    "availability": {
-    "android": "prismata",
-    "ios": "prismata",
-    "linux": "prismata",
-    "macos": "prismata",
-    "tv": "prismata",
+    "android": "not-applicable",
+    "ios": "not-applicable",
+    "linux": "not-applicable",
+    "macos": "not-applicable",
+    "tv": "not-applicable",
     "web": "prismata",
-    "windows": "prismata"
+    "windows": "not-applicable"
    }
   },
   {
@@ -1026,13 +1026,13 @@
    },
    "motion": [],
    "availability": {
-    "android": "prismata",
-    "ios": "prismata",
-    "linux": "prismata",
-    "macos": "prismata",
-    "tv": "prismata",
+    "android": "not-applicable",
+    "ios": "not-applicable",
+    "linux": "not-applicable",
+    "macos": "not-applicable",
+    "tv": "not-applicable",
     "web": "not-applicable",
-    "windows": "prismata"
+    "windows": "not-applicable"
    }
   },
   {
@@ -1074,13 +1074,13 @@
    },
    "motion": [],
    "availability": {
-    "android": "prismata",
-    "ios": "prismata",
-    "linux": "prismata",
-    "macos": "prismata",
-    "tv": "prismata",
+    "android": "not-applicable",
+    "ios": "not-applicable",
+    "linux": "not-applicable",
+    "macos": "not-applicable",
+    "tv": "not-applicable",
     "web": "not-applicable",
-    "windows": "prismata"
+    "windows": "not-applicable"
    }
   },
   {
@@ -1758,13 +1758,13 @@
    },
    "motion": [],
    "availability": {
-    "android": "prismata",
-    "ios": "prismata",
-    "linux": "prismata",
-    "macos": "prismata",
-    "tv": "prismata",
+    "android": "not-applicable",
+    "ios": "not-applicable",
+    "linux": "not-applicable",
+    "macos": "not-applicable",
+    "tv": "not-applicable",
     "web": "prismata",
-    "windows": "prismata"
+    "windows": "not-applicable"
    }
   }
  ]

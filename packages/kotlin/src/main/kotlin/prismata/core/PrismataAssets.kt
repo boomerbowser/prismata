@@ -1,4 +1,4 @@
-// Prismata 5.21.0. Written by tools/build-kotlin.mjs. Do not edit.
+// Prismata 5.22.0. Written by tools/build-kotlin.mjs. Do not edit.
 
 package prismata.core
 

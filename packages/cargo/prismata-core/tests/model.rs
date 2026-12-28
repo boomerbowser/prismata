@@ -79,8 +79,20 @@ fn ids_are_unique_and_every_reference_exists() {
             assert!(component(u).is_some(), "{}: uses {u}", c.id());
         }
         for system in ["windows", "linux", "macos", "ios", "android", "tv", "web"] {
-            // Ruled for the web in core 5.5; everything else is everywhere.
-            let ruled_out = system == "web" && ["terminal", "border-beam"].contains(&c.id());
+            // Ruled for the web in core 5.5, and for every native system in 5.22
+            // (Prismata Rust S12-1); everything else is everywhere.
+            let ruled_out = if system == "web" {
+                ["terminal", "border-beam"].contains(&c.id())
+            } else {
+                [
+                    "no-ssr",
+                    "ssr-provider",
+                    "global-styles",
+                    "terminal",
+                    "border-beam",
+                ]
+                .contains(&c.id())
+            };
             assert_eq!(
                 c.availability(system),
                 Some(if ruled_out {
