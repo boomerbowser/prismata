@@ -2127,6 +2127,13 @@ function pageInputs(doc, page) {
 // Every palette on one sheet per mode (5A, for every category): each palette on its own
 // Plastic, every interactive action and input in the first state of each family it names
 // (rest, convex, dipped, held).
+// HP-1: a state a ruling added (19A, HP-1) is the pick only where the catalogue names none of that family, so the
+// sheets keep the states they showed before it (the navigation link's current, the dropzone's accepting).
+function paletteSheetPick(c, f) {
+  const all = Object.keys(c.states).filter((s) => c.states[s] === f), cmp = SEED.components.filter((x) => x.id === c.id)[0], add = (cmp && cmp.addedStates) || [];
+  const own = all.filter((s) => add.indexOf(s) === -1);
+  return own[0] || all[0] || null;
+}
 function pageAllPalettes(doc, page, only) {
   page.name = 'All palettes';
   const FAMS = Array.of('rest', 'convex', 'dipped', 'held'), PALS = Object.keys(SEED.palettes), LW = 220, GX = 30;
@@ -2135,7 +2142,7 @@ function pageAllPalettes(doc, page, only) {
     if (only && only.indexOf(cat[1]) === -1) return; // step 11: each document holds its own categories' sheets
     if (!only && ONLY && !cat[2]) return;
     const C3 = cat[2] || null, CW = C3 ? (C3.cw || B3_CW) : cat[1] === 'inputs' ? INPUT_CW : 248, BW = FAMS.length * CW + 40;
-    const rows = SEED.stateMap.filter((c) => c.category === cat[1]).map((c) => ({ c: SEED.components.filter((x) => x.id === c.id)[0], picks: FAMS.map((f) => Object.keys(c.states).filter((s) => c.states[s] === f)[0] || null) })).filter((r) => r.picks.slice(1).some((s) => s));
+    const rows = SEED.stateMap.filter((c) => c.category === cat[1]).map((c) => ({ c: SEED.components.filter((x) => x.id === c.id)[0], picks: FAMS.map((f) => paletteSheetPick(c, f)) })).filter((r) => r.picks.slice(1).some((s) => s));
     const rowH = (c) => (C3 ? b3H(C3, c.id, page) : cat[1] === 'actions' ? (c.id === 'speed-dial' ? 300 : 136) : measureInputRow(page, c));
     const BH = 90 + rows.reduce((a, r) => a + rowH(r.c), 0), W = LW + PALS.length * (BW + GX) + 40, H = 110 + BH + 40;
     MODES.forEach((m, mi) => {

@@ -925,7 +925,7 @@ else { const r = checkDialogRim(FILE(), pages, seed, fails, process.env.TMPDIR);
     if (APB.length !== APCATS.length * 2) fails.push(`all-palettes sheets: ${APB.length} boards, want ${APCATS.length} categories in two modes (5A: every category)`);
     for (const a of APB) {
       const [, cat, Mn] = a.name.split(' / '), M = Mn.toLowerCase(), b3 = B3CATS.find((q) => q[0] === cat), pre = b3 ? 'Comp' : cat === 'Actions' ? 'Action' : 'Input', catKey = b3 ? b3[1] : cat.toLowerCase();
-      const rows = seed.stateMap.filter((x) => x.category === catKey).map((x) => ({ c: seed.components.find((y) => y.id === x.id), picks: FAMS.map((f) => Object.keys(x.states).find((k) => x.states[k] === f) || null) })).filter((r) => r.picks.slice(1).some(Boolean));
+      const rows = seed.stateMap.filter((x) => x.category === catKey).map((x) => ({ c: seed.components.find((y) => y.id === x.id), picks: FAMS.map((f) => { const all = Object.keys(x.states).filter((k) => x.states[k] === f), add = (seed.components.find((y) => y.id === x.id) || {}).addedStates || []; return all.find((k) => !add.includes(k)) || all[0] || null; }) /* HP-1: an added state only where the catalogue names none of the family */ })).filter((r) => r.picks.slice(1).some(Boolean));
       for (const P of Object.keys(seed.palettes)) {
         const pg = (a.layers || []).find((l) => l.name === 'Palette / ' + P[0].toUpperCase() + P.slice(1)), T = seed.palettes[P][M];
         if (!pg) { fails.push(`${a.name}: no Palette / ${P}`); continue; }
