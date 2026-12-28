@@ -6,6 +6,25 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.20.0] - 2026-12-28
+
+Prismata 5.20 puts the app bar's two heights and its title's two type steps in the component model, where
+they were only in a sentence. Nothing drawn changes.
+
+### Added
+
+- **`follows.fromHeight` and `follows.toHeight`** on the app bar: 72 and 56, the heights the board draws
+  at rest and condensed. `follows.distance` is still their difference.
+- **`follows.fromTitle` and `follows.toTitle`**: `heading` and `label`. The board draws the title as a
+  heading at rest and scrolled and as a label when condensed. The Title part's own `type` is the step
+  at the end of the distance, which is also how the app shell draws it.
+- Swift's `PrismataFollow` and the crate's `model::Follows` carry all four.
+
+### Still different from the board
+
+- No symbol part in the model says how large its icon is drawn: 187 parts, the app bar's Account and
+  Search among them (the board draws those 18). It belongs with the part layout (D-49).
+
 ## [5.19.0] - 2026-12-28
 
 Prismata 5.19 makes the intensity ramp what the Charts board draws: a heat cell is the first chart colour,

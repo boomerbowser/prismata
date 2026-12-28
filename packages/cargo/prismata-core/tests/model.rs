@@ -305,6 +305,14 @@ fn the_app_bar_follows_the_scroll() {
     assert_eq!(f.input(), Some(FollowedInput::Scroll));
     assert!(bar.state(f.from()).is_some() && bar.state(f.to()).is_some());
     let d = f.distance();
+    // The board draws the bar 72 tall at rest and 56 condensed, with its title a
+    // heading at rest and a label condensed.
+    assert_eq!([f.from_height(), f.to_height()], [72.0, 56.0]);
+    assert!((f.from_height() - f.to_height() - d).abs() < f64::EPSILON);
+    assert_eq!(
+        [f.from_title(), f.to_title()],
+        [Some("heading"), Some("label")]
+    );
     assert_eq!(
         [-d, 0.0, d / 2.0, d, d * 9.0].map(|t| f.progress(t, false)),
         [0.0, 0.0, 0.5, 1.0, 1.0]

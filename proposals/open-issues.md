@@ -107,9 +107,9 @@ narrower.
 
 Core follows the board in each; none needs a ruling.
 
-- **App bar** (Prismata SwiftUI). The bar's two heights, 72 at rest and 56 condensed, are only in the words
-  of `follows.says`. Account and Search carry no icon size, and the board draws 18. The Title part is
-  `label` in every state, and the board draws `heading` at rest and scrolled, `label` when condensed.
+- **Icon sizes** (Prismata SwiftUI, on the app bar). None of the model's 187 symbol parts says how large
+  its icon is drawn. The app bar's Account and Search are 18 on the board. This is part layout, so it is
+  done with D-49. The app bar's heights and its title's type per state are in the model from 5.20.0.
 - **Hover in the model** (Prismata Rust, X-19). 59 components with the role action, toggle, choice, range
   or navigation have no `hover` state, and `stateFamilyFor(id, 'hover')` answers `convex` for each. Read
   the boards: where one draws hover the model gains it. Where none does, that is a question for Meridian.

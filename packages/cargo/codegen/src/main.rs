@@ -2347,7 +2347,18 @@ fn check_sizing(entry: &Map<String, Value>, id: &str) -> Result<()> {
         "label",
     ];
     const FOLLOWS: &[&str] = &[
-        "input", "from", "to", "distance", "says", "reduced", "reading", "title",
+        "input",
+        "from",
+        "to",
+        "fromHeight",
+        "toHeight",
+        "distance",
+        "fromTitle",
+        "toTitle",
+        "says",
+        "reduced",
+        "reading",
+        "title",
     ];
     let sizing = entry
         .get("sizing")
