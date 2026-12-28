@@ -126,7 +126,7 @@ dependencies = [
 
 [[package]]
 name = "prismata-codegen"
-version = "5.19.0"
+version = "5.20.0"
 dependencies = [
  "heck",
  "serde_json",
@@ -135,7 +135,7 @@ dependencies = [
 
 [[package]]
 name = "prismata-core"
-version = "5.19.0"
+version = "5.20.0"
 dependencies = [
  "libm",
  "regex-automata",

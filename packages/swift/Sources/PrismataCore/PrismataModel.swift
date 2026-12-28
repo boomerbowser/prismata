@@ -154,13 +154,18 @@ public struct PrismataGrowth: Hashable, Sendable {
 /// loses a point of height for each point scrolled, from one state's size to the other's.
 public struct PrismataFollow: Hashable, Sendable {
     public let input: String, from: String, to: String
-    /// Points of the input over which the change completes.
+    /// The component's height in points at the start of the distance, and at its end.
+    public let fromHeight: Double, toHeight: Double
+    /// Points of the input over which the change completes: the difference between the two heights.
     public let distance: Double
+    /// The type step of the component's title at the start of the distance and at its end, where it has one.
+    public let fromTitle: String?, toTitle: String?
     public let says: String, reduced: String
     /// What the component's title does over the same distance, where it has one.
     public let title: String?
-    init(input: String, from: String, to: String, distance: Double, says: String, reduced: String, title: String? = nil) {
-        self.input = input; self.from = from; self.to = to; self.distance = distance; self.says = says; self.reduced = reduced; self.title = title
+    init(input: String, from: String, to: String, fromHeight: Double, toHeight: Double, distance: Double, fromTitle: String? = nil, toTitle: String? = nil, says: String, reduced: String, title: String? = nil) {
+        self.input = input; self.from = from; self.to = to; self.fromHeight = fromHeight; self.toHeight = toHeight; self.distance = distance
+        self.fromTitle = fromTitle; self.toTitle = toTitle; self.says = says; self.reduced = reduced; self.title = title
     }
 }
 /// How a component takes width: the sizing contract's kinds (`Prismata.sizing`, Meridian 22 December 2026).

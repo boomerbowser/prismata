@@ -434,6 +434,30 @@ impl Follows {
     pub fn distance(&self) -> f64 {
         self.0.get("distance").and_then(Json::as_f64).unwrap_or(0.0)
     }
+    /// The component's height in points at the start of the distance.
+    #[must_use]
+    pub fn from_height(&self) -> f64 {
+        self.0
+            .get("fromHeight")
+            .and_then(Json::as_f64)
+            .unwrap_or(0.0)
+    }
+    /// Its height in points at the end of the distance.
+    #[must_use]
+    pub fn to_height(&self) -> f64 {
+        self.0.get("toHeight").and_then(Json::as_f64).unwrap_or(0.0)
+    }
+    /// The type step of the component's title at the start of the distance,
+    /// where it has one.
+    #[must_use]
+    pub fn from_title(&self) -> Option<&'static str> {
+        text(self.0, "fromTitle")
+    }
+    /// The type step of its title at the end of the distance.
+    #[must_use]
+    pub fn to_title(&self) -> Option<&'static str> {
+        text(self.0, "toTitle")
+    }
     /// How far along it is after `travelled` points, 0 to 1. With
     /// `reduce_motion` it changes at once, when the distance is passed.
     #[must_use]

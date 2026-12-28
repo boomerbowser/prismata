@@ -59,9 +59,14 @@ function build() {
         if (c.uses) o.uses = c.uses;
         if (behaviour.components[c.id]) o.keyboard = behaviour.components[c.id];
         /* What follows an input with no timing of its own (Meridian, 25 December 2026): the distance is the
-           difference between the two drawn heights, never typed. */
+           difference between the two drawn heights, never typed. The two heights travel with it, and the
+           title's type step at each end, so a library builds the bar from data and not from the sentence.
+           A part's own `type` is the step at the end of the distance. */
         const f = (behaviour.follows || {})[c.id];
-        if (f) o.follows = { input: f.input, from: f.from, to: f.to, distance: f.fromHeight - f.toHeight, says: f.says, reduced: f.reduced, title: f.title };
+        if (f) {
+          o.follows = { input: f.input, from: f.from, to: f.to, fromHeight: f.fromHeight, toHeight: f.toHeight, distance: f.fromHeight - f.toHeight, says: f.says, reduced: f.reduced, title: f.title };
+          if (f.fromTitle) Object.assign(o.follows, { fromTitle: f.fromTitle, toTitle: f.toTitle });
+        }
         o.availability = availability(c.id);
         return o;
       }),
