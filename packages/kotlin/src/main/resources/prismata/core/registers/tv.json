@@ -35,41 +35,46 @@
   "components": {
     "no-ssr": {
       "availability": "not-applicable",
-      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1)",
+      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1) and 21 December 2026 (Prismata SwiftUI D-6)",
       "evidence": [
-        "rust/docs/disposition.md"
+        "rust/docs/disposition.md",
+        "swiftui/docs/disposition.md"
       ],
       "reviewedFor": "tvOS 27 and Android TV 16"
     },
     "global-styles": {
       "availability": "not-applicable",
-      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1)",
+      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1) and 21 December 2026 (Prismata SwiftUI D-6)",
       "evidence": [
-        "rust/docs/disposition.md"
+        "rust/docs/disposition.md",
+        "swiftui/docs/disposition.md"
       ],
       "reviewedFor": "tvOS 27 and Android TV 16"
     },
     "terminal": {
       "availability": "not-applicable",
-      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1)",
+      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1) and 21 December 2026 (Prismata SwiftUI D-6)",
       "evidence": [
-        "rust/docs/disposition.md"
+        "rust/docs/disposition.md",
+        "swiftui/docs/disposition.md"
       ],
       "reviewedFor": "tvOS 27 and Android TV 16"
     },
     "border-beam": {
       "availability": "not-applicable",
-      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1)",
+      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1) and 21 December 2026 (Prismata SwiftUI D-6)",
       "evidence": [
-        "rust/docs/disposition.md"
+        "rust/docs/disposition.md",
+        "swiftui/docs/disposition.md"
       ],
       "reviewedFor": "tvOS 27 and Android TV 16"
     },
     "ssr-provider": {
       "availability": "not-applicable",
-      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1)",
+      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1) and 21 December 2026 (Prismata SwiftUI D-6)",
       "evidence": [
-        "rust/docs/disposition.md"
+        "rust/docs/disposition.md",
+        "swiftui/docs/disposition.md"
       ],
       "reviewedFor": "tvOS 27 and Android TV 16"
     }

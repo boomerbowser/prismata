@@ -23,13 +23,16 @@ where every native library reads it. The registers still said nothing had been r
   paint over content an application cannot read.
 - **Five catalogue entries are not applicable on every native system**: `no-ssr`, `ssr-provider`,
   `global-styles`, `terminal` and `border-beam`. The component model's `availability` says so per system.
+- `tokens/libraries.json` gives Prismata SwiftUI its package, `PrismataSwiftUI`, its repository, and the
+  status in development.
 
 ### Not in it
 
 - The system services (file panel, photo picker, share, print, menu bar) are proposed, not ruled, so the
   registers' `technologies` stay empty.
-- Roles on macOS and iOS were ruled for Prismata SwiftUI on 21 December, 11 of the 12. Their text has not
-  been handed to core yet, so those two registers still say proposed.
+- Roles on macOS and iOS were ruled for Prismata SwiftUI on 21 December (D-5): 11 of the 12, with the
+  overlay reworded and five additions. That library has not written the ruled entries yet (its export
+  need X-13), so the two registers keep the proposed text and say so.
 
 ## [5.21.0] - 2026-12-28
 

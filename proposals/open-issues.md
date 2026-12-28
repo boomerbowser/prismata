@@ -138,7 +138,8 @@ registers, so Prismata Rust needs nothing from the npm package. These are left:
   what it is.
 - **The Apple roles, and the system services.** Prismata Rust's ruled roles, materials and not-applicable
   entries are in `platforms/*.json` from 5.22.0. Two things are not: the roles on macOS and iOS, ruled for
-  Prismata SwiftUI on 21 December (11 of 12), whose text that library has not handed over; and the system
+  Prismata SwiftUI on 21 December (D-5: 11 of 12, the overlay reworded, five additions), whose entries that
+  library has yet to write (its export need X-13, which also asks for a system on each television row); and the system
   services (file panel, photo picker, share, print, the menu bar), which Prismata Rust proposed and
   Meridian has not ruled.
 - **Values only in core's JavaScript.** `prismata-core/src/ported.rs` types in values that exist only in

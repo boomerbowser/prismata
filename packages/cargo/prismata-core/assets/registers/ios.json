@@ -1,5 +1,5 @@
 {
-  "$description": "The platform register for iOS and iPadOS (B-9, baseline-outside-the-web s4.4). materials: each material's technique (prismata | native | native-adjusted | degraded). components: only entries whose availability is not the default, prismata (B-8: native-styled | native-substitute | platform-only | not-applicable), each with its ruling, evidence and the OS it was reviewed for. technologies: platform services used in place of Prismata's own, with what each replaces and its fallback. Frost and Resin are Prismata's own over everything a library draws, with the system's thin blur beneath them over content an application cannot read; the other materials are Prismata's own. Five catalogue entries do not apply here: no-ssr, ssr-provider, global-styles, terminal and border-beam. roles: how this platform presents each role of the component model (3A, Meridian, 16 December 2026), proposed and not yet ruled in this file.",
+  "$description": "The platform register for iOS and iPadOS (B-9, baseline-outside-the-web s4.4). materials: each material's technique (prismata | native | native-adjusted | degraded). components: only entries whose availability is not the default, prismata (B-8: native-styled | native-substitute | platform-only | not-applicable), each with its ruling, evidence and the OS it was reviewed for. technologies: platform services used in place of Prismata's own, with what each replaces and its fallback. Frost and Resin are Prismata's own over everything a library draws, with the system's thin blur beneath them over content an application cannot read; the other materials are Prismata's own. Five catalogue entries do not apply here: no-ssr, ssr-provider, global-styles, terminal and border-beam. roles: how this platform presents each role of the component model (3A, Meridian, 16 December 2026). Meridian ruled 11 of the 12 for Prismata SwiftUI on 21 December 2026 (D-5), with the overlay reworded and five additions; the entries here are still the proposed text, until that library writes the ruled one (its export need X-13).",
   "platform": "ios",
   "materials": {
     "plastic": {
@@ -35,41 +35,46 @@
   "components": {
     "no-ssr": {
       "availability": "not-applicable",
-      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1)",
+      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1) and 21 December 2026 (Prismata SwiftUI D-6)",
       "evidence": [
-        "rust/docs/disposition.md"
+        "rust/docs/disposition.md",
+        "swiftui/docs/disposition.md"
       ],
       "reviewedFor": "iOS 27"
     },
     "global-styles": {
       "availability": "not-applicable",
-      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1)",
+      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1) and 21 December 2026 (Prismata SwiftUI D-6)",
       "evidence": [
-        "rust/docs/disposition.md"
+        "rust/docs/disposition.md",
+        "swiftui/docs/disposition.md"
       ],
       "reviewedFor": "iOS 27"
     },
     "terminal": {
       "availability": "not-applicable",
-      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1)",
+      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1) and 21 December 2026 (Prismata SwiftUI D-6)",
       "evidence": [
-        "rust/docs/disposition.md"
+        "rust/docs/disposition.md",
+        "swiftui/docs/disposition.md"
       ],
       "reviewedFor": "iOS 27"
     },
     "border-beam": {
       "availability": "not-applicable",
-      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1)",
+      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1) and 21 December 2026 (Prismata SwiftUI D-6)",
       "evidence": [
-        "rust/docs/disposition.md"
+        "rust/docs/disposition.md",
+        "swiftui/docs/disposition.md"
       ],
       "reviewedFor": "iOS 27"
     },
     "ssr-provider": {
       "availability": "not-applicable",
-      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1)",
+      "ruling": "Meridian, 2 December 2026 (Prismata Rust S12-1) and 21 December 2026 (Prismata SwiftUI D-6)",
       "evidence": [
-        "rust/docs/disposition.md"
+        "rust/docs/disposition.md",
+        "swiftui/docs/disposition.md"
       ],
       "reviewedFor": "iOS 27"
     }
