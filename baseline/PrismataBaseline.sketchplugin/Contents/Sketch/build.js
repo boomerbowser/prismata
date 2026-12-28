@@ -790,7 +790,7 @@ function button(parent, p, m, variant, state, x, y, label, frameNo, opts) {
   if (padRole) {
     const pi = K.pad.inset + (S.padSqueeze || 0); // pressed squeezes the pad (R-3)
     const pad = new ShapePath({ name: 'Pad', parent: g, frame: new Rectangle(X + pi, Y + pi, w - 2 * pi, h - 2 * pi), style: {
-      fills: Array.of(solid(O.padDarken ? darker(p, m, padRole, O.padDarken).sketch : colourRef(p, m, O.signal ? O.signal + '-surface' : padRole))), borders: [],
+      fills: Array.of(solid(state === 'hover' && !O.signal && hoverDarken(m, variant) ? darker(p, m, padRole, hoverDarken(m, variant)).sketch : colourRef(p, m, O.signal ? O.signal + '-surface' : padRole))), borders: [],
       blurs: Array.of({ blurType: 'Gaussian', radius: T.materials.haze.feather, enabled: true }) } });
     rounded(pad, r - pi);
   }
@@ -1554,10 +1554,11 @@ function btnState(fam) { return FAMILY_STATE[fam] || (fam === 'selected' ? 'pres
 // The dipped recipe's inner layers on part of a plane (a split button's open disclosure).
 function dippedPatch(g, p, m, X, Y, w, h, r) { const sh = shadowStyle(addedLayers(p, m, dippedRecipe()).filter((l) => l.inner)); return rounded(new ShapePath({ name: 'Dipped', parent: g, frame: new Rectangle(X, Y, w, h), style: { fills: Array.of({ fillType: 'Color', color: '#FFFFFF00' }), borders: [], innerShadows: sh.innerShadows } }), r); }
 // HP-1 (a proposal, 28 December 2026): the states it adds are marked as proposed, apart from 19A's four.
-function addedTag(c, st) { if ((c.addedStates || []).indexOf(st) === -1) return ''; const ruled = SEED.batch2Ruled.seventh.pressed.ids; return st === 'pressed' && ruled.indexOf(c.id) !== -1 ? ' · added (19A)' : ' · proposed (HP-1)'; }
+function addedTag(c, st) { if ((c.addedStates || []).indexOf(st) === -1) return ''; const ruled = SEED.batch2Ruled.seventh.pressed.ids; return st === 'pressed' && ruled.indexOf(c.id) !== -1 ? ' · added (19A)' : ' · added (HP-1)'; }
 function darker(p, m, role, a) { const rgb = inkOf(p, m, { role: role, toward: 'black', amount: a }); return { rgb: rgb, sketch: hexA(rgb, 1) }; }
-let RAIL_ALT = 0, DONE_DARK = 0; // HP-1's contrast proposal: a finished checkout step's words, drawn darker on the proposal board only
-function hpHover(id, st) { const H = SEED.pointerProposal; if (!H || st !== 'hover') return false; const fams = H.hover.families; return Object.keys(fams).some((k) => fams[k].ids.indexOf(id) !== -1); }
+// HP-1: in the modes named, a hovered primary or secondary pad and a finished checkout step's words are mixed toward black so their labels read at 4.5:1
+function hoverDarken(m, variant) { const C = SEED.pointerStates.contrast; return C.modes.indexOf(m) !== -1 && (!variant || C.pads.indexOf(variant) !== -1) ? C.amount : 0; }
+function hpHover(id, st) { const H = SEED.pointerStates; if (!H || st !== 'hover') return false; const fams = H.hover.families; return Object.keys(fams).some((k) => fams[k].ids.indexOf(id) !== -1); }
 function hairline(g, p, m, x, y, h) { return new ShapePath({ name: 'Hairline', parent: g, frame: new Rectangle(x, y, 1, h), style: { fills: Array.of(solid(colourRef(p, m, 'edge'))), borders: [] } }); }
 function actionCell(parent, id, st, p, m, x, y) {
   const fam = famOf(id, st), bs = btnState(fam), tint = R31().indexOf(st) !== -1, K = SEED.control;
@@ -2448,8 +2449,9 @@ function navRailCell(g, id, st, fam, p, m, x, y) {
   const N = SPF().nest, wide = st === 'expanded' || st === 'hover' || st === 'pressed', stacked = st === 'narrow', ew = wide ? 180 : stacked ? 76 : G3().target, w = ew + 2 * N, rh = stacked ? 76 : 48, H = 2 * N + RAIL.length * rh - 4;
   frostPanel(g, p, m, x, y, w, H, 'Rail / Frost');
   RAIL.forEach((e, i) => { const ik = e[1], subj = i === 1 && (fam === 'convex' || (fam === 'dipped' && st === 'pressed')), eh = G3().target;
-    if (subj && RAIL_ALT) { if (fam === 'convex') faceLayer(g, p, m, SEED.control.states.hover.face, x + N + 4, y + N + i * rh + 4, ew - 8, eh - 8, (eh - 8) / 2); else dippedPatch(g, p, m, x + N + 4, y + N + i * rh + 4, ew - 8, eh - 8, (eh - 8) / 2); }
-    navEntry(g, p, m, i === 0 ? 'dipped' : subj && !RAIL_ALT ? fam : 'rest', x + N, y + N + i * rh, ew, wide || stacked ? e[0] : null, { icon: ICONFN(ik), tint: i === 0, stacked, dot: wide }); });
+    // HP-1: no second raised pill in a rail; the hover face or a dipped patch, inset in the row
+    if (subj) { const ri = SEED.pointerStates.rail.inset; if (fam === 'convex') faceLayer(g, p, m, SEED.control.states.hover.face, x + N + ri, y + N + i * rh + ri, ew - 2 * ri, eh - 2 * ri, (eh - 2 * ri) / 2); else dippedPatch(g, p, m, x + N + ri, y + N + i * rh + ri, ew - 2 * ri, eh - 2 * ri, (eh - 2 * ri) / 2); }
+    navEntry(g, p, m, i === 0 ? 'dipped' : 'rest', x + N, y + N + i * rh, ew, wide || stacked ? e[0] : null, { icon: ICONFN(ik), tint: i === 0, stacked, dot: wide }); });
 }
 // A strip of destinations on one Resin plane: dock (Stone label backing), tabs, bottom
 // navigation (Haze label fills). The state's subject is the middle destination; one
@@ -4177,7 +4179,7 @@ function checkoutSteps(g, p, m, id, st, fam, x0, y0, raised) {
     if (subj && fam === 'dipped') selectedTint(part, p, m, sx, y, w, SH, SH / 2);
     if (subj && sig) part.layers[0].layers[0].style.borders = Array.of({ color: colourRef(p, m, sig + '-ink'), thickness: 1.5, position: 'Inside', fillType: 'Color' });
     if (subj && fam === 'focus') focusRing(part, p, m, sx, y, w, SH, SH / 2);
-    const ink = subj && sig ? col(p, m, sig + '-ink') : subj && fam === 'dipped' ? col(p, m, BP().markInk) : done ? (DONE_DARK ? darker(p, m, 'primary', DONE_DARK) : col(p, m, 'primary')) : TX(p, m);
+    const ink = subj && sig ? col(p, m, sig + '-ink') : subj && fam === 'dipped' ? col(p, m, BP().markInk) : done ? (hoverDarken(m) ? darker(p, m, 'primary', hoverDarken(m)) : col(p, m, 'primary')) : TX(p, m);
     let tx = sx + F.textEdge; if (glyph) { (subj && st === 'error' ? GLYPH.alert : GLYPH.check)(part, sx + F.edge + IPAD(16), y + (SH - 16) / 2, 16, ink); tx = sx + F.edge + IBOX(16) + F.gap; }
     cpt(part, t, m, tx, y + (SH - 18) / 2, tw, { name: 'Step label', color: ink.sketch, weight: subj && fam === 'dipped' ? 800 : 700 });
     part.adjustToFit(); sx += w + gap; });
@@ -4905,61 +4907,6 @@ function motionBoardsBatch3(page, p, x0) {
     });
   });
   LOG.steps.push('navigation, overlays and feedback motion ' + recipes.length);
-}
-// HP-1 (a proposal, 28 December 2026): each proposed hover beside the state before it, and each proposed pressed
-// entry between its hover and its chosen state, on one board. Drawn by the same cell functions as the pages.
-function pagePointer(doc, page) {
-  page.name = 'Pointer proposal';
-  const p = 'prism', HP = SEED.pointerProposal, X0 = 300, H0 = 150, HH = 76, rows = [];
-  const compOf = (id) => SEED.components.filter((q) => q.id === id)[0];
-  const add = (id, states) => { const c = compOf(id), k = c.category === 'inputs' ? 'input' : c.category === 'actions' ? 'action' : 'batch', C = k === 'batch' ? BATCH_CATS().filter((Q) => Q.draw[id])[0] : null;
-    rows.push({ c: c, k: k, states: states, cw: k === 'input' ? INPUT_CW : k === 'action' ? 248 : (C.cw || B3_CW), h: k === 'input' ? measureInputRow(page, c) : k === 'action' ? 136 : b3H(C, id, page) }); };
-  Object.keys(HP.hover.families).forEach((k) => { const F = HP.hover.families[k]; rows.push({ head: k, note: F.as }); F.ids.forEach((id) => add(id, Array.of(compOf(id).states[0], 'hover'))); });
-  rows.push({ head: 'pressed', note: HP.pressed.rule });
-  HP.pressed.ids.forEach((id) => { const chosen = compOf(id).states.filter((s) => s === 'current' || s === 'selected')[0]; add(id, Array.of('hover', 'pressed').concat(chosen ? Array.of(chosen) : Array.of())); if (id === 'nav-rail') { add(id, Array.of('hover', 'pressed')); rows[rows.length - 1].alt = true; } });
-  const CW = Math.max.apply(null, rows.filter((r) => r.c).map((r) => r.cw)), W = X0 + 3 * CW + 40, H = H0 + rows.reduce((a, r) => a + (r.c ? r.h : HH), 0) + 40;
-  MODES.forEach((m, mi) => {
-    const TY = TYm(m), ink = col(p, m, 'text').sketch, muted = col(p, m, 'muted').sketch;
-    const f = frame(page, 'Pointer proposal / ' + cap(p) + ' / ' + cap(m), mi * (W + 120), 0, W, H);
-    plasticGround(f, p, m, W, H);
-    text(f, 'A proposal (HP-1, 28 December 2026), not ruled. Left: the state the baseline draws today. Right: a hover for each pressed or chosen component the baseline draws none for, in the look its family already uses for hover. Last: a pressed state for the navigation link, the rail entry and the dock destination, between hover and the chosen state.', TY + 'caption', new Rectangle(32, 24, W - 64, 60), { name: 'Caption', color: muted });
-    let y = H0;
-    rows.forEach((r) => {
-      if (!r.c) { text(f, cap(r.head), TY + 'label', new Rectangle(32, y + 28, 250, 21), { name: 'Family / ' + r.head, color: ink, weight: 700 }); text(f, r.note, TY + 'caption', new Rectangle(X0, y + 30, W - X0 - 40, 36), { name: 'Family note / ' + r.head, color: muted }); y += HH; return; }
-      text(f, r.c.name + (r.alt ? ', alternative' : ''), TY + 'label', new Rectangle(32, y + 30, 250, 21), { name: 'Component / ' + r.c.id + (r.alt ? ' / alternative' : ''), color: ink, weight: 600 });
-      RAIL_ALT = r.alt ? 1 : 0;
-      r.states.forEach((st, si) => {
-        text(f, st + ' · ' + famOf(r.c.id, st) + addedTag(r.c, st) + (r.alt ? ' · no raised pill' : ''), TY + 'caption', new Rectangle(X0 + si * CW, y + 4, CW - 16, 18), { name: 'Head / ' + r.c.id + ' / ' + st + (r.alt ? ' / alternative' : ''), color: muted });
-        if (r.k === 'input') inputCell(f, r.c.id, st, p, m, X0 + si * CW, y + 30); else if (r.k === 'action') actionCell(f, r.c.id, st, p, m, X0 + si * CW, y + 30); else b3Cell(f, r.c.id, st, p, m, X0 + si * CW, y + 30);
-      });
-      RAIL_ALT = 0; y += r.h;
-    });
-  });
-  LOG.steps.push('pointer ' + rows.filter((r) => r.c).length);
-}
-// HP-1's contrast proposal: the hovered primary and secondary buttons and a finished checkout step in every palette,
-// today and with the fill (or the step's words) a little darker, so the smallest amount that reads at 4.5:1 can be measured and seen.
-function pageHoverContrast(doc, page) {
-  page.name = 'Hover contrast proposal';
-  const C = SEED.pointerProposal.contrast, all = Array.of(0).concat(C.amounts), pals = Object.keys(SEED.palettes), variants = Array.of('primary', 'secondary'), label = { primary: 'Save changes', secondary: 'Share' };
-  const X0 = 150, BC = 190, SC = 440, RH = 196, SW = X0 + Math.max(variants.length * all.length * BC, all.length * SC), W = SW + 64, H = 150 + pals.length * (RH + 16) + 24;
-  const head = (a) => (a ? Math.round(a * 100) + '% darker' : 'today');
-  MODES.forEach((m, mi) => {
-    const TY = TYm(m), muted = col('prism', m, 'muted').sketch, f = frame(page, 'Hover contrast / ' + cap(m), mi * (W + 120), 0, W, H), amounts = m === 'dark' ? Array.of(0) : all;
-    plasticGround(f, 'prism', m, W, H);
-    text(f, 'A proposal (HP-1, 28 December 2026), not ruled. Top row of each palette: the hovered primary and secondary buttons, today and with the pad a little darker. Bottom row: a finished checkout step (Basket), today and with its words a little darker. Light mode only: in dark mode the pads are light and their labels dark, so darkening would lower the contrast, and dark mode is drawn as it is.', TY + 'caption', new Rectangle(32, 24, W - 64, 60), { name: 'Caption', color: muted });
-    variants.forEach((v, vi) => amounts.forEach((a, ai) => text(f, v + ' · ' + head(a), TY + 'caption', new Rectangle(32 + X0 + (vi * amounts.length + ai) * BC, 112, BC - 10, 18), { name: 'Head / ' + v + ' / ' + a, color: muted })));
-    pals.forEach((p, pi) => {
-      const g = clipGroup(f, 'Palette / ' + cap(p), new Rectangle(0, 0, SW, RH), SEED.shape.frostRadius);
-      plasticGround(g, p, m, SW, RH);
-      text(g, cap(p), TY + 'label', new Rectangle(24, 27, X0 - 30, 21), { name: 'Palette name', color: col(p, m, 'text').sketch, weight: 600 });
-      variants.forEach((v, vi) => amounts.forEach((a, ai) => button(g, p, m, v, 'hover', X0 + (vi * amounts.length + ai) * BC, 14, label[v], null, { name: 'Contrast / ' + p + ' / ' + v + ' / ' + a, padDarken: a })));
-      amounts.forEach((a, ai) => { const sg = new Group({ name: 'Contrast / ' + p + ' / step / ' + a, parent: g }); DONE_DARK = a; checkoutSteps(sg, p, m, 'checkout-steps', 'at-rest', 'rest', X0 + ai * SC, 100, false); DONE_DARK = 0; sg.adjustToFit();
-        text(g, 'finished step · ' + head(a), TY + 'caption', new Rectangle(X0 + ai * SC, 72, SC - 20, 18), { name: 'Step head / ' + a, color: col(p, m, 'muted').sketch }); });
-      g.adjustToFit(); g.frame = new Rectangle(32, 150 + pi * (RH + 16), SW, RH);
-    });
-  });
-  LOG.steps.push('hover contrast ' + pals.length);
 }
 function pageMotionBatch3(doc, page) { page.name = 'Motion Studies'; motionBoardsBatch3(page, 'prism', 0); }
 
@@ -6072,8 +6019,6 @@ function onRun(context) {
       if (keys.indexOf('ruledmotion') !== -1) pageRuledMotion(doc, new sketch.Page({ parent: doc }));
       if (keys.indexOf('inputs') !== -1) pageInputs(doc, new sketch.Page({ parent: doc }));
       if (keys.indexOf('actions') !== -1) pageActions(doc, new sketch.Page({ parent: doc }));
-      if (keys.indexOf('pointer') !== -1) pagePointer(doc, new sketch.Page({ parent: doc }));
-      if (keys.indexOf('hovercontrast') !== -1) pageHoverContrast(doc, new sketch.Page({ parent: doc }));
       if (keys.indexOf('batch3') !== -1) B3_CATS.forEach((C) => pageBatch3(doc, new sketch.Page({ parent: doc }), C));
       B4_CATS.forEach((C) => { if (keys.indexOf(C.key) !== -1 || keys.indexOf('batch4') !== -1) pageBatch3(doc, new sketch.Page({ parent: doc }), C); });
       B5_CATS.forEach((C) => { if (keys.indexOf(C.key) !== -1 || keys.indexOf('batch5') !== -1) pageBatch3(doc, new sketch.Page({ parent: doc }), C); });

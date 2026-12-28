@@ -24600,9 +24600,9 @@
   },
   {
    "id": "HP-1",
-   "status": "proposed: drawn for Meridian to see (REVIEW.md, 28 December 2026, “Draw them for me to see”); nothing is built from it until the drawings are approved",
+   "status": "approved (REVIEW.md, 28 December 2026): hover for 52 components, a pressed navigation entry, the rail’s entry without a raised pill, hovered fills 4% darker in light mode",
    "date": "2026-12-28",
-   "key": "pointerProposal",
+   "key": "pointerStates",
    "value": {
     "hover": {
      "rule": "A convex hover state after the first state, drawn as its family already draws hover elsewhere in the baseline; marked as added.",
@@ -24711,11 +24711,19 @@
      }
     },
     "contrast": {
-     "rule": "Light mode only: the hovered primary and secondary pads, and a finished checkout step’s words, mixed toward black. 4% is the smallest amount drawn, and every label then measures 4.5:1 or more on the board (the middle value of the pixels behind each label; lowest 4.57); 6% is drawn beside it (lowest 4.71). Dark mode stays as it is: its pads are light and their labels dark.",
-     "amounts": [
-      0.04,
-      0.06
+     "rule": "Light mode only: a hovered primary or secondary pad is mixed 4% toward black, and a finished checkout step’s words the same, so their labels read at 4.5:1 or more (lowest 4.57 on the board). Dark mode is unchanged: its pads are light and their labels dark.",
+     "amount": 0.04,
+     "modes": [
+      "light"
+     ],
+     "pads": [
+      "primary",
+      "secondary"
      ]
+    },
+    "rail": {
+     "rule": "In a rail a hovered or pressed entry draws no raised pill: it takes the hover face, or a dipped patch when pressed, 4pt inside its row, as the dock’s destinations do. A second raised pill would sit under the 16pt floor beside the current entry’s.",
+     "inset": 4
     },
     "pressed": {
      "rule": "A dipped pressed state after hover, as the bottom navigation’s destination draws it, without the selected tint; marked as added.",
@@ -37120,7 +37128,7 @@
   "rearranged": "Parts that rearrange keep the step of their relationship: actions under a title sit a group step below, stacked buttons an item step apart, a line that moves under its detail a bound step below.",
   "values": "record/spacing.json (tools/build-spacing.mjs)"
  },
- "pointerProposal": {
+ "pointerStates": {
   "hover": {
    "rule": "A convex hover state after the first state, drawn as its family already draws hover elsewhere in the baseline; marked as added.",
    "families": {
@@ -37228,11 +37236,19 @@
    }
   },
   "contrast": {
-   "rule": "Light mode only: the hovered primary and secondary pads, and a finished checkout step’s words, mixed toward black. 4% is the smallest amount drawn, and every label then measures 4.5:1 or more on the board (the middle value of the pixels behind each label; lowest 4.57); 6% is drawn beside it (lowest 4.71). Dark mode stays as it is: its pads are light and their labels dark.",
-   "amounts": [
-    0.04,
-    0.06
+   "rule": "Light mode only: a hovered primary or secondary pad is mixed 4% toward black, and a finished checkout step’s words the same, so their labels read at 4.5:1 or more (lowest 4.57 on the board). Dark mode is unchanged: its pads are light and their labels dark.",
+   "amount": 0.04,
+   "modes": [
+    "light"
+   ],
+   "pads": [
+    "primary",
+    "secondary"
    ]
+  },
+  "rail": {
+   "rule": "In a rail a hovered or pressed entry draws no raised pill: it takes the hover face, or a dipped patch when pressed, 4pt inside its row, as the dock’s destinations do. A second raised pill would sit under the 16pt floor beside the current entry’s.",
+   "inset": 4
   },
   "pressed": {
    "rule": "A dipped pressed state after hover, as the bottom navigation’s destination draws it, without the selected tint; marked as added.",
