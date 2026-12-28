@@ -477,6 +477,7 @@
           ['--pr-text-'+step+'-size',Math.round(data.typography.readingSize*v.ratio*100)/100+'px'],
           ['--pr-text-'+step+'-leading',String(lead)],
           ['--pr-text-'+step+'-tracking',v.tracking],
+          ['--pr-text-'+step+'-weight',String(v.weight)],
         ];
       })),
       ...Object.fromEntries(Object.entries(data.component.layout).map(

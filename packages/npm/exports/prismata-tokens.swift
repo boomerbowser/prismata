@@ -1,4 +1,4 @@
-// Prismata 5.20.0 design tokens.
+// Prismata 5.21.0 design tokens.
 // Generated from baseline/record/values.json. Do not edit by hand.
 
 public enum PrismataToken {
@@ -89,21 +89,31 @@ public enum PrismataToken {
     public static let typographyScaleDisplayRatio = "2"
     public static let typographyScaleDisplayLeading = "1.1"
     public static let typographyScaleDisplayTracking = "-0.055em"
+    public static let typographyScaleDisplayWeight = "700"
     public static let typographyScaleTitleRatio = "1.5"
     public static let typographyScaleTitleLeading = "1.2"
     public static let typographyScaleTitleTracking = "-0.04em"
+    public static let typographyScaleTitleWeight = "700"
     public static let typographyScaleHeadingRatio = "1.25"
     public static let typographyScaleHeadingLeading = "1.3"
     public static let typographyScaleHeadingTracking = "-0.03em"
+    public static let typographyScaleHeadingWeight = "700"
     public static let typographyScaleSubheadingRatio = "1.0625"
     public static let typographyScaleSubheadingLeading = "1.45"
     public static let typographyScaleSubheadingTracking = "-0.01em"
+    public static let typographyScaleSubheadingWeight = "600"
     public static let typographyScaleBodyRatio = "1"
     public static let typographyScaleBodyLeading = "1.6"
     public static let typographyScaleBodyTracking = "0"
+    public static let typographyScaleBodyWeight = "400"
+    public static let typographyScaleLabelRatio = "1"
+    public static let typographyScaleLabelLeading = "1.3"
+    public static let typographyScaleLabelTracking = "0"
+    public static let typographyScaleLabelWeight = "750"
     public static let typographyScaleCaptionRatio = "0.8125"
     public static let typographyScaleCaptionLeading = "1.45"
     public static let typographyScaleCaptionTracking = "0"
+    public static let typographyScaleCaptionWeight = "400"
     public static let spacing2xs = "4px"
     public static let spacingXs = "8px"
     public static let spacingSm = "12px"

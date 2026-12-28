@@ -2,8 +2,8 @@
  "function": "presets.travelRole",
  "core": {
   "package": "@prismata/core",
-  "version": "5.20.0",
-  "record": "sha256-d9f4a60f2cc82392f1486ec6ad3eb26cbb3671607b9acc197a0e1d61a7223277"
+  "version": "5.21.0",
+  "record": "sha256-294da9de170a66a9bb10cebe06227d3242cc7ef455eb27eaa58255249a46ef62"
  },
  "engine": "node v24.22.2 darwin-arm64",
  "generator": "packages/cargo/prismata-core/vectors/gen-core-vectors.mjs",

@@ -6,6 +6,22 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.21.0] - 2026-12-28
+
+Prismata 5.21 completes the type scale: it gains the label step and a weight for every step, as the
+baseline's text styles set them. Prismata Rust asked for both (X-20). Nothing drawn changes.
+
+### Added
+
+- **`typography.scale.label`**: the reading size, a leading of 1.3, no tracking, weight 750. The component
+  model names `label` as the step of 292 parts, and the scale had no such step. The web publishes
+  `--pr-text-label-size`, `-leading` and `-tracking`.
+- **`typography.scale.<step>.weight`**: 700 for display, title and heading, 600 for a subheading, 400 for
+  body and caption, 750 for a label. The web publishes `--pr-text-<step>-weight`, and the crate's resolver
+  does too.
+
+`prismata.css` does not use the new variables yet, so no page of core's changes.
+
 ## [5.20.0] - 2026-12-28
 
 Prismata 5.20 puts the app bar's two heights and its title's two type steps in the component model, where

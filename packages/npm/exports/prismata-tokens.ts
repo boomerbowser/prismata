@@ -1,4 +1,4 @@
-// Prismata 5.20.0 design tokens.
+// Prismata 5.21.0 design tokens.
 // Generated from baseline/record/values.json. Do not edit by hand.
 
 export const prismataTokens = {
@@ -89,21 +89,31 @@ export const prismataTokens = {
   "typography.scale.display.ratio": "2",
   "typography.scale.display.leading": "1.1",
   "typography.scale.display.tracking": "-0.055em",
+  "typography.scale.display.weight": "700",
   "typography.scale.title.ratio": "1.5",
   "typography.scale.title.leading": "1.2",
   "typography.scale.title.tracking": "-0.04em",
+  "typography.scale.title.weight": "700",
   "typography.scale.heading.ratio": "1.25",
   "typography.scale.heading.leading": "1.3",
   "typography.scale.heading.tracking": "-0.03em",
+  "typography.scale.heading.weight": "700",
   "typography.scale.subheading.ratio": "1.0625",
   "typography.scale.subheading.leading": "1.45",
   "typography.scale.subheading.tracking": "-0.01em",
+  "typography.scale.subheading.weight": "600",
   "typography.scale.body.ratio": "1",
   "typography.scale.body.leading": "1.6",
   "typography.scale.body.tracking": "0",
+  "typography.scale.body.weight": "400",
+  "typography.scale.label.ratio": "1",
+  "typography.scale.label.leading": "1.3",
+  "typography.scale.label.tracking": "0",
+  "typography.scale.label.weight": "750",
   "typography.scale.caption.ratio": "0.8125",
   "typography.scale.caption.leading": "1.45",
   "typography.scale.caption.tracking": "0",
+  "typography.scale.caption.weight": "400",
   "spacing.2xs": "4px",
   "spacing.xs": "8px",
   "spacing.sm": "12px",

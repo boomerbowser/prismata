@@ -694,7 +694,7 @@ Raw values. A component never references a primitive directly: a primitive is wh
 
 What a value means: the surface a card sits on, the duration a control settles over. Components consume this tier and nothing below it.
 
-143 tokens.
+153 tokens.
 
 ### Semantic · material
 
@@ -802,21 +802,31 @@ What a value means: the surface a card sits on, the duration a control settles o
 | `semantic.typography.scale.display.ratio` | number | `2` | display: multiple of the reading size |
 | `semantic.typography.scale.display.leading` | number | `1.1` | display: line height as a multiple of its own size |
 | `semantic.typography.scale.display.tracking` | dimension | `-0.055em` | display: letter spacing |
+| `semantic.typography.scale.display.weight` | number | `700` | display: Manrope's weight |
 | `semantic.typography.scale.title.ratio` | number | `1.5` | title: multiple of the reading size |
 | `semantic.typography.scale.title.leading` | number | `1.2` | title: line height as a multiple of its own size |
 | `semantic.typography.scale.title.tracking` | dimension | `-0.04em` | title: letter spacing |
+| `semantic.typography.scale.title.weight` | number | `700` | title: Manrope's weight |
 | `semantic.typography.scale.heading.ratio` | number | `1.25` | heading: multiple of the reading size |
 | `semantic.typography.scale.heading.leading` | number | `1.3` | heading: line height as a multiple of its own size |
 | `semantic.typography.scale.heading.tracking` | dimension | `-0.03em` | heading: letter spacing |
+| `semantic.typography.scale.heading.weight` | number | `700` | heading: Manrope's weight |
 | `semantic.typography.scale.subheading.ratio` | number | `1.0625` | subheading: multiple of the reading size |
 | `semantic.typography.scale.subheading.leading` | number | `1.45` | subheading: line height as a multiple of its own size |
 | `semantic.typography.scale.subheading.tracking` | dimension | `-0.01em` | subheading: letter spacing |
+| `semantic.typography.scale.subheading.weight` | number | `600` | subheading: Manrope's weight |
 | `semantic.typography.scale.body.ratio` | number | `1` | body: multiple of the reading size |
 | `semantic.typography.scale.body.leading` | number | `1.6` | body: line height as a multiple of its own size |
 | `semantic.typography.scale.body.tracking` | dimension | `0` | body: letter spacing |
+| `semantic.typography.scale.body.weight` | number | `400` | body: Manrope's weight |
+| `semantic.typography.scale.label.ratio` | number | `1` | label: multiple of the reading size |
+| `semantic.typography.scale.label.leading` | number | `1.3` | label: line height as a multiple of its own size |
+| `semantic.typography.scale.label.tracking` | dimension | `0` | label: letter spacing |
+| `semantic.typography.scale.label.weight` | number | `750` | label: Manrope's weight |
 | `semantic.typography.scale.caption.ratio` | number | `0.8125` | caption: multiple of the reading size |
 | `semantic.typography.scale.caption.leading` | number | `1.45` | caption: line height as a multiple of its own size |
 | `semantic.typography.scale.caption.tracking` | dimension | `0` | caption: letter spacing |
+| `semantic.typography.scale.caption.weight` | number | `400` | caption: Manrope's weight |
 
 ### Semantic · spacing
 
