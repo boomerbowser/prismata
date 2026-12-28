@@ -6,6 +6,34 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.22.0] - 2026-12-28
+
+Prismata 5.22 puts what Meridian ruled for Prismata Rust on 23 December into core's platform registers,
+where every native library reads it. The registers still said nothing had been ruled.
+
+### Changed
+
+- **Roles on Windows, Linux, Android and television are ruled** (P3-1), 12 on each. A role says what a
+  component reports to a screen reader, whatever draws it, so the text names the system's accessibility
+  role and pattern where it named another toolkit's control. What lies behind a modal overlay leaves the
+  tree on all four. Each role carries what was heard: NVDA, Orca, TalkBack and its television edition
+  read action, text entry, overlay and status aloud, and the other eight are marked not heard yet.
+- **Frost and Resin on macOS, iOS and television are `native-adjusted`** (P3-2, and Prismata SwiftUI D-4):
+  Prismata's own over everything a library draws, with the system's thin blur beneath all of Prismata's
+  paint over content an application cannot read.
+- **Five catalogue entries are not applicable on every native system**: `no-ssr`, `ssr-provider`,
+  `global-styles`, `terminal` and `border-beam`. The component model's `availability` says so per system.
+- `tokens/libraries.json` gives Prismata SwiftUI its package, `PrismataSwiftUI`, its repository, and the
+  status in development.
+
+### Not in it
+
+- The system services (file panel, photo picker, share, print, menu bar) are proposed, not ruled, so the
+  registers' `technologies` stay empty.
+- Roles on macOS and iOS were ruled for Prismata SwiftUI on 21 December (D-5): 11 of the 12, with the
+  overlay reworded and five additions. That library has not written the ruled entries yet (its export
+  need X-13), so the two registers keep the proposed text and say so.
+
 ## [5.21.0] - 2026-12-28
 
 Prismata 5.21 completes the type scale: it gains the label step and a weight for every step, as the

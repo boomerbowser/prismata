@@ -59,11 +59,11 @@
       "platform": "swiftui",
       "name": "Prismata SwiftUI",
       "framework": "SwiftUI",
-      "status": "planned",
+      "status": "in-development",
       "stage": null,
-      "package": null,
+      "package": "PrismataSwiftUI",
       "registry": null,
-      "repository": null,
+      "repository": "https://github.com/boomerbowser/prismata-swiftui",
       "documentation": null
     },
     {
