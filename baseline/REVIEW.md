@@ -3636,3 +3636,20 @@ reproduce. The page's unchosen drawings (the rail's raised pill, 6% darker) are 
 After 5.25.0 was merged, the five hover cells on the dark Utility, Blocks and Data display boards were
 looked at from the exports, and the Prism Navigation board whole in light and dark: the pressed link,
 the rail's hovered and pressed entries and the pressed dock destination read as approved.
+
+### The knob's pointer, and kerning (28 December 2026)
+
+Two questions the libraries raised about the baseline, asked by card.
+
+- **The knob's pointer.** "The knob's board draws its pointer (the small line on the dial) standing
+  upright, while the value arc around it shows 62%. Prismata React turned the pointer so it points at the
+  arc's end, because an upright pointer would not show the value. What should the knob's pointer do?"
+  Meridian: "It points at the value (Recommended)". The pointer turns with the dial and points where the
+  value arc ends. The knob is to be redrawn that way in 04 Actions and inputs; until then the board's
+  upright pointer is a known fault of the drawing, and a library follows this ruling.
+- **Kerning.** "Sketch draws body, label and caption text without the font's pair kerning (the small
+  adjustments between letter pairs such as 'To' or 'AV'), so a sentence on the boards runs about 4px
+  longer at 2x than the same text in a browser or a native app. Prismata Rust keeps kerning on, as
+  browsers and the systems do. Which should the libraries follow?" Meridian: "Kerning on, as platforms
+  draw (Recommended)". Libraries use Manrope's kerning and each platform's own baseline rounding. The
+  boards' wider text is a limit of Sketch and a known difference, and core's type scale is to say so.
