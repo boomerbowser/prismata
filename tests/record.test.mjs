@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { toTokenSource } from '../generators/values.mjs';
 
@@ -265,4 +266,11 @@ test('raised and dipped elevations resolve to the baseline record across every p
       });
     }
   }
+});
+
+test('Manrope: the shipped file is the one record/font.json describes', () => {
+  const font = JSON.parse(readFileSync(new URL('../baseline/record/font.json', import.meta.url), 'utf8'));
+  const bytes = readFileSync(new URL('../' + font.file.path, import.meta.url));
+  assert.equal(bytes.length, font.file.bytes);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), font.file.sha256, 'manrope.woff2 changed: rebuild it as record/font.json says, and record the new hash with Meridian\'s approval');
 });

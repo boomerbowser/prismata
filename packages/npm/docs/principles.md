@@ -64,7 +64,7 @@ Visual continuity does not require every product to look like a messenger. Prese
 
 ## Typography and reading
 
-Manrope is the shared default, bundled locally under its accompanying SIL Open Font License. System UI is an intentional alternative for platform integration. Do not fetch font services just to render the system.
+Manrope is the shared default, bundled locally under its accompanying SIL Open Font License. The file covers Latin, Latin Extended, Greek and Cyrillic (583 characters); any other script takes the system's font at the same size. System UI is an intentional alternative for platform integration. Do not fetch font services just to render the system.
 
 | Role | Size / line height | Weight | Use |
 |---|---|---|---|

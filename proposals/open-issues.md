@@ -167,11 +167,6 @@ The baseline is silent or contested on each. Meridian answered the first four on
   (secondary in 7 of 16 themes, worst 4.39; primary 4.43 and 4.44). A finished checkout step's words
   measure 4.42 in Harbor light. **Answered: "Darken the fills, show me first".** Core proposes the
   smallest change, drawn in Sketch.
-- Manrope's characters (Prismata Rust, 27 December; measured in core the same day). The file core ships maps
-  218 characters: western European Latin, 4 of Latin Extended-A, no Greek and no Cyrillic. A Polish, Czech,
-  Hungarian, Romanian, Turkish or Croatian word mixes Manrope with the system's font inside one word, and
-  Greek and Russian text is wholly the system's font. The web falls back the same way (`system-ui`). **Answered: "Latin Extended, Greek,
-  Cyrillic".** Core reports the file's size before releasing it.
 - Website display type above 32pt, a site header with section links and a footer, which the docs boards
   draw as labelled stand-ins (the design-system site, 16 December; Prismata React).
 
