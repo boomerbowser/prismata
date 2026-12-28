@@ -291,6 +291,16 @@ if (record.darkEdge && record.darkEdge.ruled) {
   // added (not core's) until the realignment adds it to core's states.
   const P19 = record.batch2Ruled && record.batch2Ruled.seventh && record.batch2Ruled.seventh.pressed;
   if (P19) for (const c of record.components) if (P19.ids.includes(c.id) && !c.states.includes('pressed')) { const i = c.states.indexOf('hover'); c.states = i < 0 ? c.states.concat(['pressed']) : c.states.slice(0, i + 1).concat(['pressed'], c.states.slice(i + 1)); c.addedStates = ['pressed']; }
+  // HP-1 (a proposal, 28 December 2026): hover for the pressed or chosen components the baseline draws none
+  // for, after the first state, and pressed for the three navigation parts, after hover. Marked as added.
+  const HP = record.pointerProposal;
+  if (HP) {
+    const hov = Object.values(HP.hover.families).flatMap((f) => f.ids), add = (c, st) => { c.addedStates = (c.addedStates || []).concat([st]); };
+    for (const c of record.components) {
+      if (hov.includes(c.id) && !c.states.includes('hover')) { c.states = c.states.slice(0, 1).concat(['hover'], c.states.slice(1)); add(c, 'hover'); }
+      if (HP.pressed.ids.includes(c.id) && !c.states.includes('pressed')) { const i = c.states.indexOf('hover'); c.states = i < 0 ? c.states.concat(['pressed']) : c.states.slice(0, i + 1).concat(['pressed'], c.states.slice(i + 1)); add(c, 'pressed'); }
+    }
+  }
   const S = JSON.parse(fs.readFileSync(path.join(T, 'surfaces.json'), 'utf8'));
   record.surfaces = { rule: S.$rule, list: S.surfaces };
   // CM-1A (Meridian, 16 December 2026, "Approve, all A"): the surface id `mirage` is `overlay`.

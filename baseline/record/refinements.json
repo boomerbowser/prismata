@@ -5862,6 +5862,142 @@
     "why": "Meridian, 27 December 2026: \"16pt, compact 8 (Recommended)\". The same number as S-6, a surface inside a surface."
    }
   }
+ },
+ {
+  "id": "HP-1",
+  "date": "2026-12-28",
+  "scope": "record",
+  "status": "proposed: drawn for Meridian to see (REVIEW.md, 28 December 2026, “Draw them for me to see”); nothing is built from it until the drawings are approved",
+  "meridian": "Draw them for me to see (Recommended)",
+  "question": "What a resting pointer does on the 59 pressed or chosen components the baseline draws no hover for, and whether a navigation link, a rail entry and a dock destination get a pressed state",
+  "set": {
+   "pointerProposal": {
+    "value": {
+     "hover": {
+      "rule": "A convex hover state after the first state, drawn as its family already draws hover elsewhere in the baseline; marked as added.",
+      "families": {
+       "fields": {
+        "as": "the text input’s hover: the field’s Resin shell takes the convex face, the well stays dipped",
+        "ids": [
+         "select",
+         "native-select",
+         "combobox",
+         "autocomplete",
+         "multi-select",
+         "cascader",
+         "date-time-picker",
+         "sort-select",
+         "file-input"
+        ]
+       },
+       "toggles": {
+        "as": "the box, dot or track’s shell takes the convex face; a group shows it on one member",
+        "ids": [
+         "checkbox",
+         "radio",
+         "switch",
+         "checkbox-group",
+         "radio-group"
+        ]
+       },
+       "cells": {
+        "as": "one Haze cell is raised (Haze raised), as an option and a previewed day are; a colour swatch is raised by the same shadow, its colour left uncovered (16A)",
+        "ids": [
+         "color-swatch",
+         "color-swatch-picker",
+         "date-picker",
+         "month-picker",
+         "year-picker",
+         "digital-clock",
+         "variant-selector",
+         "payment-method",
+         "shipping-selector",
+         "transfer"
+        ]
+       },
+       "ranges": {
+        "as": "the slider’s hover: the thumb takes the convex face",
+        "ids": [
+         "range-slider",
+         "color-slider",
+         "angle-slider",
+         "knob",
+         "color-area",
+         "color-wheel"
+        ]
+       },
+       "entries": {
+        "as": "one entry takes the convex face: the navigation link’s Resin pill where entries have no fill (rail, menus), the hover face on a contents row and a bottom-navigation fill, a raised Haze row in a tree, the highlighted row in a menu",
+        "ids": [
+         "nav-rail",
+         "stepper",
+         "tree-view",
+         "bottom-navigation",
+         "navigation-menu",
+         "table-of-contents",
+         "menubar",
+         "submenu",
+         "navigation-tree"
+        ]
+       },
+       "links": {
+        "as": "the anchor’s hover: the underline thickens to 2pt",
+        "ids": [
+         "breadcrumbs"
+        ]
+       },
+       "actions": {
+        "as": "the button’s hover on the part that is pressed; a raised Haze row or step where that part is a Haze fill; the hover face on a grip or a stepper’s control",
+        "ids": [
+         "speed-dial",
+         "quantity-stepper",
+         "wishlist-button",
+         "filter-panel",
+         "upload",
+         "dropzone",
+         "upload-zone",
+         "playlist-block",
+         "pricing-block",
+         "checkout-steps",
+         "drag-handle",
+         "pressable"
+        ]
+       }
+      },
+      "none": {
+       "why": "No pointer target of their own: a bar or a container whose buttons hover themselves, or a part only the keyboard reaches",
+       "ids": [
+        "app-bar",
+        "view-stack",
+        "focus-mode",
+        "affix",
+        "skip-link",
+        "focusable"
+       ],
+       "already": [
+        "date-range-picker (hover-preview)"
+       ]
+      }
+     },
+     "contrast": {
+      "rule": "Light mode only: the hovered primary and secondary pads, and a finished checkout step’s words, mixed toward black. 4% is the smallest amount drawn, and every label then measures 4.5:1 or more on the board (the middle value of the pixels behind each label; lowest 4.57); 6% is drawn beside it (lowest 4.71). Dark mode stays as it is: its pads are light and their labels dark.",
+      "amounts": [
+       0.04,
+       0.06
+      ]
+     },
+     "pressed": {
+      "rule": "A dipped pressed state after hover, as the bottom navigation’s destination draws it, without the selected tint; marked as added.",
+      "ids": [
+       "nav-link",
+       "nav-rail",
+       "dock"
+      ]
+     }
+    },
+    "why": "Meridian asked to see them before deciding (28 December 2026)."
+   }
+  }
  }
  ]
 }

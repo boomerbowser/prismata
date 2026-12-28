@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pointer states proposal</title>
+<meta name="claude:search" content="A Prismata baseline proposal (HP-1) drawn in Sketch. It shows a hover state for 52 components that have none, a pressed state for three navigation entries, and slightly darker hovered button fills for label contrast. Each family is pictured in light and dark, with today's state beside the proposed one, followed by a table of measured contrast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one reading column of notes; pictures break out to the full width of the page. */
+:root {
+  --ground: #f4f2f8; --panel: #ffffff; --ink: #1b1630; --quiet: #5c5672; --line: #dcd7e8; --accent: #5b3fc4;
+  --display: "Manrope", system-ui, sans-serif; --body: "Manrope", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --ground: #14111f; --panel: #1d1930; --ink: #f1eefb; --quiet: #aaa3c2; --line: #342e4c; --accent: #b6a2ff; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --ground: #14111f; --panel: #1d1930; --ink: #f1eefb; --quiet: #aaa3c2; --line: #342e4c; --accent: #b6a2ff; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--ground); color: var(--ink); font: 400 16px/1.6 var(--body); padding: 40px 20px 80px; }
+main { max-width: 1340px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+.read { max-width: 68ch; display: flex; flex-direction: column; gap: 14px; }
+h1 { font: 700 34px/1.15 var(--display); margin: 0; text-wrap: balance; }
+h2 { font: 700 24px/1.2 var(--display); margin: 0; text-wrap: balance; }
+h3 { font: 600 18px/1.3 var(--display); margin: 0; }
+p { margin: 0; }
+.status { font-weight: 600; color: var(--accent); }
+.quiet { color: var(--quiet); }
+section { display: flex; flex-direction: column; gap: 24px; }
+.family { display: flex; flex-direction: column; gap: 12px; }
+figure { margin: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
+figure .scroll { overflow-x: auto; }
+figure img { display: block; max-width: 100%; height: auto; }
+figure.wide img { max-width: none; width: 1534px; }
+.bar { position: sticky; top: 0; z-index: 2; background: var(--ground); padding: 10px 0; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--panel); }
+.seg button { font: 600 14px/1 var(--body); color: var(--quiet); background: none; border: 0; padding: 10px 18px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--panel); }
+.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+body[data-show="light"] .d, body[data-show="dark"] .l { display: none; }
+.tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.tablebox { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 16px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 14px; }
+caption { text-align: left; font-weight: 600; padding-bottom: 8px; }
+th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+td.low { color: #b3261e; font-weight: 600; }
+:root[data-theme="dark"] td.low { color: #ff9a8f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) td.low { color: #ff9a8f; } }
+ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+</style>
+</head>
+<body data-show="light">
+<main>
+  <header class="read">
+    <p class="status">Proposal HP-1, 28 December 2026. Drawn for review, not ruled. Nothing is built from it.</p>
+    <h1>Pointer states proposal</h1>
+    <p>The baseline draws a hover state for 17 components. 59 more that are pressed or chosen have none, so a pointer changes nothing on them in any library. This page shows a hover for 52 of those and names the 7 that stay without one. It also adds a pressed state for three navigation entries, with a small change to hovered button fills so their labels pass 4.5:1.</p>
+    <p>Every picture is an export of the Sketch board. In each row the state on the left is the one the baseline draws today and the state on the right is the proposed one. No new look is invented: each family takes the hover its nearest relative already uses in the baseline.</p>
+  </header>
+
+  <div class="bar">
+    <span class="quiet">Pictures in</span>
+    <div class="seg" role="group" aria-label="Picture mode">
+      <button type="button" id="show-light" aria-pressed="true">Light</button>
+      <button type="button" id="show-dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+
+  <section id="hover">
+    <div class="read">
+      <h2>Hover, family by family</h2>
+      <p>Seven families, 52 components. The amount of bend is the baseline's own hover face in every case, with nothing made stronger.</p>
+    </div>
+
+    <div class="family">
+      <div class="read"><h3>Fields (9)</h3><p>Select, native select, combobox, autocomplete, multi select, cascader, date and time picker, sort select, file input. As the text input does today: the field's shell takes the convex face and the well stays dipped. The file input's button takes the button's hover.</p></div>
+      <figure><img class="l" src="fields-light.jpg" alt="Fields at rest and hovered, light mode" loading="lazy"><img class="d" src="fields-dark.jpg" alt="Fields at rest and hovered, dark mode" loading="lazy"></figure>
+    </div>
+
+    <div class="family">
+      <div class="read"><h3>Toggles (5)</h3><p>Checkbox, radio, switch, checkbox group, radio group. The small control itself takes the convex face. In a group, only the member under the pointer changes. At 24pt this is a quiet change in light mode and a clearer one in dark, so the second picture shows three of them at twice the size.</p></div>
+      <figure><img class="l" src="toggles-2x-light.jpg" alt="Checkbox, radio and switch at rest and hovered at twice the size, light mode" loading="lazy"><img class="d" src="toggles-2x-dark.jpg" alt="Checkbox, radio and switch at rest and hovered at twice the size, dark mode" loading="lazy"></figure>
+      <figure><img class="l" src="toggles-light.jpg" alt="Toggles at rest and hovered, light mode" loading="lazy"><img class="d" src="toggles-dark.jpg" alt="Toggles at rest and hovered, dark mode" loading="lazy"></figure>
+    </div>
+
+    <div class="family">
+      <div class="read"><h3>Cells (10)</h3><p>Colour swatch, swatch picker, date picker, month picker, year picker, digital clock, variant selector, payment method, shipping selector, transfer. One cell is raised, as an option and a previewed day already are. A colour swatch is raised by the same shadow and its colour is left uncovered, since nothing is drawn over a swatch's colour.</p></div>
+      <figure><img class="l" src="cells-light.jpg" alt="Cells at rest and hovered, light mode" loading="lazy"><img class="d" src="cells-dark.jpg" alt="Cells at rest and hovered, dark mode" loading="lazy"></figure>
+    </div>
+
+    <div class="family">
+      <div class="read"><h3>Ranges (6)</h3><p>Range slider, colour slider, angle slider, knob, colour area, colour wheel. As the slider does today: the thumb takes the convex face.</p></div>
+      <figure><img class="l" src="ranges-light.jpg" alt="Ranges at rest and hovered, light mode" loading="lazy"><img class="d" src="ranges-dark.jpg" alt="Ranges at rest and hovered, dark mode" loading="lazy"></figure>
+    </div>
+
+    <div class="family">
+      <div class="read"><h3>Entries (9)</h3><p>Navigation rail, stepper, tree view, bottom navigation, navigation menu, table of contents, menubar, submenu, navigation tree. One entry takes the convex face. Where entries have no fill of their own, that is the navigation link's pill. A contents row and a bottom navigation destination take the hover face, and a tree or submenu raises its row.</p></div>
+      <figure><img class="l" src="entries-light.jpg" alt="Entries at rest and hovered, light mode" loading="lazy"><img class="d" src="entries-dark.jpg" alt="Entries at rest and hovered, dark mode" loading="lazy"></figure>
+    </div>
+
+    <div class="family">
+      <div class="read"><h3>Links (1)</h3><p>Breadcrumbs. As the anchor does today: the underline thickens to 2pt on the crumb under the pointer.</p></div>
+      <figure><img class="l" src="links-light.jpg" alt="Breadcrumbs at rest and hovered, light mode" loading="lazy"><img class="d" src="links-dark.jpg" alt="Breadcrumbs at rest and hovered, dark mode" loading="lazy"></figure>
+    </div>
+
+    <div class="family">
+      <div class="read"><h3>Actions (12)</h3><p>Speed dial, quantity stepper, wishlist button, filter panel, upload, dropzone, upload zone, playlist block, pricing block, checkout steps, drag handle, pressable. The part that is pressed takes the button's hover. Where that part is a row or a step, it is raised. A grip or a stepper's control takes the hover face. The dropzone's tinted well and its "Drop to upload" message stay for a file dragged over it, and are no part of hover.</p></div>
+      <figure><img class="l" src="actions-light.jpg" alt="Actions at rest and hovered, light mode" loading="lazy"><img class="d" src="actions-dark.jpg" alt="Actions at rest and hovered, dark mode" loading="lazy"></figure>
+    </div>
+
+    <div class="read">
+      <h3>Seven that stay without a hover</h3>
+      <p>App bar, view stack, focus mode, affix, skip link and focusable have nothing of their own to press: the controls inside them carry their own hover. The date range picker already draws a hover preview.</p>
+    </div>
+  </section>
+
+  <section id="pressed">
+    <div class="read">
+      <h2>A pressed navigation entry</h2>
+      <p>Three entries go from hover straight to current today (navigation link, rail entry, dock destination), with nothing drawn while the pointer or finger is down. The proposed pressed state dips the entry, as the bottom navigation's destination already does, and leaves out the selected tint so that pressed and current stay different. Each row runs from hover to current, with pressed between them.</p>
+    </div>
+    <figure><div class="scroll"><img class="l" src="pressed-light.jpg" alt="Hover, pressed and current navigation entries, light mode" loading="lazy" style="max-width:none"><img class="d" src="pressed-dark.jpg" alt="Hover, pressed and current navigation entries, dark mode" loading="lazy" style="max-width:none"></div></figure>
+    <div class="read">
+      <h3>The rail: two ways to draw it</h3>
+      <p>Rail entries sit 4pt apart. Drawn as the navigation link draws it, a hovered or pressed entry is a second raised pill that sits 1pt to 4pt from the current entry's pill, and the floor between two surfaces side by side is 16pt. The alternative below it draws no second pill: the entry takes the hover face, or a dipped patch when pressed, set 4pt inside its row as the dock's destinations are. It meets the floors without changing the rail's size.</p>
+      <p>Top row: as the navigation link. Bottom row: no raised pill. Shown at twice the size.</p>
+    </div>
+    <figure><img class="l" src="rail-2x-light.jpg" alt="Rail entry hovered and pressed, drawn two ways, light mode" loading="lazy"><img class="d" src="rail-2x-dark.jpg" alt="Rail entry hovered and pressed, drawn two ways, dark mode" loading="lazy"></figure>
+  </section>
+
+  <section id="contrast">
+    <div class="read">
+      <h2>Hovered fills and label contrast</h2>
+      <p>In light mode, the white label on a hovered secondary button measures under 4.5:1 in seven of eight palettes, and the hovered primary button does in Ion, Harbor, Cobalt and Fog. The proposal mixes the hovered pad 4% toward black. That is the smallest amount drawn, and every label then measures 4.5:1 or more, the lowest being 4.57 (Fog, secondary). 6% is drawn beside it as the roomier choice, with a lowest value of 4.71. Either change is hard to see by eye, which is the intent.</p>
+      <p>The question card of 28 December gave Prismata React's browser figures: 4.39 for the lowest secondary label, 4.43 and 4.44 for the primary. The board reads the same buttons slightly lower (4.33 and 4.38), so the two measurements differ by about 0.06. At 4% the margin above 4.5 is about that size. At 6% it is three times that.</p>
+      <p>Both figures are the middle value behind the label. A button's pad is lit from above, so the lightest tenth of the pixels behind a label stays under 4.5 at both amounts (4.11 to 4.35 for the secondary button). Passing at every pixel would take about 10%, which is a visible change.</p>
+      <p>A finished checkout step's words measure 4.53 in Harbor on the board, and 4.42 in Prismata React's browser measurement. Darkening those words by the same amount gives 4.82 and leaves room on every platform.</p>
+      <p>Dark mode is left as it is. Its pads are light and their labels dark, so every label already measures 5.6:1 or more, and darkening a pad would lower that.</p>
+    </div>
+    <figure class="wide"><div class="scroll"><img class="l" src="contrast-light.jpg" alt="Hovered buttons and a finished checkout step in eight palettes, today and 4% and 6% darker, light mode" loading="lazy"><img class="d" src="contrast-dark.jpg" alt="Hovered buttons and a finished checkout step in eight palettes as drawn today, dark mode" loading="lazy" style="width:670px"></div></figure>
+    <div class="read"><p class="quiet">Measured from the Sketch board at 2x: the label's colour from the record against the middle value of the pixels behind the label. Values under 4.5 are marked.</p></div>
+    <div class="tables" id="tables"></div>
+  </section>
+
+  <section id="checks">
+    <div class="read">
+      <h2>What was checked</h2>
+      <ul>
+        <li>Every proposed cell was compared with today's cell layer by layer in the Sketch document. The layers added, removed or restyled are the hovered part in every row. Labels and titles the comparison first listed as changed were checked one by one and are identical in the document.</li>
+        <li>Every row was looked at in light and dark at 1x. The swatches, the tree row, the drag handle and the rail were also looked at as single cells at 2x.</li>
+        <li>The spacing floors were measured from the document for every cell on the board. Two things were found and are covered above: the switch's thumb, now corrected, and the rail's two pills.</li>
+        <li>Contrast was measured in all eight palettes, in both modes.</li>
+      </ul>
+      <h3>What is still open</h3>
+      <ul>
+        <li>The boards are drawn in Prism. The hover face comes from the record for every palette, and only the contrast board draws all eight.</li>
+        <li>The ten baseline documents are not rebuilt. They are rebuilt whole only once the drawings are approved.</li>
+        <li>No motion is proposed here: each hover would use the timing the baseline's hover already has.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<script>
+const DATA = {
+  "Primary, hovered": [["Prism",4.98,5.26,5.42],["Fuchsia",5.19,5.53,5.68],["Ember",4.76,5.08,5.20],["Ion",4.42,4.66,4.82],["Harbor",4.38,4.63,4.81],["Cobalt",4.48,4.75,4.88],["Graphite",13.72,13.91,14.10],["Fog",4.46,4.75,4.89]],
+  "Secondary, hovered": [["Prism",4.36,4.64,4.79],["Fuchsia",4.37,4.63,4.79],["Ember",4.37,4.66,4.78],["Ion",4.33,4.58,4.71],["Harbor",4.37,4.64,4.77],["Cobalt",4.37,4.61,4.79],["Graphite",6.18,6.56,6.58],["Fog",4.35,4.57,4.77]],
+  "Finished checkout step": [["Prism",5.18,5.49,5.64],["Fuchsia",5.28,5.62,5.73],["Ember",4.95,5.27,5.37],["Ion",4.62,4.89,5.08],["Harbor",4.53,4.82,4.97],["Cobalt",4.62,4.94,5.08],["Graphite",15.64,15.69,15.75],["Fog",4.69,4.99,5.14]]
+};
+const box = document.getElementById('tables');
+for (const [name, rows] of Object.entries(DATA)) {
+  const cell = (v) => `<td${v < 4.5 ? ' class="low"' : ''}>${v.toFixed(2)}</td>`;
+  box.insertAdjacentHTML('beforeend', `<div class="tablebox"><table><caption>${name}, light mode</caption><thead><tr><th>Palette</th><th>Today</th><th>4% darker</th><th>6% darker</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${r[0]}</td>${r.slice(1).map(cell).join('')}</tr>`).join('')}</tbody></table></div>`);
+}
+const L = document.getElementById('show-light'), D = document.getElementById('show-dark');
+const show = (m) => { document.body.dataset.show = m; L.setAttribute('aria-pressed', m === 'light'); D.setAttribute('aria-pressed', m === 'dark'); };
+L.addEventListener('click', () => show('light')); D.addEventListener('click', () => show('dark'));
+const t = document.documentElement.dataset.theme;
+show(t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+</script>
+</body>
+</html>

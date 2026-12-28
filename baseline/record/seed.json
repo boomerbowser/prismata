@@ -24597,6 +24597,136 @@
    },
    "core": "no floor between a floating part and the window’s edge",
    "why": "Meridian, 27 December 2026: \"16pt, compact 8 (Recommended)\". The same number as S-6, a surface inside a surface."
+  },
+  {
+   "id": "HP-1",
+   "status": "proposed: drawn for Meridian to see (REVIEW.md, 28 December 2026, “Draw them for me to see”); nothing is built from it until the drawings are approved",
+   "date": "2026-12-28",
+   "key": "pointerProposal",
+   "value": {
+    "hover": {
+     "rule": "A convex hover state after the first state, drawn as its family already draws hover elsewhere in the baseline; marked as added.",
+     "families": {
+      "fields": {
+       "as": "the text input’s hover: the field’s Resin shell takes the convex face, the well stays dipped",
+       "ids": [
+        "select",
+        "native-select",
+        "combobox",
+        "autocomplete",
+        "multi-select",
+        "cascader",
+        "date-time-picker",
+        "sort-select",
+        "file-input"
+       ]
+      },
+      "toggles": {
+       "as": "the box, dot or track’s shell takes the convex face; a group shows it on one member",
+       "ids": [
+        "checkbox",
+        "radio",
+        "switch",
+        "checkbox-group",
+        "radio-group"
+       ]
+      },
+      "cells": {
+       "as": "one Haze cell is raised (Haze raised), as an option and a previewed day are; a colour swatch is raised by the same shadow, its colour left uncovered (16A)",
+       "ids": [
+        "color-swatch",
+        "color-swatch-picker",
+        "date-picker",
+        "month-picker",
+        "year-picker",
+        "digital-clock",
+        "variant-selector",
+        "payment-method",
+        "shipping-selector",
+        "transfer"
+       ]
+      },
+      "ranges": {
+       "as": "the slider’s hover: the thumb takes the convex face",
+       "ids": [
+        "range-slider",
+        "color-slider",
+        "angle-slider",
+        "knob",
+        "color-area",
+        "color-wheel"
+       ]
+      },
+      "entries": {
+       "as": "one entry takes the convex face: the navigation link’s Resin pill where entries have no fill (rail, menus), the hover face on a contents row and a bottom-navigation fill, a raised Haze row in a tree, the highlighted row in a menu",
+       "ids": [
+        "nav-rail",
+        "stepper",
+        "tree-view",
+        "bottom-navigation",
+        "navigation-menu",
+        "table-of-contents",
+        "menubar",
+        "submenu",
+        "navigation-tree"
+       ]
+      },
+      "links": {
+       "as": "the anchor’s hover: the underline thickens to 2pt",
+       "ids": [
+        "breadcrumbs"
+       ]
+      },
+      "actions": {
+       "as": "the button’s hover on the part that is pressed; a raised Haze row or step where that part is a Haze fill; the hover face on a grip or a stepper’s control",
+       "ids": [
+        "speed-dial",
+        "quantity-stepper",
+        "wishlist-button",
+        "filter-panel",
+        "upload",
+        "dropzone",
+        "upload-zone",
+        "playlist-block",
+        "pricing-block",
+        "checkout-steps",
+        "drag-handle",
+        "pressable"
+       ]
+      }
+     },
+     "none": {
+      "why": "No pointer target of their own: a bar or a container whose buttons hover themselves, or a part only the keyboard reaches",
+      "ids": [
+       "app-bar",
+       "view-stack",
+       "focus-mode",
+       "affix",
+       "skip-link",
+       "focusable"
+      ],
+      "already": [
+       "date-range-picker (hover-preview)"
+      ]
+     }
+    },
+    "contrast": {
+     "rule": "Light mode only: the hovered primary and secondary pads, and a finished checkout step’s words, mixed toward black. 4% is the smallest amount drawn, and every label then measures 4.5:1 or more on the board (the middle value of the pixels behind each label; lowest 4.57); 6% is drawn beside it (lowest 4.71). Dark mode stays as it is: its pads are light and their labels dark.",
+     "amounts": [
+      0.04,
+      0.06
+     ]
+    },
+    "pressed": {
+     "rule": "A dipped pressed state after hover, as the bottom navigation’s destination draws it, without the selected tint; marked as added.",
+     "ids": [
+      "nav-link",
+      "nav-rail",
+      "dock"
+     ]
+    }
+   },
+   "why": "Meridian asked to see them before deciding (28 December 2026)."
   }
  ],
  "explorations": {
@@ -36990,6 +37120,129 @@
   "rearranged": "Parts that rearrange keep the step of their relationship: actions under a title sit a group step below, stacked buttons an item step apart, a line that moves under its detail a bound step below.",
   "values": "record/spacing.json (tools/build-spacing.mjs)"
  },
+ "pointerProposal": {
+  "hover": {
+   "rule": "A convex hover state after the first state, drawn as its family already draws hover elsewhere in the baseline; marked as added.",
+   "families": {
+    "fields": {
+     "as": "the text input’s hover: the field’s Resin shell takes the convex face, the well stays dipped",
+     "ids": [
+      "select",
+      "native-select",
+      "combobox",
+      "autocomplete",
+      "multi-select",
+      "cascader",
+      "date-time-picker",
+      "sort-select",
+      "file-input"
+     ]
+    },
+    "toggles": {
+     "as": "the box, dot or track’s shell takes the convex face; a group shows it on one member",
+     "ids": [
+      "checkbox",
+      "radio",
+      "switch",
+      "checkbox-group",
+      "radio-group"
+     ]
+    },
+    "cells": {
+     "as": "one Haze cell is raised (Haze raised), as an option and a previewed day are; a colour swatch is raised by the same shadow, its colour left uncovered (16A)",
+     "ids": [
+      "color-swatch",
+      "color-swatch-picker",
+      "date-picker",
+      "month-picker",
+      "year-picker",
+      "digital-clock",
+      "variant-selector",
+      "payment-method",
+      "shipping-selector",
+      "transfer"
+     ]
+    },
+    "ranges": {
+     "as": "the slider’s hover: the thumb takes the convex face",
+     "ids": [
+      "range-slider",
+      "color-slider",
+      "angle-slider",
+      "knob",
+      "color-area",
+      "color-wheel"
+     ]
+    },
+    "entries": {
+     "as": "one entry takes the convex face: the navigation link’s Resin pill where entries have no fill (rail, menus), the hover face on a contents row and a bottom-navigation fill, a raised Haze row in a tree, the highlighted row in a menu",
+     "ids": [
+      "nav-rail",
+      "stepper",
+      "tree-view",
+      "bottom-navigation",
+      "navigation-menu",
+      "table-of-contents",
+      "menubar",
+      "submenu",
+      "navigation-tree"
+     ]
+    },
+    "links": {
+     "as": "the anchor’s hover: the underline thickens to 2pt",
+     "ids": [
+      "breadcrumbs"
+     ]
+    },
+    "actions": {
+     "as": "the button’s hover on the part that is pressed; a raised Haze row or step where that part is a Haze fill; the hover face on a grip or a stepper’s control",
+     "ids": [
+      "speed-dial",
+      "quantity-stepper",
+      "wishlist-button",
+      "filter-panel",
+      "upload",
+      "dropzone",
+      "upload-zone",
+      "playlist-block",
+      "pricing-block",
+      "checkout-steps",
+      "drag-handle",
+      "pressable"
+     ]
+    }
+   },
+   "none": {
+    "why": "No pointer target of their own: a bar or a container whose buttons hover themselves, or a part only the keyboard reaches",
+    "ids": [
+     "app-bar",
+     "view-stack",
+     "focus-mode",
+     "affix",
+     "skip-link",
+     "focusable"
+    ],
+    "already": [
+     "date-range-picker (hover-preview)"
+    ]
+   }
+  },
+  "contrast": {
+   "rule": "Light mode only: the hovered primary and secondary pads, and a finished checkout step’s words, mixed toward black. 4% is the smallest amount drawn, and every label then measures 4.5:1 or more on the board (the middle value of the pixels behind each label; lowest 4.57); 6% is drawn beside it (lowest 4.71). Dark mode stays as it is: its pads are light and their labels dark.",
+   "amounts": [
+    0.04,
+    0.06
+   ]
+  },
+  "pressed": {
+   "rule": "A dipped pressed state after hover, as the bottom navigation’s destination draws it, without the selected tint; marked as added.",
+   "ids": [
+    "nav-link",
+    "nav-rail",
+    "dock"
+   ]
+  }
+ },
  "components": [
   {
    "id": "app-shell",
@@ -37244,6 +37497,7 @@
    "states": [
     "default",
     "hover",
+    "pressed",
     "focus",
     "current",
     "disabled"
@@ -37252,7 +37506,10 @@
    "surface": [
     "nav-item"
    ],
-   "geometry": "Pill; minimum 44px target"
+   "geometry": "Pill; minimum 44px target",
+   "addedStates": [
+    "pressed"
+   ]
   },
   {
    "id": "nav-rail",
@@ -37262,6 +37519,8 @@
    "anatomy": "A vertical Frost panel of nav links, collapsible to icons.",
    "states": [
     "expanded",
+    "hover",
+    "pressed",
     "collapsed",
     "narrow"
    ],
@@ -37270,7 +37529,11 @@
     "frost",
     "nav-item"
    ],
-   "geometry": "Panel radius = content radius + 6px"
+   "geometry": "Panel radius = content radius + 6px",
+   "addedStates": [
+    "hover",
+    "pressed"
+   ]
   },
   {
    "id": "dock",
@@ -37282,13 +37545,17 @@
     "default",
     "selected",
     "hover",
+    "pressed",
     "focus"
    ],
    "material": "Resin plane, Stone label backing, the primary pill behind the selected destination",
    "surface": [
     "dock"
    ],
-   "geometry": "Pill; 52px minimum destination height"
+   "geometry": "Pill; 52px minimum destination height",
+   "addedStates": [
+    "pressed"
+   ]
   },
   {
    "id": "breadcrumbs",
@@ -37298,6 +37565,7 @@
    "anatomy": "Ordered trail of anchors with a separator, collapsing in the middle when space is short.",
    "states": [
     "default",
+    "hover",
     "collapsed",
     "current"
    ],
@@ -37305,7 +37573,10 @@
    "surface": [
     "none"
    ],
-   "geometry": "Separator from the icon set; 44px targets on touch"
+   "geometry": "Separator from the icon set; 44px targets on touch",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "tabs",
@@ -37353,6 +37624,7 @@
    "anatomy": "Ordered steps with a connector, each showing its own completion state.",
    "states": [
     "upcoming",
+    "hover",
     "current",
     "complete",
     "error",
@@ -37363,7 +37635,10 @@
     "control",
     "haze"
    ],
-   "geometry": "Circular markers; connector 2px"
+   "geometry": "Circular markers; connector 2px",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "burger",
@@ -37412,6 +37687,7 @@
    "anatomy": "Nested disclosure rows with indentation guides and expand controls.",
    "states": [
     "collapsed",
+    "hover",
     "expanded",
     "selected",
     "focus",
@@ -37422,7 +37698,10 @@
    "surface": [
     "haze"
    ],
-   "geometry": "Indent step 20px; guides use the edge token"
+   "geometry": "Indent step 20px; guides use the edge token",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "affix",
@@ -37448,6 +37727,7 @@
    "anatomy": "A Resin destination group pinned to the bottom of a narrow view.",
    "states": [
     "at-rest",
+    "hover",
     "selected",
     "pressed",
     "focus-visible"
@@ -37456,7 +37736,10 @@
    "surface": [
     "dock"
    ],
-   "geometry": "Pill; targets at least 44px; respects the safe area."
+   "geometry": "Pill; targets at least 44px; respects the safe area.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "navigation-menu",
@@ -37466,6 +37749,7 @@
    "anatomy": "A horizontal menu whose items open rich panels beneath them.",
    "states": [
     "closed",
+    "hover",
     "open",
     "focus-visible"
    ],
@@ -37474,7 +37758,10 @@
     "none",
     "frost"
    ],
-   "geometry": "Panel radius = content radius + 6px."
+   "geometry": "Panel radius = content radius + 6px.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "table-of-contents",
@@ -37484,6 +37771,7 @@
    "anatomy": "A list of the headings in a document, marking the one in view.",
    "states": [
     "at-rest",
+    "hover",
     "active",
     "focus-visible"
    ],
@@ -37491,7 +37779,10 @@
    "surface": [
     "haze"
    ],
-   "geometry": "Indentation follows heading depth; label weight marks the active entry."
+   "geometry": "Indentation follows heading depth; label weight marks the active entry.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "menubar",
@@ -37501,6 +37792,7 @@
    "anatomy": "A horizontal bar of menu triggers, each opening its own menu.",
    "states": [
     "closed",
+    "hover",
     "open",
     "focus-visible"
    ],
@@ -37509,7 +37801,10 @@
     "none",
     "frost"
    ],
-   "geometry": "Triggers are pills; menus keep panel radius."
+   "geometry": "Triggers are pills; menus keep panel radius.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "submenu",
@@ -37519,6 +37814,7 @@
    "anatomy": "A menu opened from an item inside another menu.",
    "states": [
     "closed",
+    "hover",
     "open",
     "focus-visible"
    ],
@@ -37526,7 +37822,10 @@
    "surface": [
     "frost"
    ],
-   "geometry": "Offset from its parent item; flips at the viewport edge."
+   "geometry": "Offset from its parent item; flips at the viewport edge.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "button",
@@ -37694,6 +37993,7 @@
    "anatomy": "A floating action that expands into a small set of related actions.",
    "states": [
     "closed",
+    "hover",
     "open",
     "pressed",
     "focus-visible"
@@ -37702,7 +38002,10 @@
    "surface": [
     "control"
    ],
-   "geometry": "Circular trigger; actions are pills; 44px minimum throughout."
+   "geometry": "Circular trigger; actions are pills; 44px minimum throughout.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "text-input",
@@ -37812,6 +38115,7 @@
    "anatomy": "Labelled Resin shell containing a native select, with the platform disclosure preserved.",
    "states": [
     "idle",
+    "hover",
     "focus",
     "open",
     "filled",
@@ -37823,7 +38127,10 @@
     "field",
     "frost"
    ],
-   "geometry": "Well radius = content radius − 7px"
+   "geometry": "Well radius = content radius − 7px",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "combobox",
@@ -37833,6 +38140,7 @@
    "anatomy": "A text field with a filtered popover list, keyboard highlight and optional creation.",
    "states": [
     "idle",
+    "hover",
     "focus",
     "open",
     "filtering",
@@ -37846,7 +38154,10 @@
     "field",
     "frost"
    ],
-   "geometry": "Popover content radius; rows inset 8px"
+   "geometry": "Popover content radius; rows inset 8px",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "multi-select",
@@ -37856,6 +38167,7 @@
    "anatomy": "Combobox anatomy whose value is a set of removable chips inside the field shell.",
    "states": [
     "idle",
+    "hover",
     "focus",
     "open",
     "filled",
@@ -37869,7 +38181,10 @@
     "compact",
     "frost"
    ],
-   "geometry": "Chips are pills; the shell grows in whole line steps"
+   "geometry": "Chips are pills; the shell grows in whole line steps",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "checkbox",
@@ -37879,6 +38194,7 @@
    "anatomy": "A luminous Resin box with a contained contrast-bearing mark, plus its label.",
    "states": [
     "unchecked",
+    "hover",
     "checked",
     "indeterminate",
     "focus",
@@ -37889,7 +38205,10 @@
    "surface": [
     "choice"
    ],
-   "geometry": "26px box, 9px radius; the whole label is a target meeting 44px"
+   "geometry": "26px box, 9px radius; the whole label is a target meeting 44px",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "checkbox-group",
@@ -37899,6 +38218,7 @@
    "anatomy": "A labelled fieldset of related checkboxes with shared helper or error text.",
    "states": [
     "default",
+    "hover",
     "invalid",
     "disabled"
    ],
@@ -37906,7 +38226,10 @@
    "surface": [
     "none"
    ],
-   "geometry": "Spacing from the 4px rhythm"
+   "geometry": "Spacing from the 4px rhythm",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "radio",
@@ -37916,6 +38239,7 @@
    "anatomy": "A circular Resin control with a contained centre mark, plus its label.",
    "states": [
     "unselected",
+    "hover",
     "selected",
     "focus",
     "disabled",
@@ -37925,7 +38249,10 @@
    "surface": [
     "choice"
    ],
-   "geometry": "26px circle; label target meets 44px"
+   "geometry": "26px circle; label target meets 44px",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "radio-group",
@@ -37935,6 +38262,7 @@
    "anatomy": "A labelled fieldset of mutually exclusive options.",
    "states": [
     "default",
+    "hover",
     "invalid",
     "disabled"
    ],
@@ -37942,7 +38270,10 @@
    "surface": [
     "none"
    ],
-   "geometry": "4px rhythm"
+   "geometry": "4px rhythm",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "switch",
@@ -37952,6 +38283,7 @@
    "anatomy": "A Resin track with a contrast-bearing thumb that moves between two ends.",
    "states": [
     "off",
+    "hover",
     "on",
     "focus",
     "disabled",
@@ -37961,7 +38293,10 @@
    "surface": [
     "choice"
    ],
-   "geometry": "44x28px track, circular thumb; 44px target"
+   "geometry": "44x28px track, circular thumb; 44px target",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "slider",
@@ -37990,6 +38325,7 @@
    "anatomy": "Slider anatomy with two thumbs bounding a filled span.",
    "states": [
     "default",
+    "hover",
     "focus",
     "dragging",
     "disabled",
@@ -37999,7 +38335,10 @@
    "surface": [
     "choice"
    ],
-   "geometry": "Shared with Slider; thumbs must remain separable when they meet"
+   "geometry": "Shared with Slider; thumbs must remain separable when they meet",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "segmented-control",
@@ -38152,6 +38491,7 @@
    "anatomy": "A calendar surface with month navigation, a day grid and today and selected treatments.",
    "states": [
     "default",
+    "hover",
     "selected",
     "today",
     "in-range",
@@ -38164,7 +38504,10 @@
     "frost",
     "haze"
    ],
-   "geometry": "Circular day cells; 44px targets"
+   "geometry": "Circular day cells; 44px targets",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "date-range-picker",
@@ -38214,6 +38557,7 @@
    "anatomy": "A named file action with selected-file rows and per-file removal.",
    "states": [
     "empty",
+    "hover",
     "selected",
     "uploading",
     "error",
@@ -38227,7 +38571,8 @@
    ],
    "geometry": "Pill action; rows at content radius",
    "addedStates": [
-    "pressed"
+    "pressed",
+    "hover"
    ]
   },
   {
@@ -38238,6 +38583,7 @@
    "anatomy": "A bounded region accepting dragged files, with idle, hovering and rejecting states.",
    "states": [
     "idle",
+    "hover",
     "accepting",
     "rejecting",
     "uploading",
@@ -38247,7 +38593,10 @@
    "surface": [
     "haze"
    ],
-   "geometry": "Content radius; minimum 120px height"
+   "geometry": "Content radius; minimum 120px height",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "form-field",
@@ -38292,6 +38641,7 @@
    "anatomy": "Two lists with controls that move items between them.",
    "states": [
     "default",
+    "hover",
     "selected",
     "empty",
     "filtering",
@@ -38302,7 +38652,10 @@
     "haze",
     "control"
    ],
-   "geometry": "Content radius panels; pill actions"
+   "geometry": "Content radius panels; pill actions",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "cascader",
@@ -38312,6 +38665,7 @@
    "anatomy": "Progressive columns narrowing a hierarchical selection.",
    "states": [
     "idle",
+    "hover",
     "open",
     "partial",
     "complete",
@@ -38324,7 +38678,10 @@
     "frost",
     "haze"
    ],
-   "geometry": "Content radius; columns separated by a hairline"
+   "geometry": "Content radius; columns separated by a hairline",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "mentions",
@@ -38393,6 +38750,7 @@
    "anatomy": "A text field that suggests values as it is typed, allowing free text.",
    "states": [
     "at-rest",
+    "hover",
     "focus-visible",
     "open",
     "loading",
@@ -38404,7 +38762,10 @@
     "field",
     "frost"
    ],
-   "geometry": "Field radius is the content radius; the popover keeps panel radius."
+   "geometry": "Field radius is the content radius; the popover keeps panel radius.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "native-select",
@@ -38414,6 +38775,7 @@
    "anatomy": "A platform select, for cases where the native picker is the right answer.",
    "states": [
     "at-rest",
+    "hover",
     "focus-visible",
     "invalid",
     "disabled"
@@ -38422,7 +38784,10 @@
    "surface": [
     "field"
    ],
-   "geometry": "Matches the text field; the indicator sits in the trailing inline edge."
+   "geometry": "Matches the text field; the indicator sits in the trailing inline edge.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "date-time-picker",
@@ -38432,6 +38797,7 @@
    "anatomy": "One control that resolves both a date and a time.",
    "states": [
     "at-rest",
+    "hover",
     "focus-visible",
     "open",
     "invalid",
@@ -38442,7 +38808,10 @@
     "field",
     "frost"
    ],
-   "geometry": "Segments are individually focusable; the panel keeps panel radius."
+   "geometry": "Segments are individually focusable; the panel keeps panel radius.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "month-picker",
@@ -38452,6 +38821,7 @@
    "anatomy": "A grid of months within a year.",
    "states": [
     "at-rest",
+    "hover",
     "selected",
     "focus-visible",
     "disabled"
@@ -38461,7 +38831,10 @@
     "frost",
     "haze"
    ],
-   "geometry": "Cells are square-ish and reach 44px."
+   "geometry": "Cells are square-ish and reach 44px.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "year-picker",
@@ -38471,6 +38844,7 @@
    "anatomy": "A scrolling grid of years.",
    "states": [
     "at-rest",
+    "hover",
     "selected",
     "focus-visible",
     "disabled"
@@ -38480,7 +38854,10 @@
     "frost",
     "haze"
    ],
-   "geometry": "Matches the month picker."
+   "geometry": "Matches the month picker.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "digital-clock",
@@ -38490,6 +38867,7 @@
    "anatomy": "A list of selectable times at a fixed interval.",
    "states": [
     "at-rest",
+    "hover",
     "selected",
     "focus-visible",
     "disabled"
@@ -38499,7 +38877,10 @@
     "frost",
     "haze"
    ],
-   "geometry": "Rows reach 44px; the list scrolls to the selected value."
+   "geometry": "Rows reach 44px; the list scrolls to the selected value.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "angle-slider",
@@ -38509,6 +38890,7 @@
    "anatomy": "A circular control for an angle.",
    "states": [
     "at-rest",
+    "hover",
     "dragging",
     "focus-visible",
     "disabled"
@@ -38517,7 +38899,10 @@
    "surface": [
     "resin"
    ],
-   "geometry": "Circular; the thumb reaches 44px including its hit area."
+   "geometry": "Circular; the thumb reaches 44px including its hit area.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "knob",
@@ -38527,6 +38912,7 @@
    "anatomy": "A rotary control for a bounded value.",
    "states": [
     "at-rest",
+    "hover",
     "dragging",
     "focus-visible",
     "disabled"
@@ -38535,7 +38921,10 @@
    "surface": [
     "resin"
    ],
-   "geometry": "Circular; keyboard steps match the slider contract."
+   "geometry": "Circular; keyboard steps match the slider contract.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "mask-input",
@@ -38581,6 +38970,7 @@
    "anatomy": "A two-dimensional field for saturation and brightness.",
    "states": [
     "at-rest",
+    "hover",
     "dragging",
     "focus-visible",
     "disabled"
@@ -38589,7 +38979,10 @@
    "surface": [
     "resin"
    ],
-   "geometry": "Thumb reaches 44px including its hit area."
+   "geometry": "Thumb reaches 44px including its hit area.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "color-slider",
@@ -38599,6 +38992,7 @@
    "anatomy": "One channel of a colour, as a track.",
    "states": [
     "at-rest",
+    "hover",
     "dragging",
     "focus-visible",
     "disabled"
@@ -38607,7 +39001,10 @@
    "surface": [
     "resin"
    ],
-   "geometry": "Matches the slider contract."
+   "geometry": "Matches the slider contract.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "color-wheel",
@@ -38617,6 +39014,7 @@
    "anatomy": "Hue as a ring.",
    "states": [
     "at-rest",
+    "hover",
     "dragging",
     "focus-visible",
     "disabled"
@@ -38625,7 +39023,10 @@
    "surface": [
     "resin"
    ],
-   "geometry": "Ring thickness is a declared proportion of the radius."
+   "geometry": "Ring thickness is a declared proportion of the radius.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "color-swatch",
@@ -38635,6 +39036,7 @@
    "anatomy": "One colour, shown as a surface.",
    "states": [
     "at-rest",
+    "hover",
     "selected",
     "focus-visible"
    ],
@@ -38642,7 +39044,10 @@
    "surface": [
     "none"
    ],
-   "geometry": "Content radius; selection is a ring, never a check mark."
+   "geometry": "Content radius; selection is a ring, never a check mark.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "color-swatch-picker",
@@ -38652,6 +39057,7 @@
    "anatomy": "A set of swatches, one selectable.",
    "states": [
     "at-rest",
+    "hover",
     "selected",
     "focus-visible"
    ],
@@ -38659,7 +39065,10 @@
    "surface": [
     "none"
    ],
-   "geometry": "Grid gap follows the spacing scale."
+   "geometry": "Grid gap follows the spacing scale.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "token-field",
@@ -38688,6 +39097,7 @@
    "anatomy": "A file input with progress, retry and per-file status.",
    "states": [
     "idle",
+    "hover",
     "selecting",
     "uploading",
     "succeeded",
@@ -38699,7 +39109,10 @@
     "control",
     "haze"
    ],
-   "geometry": "Rows keep the content radius; the trigger is a pill."
+   "geometry": "Rows keep the content radius; the trigger is a pill.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "upload-zone",
@@ -38709,6 +39122,7 @@
    "anatomy": "A drop target that accepts files by drag, paste or browse.",
    "states": [
     "idle",
+    "hover",
     "drag-over",
     "uploading",
     "rejected",
@@ -38718,7 +39132,10 @@
    "surface": [
     "haze"
    ],
-   "geometry": "Content radius; the whole zone is a 44px-plus target."
+   "geometry": "Content radius; the whole zone is a 44px-plus target.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "card",
@@ -39262,6 +39679,7 @@
    "anatomy": "A tree whose items are navigation destinations rather than data.",
    "states": [
     "at-rest",
+    "hover",
     "expanded",
     "current",
     "focus-visible"
@@ -39270,7 +39688,10 @@
    "surface": [
     "haze"
    ],
-   "geometry": "Indentation per level; rows reach 44px."
+   "geometry": "Indentation per level; rows reach 44px.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "resizable-table",
@@ -40350,6 +40771,7 @@
    "anatomy": "Makes any element respond to press across pointer, keyboard and touch.",
    "states": [
     "at-rest",
+    "hover",
     "pressed",
     "focus-visible",
     "disabled"
@@ -40358,7 +40780,10 @@
    "surface": [
     "none"
    ],
-   "geometry": "Enforces the 44px minimum target on whatever it wraps."
+   "geometry": "Enforces the 44px minimum target on whatever it wraps.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "focusable",
@@ -40385,6 +40810,7 @@
    "anatomy": "Click-and-drag reordering and transfer, by pointer and by keyboard.",
    "states": [
     "at-rest",
+    "hover",
     "dragging",
     "drop-target",
     "focus-visible"
@@ -40393,7 +40819,10 @@
    "surface": [
     "drag-handle"
    ],
-   "geometry": "Handle is a 44px target; the lifted item keeps its own radius."
+   "geometry": "Handle is a 44px target; the lifted item keeps its own radius.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "drop-indicator",
@@ -41073,6 +41502,7 @@
    "anatomy": "A bounded integer with decrement and increment.",
    "states": [
     "at-rest",
+    "hover",
     "focus-visible",
     "at-min",
     "at-max",
@@ -41082,7 +41512,10 @@
    "surface": [
     "field"
    ],
-   "geometry": "Pill; both controls reach 44px."
+   "geometry": "Pill; both controls reach 44px.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "variant-selector",
@@ -41092,6 +41525,7 @@
    "anatomy": "Choice among product variants, with availability.",
    "states": [
     "at-rest",
+    "hover",
     "selected",
     "unavailable",
     "focus-visible"
@@ -41100,7 +41534,10 @@
    "surface": [
     "haze"
    ],
-   "geometry": "Options are pills; swatch variants are circles."
+   "geometry": "Options are pills; swatch variants are circles.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "stock-indicator",
@@ -41218,6 +41655,7 @@
    "anatomy": "Progress through a purchase.",
    "states": [
     "at-rest",
+    "hover",
     "current",
     "complete",
     "error",
@@ -41227,7 +41665,10 @@
    "surface": [
     "haze"
    ],
-   "geometry": "Steps are pills; connectors are hairlines."
+   "geometry": "Steps are pills; connectors are hairlines.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "payment-method",
@@ -41237,6 +41678,7 @@
    "anatomy": "Choice among stored or new payment methods.",
    "states": [
     "at-rest",
+    "hover",
     "selected",
     "invalid",
     "focus-visible"
@@ -41245,7 +41687,10 @@
    "surface": [
     "haze"
    ],
-   "geometry": "Options keep the content radius; the selected one carries label weight."
+   "geometry": "Options keep the content radius; the selected one carries label weight.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "address-form",
@@ -41291,6 +41736,7 @@
    "anatomy": "Delivery options with price and estimate.",
    "states": [
     "at-rest",
+    "hover",
     "selected",
     "unavailable",
     "focus-visible"
@@ -41299,7 +41745,10 @@
    "surface": [
     "haze"
    ],
-   "geometry": "Options keep the content radius."
+   "geometry": "Options keep the content radius.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "delivery-estimate",
@@ -41326,6 +41775,7 @@
    "anatomy": "Adds or removes an item from a saved list.",
    "states": [
     "at-rest",
+    "hover",
     "saved",
     "pressed",
     "focus-visible"
@@ -41334,7 +41784,10 @@
    "surface": [
     "control"
    ],
-   "geometry": "Pill; 44px target."
+   "geometry": "Pill; 44px target.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "review",
@@ -41376,6 +41829,7 @@
    "anatomy": "Faceted filters with counts and clear-all.",
    "states": [
     "at-rest",
+    "hover",
     "applied",
     "loading",
     "focus-visible"
@@ -41385,7 +41839,10 @@
     "frost",
     "haze"
    ],
-   "geometry": "Panel radius; controls are pills."
+   "geometry": "Panel radius; controls are pills.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "sort-select",
@@ -41395,6 +41852,7 @@
    "anatomy": "Ordering for a product list.",
    "states": [
     "at-rest",
+    "hover",
     "focus-visible",
     "open"
    ],
@@ -41402,7 +41860,10 @@
    "surface": [
     "field"
    ],
-   "geometry": "Pill."
+   "geometry": "Pill.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "compare-table",
@@ -41896,6 +42357,7 @@
    "anatomy": "An ordered, reorderable queue with now-playing state.",
    "states": [
     "at-rest",
+    "hover",
     "playing",
     "dragging",
     "focus-visible"
@@ -41904,7 +42366,10 @@
    "surface": [
     "haze"
    ],
-   "geometry": "Content radius; spacing from the scale."
+   "geometry": "Content radius; spacing from the scale.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "storefront-block",
@@ -41987,6 +42452,7 @@
    "anatomy": "Plan comparison with features and a call to action.",
    "states": [
     "at-rest",
+    "hover",
     "recommended",
     "focus-visible"
    ],
@@ -41994,7 +42460,10 @@
    "surface": [
     "haze"
    ],
-   "geometry": "Content radius; spacing from the scale."
+   "geometry": "Content radius; spacing from the scale.",
+   "addedStates": [
+    "hover"
+   ]
   },
   {
    "id": "onboarding-block",
@@ -42495,6 +42964,7 @@
    "states": {
     "default": "rest",
     "hover": "convex",
+    "pressed": "dipped",
     "focus": "focus",
     "current": "dipped",
     "disabled": "quiet"
@@ -42505,6 +42975,8 @@
    "category": "navigation",
    "states": {
     "expanded": "content",
+    "hover": "convex",
+    "pressed": "dipped",
     "collapsed": "rest",
     "narrow": "content"
    }
@@ -42516,6 +42988,7 @@
     "default": "rest",
     "selected": "dipped",
     "hover": "convex",
+    "pressed": "dipped",
     "focus": "focus"
    }
   },
@@ -42524,6 +42997,7 @@
    "category": "navigation",
    "states": {
     "default": "rest",
+    "hover": "convex",
     "collapsed": "rest",
     "current": "content"
    }
@@ -42555,6 +43029,7 @@
    "category": "navigation",
    "states": {
     "upcoming": "content",
+    "hover": "convex",
     "current": "dipped",
     "complete": "raised",
     "error": "signal",
@@ -42587,6 +43062,7 @@
    "category": "navigation",
    "states": {
     "collapsed": "rest",
+    "hover": "convex",
     "expanded": "dipped",
     "selected": "dipped",
     "focus": "focus",
@@ -42607,6 +43083,7 @@
    "category": "navigation",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "selected": "dipped",
     "pressed": "dipped",
     "focus-visible": "focus"
@@ -42617,6 +43094,7 @@
    "category": "navigation",
    "states": {
     "closed": "rest",
+    "hover": "convex",
     "open": "dipped",
     "focus-visible": "focus"
    }
@@ -42626,6 +43104,7 @@
    "category": "navigation",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "active": "dipped",
     "focus-visible": "focus"
    }
@@ -42635,6 +43114,7 @@
    "category": "navigation",
    "states": {
     "closed": "rest",
+    "hover": "convex",
     "open": "dipped",
     "focus-visible": "focus"
    }
@@ -42644,6 +43124,7 @@
    "category": "navigation",
    "states": {
     "closed": "rest",
+    "hover": "convex",
     "open": "rest",
     "focus-visible": "focus"
    }
@@ -42741,6 +43222,7 @@
    "category": "actions",
    "states": {
     "closed": "rest",
+    "hover": "convex",
     "open": "dipped",
     "pressed": "dipped",
     "focus-visible": "focus"
@@ -42819,6 +43301,7 @@
    "category": "inputs",
    "states": {
     "idle": "rest",
+    "hover": "convex",
     "focus": "focus",
     "open": "dipped",
     "filled": "content",
@@ -42831,6 +43314,7 @@
    "category": "inputs",
    "states": {
     "idle": "rest",
+    "hover": "convex",
     "focus": "focus",
     "open": "dipped",
     "filtering": "content",
@@ -42849,6 +43333,7 @@
    "category": "inputs",
    "states": {
     "idle": "rest",
+    "hover": "convex",
     "focus": "focus",
     "open": "dipped",
     "filled": "content",
@@ -42862,6 +43347,7 @@
    "category": "inputs",
    "states": {
     "unchecked": "rest",
+    "hover": "convex",
     "checked": "dipped",
     "indeterminate": "dipped",
     "focus": "focus",
@@ -42874,6 +43360,7 @@
    "category": "inputs",
    "states": {
     "default": "rest",
+    "hover": "convex",
     "invalid": "signal",
     "disabled": "quiet"
    }
@@ -42883,6 +43370,7 @@
    "category": "inputs",
    "states": {
     "unselected": "rest",
+    "hover": "convex",
     "selected": "dipped",
     "focus": "focus",
     "disabled": "quiet",
@@ -42894,6 +43382,7 @@
    "category": "inputs",
    "states": {
     "default": "rest",
+    "hover": "convex",
     "invalid": "signal",
     "disabled": "quiet"
    }
@@ -42903,6 +43392,7 @@
    "category": "inputs",
    "states": {
     "off": "rest",
+    "hover": "convex",
     "on": "dipped",
     "focus": "focus",
     "disabled": "quiet",
@@ -42925,6 +43415,7 @@
    "category": "inputs",
    "states": {
     "default": "rest",
+    "hover": "convex",
     "focus": "focus",
     "dragging": "dipped",
     "disabled": "quiet",
@@ -43029,6 +43520,7 @@
    "category": "inputs",
    "states": {
     "default": "rest",
+    "hover": "convex",
     "selected": "dipped",
     "today": "signal",
     "in-range": "dipped",
@@ -43067,6 +43559,7 @@
    "category": "inputs",
    "states": {
     "empty": "content",
+    "hover": "convex",
     "selected": "content",
     "uploading": "held",
     "error": "signal",
@@ -43083,6 +43576,7 @@
    "category": "inputs",
    "states": {
     "idle": "rest",
+    "hover": "convex",
     "accepting": "convex",
     "rejecting": "signal",
     "uploading": "held",
@@ -43117,6 +43611,7 @@
    "category": "inputs",
    "states": {
     "default": "rest",
+    "hover": "convex",
     "selected": "dipped",
     "empty": "content",
     "filtering": "content",
@@ -43132,6 +43627,7 @@
    "category": "inputs",
    "states": {
     "idle": "rest",
+    "hover": "convex",
     "open": "dipped",
     "partial": "content",
     "complete": "content",
@@ -43196,6 +43692,7 @@
    "category": "inputs",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "focus-visible": "focus",
     "open": "dipped",
     "loading": "held",
@@ -43208,6 +43705,7 @@
    "category": "inputs",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "focus-visible": "focus",
     "invalid": "signal",
     "disabled": "quiet"
@@ -43218,6 +43716,7 @@
    "category": "inputs",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "focus-visible": "focus",
     "open": "dipped",
     "invalid": "signal",
@@ -43229,6 +43728,7 @@
    "category": "inputs",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "selected": "dipped",
     "focus-visible": "focus",
     "disabled": "quiet"
@@ -43239,6 +43739,7 @@
    "category": "inputs",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "selected": "dipped",
     "focus-visible": "focus",
     "disabled": "quiet"
@@ -43249,6 +43750,7 @@
    "category": "inputs",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "selected": "dipped",
     "focus-visible": "focus",
     "disabled": "quiet"
@@ -43259,6 +43761,7 @@
    "category": "inputs",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "dragging": "dipped",
     "focus-visible": "focus",
     "disabled": "quiet"
@@ -43269,6 +43772,7 @@
    "category": "inputs",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "dragging": "dipped",
     "focus-visible": "focus",
     "disabled": "quiet"
@@ -43299,6 +43803,7 @@
    "category": "inputs",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "dragging": "dipped",
     "focus-visible": "focus",
     "disabled": "quiet"
@@ -43309,6 +43814,7 @@
    "category": "inputs",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "dragging": "dipped",
     "focus-visible": "focus",
     "disabled": "quiet"
@@ -43319,6 +43825,7 @@
    "category": "inputs",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "dragging": "dipped",
     "focus-visible": "focus",
     "disabled": "quiet"
@@ -43329,6 +43836,7 @@
    "category": "inputs",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "selected": "dipped",
     "focus-visible": "focus"
    }
@@ -43338,6 +43846,7 @@
    "category": "inputs",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "selected": "dipped",
     "focus-visible": "focus"
    }
@@ -43357,6 +43866,7 @@
    "category": "inputs",
    "states": {
     "idle": "rest",
+    "hover": "convex",
     "selecting": "dipped",
     "uploading": "held",
     "succeeded": "signal",
@@ -43373,6 +43883,7 @@
    "category": "inputs",
    "states": {
     "idle": "rest",
+    "hover": "convex",
     "drag-over": "convex",
     "uploading": "held",
     "rejected": "signal",
@@ -43676,6 +44187,7 @@
    "category": "data-display",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "expanded": "dipped",
     "current": "dipped",
     "focus-visible": "focus"
@@ -44236,6 +44748,7 @@
    "category": "utility",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "pressed": "dipped",
     "focus-visible": "focus",
     "disabled": "quiet"
@@ -44255,6 +44768,7 @@
    "category": "utility",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "dragging": "lift",
     "drop-target": "convex",
     "focus-visible": "focus"
@@ -44624,6 +45138,7 @@
    "category": "commerce",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "focus-visible": "focus",
     "at-min": "content",
     "at-max": "content",
@@ -44635,6 +45150,7 @@
    "category": "commerce",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "selected": "dipped",
     "unavailable": "quiet",
     "focus-visible": "focus"
@@ -44704,6 +45220,7 @@
    "category": "commerce",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "current": "dipped",
     "complete": "signal",
     "error": "signal",
@@ -44715,6 +45232,7 @@
    "category": "commerce",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "selected": "dipped",
     "invalid": "signal",
     "focus-visible": "focus"
@@ -44745,6 +45263,7 @@
    "category": "commerce",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "selected": "dipped",
     "unavailable": "quiet",
     "focus-visible": "focus"
@@ -44764,6 +45283,7 @@
    "category": "commerce",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "saved": "dipped",
     "pressed": "dipped",
     "focus-visible": "focus"
@@ -44790,6 +45310,7 @@
    "category": "commerce",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "applied": "content",
     "loading": "held",
     "focus-visible": "focus"
@@ -44800,6 +45321,7 @@
    "category": "commerce",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "focus-visible": "focus",
     "open": "dipped"
    }
@@ -45060,6 +45582,7 @@
    "category": "blocks",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "playing": "dipped",
     "dragging": "lift",
     "focus-visible": "focus"
@@ -45109,6 +45632,7 @@
    "category": "blocks",
    "states": {
     "at-rest": "rest",
+    "hover": "convex",
     "recommended": "signal",
     "focus-visible": "focus"
    }
@@ -45149,7 +45673,7 @@
  "catalogueCounts": {
   "components": 284,
   "states": 1008,
-  "addedStates": 4,
+  "addedStates": 59,
   "surfaces": 23,
   "motionRecipes": 60
  },

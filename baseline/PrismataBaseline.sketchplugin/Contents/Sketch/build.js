@@ -790,7 +790,7 @@ function button(parent, p, m, variant, state, x, y, label, frameNo, opts) {
   if (padRole) {
     const pi = K.pad.inset + (S.padSqueeze || 0); // pressed squeezes the pad (R-3)
     const pad = new ShapePath({ name: 'Pad', parent: g, frame: new Rectangle(X + pi, Y + pi, w - 2 * pi, h - 2 * pi), style: {
-      fills: Array.of(solid(colourRef(p, m, O.signal ? O.signal + '-surface' : padRole))), borders: [],
+      fills: Array.of(solid(O.padDarken ? darker(p, m, padRole, O.padDarken).sketch : colourRef(p, m, O.signal ? O.signal + '-surface' : padRole))), borders: [],
       blurs: Array.of({ blurType: 'Gaussian', radius: T.materials.haze.feather, enabled: true }) } });
     rounded(pad, r - pi);
   }
@@ -1553,6 +1553,11 @@ function famOf(id, st) { const c = SEED.stateMap.filter((x) => x.id === id)[0]; 
 function btnState(fam) { return FAMILY_STATE[fam] || (fam === 'selected' ? 'pressed' : 'default'); }
 // The dipped recipe's inner layers on part of a plane (a split button's open disclosure).
 function dippedPatch(g, p, m, X, Y, w, h, r) { const sh = shadowStyle(addedLayers(p, m, dippedRecipe()).filter((l) => l.inner)); return rounded(new ShapePath({ name: 'Dipped', parent: g, frame: new Rectangle(X, Y, w, h), style: { fills: Array.of({ fillType: 'Color', color: '#FFFFFF00' }), borders: [], innerShadows: sh.innerShadows } }), r); }
+// HP-1 (a proposal, 28 December 2026): the states it adds are marked as proposed, apart from 19A's four.
+function addedTag(c, st) { if ((c.addedStates || []).indexOf(st) === -1) return ''; const ruled = SEED.batch2Ruled.seventh.pressed.ids; return st === 'pressed' && ruled.indexOf(c.id) !== -1 ? ' · added (19A)' : ' · proposed (HP-1)'; }
+function darker(p, m, role, a) { const rgb = inkOf(p, m, { role: role, toward: 'black', amount: a }); return { rgb: rgb, sketch: hexA(rgb, 1) }; }
+let RAIL_ALT = 0, DONE_DARK = 0; // HP-1's contrast proposal: a finished checkout step's words, drawn darker on the proposal board only
+function hpHover(id, st) { const H = SEED.pointerProposal; if (!H || st !== 'hover') return false; const fams = H.hover.families; return Object.keys(fams).some((k) => fams[k].ids.indexOf(id) !== -1); }
 function hairline(g, p, m, x, y, h) { return new ShapePath({ name: 'Hairline', parent: g, frame: new Rectangle(x, y, 1, h), style: { fills: Array.of(solid(colourRef(p, m, 'edge'))), borders: [] } }); }
 function actionCell(parent, id, st, p, m, x, y) {
   const fam = famOf(id, st), bs = btnState(fam), tint = R31().indexOf(st) !== -1, K = SEED.control;
@@ -1608,7 +1613,7 @@ function pageActions(doc, page) {
       text(f, c.name, TY + 'label', new Rectangle(32, yy + 2, 250, 21), { name: 'Component / ' + c.id, color: ink, weight: 600 });
       text(f, c.material, TY + 'caption', new Rectangle(32, yy + 26, 250, 90), { name: 'Material / ' + c.id, color: muted });
       c.states.forEach((st, si) => {
-        text(f, st + ' · ' + famOf(c.id, st) + ((c.addedStates || []).indexOf(st) !== -1 ? ' · added (19A)' : ''), TY + 'caption', new Rectangle(X0 + si * CW, y + 4, CW - 16, 18), { name: 'Head / ' + c.id + ' / ' + st, color: muted });
+        text(f, st + ' · ' + famOf(c.id, st) + addedTag(c, st), TY + 'caption', new Rectangle(X0 + si * CW, y + 4, CW - 16, 18), { name: 'Head / ' + c.id + ' / ' + st, color: muted });
         actionCell(f, c.id, st, p, m, X0 + si * CW, yy);
       });
       y += rowH(c);
@@ -1712,11 +1717,11 @@ function fieldCell(g, id, st, fam, p, m, x, y) {
   // R-50: in the Text fields and Selects groups the well sits 12pt inside (68pt); the date-time picker (Pickers) keeps 16.
   const S = FIELDS[id], K = SEED.control, TY = TYm(m), sig = sigFor(fam, st), F0 = SPF(), N = RIM(id), E = F0.edge, GP = F0.gap, FG = 18; // 10A: an 18pt glyph keeps 16 from its 44pt well's edges
   // a tags field grows so its well keeps 16pt either side of its trailing glyph when the tags fill it (at-limit; it was 26pt wide, the chevron off it)
-  const tagsW = S.tags ? (/^(idle|at-rest|empty|default|disabled|focus|focus-visible)$/.test(st) ? Array.of() : S.tags.concat(st === 'at-limit' ? Array.of('Print') : Array.of())).reduce((a, t) => a + (t === 'Print' && st === 'at-limit' ? 2 * E + 35 : 2 * E + t.length * 7) + GP, 0) : 0, w = S.tags ? Math.max(300, 2 * N + tagsW + 2 * E + IBOX(FG)) : 264;
+  const tagsW = S.tags ? ((/^(idle|at-rest|empty|default|disabled|focus|focus-visible)$/.test(st) || hpHover(id, st)) ? Array.of() : S.tags.concat(st === 'at-limit' ? Array.of('Print') : Array.of())).reduce((a, t) => a + (t === 'Print' && st === 'at-limit' ? 2 * E + 35 : 2 * E + t.length * 7) + GP, 0) : 0, w = S.tags ? Math.max(300, 2 * N + tagsW + 2 * E + IBOX(FG)) : 264;
   const wh = FWH(g, id), h = wh + 2 * N, /* R-67: a field's well grows to hold its glyph, to icon.field */ wr = S.pill ? wh / 2 : SEED.shape.wellRadius, r = S.pill ? h / 2 : wr + N;
   text(g, S.label, TY + 'caption', new Rectangle(x, y, w, 18), { name: 'Field label', color: col(p, m, 'text').sketch, weight: 600 });
   const Y = y + 22, P = inShell(g, p, m, fam, x, Y, w, h, r), dy = P.dy;
-  const empty = /^(idle|at-rest|empty|default|disabled|focus|focus-visible)$/.test(st) && !(id === 'mentions' && st === 'empty');
+  const empty = (/^(idle|at-rest|empty|default|disabled|focus|focus-visible)$/.test(st) || hpHover(id, st)) && !(id === 'mentions' && st === 'empty');
   let wx = x + N;
   const tag = (t, tw) => { const c = materialPlate(g, 'Haze', p, m, wx, Y + N + dy, tw, wh); c.name = 'Tag'; rounded(c.layers[0], wh / 2);
     text(g, t, TY + 'caption', new Rectangle(wx, Y + N + dy + (wh - 18) / 2, tw, 18), { name: 'Tag label', align: 'center', color: col(p, m, 'text').sketch }); wx += tw + GP; };
@@ -1820,18 +1825,18 @@ function choiceCell(g, id, st, fam, p, m, x, y) {
   }
   const kind = id === 'radio-group' ? 'radio' : 'checkbox';
   text(g, 'Notify me by', TY + 'caption', new Rectangle(x, y, 200, 18), { name: 'Group label', color: ink.sketch, weight: 600 });
-  Array.of('Email', 'Text', 'Post').forEach((t, i) => { choiceBox(g, p, m, 'rest', st, x, y + 24 + i * 34, kind, i === 0, false, sig); text(g, t, TY + 'body', new Rectangle(x + 38, y + 26 + i * 34, 150, 22), { name: 'Label', color: ink.sketch }); });
+  Array.of('Email', 'Text', 'Post').forEach((t, i) => { choiceBox(g, p, m, i === 1 && fam === 'convex' ? 'convex' : 'rest', st, x, y + 24 + i * 34, kind, i === 0, false, sig); text(g, t, TY + 'body', new Rectangle(x + 38, y + 26 + i * 34, 150, 22), { name: 'Label', color: ink.sketch }); });
   if (sig) helperLine(g, p, m, x, y + 128, 200, sig, 'Choose one');
 }
 // Switch (44×28 Resin track, opaque thumb; core): the well is dipped at rest, the thumb
 // carries the state; on takes R-31's tint.
 function switchCell(g, id, st, fam, p, m, x, y) {
   const Gs = IG().switch, TY = TYm(m), on = st === 'on', T = SEED.palettes[p][m], X = x, Y = y + 8;
-  inShell(g, p, m, fam === 'focus' ? 'focus' : 'rest', X, Y, Gs.w, Gs.h, Gs.h / 2);
-  inWell(g, p, m, X + 3, Y + 3, Gs.w - 6, Gs.h - 6, (Gs.h - 6) / 2);
-  if (on) selectedTint(g, p, m, X + 3, Y + 3, Gs.w - 6, Gs.h - 6, (Gs.h - 6) / 2);
+  const dy = inShell(g, p, m, fam === 'focus' ? 'focus' : fam === 'convex' ? 'convex' : 'rest', X, Y, Gs.w, Gs.h, Gs.h / 2).dy || 0;
+  inWell(g, p, m, X + 3, Y + 3 + dy, Gs.w - 6, Gs.h - 6, (Gs.h - 6) / 2);
+  if (on) selectedTint(g, p, m, X + 3, Y + 3 + dy, Gs.w - 6, Gs.h - 6, (Gs.h - 6) / 2);
   const ts = Gs.h - 8, tx = on ? X + Gs.w - 4 - ts : X + 4, sh = shadowStyle(T.elevation.content.filter((l) => !l.inner));
-  new ShapePath({ name: 'Mark / thumb', shapeType: ShapePath.ShapeType.Oval, parent: g, frame: new Rectangle(tx, Y + 4, ts, ts), style: { fills: Array.of(solid(colourRef(p, m, 'surface'))), borders: Array.of({ color: colourRef(p, m, 'rim'), thickness: 1, position: 'Inside', fillType: 'Color' }), shadows: sh.shadows } });
+  new ShapePath({ name: 'Mark / thumb', shapeType: ShapePath.ShapeType.Oval, parent: g, frame: new Rectangle(tx, Y + 4 + dy, ts, ts), style: { fills: Array.of(solid(colourRef(p, m, 'surface'))), borders: Array.of({ color: colourRef(p, m, 'rim'), thickness: 1, position: 'Inside', fillType: 'Color' }), shadows: sh.shadows } });
   let lx = X + Gs.w + 12;
   if (fam === 'held') lx += heldRing(g, p, m, lx, Y + (Gs.h - SEED.control.states.loading.progress.size) / 2);
   text(g, 'Wi-Fi', TY + 'body', new Rectangle(lx, Y + 3, 100, 22), { name: 'Label', color: col(p, m, 'text').sketch });
@@ -1877,10 +1882,11 @@ function ratingCell(g, id, st, fam, p, m, x, y) {
 }
 // Colour swatch (core: a chequerboard beneath, so alpha shows; selection is a ring, never a
 // check mark). Selected dips; no tint over the colour it shows (B2-1).
-function swatchAt(g, p, m, X, Y, s, hex, sel, focus) {
+function swatchAt(g, p, m, X, Y, s, hex, sel, focus, hov) {
   const r = Math.min(SEED.shape.radius, s / 2) - 8;
   if (focus) focusRing(g, p, m, X, Y, s, s, r);
   if (sel) rounded(new ShapePath({ name: 'Selection ring', parent: g, frame: new Rectangle(X - 4, Y - 4, s + 8, s + 8), style: { fills: [], borders: Array.of({ color: colourRef(p, m, 'primary'), thickness: 2, position: 'Inside' }) } }), r + 4);
+  if (hov) rounded(new ShapePath({ name: 'Raise', parent: g, frame: new Rectangle(X, Y, s, s), style: { fills: Array.of({ fillType: 'Color', color: '#FFFFFF00' }), borders: [], shadows: shadowStyle(stateElevation(p, m, raisedSpec(m))).shadows } }), r);
   const c = clipGroup(g, 'Swatch', new Rectangle(X, Y, s, s), r);
   Array.of([0, 0], [1, 1]).forEach((q) => new ShapePath({ name: 'Chequer', parent: c, frame: new Rectangle(X + q[0] * s / 2, Y + q[1] * s / 2, s / 2, s / 2), style: { fills: Array.of('#C8C8C8FF'), borders: [] } }));
   new ShapePath({ name: 'Colour', parent: c, frame: new Rectangle(X, Y, s, s), style: { fills: Array.of(hex), borders: [] } });
@@ -1888,8 +1894,8 @@ function swatchAt(g, p, m, X, Y, s, hex, sel, focus) {
 }
 function swatchCell(g, id, st, fam, p, m, x, y) {
   const s = 44, sel = fam === 'dipped', foc = fam === 'focus';
-  if (id === 'color-swatch') { swatchAt(g, p, m, x + 4, y + 4, s, '#6E5BFFB3', sel, foc); return; }
-  Array.of('#6E5BFFFF', '#00A3A3FF', '#F25F5CFF', '#F2C14ECC').forEach((h, i) => swatchAt(g, p, m, x + 4 + i * (s + 10), y + 4, s, h, sel ? i === 1 : i === 0, foc && i === 1));
+  if (id === 'color-swatch') { swatchAt(g, p, m, x + 4, y + 4, s, '#6E5BFFB3', sel, foc, st === 'hover'); return; }
+  Array.of('#6E5BFFFF', '#00A3A3FF', '#F25F5CFF', '#F2C14ECC').forEach((h, i) => swatchAt(g, p, m, x + 4 + i * (s + 10), y + 4, s, h, sel ? i === 1 : i === 0, foc && i === 1, st === 'hover' && i === 1));
 }
 // Day, month, year and clock cells: Haze cells on Resin (the date picker's Resin surface, or
 // a Resin band inside the Frost panel), so a selected cell can dip (R-9).
@@ -1909,6 +1915,7 @@ function cellsCell(g, id, st, fam, p, m, x, y) {
   if (st === 'complete' || st === 'in-range') { sel.add(0); sel.add(3); range.add(1); range.add(2); }
   if (st === 'in-range') { sel.clear(); range.add(0); range.add(3); }
   if (st === 'hover-preview') { sel.add(0); pre.add(1); pre.add(2); }
+  if (st === 'hover') pre.add(1);
   if (st === 'out-of-month') { quiet.add(0); quiet.add(1); }
   if (st === 'disabled' && id === 'date-picker') quiet.add(1);
   if (st === 'today') today.add(1);
@@ -1960,7 +1967,7 @@ function dialCell(g, id, st, fam, p, m, x, y) {
     if (id === 'knob') {
       const PR = { size: wd - 18 /* the arc's outer edge 4pt inside the well (a mark) */, stroke: 5, track: { role: 'primary-soft' }, arc: Array.of([0, 'primary', 1], [0.62, 'primary', 1], [0.621, 'primary', 0], [1, 'primary', 0]) };
       progressRing(g, p, m, PR, cx - PR.size / 2, cy - PR.size / 2, null, -110, 1, true).arc.name = 'Value arc';
-      const b = 46, P = inShell(g, p, m, fam === 'dipped' ? 'dipped' : 'rest', cx - b / 2, cy - b / 2, b, b, b / 2); if (fam === 'dipped') dippedPatch(g, p, m, cx - b / 2, cy - b / 2 + P.dy, b, b, b / 2);
+      const b = 46, P = inShell(g, p, m, fam === 'dipped' ? 'dipped' : fam === 'convex' ? 'convex' : 'rest', cx - b / 2, cy - b / 2, b, b, b / 2); if (fam === 'dipped') dippedPatch(g, p, m, cx - b / 2, cy - b / 2 + P.dy, b, b, b / 2);
       bar(g, 'Pointer', cx - 1, cy - b / 2 + 6, 2, 12, ink);
     } else {
       text(g, '45°', TY + 'label', new Rectangle(cx - 30, cy + D / 2 + 8, 60, 21), { name: 'Value', align: 'center', color: ink.sketch });
@@ -1984,18 +1991,19 @@ function fileRow(g, p, m, x, y, w, name, st, fam, sig) {
 function fileCell(g, id, st, fam, p, m, x, y) {
   const sig = sigFor(fam, st), bs = fam === 'dipped' ? 'pressed' : fam === 'convex' ? 'hover' : fam === 'focus' ? 'focus' : 'default'; // quiet: the cell is dimmed once (inputCell)
   button(g, p, m, 'neutral', bs, x, y, id === 'upload' ? 'Upload files' : 'Choose file', null, { name: 'Part / action', icon: GLYPH.upload, iconSize: 20 });
-  if (st === 'empty' || st === 'idle' || st === 'focus-visible' || st === 'disabled' || st === 'selecting' || st === 'pressed') text(g, 'No file chosen', TYm(m) + 'caption', new Rectangle(x + 4, y + 58, 200, 18), { name: 'Empty', color: col(p, m, 'muted').sketch });
+  if (st === 'empty' || st === 'idle' || st === 'focus-visible' || st === 'disabled' || st === 'selecting' || st === 'pressed' || st === 'hover') text(g, 'No file chosen', TYm(m) + 'caption', new Rectangle(x + 4, y + 58, 200, 18), { name: 'Empty', color: col(p, m, 'muted').sketch });
   else fileRow(g, p, m, x, y + 64, 264, 'report.pdf', st, fam, sig);
 }
 function dropCell(g, id, st, fam, p, m, x, y) {
   // R-46: the well 16pt inside its shell; the glyph and message centred, a held ring 16pt in and 16pt before its message.
   const sig = sigFor(fam, st), F0 = SPF(), N = F0.nest, w = 264, wh = IG().dropzone.minH, h = wh + 2 * N, r = SEED.shape.wellRadius + N, ink = col(p, m, 'text');
   const P = inShell(g, p, m, fam, x, y, w, h, r), wx = x + N, wy = y + N + P.dy;
-  inWell(g, p, m, wx, wy, w - 2 * N, wh, SEED.shape.wellRadius, { sig, dashed: true, fill: fam === 'convex' ? 'primary-soft' : sig ? sig + '-surface' : null });
+  const over = fam === 'convex' && st !== 'hover';
+  inWell(g, p, m, wx, wy, w - 2 * N, wh, SEED.shape.wellRadius, { sig, dashed: true, fill: over ? 'primary-soft' : sig ? sig + '-surface' : null });
   let lx = wx + F0.textEdge;
   if (fam === 'held') { const sz = SEED.control.states.loading.progress.size; heldRing(g, p, m, wx + F0.edge, wy + wh / 2 - sz / 2); lx = wx + F0.edge + sz + F0.gap; }
   else GLYPH.upload(g, x + w / 2 - 12, wy + 28, 24, sig ? col(p, m, sig + '-ink') : ink);
-  const msg = fam === 'held' ? 'Uploading 2 files' : sig ? (MSG[st] || st) : fam === 'convex' ? 'Drop to upload' : 'Drop files or browse';
+  const msg = fam === 'held' ? 'Uploading 2 files' : sig ? (MSG[st] || st) : over ? 'Drop to upload' : 'Drop files or browse';
   text(g, msg, TYm(m) + 'caption', new Rectangle(fam === 'held' ? lx : wx + F0.textEdge, fam === 'held' ? wy + wh / 2 - 9 : wy + 28 + 24 + 16, fam === 'held' ? wx + w - 2 * N - F0.textEdge - lx : w - 2 * N - 2 * F0.textEdge, 18), { name: 'Message', align: fam === 'held' ? 'left' : 'center', color: (sig ? col(p, m, sig + '-ink') : ink).sketch, weight: 600 });
 }
 // Forms: form field (label, field, helper), fieldset (a Frost panel: B2-1), helper text,
@@ -2013,7 +2021,7 @@ function formCell(g, id, st, fam, p, m, x, y) {
       const X = x + side * (fw + F0.beside + bw + F0.beside), fr = materialPlate(g, 'Resin', p, m, X, y, fw, fh); fr.name = 'Frame / Resin'; rounded(fr.layers[0], rh / 2 + N);
       const items = side ? Array.of('Mia') : st === 'empty' ? Array.of() : st === 'filtering' ? Array.of('Ana') : Array.of('Ana', 'Luis', 'Zoe');
       if (!items.length) text(g, 'Empty', TY + 'caption', new Rectangle(X + F0.textEdge, y + fh / 2 - 9, fw - 2 * F0.textEdge, 18), { name: 'Empty', align: 'center', color: col(p, m, 'muted').sketch });
-      items.forEach((t, i) => { const sel = !side && i === 0 && fam === 'dipped', ry = y + N + i * (rh + F0.beside); const rw = materialPlate(g, sel ? 'Haze dipped' : 'Haze', p, m, X + N, ry, rw0, rh); rw.name = 'Row / ' + (sel ? 'Haze dipped' : 'Haze'); rounded(rw.layers[0], rh / 2);
+      items.forEach((t, i) => { const sel = !side && i === 0 && fam === 'dipped', hov = !side && i === 1 && fam === 'convex', rmat = sel ? 'Haze dipped' : hov ? 'Haze raised' : 'Haze', ry = y + N + i * (rh + F0.beside); const rw = materialPlate(g, rmat, p, m, X + N, ry, rw0, rh); rw.name = 'Row / ' + rmat; rounded(rw.layers[0], rh / 2);
         if (sel) selectedTint(g, p, m, X + N, ry, rw0, rh, rh / 2);
         text(g, t, TY + 'caption', new Rectangle(X + N + Sm.textEdge, ry + (rh - 18) / 2, rw0 - 2 * Sm.textEdge, 18), { name: 'Item', color: col(p, m, sel ? BP().markInk : 'text').sketch }); });
     });
@@ -2104,7 +2112,7 @@ function pageInputs(doc, page) {
         text(f, c.name, TY + 'label', new Rectangle(32, y + 30, 250, 21), { name: 'Component / ' + c.id, color: ink, weight: 600 });
         text(f, c.material, TY + 'caption', new Rectangle(32, y + 54, 250, 100), { name: 'Material / ' + c.id, color: muted });
         c.states.forEach((st, si) => {
-          text(f, (prop.indexOf(st) !== -1 ? '⚑ ' : '') + st + ' · ' + famOf(c.id, st) + ((c.addedStates || []).indexOf(st) !== -1 ? ' · added (19A)' : ''), TY + 'caption', new Rectangle(X0 + si * CW, y + 4, CW - 16, 18), { name: 'Head / ' + c.id + ' / ' + st, color: muted });
+          text(f, (prop.indexOf(st) !== -1 ? '⚑ ' : '') + st + ' · ' + famOf(c.id, st) + addedTag(c, st), TY + 'caption', new Rectangle(X0 + si * CW, y + 4, CW - 16, 18), { name: 'Head / ' + c.id + ' / ' + st, color: muted });
           inputCell(f, c.id, st, p, m, X0 + si * CW, y + 30 + top);
         });
         y += measureInputRow(page, c);
@@ -2437,9 +2445,11 @@ function navLinkCell(g, id, st, fam, p, m, x, y) {
 }
 const RAIL = Array.of(Array.of('Overview', 'dashboard'), Array.of('Projects', 'folder'), Array.of('Reports', 'chart-bar'), Array.of('Settings', 'settings')); // IC-1.1: the icons the labels name
 function navRailCell(g, id, st, fam, p, m, x, y) {
-  const N = SPF().nest, wide = st === 'expanded', stacked = st === 'narrow', ew = wide ? 180 : stacked ? 76 : G3().target, w = ew + 2 * N, rh = stacked ? 76 : 48, H = 2 * N + RAIL.length * rh - 4;
+  const N = SPF().nest, wide = st === 'expanded' || st === 'hover' || st === 'pressed', stacked = st === 'narrow', ew = wide ? 180 : stacked ? 76 : G3().target, w = ew + 2 * N, rh = stacked ? 76 : 48, H = 2 * N + RAIL.length * rh - 4;
   frostPanel(g, p, m, x, y, w, H, 'Rail / Frost');
-  RAIL.forEach((e, i) => { const ik = e[1]; navEntry(g, p, m, i === 0 ? 'dipped' : 'rest', x + N, y + N + i * rh, ew, wide || stacked ? e[0] : null, { icon: ICONFN(ik), tint: i === 0, stacked, dot: wide }); });
+  RAIL.forEach((e, i) => { const ik = e[1], subj = i === 1 && (fam === 'convex' || (fam === 'dipped' && st === 'pressed')), eh = G3().target;
+    if (subj && RAIL_ALT) { if (fam === 'convex') faceLayer(g, p, m, SEED.control.states.hover.face, x + N + 4, y + N + i * rh + 4, ew - 8, eh - 8, (eh - 8) / 2); else dippedPatch(g, p, m, x + N + 4, y + N + i * rh + 4, ew - 8, eh - 8, (eh - 8) / 2); }
+    navEntry(g, p, m, i === 0 ? 'dipped' : subj && !RAIL_ALT ? fam : 'rest', x + N, y + N + i * rh, ew, wide || stacked ? e[0] : null, { icon: ICONFN(ik), tint: i === 0, stacked, dot: wide }); });
 }
 // A strip of destinations on one Resin plane: dock (Stone label backing), tabs, bottom
 // navigation (Haze label fills). The state's subject is the middle destination; one
@@ -2476,7 +2486,7 @@ function breadcrumbsCell(g, id, st, fam, p, m, x, y) {
     const last = i === crumbs.length - 1;
     if (last) { const t = lbl(g, c, m, cx, y + 10, 200, { name: 'Current page', color: col(p, m, 'text').sketch, weight: 800 }); t.fixedWidth = false; t.adjustToFit(); cx += t.frame.width; }
     else if (c === '…') { const t = lbl(g, c, m, cx, y + 10, 40, { name: 'Collapsed crumbs', color: col(p, m, 'muted').sketch }); t.fixedWidth = false; t.adjustToFit(); cx += t.frame.width; }
-    else cx += anchorText(g, p, m, c, cx, y + 10);
+    else cx += anchorText(g, p, m, c, cx, y + 10, { thick: i === 1 && fam === 'convex' ? 2 : 1 });
     if (!last) { GLYPH.chevronRight(g, cx + 4, y + 11, 20, col(p, m, 'muted')); cx += 28; }
   });
 }
@@ -2497,14 +2507,14 @@ function stepperCell(g, id, st, fam, p, m, x, y) {
   steps.forEach((t, i) => {
     const sx = x + i * (S + gap), subj = i === 1, part = new Group({ name: 'Step / ' + (i + 1), parent: g });
     if (i) new ShapePath({ name: 'Connector', parent: g, frame: new Rectangle(sx - gap + 4, y + S / 2 - 1, gap - 8, G3().connector), style: { fills: Array.of(solid(colourRef(p, m, i === 1 || (i === 2 && done) ? 'primary' : 'edge'))), borders: [] } });
-    const up = i === 0 || (subj && done), f = subj && fam === 'dipped' ? 'dipped' : up ? 'convex' : 'rest', P = inShell(part, p, m, f, sx, y, S, S, S / 2); // R-35: a completed step is raised (hover’s bulge, at rest)
+    const up = i === 0 || (subj && done), f = subj && fam === 'dipped' ? 'dipped' : up || (subj && fam === 'convex') ? 'convex' : 'rest', P = inShell(part, p, m, f, sx, y, S, S, S / 2); // R-35: a completed step is raised (hover’s bulge, at rest)
     if (subj && fam === 'dipped') selectedTint(part, p, m, sx + 3, y + 3 + P.dy, S - 6, S - 6, (S - 6) / 2);
     if (subj && sig) P.shell.style.borders = Array.of({ color: colourRef(p, m, sig + '-ink'), thickness: 1.5, position: 'Inside', fillType: 'Color' });
     const before = i === 0 || (subj && done), ink = subj && sig ? col(p, m, sig + '-ink') : subj && fam === 'dipped' ? col(p, m, BP().markInk) : col(p, m, before ? 'primary' : 'text');
     if (before) GLYPH.check(part, sx + (S - 20) / 2, y + P.dy + (S - 20) / 2, 20, ink);
     else if (subj && sig) GLYPH.alert(part, sx + (S - 20) / 2, y + P.dy + (S - 20) / 2, 20, ink);
-    else lbl(part, String(i + 1), m, sx, y + P.dy + (S - 21) / 2, S, { name: 'Number', align: 'center', color: (subj && st === 'upcoming' ? col(p, m, 'muted') : ink).sketch, weight: 700 });
-    cpt(part, t, m, sx - 24, y + S + 8, S + 48, { name: 'Step label', align: 'center', color: (subj && sig ? col(p, m, sig + '-ink') : col(p, m, subj && st === 'upcoming' ? 'muted' : 'text')).sketch, weight: subj && fam === 'dipped' ? 800 : 600 });
+    else lbl(part, String(i + 1), m, sx, y + P.dy + (S - 21) / 2, S, { name: 'Number', align: 'center', color: (subj && (st === 'upcoming' || st === 'hover') ? col(p, m, 'muted') : ink).sketch, weight: 700 });
+    cpt(part, t, m, sx - 24, y + S + 8, S + 48, { name: 'Step label', align: 'center', color: (subj && sig ? col(p, m, sig + '-ink') : col(p, m, subj && (st === 'upcoming' || st === 'hover') ? 'muted' : 'text')).sketch, weight: subj && fam === 'dipped' ? 800 : 600 });
     part.adjustToFit();
     if (subj && fam === 'quiet') part.style.opacity = SEED.control.states.disabled.opacity;
   });
@@ -2534,14 +2544,14 @@ function paletteCell(g, id, st, fam, p, m, x, y) {
 }
 // Tree view: Haze rows in a Resin panel of their own (R-9, R-10).
 function treeCell(g, id, st, fam, p, m, x, y) {
-  const open = st !== 'collapsed', rows = open ? Array.of(Array.of('Reports', 0, true), Array.of(st === 'loading' ? 'Loading…' : 'Q3 summary', 1), Array.of('Q4 plan', 1), Array.of('Settings', 0)) : Array.of(Array.of('Reports', 0, true), Array.of('Settings', 0));
+  const open = st !== 'collapsed' && st !== 'hover', rows = open ? Array.of(Array.of('Reports', 0, true), Array.of(st === 'loading' ? 'Loading…' : 'Q3 summary', 1), Array.of('Q4 plan', 1), Array.of('Settings', 0)) : Array.of(Array.of('Reports', 0, true), Array.of('Settings', 0));
   if (st === 'loading') rows.splice(2, 1);
   const F = SPF(), Sm = SPS(), N = F.nest, gr = F.beside, rh = 36, w = 240, H = 2 * N + rows.length * (rh + gr) - gr, ind = G3().treeIndent, ink = col(p, m, 'text'), K = SEED.control;
   resinPanel(g, p, m, x, y, w, H, 'Tree / Resin', SEED.shape.radius);
   rows.forEach((r, i) => {
     const ry = y + N + i * (rh + gr), rx = x + N + r[1] * ind, rw = w - 2 * N - r[1] * ind, subj = i === 1 || (!open && i === 0), part = new Group({ name: 'Row / ' + r[0], parent: g });
     const sel = subj && st === 'selected';
-    hazePlate(part, p, m, sel ? 'Haze dipped' : 'Haze', rx, ry, rw, rh, 'Row / Haze', rh / 2);
+    hazePlate(part, p, m, sel ? 'Haze dipped' : i === 0 && fam === 'convex' ? 'Haze raised' : 'Haze', rx, ry, rw, rh, 'Row / Haze', rh / 2);
     if (sel) selectedTint(part, p, m, rx, ry, rw, rh, rh / 2);
     if (subj && fam === 'focus') focusRing(part, p, m, rx, ry, rw, rh, rh / 2);
     if (r[1]) new ShapePath({ name: 'Indent guide', parent: g, frame: new Rectangle(x + N + ind / 2, ry - gr / 2, 1, rh + gr), style: { fills: Array.of(solid(colourRef(p, m, 'edge'))), borders: [] } });
@@ -2587,7 +2597,7 @@ function menuRows(g, p, m, x, y, w, rows, o) {
 function menuPanel(g, p, m, x, y, w, rows, o) { frostPanel(g, p, m, x, y, w, rows.length * menuRh() + 2 * SPF().nest, (o && o.name) || 'Menu / Frost', SEED.shape.radius); return menuRows(g, p, m, x, y, w, rows, o); }
 function navMenuCell(g, id, st, fam, p, m, x, y) {
   const bar3 = id === 'menubar', names = bar3 ? Array.of('File', 'Edit', 'View') : Array.of('Products', 'Docs', 'Pricing'), T = SPF().textEdge;
-  const tr = triggersRow(g, p, m, names, x, y, fam === 'dipped' ? 'dipped' : fam === 'focus' ? 'focus' : 'rest', !bar3), t1 = tr[1], py = y + G3().target + 16;
+  const tr = triggersRow(g, p, m, names, x, y, fam === 'dipped' ? 'dipped' : fam === 'focus' ? 'focus' : fam === 'convex' ? 'convex' : 'rest', !bar3), t1 = tr[1], py = y + G3().target + 16;
   if (st !== 'open') return;
   if (bar3) menuPanel(g, p, m, t1[0], py, 200, Array.of('Undo', 'Redo', 'Find…'), {});
   else { frostPanel(g, p, m, x, py, 336, 96, 'Menu panel / Frost'); Array.of(Array.of('Analytics', 'See what moved'), Array.of('Automation', 'Rules that run')).forEach((c, i) => { lbl(g, c[0], m, x + T + i * 152, py + T, 128, { name: 'Panel link', color: col(p, m, 'text').sketch, weight: 700 }); cpt(g, c[1], m, x + T + i * 152, py + T + 26, 128, { name: 'Panel note', color: col(p, m, 'muted').sketch }); }); }
@@ -2599,13 +2609,14 @@ function tocCell(g, id, st, fam, p, m, x, y) {
   rows.forEach((r, i) => {
     const ry = y + N + 8 + i * rh, rx = x + N + F.textEdge + r[1] * 16, subj = i === 1, on = subj && fam === 'dipped';
     if (on) { dippedPatch(g, p, m, x + N + 4, ry, w - 2 * N - 8, rh, rh / 2); selectedTint(g, p, m, x + N + 4, ry, w - 2 * N - 8, rh, rh / 2); }
+    if (subj && fam === 'convex') faceLayer(g, p, m, SEED.control.states.hover.face, x + N + 4, ry, w - 2 * N - 8, rh, rh / 2);
     if (subj && fam === 'focus') focusRing(g, p, m, x + N + 4, ry, w - 2 * N - 8, rh, rh / 2);
     lbl(g, r[0], m, rx, ry + (rh - 21) / 2, x + w - N - 8 - rx, { name: 'Entry', color: (on ? col(p, m, BP().markInk) : r[1] ? col(p, m, 'muted') : ink).sketch, weight: on ? 800 : 600 });
   });
 }
 function submenuCell(g, id, st, fam, p, m, x, y) {
-  const open = st !== 'closed', w = 192;
-  menuPanel(g, p, m, x, y, w, Array.of('Rename', 'Move to', 'Archive'), { sub: 1, hi: open ? 1 : null });
+  const open = st !== 'closed' && st !== 'hover', w = 192;
+  menuPanel(g, p, m, x, y, w, Array.of('Rename', 'Move to', 'Archive'), { sub: 1, hi: open || st === 'hover' ? 1 : null });
   if (open) menuPanel(g, p, m, x + w + 8, y + menuRh(), w, Array.of('Drafts', 'Shared'), { name: 'Submenu / Frost', focus: fam === 'focus' ? 0 : null });
 }
 const NAV_DRAW = { anchor: anchorCell, 'nav-link': navLinkCell, 'nav-rail': navRailCell, dock: stripCell, breadcrumbs: breadcrumbsCell, tabs: stripCell, pagination: paginationCell, stepper: stepperCell, burger: burgerCell,
@@ -3450,7 +3461,7 @@ function navTreeCell(g, id, st, fam, p, m, x, y) {
   resinPanel(g, p, m, x, y, W, H, 'Navigation tree / Resin', FR());
   rows.forEach((r, i) => {
     const rx = x + N + r[1] * ind, ry = y + N + i * (rh + F.beside), rw = W - 2 * N - r[1] * ind, subj = i === 1, cur = subj && st === 'current';
-    hazePlate(g, p, m, cur ? 'Haze dipped' : 'Haze', rx, ry, rw, rh, 'Row / Haze', rh / 2);
+    hazePlate(g, p, m, cur ? 'Haze dipped' : subj && fam === 'convex' ? 'Haze raised' : 'Haze', rx, ry, rw, rh, 'Row / Haze', rh / 2);
     if (cur) selectedTint(g, p, m, rx, ry, rw, rh, rh / 2);
     if (subj && fam === 'focus') focusRing(g, p, m, rx, ry, rw, rh, rh / 2);
     let lead = F.textEdge;
@@ -3714,13 +3725,14 @@ function dragHandleCell(g, id, st, fam, p, m, x, y) {
   Array.of('Draft the brief', 'Review the copy').forEach((t, i) => {
     const ry = y + N + i * pitch, lift = i === 0 && up;
     if (lift) dashedBox(g, p, m, 'Where it was', x + N, ry, rw, rh, IR());
-    else hazePlate(g, p, m, i === 1 && fam === 'convex' ? 'Haze raised' : 'Haze', x + N, ry, rw, rh, 'Row / Haze', IR());
+    else hazePlate(g, p, m, i === 1 && fam === 'convex' && st !== 'hover' ? 'Haze raised' : 'Haze', x + N, ry, rw, rh, 'Row / Haze', IR());
     if (lift) { liftPlate(g, p, m, x + N + 14, ry + 10, rw, rh, 'Row', IR()); grip(g, x + N + 14 + 20, ry + 10 + 19); lbl(g, t, m, x + N + 14 + 56, ry + 10 + 17.5, 200, { name: 'Row label', color: TX(p, m).sketch, weight: 600 }); return; }
+    if (i === 0 && st === 'hover') faceLayer(g, p, m, SEED.control.states.hover.face, x + N + 10, ry + 10, 36, 36, 18);
     grip(g, x + N + 20, ry + 19);
     if (i === 0 && fam === 'focus') focusRing(g, p, m, x + N + 6, ry + 6, 44, 44, 22);
     lbl(g, t, m, x + N + 56, ry + 17.5, 200, { name: 'Row label', color: TX(p, m).sketch, weight: 600 });
   });
-  if (fam === 'convex') cpt(g, 'Drop target: raised to receive it', m, x, y + H + 10, 300, { name: 'Note', color: MU(p, m).sketch });
+  if (fam === 'convex' && st !== 'hover') cpt(g, 'Drop target: raised to receive it', m, x, y + H + 10, 300, { name: 'Note', color: MU(p, m).sketch });
 }
 function dropIndicatorCell(g, id, st, fam, p, m, x, y) {
   const F = SPF(), N = F.nest, W = 320, rh = 56;
@@ -4067,6 +4079,7 @@ function qtyStepper(g, p, m, fam, st, x, y) {
   const W = 168, H = 76, N = SPF().nest, wh = 44, P = inShell(g, p, m, fam === 'focus' ? 'focus' : 'rest', x, y, W, H, H / 2), dy = P.dy, ink = TX(p, m), K = SEED.control;
   inWell(g, p, m, x + N + wh + 4, y + N + dy, W - 2 * N - 2 * wh - 8, wh, wh / 2);
   lbl(g, '2', m, x + N + wh + 4, y + N + dy + 11.5, W - 2 * N - 2 * wh - 8, { name: 'Quantity', align: 'center', color: ink.sketch, weight: 700 });
+  if (fam === 'convex') faceLayer(g, p, m, K.states.hover.face, x + W - N - wh, y + N + dy, wh, wh, wh / 2);
   const mn = new Group({ name: 'Stepper / decrease', parent: g }), pl = new Group({ name: 'Stepper / increase', parent: g });
   GLYPH.minus(mn, x + N + 13, y + N + dy + 13, 18, ink); GLYPH.plus(pl, x + W - N - wh + 13, y + N + dy + 13, 18, ink); mn.adjustToFit(); pl.adjustToFit();
   if (st === 'at-min') mn.style.opacity = K.states.disabled.opacity; if (st === 'at-max') pl.style.opacity = K.states.disabled.opacity;
@@ -4159,12 +4172,12 @@ function checkoutSteps(g, p, m, id, st, fam, x0, y0, raised) {
   let W = 2 * N + 2 * gap; steps.forEach((t, i) => { W += widthOf(t, i); }); resinPanel(g, p, m, x0, y0, W, SH + 2 * N, 'Steps frame / Resin', (SH + 2 * N) / 2); /* R-10 */
   steps.forEach((t, i) => { const subj = i === 1, done = i === 0 || (subj && st === 'complete'), glyph = done || (subj && !!sig), tw = textW(g, t, m, 'caption', 800), w = (glyph ? F.edge + IBOX(16) + F.gap : F.textEdge) + tw + F.textEdge, part = new Group({ name: 'Step / ' + (i + 1), parent: g });
     if (i) rect(g, 'Connector', sx - gap + 4, y + SH / 2 - 0.75, gap - 8, 1.5, fillS(p, m, done || subj ? 'primary' : 'edge'));
-    const mat = subj && fam === 'dipped' ? 'Haze dipped' : 'Haze'; hazePlate(part, p, m, mat, sx, y, w, SH, 'Step / Haze', SH / 2);
+    const mat = subj && fam === 'dipped' ? 'Haze dipped' : subj && fam === 'convex' ? 'Haze raised' : 'Haze'; hazePlate(part, p, m, mat, sx, y, w, SH, 'Step / Haze', SH / 2);
     if (raised && done) faceLayer(part, p, m, SEED.control.states.hover.face, sx, y, w, SH, SH / 2);
     if (subj && fam === 'dipped') selectedTint(part, p, m, sx, y, w, SH, SH / 2);
     if (subj && sig) part.layers[0].layers[0].style.borders = Array.of({ color: colourRef(p, m, sig + '-ink'), thickness: 1.5, position: 'Inside', fillType: 'Color' });
     if (subj && fam === 'focus') focusRing(part, p, m, sx, y, w, SH, SH / 2);
-    const ink = subj && sig ? col(p, m, sig + '-ink') : subj && fam === 'dipped' ? col(p, m, BP().markInk) : done ? col(p, m, 'primary') : TX(p, m);
+    const ink = subj && sig ? col(p, m, sig + '-ink') : subj && fam === 'dipped' ? col(p, m, BP().markInk) : done ? (DONE_DARK ? darker(p, m, 'primary', DONE_DARK) : col(p, m, 'primary')) : TX(p, m);
     let tx = sx + F.textEdge; if (glyph) { (subj && st === 'error' ? GLYPH.alert : GLYPH.check)(part, sx + F.edge + IPAD(16), y + (SH - 16) / 2, 16, ink); tx = sx + F.edge + IBOX(16) + F.gap; }
     cpt(part, t, m, tx, y + (SH - 18) / 2, tw, { name: 'Step label', color: ink.sketch, weight: subj && fam === 'dipped' ? 800 : 700 });
     part.adjustToFit(); sx += w + gap; });
@@ -4249,13 +4262,13 @@ function filterCell(g, id, st, fam, p, m, x, y) {
   Array.of('Size', 'Colour').forEach((t, gi) => { const gy = y + N + gi * (gh + F.beside); hazePlate(g, p, m, 'Haze raised', x + N, gy, W - 2 * N, gh, 'Group / Haze raised', IR());
     cpt(g, t, m, x + N + F.textEdge, gy + F.textLine, 120, { name: 'Group title', color: TX(p, m).sketch, weight: 700 });
     let cx = x + N + F.textEdge; FILTER_OPTS[gi].forEach((c, ci) => { const w = 2 * 16 + Math.round(c.length * 9.6), on = st === 'applied' && ci === 1, cyy = gy + F.textLine + 26;
-      ctl(g, p, m, 'neutral', 'default', cx, cyy, c, { h: 44, w: w, name: on ? 'Chip / applied' : 'Chip', tint: on, labelInk: on ? BP().markInk : null });
+      ctl(g, p, m, 'neutral', gi === 0 && ci === 1 && fam === 'convex' ? 'hover' : 'default', cx, cyy, c, { h: 44, w: w, name: on ? 'Chip / applied' : 'Chip', tint: on, labelInk: on ? BP().markInk : null });
       if (gi === 0 && ci === 0 && fam === 'focus') focusRing(g, p, m, cx, cyy, w, 44, 22); cx += w + F.beside; });
     if (gi === 0 && fam === 'held') heldRing(g, p, m, x + W - N - F.textEdge - SEED.control.states.loading.progress.size, gy + F.textLine + 1); });
   if (st === 'applied') cpt(g, '2 filters applied · Clear', m, x, y + H + 12, 300, { name: 'Applied note', color: col(p, m, 'primary').sketch, weight: 700 });
 }
 function sortCell(g, id, st, fam, p, m, x, y) {
-  const F = SPF(), N = RIM(id), W = 240, H = 44 + 2 * N, open = st === 'open', /* R-50 */ P = inShell(g, p, m, open ? 'dipped' : fam === 'focus' ? 'focus' : 'rest', x, y, W, H, H / 2);
+  const F = SPF(), N = RIM(id), W = 240, H = 44 + 2 * N, open = st === 'open', /* R-50 */ P = inShell(g, p, m, open ? 'dipped' : fam === 'focus' ? 'focus' : fam === 'convex' ? 'convex' : 'rest', x, y, W, H, H / 2);
   if (open) dippedPatch(g, p, m, x, y + P.dy, W, H, H / 2);
   inWell(g, p, m, x + N, y + N + P.dy, W - 2 * N, 44, 22);
   bdy(g, 'Sort: Popular', m, x + N + F.textEdge, y + N + P.dy + 11, W - 2 * N - 2 * F.textEdge - 26, 22, { name: 'Value', color: TX(p, m).sketch });
@@ -4417,7 +4430,7 @@ function playlistCell(g, id, st, fam, p, m, x, y) {
   resinPanel(g, p, m, x, y, BW6, H, 'Playlist / Resin', FR()); blockTitle(g, p, m, 'Up next', x + F.textEdge, y + N, 200);
   Array.of('Field notes, ep. 12', 'Field notes, ep. 13', 'Field notes, ep. 14').forEach((t, i) => { const yy = ry + i * (rh + F.beside), cur = i === 0 && st === 'playing', lifted = i === 1 && st === 'dragging';
     if (lifted) { liftPlate(g, p, m, x + N, yy, rw, rh, 'Row', IR()); lbl(g, t, m, x + N + F.textEdge, yy + 21.5, rw - 120, { name: 'Row title', color: TX(p, m).sketch, weight: 700 }); return; }
-    hazePlate(g, p, m, cur ? 'Haze dipped' : 'Haze', x + N, yy, rw, rh, 'Row / Haze', IR());
+    hazePlate(g, p, m, cur ? 'Haze dipped' : i === 1 && fam === 'convex' ? 'Haze raised' : 'Haze', x + N, yy, rw, rh, 'Row / Haze', IR());
     if (cur) selectedTint(g, p, m, x + N, yy, rw, rh, IR());
     if (i === 0 && fam === 'focus') focusRing(g, p, m, x + N, yy, rw, rh, IR());
     lbl(g, t, m, x + N + F.textEdge, yy + 21.5, rw - 120, { name: 'Row title', color: (cur ? col(p, m, BP().markInk) : TX(p, m)).sketch, weight: cur ? 800 : 600 });
@@ -4462,7 +4475,7 @@ function pricingCell(g, id, st, fam, p, m, x, y) {
     const hz = hazePlate(g, p, m, rec ? 'Haze raised' : 'Haze', cx, y + N, cw, hh, 'Plan / Haze', IR()); if (rec) hz.layers[0].style.borders = Array.of({ color: colourRef(p, m, sig + '-ink'), thickness: 1.5, position: 'Inside', fillType: 'Color' });
     lbl(g, t[0], m, cx + F.textEdge, y + N + F.textLine, cw - 2 * F.textEdge, { name: 'Plan', color: TX(p, m).sketch, weight: 700 });
     tstyle(g, t[1] + ' / mo', m, 'title', cx + F.textEdge, y + N + F.textLine + 29, cw - 2 * F.textEdge, 32, { name: 'Plan price', color: TX(p, m).sketch, weight: 800 });
-    ctl(g, p, m, i === 1 ? 'primary' : 'neutral', i === 0 && fam === 'focus' ? 'focus' : 'default', cx + F.edge, y + N + hh - F.textLine - 44, 'Choose', { h: 44, w: cw - 2 * F.edge, name: 'Choose' }); });
+    ctl(g, p, m, i === 1 ? 'primary' : 'neutral', i === 0 && fam === 'focus' ? 'focus' : i === 0 && fam === 'convex' ? 'hover' : 'default', cx + F.edge, y + N + hh - F.textLine - 44, 'Choose', { h: 44, w: cw - 2 * F.edge, name: 'Choose' }); });
   if (st === 'recommended') cpt(g, 'Recommended: the info ink rims the plan and it rises', m, x, y + hh + 2 * N + 12, 400, { name: 'Note', color: MU(p, m).sketch });
 }
 function onboardingSteps(g, p, m, st, x, y, raised) {
@@ -4770,7 +4783,7 @@ function pageBatch3(doc, page, C) {
       text(f, c.name, TY + 'label', new Rectangle(32, y + 30, 250, 21), { name: 'Component / ' + c.id, color: ink, weight: 600 });
       text(f, c.material, TY + 'caption', new Rectangle(32, y + 54, 250, 100), { name: 'Material / ' + c.id, color: muted });
       c.states.forEach((st, si) => {
-        text(f, (prop.indexOf(st) !== -1 ? '⚑ ' : '') + st + ' · ' + famOf(c.id, st) + ((c.addedStates || []).indexOf(st) !== -1 ? ' · added (19A)' : ''), TY + 'caption', new Rectangle(X0 + si * CW, y + 4, CW - 16, 18), { name: 'Head / ' + c.id + ' / ' + st, color: muted });
+        text(f, (prop.indexOf(st) !== -1 ? '⚑ ' : '') + st + ' · ' + famOf(c.id, st) + addedTag(c, st), TY + 'caption', new Rectangle(X0 + si * CW, y + 4, CW - 16, 18), { name: 'Head / ' + c.id + ' / ' + st, color: muted });
         b3Cell(f, c.id, st, p, m, X0 + si * CW, y + 30);
         if (c.id !== 'dialog' && SEED.batch3.partWay.none[c.id + '/' + st]) text(f, 'A movement: core gives it no recipe', TY + 'caption', new Rectangle(X0 + si * CW, y + b3H(C, c.id, page) - 26, CW - 16, 18), { name: 'No recipe / ' + c.id + ' / ' + st, color: muted });
       });
@@ -4892,6 +4905,61 @@ function motionBoardsBatch3(page, p, x0) {
     });
   });
   LOG.steps.push('navigation, overlays and feedback motion ' + recipes.length);
+}
+// HP-1 (a proposal, 28 December 2026): each proposed hover beside the state before it, and each proposed pressed
+// entry between its hover and its chosen state, on one board. Drawn by the same cell functions as the pages.
+function pagePointer(doc, page) {
+  page.name = 'Pointer proposal';
+  const p = 'prism', HP = SEED.pointerProposal, X0 = 300, H0 = 150, HH = 76, rows = [];
+  const compOf = (id) => SEED.components.filter((q) => q.id === id)[0];
+  const add = (id, states) => { const c = compOf(id), k = c.category === 'inputs' ? 'input' : c.category === 'actions' ? 'action' : 'batch', C = k === 'batch' ? BATCH_CATS().filter((Q) => Q.draw[id])[0] : null;
+    rows.push({ c: c, k: k, states: states, cw: k === 'input' ? INPUT_CW : k === 'action' ? 248 : (C.cw || B3_CW), h: k === 'input' ? measureInputRow(page, c) : k === 'action' ? 136 : b3H(C, id, page) }); };
+  Object.keys(HP.hover.families).forEach((k) => { const F = HP.hover.families[k]; rows.push({ head: k, note: F.as }); F.ids.forEach((id) => add(id, Array.of(compOf(id).states[0], 'hover'))); });
+  rows.push({ head: 'pressed', note: HP.pressed.rule });
+  HP.pressed.ids.forEach((id) => { const chosen = compOf(id).states.filter((s) => s === 'current' || s === 'selected')[0]; add(id, Array.of('hover', 'pressed').concat(chosen ? Array.of(chosen) : Array.of())); if (id === 'nav-rail') { add(id, Array.of('hover', 'pressed')); rows[rows.length - 1].alt = true; } });
+  const CW = Math.max.apply(null, rows.filter((r) => r.c).map((r) => r.cw)), W = X0 + 3 * CW + 40, H = H0 + rows.reduce((a, r) => a + (r.c ? r.h : HH), 0) + 40;
+  MODES.forEach((m, mi) => {
+    const TY = TYm(m), ink = col(p, m, 'text').sketch, muted = col(p, m, 'muted').sketch;
+    const f = frame(page, 'Pointer proposal / ' + cap(p) + ' / ' + cap(m), mi * (W + 120), 0, W, H);
+    plasticGround(f, p, m, W, H);
+    text(f, 'A proposal (HP-1, 28 December 2026), not ruled. Left: the state the baseline draws today. Right: a hover for each pressed or chosen component the baseline draws none for, in the look its family already uses for hover. Last: a pressed state for the navigation link, the rail entry and the dock destination, between hover and the chosen state.', TY + 'caption', new Rectangle(32, 24, W - 64, 60), { name: 'Caption', color: muted });
+    let y = H0;
+    rows.forEach((r) => {
+      if (!r.c) { text(f, cap(r.head), TY + 'label', new Rectangle(32, y + 28, 250, 21), { name: 'Family / ' + r.head, color: ink, weight: 700 }); text(f, r.note, TY + 'caption', new Rectangle(X0, y + 30, W - X0 - 40, 36), { name: 'Family note / ' + r.head, color: muted }); y += HH; return; }
+      text(f, r.c.name + (r.alt ? ', alternative' : ''), TY + 'label', new Rectangle(32, y + 30, 250, 21), { name: 'Component / ' + r.c.id + (r.alt ? ' / alternative' : ''), color: ink, weight: 600 });
+      RAIL_ALT = r.alt ? 1 : 0;
+      r.states.forEach((st, si) => {
+        text(f, st + ' · ' + famOf(r.c.id, st) + addedTag(r.c, st) + (r.alt ? ' · no raised pill' : ''), TY + 'caption', new Rectangle(X0 + si * CW, y + 4, CW - 16, 18), { name: 'Head / ' + r.c.id + ' / ' + st + (r.alt ? ' / alternative' : ''), color: muted });
+        if (r.k === 'input') inputCell(f, r.c.id, st, p, m, X0 + si * CW, y + 30); else if (r.k === 'action') actionCell(f, r.c.id, st, p, m, X0 + si * CW, y + 30); else b3Cell(f, r.c.id, st, p, m, X0 + si * CW, y + 30);
+      });
+      RAIL_ALT = 0; y += r.h;
+    });
+  });
+  LOG.steps.push('pointer ' + rows.filter((r) => r.c).length);
+}
+// HP-1's contrast proposal: the hovered primary and secondary buttons and a finished checkout step in every palette,
+// today and with the fill (or the step's words) a little darker, so the smallest amount that reads at 4.5:1 can be measured and seen.
+function pageHoverContrast(doc, page) {
+  page.name = 'Hover contrast proposal';
+  const C = SEED.pointerProposal.contrast, all = Array.of(0).concat(C.amounts), pals = Object.keys(SEED.palettes), variants = Array.of('primary', 'secondary'), label = { primary: 'Save changes', secondary: 'Share' };
+  const X0 = 150, BC = 190, SC = 440, RH = 196, SW = X0 + Math.max(variants.length * all.length * BC, all.length * SC), W = SW + 64, H = 150 + pals.length * (RH + 16) + 24;
+  const head = (a) => (a ? Math.round(a * 100) + '% darker' : 'today');
+  MODES.forEach((m, mi) => {
+    const TY = TYm(m), muted = col('prism', m, 'muted').sketch, f = frame(page, 'Hover contrast / ' + cap(m), mi * (W + 120), 0, W, H), amounts = m === 'dark' ? Array.of(0) : all;
+    plasticGround(f, 'prism', m, W, H);
+    text(f, 'A proposal (HP-1, 28 December 2026), not ruled. Top row of each palette: the hovered primary and secondary buttons, today and with the pad a little darker. Bottom row: a finished checkout step (Basket), today and with its words a little darker. Light mode only: in dark mode the pads are light and their labels dark, so darkening would lower the contrast, and dark mode is drawn as it is.', TY + 'caption', new Rectangle(32, 24, W - 64, 60), { name: 'Caption', color: muted });
+    variants.forEach((v, vi) => amounts.forEach((a, ai) => text(f, v + ' · ' + head(a), TY + 'caption', new Rectangle(32 + X0 + (vi * amounts.length + ai) * BC, 112, BC - 10, 18), { name: 'Head / ' + v + ' / ' + a, color: muted })));
+    pals.forEach((p, pi) => {
+      const g = clipGroup(f, 'Palette / ' + cap(p), new Rectangle(0, 0, SW, RH), SEED.shape.frostRadius);
+      plasticGround(g, p, m, SW, RH);
+      text(g, cap(p), TY + 'label', new Rectangle(24, 27, X0 - 30, 21), { name: 'Palette name', color: col(p, m, 'text').sketch, weight: 600 });
+      variants.forEach((v, vi) => amounts.forEach((a, ai) => button(g, p, m, v, 'hover', X0 + (vi * amounts.length + ai) * BC, 14, label[v], null, { name: 'Contrast / ' + p + ' / ' + v + ' / ' + a, padDarken: a })));
+      amounts.forEach((a, ai) => { const sg = new Group({ name: 'Contrast / ' + p + ' / step / ' + a, parent: g }); DONE_DARK = a; checkoutSteps(sg, p, m, 'checkout-steps', 'at-rest', 'rest', X0 + ai * SC, 100, false); DONE_DARK = 0; sg.adjustToFit();
+        text(g, 'finished step · ' + head(a), TY + 'caption', new Rectangle(X0 + ai * SC, 72, SC - 20, 18), { name: 'Step head / ' + a, color: col(p, m, 'muted').sketch }); });
+      g.adjustToFit(); g.frame = new Rectangle(32, 150 + pi * (RH + 16), SW, RH);
+    });
+  });
+  LOG.steps.push('hover contrast ' + pals.length);
 }
 function pageMotionBatch3(doc, page) { page.name = 'Motion Studies'; motionBoardsBatch3(page, 'prism', 0); }
 
@@ -6004,6 +6072,8 @@ function onRun(context) {
       if (keys.indexOf('ruledmotion') !== -1) pageRuledMotion(doc, new sketch.Page({ parent: doc }));
       if (keys.indexOf('inputs') !== -1) pageInputs(doc, new sketch.Page({ parent: doc }));
       if (keys.indexOf('actions') !== -1) pageActions(doc, new sketch.Page({ parent: doc }));
+      if (keys.indexOf('pointer') !== -1) pagePointer(doc, new sketch.Page({ parent: doc }));
+      if (keys.indexOf('hovercontrast') !== -1) pageHoverContrast(doc, new sketch.Page({ parent: doc }));
       if (keys.indexOf('batch3') !== -1) B3_CATS.forEach((C) => pageBatch3(doc, new sketch.Page({ parent: doc }), C));
       B4_CATS.forEach((C) => { if (keys.indexOf(C.key) !== -1 || keys.indexOf('batch4') !== -1) pageBatch3(doc, new sketch.Page({ parent: doc }), C); });
       B5_CATS.forEach((C) => { if (keys.indexOf(C.key) !== -1 || keys.indexOf('batch5') !== -1) pageBatch3(doc, new sketch.Page({ parent: doc }), C); });
