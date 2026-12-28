@@ -291,6 +291,31 @@ state for display, so a specimen can show every state the baseline draws: `focus
 `success`, `attention`, `danger` or `info`, paints its pad and label with that signal pair
 (R-30).
 
+#### Which components hover
+
+<!-- generated:hover-components -->
+
+HP-1 gave 52 components a hover, in 7 families. Each is drawn convex:
+
+| Family | Components |
+|---|---|
+| Fields (9) | `select`, `native-select`, `combobox`, `autocomplete`, `multi-select`, `cascader`, `date-time-picker`, `sort-select`, `file-input` |
+| Toggles (5) | `checkbox`, `radio`, `switch`, `checkbox-group`, `radio-group` |
+| Cells (10) | `color-swatch`, `color-swatch-picker`, `date-picker`, `month-picker`, `year-picker`, `digital-clock`, `variant-selector`, `payment-method`, `shipping-selector`, `transfer` |
+| Ranges (6) | `range-slider`, `color-slider`, `angle-slider`, `knob`, `color-area`, `color-wheel` |
+| Entries (9) | `nav-rail`, `stepper`, `tree-view`, `bottom-navigation`, `navigation-menu`, `table-of-contents`, `menubar`, `submenu`, `navigation-tree` |
+| Links (1) | `breadcrumbs` |
+| Actions (12) | `speed-dial`, `quantity-stepper`, `wishlist-button`, `filter-panel`, `upload`, `dropzone`, `upload-zone`, `playlist-block`, `pricing-block`, `checkout-steps`, `drag-handle`, `pressable` |
+
+6 components keep no hover: `app-bar`, `view-stack`, `focus-mode`, `affix`, `skip-link`, `focusable`.
+They have no pointer target of their own: a bar or a container whose buttons hover themselves, or a part only the keyboard reaches.
+
+Already drawn before HP-1 under another name: `date-range-picker` (hover-preview).
+<!-- /generated:hover-components -->
+
+The hovers drawn before HP-1 are in each component's own state list
+(`@prismata/core/states`).
+
 A selected control dips, with the selected tint over its pad. An applied filter chip is the
 one exception the baseline draws: add `.pr-applied` to a pressed toggle chip and it stays raised,
 with the tint on its pad alone (09's filter panel; Meridian, 20 December 2026).

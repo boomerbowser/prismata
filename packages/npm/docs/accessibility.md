@@ -191,6 +191,30 @@ ground they are drawn on, where they pass, and these cases use a harsher one:
 | fog, light | Resin scrollbar thumb | `#E6F2F3` | 2.96:1 | 3:1 |
 <!-- /generated:contrast -->
 
+### A hovered pad's label
+
+<!-- generated:hover-contrast -->
+
+In light mode a hovered primary or secondary pad is its role mixed 4% toward black
+(HP-1; `pointerStates.contrast` in `prismata.json`). Hover lights the pad from above, so its label
+sits on a lighter ground than at rest, and the darker pad gives that back. The figures are the label
+on the pad's flat colour, before hover's lights:
+
+| Palette | Primary, at rest | Primary, hovered | Secondary, at rest | Secondary, hovered |
+|---|---|---|---|---|
+| prism, light | 5.29:1 | 5.65:1 | 4.62:1 | 4.95:1 |
+| fuchsia, light | 5.42:1 | 5.81:1 | 4.62:1 | 4.93:1 |
+| ember, light | 5.06:1 | 5.43:1 | 4.61:1 | 4.94:1 |
+| ion, light | 4.67:1 | 4.98:1 | 4.61:1 | 4.94:1 |
+| harbor, light | 4.60:1 | 4.91:1 | 4.64:1 | 4.95:1 |
+| cobalt, light | 4.74:1 | 5.08:1 | 4.63:1 | 4.95:1 |
+| graphite, light | 15.91:1 | 16.10:1 | 6.79:1 | 7.23:1 |
+| fog, light | 4.79:1 | 5.14:1 | 4.64:1 | 4.93:1 |
+
+The lowest is 4.60:1 at rest and 4.91:1 hovered. Dark mode keeps the role itself: its pads are light and their labels dark, so a darker pad would lower the contrast.
+A finished checkout step's ink (`--pr-step-done-ink`) is darkened by the same rule.
+<!-- /generated:hover-contrast -->
+
 **The field shell's rim is decorative, by ruling.** `.pr-field-shell` draws its edge in the
 white rim, which measures 1.06:1 against the page in light mode and 1.63:1 in dark, well
 under the 3:1 above. Meridian ruled on 28 September 2026 (D-24) that the field is drawn as

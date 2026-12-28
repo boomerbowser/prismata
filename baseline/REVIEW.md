@@ -3620,3 +3620,19 @@ names them. Nothing else read the proposal's folder. `baseline/proposals/pointer
 Trash as "pointer-states (HP-1, approved by Meridian 28 Dec 2026)": its two Sketch documents and the
 pictures its page showed. The page's local copy was in git and is in its history. The record's own entry for HP-1 is unchanged, because
 its status is copied into `seed.json` and an edit would mark every document stale.
+
+### The proposal's page (28 December 2026)
+
+Asked by card whether to delete the private page "Pointer states proposal", with what it shows that
+core's docs did not: the label contrast on a hovered primary and secondary button for each palette, and
+the six components that keep no hover. Meridian: "Move both into the docs, then delete (Recommended)".
+
+Both are generated into core's docs: `accessibility.md` has "A hovered pad's label", computed by the
+resolver for every palette, and `components.md` has "Which components hover", read from
+`pointerStates.hover` in the record. The page's own table was measured from the proposal's board at 2x,
+behind the label and under hover's lights; the docs give the flat colours, which a library can
+reproduce. The page's unchosen drawings (the rail's raised pill, 6% darker) are not kept.
+
+After 5.25.0 was merged, the five hover cells on the dark Utility, Blocks and Data display boards were
+looked at from the exports, and the Prism Navigation board whole in light and dark: the pressed link,
+the rail's hovered and pressed entries and the pressed dock destination read as approved.

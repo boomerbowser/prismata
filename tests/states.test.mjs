@@ -525,6 +525,15 @@ test('R-12: reduced motion holds the ring still at its rest rotation; R-13: an i
 
 /* ---- Task 7: selected tint, Stage 1 dark leftovers, [data-prismata-state], passive raised, dipped pressed ---- */
 
+test('HP-1 in the docs: every hovered pad label is at 4.5:1 or more, and every family is listed', () => {
+  const section = (file, name) => { const t = readFileSync(resolve(ROOT, 'packages/npm/docs', file), 'utf8'); const a = t.indexOf(`<!-- generated:${name} -->`), b = t.indexOf(`<!-- /generated:${name} -->`); assert.ok(a > -1 && b > a, `${file} has the ${name} section`); return t.slice(a, b); };
+  const rows = section('accessibility.md', 'hover-contrast').split('\n').filter((l) => /^\| \w+, light \|/.test(l));
+  assert.equal(rows.length, 8, 'one row for each palette');
+  for (const row of rows) for (const m of row.matchAll(/(\d+\.\d+):1/g)) assert.ok(Number(m[1]) >= 4.5, `${row}: under 4.5:1`);
+  const H = JSON.parse(readFileSync(resolve(ROOT, 'baseline/record/seed.json'), 'utf8')).pointerStates.hover, listed = section('components.md', 'hover-components');
+  for (const id of [...Object.values(H.families).flatMap((f) => f.ids), ...H.none.ids]) assert.ok(listed.includes(`\`${id}\``), `${id} is listed`);
+});
+
 test('R-48 19A and HP-1: the catalogue names every state the baseline draws for a component, in the record\'s order', () => {
   const catalogue = readdirCatalogue();
   assert.equal(catalogue.length, seed.stateMap.length);
