@@ -346,7 +346,9 @@
          here because the catalogue says "line weight follows the stroke scale"
          and "point size is a scale, not an arbitrary radius", and a scale
          left to each renderer becomes two scales. */
+      '--pr-chart-line-stroke':data.component.chart.lineStroke+'px',
       '--pr-chart-stroke':data.component.chart.stroke+'px',
+      '--pr-chart-fine-stroke':data.component.chart.fineStroke+'px',
       '--pr-chart-hairline':data.component.chart.hairline+'px',
       '--pr-chart-point-min':data.component.chart.pointMin+'px',
       '--pr-chart-point-max':data.component.chart.pointMax+'px',

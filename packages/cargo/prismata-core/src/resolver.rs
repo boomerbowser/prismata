@@ -857,7 +857,9 @@ pub fn resolve(value: &JsValue, mode: &JsValue) -> Result<Vec<(String, JsValue)>
         dpx(&["component", "switch", "trackHeight"]),
     );
     for (key, field) in [
+        ("line-stroke", "lineStroke"),
         ("stroke", "stroke"),
+        ("fine-stroke", "fineStroke"),
         ("hairline", "hairline"),
         ("point-min", "pointMin"),
         ("point-max", "pointMax"),

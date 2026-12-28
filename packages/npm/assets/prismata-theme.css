@@ -1,4 +1,4 @@
-/* Prismata 5.17.0 · Prism
+/* Prismata 5.18.0 · Prism
    Generated from explicit semantic tokens. Pair with assets/prismata.css.
    Set data-prismata-mode="light" or "dark" on <html> to override.
    This token export is not an accessibility certification. */
@@ -109,16 +109,18 @@
   --pr-choice-box-radius: 9px;
   --pr-switch-track-width: 44px;
   --pr-switch-track-height: 28px;
+  --pr-chart-line-stroke: 2.5px;
   --pr-chart-stroke: 2px;
+  --pr-chart-fine-stroke: 1.5px;
   --pr-chart-hairline: 1px;
   --pr-chart-point-min: 6px;
   --pr-chart-point-max: 18px;
   --pr-chart-bar-radius: 4px;
   --pr-chart-cell-gap: 2px;
-  --pr-chart-ring-thickness: 0.32;
-  --pr-chart-fill-opacity: 0.25;
-  --pr-chart-link-opacity: 0.45;
-  --pr-chart-gauge-sweep: 270deg;
+  --pr-chart-ring-thickness: 0.4;
+  --pr-chart-fill-opacity: 0.24;
+  --pr-chart-link-opacity: 0.35;
+  --pr-chart-gauge-sweep: 180deg;
   --pr-progress-ring-stroke: 6px;
   --pr-icon-scale: 1.5;
   --pr-symbol-well-size: 36px;
@@ -427,16 +429,18 @@
   --pr-choice-box-radius: 9px;
   --pr-switch-track-width: 44px;
   --pr-switch-track-height: 28px;
+  --pr-chart-line-stroke: 2.5px;
   --pr-chart-stroke: 2px;
+  --pr-chart-fine-stroke: 1.5px;
   --pr-chart-hairline: 1px;
   --pr-chart-point-min: 6px;
   --pr-chart-point-max: 18px;
   --pr-chart-bar-radius: 4px;
   --pr-chart-cell-gap: 2px;
-  --pr-chart-ring-thickness: 0.32;
-  --pr-chart-fill-opacity: 0.25;
-  --pr-chart-link-opacity: 0.45;
-  --pr-chart-gauge-sweep: 270deg;
+  --pr-chart-ring-thickness: 0.4;
+  --pr-chart-fill-opacity: 0.24;
+  --pr-chart-link-opacity: 0.35;
+  --pr-chart-gauge-sweep: 180deg;
   --pr-progress-ring-stroke: 6px;
   --pr-icon-scale: 1.5;
   --pr-symbol-well-size: 36px;
@@ -737,16 +741,18 @@
   --pr-choice-box-radius: 9px;
   --pr-switch-track-width: 44px;
   --pr-switch-track-height: 28px;
+  --pr-chart-line-stroke: 2.5px;
   --pr-chart-stroke: 2px;
+  --pr-chart-fine-stroke: 1.5px;
   --pr-chart-hairline: 1px;
   --pr-chart-point-min: 6px;
   --pr-chart-point-max: 18px;
   --pr-chart-bar-radius: 4px;
   --pr-chart-cell-gap: 2px;
-  --pr-chart-ring-thickness: 0.32;
-  --pr-chart-fill-opacity: 0.25;
-  --pr-chart-link-opacity: 0.45;
-  --pr-chart-gauge-sweep: 270deg;
+  --pr-chart-ring-thickness: 0.4;
+  --pr-chart-fill-opacity: 0.24;
+  --pr-chart-link-opacity: 0.35;
+  --pr-chart-gauge-sweep: 180deg;
   --pr-progress-ring-stroke: 6px;
   --pr-icon-scale: 1.5;
   --pr-symbol-well-size: 36px;

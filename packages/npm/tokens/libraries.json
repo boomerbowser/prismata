@@ -57,7 +57,7 @@
     {
       "key": "swiftui",
       "platform": "swiftui",
-      "name": null,
+      "name": "Prismata SwiftUI",
       "framework": "SwiftUI",
       "status": "planned",
       "stage": null,
@@ -69,7 +69,7 @@
     {
       "key": "compose",
       "platform": "compose",
-      "name": null,
+      "name": "Prismata Compose",
       "framework": "Jetpack Compose",
       "status": "planned",
       "stage": null,

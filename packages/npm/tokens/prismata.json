@@ -1,5 +1,5 @@
 {
-  "version": "5.17.0",
+  "version": "5.18.0",
   "name": "Prismata",
   "basis": "Prismata Sketch baseline (R-58); Meridian Digital design system",
   "default": {
@@ -1712,17 +1712,19 @@
       "seriesChroma": 0.18,
       "seriesHueOffset": 30,
       "seriesContrast": 3,
+      "lineStroke": 2.5,
       "stroke": 2,
+      "fineStroke": 1.5,
       "hairline": 1,
       "pointMin": 6,
       "pointMax": 18,
       "barRadius": 4,
       "cellGap": 2,
-      "ringThickness": 0.32,
-      "fillOpacity": 0.25,
-      "linkOpacity": 0.45,
+      "ringThickness": 0.4,
+      "fillOpacity": 0.24,
+      "linkOpacity": 0.35,
       "intensitySteps": 5,
-      "gaugeSweep": 270
+      "gaugeSweep": 180
     },
     "progress": {
       "ringStroke": 6

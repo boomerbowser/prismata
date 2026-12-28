@@ -1,4 +1,4 @@
-// Prismata 5.17.0 design tokens.
+// Prismata 5.18.0 design tokens.
 // Generated from baseline/record/values.json. Do not edit by hand.
 
 object PrismataToken {
@@ -196,17 +196,19 @@ object PrismataToken {
     const val chartSeriesChroma = "0.18"
     const val chartSeriesHueOffset = "30"
     const val chartSeriesContrast = "3"
+    const val chartLineStroke = "2.5px"
     const val chartStroke = "2px"
+    const val chartFineStroke = "1.5px"
     const val chartHairline = "1px"
     const val chartPointMin = "6px"
     const val chartPointMax = "18px"
     const val chartBarRadius = "4px"
     const val chartCellGap = "2px"
-    const val chartRingThickness = "0.32"
-    const val chartFillOpacity = "0.25"
-    const val chartLinkOpacity = "0.45"
+    const val chartRingThickness = "0.4"
+    const val chartFillOpacity = "0.24"
+    const val chartLinkOpacity = "0.35"
     const val chartIntensitySteps = "5"
-    const val chartGaugeSweep = "270"
+    const val chartGaugeSweep = "180"
     const val progressRingStroke = "6px"
     const val progressBarStillSegmentWidth = "0.4"
     const val progressBarStillSegmentCentre = "0.5"

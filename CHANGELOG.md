@@ -6,6 +6,37 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.18.0] - 2026-12-28
+
+Prismata 5.18 sets five chart values to what the Charts board draws. Each was measured from the board's
+builder; the libraries found the differences (D-50). A chart drawn from core's values changes with them.
+
+### Changed
+
+- **A chart's line is 2.5pt, and thin parts are 1.5pt.** The board draws three stroke weights where core
+  had one. `component.chart.lineStroke` (2.5) is the line of a line or area chart.
+  `component.chart.stroke` stays 2 and is now a radar polygon's edge and a spark line.
+  `component.chart.fineStroke` (1.5) is a candle's wicks and outline, a box plot and an outlier's ring.
+  The web publishes `--pr-chart-line-stroke` and `--pr-chart-fine-stroke` beside `--pr-chart-stroke`.
+- **`component.chart.ringThickness` is 0.4**, from 0.32: the board's donut has a hole six tenths of its
+  radius.
+- **`component.chart.gaugeSweep` is 180**, from 270: the board's gauge is a half circle over the top, with
+  the value inside it and the range's ends under the arc's ends.
+- **`component.chart.linkOpacity` is 0.35**, from 0.45, and **`component.chart.fillOpacity` is 0.24**,
+  from 0.25.
+
+### Fixed
+
+- `tokens/libraries.json` names Prismata SwiftUI and Prismata Compose, which had no name.
+- The overlay surface's description calls the five overlays overlays (R-61), where it still said
+  "Mirage-family options".
+
+### Still different from the board
+
+- Heat cells, the calendar heatmap and the geo map: the board tints series 1 and core's ramp is built on
+  the primary. It follows in its own release, since the ramp is also made by the palette generator and
+  its Rust port.
+
 ## [5.17.0] - 2026-12-27
 
 Prismata 5.17 adds core's package for Kotlin, which Prismata Compose will take core from. It is built and
