@@ -56,7 +56,7 @@ fn every_state_of_every_entry_resolves_to_one_family() {
             );
         }
     }
-    assert_eq!((entries, states), (284, 1012));
+    assert_eq!((entries, states), (284, 1067));
 }
 
 #[test]

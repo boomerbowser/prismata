@@ -4262,6 +4262,14 @@
     "at-rest": {
      "family": "rest"
     },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Node 2": {
+       "family": "convex"
+      }
+     }
+    },
     "expanded": {
      "family": "dipped",
      "parts": {

@@ -1,5 +1,5 @@
 {
-  "version": "5.24.0",
+  "version": "5.25.0",
   "name": "Prismata",
   "basis": "Prismata Sketch baseline (R-58); Meridian Digital design system",
   "default": {
@@ -2676,6 +2676,22 @@
     "frostGrain": {
       "$description": "Frost's grain, assets/grain.svg, repeats every `tile` pt at material.grainOpacity.",
       "tile": 160
+    }
+  },
+  "pointerStates": {
+    "$description": "Pointer states (HP-1). `contrast`: in each of `modes`, a hovered button pad of a variant in `pads` is its role mixed `amount` toward black, so the label over hover's lights reads at 4.5:1, and a finished checkout step's words take the primary role mixed the same way; in every other mode both are the role as it is. The resolver gives them as `--pr-button-hover-primary`, `--pr-button-hover-secondary` and `--pr-step-done-ink`. `rail.inset`: a navigation rail's hovered entry is the hover face, and its pressed entry a dipped patch, set this many pt inside the entry's row on each side; the rail's one raised pill stays on the current entry.",
+    "contrast": {
+      "amount": 0.04,
+      "modes": [
+        "light"
+      ],
+      "pads": [
+        "primary",
+        "secondary"
+      ]
+    },
+    "rail": {
+      "inset": 4
     }
   },
   "floors": {

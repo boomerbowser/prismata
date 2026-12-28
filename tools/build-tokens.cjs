@@ -610,6 +610,14 @@ function buildFlat(tokens) {
       sheen: { angle: L.sheen.angle, size: L.sheen.size, restPosition: L.sheen.restPosition, stops: drawn, colour: L.sheen.colour },
       glow: L.glow, tint: L.tint,
     };
+    /* HP-1 (Meridian, 28 December 2026): the two pointer-state values a state family does not hold, at the
+       record's own paths. */
+    const HP = seed.pointerStates;
+    flat.pointerStates = {
+      $description: 'Pointer states (HP-1). `contrast`: in each of `modes`, a hovered button pad of a variant in `pads` is its role mixed `amount` toward black, so the label over hover\'s lights reads at 4.5:1, and a finished checkout step\'s words take the primary role mixed the same way; in every other mode both are the role as it is. The resolver gives them as `--pr-button-hover-primary`, `--pr-button-hover-secondary` and `--pr-step-done-ink`. `rail.inset`: a navigation rail\'s hovered entry is the hover face, and its pressed entry a dipped patch, set this many pt inside the entry\'s row on each side; the rail\'s one raised pill stays on the current entry.',
+      contrast: { amount: HP.contrast.amount, modes: HP.contrast.modes, pads: HP.contrast.pads },
+      rail: { inset: HP.rail.inset },
+    };
   }
   /* The spacing floors (R-41, R-46, R-50), the spacing steps and the rooms (RS-1) and the colour
      atmosphere's rule (R-52, R-54), carried whole with each dimension or number as its bare value, for

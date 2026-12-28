@@ -525,6 +525,7 @@
       "anatomy": "A Resin shell holding a tile label and a chevron right glyph.",
       "states": [
         "at-rest",
+        "hover",
         "pressed",
         "focus-visible",
         "disabled"
@@ -590,6 +591,7 @@
       "anatomy": "A Resin panel holding two rows.",
       "states": [
         "at-rest",
+        "hover",
         "dragging",
         "drop-target",
         "focus-visible"

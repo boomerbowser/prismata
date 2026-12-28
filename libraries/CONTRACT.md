@@ -80,7 +80,7 @@ Prismata specifies appearance. Products bring their own accessible primitives: f
 
 ### The states as data: `states.json`
 
-`@prismata/core/states` carries the ten state families, the family of each of the 1,012
+`@prismata/core/states` carries the ten state families, the family of each of the 1,067
 catalogue states, the neutral recipes (`control.states`, `selectedTint`, `darkProposals`,
 `skeleton`, `progressBar`) and, for every palette and mode, the resolved layers at the
 default elevation (P-38 A). A library either resolves the recipes for its own elevation
@@ -90,6 +90,13 @@ whole shell on hover, the pad squeezed by 1pt when pressed, the selected tint un
 label, a held control that never reads as disabled, the R-44 dark refinements, the 25pt
 loading slot, and one skeleton band across the group. A library asks `stateFamilyFor` (or
 reads the map) instead of keeping its own table.
+
+The pointer states of HP-1 (Meridian, 28 December 2026) are in the same data. The component
+model names the part each new `hover` or `pressed` state bends (`states.<state>.parts`), and
+the resolved values give a hovered primary or secondary pad (`hover.pads`) and a finished
+checkout step's ink (`stepDoneInk`) for every palette and mode: 4% darker in light mode, the role
+itself in dark. A rail's hovered or pressed entry sits `pointerStates.rail.inset` inside its
+row and is never a second raised pill.
 
 ## 5. Ship your own evidence.
 

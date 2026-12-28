@@ -3532,6 +3532,13 @@
        "family": "focus"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Node 2": {
+       "family": "convex"
+      }
+     }
     }
    }
   },

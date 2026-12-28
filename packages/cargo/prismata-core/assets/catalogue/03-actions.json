@@ -341,6 +341,7 @@
       "anatomy": "A Resin shell, its light, a Haze pad in the primary colour and a glyph. When open, three actions above it, each a Resin shell, its light, a Haze pad and a label.",
       "states": [
         "closed",
+        "hover",
         "open",
         "pressed",
         "focus-visible"

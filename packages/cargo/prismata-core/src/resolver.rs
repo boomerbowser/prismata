@@ -1460,6 +1460,36 @@ fn state_tokens(
             text_of(member(member(states, "pressed"), "padSqueeze"))
         ),
     );
+    // HP-1: in the modes the record names, a hovered primary or secondary pad and a finished
+    // checkout step's words are mixed toward black, so the label over hover's lights reads at
+    // 4.5:1. In every other mode they are the role as it is.
+    let contrast = data(&["pointerStates", "contrast"]);
+    let darker = member(contrast, "modes")
+        .as_array()
+        .unwrap_or(&[])
+        .iter()
+        .any(|m| m.as_str() == Some(mode));
+    let amount = num_of(member(contrast, "amount"));
+    let hover_ink = |t: &Tokens, role: &str| -> Result<JsValue, JsError> {
+        if darker {
+            let c = mix_rgb(role_rgb(t, role)?, [0.0; 3], amount);
+            Ok(JsValue::String(format!(
+                "rgb({}, {}, {})",
+                n(c[0]),
+                n(c[1]),
+                n(c[2])
+            )))
+        } else {
+            Ok(token(t, role))
+        }
+    };
+    for role in member(contrast, "pads").as_array().unwrap_or(&[]) {
+        let role = role.as_str().unwrap_or("undefined");
+        let value = hover_ink(t, role)?;
+        t.set(&format!("--pr-button-hover-{role}"), value);
+    }
+    let done = hover_ink(t, "primary")?;
+    t.set("--pr-step-done-ink", done);
     // Hover's convex shell, and the bulge across the pad.
     let hover = member(states, "hover");
     let convex_node = member(hover, "convex");

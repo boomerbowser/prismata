@@ -428,6 +428,7 @@
       "anatomy": "A Resin panel holding a block title and three rows.",
       "states": [
         "at-rest",
+        "hover",
         "playing",
         "dragging",
         "focus-visible"
@@ -619,9 +620,10 @@
     {
       "id": "pricing-block",
       "name": "Pricing block",
-      "anatomy": "A Resin panel holding a Haze starter card with a plan, a plan price and a choose button; a Haze team card when at rest or focus visible; a raised Haze team card raised when recommended; a plan 2 name; a plan 2 price; and a choose button in the primary colour. Recommended marks the team card raised with the info pair.",
+      "anatomy": "A Resin panel holding a Haze starter card with a plan, a plan price and a choose button; a Haze team card when at rest, focus visible or hover; a raised Haze team card raised when recommended; a plan 2 name; a plan 2 price; and a choose button in the primary colour. Recommended marks the team card raised with the info pair.",
       "states": [
         "at-rest",
+        "hover",
         "recommended",
         "focus-visible"
       ],

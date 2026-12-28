@@ -215,6 +215,14 @@
     "at-rest": {
      "family": "rest"
     },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Increase": {
+       "family": "convex"
+      }
+     }
+    },
     "focus-visible": {
      "family": "focus",
      "parts": {
@@ -479,6 +487,14 @@
    "states": {
     "at-rest": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Option 2": {
+       "family": "convex"
+      }
+     }
     },
     "selected": {
      "family": "dipped",
@@ -1525,6 +1541,14 @@
     "at-rest": {
      "family": "rest"
     },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Step 2": {
+       "family": "convex"
+      }
+     }
+    },
     "current": {
      "family": "dipped",
      "parts": {
@@ -1757,6 +1781,14 @@
    "states": {
     "at-rest": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Option 1": {
+       "family": "convex"
+      }
+     }
     },
     "selected": {
      "family": "dipped",
@@ -2311,6 +2343,14 @@
     "at-rest": {
      "family": "rest"
     },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Option 1": {
+       "family": "convex"
+      }
+     }
+    },
     "selected": {
      "family": "dipped",
      "parts": {
@@ -2459,6 +2499,14 @@
    "states": {
     "at-rest": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Wishlist": {
+       "family": "convex"
+      }
+     }
     },
     "saved": {
      "family": "dipped",
@@ -3089,6 +3137,14 @@
     "at-rest": {
      "family": "rest"
     },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Chip M": {
+       "family": "convex"
+      }
+     }
+    },
     "applied": {
      "family": "content",
      "parts": {
@@ -3249,6 +3305,14 @@
    "states": {
     "at-rest": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Shell": {
+       "family": "convex"
+      }
+     }
     },
     "focus-visible": {
      "family": "focus",

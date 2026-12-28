@@ -2622,6 +2622,14 @@
     "idle": {
      "family": "rest"
     },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Shell": {
+       "family": "convex"
+      }
+     }
+    },
     "focus": {
      "family": "focus"
     },
@@ -2750,6 +2758,14 @@
    "states": {
     "at-rest": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Shell": {
+       "family": "convex"
+      }
+     }
     },
     "focus-visible": {
      "family": "focus"
@@ -2966,6 +2982,14 @@
     "idle": {
      "family": "rest"
     },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Shell": {
+       "family": "convex"
+      }
+     }
+    },
     "focus": {
      "family": "focus"
     },
@@ -3168,6 +3192,14 @@
     "at-rest": {
      "family": "rest"
     },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Shell": {
+       "family": "convex"
+      }
+     }
+    },
     "focus-visible": {
      "family": "focus"
     },
@@ -3340,7 +3372,8 @@
        "when": [
         "idle",
         "focus",
-        "disabled"
+        "disabled",
+        "hover"
        ]
       },
       {
@@ -3447,6 +3480,14 @@
    "states": {
     "idle": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Shell": {
+       "family": "convex"
+      }
+     }
     },
     "focus": {
      "family": "focus"
@@ -3673,6 +3714,14 @@
     "idle": {
      "family": "rest"
     },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Shell": {
+       "family": "convex"
+      }
+     }
+    },
     "open": {
      "family": "dipped"
     },
@@ -3754,7 +3803,8 @@
         "default",
         "selected",
         "filtering",
-        "disabled"
+        "disabled",
+        "hover"
        ],
        "parts": [
         {
@@ -3783,7 +3833,8 @@
          "when": [
           "default",
           "filtering",
-          "disabled"
+          "disabled",
+          "hover"
          ]
         },
         {
@@ -3803,14 +3854,20 @@
        "when": [
         "default",
         "selected",
-        "disabled"
+        "disabled",
+        "hover"
        ],
        "parts": [
         {
          "name": "Face",
          "kind": "face",
          "surface": "haze",
-         "drawnAs": "Haze"
+         "drawnAs": "Haze",
+         "when": [
+          "default",
+          "selected",
+          "disabled"
+         ]
         },
         {
          "name": "Text",
@@ -3829,7 +3886,8 @@
        "when": [
         "default",
         "selected",
-        "disabled"
+        "disabled",
+        "hover"
        ],
        "parts": [
         {
@@ -3894,6 +3952,14 @@
    "states": {
     "default": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Item 2": {
+       "family": "convex"
+      }
+     }
     },
     "selected": {
      "family": "dipped"
@@ -4010,6 +4076,14 @@
    "states": {
     "unchecked": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Shell": {
+       "family": "convex"
+      }
+     }
     },
     "checked": {
      "family": "dipped",
@@ -4137,6 +4211,14 @@
    "states": {
     "unselected": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Shell": {
+       "family": "convex"
+      }
+     }
     },
     "selected": {
      "family": "dipped",
@@ -4331,6 +4413,14 @@
     "default": {
      "family": "rest"
     },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Option 2": {
+       "family": "convex"
+      }
+     }
+    },
     "invalid": {
      "family": "signal",
      "parts": {
@@ -4510,6 +4600,14 @@
     "default": {
      "family": "rest"
     },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Option 2": {
+       "family": "convex"
+      }
+     }
+    },
     "invalid": {
      "family": "signal",
      "parts": {
@@ -4595,6 +4693,14 @@
    "states": {
     "off": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Track": {
+       "family": "convex"
+      }
+     }
     },
     "on": {
      "family": "dipped",
@@ -4995,6 +5101,14 @@
     "at-rest": {
      "family": "rest"
     },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Swatch": {
+       "family": "convex"
+      }
+     }
+    },
     "selected": {
      "family": "dipped",
      "parts": {
@@ -5051,7 +5165,8 @@
        "drawnAs": "Selection ring",
        "when": [
         "at-rest",
-        "focus-visible"
+        "focus-visible",
+        "hover"
        ]
       },
       {
@@ -5078,7 +5193,8 @@
        "drawnAs": "Dipped",
        "when": [
         "at-rest",
-        "focus-visible"
+        "focus-visible",
+        "hover"
        ]
       }
      ]
@@ -5179,6 +5295,14 @@
     "at-rest": {
      "family": "rest"
     },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Swatch 2": {
+       "family": "convex"
+      }
+     }
+    },
     "selected": {
      "family": "dipped",
      "parts": {
@@ -5265,7 +5389,8 @@
           "selected",
           "today",
           "disabled",
-          "out-of-month"
+          "out-of-month",
+          "hover"
          ]
         },
         {
@@ -5339,7 +5464,8 @@
           "selected",
           "today",
           "disabled",
-          "out-of-month"
+          "out-of-month",
+          "hover"
          ]
         },
         {
@@ -5376,7 +5502,8 @@
           "selected",
           "today",
           "disabled",
-          "out-of-month"
+          "out-of-month",
+          "hover"
          ]
         },
         {
@@ -5393,6 +5520,14 @@
    "states": {
     "default": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Cell 2": {
+       "family": "convex"
+      }
+     }
     },
     "selected": {
      "family": "dipped",
@@ -5880,6 +6015,14 @@
     "at-rest": {
      "family": "rest"
     },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Cell 2": {
+       "family": "convex"
+      }
+     }
+    },
     "selected": {
      "family": "dipped",
      "parts": {
@@ -6055,6 +6198,14 @@
     "at-rest": {
      "family": "rest"
     },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Cell 2": {
+       "family": "convex"
+      }
+     }
+    },
     "selected": {
      "family": "dipped",
      "parts": {
@@ -6229,6 +6380,14 @@
    "states": {
     "at-rest": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Cell 2": {
+       "family": "convex"
+      }
+     }
     },
     "selected": {
      "family": "dipped",
@@ -6421,6 +6580,14 @@
    "states": {
     "at-rest": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Shell": {
+       "family": "convex"
+      }
+     }
     },
     "focus-visible": {
      "family": "focus"
@@ -6617,6 +6784,17 @@
     "default": {
      "family": "rest"
     },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Start": {
+       "family": "convex"
+      },
+      "End": {
+       "family": "convex"
+      }
+     }
+    },
     "focus": {
      "family": "focus"
     },
@@ -6699,6 +6877,14 @@
     "at-rest": {
      "family": "rest"
     },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Thumb": {
+       "family": "convex"
+      }
+     }
+    },
     "dragging": {
      "family": "dipped"
     },
@@ -6770,6 +6956,14 @@
    "states": {
     "at-rest": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Thumb": {
+       "family": "convex"
+      }
+     }
     },
     "dragging": {
      "family": "dipped",
@@ -6858,6 +7052,14 @@
     "at-rest": {
      "family": "rest"
     },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Body": {
+       "family": "convex"
+      }
+     }
+    },
     "dragging": {
      "family": "dipped",
      "parts": {
@@ -6920,6 +7122,14 @@
    "states": {
     "at-rest": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Thumb": {
+       "family": "convex"
+      }
+     }
     },
     "dragging": {
      "family": "dipped",
@@ -6986,6 +7196,14 @@
    "states": {
     "at-rest": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Thumb": {
+       "family": "convex"
+      }
+     }
     },
     "dragging": {
      "family": "dipped",
@@ -7107,13 +7325,22 @@
      "when": [
       "empty",
       "disabled",
-      "pressed"
+      "pressed",
+      "hover"
      ]
     }
    ],
    "states": {
     "empty": {
      "family": "content"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Choose": {
+       "family": "convex"
+      }
+     }
     },
     "selected": {
      "family": "content"
@@ -7245,13 +7472,22 @@
      "when": [
       "idle",
       "selecting",
-      "focus-visible"
+      "focus-visible",
+      "hover"
      ]
     }
    ],
    "states": {
     "idle": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Choose": {
+       "family": "convex"
+      }
+     }
     },
     "selecting": {
      "family": "dipped",
@@ -7357,7 +7593,8 @@
           "idle",
           "accepting",
           "rejecting",
-          "disabled"
+          "disabled",
+          "hover"
          ]
         },
         {
@@ -7373,6 +7610,14 @@
    "states": {
     "idle": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Shell": {
+       "family": "convex"
+      }
+     }
     },
     "accepting": {
      "family": "convex"
@@ -7459,7 +7704,8 @@
           "idle",
           "drag-over",
           "rejected",
-          "focus-visible"
+          "focus-visible",
+          "hover"
          ]
         },
         {
@@ -7475,6 +7721,14 @@
    "states": {
     "idle": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Shell": {
+       "family": "convex"
+      }
+     }
     },
     "drag-over": {
      "family": "convex"

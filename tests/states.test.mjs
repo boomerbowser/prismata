@@ -120,7 +120,7 @@ test("every state value in the baseline's record is carried: 0 misses, 8 palette
   const { misses, total, matched } = stateDistance();
   assert.deepEqual(misses.slice(0, 5), []);
   assert.equal(matched, total);
-  assert.equal(total, 8 * 2 * 31, `${total} state values compared`);
+  assert.equal(total, 8 * 2 * 34, `${total} state values compared`); // 31, and HP-1's two hovered pads and finished step
 });
 
 test('state shadows are aligned: default, hover, pressed and loading share one geometry per index, padded with transparent twins', () => {
@@ -243,7 +243,7 @@ test('STATE_FAMILIES lists the ten families, in the record\'s order', () => {
   assert.deepEqual(Object.keys(seed.stateFamilies.families), FAMILIES);
 });
 
-test('stateFamilyFor reproduces every (component, state) pair of the record (1,008 catalogue states plus the 4 added ones)', () => {
+test('stateFamilyFor reproduces every (component, state) pair of the record (1,008 catalogue states plus the 59 that 19A and HP-1 added)', () => {
   let n = 0;
   const wrong = [];
   for (const c of seed.stateMap) {
@@ -254,7 +254,7 @@ test('stateFamilyFor reproduces every (component, state) pair of the record (1,0
     }
   }
   assert.equal(n, seed.catalogueCounts.states + seed.catalogueCounts.addedStates);
-  assert.equal(n, 1012);
+  assert.equal(n, 1067);
   assert.deepEqual(wrong, []);
 });
 
@@ -290,12 +290,12 @@ test('general state names fall back to their family, whatever the component', ()
   }
 });
 
-test('tokens/states.json carries the record: families, 284 components, 1,012 states (1,008 + 4 added), neutral recipes', () => {
+test('tokens/states.json carries the record: families, 284 components, 1,067 states (1,008, 4 from 19A and 55 from HP-1), neutral recipes', () => {
   const doc = json('packages/npm/tokens/states.json');
   assert.deepEqual(doc.stateFamilies, seed.stateFamilies);
   assert.equal(doc.components.length, 284);
   assert.deepEqual(doc.components, seed.stateMap);
-  assert.equal(doc.components.reduce((n, c) => n + Object.keys(c.states).length, 0), 1012);
+  assert.equal(doc.components.reduce((n, c) => n + Object.keys(c.states).length, 0), 1067);
   assert.deepEqual(doc.recipes.control.states, seed.control.states);
   assert.deepEqual(doc.recipes.control.selectedTint, seed.selectedTint);
   assert.deepEqual(doc.recipes.control.darkProposals, seed.darkProposals);
@@ -330,6 +330,8 @@ test('tokens/states.json resolves default-elevation layers for 8 palettes x 2 mo
       assert.equal(entry.hover.convex, t['--pr-button-hover-convex']);
       assert.equal(entry.hover.face, t['--pr-button-hover-face']);
       assert.equal(entry.hover.faceShadow, t['--pr-button-hover-face-shadow']);
+      assert.deepEqual(entry.hover.pads, { primary: t['--pr-button-hover-primary'], secondary: t['--pr-button-hover-secondary'] });
+      assert.equal(entry.stepDoneInk, t['--pr-step-done-ink']);
       assert.equal(entry.selectedTint, t['--pr-selected-tint']);
       assert.equal(entry.skeleton.bone, t['--pr-skeleton-bone']);
       assert.equal(entry.skeleton.glint, t['--pr-skeleton-glint']);
@@ -523,12 +525,11 @@ test('R-12: reduced motion holds the ring still at its rest rotation; R-13: an i
 
 /* ---- Task 7: selected tint, Stage 1 dark leftovers, [data-prismata-state], passive raised, dipped pressed ---- */
 
-test('R-48 19A: button-group, copy-button, rating and file-input take the dipped pressed state, in the record\'s order', () => {
+test('R-48 19A and HP-1: the catalogue names every state the baseline draws for a component, in the record\'s order', () => {
   const catalogue = readdirCatalogue();
-  for (const id of ['button-group', 'copy-button', 'rating', 'file-input']) {
-    const entry = catalogue.find((c) => c.id === id);
-    assert.deepEqual(entry.states, Object.keys(seed.stateMap.find((c) => c.id === id).states), id);
-  }
+  assert.equal(catalogue.length, seed.stateMap.length);
+  for (const entry of catalogue) assert.deepEqual(entry.states, Object.keys(seed.stateMap.find((c) => c.id === entry.id).states), entry.id);
+  for (const id of ['button-group', 'copy-button', 'rating', 'file-input']) assert.ok(catalogue.find((c) => c.id === id).states.includes('pressed'), id);
 });
 
 const SELECTED = /\[aria-(pressed|selected|checked)=true\]|\[data-prismata-state=selected\]/;
@@ -723,4 +724,73 @@ test('a status badge is framed in Frost, whichever element wears it (06 Data dis
   assert.ok(rules.some((r) => r.selector === ':is(span,div).pr-status>span:first-child' && r.body.includes('height:27px')), 'the symbol well is the first child only, so the word may be a span');
   const map = JSON.parse(readFileSync(new URL('../packages/npm/web/map.json', import.meta.url), 'utf8')).components['status-badge'].parts.Shell;
   assert.ok(['span', 'div'].includes(map.element) && /\bpr-status\b/.test(map.class), 'the web map\'s element is one the rule paints');
+});
+
+/* HP-1 (Meridian, 28 December 2026): hover on 52 components, a pressed navigation entry, the rail's entry
+   without a second raised pill, and hovered fills 4% darker in light mode. */
+test('HP-1: the hovered pads and the finished step are the record\'s mix in light mode and the role itself in dark', () => {
+  const core = createRequire(import.meta.url)('../packages/npm/assets/prismata.js');
+  const HC = seed.pointerStates.contrast;
+  assert.deepEqual(flat().pointerStates.contrast, { amount: HC.amount, modes: HC.modes, pads: HC.pads });
+  assert.equal(flat().pointerStates.rail.inset, seed.pointerStates.rail.inset);
+  assert.deepEqual([HC.amount, HC.modes, HC.pads], [0.04, ['light'], ['primary', 'secondary']]);
+  for (const palette of Object.keys(seed.palettes)) for (const mode of ['light', 'dark']) {
+    const t = core.resolve({ palette }, mode), want = (role) => {
+      const rgb = seed.palettes[palette][mode].colours[role].rgb;
+      return HC.modes.includes(mode) ? `rgb(${rgb.map((v) => Math.round(v * (1 - HC.amount))).join(', ')})` : t[`--pr-${role}`];
+    };
+    for (const role of HC.pads) assert.equal(t[`--pr-button-hover-${role}`], want(role), `${palette} ${mode} ${role}`);
+    assert.equal(t['--pr-step-done-ink'], want('primary'), `${palette} ${mode} finished step`);
+    if (mode === 'dark') assert.equal(t['--pr-button-hover-primary'], t['--pr-primary'], `${palette}: dark mode keeps the role`);
+    else assert.notEqual(t['--pr-button-hover-secondary'], t['--pr-secondary'], `${palette}: light mode darkens`);
+    // the label on the hovered pad never reads worse than on the resting one
+    const hex = (css) => (css[0] === '#' ? css : '#' + css.match(/\d+/g).slice(0, 3).map((v) => Number(v).toString(16).padStart(2, '0')).join(''));
+    for (const role of HC.pads) assert.ok(core.contrast(t[`--pr-on-${role}`], hex(t[`--pr-button-hover-${role}`])) >= core.contrast(t[`--pr-on-${role}`], t[`--pr-${role}`]), `${palette} ${mode} ${role} contrast`);
+  }
+});
+
+test('HP-1: the stylesheet paints the hovered pad, and not while pressed, loading, selected or in another state', () => {
+  const rules = cssRules(COMPONENT);
+  // both live rules sit where a pointer can hover: between the hover block's opening and the danger rim that follows them in it
+  const sheet = read(COMPONENT), open = sheet.indexOf('@media(hover:hover) {\n:is(button,a):not([aria-disabled=true])'), close = sheet.indexOf('\n}\n}\n', open);
+  assert.ok(open > 0 && close > open, 'the hover block');
+  for (const role of ['primary', 'secondary']) { const at = sheet.indexOf(`.pr-button.${role}:hover:not(:active`); assert.ok(at > open && at < close, `${role}: inside @media(hover:hover)`); }
+  assert.ok(!rules.some((r) => /\.pr-button::before$/.test(r.selector) && r.body.includes('background-color')), 'the pad gains no movement of its own: its colour changes with the state');
+  for (const role of ['primary', 'secondary']) {
+    const live = ruleWith(rules, new RegExp(`\\.pr-button\\.${role}:hover:not\\(:active,:disabled,\\[aria-busy=true\\],\\[data-prismata-state\\],\\[aria-pressed=true\\],\\[aria-selected=true\\],\\[aria-checked=true\\]\\)::before$`), `background:var(--pr-button-hover-${role},var(--pr-${role}))`);
+    assert.ok(live, `${role}: live hover`);
+    assert.ok(ruleWith(rules, new RegExp(`^\\.pr-button\\.${role}\\[data-prismata-state=convex\\]::before$`), `background:var(--pr-button-hover-${role},var(--pr-${role}))`), `${role}: the state set by a library`);
+  }
+});
+
+test('HP-1: the model says where each new state bends, and the rail\'s entry carries its inset', () => {
+  const model = Object.fromEntries(readdirSync(resolve(ROOT, 'packages/npm/tokens/components')).filter((f) => f !== 'index.json').flatMap((f) => (json(`packages/npm/tokens/components/${f}`).components || []).map((c) => [c.id, c])));
+  const hov = Object.values(seed.pointerStates.hover.families).flatMap((f) => f.ids);
+  assert.equal(hov.length, 52);
+  for (const id of hov) assert.equal(model[id].states.hover.family, 'convex', id);
+  for (const id of seed.pointerStates.pressed.ids) assert.equal(model[id].states.pressed.family, 'dipped', id);
+  const rail = model['nav-rail'];
+  assert.deepEqual(rail.states.hover.parts, { 'Destination 2': { family: 'convex' } });
+  assert.deepEqual(rail.states.pressed.parts, { 'Destination 2': { family: 'dipped' } });
+  const entry = rail.parts[0].parts.find((p) => p.name === 'Destination 2');
+  assert.deepEqual(entry.geometry, { stateInset: 'pointerStates.rail.inset' });
+  assert.ok(!entry.parts.some((p) => p.kind === 'shell' || p.drawnAs === 'Shell'), 'a hovered or pressed rail entry is no second raised pill');
+  assert.equal(json('packages/npm/tokens/geometry.json').paths['pointerStates.rail.inset'].value, 4);
+  // a group or a set of cells names the one member that bends
+  for (const [id, part] of [['checkbox-group', 'Option 2'], ['date-picker', 'Cell 2'], ['stepper', 'Step 2'], ['quantity-stepper', 'Increase'], ['pricing-block', 'Choose 1'], ['drag-handle', 'Grip']]) assert.equal(model[id].states.hover.parts[part].family, 'convex', id);
+});
+
+test('HP-1: a pressed navigation link and a pressed dock destination dip without the selected tint', () => {
+  const rules = cssRules(COMPONENT);
+  const link = rules.find((r) => r.selector.startsWith('.pr-nav-item:is(:active,[data-prismata-state=dipped]):not('));
+  assert.ok(link, 'the pressed link');
+  for (const part of ['background:var(--pr-resin-fill)', 'box-shadow:var(--pr-shadow-dipped)', 'color:var(--pr-text)']) assert.ok(link.body.includes(part), part);
+  assert.ok(!link.body.includes('selected-tint') && !link.body.includes('font-weight'), 'no tint and no heavier label: pressed is not current');
+  for (const kept of ['[aria-current]:not([aria-current=false])', '[aria-selected=true]', '[aria-pressed=true]', '[aria-disabled=true]']) assert.ok(link.selector.includes(kept), `the current or disabled entry keeps its own look: ${kept}`);
+  const order = rules.map((r) => r.selector);
+  assert.ok(order.indexOf(link.selector) > order.findIndex((s) => s.startsWith('.pr-nav-item:is(:hover,[data-prismata-state=convex])')), 'pressed comes after hover, so it wins while the pointer is over the entry');
+  const dock = rules.find((r) => r.selector.startsWith('.pr-dock :is(button:not(') && r.selector.endsWith(':is(:active,[data-prismata-state=dipped])'));
+  assert.ok(dock, 'the pressed destination');
+  assert.ok(dock.body.includes('box-shadow:var(--pr-shadow-dipped)') && !dock.body.includes('selected-tint'), 'dipped, no tint');
+  assert.ok(order.indexOf(dock.selector) > order.findIndex((s) => s.startsWith('.pr-dock :is(button:not(') && s.endsWith(':is(:hover,[data-prismata-state=convex])')), 'after hover');
 });

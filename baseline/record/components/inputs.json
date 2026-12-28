@@ -2142,6 +2142,13 @@
        "signal": "danger"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Shell": {
+       "family": "convex"
+      }
+     }
     }
    }
   },
@@ -2234,6 +2241,13 @@
      "parts": {
       "Well": {
        "signal": "danger"
+      }
+     }
+    },
+    "hover": {
+     "parts": {
+      "Shell": {
+       "family": "convex"
       }
      }
     }
@@ -2423,6 +2437,13 @@
        "signal": "danger"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Shell": {
+       "family": "convex"
+      }
+     }
     }
    }
   },
@@ -2588,6 +2609,13 @@
        "signal": "danger"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Shell": {
+       "family": "convex"
+      }
+     }
     }
    }
   },
@@ -2722,7 +2750,8 @@
        "when": [
         "idle",
         "focus",
-        "disabled"
+        "disabled",
+        "hover"
        ]
       },
       {
@@ -2838,6 +2867,13 @@
      "parts": {
       "Well": {
        "signal": "danger"
+      }
+     }
+    },
+    "hover": {
+     "parts": {
+      "Shell": {
+       "family": "convex"
       }
      }
     }
@@ -3014,7 +3050,15 @@
      ]
     }
    ],
-   "states": {}
+   "states": {
+    "hover": {
+     "parts": {
+      "Shell": {
+       "family": "convex"
+      }
+     }
+    }
+   }
   },
   {
    "id": "transfer",
@@ -3057,7 +3101,8 @@
         "default",
         "selected",
         "filtering",
-        "disabled"
+        "disabled",
+        "hover"
        ],
        "parts": [
         {
@@ -3086,7 +3131,8 @@
          "when": [
           "default",
           "filtering",
-          "disabled"
+          "disabled",
+          "hover"
          ]
         },
         {
@@ -3106,14 +3152,20 @@
        "when": [
         "default",
         "selected",
-        "disabled"
+        "disabled",
+        "hover"
        ],
        "parts": [
         {
          "name": "Face",
          "kind": "face",
          "surface": "haze",
-         "drawnAs": "Haze"
+         "drawnAs": "Haze",
+         "when": [
+          "default",
+          "selected",
+          "disabled"
+         ]
         },
         {
          "name": "Text",
@@ -3132,7 +3184,8 @@
        "when": [
         "default",
         "selected",
-        "disabled"
+        "disabled",
+        "hover"
        ],
        "parts": [
         {
@@ -3193,7 +3246,16 @@
      },
      "role": "action"
     }
-   ]
+   ],
+   "states": {
+    "hover": {
+     "parts": {
+      "Item 2": {
+       "family": "convex"
+      }
+     }
+    }
+   }
   },
   {
    "id": "checkbox",
@@ -3299,6 +3361,13 @@
        "tint": "selected"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Shell": {
+       "family": "convex"
+      }
+     }
     }
    }
   },
@@ -3389,6 +3458,13 @@
      "parts": {
       "Well": {
        "tint": "selected"
+      }
+     }
+    },
+    "hover": {
+     "parts": {
+      "Shell": {
+       "family": "convex"
       }
      }
     }
@@ -3550,6 +3626,13 @@
        "signal": "danger"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Option 2": {
+       "family": "convex"
+      }
+     }
     }
    }
   },
@@ -3709,6 +3792,13 @@
        "signal": "danger"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Option 2": {
+       "family": "convex"
+      }
+     }
     }
    }
   },
@@ -3777,6 +3867,13 @@
       },
       "Thumb": {
        "at": "end"
+      }
+     }
+    },
+    "hover": {
+     "parts": {
+      "Track": {
+       "family": "convex"
       }
      }
     }
@@ -4061,6 +4158,13 @@
        "family": "focus"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Swatch": {
+       "family": "convex"
+      }
+     }
     }
    }
   },
@@ -4087,7 +4191,8 @@
        "drawnAs": "Selection ring",
        "when": [
         "at-rest",
-        "focus-visible"
+        "focus-visible",
+        "hover"
        ]
       },
       {
@@ -4114,7 +4219,8 @@
        "drawnAs": "Dipped",
        "when": [
         "at-rest",
-        "focus-visible"
+        "focus-visible",
+        "hover"
        ]
       }
      ]
@@ -4225,6 +4331,13 @@
        "family": "focus"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Swatch 2": {
+       "family": "convex"
+      }
+     }
     }
    }
   },
@@ -4281,7 +4394,8 @@
           "selected",
           "today",
           "disabled",
-          "out-of-month"
+          "out-of-month",
+          "hover"
          ]
         },
         {
@@ -4355,7 +4469,8 @@
           "selected",
           "today",
           "disabled",
-          "out-of-month"
+          "out-of-month",
+          "hover"
          ]
         },
         {
@@ -4392,7 +4507,8 @@
           "selected",
           "today",
           "disabled",
-          "out-of-month"
+          "out-of-month",
+          "hover"
          ]
         },
         {
@@ -4436,6 +4552,13 @@
       },
       "Cell 2": {
        "family": "quiet"
+      }
+     }
+    },
+    "hover": {
+     "parts": {
+      "Cell 2": {
+       "family": "convex"
       }
      }
     }
@@ -4847,6 +4970,13 @@
        "family": "focus"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Cell 2": {
+       "family": "convex"
+      }
+     }
     }
    }
   },
@@ -4998,6 +5128,13 @@
        "family": "focus"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Cell 2": {
+       "family": "convex"
+      }
+     }
     }
    }
   },
@@ -5147,6 +5284,13 @@
      "parts": {
       "Cell 2": {
        "family": "focus"
+      }
+     }
+    },
+    "hover": {
+     "parts": {
+      "Cell 2": {
+       "family": "convex"
       }
      }
     }
@@ -5310,6 +5454,13 @@
        "signal": "danger"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Shell": {
+       "family": "convex"
+      }
+     }
     }
    }
   },
@@ -5443,6 +5594,16 @@
        "family": "dipped"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Start": {
+       "family": "convex"
+      },
+      "End": {
+       "family": "convex"
+      }
+     }
     }
    }
   },
@@ -5489,7 +5650,16 @@
       "size": "inputGeometry.slider.thumb"
      }
     }
-   ]
+   ],
+   "states": {
+    "hover": {
+     "parts": {
+      "Thumb": {
+       "family": "convex"
+      }
+     }
+    }
+   }
   },
   {
    "id": "angle-slider",
@@ -5540,6 +5710,13 @@
      "parts": {
       "Thumb": {
        "family": "dipped"
+      }
+     }
+    },
+    "hover": {
+     "parts": {
+      "Thumb": {
+       "family": "convex"
       }
      }
     }
@@ -5604,6 +5781,13 @@
        "family": "dipped"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Body": {
+       "family": "convex"
+      }
+     }
     }
    }
   },
@@ -5649,6 +5833,13 @@
        "family": "focus"
       }
      }
+    },
+    "hover": {
+     "parts": {
+      "Thumb": {
+       "family": "convex"
+      }
+     }
     }
    }
   },
@@ -5692,6 +5883,13 @@
      "parts": {
       "Thumb": {
        "family": "focus"
+      }
+     }
+    },
+    "hover": {
+     "parts": {
+      "Thumb": {
+       "family": "convex"
       }
      }
     }
@@ -5784,7 +5982,8 @@
      "when": [
       "empty",
       "disabled",
-      "pressed"
+      "pressed",
+      "hover"
      ]
     }
    ],
@@ -5800,6 +5999,13 @@
      "parts": {
       "Row": {
        "signal": "danger"
+      }
+     }
+    },
+    "hover": {
+     "parts": {
+      "Choose": {
+       "family": "convex"
       }
      }
     }
@@ -5892,7 +6098,8 @@
      "when": [
       "idle",
       "selecting",
-      "focus-visible"
+      "focus-visible",
+      "hover"
      ]
     }
    ],
@@ -5922,6 +6129,13 @@
      "parts": {
       "Row": {
        "signal": "danger"
+      }
+     }
+    },
+    "hover": {
+     "parts": {
+      "Choose": {
+       "family": "convex"
       }
      }
     }
@@ -5978,7 +6192,8 @@
           "idle",
           "accepting",
           "rejecting",
-          "disabled"
+          "disabled",
+          "hover"
          ]
         },
         {
@@ -5996,6 +6211,13 @@
      "parts": {
       "Well": {
        "signal": "danger"
+      }
+     }
+    },
+    "hover": {
+     "parts": {
+      "Shell": {
+       "family": "convex"
       }
      }
     }
@@ -6052,7 +6274,8 @@
           "idle",
           "drag-over",
           "rejected",
-          "focus-visible"
+          "focus-visible",
+          "hover"
          ]
         },
         {
@@ -6070,6 +6293,13 @@
      "parts": {
       "Well": {
        "signal": "danger"
+      }
+     }
+    },
+    "hover": {
+     "parts": {
+      "Shell": {
+       "family": "convex"
       }
      }
     }

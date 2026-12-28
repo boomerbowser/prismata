@@ -84,7 +84,7 @@ The catalogue gives every one of its components a **surface**, which is the mate
 
 | Surface | Recipe | What it is |
 |---|---|---|
-| Navigation entry | `.pr-nav-item`, `.stacked` for a rail | Furniture on the panel beneath it at rest: no material of its own, pill hit area, 44px target, its label in text ink at 600 beside an 18px glyph. Hover raises the button's own Resin shell with its convex face. The selected or current entry dips that shell under the selected tint, its label at 800 in on-primary-soft. Current location is also a 6px primary dot on `aria-current` only. The dot never appears on `aria-selected` or `aria-pressed`, which are selection. The dot is flat (no material, no elevation) and sits 16px in from the entry's end, inside its padding, so the label does not move. Stacked, the entry is a rounded rectangle (18px). All of this is as the baseline draws the nav link (05 Navigation; R-64, which replaces D-22's inline start and 650). The recipe is lifted from this site's own side menu, which this page names as the reference implementation of selection. The catalogue added the dot (D-22). |
+| Navigation entry | `.pr-nav-item`, `.stacked` for a rail | Furniture on the panel beneath it at rest: no material of its own, pill hit area, 44px target, its label in text ink at 600 beside an 18px glyph. Hover raises the button's own Resin shell with its convex face. Pressed dips that shell with no tint, its label unchanged, so a pressed entry and the current one stay different (HP-1). The selected or current entry dips that shell under the selected tint, its label at 800 in on-primary-soft. Current location is also a 6px primary dot on `aria-current` only. The dot never appears on `aria-selected` or `aria-pressed`, which are selection. The dot is flat (no material, no elevation) and sits 16px in from the entry's end, inside its padding, so the label does not move. Stacked, the entry is a rounded rectangle (18px). All of this is as the baseline draws the nav link (05 Navigation; R-64, which replaces D-22's inline start and 650). The recipe is lifted from this site's own side menu, which this page names as the reference implementation of selection. The catalogue added the dot (D-22). |
 | Bare control | `.pr-bare` | A control inside a surface that already has a coat: a disclosure chevron, a chip's remove button, a sort header, a stepper's arrows or a dismiss button. Prismata paints every `<button>` by element in five layers; this removes all five and keeps the target and the focus ring. |
 | Drag handle | `.pr-drag-handle` | A bare control with a grip and a lift while `aria-grabbed` or `data-dragging` is set. Pointer capture, the keyboard alternative and drop validation are the product's. |
 | Resin panel | `.pr-resin.panel` | The Resin plane with the content radius instead of the pill, for a floating window or a wide control bar. |
@@ -94,7 +94,7 @@ Five more arrived in 2.3.0, each from a ruling of 29 September 2026 on something
 | Surface | Recipe | What it is |
 |---|---|---|
 | Group | `.pr-group`, `.vertical` to stack | A new surface in the vocabulary. A button group and a split button are one Resin plane whose controls touch: one pill outside, the interior corners square against their neighbours, a hairline in `--pr-edge` between. The children keep their fill and give up their own elevation and diffusion, because the plane is the group's. A dock spaces its controls apart; a group does not. |
-| Dock controls that are not buttons | `.pr-dock` | The dock reaches `[role=tab]` (selected by `aria-selected`), a `label` holding a radio (selected by `:checked`, its focus ring drawn on the label) and a link (current by `aria-current`), with the dock button's values. Every selector is inside `:where()`, so nothing a consumer already sits against changes specificity. |
+| Dock controls that are not buttons | `.pr-dock` | The dock reaches `[role=tab]` (selected by `aria-selected`), a `label` holding a radio (selected by `:checked`, its focus ring drawn on the label) and a link (current by `aria-current`), with the dock button's values. A pressed destination that is not selected dips where it stands, without the selected tint (HP-1). Every selector is inside `:where()`, so nothing a consumer already sits against changes specificity. |
 | Dialog body | `.pr-dialog-body`, with `.pr-scroll-frost`, inside `.pr-dialog-reading` | The dialog's frame is Resin and `.pr-dialog-reading` is its 18px-radius Haze reading surface, with actions on Resin 16px below; `.pr-dialog-body` scrolls inside `.pr-dialog-reading` so a tall dialog keeps its title in view and takes the edge fade without dissolving its fill. Give the body `tabindex="0"` and a name when it scrolls, so a keyboard can reach and scroll it. A 3.x dialog without `.pr-dialog-reading` receives a 16px-inset Haze pad (`::after`) and scrolls its surface. `position: fixed` applies to a native `dialog.pr-dialog` only, which the browser centres; on any other element the host positions the surface. |
 | Recessed overlay | `.pr-haze.overlay` | A menu, popover or listbox opened inside a pane that is already lifted. On the page a transient overlay is Frost; inside a Haze dialog or a Frost panel it recesses into Haze, and plain Haze has no edge. This is a flat Haze fill with the `--pr-edge` rim and the content shadow, and no feather. |
 | Count | `.pr-frost-haze.count` (`.pr-resin-haze.count` when it is a control) | The compact display sized for a count: a 20px circle that grows to a pill with its digits, filled to its own edge, with no block padding. With the tag's 8px Haze inset and 17px block padding a count badge is 55px tall. |
@@ -271,8 +271,9 @@ here is a fixed colour.
 
 ### The ten families
 
-Every state core names (1,008 across 284 catalogue components, plus the four `pressed`
-states added by R-48 19A) belongs to one of ten families: `rest`, `convex`, `dipped`,
+Every state core names (1,008 across 284 catalogue components, the four `pressed` states
+added by R-48 19A, and the 52 `hover` and three `pressed` states added by HP-1) belongs to
+one of ten families: `rest`, `convex`, `dipped`,
 `held`, `quiet`, `signal`, `focus`, `lift`, `content` and `raised` (R-28).
 `@prismata/core/core/state` exports `STATE_FAMILIES` and
 `stateFamilyFor(componentId, stateName)`, which returns the family a component's own state
@@ -327,7 +328,7 @@ repeat it.
 | State | What it draws |
 |---|---|
 | Rest | The float, on a shadow list aligned with the other three so the change is animated layer by layer. |
-| Hover (convex) | Up 1px, the hover shadow, the shell's 180° convex gradient, the light slid to 40%, and the face. |
+| Hover (convex) | Up 1px, the hover shadow, the shell's 180° convex gradient, the light slid to 40%, and the face. In light mode a primary or secondary pad is 4% darker (`--pr-button-hover-primary`, `--pr-button-hover-secondary`), so its label reads at 4.5:1 under hover's lights; a selected button keeps its tint (HP-1). |
 | Pressed (concave) | Down 2px, the contact shadow and concave inner layers, the light at 40%, the pad squeezed by 1px (its inset 8px to 9px); no face. |
 | Held (`aria-busy="true"`) | The float with a shallow inner dip and half the light. It is not dimmed, and hover and press do not move it (R-6). |
 

@@ -769,6 +769,14 @@
     "closed": {
      "family": "rest"
     },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Trigger": {
+       "family": "convex"
+      }
+     }
+    },
     "open": {
      "family": "dipped"
     },

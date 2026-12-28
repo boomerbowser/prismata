@@ -109,6 +109,7 @@
       "anatomy": "A Resin shell holding a dipped Haze well, a quantity, a minus glyph and a plus glyph.",
       "states": [
         "at-rest",
+        "hover",
         "focus-visible",
         "at-min",
         "at-max",
@@ -148,6 +149,7 @@
       "anatomy": "A Resin panel holding four options and three swatches. Selected takes the selected tint.",
       "states": [
         "at-rest",
+        "hover",
         "selected",
         "unavailable",
         "focus-visible"
@@ -422,6 +424,7 @@
       "anatomy": "A Resin panel holding two steps, a connector, a step and a connector. Current takes the selected tint. Complete marks step 2 and the completed with the success pair. Error marks step 2 and the alert with the danger pair.",
       "states": [
         "at-rest",
+        "hover",
         "current",
         "complete",
         "error",
@@ -462,6 +465,7 @@
       "anatomy": "A Resin panel holding two options. When invalid, an alert glyph and a line of text. Selected takes the selected tint. Invalid marks option 1 and the helper with the danger pair.",
       "states": [
         "at-rest",
+        "hover",
         "selected",
         "invalid",
         "focus-visible"
@@ -580,6 +584,7 @@
       "anatomy": "A Resin panel holding two options. Selected takes the selected tint.",
       "states": [
         "at-rest",
+        "hover",
         "selected",
         "unavailable",
         "focus-visible"
@@ -654,6 +659,7 @@
       "anatomy": "A Resin shell, its light, a Haze pad and a glyph.",
       "states": [
         "at-rest",
+        "hover",
         "saved",
         "pressed",
         "focus-visible"
@@ -762,6 +768,7 @@
       "anatomy": "A Frost panel holding a raised Haze size with a group title, a chip s: a Resin shell, its light, a Haze pad and a label, a chip m: a Resin shell, its light, a Haze pad, the selected tint when applied and a label and a chip l: a Resin shell, its light, a Haze pad and a label; and a raised Haze colour with a group title, a chip navy: a Resin shell, its light, a Haze pad and a label and a chip sand: a Resin shell, its light, a Haze pad, the selected tint when applied and a label. When applied, an applied note. Applied and applied take the selected tint.",
       "states": [
         "at-rest",
+        "hover",
         "applied",
         "loading",
         "focus-visible"
@@ -800,6 +807,7 @@
       "anatomy": "A Resin shell holding a dipped Haze well, the value and a chevron glyph. When open, a Frost panel holding three options.",
       "states": [
         "at-rest",
+        "hover",
         "focus-visible",
         "open"
       ],

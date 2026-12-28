@@ -6,6 +6,60 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 
 ## [Unreleased]
 
+## [5.25.0] - 2026-12-28
+
+Prismata 5.25 carries the pointer states Meridian approved on 28 December (HP-1,
+`baseline/REVIEW.md`): a hover for 52 components that had none, a pressed navigation entry, the
+rail's entry, and hovered fills 4% darker in light mode. All of it was drawn in Sketch first.
+
+### Added
+
+- **Hover for 52 components.** Seven families gain it: fields such as the select, toggles, option
+  cells, ranges, navigation entries, breadcrumbs and the action blocks. Each has a `hover` state
+  in the state map, in the convex family. Which part bends is in the component model: the shell of a field, one member of a group, one cell of a picker, the thumb
+  of a slider, one entry of a menu. A hovered colour swatch is raised under its colour, with no
+  face over it. App bar, view stack, focus mode, affix, skip link and focusable have no hover.
+- **A pressed navigation entry.** `nav-link`, `nav-rail` and `dock` have a `pressed` state: the
+  entry dips, without the selected tint, so pressed and current stay different. `prismata.css`
+  paints it on `.pr-nav-item` and on a `.pr-dock` destination, under
+  `:active` and under `data-prismata-state="dipped"`.
+- **The rail's entry.** A hovered rail entry is the hover face, and a pressed one a dipped patch,
+  set 4pt inside its row (`pointerStates.rail.inset`, also in `geometry.json`). Only the current
+  entry is a raised pill.
+- **`--pr-button-hover-primary`, `--pr-button-hover-secondary` and `--pr-step-done-ink`.** In
+  light mode each is its role mixed 4% toward black; in dark mode it is the role as it is. They
+  are in `states.json` for every palette (`hover.pads`, `stepDoneInk`) and in each platform's
+  package, where Swift's names start `hoverPrimary`. Their rule is
+  `pointerStates.contrast` in `prismata.json`.
+
+### Changed
+
+- **A hovered primary or secondary button is 4% darker in light mode.** Hover's lights over the
+  pad took a white label under 4.5:1 in most light palettes. `prismata.css` paints the darker pad
+  under `:hover` and under `data-prismata-state="convex"`, and leaves a pressed or loading
+  button's pad and a selected button's tint as they were. Dark mode is unchanged.
+- A finished checkout step's words and tick take `--pr-step-done-ink`, 4% darker in light mode.
+  A library applies the token, because the stylesheet has no stepper of its own.
+- For the 54 components that gained a state, the catalogue lists it in the baseline's order.
+- 1,067 states are in the state map, up from 1,012.
+
+### Not yet in the stylesheet
+
+- Under a live pointer `prismata.css` still changes nothing on a select's shell, a `.pr-choice`,
+  the native checkbox, radio and switch, a range thumb and a swatch. A field shell or a
+  `.pr-choice` held at `data-prismata-state="convex"` takes the convex shell as before; the
+  native inputs and the range thumb do not.
+- A rail built from `.pr-nav-item` still raises a shell under the pointer. The stylesheet has no
+  rail, so the 4pt inset face is a library's to draw.
+- `proposals/open-issues.md`, D-53, lists each one.
+
+### For the libraries
+
+- Build each new state from the model's `states.hover.parts` and `states.pressed.parts`. A rail
+  entry never becomes a second raised pill.
+- The baseline's all-palettes sheets keep the states they showed before; an added state appears
+  there only where a component had none of that family.
+
 ## [5.24.0] - 2026-12-28
 
 Prismata 5.24 ships a wider Manrope (Meridian, 28 December: "Latin Extended, Greek, Cyrillic", and

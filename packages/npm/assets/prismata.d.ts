@@ -50,6 +50,11 @@ export interface PrismataStateTokenMap {
   /** Hover's bulge above the pad and under the label (`.pr-button-face`): a gradient, and its inner edges. */
   '--pr-button-hover-face': string;
   '--pr-button-hover-face-shadow': string;
+  /** A hovered primary or secondary pad (HP-1): its role mixed 4% toward black in light mode, so the label over hover's lights reads at 4.5:1; the role as it is in dark mode. */
+  '--pr-button-hover-primary': string;
+  '--pr-button-hover-secondary': string;
+  /** A finished checkout step's words and tick (HP-1): the primary role, mixed the same way. */
+  '--pr-step-done-ink': string;
   '--pr-button-pressed-shadow': string;
   '--pr-button-pressed-offset': string;
   '--pr-button-pressed-light-opacity': string;

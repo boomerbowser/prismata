@@ -1212,6 +1212,7 @@
       "anatomy": "A Resin panel holding four nodes. Current takes the selected tint.",
       "states": [
         "at-rest",
+        "hover",
         "expanded",
         "current",
         "focus-visible"

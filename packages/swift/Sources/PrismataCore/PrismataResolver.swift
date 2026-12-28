@@ -90,6 +90,8 @@ public struct PrismataResolved: Sendable {
     /// The wash over a quiet or danger control, and the danger control's rim while hovered. Dark only.
     public let darkLift, dangerHoverRim: PrismataColor?
     public let selectedTint, skeletonBone: PrismataColor
+    /// A hovered primary or secondary pad, and a finished checkout step's words (HP-1): the role mixed toward black in light mode.
+    public let hoverPrimary, hoverSecondary, stepDoneInk: PrismataColor
     public let floors, smallFloors: PrismataFloors, fieldRim: Double
     public let frostThumb, resinThumb, scrollTrack, areaThumb, areaTrack: PrismataColor
     public let overlay: PrismataOverlayPaint
@@ -281,6 +283,7 @@ public enum PrismataResolver {
             faceInner: boosted(PrismataPaint.faceInner[mode].map { painted($0, colour: ink($0.ink).colour($0.ink.alpha ?? 1)) }, true),
             darkLift: dark ? PrismataPaint.darkLift : nil, dangerHoverRim: dark ? PrismataSignal.danger.pair(.dark).ink : nil,
             selectedTint: ink(PrismataPaint.selectedTint[mode]).colour(PrismataPaint.selectedTint[mode].alpha ?? 1), skeletonBone: ink(PrismataPaint.skeletonBone[mode]).colour(1),
+            hoverPrimary: ink(PrismataPaint.hoverPrimary[mode]).colour(1), hoverSecondary: ink(PrismataPaint.hoverSecondary[mode]).colour(1), stepDoneInk: ink(PrismataPaint.hoverPrimary[mode]).colour(1),
             floors: floorSet.0, smallFloors: floorSet.1, fieldRim: s.density == .compact ? Prismata.floors.fieldRim.compact.pt : Prismata.floors.fieldRim.comfortable.pt,
             frostThumb: fill(p.text, 0.55), resinThumb: fill(p.primary, 0.80), scrollTrack: s.reduced ? p.surfaceAlt : tint(p.outline, 0.12),
             areaThumb: fill(p.muted, 0.60), areaTrack: s.reduced ? p.surfaceAlt : tint(p.muted, 0.16),

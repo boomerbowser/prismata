@@ -82,7 +82,8 @@
      "drawnAs": "Shell",
      "when": [
       "hover",
-      "current"
+      "current",
+      "pressed"
      ]
     },
     {
@@ -109,6 +110,9 @@
     },
     "hover": {
      "family": "convex"
+    },
+    "pressed": {
+     "family": "dipped"
     },
     "focus": {
      "family": "focus"
@@ -184,14 +188,18 @@
          "type": "label",
          "when": [
           "expanded",
-          "narrow"
+          "narrow",
+          "hover",
+          "pressed"
          ]
         },
         {
          "name": "Location dot",
          "kind": "mark",
          "when": [
-          "expanded"
+          "expanded",
+          "hover",
+          "pressed"
          ]
         }
        ]
@@ -212,10 +220,15 @@
          "type": "label",
          "when": [
           "expanded",
-          "narrow"
+          "narrow",
+          "hover",
+          "pressed"
          ]
         }
-       ]
+       ],
+       "geometry": {
+        "stateInset": "pointerStates.rail.inset"
+       }
       },
       {
        "name": "Destination 3",
@@ -233,7 +246,9 @@
          "type": "label",
          "when": [
           "expanded",
-          "narrow"
+          "narrow",
+          "hover",
+          "pressed"
          ]
         }
        ]
@@ -254,7 +269,9 @@
          "type": "label",
          "when": [
           "expanded",
-          "narrow"
+          "narrow",
+          "hover",
+          "pressed"
          ]
         }
        ]
@@ -265,6 +282,22 @@
    "states": {
     "expanded": {
      "family": "content"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Destination 2": {
+       "family": "convex"
+      }
+     }
+    },
+    "pressed": {
+     "family": "dipped",
+     "parts": {
+      "Destination 2": {
+       "family": "dipped"
+      }
+     }
     },
     "collapsed": {
      "family": "rest"
@@ -338,7 +371,8 @@
          "when": [
           "default",
           "hover",
-          "focus"
+          "focus",
+          "pressed"
          ]
         },
         {
@@ -348,7 +382,8 @@
          "when": [
           "default",
           "hover",
-          "focus"
+          "focus",
+          "pressed"
          ]
         },
         {
@@ -406,6 +441,14 @@
      "parts": {
       "Destination 2": {
        "family": "convex"
+      }
+     }
+    },
+    "pressed": {
+     "family": "dipped",
+     "parts": {
+      "Destination 2": {
+       "family": "dipped"
       }
      }
     },
@@ -472,7 +515,8 @@
      "role": "navigation",
      "when": [
       "default",
-      "current"
+      "current",
+      "hover"
      ],
      "parts": [
       {
@@ -509,6 +553,9 @@
    "states": {
     "default": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex"
     },
     "collapsed": {
      "family": "rest"
@@ -960,7 +1007,8 @@
        "when": [
         "upcoming",
         "current",
-        "disabled"
+        "disabled",
+        "hover"
        ]
       },
       {
@@ -1008,6 +1056,14 @@
    "states": {
     "upcoming": {
      "family": "content"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Step 2": {
+       "family": "convex"
+      }
+     }
     },
     "current": {
      "family": "dipped",
@@ -1339,14 +1395,23 @@
          "name": "Face",
          "kind": "face",
          "drawnAs": "Haze",
-         "surface": "haze"
+         "surface": "haze",
+         "when": [
+          "collapsed",
+          "expanded",
+          "selected",
+          "focus",
+          "disabled",
+          "loading"
+         ]
         },
         {
          "name": "Closed",
          "kind": "symbol",
          "drawnAs": "chevron-right",
          "when": [
-          "collapsed"
+          "collapsed",
+          "hover"
          ]
         },
         {
@@ -1489,6 +1554,14 @@
    "states": {
     "collapsed": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Parent row": {
+       "family": "convex"
+      }
+     }
     },
     "expanded": {
      "family": "dipped",
@@ -1641,7 +1714,8 @@
          "when": [
           "at-rest",
           "pressed",
-          "focus-visible"
+          "focus-visible",
+          "hover"
          ]
         },
         {
@@ -1651,7 +1725,8 @@
          "when": [
           "at-rest",
           "pressed",
-          "focus-visible"
+          "focus-visible",
+          "hover"
          ]
         },
         {
@@ -1705,7 +1780,8 @@
          "surface": "haze",
          "when": [
           "at-rest",
-          "focus-visible"
+          "focus-visible",
+          "hover"
          ]
         },
         {
@@ -1749,6 +1825,14 @@
    "states": {
     "at-rest": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Destination 2": {
+       "family": "convex"
+      }
+     }
     },
     "selected": {
      "family": "dipped"
@@ -1821,7 +1905,8 @@
        "surface": "control",
        "level": "dipped",
        "when": [
-        "open"
+        "open",
+        "hover"
        ]
       },
       {
@@ -1910,6 +1995,14 @@
    "states": {
     "closed": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Item 2": {
+       "family": "convex"
+      }
+     }
     },
     "open": {
      "family": "dipped"
@@ -2027,6 +2120,14 @@
     "at-rest": {
      "family": "rest"
     },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Entry 2": {
+       "family": "convex"
+      }
+     }
+    },
     "active": {
      "family": "dipped",
      "parts": {
@@ -2096,7 +2197,8 @@
        "surface": "control",
        "level": "dipped",
        "when": [
-        "open"
+        "open",
+        "hover"
        ]
       },
       {
@@ -2155,6 +2257,14 @@
    "states": {
     "closed": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex",
+     "parts": {
+      "Item 2": {
+       "family": "convex"
+      }
+     }
     },
     "open": {
      "family": "dipped"
@@ -2219,7 +2329,8 @@
        "drawnAs": "Haze raised",
        "when": [
         "open",
-        "focus-visible"
+        "focus-visible",
+        "hover"
        ]
       },
       {
@@ -2280,6 +2391,9 @@
    "states": {
     "closed": {
      "family": "rest"
+    },
+    "hover": {
+     "family": "convex"
     },
     "open": {
      "family": "rest"

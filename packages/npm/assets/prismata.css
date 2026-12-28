@@ -1121,6 +1121,16 @@ span.pr-field-shell::after {
 :is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button:hover:not(:disabled) .pr-button-face::before {
     opacity:1
 }
+/* HP-1 (Meridian, 28 December 2026): a hovered primary or secondary pad is its role mixed 4% toward
+ * black in light mode, because hover's lights over the pad took a white label under 4.5:1. The token is
+ * the role itself in dark mode. Pressed, loading, selected and a signal keep the pad they have, as the
+ * baseline draws them. */
+:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.primary:hover:not(:active,:disabled,[aria-busy=true],[data-prismata-state],[aria-pressed=true],[aria-selected=true],[aria-checked=true])::before {
+    background:var(--pr-button-hover-primary,var(--pr-primary))
+}
+:is(button,a):not([aria-disabled=true]):where(:not(.pr-bare,.pr-nav-item,.pr-drag-handle)).pr-button.secondary:hover:not(:active,:disabled,[aria-busy=true],[data-prismata-state],[aria-pressed=true],[aria-selected=true],[aria-checked=true])::before {
+    background:var(--pr-button-hover-secondary,var(--pr-secondary))
+}
 /* R-44 3A: in dark, the danger boundary stays red over hover's lights. The
  * token is `initial` in light, which leaves the variable unset, so the bare
  * button keeps the boundary it has and the face's rim is not drawn. Sketch
@@ -1492,6 +1502,13 @@ span.pr-field-shell::after {
 }
 [data-prismata-state=convex] > .pr-button-face::before {
     opacity:1
+}
+/* HP-1: the hovered pad, where a library or a specimen sets the state itself. */
+.pr-button.primary[data-prismata-state=convex]::before {
+    background:var(--pr-button-hover-primary,var(--pr-primary))
+}
+.pr-button.secondary[data-prismata-state=convex]::before {
+    background:var(--pr-button-hover-secondary,var(--pr-secondary))
 }
 :is(button,a.pr-button,.pr-control,.pr-field-shell,.pr-resin-haze,.pr-status,.pr-choice)[data-prismata-state=dipped] {
     transform:translateY(var(--pr-button-pressed-offset,2px));
@@ -2796,6 +2813,12 @@ input[type=range]::-webkit-slider-thumb {
     background: var(--pr-button-hover-convex);
     box-shadow: var(--pr-button-hover-face-shadow);
 }
+/* HP-1: a pressed destination dips where it stands, without the selected tint. */
+.pr-dock :is(button:not([aria-pressed=true],[aria-selected=true]), [role=tab]:not([aria-selected=true]), a:not([aria-current]:not([aria-current=false])), label:has(input[type=radio]:not(:checked))):is(:active,[data-prismata-state=dipped]) {
+    background: transparent;
+    box-shadow: var(--pr-shadow-dipped);
+    transform: none;
+}
 /* A link's focus as the baseline draws it (05 Navigation, the anchor): the core line 9px out from
    the text, its corners 13px, so the ring clears the underline. Core's own classed links keep
    theirs. */
@@ -2814,6 +2837,15 @@ a:not([class*=pr-])[data-prismata-state=focus] {
     background: var(--pr-button-hover-convex), var(--pr-resin-fill);
     border-color: var(--pr-rim);
     box-shadow: var(--pr-button-hover-shadow);
+    color: var(--pr-text);
+    filter: none;
+}
+/* HP-1 (Meridian, 28 December 2026): a pressed entry is that shell dipped, without the selected
+   tint, and its label keeps the text ink at its own weight, so pressed and current stay different. */
+.pr-nav-item:is(:active,[data-prismata-state=dipped]):not([aria-disabled=true],[aria-current]:not([aria-current=false]),[aria-selected=true],[aria-pressed=true]) {
+    background: var(--pr-resin-fill);
+    border-color: var(--pr-rim);
+    box-shadow: var(--pr-shadow-dipped);
     color: var(--pr-text);
     filter: none;
 }
