@@ -209,6 +209,7 @@ export const prismataTokens = {
   "chart.linkOpacity": "0.35",
   "chart.intensityFloor": "0.12",
   "chart.intensitySpan": "0.8",
+  "chart.regionFloor": "0.15",
   "chart.intensitySteps": "5",
   "chart.gaugeSweep": "180",
   "progress.ringStroke": "6px",

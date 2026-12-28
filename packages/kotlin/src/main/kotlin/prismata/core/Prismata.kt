@@ -1078,6 +1078,7 @@ public object Prismata {
                 public const val linkOpacity: Double = 0.35
                 public const val intensityFloor: Double = 0.12
                 public const val intensitySpan: Double = 0.8
+                public const val regionFloor: Double = 0.15
                 public const val intensitySteps: Double = 5.0
                 public const val gaugeSweep: Double = 180.0
             }

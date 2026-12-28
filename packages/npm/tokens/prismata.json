@@ -1725,6 +1725,7 @@
       "linkOpacity": 0.35,
       "intensityFloor": 0.12,
       "intensitySpan": 0.8,
+      "regionFloor": 0.15,
       "intensitySteps": 5,
       "gaugeSweep": 180
     },

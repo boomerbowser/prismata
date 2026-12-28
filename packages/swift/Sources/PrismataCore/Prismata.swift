@@ -1069,6 +1069,7 @@ public enum Prismata {
                 public static let linkOpacity: Double = 0.35
                 public static let intensityFloor: Double = 0.12
                 public static let intensitySpan: Double = 0.8
+                public static let regionFloor: Double = 0.15
                 public static let intensitySteps: Double = 5.0
                 public static let gaugeSweep: Double = 180.0
             }

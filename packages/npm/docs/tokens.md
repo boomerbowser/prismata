@@ -893,7 +893,7 @@ What a value means: the surface a card sits on, the duration a control settles o
 
 Values that belong to one component family and would be wrong to reuse elsewhere. This tier exists so a component can be specific without inventing a private constant.
 
-69 tokens.
+70 tokens.
 
 ### Component · action
 
@@ -1051,8 +1051,9 @@ Values that belong to one component family and would be wrong to reuse elsewhere
 | `component.chart.ringThickness` | number | `0.4` | A donut's ring thickness as a proportion of its outer radius: the hole is six tenths of the radius, which leaves room for a summary in the centre. Declared rather than chosen per chart so a donut is recognisably the same object at every size. |
 | `component.chart.fillOpacity` | number | `0.24` | Opacity of a fill whose job is to show extent without hiding what is behind it, such as the region under a line or the inside of a radar polygon. Low enough that two overlapping series are still two, and that the gridlines a reader measures against are still legible through both. |
 | `component.chart.linkOpacity` | number | `0.35` | Opacity of a flow between two nodes. Higher than a fill because a link is the mark rather than its backing, and low enough that a crossing reads as two links rather than as a third shape. |
-| `component.chart.intensityFloor` | number | `0.12` | Opacity of the first series colour in a heatmap cell, a calendar day or a map region at the lowest value. Above nothing, so an empty cell is still a cell and the grid stays readable. |
-| `component.chart.intensitySpan` | number | `0.8` | How far the opacity rises from the floor to the highest value: a cell is drawn at the floor plus this times its value between 0 and 1. It stops short of solid so the highest cell is still a tint of the plate it sits on. |
+| `component.chart.intensityFloor` | number | `0.12` | Opacity of the first series colour in a heatmap cell or a calendar day at the lowest value. Above nothing, so an empty cell is still a cell and the grid stays readable. |
+| `component.chart.intensitySpan` | number | `0.8` | How far the opacity rises from the floor to the highest value: a cell or a map region is drawn at its floor plus this times its value between 0 and 1. It stops short of solid so the highest cell is still a tint of the plate it sits on. |
+| `component.chart.regionFloor` | number | `0.15` | Opacity of the first series colour in a map region at the lowest value. A little above a cell's floor, because a region is outlined and stands alone where cells sit in a grid; the span is the same. |
 | `component.chart.intensitySteps` | number | `5` | How many buckets an intensity scale has when it is drawn against a key, for a heatmap cell or a calendar day: the steps at the values 0, a quarter, a half, three quarters and 1. Five, because a reader comparing cells is matching them to a key rather than reading a gradient, and a key with more entries than a hand has fingers is a key nobody uses. |
 | `component.chart.gaugeSweep` | number | `180` | Degrees an arc gauge sweeps: a half circle over the top, from the range's low end on the left to its high end on the right. Not a full circle, because a full circle has no ends and a gauge is a value between two of them. The value is written inside the arc, on its baseline, and the two ends of the range sit under the arc's ends. |
 

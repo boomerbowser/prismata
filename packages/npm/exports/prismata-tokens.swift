@@ -209,6 +209,7 @@ public enum PrismataToken {
     public static let chartLinkOpacity = "0.35"
     public static let chartIntensityFloor = "0.12"
     public static let chartIntensitySpan = "0.8"
+    public static let chartRegionFloor = "0.15"
     public static let chartIntensitySteps = "5"
     public static let chartGaugeSweep = "180"
     public static let progressRingStroke = "6px"

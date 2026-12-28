@@ -9,8 +9,8 @@ Prismata was called Crystal, and published as `@crystal-ui/core`, until 3.0.0. T
 ## [5.19.0] - 2026-12-28
 
 Prismata 5.19 makes the intensity ramp what the Charts board draws: a heat cell is the first chart colour,
-more opaque as its value rises. Every heatmap, calendar heatmap and map drawn from core's ramp changes
-colour with it.
+more opaque as its value rises. Every heatmap and calendar heatmap drawn from core's ramp changes colour
+with it.
 
 ### Changed
 
@@ -29,6 +29,7 @@ colour with it.
 - **`component.chart.intensityFloor` (0.12) and `intensitySpan` (0.8)**, the board's rule, for a chart
   that draws a continuous scale. The five steps are the rule at the values 0, a quarter, a half, three
   quarters and 1.
+- **`component.chart.regionFloor` (0.15)**: the board's map draws a region at 0.15 + 0.8 times its value.
 
 ### Not changed
 

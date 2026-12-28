@@ -1088,6 +1088,7 @@ export const tokens = {
       linkOpacity: 0.35 as number,
       intensityFloor: 0.12 as number,
       intensitySpan: 0.8 as number,
+      regionFloor: 0.15 as number,
       intensitySteps: 5.0 as number,
       gaugeSweep: 180.0 as number,
     },

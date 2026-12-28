@@ -1326,6 +1326,7 @@ pub mod tokens {
             pub const LINK_OPACITY: f64 = 0.35;
             pub const INTENSITY_FLOOR: f64 = 0.12;
             pub const INTENSITY_SPAN: f64 = 0.8;
+            pub const REGION_FLOOR: f64 = 0.15;
             pub const INTENSITY_STEPS: f64 = 5.0;
             pub const GAUGE_SWEEP: f64 = 180.0;
         }
