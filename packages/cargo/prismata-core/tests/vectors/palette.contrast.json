@@ -2,8 +2,8 @@
  "function": "palette.contrast",
  "core": {
   "package": "@prismata/core",
-  "version": "5.18.0",
-  "record": "sha256-87be49af3072b7326bcafbd968f043f0e783c153e6143eb2932b08df3de34fb1"
+  "version": "5.19.0",
+  "record": "sha256-1a76adf613f53f47bd22c405879ed531b0ab5f6e45589963f58eafc41fc26d63"
  },
  "engine": "node v24.22.2 darwin-arm64",
  "generator": "packages/cargo/prismata-core/vectors/gen-core-vectors.mjs",

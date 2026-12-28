@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "io.github.boomerbowser"
-version = "5.18.0"
+version = "5.19.0"
 
 kotlin {
     // Plain Kotlin with no Android or Compose dependency, so Compose Multiplatform stays possible

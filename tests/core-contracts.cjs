@@ -716,23 +716,55 @@ check('the series scale is published as --pr-chart-series-N, and ends', () => {
 
 /* ------------------------------------------------------ the intensity ramp */
 
-/* A heatmap cell and a calendar day are grounds rather than marks: the value
-   is written on them. So the text floor applies, and it applies to every step.
-   A ramp with an unreadable middle bucket hides the values a reader is trying
-   to compare. */
+/* The Charts board draws a heat cell as the first series colour at an opacity
+   of the floor plus the span times the cell's value, over the plate the plot
+   sits on. The five steps are that rule at the values 0, 1/4, 1/2, 3/4 and 1,
+   so each is a tint and not a colour of its own. */
+const heat = (() => {
+  const parse = (value) => {
+    const m = /^rgba\((\d+), (\d+), (\d+), ([\d.]+)\)$/.exec(value);
+    assert.ok(m, `an intensity step is a tint, written rgba(r, g, b, a): ${value}`);
+    return { hex: '#' + [m[1], m[2], m[3]].map((n) => Number(n).toString(16).padStart(2, '0')).join('').toUpperCase(), alpha: Number(m[4]) };
+  };
+  const over = (value, ground) => {
+    const { hex, alpha } = parse(value);
+    const [f, g] = [hex, ground].map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)));
+    return '#' + f.map((v, i) => Math.round(v * alpha + g[i] * (1 - alpha)).toString(16).padStart(2, '0')).join('').toUpperCase();
+  };
+  return { parse, over, grounds: (roles) => [roles.canvas, roles.surface, roles.surfaceAlt] };
+})();
 
-check('every intensity step ships an ink that clears 4.5:1 on it', () => {
+check('every intensity step is the first series colour at the board\'s opacity', () => {
+  const { intensitySteps: steps, intensityFloor: floor, intensitySpan: span } = charts.tokens.component.chart;
+  assert.equal(floor, 0.12);
+  assert.equal(span, 0.8);
+  for (const { id, mode, roles, series } of charts.every) {
+    for (let i = 1; i <= steps; i += 1) {
+      const step = heat.parse(roles[`chartHeat${i}`]);
+      assert.equal(step.hex, series[0], `${id} ${mode} step ${i} is ${step.hex}, not series 1 (${series[0]})`);
+      const want = Math.round((floor + span * (i - 1) / (steps - 1)) * 100) / 100;
+      assert.equal(step.alpha, want, `${id} ${mode} step ${i} is at ${step.alpha}, the board's rule gives ${want}`);
+    }
+    assert.equal(roles[`chartHeat${steps + 1}`], undefined, 'the ramp ends where the token says');
+  }
+});
+
+/* A heatmap cell and a calendar day are grounds rather than marks: the value
+   is written on them. So the text floor applies, and it applies to every step,
+   over every ground the plot may sit on. A ramp with an unreadable middle
+   bucket hides the values a reader is trying to compare. */
+check('every intensity step ships an ink that clears 4.5:1 on it, over every ground', () => {
   const steps = charts.tokens.component.chart.intensitySteps;
   for (const { id, mode, roles } of charts.every) {
     for (let i = 1; i <= steps; i += 1) {
-      const ground = roles[`chartHeat${i}`];
       const ink = roles[`chartOnHeat${i}`];
-      assert.ok(ground && ink, `${id} ${mode} has no step ${i}`);
-      const ratio = charts.contrast(ink, ground);
-      assert.ok(ratio >= 4.5,
-        `${id} ${mode} step ${i}: ${ink} on ${ground} is ${ratio.toFixed(2)}:1`);
+      assert.ok(roles[`chartHeat${i}`] && ink, `${id} ${mode} has no step ${i}`);
+      for (const ground of heat.grounds(roles)) {
+        const shown = heat.over(roles[`chartHeat${i}`], ground);
+        const ratio = charts.contrast(ink, shown);
+        assert.ok(ratio >= 4.5, `${id} ${mode} step ${i}: ${ink} on ${shown} (over ${ground}) is ${ratio.toFixed(2)}:1`);
+      }
     }
-    assert.equal(roles[`chartHeat${steps + 1}`], undefined, 'the ramp ends where the token says');
   }
 });
 
@@ -741,10 +773,11 @@ check('every intensity step ships an ink that clears 4.5:1 on it', () => {
 check('consecutive intensity steps are distinguishable', () => {
   const steps = charts.tokens.component.chart.intensitySteps;
   for (const { id, mode, roles } of charts.every) {
-    for (let i = 1; i < steps; i += 1) {
-      const apart = charts.distance(roles[`chartHeat${i}`], roles[`chartHeat${i + 1}`]);
-      assert.ok(apart >= 0.05,
-        `${id} ${mode} steps ${i} and ${i + 1} are ${apart.toFixed(3)} apart in OKLab`);
+    for (const ground of heat.grounds(roles)) {
+      for (let i = 1; i < steps; i += 1) {
+        const apart = charts.distance(heat.over(roles[`chartHeat${i}`], ground), heat.over(roles[`chartHeat${i + 1}`], ground));
+        assert.ok(apart >= 0.05, `${id} ${mode} steps ${i} and ${i + 1} are ${apart.toFixed(3)} apart in OKLab over ${ground}`);
+      }
     }
   }
 });
@@ -755,11 +788,13 @@ check('consecutive intensity steps are distinguishable', () => {
 check('the intensity ramp moves one way', () => {
   const steps = charts.tokens.component.chart.intensitySteps;
   for (const { id, mode, roles } of charts.every) {
-    for (let i = 1; i < steps; i += 1) {
-      const from = charts.luminance(roles[`chartHeat${i}`]);
-      const to = charts.luminance(roles[`chartHeat${i + 1}`]);
-      const forward = mode === 'light' ? to < from : to > from;
-      assert.ok(forward, `${id} ${mode} step ${i + 1} reverses the ramp`);
+    for (const ground of heat.grounds(roles)) {
+      for (let i = 1; i < steps; i += 1) {
+        const from = charts.luminance(heat.over(roles[`chartHeat${i}`], ground));
+        const to = charts.luminance(heat.over(roles[`chartHeat${i + 1}`], ground));
+        const forward = mode === 'light' ? to < from : to > from;
+        assert.ok(forward, `${id} ${mode} step ${i + 1} reverses the ramp over ${ground}`);
+      }
     }
   }
 });

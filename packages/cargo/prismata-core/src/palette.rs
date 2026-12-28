@@ -200,6 +200,35 @@ fn over(fill: &str, alpha: f64, backdrop: &str) -> Result<String> {
     Ok(to_hex(mixed))
 }
 
+/// `solid(colour, backdrop)`: a hex colour is itself, and an `rgba(r, g, b, a)`
+/// one is blended over the backdrop.
+fn solid(colour: &str, backdrop: &str) -> Result<String> {
+    let Some(inner) = colour
+        .strip_prefix("rgba(")
+        .and_then(|rest| rest.strip_suffix(')'))
+    else {
+        return Ok(colour.to_owned());
+    };
+    let mut parts = [0.0f64; 4];
+    let mut count = 0usize;
+    for (slot, text) in parts.iter_mut().zip(inner.split(", ")) {
+        *slot = text
+            .parse::<f64>()
+            .map_err(|_| JsError::type_error("Cannot read properties of null"))?;
+        count = count.saturating_add(1);
+    }
+    let [r, g, b, a] = parts;
+    if count != 4 {
+        return Ok(colour.to_owned());
+    }
+    over(&to_hex([r / 255.0, g / 255.0, b / 255.0]), a, backdrop)
+}
+
+/// The intensity ramp's opacities, as the Charts board draws a heat cell: the
+/// first series colour at 0.12 + 0.8 x the value, at the values 0, 1/4, 1/2,
+/// 3/4 and 1.
+const HEAT: [f64; 5] = [0.12, 0.32, 0.52, 0.72, 0.92];
+
 /// `tone(H, C, from, against, ratio, dir)`.
 fn tone(h: f64, c: f64, from: f64, against: &[&str], ratio: f64, dir: f64) -> Result<String> {
     let passes = |l: f64| -> Result<bool> {
@@ -232,6 +261,21 @@ fn best_ink(candidates: &[String], against: &str) -> Result<String> {
         let ratio = contrast_text(candidate, against)?;
         if best.is_none_or(|(r, _)| ratio > r) {
             best = Some((ratio, candidate));
+        }
+    }
+    Ok(best.map_or_else(String::new, |(_, c)| c.clone()))
+}
+
+/// The ink that reads best on the ground where it reads worst.
+fn best_ink_over(candidates: &[String], grounds: &[String]) -> Result<String> {
+    let mut best: Option<(f64, &String)> = None;
+    for candidate in candidates {
+        let mut worst = f64::INFINITY;
+        for ground in grounds {
+            worst = js::min(worst, contrast_text(candidate, ground)?);
+        }
+        if best.is_none_or(|(r, _)| worst > r) {
+            best = Some((worst, candidate));
         }
     }
     Ok(best.map_or_else(String::new, |(_, c)| c.clone()))
@@ -440,14 +484,15 @@ fn generate_mode(
         };
         roles.push((format!("chartSeries{}", i.saturating_add(1)), series));
     }
-    for i in 0u8..5 {
-        let fi = f64::from(i);
-        let l = if dark {
-            0.3 + fi * 0.1
-        } else {
-            0.95 - fi * 0.075
-        };
-        let heat = oklch(l, js::min(0.03 + fi * 0.03, js::max(c0, 0.06)), h);
+    let series_one = role(&roles, "chartSeries1").unwrap_or_default().to_owned();
+    let [hr, hg, hb] =
+        parse_hex_text(&series_one)?.map(|v| js::number_to_string(js::round(v * 255.0)));
+    for (step, alpha) in (1u8..).zip(HEAT) {
+        let mut steps = Vec::new();
+        for ground in grounds {
+            steps.push(over(&series_one, alpha, ground)?);
+        }
+        let heat = format!("rgba({hr}, {hg}, {hb}, {})", js::number_to_string(alpha));
         let inks = [
             text.clone(),
             if dark {
@@ -458,8 +503,7 @@ fn generate_mode(
             BLACK.to_owned(),
             WHITE.to_owned(),
         ];
-        let on = best_ink(&inks, &heat)?;
-        let step = i.saturating_add(1);
+        let on = best_ink_over(&inks, &steps)?;
         roles.push((format!("chartHeat{step}"), heat));
         roles.push((format!("chartOnHeat{step}"), on));
     }
@@ -584,12 +628,14 @@ fn check_palette(modes: &[(&'static str, &[(String, String)]); 2]) -> Result<Vec
         for i in 1..=5 {
             let heat = format!("chartHeat{i}");
             if !r(&heat).is_empty() {
-                pair(
-                    format!("chartOnHeat{i} on {heat}"),
-                    r(&format!("chartOnHeat{i}")),
-                    r(&heat),
-                    FLOOR_TEXT,
-                )?;
+                for ground in ["canvas", "surface", "surfaceAlt"] {
+                    pair(
+                        format!("chartOnHeat{i} on {heat} over {ground}"),
+                        r(&format!("chartOnHeat{i}")),
+                        solid(&r(&heat), &r(ground))?,
+                        FLOOR_TEXT,
+                    )?;
+                }
             }
         }
     }

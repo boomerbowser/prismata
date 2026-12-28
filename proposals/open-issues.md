@@ -110,12 +110,6 @@ Core follows the board in each; none needs a ruling.
 - **App bar** (Prismata SwiftUI). The bar's two heights, 72 at rest and 56 condensed, are only in the words
   of `follows.says`. Account and Search carry no icon size, and the board draws 18. The Title part is
   `label` in every state, and the board draws `heading` at rest and scrolled, `label` when condensed.
-- **Charts: the heat ramp** (Prismata React, read from `build.js`). Heat cells, the calendar heatmap and
-  the geo map tint series 1 on the board, and core's ramp is built on the primary. Measured on the Prism
-  boards: each cell is series 1 at an opacity of 0.12 + 0.8 × the value, over the plot's plate, to within
-  2 levels of 255. Core's five steps are opaque colours made by `baseline/tools/palette-design.mjs`,
-  `assets/core/palette.js` and the crate's `palette.rs`, so all three change together. The other five
-  chart values followed the board in 5.18.0.
 - **Hover in the model** (Prismata Rust, X-19). 59 components with the role action, toggle, choice, range
   or navigation have no `hover` state, and `stateFamilyFor(id, 'hover')` answers `convex` for each. Read
   the boards: where one draws hover the model gains it. Where none does, that is a question for Meridian.

@@ -92,6 +92,18 @@
     return toHex(f.map((v, i) => v * alpha + b[i] * (1 - alpha)));
   }
 
+  /* A colour as it shows on a backdrop: a hex colour is itself, and an
+     `rgba(r, g, b, a)` one is blended over the backdrop. */
+  function solid(colour, backdrop) {
+    const m = /^rgba\((\d+), (\d+), (\d+), ([\d.]+)\)$/.exec(colour);
+    return m ? over(toHex([m[1] / 255, m[2] / 255, m[3] / 255]), Number(m[4]), backdrop) : colour;
+  }
+
+  /* The intensity ramp's opacities, as the Charts board draws a heat cell: the
+     first series colour at 0.12 + 0.8 x the value, at the values 0, 1/4, 1/2,
+     3/4 and 1 (component.chart.intensityFloor and intensitySpan). */
+  const HEAT = [0.12, 0.32, 0.52, 0.72, 0.92];
+
   /* The lightness of hue H at chroma C that clears `ratio` against `against`,
      searched from `from` towards black (dir -1) or white (dir +1): the
      nearest tone to the one asked for that passes. */
@@ -193,14 +205,17 @@
       const h = (H + 30 + i * 60) % 360;
       roles[`chartSeries${i + 1}`] = dark ? tone(h, 0.14, 0.72, grounds, FLOOR.nonText + 0.1, 1) : tone(h, 0.15, 0.55, grounds, FLOOR.nonText + 0.1, -1);
     }
-    /* A sequential heat ramp in the brand hue, each step with whichever ink
-       reads on it. */
+    /* The intensity ramp: the first series colour, more opaque with each step,
+       so a cell tints whatever plate the plot sits on, as the Charts board draws
+       it. Each step's ink is the one that reads best on the step over the
+       ground where it reads worst. */
+    const [hr, hg, hb] = parseHex(roles.chartSeries1).map((v) => Math.round(v * 255));
     for (let i = 0; i < 5; i++) {
-      const L = dark ? 0.3 + i * 0.1 : 0.95 - i * 0.075;
-      const heat = oklch(L, Math.min(0.03 + i * 0.03, Math.max(C0, 0.06)), H);
+      const steps = grounds.map((g) => over(roles.chartSeries1, HEAT[i], g));
+      const worst = (ink) => Math.min(...steps.map((g) => contrast(ink, g)));
       const inks = [text, dark ? oklch(0.15, 0.02, H) : '#FFFFFF', '#000000', '#FFFFFF'];
-      roles[`chartHeat${i + 1}`] = heat;
-      roles[`chartOnHeat${i + 1}`] = inks.sort((a, b) => contrast(b, heat) - contrast(a, heat))[0];
+      roles[`chartHeat${i + 1}`] = `rgba(${hr}, ${hg}, ${hb}, ${HEAT[i]})`;
+      roles[`chartOnHeat${i + 1}`] = inks.sort((a, b) => worst(b) - worst(a))[0];
     }
     roles.chartAxis = outline;
     const [tr, tg, tb] = parseHex(text).map((v) => Math.round(v * 255));
@@ -234,7 +249,8 @@
         pair('secondary on surface', p.secondary, p.surface, FLOOR.nonText);
       }
       for (let i = 1; i <= 6; i++) if (p[`chartSeries${i}`]) pair(`chartSeries${i} on surface`, p[`chartSeries${i}`], p.surface, FLOOR.nonText);
-      for (let i = 1; i <= 5; i++) if (p[`chartHeat${i}`]) pair(`chartOnHeat${i} on chartHeat${i}`, p[`chartOnHeat${i}`], p[`chartHeat${i}`], FLOOR.text);
+      /* A step is a tint, so its ink is held to the floor over each ground it may sit on. */
+      for (let i = 1; i <= 5; i++) if (p[`chartHeat${i}`]) for (const ground of ['canvas', 'surface', 'surfaceAlt']) pair(`chartOnHeat${i} on chartHeat${i} over ${ground}`, p[`chartOnHeat${i}`], solid(p[`chartHeat${i}`], p[ground]), FLOOR.text);
     }
     return out.map((c) => ({ ...c, pass: c.ratio >= c.floor }));
   }
@@ -285,6 +301,6 @@
   return {
     FLOOR, READING,
     generatePalette, checkPalette, actionRoles,
-    contrast, luminance, over, oklch, rgbToOklch: (hex) => rgbToOklch(parseHex(hex)), hueOf,
+    contrast, luminance, over, solid, HEAT, oklch, rgbToOklch: (hex) => rgbToOklch(parseHex(hex)), hueOf,
   };
 });

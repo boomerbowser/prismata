@@ -120,14 +120,19 @@ set. Then:
 All four are asserted in `tests/core-contracts.cjs` for all sixteen
 palette-and-mode combinations.
 
-Beside the series scale, Prismata 2.1.0 publishes an **intensity ramp**:
-`--pr-chart-heat-1` through `--pr-chart-heat-5`, for a heatmap cell or a calendar
-day, each with its own ink as `--pr-chart-on-heat-N`. A cell is a ground and not
-a mark, because the value is written on it, so the floor that applies is the text
-one, 4.5:1, and it applies to every step. The ink changes partway along the ramp
-in some palettes, as a ramp spanning light to dark has to. The construction
-guarantees that no step falls in the gap where neither of a mode's inks reaches
-the floor.
+Beside the series scale, Prismata publishes an **intensity ramp**:
+`--pr-chart-heat-1` through `--pr-chart-heat-5`, for a heatmap cell, a calendar
+day or a map region, each with its own ink as `--pr-chart-on-heat-N`. A step is
+the first series colour made translucent, so a cell tints the plate its plot sits
+on. The Charts board draws a cell at an opacity of 0.12 plus 0.8 times its value
+(`component.chart.intensityFloor` and `intensitySpan`), and the five steps are
+that rule at the values 0, a quarter, a half, three quarters and 1: 12%, 32%,
+52%, 72% and 92%. A chart that shows a continuous scale uses the rule itself.
+
+A cell is a ground and not a mark, because the value is written on it, so the
+floor that applies is the text one, 4.5:1, and it applies to every step over
+each of the canvas and the two surfaces. The ink changes partway along the ramp
+in dark mode, as a ramp spanning dark to light has to.
 
 Hue separation runs out at six, and a chart may have more series. **A seventh
 series repeats the first colour and must differ by another channel**: a dash
